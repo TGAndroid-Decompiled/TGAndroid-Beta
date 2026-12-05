@@ -1,17 +1,9 @@
 package defpackage;
 
-import android.system.Os;
-import java.io.FileDescriptor;
+import android.media.MediaDataSource;
+import android.media.MediaMetadataRetriever;
 public abstract class b84 {
-    public static void a(FileDescriptor fileDescriptor) {
-        Os.close(fileDescriptor);
-    }
-
-    public static FileDescriptor b(FileDescriptor fileDescriptor) {
-        return Os.dup(fileDescriptor);
-    }
-
-    public static long c(FileDescriptor fileDescriptor, long j, int i) {
-        return Os.lseek(fileDescriptor, j, i);
+    public static void a(MediaMetadataRetriever mediaMetadataRetriever, MediaDataSource mediaDataSource) {
+        mediaMetadataRetriever.setDataSource(mediaDataSource);
     }
 }

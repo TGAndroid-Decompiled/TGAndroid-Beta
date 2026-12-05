@@ -1,32 +1,32 @@
 package defpackage;
 public final class ay0 implements Runnable {
     public final byte a;
-    public final kra b;
+    public final wsa b;
 
-    public ay0(kra kraVar, byte b) {
+    public ay0(wsa wsaVar, byte b) {
         this.a = b;
-        this.b = kraVar;
+        this.b = wsaVar;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        kra kraVar = this.b;
+        wsa wsaVar = this.b;
         switch (b) {
             case 0:
-                kraVar.a(true);
+                wsaVar.a(true);
                 return;
             case 1:
-                kraVar.a(true);
+                wsaVar.a(true);
                 return;
             case 2:
-                if (!kraVar.I && kraVar.W) {
-                    kraVar.c();
+                if (!wsaVar.I && wsaVar.W) {
+                    wsaVar.c();
                     return;
                 }
                 return;
             default:
-                kraVar.a(true);
+                wsaVar.a(true);
                 return;
         }
     }

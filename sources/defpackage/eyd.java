@@ -1,17 +1,9 @@
 package defpackage;
-public final class eyd implements xv7 {
-    public static final eyd a = new Object();
-
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class eyd {
+    public static final byte a(char c) {
+        if (c < '~') {
+            return yk1.b[c];
         }
-        throw new ClassCastException();
+        return (byte) 0;
     }
 }

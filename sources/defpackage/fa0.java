@@ -26,7 +26,7 @@ public final class fa0 {
         if ((this.e & 1) == 0) {
             sb.append(" templateVersion");
         }
-        knb.g(zt2.n("Missing required properties:", sb));
+        xob.c(zt2.n("Missing required properties:", sb));
         return null;
     }
 }

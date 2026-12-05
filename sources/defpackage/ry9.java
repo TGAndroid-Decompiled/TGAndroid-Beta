@@ -1,47 +1,24 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class ry9 extends vn {
-    public boolean s;
-    public final um w;
-    public final SaveToGallerySettingsActivity x;
+import java.security.SecureRandom;
+import java.util.List;
+public abstract class ry9 {
+    public static final int a = 0;
 
-    public ry9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
-        super(activity, true, true, false);
-        this.x = saveToGallerySettingsActivity;
-        this.w = new um(this);
-        getDrawable().K = true;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        if (this.s) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        um umVar = this.w;
-        umVar.e(false, f);
-        int i = wtb.y6;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
-        setTextColor(mo2.f(umVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(wtb.n6)));
-        super.dispatchDraw(canvas);
-    }
-
-    public final void e(boolean z, boolean z2) {
-        float f;
-        if (this.s != z) {
-            this.s = z;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
+    static {
+        try {
+            Class<?>[] clsArr = {String.class};
+            SecureRandom secureRandom = yk7.a;
+            try {
+                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
+            } catch (Exception unused) {
             }
-            this.w.e(z2, f);
-            invalidate();
+            try {
+                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
+            } catch (Exception unused2) {
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }

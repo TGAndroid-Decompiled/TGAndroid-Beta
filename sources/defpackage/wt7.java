@@ -1,9 +1,9 @@
 package defpackage;
 
-import android.graphics.ImageDecoder;
-public final class wt7 implements ImageDecoder.OnHeaderDecodedListener {
-    @Override
-    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-        imageDecoder.setPostProcessor(new Object());
+import android.app.Notification;
+import android.graphics.drawable.Icon;
+public abstract class wt7 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigLargeIcon(icon);
     }
 }

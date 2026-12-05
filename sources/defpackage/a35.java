@@ -1,152 +1,53 @@
 package defpackage;
+public final class a35 {
+    public final float a;
+    public final int b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import java.util.Iterator;
-public final class a35 implements x25, im0, g25 {
-    public final x25 a;
-    public final x25 b;
-    public final be9 c = new be9(0, false);
-    public float d;
-
-    public a35(x25 x25Var, x25 x25Var2) {
-        this.a = x25Var;
-        this.b = x25Var2;
+    public a35(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    public static g25 i(x25 x25Var) {
-        if (x25Var instanceof g25) {
-            g25 g25Var = (g25) x25Var;
-            if (g25Var.h()) {
-                return g25Var;
+    public final boolean a() {
+        if (this.e > 0.05f && (this.f >>> 24) != 0) {
+            if (this.g > 0.0f || this.h > 0.0f || this.i > 0.0f) {
+                return true;
             }
+            return false;
         }
-        return null;
+        return false;
     }
 
-    @Override
-    public final int a() {
-        return j().a();
-    }
-
-    @Override
-    public final hm0 b() {
-        hm0 hm0Var = new hm0(this, this, this);
-        c(hm0Var);
-        return hm0Var;
-    }
-
-    @Override
-    public final void c(hm0 hm0Var) {
-        this.c.add(hm0Var);
-    }
-
-    @Override
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        if (this.d < 1.0f) {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            i(this.a).d(f3, f4, i2, canvas2, rectF2);
-        } else {
-            f3 = f;
-            f4 = f2;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-        }
-        float f5 = this.d;
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f5 * 255.0f));
-            }
-            RectF rectF3 = rectF2;
-            Canvas canvas3 = canvas2;
-            int i3 = i2;
-            i(this.b).d(f3, f4, i3, canvas3, rectF3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
-        }
-    }
-
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Canvas canvas2;
-        if (this.d < 1.0f) {
-            this.a.e(f, f2, f3, f4, canvas);
-            f5 = f;
-            canvas2 = canvas;
-            f8 = f4;
-            f7 = f3;
-            f6 = f2;
-        } else {
-            f5 = f;
-            f6 = f2;
-            f7 = f3;
-            f8 = f4;
-            canvas2 = canvas;
-        }
-        float f9 = this.d;
-        if (f9 > 0.0f) {
-            if (f9 < 1.0f) {
-                canvas2.saveLayerAlpha(f5, f6, f7, f8, (int) (f9 * 255.0f));
-            }
-            Canvas canvas3 = canvas2;
-            this.b.e(f5, f6, f7, f8, canvas3);
-            if (this.d < 1.0f) {
-                canvas3.restore();
-            }
-        }
-    }
-
-    @Override
-    public final int f() {
-        return j().f();
-    }
-
-    @Override
-    public final int g() {
-        return j().g();
-    }
-
-    @Override
-    public final boolean h() {
-        if (i(this.a) != null && i(this.b) != null) {
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        if (f == f2 && this.h == f2) {
             return true;
         }
         return false;
     }
 
-    public final g25 j() {
-        g25 i = i(this.a);
-        g25 i2 = i(this.b);
-        if (i.f() <= i2.f()) {
-            return i;
-        }
-        return i2;
-    }
-
-    public final void k(float f) {
-        if (this.d != f) {
-            this.d = f;
-            Iterator it = this.c.iterator();
-            while (it.hasNext()) {
-                hm0 hm0Var = (hm0) it.next();
-                hm0Var.updateColors();
-                hm0Var.invalidateSelf();
-            }
-        }
+    public a35(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

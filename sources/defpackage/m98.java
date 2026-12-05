@@ -1,34 +1,35 @@
 package defpackage;
-
-import org.webrtc.MediaConstraints;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-public final class m98 implements NativeLifecycleLock.NativeRunnable {
+public final class m98 implements fkc {
     public final byte a;
-    public final PeerConnection b;
-    public final SdpObserver c;
-    public final MediaConstraints d;
+    public final pa8 b;
 
-    public m98(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public m98(pa8 pa8Var, byte b) {
         this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.b = pa8Var;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
+        pa8 pa8Var = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                Integer num = (Integer) obj;
+                is1 is1Var = pa8Var.J;
+                if (is1Var != null) {
+                    is1Var.D(num.intValue());
+                    return;
+                }
                 return;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                pa8Var.r = false;
+                pa8Var.R.setLoading(false);
+                if (((Boolean) obj).booleanValue()) {
+                    pa8Var.A0();
+                    pa8Var.finishFragment();
+                    pa8Var.I0();
+                    return;
+                }
                 return;
         }
     }

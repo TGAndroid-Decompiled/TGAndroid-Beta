@@ -1,42 +1,36 @@
 package defpackage;
+public final class mgf extends rrf {
+    private static final mgf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class mgf extends o35 {
+    static {
+        ?? rrfVar = new rrf();
+        zzb = rrfVar;
+        rrf.e(mgf.class, rrfVar);
+    }
+
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new qrf(zzb);
+                }
+                return new rrf();
+            }
+            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", gl2.s, "zzh"});
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        if (queryLocalInterface instanceof xid) {
-            return (xid) queryLocalInterface;
-        }
-        return new mad(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
-    }
-
-    @Override
-    public final bb4[] f() {
-        return vpd.e;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        return (byte) 1;
     }
 }

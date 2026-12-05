@@ -1,55 +1,295 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
-public final class qz1 implements pj, nd {
-    public final String a;
-    public final boolean b;
+import org.telegram.ui.PhotoViewer;
+public final class qz1 implements oj8 {
+    public boolean a;
+    public final Object b;
     public final Object c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-    public final Object h;
+    public final ws6 d;
+    public final sz1 e;
 
-    public qz1(tz1 tz1Var, View view, Object obj, String str, Object obj2, ms6 ms6Var, boolean z) {
-        this.c = tz1Var;
-        this.d = view;
-        this.e = obj;
-        this.a = str;
-        this.f = obj2;
-        this.h = ms6Var;
-        this.b = z;
+    public qz1(sz1 sz1Var, Object obj, Object obj2, ws6 ws6Var) {
+        this.e = sz1Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = ws6Var;
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        sh2 sh2Var = (sh2) this.c;
-        TLObject tLObject = (TLObject) this.e;
-        TLRPC.TL_chatAdminRights tL_chatAdminRights = (TLRPC.TL_chatAdminRights) this.f;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights = (TLRPC.TL_chatBannedRights) this.h;
-        sh2Var.getClass();
-        long j = ((TLRPC.User) this.d).id;
-        int i2 = 1;
-        if (sh2Var.e1 == 1) {
-            i2 = 0;
+    public final CharSequence B(int i) {
+        return null;
+    }
+
+    @Override
+    public final int D(int i, emc emcVar) {
+        return 0;
+    }
+
+    @Override
+    public final void E(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final int G() {
+        return 0;
+    }
+
+    @Override
+    public final boolean H() {
+        return true;
+    }
+
+    @Override
+    public final boolean J() {
+        return false;
+    }
+
+    @Override
+    public final boolean K() {
+        return false;
+    }
+
+    @Override
+    public final void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2) {
+        this.e.B(null, this.b, null, this.c, z, i2, i3, this.d, this.a);
+    }
+
+    @Override
+    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override
+    public final boolean N() {
+        return true;
+    }
+
+    @Override
+    public final boolean O() {
+        return false;
+    }
+
+    @Override
+    public final boolean P() {
+        return false;
+    }
+
+    @Override
+    public final boolean Q() {
+        return false;
+    }
+
+    @Override
+    public final int R(Object obj) {
+        return 0;
+    }
+
+    @Override
+    public final int S(int i) {
+        return 0;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean U() {
+        return true;
+    }
+
+    @Override
+    public final e97 V() {
+        return null;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final String c0() {
+        return "";
+    }
+
+    @Override
+    public final ArrayList d() {
+        return null;
+    }
+
+    @Override
+    public final CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override
+    public final void e() {
+        kc1 kc1Var;
+        uc1 d0 = PhotoViewer.r0().d0();
+        if (d0 != null && (kc1Var = d0.f) != null) {
+            iw3 iw3Var = kc1Var.a;
+            iw3Var.requestFocus();
+            ow3 ow3Var = kc1Var.Q;
+            if (ow3Var != null) {
+                ((w22) ((ghd) ow3Var).a).v(iw3Var);
+            } else {
+                pl.G3(iw3Var);
+            }
         }
-        sh2Var.x0(j, tLObject, tL_chatAdminRights, tL_chatBannedRights, this.a, this.b, i2, false);
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        boolean z2 = this.b;
-        ((tz1) this.c).B((View) this.d, this.e, this.a, this.f, z, i, i2, (ms6) this.h, z2);
+    public final boolean h() {
+        return false;
     }
 
-    public qz1(sh2 sh2Var, TLRPC.User user, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z) {
-        this.c = sh2Var;
-        this.d = user;
-        this.e = tLObject;
-        this.f = tL_chatAdminRights;
-        this.h = tL_chatBannedRights;
-        this.a = str;
-        this.b = z;
+    @Override
+    public final boolean i() {
+        return false;
+    }
+
+    @Override
+    public final or5 k(int i) {
+        return null;
+    }
+
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final boolean o() {
+        return false;
+    }
+
+    @Override
+    public final boolean p() {
+        return false;
+    }
+
+    @Override
+    public final boolean q() {
+        return false;
+    }
+
+    @Override
+    public final boolean s() {
+        return true;
+    }
+
+    @Override
+    public final boolean t() {
+        return false;
+    }
+
+    @Override
+    public final HashMap u() {
+        return null;
+    }
+
+    @Override
+    public final boolean v() {
+        return false;
+    }
+
+    @Override
+    public final boolean w(int i) {
+        return false;
+    }
+
+    @Override
+    public final int x() {
+        return 0;
+    }
+
+    @Override
+    public final boolean y() {
+        return true;
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a;
+    }
+
+    @Override
+    public final void A(int i) {
+    }
+
+    @Override
+    public final void C() {
+    }
+
+    @Override
+    public final void F() {
+    }
+
+    @Override
+    public final void I() {
+    }
+
+    @Override
+    public final void W() {
+    }
+
+    @Override
+    public final void X(int i) {
+    }
+
+    @Override
+    public final void Y(bw1 bw1Var) {
+    }
+
+    @Override
+    public final void Z(int i) {
+    }
+
+    @Override
+    public final void b0(int i) {
+    }
+
+    @Override
+    public final void c(emc emcVar) {
+    }
+
+    @Override
+    public final void f(CharSequence charSequence) {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void m() {
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void r() {
+    }
+
+    @Override
+    public final void g(String str, String str2, boolean z) {
     }
 }

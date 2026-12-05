@@ -1,6 +1,17 @@
 package defpackage;
-public final class ere extends IllegalArgumentException {
-    public ere(int i, int i2) {
-        super(a10.h(i, i2, "Unpaired surrogate at index ", " of "));
+public final class ere implements gx7 {
+    public static final ere a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

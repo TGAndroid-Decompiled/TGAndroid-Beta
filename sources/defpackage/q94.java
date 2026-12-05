@@ -1,10 +1,14 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-public final class q94 extends ByteArrayOutputStream {
-    public final byte[] a() {
-        byte[] bArr = ((ByteArrayOutputStream) this).buf;
-        bArr.getClass();
-        return bArr;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+public final class q94 extends BitmapDrawable {
+    public final int a;
+    public final int b;
+
+    public q94(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
     }
 }

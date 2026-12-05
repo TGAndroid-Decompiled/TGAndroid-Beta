@@ -1,5 +1,5 @@
 package defpackage;
-public final class ol0 extends g74 {
+public final class ol0 extends f74 {
     public final Thread w;
 
     public ol0(Thread thread) {

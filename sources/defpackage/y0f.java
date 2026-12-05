@@ -1,14 +1,17 @@
 package defpackage;
+public final class y0f implements gx7 {
+    public static final y0f a = new Object();
 
-import java.math.RoundingMode;
-public abstract class y0f {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long b0 = hic.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (b0 > 0 && b0 <= 2147483647L) {
-                return (int) b0;
-            }
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return -2147483647;
+        throw new ClassCastException();
     }
 }

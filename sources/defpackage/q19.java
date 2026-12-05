@@ -1,3 +1,6 @@
 package defpackage;
-public abstract class q19 implements xd1 {
+public interface q19 {
+    void b(dw7 dw7Var);
+
+    void d();
 }

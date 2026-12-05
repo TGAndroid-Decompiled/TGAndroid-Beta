@@ -1,40 +1,18 @@
 package defpackage;
-public final class n3d implements Runnable {
-    public final byte a;
-    public final ju b;
 
-    public n3d(ju juVar, byte b) {
-        this.a = b;
-        this.b = juVar;
-    }
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class n3d {
+    public final sm5 a;
+    public final String b;
+    public String c;
+    public final ArrayList d = new ArrayList();
+    public TLRPC.Document e;
+    public Object f;
+    public boolean g;
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        ju juVar = this.b;
-        switch (b) {
-            case 0:
-                boolean z = juVar.a0;
-                wt0 wt0Var = juVar.c0;
-                if (z) {
-                    wt0Var.requestFocus();
-                    pl.G3(wt0Var);
-                    return;
-                }
-                wt0Var.clearFocus();
-                pl.v1(wt0Var);
-                return;
-            default:
-                juVar.B0 = true;
-                if (juVar.getParent() != null) {
-                    juVar.getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                try {
-                    juVar.performHapticFeedback(0, 1);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    public n3d(sm5 sm5Var, String str) {
+        this.a = sm5Var;
+        this.b = str;
     }
 }

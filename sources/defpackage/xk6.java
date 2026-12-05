@@ -1,44 +1,36 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class xk6 implements Runnable {
+import android.os.Bundle;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class xk6 implements RequestDelegate {
     public final byte a;
-    public final bl6 b;
+    public final gl6 b;
+    public final Bundle c;
 
-    public xk6(bl6 bl6Var, byte b) {
+    public xk6(gl6 gl6Var, Bundle bundle, byte b) {
         this.a = b;
-        this.b = bl6Var;
+        this.b = gl6Var;
+        this.c = bundle;
     }
 
     @Override
-    public final void run() {
-        int i;
-        byte b = this.a;
-        bl6 bl6Var = this.b;
-        switch (b) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                bl6Var.o();
-                return;
-            case 1:
-                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "sms");
-                tl6 tl6Var = bl6Var.w;
-                i = ((e) tl6Var).currentAccount;
-                premiumPreviewFragment.setCurrentAccount(i);
-                tl6Var.presentFragment(premiumPreviewFragment);
-                return;
-            case 2:
-                tl6 tl6Var2 = bl6Var.w;
-                tl6Var2.J1(0, true, null, true);
-                tl6Var2.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
-                return;
-            case 3:
-                tl6 tl6Var3 = bl6Var.w;
-                tl6Var3.J1(0, true, null, true);
-                tl6Var3.z1(qf6.M0(2131745782, null), qf6.M0(2131751978, null));
-                return;
+                gl6 gl6Var = this.b;
+                if (tLObject != null) {
+                    pl.e3(new yw5(gl6Var, this.c, tLObject, (byte) 28));
+                    return;
+                } else if (tL_error != null && tL_error.text != null) {
+                    pl.e3(new e86(gl6Var, tL_error, (byte) 21));
+                    return;
+                } else {
+                    return;
+                }
             default:
-                bl6Var.b.setLoading(false);
+                pl.e3(new ia5(this.b, tL_error, this.c, tLObject, (byte) 18));
                 return;
         }
     }

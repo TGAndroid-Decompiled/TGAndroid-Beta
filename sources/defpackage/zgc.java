@@ -1,38 +1,23 @@
 package defpackage;
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
-public final class zgc implements Runnable {
-    public final byte a;
-    public final UserInfoActivity b;
+import android.graphics.Canvas;
+import android.graphics.drawable.ColorDrawable;
+public final class zgc extends ColorDrawable {
+    public final int a;
+    public final hvb b;
 
-    public zgc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    public zgc(int i, hvb hvbVar) {
+        super(lvb.v0(i, hvbVar));
+        this.a = i;
+        this.b = hvbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                return;
-            case 1:
-                wa waVar = userInfoActivity.y;
-                if (waVar != null) {
-                    waVar.g3.O(true);
-                    return;
-                }
-                return;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                return;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                return;
+    public final void draw(Canvas canvas) {
+        int v0 = lvb.v0(this.a, this.b);
+        if (getColor() != v0) {
+            setColor(v0);
         }
+        super.draw(canvas);
     }
 }

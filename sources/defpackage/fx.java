@@ -30,7 +30,7 @@ public final class fx implements yg0, cz0 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public wa8 w;
+    public gc8 w;
     public float x;
     public float y;
 
@@ -40,7 +40,7 @@ public final class fx implements yg0, cz0 {
         eVar.getResourceProvider();
         ex exVar = new ex(this, eVar.getContext());
         this.c = exVar;
-        new o16(exVar, true, new kg2(this, (byte) 4));
+        new x16(exVar, true, new jg2(this, (byte) 4));
     }
 
     public final void A() {
@@ -95,17 +95,17 @@ public final class fx implements yg0, cz0 {
         wy0Var.J = oVar;
         m mVar = oVar.v0[0];
         Bitmap bitmap = null;
-        if (mVar != null && mka.r0) {
+        if (mVar != null && tla.r0) {
             w0 = mVar.getActionBarColor();
         } else {
-            w0 = wtb.w0(null, wtb.Gl, false);
+            w0 = lvb.w0(null, lvb.Gl, false);
         }
         wy0Var.q = w0;
         m mVar2 = oVar.v0[0];
-        if (mVar2 != null && mka.r0) {
+        if (mVar2 != null && tla.r0) {
             w02 = mVar2.getBackgroundColor();
         } else {
-            w02 = wtb.w0(null, wtb.Gl, false);
+            w02 = lvb.w0(null, lvb.Gl, false);
         }
         wy0Var.r = w02;
         wy0Var.n = true;
@@ -127,12 +127,12 @@ public final class fx implements yg0, cz0 {
             wy0Var.h = wy0Var.c.getHeight();
         }
         wy0Var.i = y();
-        wy0Var.D = wtb.I.o();
+        wy0Var.D = lvb.I.o();
         return wy0Var;
     }
 
     @Override
-    public final dz0 mo9d() {
+    public final dz0 mo10d() {
         return this.c;
     }
 
@@ -168,8 +168,8 @@ public final class fx implements yg0, cz0 {
             min = (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
         }
         if (this.G && min > 0.25f) {
-            if (!mka.r0) {
-                f = wtb.w0(null, wtb.Gl, false);
+            if (!tla.r0) {
+                f = lvb.w0(null, lvb.Gl, false);
             } else {
                 o oVar = this.L;
                 if (oVar.v0[0].getVisibility() == 0) {
@@ -186,15 +186,15 @@ public final class fx implements yg0, cz0 {
 
     @Override
     public final boolean h() {
-        return this.f;
-    }
-
-    @Override
-    public final boolean i() {
         if (this.H && this.y <= 0.0f && this.x >= 1.0f && this.J <= 0.0f && !this.n && !this.h) {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public final boolean i() {
+        return this.f;
     }
 
     @Override
@@ -233,14 +233,14 @@ public final class fx implements yg0, cz0 {
         this.F = ofFloat;
         ofFloat.addUpdateListener(new cx(this, (byte) 2));
         this.F.addListener(new dx(this, z, c1Var, (byte) 0));
-        this.F.setInterpolator(k63.h);
+        this.F.setInterpolator(j63.h);
         this.F.setDuration(250L);
         this.F.start();
     }
 
     @Override
     public final void n(Runnable runnable) {
-        this.w = (wa8) runnable;
+        this.w = (gc8) runnable;
     }
 
     public final void o() {
@@ -252,7 +252,7 @@ public final class fx implements yg0, cz0 {
         this.E = ofFloat;
         ofFloat.addUpdateListener(new cx(this, (byte) 1));
         this.E.addListener(new h0(this, (byte) 13));
-        this.E.setInterpolator(k63.h);
+        this.E.setInterpolator(j63.h);
         this.E.setDuration(320L);
         this.E.start();
     }
@@ -289,14 +289,14 @@ public final class fx implements yg0, cz0 {
     }
 
     public final void q(e eVar) {
-        cw1 cw1Var;
-        os1 os1Var;
+        bw1 bw1Var;
+        ns1 ns1Var;
         this.r = false;
         this.b = eVar;
         eVar.getResourceProvider();
-        if ((eVar instanceof cw1) && (os1Var = (cw1Var = (cw1) eVar).a0) != null) {
-            os1Var.V();
-            cw1Var.a0.N0(true, false, true);
+        if ((eVar instanceof bw1) && (ns1Var = (bw1Var = (bw1) eVar).a0) != null) {
+            ns1Var.V();
+            bw1Var.a0.N0(true, false, true);
         }
         ry0 ry0Var = this.e;
         if (ry0Var != null) {
@@ -305,7 +305,7 @@ public final class fx implements yg0, cz0 {
                 try {
                     ry0Var.show();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                 }
             }
         } else {
@@ -334,8 +334,8 @@ public final class fx implements yg0, cz0 {
     }
 
     public final void r() {
-        if (this.s != i()) {
-            this.s = i();
+        if (this.s != h()) {
+            this.s = h();
             if (this.b.getParentLayout() instanceof ActionBarLayout) {
                 ActionBarLayout actionBarLayout = (ActionBarLayout) this.b.getParentLayout();
                 b bVar = actionBarLayout.s;
@@ -390,9 +390,9 @@ public final class fx implements yg0, cz0 {
         if (this.e == null) {
             pl.D2(this.c);
         }
-        wa8 wa8Var = this.w;
-        if (wa8Var != null) {
-            wa8Var.run();
+        gc8 gc8Var = this.w;
+        if (gc8Var != null) {
+            gc8Var.run();
             this.w = null;
         }
         o.d1.remove(oVar);
@@ -427,7 +427,7 @@ public final class fx implements yg0, cz0 {
         ry0 ry0Var2 = this.e;
         boolean z = false;
         if (ry0Var2 != null) {
-            int e = ry0Var2.a.e(wtb.w0(null, wtb.a7, false));
+            int e = ry0Var2.a.e(lvb.w0(null, lvb.a7, false));
             ry0Var2.d.setColor(e);
             ry0Var2.c.invalidate();
             pl.q3(ry0Var2, e, true, null);
@@ -439,7 +439,7 @@ public final class fx implements yg0, cz0 {
             return;
         }
         LaunchActivity.H1.H(true, true, true);
-        if (pl.B(e(wtb.w0(null, wtb.a7, false))) >= 0.721f) {
+        if (pl.B(e(lvb.w0(null, lvb.a7, false))) >= 0.721f) {
             z = true;
         }
         pl.l3(exVar, z);
@@ -447,8 +447,8 @@ public final class fx implements yg0, cz0 {
 
     public final int v() {
         float translationX;
-        if (!mka.r0) {
-            return wtb.w0(null, wtb.Jl, false);
+        if (!tla.r0) {
+            return lvb.w0(null, lvb.Jl, false);
         }
         o oVar = this.L;
         if (oVar.v0[0].getVisibility() != 0) {
@@ -473,7 +473,7 @@ public final class fx implements yg0, cz0 {
         } else {
             height = view.getHeight();
         }
-        return ep9.f(20.0f, y(), M + height);
+        return io9.f(20.0f, y(), M + height);
     }
 
     public final int y() {

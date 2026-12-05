@@ -1,32 +1,22 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class x77 extends mc9 {
-    public final ArrayList f3;
-    public final ArrayList g3;
-    public final ArrayList h3;
-    public final ArrayList i3;
-    public final ArrayList j3;
-    public final t18 k3;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
+public final class x77 extends pm {
+    public final z77 a;
 
-    public x77(t18 t18Var, Context context, c87 c87Var) {
-        super(context, c87Var);
-        this.k3 = t18Var;
-        this.f3 = new ArrayList();
-        this.g3 = new ArrayList();
-        this.h3 = new ArrayList();
-        this.i3 = new ArrayList();
-        this.j3 = new ArrayList(10);
+    public x77(z77 z77Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+        super(document, fontMetricsInt);
+        this.a = z77Var;
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x77.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final boolean drawChild(android.graphics.Canvas r19, android.view.View r20, long r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.x77.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        z77 z77Var = this.a;
+        int i6 = z77Var.E;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        z77Var.c.set((int) f, xq8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

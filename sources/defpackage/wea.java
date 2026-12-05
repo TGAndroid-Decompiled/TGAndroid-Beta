@@ -1,93 +1,216 @@
 package defpackage;
-public final class wea implements ux4 {
-    public static final wea a;
-    private static final bea descriptor;
+
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class wea extends View implements evb {
+    public static final dta x;
+    public ImageReceiver a;
+    public pc0 b;
+    public fg0 c;
+    public Paint d;
+    public Paint e;
+    public axa f;
+    public ValueAnimator h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public int w;
 
     static {
-        ?? obj = new Object();
-        a = obj;
-        am8 am8Var = new am8("com.google.firebase.sessions.settings.SessionConfigs", obj, 5);
-        am8Var.j("sessionsEnabled", false);
-        am8Var.j("sessionSamplingRate", false);
-        am8Var.j("sessionTimeoutSeconds", false);
-        am8Var.j("cacheDurationSeconds", false);
-        am8Var.j("cacheUpdatedTimeSeconds", false);
-        descriptor = am8Var;
+        dta dtaVar = new dta(new zv9((byte) 25), new zv9((byte) 26));
+        dtaVar.c = 100.0f;
+        x = dtaVar;
     }
 
-    @Override
-    public final e16[] a() {
-        e16 a2 = k1e.a(fn0.a);
-        e16 a3 = k1e.a(xr3.a);
-        fv5 fv5Var = fv5.a;
-        return new e16[]{a2, a3, k1e.a(fv5Var), k1e.a(fv5Var), k1e.a(am6.a)};
-    }
-
-    @Override
-    public final void b(a40 a40Var, Object obj) {
-        yea yeaVar = (yea) obj;
-        yeaVar.getClass();
-        bea beaVar = descriptor;
-        a40 a2 = a40Var.a(beaVar);
-        a2.h(beaVar, 0, fn0.a, yeaVar.a);
-        a2.h(beaVar, 1, xr3.a, yeaVar.b);
-        fv5 fv5Var = fv5.a;
-        a2.h(beaVar, 2, fv5Var, yeaVar.c);
-        a2.h(beaVar, 3, fv5Var, yeaVar.d);
-        a2.h(beaVar, 4, am6.a, yeaVar.e);
-        a2.l(beaVar);
-    }
-
-    @Override
-    public final Object c(prf prfVar) {
-        bea beaVar = descriptor;
-        prf a2 = prfVar.a(beaVar);
-        int i = 0;
-        Boolean bool = null;
-        Double d = null;
-        Integer num = null;
-        Integer num2 = null;
-        Long l = null;
-        boolean z = true;
-        while (z) {
-            int b = a2.b(beaVar);
-            if (b != -1) {
-                if (b != 0) {
-                    if (b != 1) {
-                        if (b != 2) {
-                            if (b != 3) {
-                                if (b == 4) {
-                                    l = (Long) a2.j(beaVar, 4, am6.a, l);
-                                    i |= 16;
-                                } else {
-                                    throw new v06(b);
-                                }
-                            } else {
-                                num2 = (Integer) a2.j(beaVar, 3, fv5.a, num2);
-                                i |= 8;
-                            }
-                        } else {
-                            num = (Integer) a2.j(beaVar, 2, fv5.a, num);
-                            i |= 4;
-                        }
-                    } else {
-                        d = (Double) a2.j(beaVar, 1, xr3.a, d);
-                        i |= 2;
-                    }
-                } else {
-                    bool = (Boolean) a2.j(beaVar, 0, fn0.a, bool);
-                    i |= 1;
-                }
-            } else {
-                z = false;
+    public final void a(boolean z, boolean z2, float f) {
+        if (z) {
+            axa axaVar = this.f;
+            if (axaVar != null) {
+                axaVar.d();
             }
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            final boolean z3 = false;
+            this.s = false;
+            this.r = false;
+            float f2 = this.n;
+            if (z2) {
+                final float f3 = f2 * 100.0f;
+                axa axaVar2 = new axa(this, x);
+                axaVar2.b = f3;
+                axaVar2.c = true;
+                this.f = axaVar2;
+                if (f < this.n) {
+                    z3 = true;
+                }
+                final float f4 = f * 100.0f;
+                this.s = z3;
+                this.r = !z3;
+                bxa bxaVar = new bxa(f4);
+                bxaVar.i = f4;
+                bxaVar.b(450.0f);
+                bxaVar.a(1.0f);
+                axaVar2.m = bxaVar;
+                this.f.b(new uu3() {
+                    @Override
+                    public final void a(axa axaVar3, float f5, float f6) {
+                        wea weaVar = wea.this;
+                        boolean z4 = z3;
+                        if (z4) {
+                            if (f5 > f3 / 2.0f || !weaVar.s) {
+                                return;
+                            }
+                        } else if (f5 < f4 / 2.0f || !weaVar.r) {
+                            return;
+                        }
+                        weaVar.s = !z4;
+                        weaVar.r = z4;
+                    }
+                });
+                this.f.a(new gx0(this, (byte) 10));
+                this.f.h();
+                return;
+            }
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
+            this.h = duration;
+            duration.setInterpolator(j63.f);
+            this.h.addUpdateListener(new saa(this, (byte) 1));
+            this.h.addListener(new x49(this, (byte) 16));
+            this.h.start();
+            return;
         }
-        a2.o(beaVar);
-        return new yea(i, bool, d, num, num2, l);
+        this.n = f;
+        invalidate();
     }
 
     @Override
-    public final bea d() {
-        return descriptor;
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        this.c.setState(getDrawableState());
+    }
+
+    public float getProgress() {
+        return this.n;
+    }
+
+    @Override
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        this.c.jumpToCurrentState();
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.d;
+        Paint paint2 = this.e;
+        canvas.save();
+        float f = 1.0f;
+        if (this.r) {
+            f = 1.0f - this.n;
+        } else if (this.s) {
+            f = this.n;
+        }
+        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.onDraw(canvas);
+        this.a.h(canvas, null);
+        int i = (int) (this.n * 255.0f);
+        paint.setAlpha(i);
+        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
+        canvas.save();
+        paint2.setAlpha(i);
+        float strokeWidth = paint2.getStrokeWidth() + pl.M(10.0f);
+        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
+        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
+        canvas.restore();
+        this.c.setBounds(0, 0, getWidth(), getHeight());
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, 1073741824), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, 1073741824));
+        this.a.i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    }
+
+    public void setAvatar(TLObject tLObject) {
+        String str;
+        pc0 pc0Var = this.b;
+        if (tLObject instanceof TLRPC.User) {
+            str = bjc.k((TLRPC.User) tLObject, true);
+        } else if (tLObject instanceof TLRPC.Chat) {
+            str = ((TLRPC.Chat) tLObject).title;
+        } else if (tLObject instanceof TLRPC.ChatInvite) {
+            str = ((TLRPC.ChatInvite) tLObject).title;
+        } else {
+            str = "";
+        }
+        setContentDescription(ag6.a0("AccDescrSendAsPeer", null, 2131754770, str));
+        pc0Var.k(tLObject);
+        this.a.U(tLObject, pc0Var, null);
+    }
+
+    public void setProgress(float f) {
+        boolean z;
+        if (f != 0.0f) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a(true, z, f);
+    }
+
+    @Override
+    public final void updateColors() {
+        this.d.setColor(lvb.w0(null, lvb.Uf, false));
+        this.e.setColor(lvb.w0(null, lvb.Tf, false));
+        if (this.c != null) {
+            int p1 = lvb.p1(0.2f, lvb.w0(null, lvb.d6, false));
+            if (p1 != this.w) {
+                this.w = p1;
+                lvb.F1(this.c, p1, true);
+            }
+            invalidate();
+            return;
+        }
+        this.w = lvb.p1(0.2f, lvb.w0(null, lvb.d6, false));
+        int M = pl.M(18.0f);
+        int i = this.w;
+        fg0 i0 = lvb.i0(M, M, M, M, 0, i, i);
+        this.c = i0;
+        i0.setCallback(this);
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (!super.verifyDrawable(drawable) && this.c != drawable) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

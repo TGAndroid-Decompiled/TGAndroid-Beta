@@ -1,21 +1,33 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
-public abstract class mz9 {
-    public final String a;
-
-    public mz9(String str) {
-        this.a = str;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
+public final class mz9 extends b2 {
+    public mz9() {
+        super("stsd");
     }
 
-    public String a() {
-        return qf6.M0(2131743181, null);
+    @Override
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(8);
+        nye.f(0, allocate);
+        nye.e(0, allocate);
+        allocate.putInt(this.b.size());
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
     }
 
-    public abstract String b();
-
-    public abstract void c(e eVar);
-
-    public abstract void d(ImageReceiver imageReceiver);
+    @Override
+    public final long getSize() {
+        int i;
+        long b = b();
+        long j = 8 + b;
+        if (b + 16 >= 4294967296L) {
+            i = 16;
+        } else {
+            i = 8;
+        }
+        return j + i;
+    }
 }

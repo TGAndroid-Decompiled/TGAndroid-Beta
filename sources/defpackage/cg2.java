@@ -1,40 +1,72 @@
 package defpackage;
 
-import android.widget.Toast;
+import android.content.Context;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class cg2 implements ResultCallback {
-    public final rg2 a;
-    public final fg2 b;
+import java.util.HashMap;
+public final class cg2 extends sd9 {
+    public final hvb c;
+    public ArrayList d;
+    public WeakReference e;
+    public final int h;
+    public final boolean n;
+    public final long r;
+    public int f = -1;
+    public final HashMap s = new HashMap();
+    public final HashMap w = new HashMap();
 
-    public cg2(fg2 fg2Var, rg2 rg2Var) {
-        this.b = fg2Var;
-        this.a = rg2Var;
+    public cg2(int i, long j, hvb hvbVar, int i2) {
+        this.n = i2;
+        this.r = j;
+        this.c = hvbVar;
+        this.h = i;
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        int i;
-        Void r6 = (Void) obj;
-        rg2 rg2Var = this.a;
-        if (rg2Var.f.c) {
-            i = 2;
-        } else {
-            i = 0;
+    public final boolean D(ue9 ue9Var) {
+        return false;
+    }
+
+    public final void E(int i) {
+        nyb nybVar;
+        int i2 = this.f;
+        if (i2 == i) {
+            return;
         }
-        ArrayList d = rg2Var.d(i | 5);
-        fg2 fg2Var = this.b;
-        es7.f(fg2Var.a).d(new yb2(this, d, (byte) 9));
-        fg2Var.Q1 = false;
+        if (i2 >= 0) {
+            g(i2);
+            WeakReference weakReference = this.e;
+            if (weakReference == null) {
+                nybVar = null;
+            } else {
+                nybVar = (nyb) weakReference.get();
+            }
+            if (nybVar != null) {
+                nybVar.setSelected(false);
+            }
+        }
+        this.f = i;
+        g(i);
     }
 
     @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    public final int b() {
+        ArrayList arrayList = this.d;
+        if (arrayList == null) {
+            return 0;
+        }
+        return arrayList.size();
     }
 
     @Override
-    public final void onError(Throwable th) {
+    public final void t(defpackage.ue9 r19, int r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cg2.t(ue9, int):void");
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new ue9(new nyb(this.h, this.n ? 1 : 0, this.c, context));
     }
 }

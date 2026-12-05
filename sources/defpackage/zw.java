@@ -19,20 +19,20 @@ public final class zw extends FrameLayout {
         TextView textView = new TextView(activity);
         this.a = textView;
         if (z) {
-            i = 2131746632;
+            i = 2131746592;
         } else {
-            i = 2131746633;
+            i = 2131746593;
         }
-        en4.u(12.0f, i, 1, textView, null);
+        tg4.v(12.0f, i, 1, textView, null);
         textView.setGravity(17);
         textView.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-        addView(textView, sye.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView, j0f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
         textView2.setGravity(19);
         textView2.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-        addView(textView2, sye.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView2, j0f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override

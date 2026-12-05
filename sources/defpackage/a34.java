@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public class a34 extends h0a {
+public class a34 extends o1a {
     public float A0;
     public boolean B0;
     public boolean C0;
@@ -19,8 +19,8 @@ public class a34 extends h0a {
     public boolean y0;
     public float z0;
 
-    public a34(s44 s44Var, Context context, stb stbVar) {
-        super(stbVar, context, s44Var.j2);
+    public a34(s44 s44Var, Context context, hvb hvbVar) {
+        super(hvbVar, context, s44Var.j2);
         this.E0 = s44Var;
         this.y0 = true;
         this.v0 = ViewConfiguration.get(context).getScaledTouchSlop();
@@ -44,7 +44,7 @@ public class a34 extends h0a {
             if (s44Var.P0 != null && Math.abs(motionEvent.getRawY() - this.A0) >= this.v0) {
                 this.B0 = true;
                 this.A0 = motionEvent.getRawY();
-                ((djc) s44Var.P0).d();
+                ((skc) s44Var.P0).d();
                 if (this.w0) {
                     s44Var.h.i();
                     this.w0 = false;
@@ -59,7 +59,7 @@ public class a34 extends h0a {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         int i;
         s44 s44Var = this.E0;
-        gw3 gw3Var = s44Var.g2;
+        hw3 hw3Var = s44Var.g2;
         h24 h24Var = s44Var.h;
         if (this.s != null) {
             return super.onTouchEvent(motionEvent);
@@ -81,13 +81,13 @@ public class a34 extends h0a {
             float f = this.v0;
             if (abs >= f && canScrollHorizontally((int) (this.z0 - motionEvent.getRawX()))) {
                 this.C0 = true;
-                pl.r(gw3Var);
+                pl.r(hw3Var);
                 s44Var.Y1 = true;
                 s44Var.Z();
             } else if (Math.abs(motionEvent.getRawY() - this.A0) >= f) {
                 this.B0 = true;
                 this.A0 = motionEvent.getRawY();
-                ((djc) s44Var.P0).d();
+                ((skc) s44Var.P0).d();
                 if (this.w0) {
                     h24Var.i();
                     this.w0 = false;
@@ -95,7 +95,7 @@ public class a34 extends h0a {
             }
         }
         if (s44Var.Y1 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
-            pl.f3(gw3Var, 1500L);
+            pl.f3(hw3Var, 1500L);
         }
         if (this.B0) {
             VelocityTracker velocityTracker = this.D0;
@@ -107,16 +107,16 @@ public class a34 extends h0a {
             if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
                 z24 z24Var = s44Var.P0;
                 int round = Math.round(motionEvent.getRawY() - this.A0);
-                djc djcVar = (djc) z24Var;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) djcVar.c;
-                if (djcVar.a()) {
+                skc skcVar = (skc) z24Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) skcVar.c;
+                if (skcVar.a()) {
                     Point point = pl.q;
                     if (point.x > point.y) {
                         i = chatActivityEnterView.n3;
                     } else {
                         i = chatActivityEnterView.m3;
                     }
-                    int max = Math.max(Math.min(round + djcVar.b, 0), -(chatActivityEnterView.s4 - i));
+                    int max = Math.max(Math.min(round + skcVar.b, 0), -(chatActivityEnterView.s4 - i));
                     if (chatActivityEnterView.J7 == null) {
                         float f2 = max;
                         chatActivityEnterView.V0.setTranslationY(f2);
@@ -133,25 +133,25 @@ public class a34 extends h0a {
                 int action = motionEvent.getAction();
                 z24 z24Var2 = s44Var.P0;
                 if (action == 1) {
-                    djc djcVar2 = (djc) z24Var2;
-                    ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) djcVar2.c;
-                    if (djcVar2.a()) {
+                    skc skcVar2 = (skc) z24Var2;
+                    ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) skcVar2.c;
+                    if (skcVar2.a()) {
                         chatActivityEnterView2.t4 = false;
-                        if ((!djcVar2.a || yVelocity < pl.M(200.0f)) && (djcVar2.a || yVelocity > pl.M(-200.0f))) {
-                            boolean z = djcVar2.a;
+                        if ((!skcVar2.a || yVelocity < pl.M(200.0f)) && (skcVar2.a || yVelocity > pl.M(-200.0f))) {
+                            boolean z = skcVar2.a;
                             float f3 = chatActivityEnterView2.r4;
                             if (!z ? f3 < 0.4f : f3 > 0.6f) {
                                 chatActivityEnterView2.Z1(z, true, true, true);
                             }
                         }
-                        chatActivityEnterView2.Z1(!djcVar2.a, true, true, true);
+                        chatActivityEnterView2.Z1(!skcVar2.a, true, true, true);
                     }
                 } else {
-                    djc djcVar3 = (djc) z24Var2;
-                    ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) djcVar3.c;
+                    skc skcVar3 = (skc) z24Var2;
+                    ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) skcVar3.c;
                     if (chatActivityEnterView3.m4) {
                         chatActivityEnterView3.t4 = false;
-                        chatActivityEnterView3.Z1(djcVar3.a, true, false, true);
+                        chatActivityEnterView3.Z1(skcVar3.a, true, false, true);
                     }
                 }
                 this.y0 = true;

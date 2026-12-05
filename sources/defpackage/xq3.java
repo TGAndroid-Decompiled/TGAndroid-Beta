@@ -21,13 +21,13 @@ public final class xq3 {
     public static void a(Runnable runnable) {
         if (Thread.currentThread() != a.d.getLooper().getThread()) {
             boolean z = e21.a;
-            ve4.g(new RuntimeException("wrong thread"), true);
+            ef4.g(new RuntimeException("wrong thread"), true);
             return;
         }
         if (j == null) {
             ArrayList arrayList = l;
             if (!arrayList.isEmpty()) {
-                j = (ArrayList) en4.l(1, arrayList);
+                j = (ArrayList) tg4.m(1, arrayList);
             } else {
                 j = new ArrayList(100);
             }

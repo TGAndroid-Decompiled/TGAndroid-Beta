@@ -1,21 +1,48 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lxb extends c4 {
-    public static final Parcelable.Creator<lxb> CREATOR = new yse((byte) 23);
-    public long a;
-    public long b;
+import android.graphics.Point;
+public final class lxb extends z0e {
+    public final byte a;
+    public final nt7 b;
+
+    public lxb(nt7 nt7Var, byte b) {
+        this.a = b;
+        this.b = nt7Var;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        long j = this.a;
-        v4f.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        v4f.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        v4f.s(parcel, r);
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((esc) this.b).w.invalidate();
+                return;
+            default:
+                return;
+        }
+    }
+
+    @Override
+    public final void b(int i, int i2) {
+        boolean z;
+        switch (this.a) {
+            case 0:
+                Point point = pl.q;
+                boolean z2 = false;
+                if (point.x <= point.y) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (i <= i2) {
+                    z2 = true;
+                }
+                if (z == z2) {
+                    ((cyb) this.b).z0.invalidate();
+                    return;
+                }
+                return;
+            default:
+                return;
+        }
     }
 }

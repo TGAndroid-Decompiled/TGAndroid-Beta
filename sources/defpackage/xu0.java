@@ -2,7 +2,7 @@ package defpackage;
 
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
-public final class xu0 implements jic {
+public final class xu0 implements yjc {
     public final byte a;
     public final pw0 b;
     public final nw0 c;
@@ -64,7 +64,7 @@ public final class xu0 implements jic {
                     pw0Var.u(nw0Var, "biometry_auth_requested", jSONObject);
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             default:

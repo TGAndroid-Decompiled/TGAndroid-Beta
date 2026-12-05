@@ -1,62 +1,175 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public final class tb8 extends k5d {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public md d;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class tb8 implements q22 {
+    public final wc8 a;
 
-    public static byte[] a(byte[] r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tb8.a(byte[]):byte[]");
+    public tb8(wc8 wc8Var) {
+        this.a = wc8Var;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i == 32768 || bArr.length < i) {
-            try {
-                ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                Deflater deflater = new Deflater(-1, true);
-                DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-                deflaterOutputStream.write(bArr, 0, bArr.length);
-                deflaterOutputStream.close();
-                deflater.end();
-                return a(byteArrayOutputStream.toByteArray());
-            } catch (Exception e2) {
-                throw new j5d(42, a10.i("Failed to compress the message: ", e2.getMessage()), e2);
-            }
-        }
-        return bArr;
+    @Override
+    public final void b0() {
+        this.a.V1.V();
     }
 
-    public final byte[] c(byte[] bArr) {
-        md mdVar = new md(bArr.length + 4, (byte) 3);
-        mdVar.o0(bArr);
-        mdVar.o0(e);
-        md mdVar2 = this.d;
-        if (mdVar2 == null) {
-            mdVar2 = new md(0, (byte) 3);
-            this.d = mdVar2;
-        }
-        int i = mdVar2.b;
-        try {
-            uf3.a(mdVar, mdVar2);
-            md mdVar3 = this.d;
-            byte[] s0 = mdVar3.s0(i, mdVar3.b);
-            md mdVar4 = this.d;
-            if (((ByteBuffer) mdVar4.c).capacity() > 0) {
-                int i2 = mdVar4.b;
-                byte[] s02 = mdVar4.s0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(s02);
-                mdVar4.c = wrap;
-                wrap.position(s02.length);
-                mdVar4.b = s02.length;
+    @Override
+    public final void f0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        Editable editable2;
+        boolean z3;
+        wc8 wc8Var = this.a;
+        TL_stories.StoryItem storyItem = wc8Var.I1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            accountInstance = wc8Var.getAccountInstance();
+            if (editable != null) {
+                editable2 = editable;
+            } else {
+                editable2 = null;
             }
-            return s0;
-        } catch (Exception e2) {
-            throw new j5d(43, a10.i("Failed to decompress the message: ", e2.getMessage()), e2);
+            long j3 = wc8Var.v1;
+            vq3 vq3Var = kea.J;
+            new Thread(new hca(null, arrayList, j3, accountInstance, editable2, false, null, null, null, null, z, i, i2, storyItem, null, j, z2, j2, null)).start();
+            if (j2 <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            wc8Var.c0(z3);
         }
+    }
+
+    @Override
+    public final void o(p1 p1Var) {
+        rt7.f(this.a.w2).d(p1Var);
+    }
+
+    @Override
+    public final void u0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        TL_stories.StoryItem storyItem;
+        boolean z5;
+        boolean z6;
+        k5 accountInstance;
+        int i4;
+        String str;
+        String str2;
+        wc8 wc8Var = this.a;
+        if (wc8Var.D0.n0 && (storyItem = wc8Var.I1.a) != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            if (i != 8 && i != 7 && (i != 4 || wc8Var.C2.p1.getSelectedPhotos().isEmpty())) {
+                e51 e51Var = wc8Var.C2;
+                if (e51Var != null) {
+                    e51Var.Y(i);
+                    return;
+                }
+                return;
+            }
+            boolean z7 = true;
+            if (i != 8) {
+                wc8Var.C2.W(true);
+            }
+            HashMap<Object, Object> selectedPhotos = wc8Var.C2.p1.getSelectedPhotos();
+            ArrayList<Object> selectedPhotosOrder = wc8Var.C2.p1.getSelectedPhotosOrder();
+            if (!selectedPhotos.isEmpty()) {
+                int i5 = 0;
+                int i6 = 0;
+                while (i6 < Math.ceil(selectedPhotos.size() / 10.0f)) {
+                    int i7 = i6 * 10;
+                    int min = Math.min(10, selectedPhotos.size() - i7);
+                    ArrayList arrayList = new ArrayList();
+                    for (int i8 = i5; i8 < min; i8++) {
+                        int i9 = i7 + i8;
+                        if (i9 < selectedPhotosOrder.size()) {
+                            ws6 ws6Var = (ws6) selectedPhotos.get(selectedPhotosOrder.get(i9));
+                            ?? obj = new Object();
+                            boolean z8 = ws6Var.b;
+                            if (!z8 && (str2 = ws6Var.h) != null) {
+                                obj.c = str2;
+                            } else {
+                                String str3 = ws6Var.I;
+                                if (str3 != null) {
+                                    obj.c = str3;
+                                }
+                            }
+                            obj.e = ws6Var.c;
+                            obj.f = ws6Var.g;
+                            obj.o = z8;
+                            CharSequence charSequence = ws6Var.a;
+                            if (charSequence != null) {
+                                str = charSequence.toString();
+                            } else {
+                                str = null;
+                            }
+                            obj.d = str;
+                            obj.i = ws6Var.n;
+                            obj.j = ws6Var.r;
+                            obj.h = ws6Var.x;
+                            obj.k = ws6Var.s;
+                            obj.r = ws6Var.L;
+                            obj.t = kea.h(ws6Var.a);
+                            obj.u = ws6Var.M;
+                            arrayList.add(obj);
+                            ws6Var.e();
+                        }
+                    }
+                    if (i6 == 0) {
+                        z6 = ((jea) arrayList.get(i5)).t;
+                    } else {
+                        z6 = i5;
+                    }
+                    HashMap<Object, Object> hashMap = selectedPhotos;
+                    accountInstance = wc8Var.getAccountInstance();
+                    ArrayList<Object> arrayList2 = selectedPhotosOrder;
+                    boolean z9 = i5;
+                    long j3 = wc8Var.v1;
+                    if (i != 4 && !z4) {
+                        i4 = z9 ? 1 : 0;
+                    } else {
+                        i4 = z9 ? 1 : 0;
+                        z9 = 1;
+                    }
+                    kea.W(accountInstance, arrayList, j3, null, null, storyItem, null, z9, z, null, null, z2, i2, i3, z6, null, null, 0L, false, 0L, wc8Var.V1.getSendMonoForumPeerId(), wc8Var.V1.getSendMessageSuggestionParams(), null, false);
+                    i6++;
+                    z7 = true;
+                    selectedPhotos = hashMap;
+                    selectedPhotosOrder = arrayList2;
+                    i5 = i4;
+                }
+                boolean z10 = z7;
+                int i10 = i5;
+                wc8Var.V1.setFieldText("");
+                if (j2 <= 0) {
+                    z5 = z10;
+                } else {
+                    z5 = i10;
+                }
+                wc8Var.c0(z5);
+            }
+        }
+    }
+
+    @Override
+    public final boolean x() {
+        return this.a.I0();
+    }
+
+    @Override
+    public final boolean z0() {
+        return false;
+    }
+
+    @Override
+    public final void L() {
+    }
+
+    @Override
+    public final void e0(Object obj) {
+    }
+
+    @Override
+    public final void p0(TLRPC.User user) {
     }
 }

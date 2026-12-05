@@ -1,3 +1,6 @@
 package defpackage;
-public interface g0f extends r0f {
+public final class g0f {
+    static {
+        pxe.a();
+    }
 }

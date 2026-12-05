@@ -1,17 +1,27 @@
 package defpackage;
-public final class zxd implements xv7 {
-    public static final zxd a = new Object();
+
+import java.util.concurrent.Executor;
+public final class zxd implements Executor {
+    public static final zxd a;
+    public static final zxd[] b;
 
     static {
-        zzb.y(zzb.n(qid.class, new nhd(1)));
+        ?? r0 = new Enum("INSTANCE", 0);
+        a = r0;
+        b = new zxd[]{r0};
+    }
+
+    public static zxd[] values() {
+        return (zxd[]) b.clone();
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

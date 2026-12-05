@@ -4,7 +4,7 @@ import android.content.Context;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public abstract class n04 implements as7 {
+public abstract class n04 implements nt7 {
     public final ArrayList a;
     public ArrayList b;
     public ArrayList[] c;
@@ -66,11 +66,11 @@ public abstract class n04 implements as7 {
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.StickerSet stickerSet;
-        os1 os1Var;
-        if (i == es7.B0) {
+        ns1 ns1Var;
+        if (i == rt7.D0) {
             for (int i3 = 0; i3 < this.b.size(); i3++) {
                 if (this.b.get(i3) == null) {
-                    iw6 d0 = iw6.d0(this.d);
+                    sw6 d0 = sw6.d0(this.d);
                     ArrayList arrayList = this.a;
                     TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
                     if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
@@ -80,12 +80,12 @@ public abstract class n04 implements as7 {
                         e eVar = p04Var.i1;
                         TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
                         e eVar2 = p04Var.i1;
-                        if (eVar2 instanceof cw1) {
-                            os1Var = ((cw1) eVar2).a0;
+                        if (eVar2 instanceof bw1) {
+                            ns1Var = ((bw1) eVar2).a0;
                         } else {
-                            os1Var = null;
+                            ns1Var = null;
                         }
-                        new nab(context, eVar, inputStickerSet, null, os1Var, p04Var.H0).show();
+                        new zbb(context, eVar, inputStickerSet, null, ns1Var, p04Var.H0).show();
                         return;
                     }
                     this.b.set(i3, n0);

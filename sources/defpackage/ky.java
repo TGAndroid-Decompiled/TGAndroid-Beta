@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.ConnectionsManager;
-public final class ky implements nta {
+public final class ky implements ava {
     public final byte a = 2;
     public final long b;
     public final int c;
@@ -40,11 +40,11 @@ public final class ky implements nta {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                sb.append(hic.f0(this.c));
+                sb.append(wjc.f0(this.c));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return ep9.k(sb, this.d, "}");
+                return io9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

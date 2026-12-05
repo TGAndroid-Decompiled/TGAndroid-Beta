@@ -1,34 +1,29 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class uz6 implements Runnable {
+import android.view.View;
+public final class uz6 implements View.OnClickListener {
     public final byte a;
-    public final ap3 b;
-    public final bz6 c;
-    public final ArrayList d;
-    public final wz6 e;
+    public final e07 b;
 
-    public uz6(wz6 wz6Var, ap3 ap3Var, bz6 bz6Var, ArrayList arrayList, byte b) {
+    public uz6(e07 e07Var, byte b) {
         this.a = b;
-        this.e = wz6Var;
-        this.b = ap3Var;
-        this.c = bz6Var;
-        this.d = arrayList;
+        this.b = e07Var;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        ArrayList arrayList = this.d;
-        bz6 bz6Var = this.c;
-        wz6 wz6Var = this.e;
-        ap3 ap3Var = this.b;
+        e07 e07Var = this.b;
         switch (b) {
             case 0:
-                ap3Var.V(wz6Var, bz6Var, arrayList);
+                e07Var.dismiss();
                 return;
             default:
-                ap3Var.V(wz6Var, bz6Var, arrayList);
+                if (e07Var.r.g()) {
+                    e07Var.f.getClass();
+                    t07.j(2);
+                }
+                e07Var.dismiss();
                 return;
         }
     }

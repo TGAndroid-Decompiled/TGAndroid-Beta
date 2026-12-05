@@ -1,127 +1,117 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class agc extends cgc {
-    public final byte b;
+import android.net.Uri;
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.MulticastSocket;
+import java.net.SocketTimeoutException;
+public final class agc extends qg0 {
+    public final byte[] a;
+    public final DatagramPacket b;
+    public Uri c;
+    public DatagramSocket d;
+    public MulticastSocket e;
+    public InetAddress f;
+    public boolean h;
+    public int n;
 
-    public agc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public agc() {
+        super(true);
+        byte[] bArr = new byte[2000];
+        this.a = bArr;
+        this.b = new DatagramPacket(bArr, 0, 2000);
     }
 
     @Override
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (dgc.g) {
-                    return dgc.e(j, obj);
-                }
-                if (((byte) ((dgc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
-            default:
-                if (dgc.g) {
-                    return dgc.e(j, obj);
-                }
-                if (((byte) ((dgc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-                    return true;
-                }
-                return false;
+    public final void close() {
+        this.c = null;
+        MulticastSocket multicastSocket = this.e;
+        if (multicastSocket != null) {
+            try {
+                InetAddress inetAddress = this.f;
+                inetAddress.getClass();
+                multicastSocket.leaveGroup(inetAddress);
+            } catch (IOException unused) {
+            }
+            this.e = null;
+        }
+        DatagramSocket datagramSocket = this.d;
+        if (datagramSocket != null) {
+            datagramSocket.close();
+            this.d = null;
+        }
+        this.f = null;
+        this.n = 0;
+        if (this.h) {
+            this.h = false;
+            transferEnded();
         }
     }
 
     @Override
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(this.a.getLong(obj, j));
+    public final Uri getUri() {
+        return this.c;
+    }
+
+    @Override
+    public final long open(m93 m93Var) {
+        Uri uri = m93Var.a;
+        this.c = uri;
+        String host = uri.getHost();
+        host.getClass();
+        int port = this.c.getPort();
+        transferInitializing(m93Var);
+        try {
+            this.f = InetAddress.getByName(host);
+            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.f, port);
+            if (this.f.isMulticastAddress()) {
+                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
+                this.e = multicastSocket;
+                multicastSocket.joinGroup(this.f);
+                this.d = this.e;
+            } else {
+                this.d = new DatagramSocket(inetSocketAddress);
+            }
+            this.d.setSoTimeout(8000);
+            this.h = true;
+            transferStarted(m93Var);
+            return -1L;
+        } catch (IOException e) {
+            throw new j93(e, 2001);
+        } catch (SecurityException e2) {
+            throw new j93(e2, 2006);
         }
     }
 
     @Override
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(this.a.getInt(obj, j));
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
         }
-    }
-
-    @Override
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (dgc.g) {
-                    dgc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    dgc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (dgc.g) {
-                    dgc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    dgc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
+        int i3 = this.n;
+        DatagramPacket datagramPacket = this.b;
+        if (i3 == 0) {
+            try {
+                DatagramSocket datagramSocket = this.d;
+                datagramSocket.getClass();
+                datagramSocket.receive(datagramPacket);
+                int length = datagramPacket.getLength();
+                this.n = length;
+                bytesTransferred(length);
+            } catch (SocketTimeoutException e) {
+                throw new j93(e, 2002);
+            } catch (IOException e2) {
+                throw new j93(e2, 2001);
+            }
         }
-    }
-
-    @Override
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (dgc.g) {
-                    dgc.k(j, obj, b);
-                    return;
-                } else {
-                    dgc.l(j, obj, b);
-                    return;
-                }
-            default:
-                if (dgc.g) {
-                    dgc.k(j, obj, b);
-                    return;
-                } else {
-                    dgc.l(j, obj, b);
-                    return;
-                }
-        }
-    }
-
-    @Override
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-        }
-    }
-
-    @Override
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i() {
-        byte b = this.b;
-        return false;
+        int length2 = datagramPacket.getLength();
+        int i4 = this.n;
+        int min = Math.min(i4, i2);
+        System.arraycopy(this.a, length2 - i4, bArr, i, min);
+        this.n -= min;
+        return min;
     }
 }

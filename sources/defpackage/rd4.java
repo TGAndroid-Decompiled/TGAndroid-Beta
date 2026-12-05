@@ -1,49 +1,61 @@
 package defpackage;
+public final class rd4 extends y1 {
+    public final qd4 a;
+    public String b;
+    public final StringBuilder c;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class rd4 implements Runnable {
-    public final byte a;
-    public final ae4 b;
-    public final be4 c;
-
-    public rd4(ae4 ae4Var, be4 be4Var, byte b) {
-        this.a = b;
-        this.b = ae4Var;
-        this.c = be4Var;
+    public rd4(char c, int i, int i2) {
+        ?? jn6Var = new jn6();
+        this.a = jn6Var;
+        this.c = new StringBuilder();
+        jn6Var.g = c;
+        jn6Var.h = i;
+        jn6Var.i = i2;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ae4 ae4Var = this.b;
-                be4 be4Var = this.c;
-                ArrayList arrayList = ae4Var.m;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    ae4Var.m = arrayList;
-                }
-                if (be4Var != null && !arrayList.contains(be4Var)) {
-                    ae4Var.m.add(be4Var);
-                }
-                if (!ae4Var.m.isEmpty()) {
-                    Utilities.d.a(ae4Var.f1);
-                }
-                if (be4Var != null && ae4Var.Y != 1 && ae4Var.Y != 0) {
-                    be4Var.a();
-                    return;
-                }
-                return;
-            default:
-                ae4 ae4Var2 = this.b;
-                be4 be4Var2 = this.c;
-                if (ae4Var2.m != null) {
-                    ve4.d("FileLoadOperation " + ae4Var2.r + " removing stream listener " + be4Var2);
-                    ae4Var2.m.remove(be4Var2);
-                    return;
-                }
-                return;
+    public final void a(CharSequence charSequence) {
+        if (this.b == null) {
+            this.b = charSequence.toString();
+            return;
         }
+        StringBuilder sb = this.c;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override
+    public final void d() {
+        String a = w64.a(this.b.trim());
+        qd4 qd4Var = this.a;
+        qd4Var.j = a;
+        qd4Var.k = this.c.toString();
+    }
+
+    @Override
+    public final fl0 e() {
+        return this.a;
+    }
+
+    @Override
+    public final hm2 h(pr3 pr3Var) {
+        int i = pr3Var.e;
+        int i2 = pr3Var.b;
+        String str = pr3Var.a;
+        int i3 = pr3Var.g;
+        qd4 qd4Var = this.a;
+        if (i3 < 4) {
+            char c = qd4Var.g;
+            int i4 = qd4Var.h;
+            int b = v3f.b(c, str, i, str.length()) - i;
+            if (b >= i4 && v3f.c(i + b, str.length(), str) == str.length()) {
+                return new hm2(-1, -1, true);
+            }
+        }
+        int length = str.length();
+        for (int i5 = qd4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
+            i2++;
+        }
+        return hm2.a(i2);
     }
 }

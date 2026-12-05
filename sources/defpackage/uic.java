@@ -1,24 +1,15 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
+import android.graphics.RectF;
 public final class uic {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static uic c;
-    public final khe a;
+    public final asb a;
+    public asb b;
+    public final boolean c;
+    public final RectF d = new RectF();
 
-    public uic(khe kheVar) {
-        this.a = kheVar;
-    }
-
-    public final boolean a(gb0 gb0Var) {
-        if (!TextUtils.isEmpty(gb0Var.c)) {
-            this.a.getClass();
-            if (gb0Var.f + gb0Var.e < (System.currentTimeMillis() / 1000) + 3600) {
-                return true;
-            }
-            return false;
-        }
-        return true;
+    public uic(CharSequence charSequence, String str, boolean z) {
+        this.a = new asb(str, 12.0f, null);
+        this.b = new asb(charSequence, 12.0f, pl.o());
+        this.c = z;
     }
 }

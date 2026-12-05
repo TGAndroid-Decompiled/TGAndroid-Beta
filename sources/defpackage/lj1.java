@@ -1,147 +1,146 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class lj1 implements ov4 {
-    public final kz2 a;
-    public final int b;
-    public final w11 c;
-    public final byte d;
-    public final Object e;
-
-    public lj1(Object obj, kz2 kz2Var, int i, w11 w11Var, byte b) {
-        this.d = b;
-        this.a = kz2Var;
-        this.b = i;
-        this.c = w11Var;
-        this.e = obj;
-    }
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+public final class lj1 extends cg0 {
+    public ns5 i;
+    public ns5 j;
 
     @Override
-    public final gp4 D(int i, w11 w11Var) {
-        w11 w11Var2;
-        kz2 kz2Var = this.a;
-        kz2Var.getClass();
-        w11 w11Var3 = w11.a;
-        w11 w11Var4 = this.c;
-        int i2 = this.b;
-        if (w11Var != w11Var3) {
-            w11Var2 = w11Var;
-        } else {
-            if (i2 != -3) {
-                if (i != -3) {
-                    if (i2 != -2) {
-                        if (i != -2) {
-                            i += i2;
-                            if (i < 0) {
-                                i = Integer.MAX_VALUE;
+    public final void d(ByteBuffer byteBuffer) {
+        int i;
+        boolean z;
+        int i2;
+        int i3;
+        ns5 ns5Var = this.j;
+        ns5Var.getClass();
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
+        while (position < limit) {
+            for (int i4 = 0; i4 < ns5Var.b; i4++) {
+                int u = (wjc.u(this.b.c) * ns5Var.b(i4)) + position;
+                int i5 = this.b.c;
+                if (i5 != 2) {
+                    if (i5 != 3) {
+                        if (i5 != 4) {
+                            if (i5 != 21) {
+                                if (i5 != 22) {
+                                    if (i5 != 268435456) {
+                                        if (i5 != 1342177280) {
+                                            if (i5 != 1610612736) {
+                                                if (i5 != 1879048192) {
+                                                    if (i5 != 1895825408) {
+                                                        if (i5 != 1912602624) {
+                                                            b8d.g(this.b.c, "Unexpected encoding: ");
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                                l.putDouble(byteBuffer.getDouble(u));
+                                            }
+                                        }
+                                    }
+                                }
+                                l.putInt(byteBuffer.getInt(u));
                             }
+                            ByteOrder order = byteBuffer.order();
+                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+                            if (order == byteOrder) {
+                                i = u;
+                            } else {
+                                i = u + 2;
+                            }
+                            byte b = byteBuffer.get(i);
+                            byte b2 = byteBuffer.get(u + 1);
+                            if (byteBuffer.order() == byteOrder) {
+                                u += 2;
+                            }
+                            int i6 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
+                            boolean z2 = true;
+                            if (((-16777216) & i6) != 0 && (i6 & (-8388608)) != -8388608) {
+                                z = false;
+                            } else {
+                                z = true;
+                            }
+                            q4f.h(z, "Value out of range of 24-bit integer: %s", Integer.toHexString(i6));
+                            if (l.remaining() < 3) {
+                                z2 = false;
+                            }
+                            q4f.f(z2);
+                            if (l.order() == byteOrder) {
+                                i2 = (i6 & 16711680) >> 16;
+                            } else {
+                                i2 = i6 & 255;
+                            }
+                            byte b3 = (byte) i2;
+                            byte b4 = (byte) ((65280 & i6) >> 8);
+                            if (l.order() == byteOrder) {
+                                i3 = i6 & 255;
+                            } else {
+                                i3 = (i6 & 16711680) >> 16;
+                            }
+                            l.put(b3).put(b4).put((byte) i3);
                         }
+                        l.putFloat(byteBuffer.getFloat(u));
+                    } else {
+                        l.put(byteBuffer.get(u));
                     }
                 }
-                i = i2;
+                l.putShort(byteBuffer.getShort(u));
             }
-            w11Var2 = w11Var4;
+            position += this.b.d;
         }
-        if (kz2Var.equals(kz2Var) && i == i2 && w11Var2 == w11Var4) {
-            return this;
-        }
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return new lj1((aa3) obj, kz2Var, i, w11Var2, (byte) 0);
-            default:
-                return new lj1((gp4) obj, kz2Var, i, w11Var2, (byte) 1);
-        }
-    }
-
-    public final Object a(hp4 hp4Var, xy2 xy2Var) {
-        Object b = hle.b(new jj1(hp4Var, this, null, (byte) 0), xy2Var);
-        if (b == tz2.a) {
-            return b;
-        }
-        return gfc.a;
-    }
-
-    public final String b() {
-        ArrayList arrayList = new ArrayList(4);
-        y44 y44Var = y44.a;
-        kz2 kz2Var = this.a;
-        if (kz2Var != y44Var) {
-            arrayList.add("context=" + kz2Var);
-        }
-        int i = this.b;
-        if (i != -3) {
-            arrayList.add("capacity=" + i);
-        }
-        w11 w11Var = w11.a;
-        w11 w11Var2 = this.c;
-        if (w11Var2 != w11Var) {
-            arrayList.add("onBufferOverflow=" + w11Var2);
-        }
-        return getClass().getSimpleName() + '[' + kn2.f(arrayList, ", ", null, null, null, 62) + ']';
+        byteBuffer.position(limit);
+        l.flip();
     }
 
     @Override
-    public final Object k(hp4 hp4Var, xy2 xy2Var) {
-        Object a;
-        kz2 a2;
-        switch (this.d) {
-            case 1:
-                int i = this.b;
-                tz2 tz2Var = tz2.a;
-                gfc gfcVar = gfc.a;
-                if (i == -3) {
-                    kz2 context = xy2Var.getContext();
-                    Boolean bool = Boolean.FALSE;
-                    oo2 oo2Var = new oo2((byte) 2);
-                    kz2 kz2Var = this.a;
-                    if (!((Boolean) kz2Var.fold(bool, oo2Var)).booleanValue()) {
-                        a2 = context.plus(kz2Var);
-                    } else {
-                        a2 = oke.a(context, kz2Var, false);
-                    }
-                    if (qv5.a(a2, context)) {
-                        a = ((gp4) this.e).k(hp4Var, xy2Var);
-                        if (a != tz2Var) {
-                            a = gfcVar;
-                        }
-                        if (a != tz2Var) {
-                            return gfcVar;
-                        }
-                    } else {
-                        hl2 hl2Var = hl2.b;
-                        if (qv5.a(a2.get(hl2Var), context.get(hl2Var))) {
-                            kz2 context2 = xy2Var.getContext();
-                            if (!(hp4Var instanceof qda)) {
-                                hp4Var = new sp4(hp4Var, context2);
-                            }
-                            a = l2e.a(a2, hp4Var, wod.b(a2), new kj1(this, null, (byte) 1), xy2Var);
-                            if (a != tz2Var) {
-                                return gfcVar;
-                            }
-                        }
-                    }
-                    return a;
-                }
-                a = a(hp4Var, xy2Var);
-                if (a != tz2Var) {
-                    return gfcVar;
-                }
-                return a;
-            default:
-                return a(hp4Var, xy2Var);
+    public final j30 h(j30 j30Var) {
+        boolean z;
+        boolean z2;
+        int i = j30Var.c;
+        ns5 ns5Var = this.i;
+        if (ns5Var == null) {
+            return j30.e;
         }
+        int i2 = j30Var.b;
+        if (wjc.N(i)) {
+            int i3 = ns5Var.b;
+            if (i2 != i3) {
+                z = true;
+            } else {
+                z = false;
+            }
+            for (int i4 = 0; i4 < i3; i4++) {
+                int b = ns5Var.b(i4);
+                if (b < i2) {
+                    if (b != i4) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    z |= z2;
+                } else {
+                    throw new m30("Channel map (" + ns5Var + ") trying to access non-existent input channel.", j30Var);
+                }
+            }
+            if (z) {
+                return new j30(j30Var.a, i3, i);
+            }
+            return j30.e;
+        }
+        throw new m30(j30Var);
     }
 
-    public final String toString() {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return "block[" + ((aa3) obj) + "] -> " + b();
-            default:
-                return ((gp4) obj) + " -> " + b();
-        }
+    @Override
+    public final void i() {
+        this.j = this.i;
+    }
+
+    @Override
+    public final void k() {
+        this.j = null;
+        this.i = null;
     }
 }

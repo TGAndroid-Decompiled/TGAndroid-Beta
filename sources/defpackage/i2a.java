@@ -1,23 +1,14 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class i2a extends x1 {
-    public static final Parcelable.Creator<i2a> CREATOR = new w1((byte) 2);
-    public boolean c;
+import java.util.ArrayList;
+public interface i2a {
+    boolean D1(int i);
 
-    public i2a(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
-    }
+    lm6 E0();
 
-    public final String toString() {
-        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
-    }
+    void Y1(ArrayList arrayList);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeValue(Boolean.valueOf(this.c));
-    }
+    lm6 c1();
+
+    void o(int i);
 }

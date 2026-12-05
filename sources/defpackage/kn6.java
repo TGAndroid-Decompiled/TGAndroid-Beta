@@ -1,36 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-public final class kn6 extends bf0 {
-    public final stb H;
-    public final mn6 I;
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+public abstract class kn6 {
+    public static final oi5 a;
 
-    public kn6(mn6 mn6Var, Context context, stb stbVar) {
-        super(context);
-        this.I = mn6Var;
-        this.H = stbVar;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int M;
-        mn6 mn6Var = this.I;
-        lcb lcbVar = mn6Var.O;
-        if (mn6Var.r != null) {
-            float M2 = pl.M(1.0f);
-            lcbVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
-            lcbVar.a = false;
-            lcbVar.b = false;
-            lcbVar.v = true;
-            lcbVar.o = false;
-            lcbVar.J = this.H;
-            TL_stories.StoryItem storyItem = mn6Var.r;
-            lcbVar.d = storyItem;
-            ocb.h(storyItem.dialogId, canvas, this.a, lcbVar);
-            return;
+    static {
+        Object obj;
+        int i = lob.a;
+        try {
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-        super.onDraw(canvas);
+        try {
+            Iterator it = Arrays.asList(new Object()).iterator();
+            it.getClass();
+            Iterator it2 = efa.a(new hv2(new ffa(it, (byte) 1))).iterator();
+            if (!it2.hasNext()) {
+                obj = null;
+            } else {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((lk) next).getClass();
+                    do {
+                        ((lk) it2.next()).getClass();
+                    } while (it2.hasNext());
+                    obj = next;
+                } else {
+                    obj = next;
+                }
+            }
+            if (((lk) obj) != null) {
+                Looper mainLooper = Looper.getMainLooper();
+                if (mainLooper != null) {
+                    a = new oi5(pi5.a(mainLooper), false);
+                    return;
+                } else {
+                    xob.c("The main looper is not available");
+                    return;
+                }
+            }
+            xob.c("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
+        }
     }
 }

@@ -1,8 +1,12 @@
 package defpackage;
-public final class vnc {
-    public final po4 a;
+public interface vnc {
+    public static final yrf C = new yrf((byte) 28);
 
-    public vnc(po4 po4Var) {
-        this.a = po4Var;
-    }
+    void B();
+
+    void C();
+
+    void b(ync yncVar);
+
+    void onFirstFrameRendered();
 }

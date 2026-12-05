@@ -1,32 +1,33 @@
 package defpackage;
+public final class y72 extends ij8 {
+    public boolean a;
+    public final int b;
+    public final o82 c;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class y72 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final p82 b;
-
-    public y72(p82 p82Var, byte b) {
-        this.a = b;
-        this.b = p82Var;
+    public y72(o82 o82Var, int i) {
+        this.c = o82Var;
+        this.b = i;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p82 p82Var = this.b;
-        switch (b) {
-            case 0:
-                p82Var.Q.setTranslationY(0.0f);
-                return;
-            case 1:
-                p82Var.Q.setTranslationY(0.0f);
-                return;
-            default:
-                p82Var.r1 = false;
-                p82Var.Q.setTranslationY(0.0f);
-                p82Var.o0();
-                return;
+    public final void C() {
+        if (this.a) {
+            this.c.r0(this.b);
         }
+    }
+
+    @Override
+    public final void I() {
+        this.c.v0(this.b, null);
+    }
+
+    @Override
+    public final void W() {
+        this.a = true;
+    }
+
+    @Override
+    public final boolean y() {
+        return false;
     }
 }

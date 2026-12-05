@@ -1,34 +1,50 @@
 package defpackage;
 
+import android.os.Bundle;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class k46 implements qic {
-    public final byte a;
-    public final caa b;
+public final class k46 implements Runnable {
+    public final byte a = 1;
+    public final LaunchActivity b;
+    public final byte[] c;
+    public final int d;
+    public final Integer e;
+    public final String f;
+    public final int h;
+    public final long n;
+    public final Object r;
+    public final Object s;
+    public final Object w;
 
-    public k46(caa caaVar, byte b) {
-        this.a = b;
-        this.b = caaVar;
+    public k46(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, iu iuVar, e eVar) {
+        this.b = launchActivity;
+        this.r = bundle;
+        this.c = bArr;
+        this.d = i;
+        this.e = num;
+        this.f = str;
+        this.h = i2;
+        this.n = j;
+        this.s = iuVar;
+        this.w = eVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        caa caaVar = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                String str2 = LaunchActivity.C1;
-                if (caaVar != null && "paid".equals(str)) {
-                    caaVar.run();
-                    return;
-                }
-                return;
-            default:
-                if (caaVar != null && "paid".equals(str)) {
-                    caaVar.run();
-                    return;
-                }
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.k46.run():void");
+    }
+
+    public k46(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
+        this.b = launchActivity;
+        this.r = tLObject;
+        this.e = num;
+        this.s = num2;
+        this.c = bArr;
+        this.n = j;
+        this.w = runnable;
+        this.f = str;
+        this.d = i;
+        this.h = i2;
     }
 }

@@ -1,17 +1,12 @@
 package defpackage;
-public final class fne implements xv7 {
-    public static final fne a = new Object();
 
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)));
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+public final class fne {
+    public static final fne c = new fne();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final p35 a = new p35((byte) 2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final defpackage.xne a(java.lang.Class r39) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fne.a(java.lang.Class):xne");
     }
 }

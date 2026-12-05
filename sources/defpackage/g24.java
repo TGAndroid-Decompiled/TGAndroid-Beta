@@ -26,7 +26,7 @@ public final class g24 extends FrameLayout {
         if (M != 0.0f) {
             canvas.clipRect(0.0f, M, getMeasuredWidth(), getMeasuredHeight());
         }
-        int x = s44Var.x(wtb.zf);
+        int x = s44Var.x(lvb.zf);
         Paint paint = this.a;
         paint.setColor(x);
         canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), f24Var.getExpandedOffset() + pl.M(36.0f), paint);

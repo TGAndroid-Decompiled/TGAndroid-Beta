@@ -1,48 +1,38 @@
 package defpackage;
+public final class yx4 implements q87 {
+    public static final yx4 b = new yx4((byte) 0);
+    public final byte a;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class yx4 extends sp5 {
-    public final String b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-
-    public yx4(String str, byte[] bArr, String str2, String str3) {
-        super("GEOB");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
-        this.e = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && yx4.class == obj.getClass()) {
-                yx4 yx4Var = (yx4) obj;
-                if (Objects.equals(this.b, yx4Var.b) && this.c.equals(yx4Var.c) && this.d.equals(yx4Var.d) && Arrays.equals(this.e, yx4Var.e)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i;
-        String str = this.b;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
-        }
-        return Arrays.hashCode(this.e) + zt2.i(zt2.i((527 + i) * 31, 31, this.c), 31, this.d);
+    public yx4(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", filename=" + this.c + ", description=" + this.d;
+    public final o99 a(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (by4.class.isAssignableFrom(cls)) {
+                    try {
+                        return (o99) by4.d(cls.asSubclass(by4.class)).c(3);
+                    } catch (Exception e) {
+                        ucc.g("Unable to get message info for ".concat(cls.getName()), e);
+                        return null;
+                    }
+                }
+                zf6.i("Unsupported message type: ".concat(cls.getName()));
+                return null;
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
+    }
+
+    @Override
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return by4.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 }

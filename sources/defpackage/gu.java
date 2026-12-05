@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.o;
-public final class gu extends l0e {
+public final class gu extends b2e {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class gu extends l0e {
     public final void a() {
         switch (this.a) {
             case 3:
-                ((zja) this.b).P1 = true;
+                ((fla) this.b).P1 = true;
                 return;
             default:
                 return;
@@ -29,17 +29,17 @@ public final class gu extends l0e {
         switch (b) {
             case 0:
                 o oVar = (o) obj;
-                zrb zrbVar = oVar.R0;
-                if (zrbVar == null || !zrbVar.w()) {
+                mtb mtbVar = oVar.R0;
+                if (mtbVar == null || !mtbVar.w()) {
                     return true;
                 }
                 oVar.R0.e(false);
                 return false;
             case 1:
-                z = ((p85) obj).m;
+                z = ((x85) obj).m;
                 break;
             case 2:
-                z = ((g95) obj).d;
+                z = ((o95) obj).d;
                 break;
             default:
                 return super.b();

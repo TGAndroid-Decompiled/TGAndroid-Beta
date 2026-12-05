@@ -1,3 +1,6 @@
 package defpackage;
-public final class vff extends bqf {
+
+import android.database.Cursor;
+public final class vff {
+    public Cursor a;
 }

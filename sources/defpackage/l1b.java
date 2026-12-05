@@ -1,71 +1,171 @@
 package defpackage;
-public final class l1b implements qic {
-    public final byte a = 1;
-    public final c3b b;
-    public final int c;
-    public final qic d;
-    public final boolean[] e;
-    public final qic f;
 
-    public l1b(c3b c3bVar, int i, qic qicVar, boolean[] zArr, qic qicVar2) {
-        this.b = c3bVar;
-        this.c = i;
-        this.d = qicVar;
-        this.e = zArr;
-        this.f = qicVar2;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class l1b {
+    public final Runnable a;
+    public k1b b;
+    public k1b c;
+    public k1b d;
+    public int e;
+    public float f;
+    public final ArrayList g;
+    public final k1b h;
+    public final k1b i;
+    public final float j;
+    public final byte k;
+    public int l;
+    public final um m;
+    public int n = -1;
+
+    public l1b(Runnable runnable, ArrayList arrayList, k1b k1bVar, k1b k1bVar2, float f, int i) {
+        this.f = 0.0f;
+        this.a = runnable;
+        this.g = arrayList;
+        this.h = k1bVar;
+        this.i = k1bVar2;
+        this.j = f;
+        this.k = i;
+        um umVar = new um(runnable, 300L, j63.h);
+        this.m = umVar;
+        umVar.a(true);
+        this.f = -0.5f;
+        this.e = 1;
+        this.l = i;
+        this.b = k1bVar;
+        this.c = d(false);
+        this.d = d(false);
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = "failed";
-        qic qicVar = this.f;
-        boolean[] zArr = this.e;
-        qic qicVar2 = this.d;
-        int i = this.c;
-        c3b c3bVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                if (i > 0) {
-                    c3bVar.P();
-                }
-                if (qicVar2 != null) {
-                    if (bool.booleanValue()) {
-                        str = "paid";
-                    }
-                    qicVar2.a(str);
-                }
-                if (qicVar != null) {
-                    qicVar.a(Boolean.TRUE);
-                    return;
-                }
-                return;
-            default:
-                if (i > 0) {
-                    c3bVar.P();
-                }
-                if (qicVar2 != null) {
-                    qicVar2.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (qicVar != null) {
-                    if (bool.booleanValue()) {
-                        str = "paid";
-                    }
-                    qicVar.a(str);
-                    return;
-                }
-                return;
+    public final void a() {
+        this.h.a();
+        this.i.a();
+    }
+
+    public final boolean b(float f) {
+        if (this.c == this.i && this.f + f >= this.e + 0.5f) {
+            return true;
         }
+        return false;
     }
 
-    public l1b(c3b c3bVar, boolean[] zArr, int i, qic qicVar, qic qicVar2) {
-        this.b = c3bVar;
-        this.e = zArr;
-        this.c = i;
-        this.d = qicVar;
-        this.f = qicVar2;
+    public final boolean c() {
+        if (this.c == this.i && this.f >= this.e + 0.5f) {
+            return true;
+        }
+        return false;
+    }
+
+    public final k1b d(boolean z) {
+        ArrayList arrayList;
+        Object obj;
+        if (z) {
+            k1b k1bVar = this.i;
+            if (k1bVar.b()) {
+                int i = this.l;
+                if (i <= 0) {
+                    return k1bVar;
+                }
+                this.l = i - 1;
+            }
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int i2 = 0;
+        while (true) {
+            arrayList = this.g;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            if (i2 != this.n && ((k1b) arrayList.get(i2)).b()) {
+                arrayList2.add(Integer.valueOf(i2));
+            }
+            i2++;
+        }
+        if (arrayList2.isEmpty()) {
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                if (((k1b) arrayList.get(i3)).b()) {
+                    arrayList2.add(Integer.valueOf(i3));
+                }
+            }
+            if (arrayList2.isEmpty()) {
+                return this.h;
+            }
+        }
+        Typeface typeface = pl.a;
+        if (arrayList2.isEmpty()) {
+            obj = null;
+        } else {
+            obj = arrayList2.get(Math.abs(((int) Utilities.c.nextLong()) % arrayList2.size()));
+        }
+        int intValue = ((Integer) obj).intValue();
+        this.n = intValue;
+        return (k1b) arrayList.get(intValue);
+    }
+
+    public final void e() {
+        this.b = this.c;
+        this.c = this.i;
+        this.d = null;
+        int i = this.e + 1;
+        this.e = i;
+        this.f = i + 0.5f;
+    }
+
+    public final float f(boolean z, float f) {
+        int i;
+        long j;
+        boolean z2;
+        float f2;
+        k1b k1bVar;
+        k1b d;
+        int i2 = this.l;
+        byte b = this.k;
+        if (i2 >= b) {
+            j = 450;
+        } else {
+            if (b == 3) {
+                i = 4500;
+            } else {
+                i = 2500;
+            }
+            j = i;
+        }
+        um umVar = this.m;
+        umVar.g = j;
+        if (i2 >= b) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        float d2 = umVar.d(z2);
+        if (b == 3) {
+            f2 = 0.75f;
+        } else {
+            f2 = 2.0f;
+        }
+        float T1 = (f * pl.T1(f2, 7.5f, d2) * this.j) + this.f;
+        this.f = T1;
+        int i3 = (T1 > 0.0f ? 1 : (T1 == 0.0f ? 0 : -1));
+        k1b k1bVar2 = this.i;
+        if (i3 >= 0) {
+            double d3 = T1;
+            if (Math.floor(d3) + 1.0d > this.e && (k1bVar = this.c) != k1bVar2) {
+                this.b = k1bVar;
+                k1b k1bVar3 = this.d;
+                this.c = k1bVar3;
+                if (k1bVar3 == k1bVar2) {
+                    d = null;
+                } else {
+                    d = d(z);
+                }
+                this.d = d;
+                this.e = ((int) Math.floor(d3)) + 1;
+            }
+        }
+        if (this.c == k1bVar2) {
+            return Math.min(T1, this.e + 0.5f);
+        }
+        return T1;
     }
 }

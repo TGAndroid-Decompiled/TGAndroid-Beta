@@ -1,33 +1,50 @@
 package defpackage;
-public enum o0c extends q2c {
-    public o0c() {
-        super("ScriptDataEscaped", 21);
+
+import java.nio.ByteBuffer;
+public final class o0c extends cg0 {
+    public final byte i;
+
+    public o0c(byte b) {
+        this.i = b;
+    }
+
+    public static void m(int i, ByteBuffer byteBuffer) {
+        int floatToIntBits;
+        float f = (float) (i * 4.656612875245797E-10d);
+        if (Float.isNaN(f)) {
+            floatToIntBits = 0;
+        } else {
+            floatToIntBits = Float.floatToIntBits(f);
+        }
+        byteBuffer.putInt(floatToIntBits);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (kl1Var.j()) {
-            a0cVar.l(this);
-            a0cVar.c = q2c.a;
-            return;
-        }
-        char i = kl1Var.i();
-        if (i != 0) {
-            if (i != '-') {
-                if (i != '<') {
-                    a0cVar.h(kl1Var.g('-', '<', 0));
-                    return;
-                } else {
-                    a0cVar.a(q2c.O);
-                    return;
+    public final void d(java.nio.ByteBuffer r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o0c.d(java.nio.ByteBuffer):void");
+    }
+
+    @Override
+    public final j30 h(j30 j30Var) {
+        switch (this.i) {
+            case 0:
+                int i = j30Var.c;
+                if (wjc.N(i)) {
+                    if (i != 4) {
+                        return new j30(j30Var.a, j30Var.b, 4);
+                    }
+                    return j30.e;
                 }
-            }
-            a0cVar.f('-');
-            a0cVar.a(q2c.M);
-            return;
+                throw new m30(j30Var);
+            default:
+                int i2 = j30Var.c;
+                if (wjc.N(i2)) {
+                    if (i2 != 2) {
+                        return new j30(j30Var.a, j30Var.b, 2);
+                    }
+                    return j30.e;
+                }
+                throw new m30(j30Var);
         }
-        a0cVar.m(this);
-        kl1Var.a();
-        a0cVar.f((char) 65533);
     }
 }

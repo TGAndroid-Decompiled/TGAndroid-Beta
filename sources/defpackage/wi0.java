@@ -21,7 +21,7 @@ public final class wi0 implements Runnable {
                     bj0Var.o(Collections.singletonList(bj0.k), new xi0(bj0Var, (byte) 0));
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             default:

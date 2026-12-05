@@ -1,37 +1,37 @@
 package defpackage;
 
-import android.net.Uri;
-import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
-public final class ke6 {
-    public static final AtomicLong h = new AtomicLong();
-    public final long a;
-    public final n93 b;
-    public final Uri c;
-    public final Map d;
-    public final long e;
-    public final long f;
-    public final long g;
+import android.provider.Settings;
+import org.telegram.ui.LaunchActivity;
+public final class ke6 implements Runnable {
+    public final byte a;
+    public final me6 b;
 
-    public ke6(je6 je6Var) {
-        this.a = je6Var.a;
-        this.b = je6Var.b;
-        this.c = je6Var.d;
-        this.d = je6Var.e;
-        this.e = je6Var.c;
-        this.f = je6Var.f;
-        this.g = je6Var.g;
+    public ke6(me6 me6Var, byte b) {
+        this.a = b;
+        this.b = me6Var;
     }
 
-    public final je6 a() {
-        ?? obj = new Object();
-        obj.a = this.a;
-        obj.b = this.b;
-        obj.d = this.c;
-        obj.e = this.d;
-        obj.c = this.e;
-        obj.f = this.f;
-        obj.g = this.g;
-        return obj;
+    @Override
+    public final void run() {
+        zk8 zk8Var;
+        LaunchActivity launchActivity;
+        byte b = this.a;
+        me6 me6Var = this.b;
+        switch (b) {
+            case 0:
+                zk8 zk8Var2 = me6Var.a;
+                if (zk8Var2 != null) {
+                    zk8Var2.e();
+                    return;
+                }
+                return;
+            default:
+                ujb ujbVar = me6Var.c;
+                if (ujbVar != null && me6Var.L() && (zk8Var = me6Var.a) != null && zk8Var.c == 0 && (launchActivity = LaunchActivity.H1) != null && Settings.canDrawOverlays(launchActivity)) {
+                    ujbVar.S();
+                    return;
+                }
+                return;
+        }
     }
 }

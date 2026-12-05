@@ -1,190 +1,409 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class wsc extends View {
-    public boolean E;
-    public boolean F;
-    public int G;
-    public boolean H;
-    public final mpc I;
-    public final Paint J;
-    public final Rect K;
-    public final boolean L;
-    public final juc[] a;
-    public final juc[] b;
-    public ValueAnimator c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public int y;
+import android.view.WindowManager;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+public final class wsc implements wk8 {
+    public static wsc h;
+    public zk8 a;
+    public ra1 b;
+    public long c;
+    public boolean d;
+    public final wqa e = new wqa(this, (byte) 16);
+    public boolean f;
 
-    public wsc(Activity activity, TLRPC.User user, mpc mpcVar) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.J = paint;
-        this.K = new Rect();
-        boolean e = hc6.e(512);
-        this.L = e;
-        this.I = mpcVar;
-        if (!e) {
+    public static void c() {
+        boolean z;
+        ?? r5;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        boolean z2 = true;
+        if (esc.m1 == null && vsc.d() == null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        vsc vscVar = null;
+        if (sharedInstance != null && z) {
+            wsc wscVar = h;
+            if (wscVar == null) {
+                wscVar = new wsc();
+                h = wscVar;
+            }
+            zk8 zk8Var = wscVar.a;
+            if (zk8Var == null || !zk8Var.f()) {
+                wscVar.a = ee3.b().h(wscVar);
+            }
+            zk8 zk8Var2 = wscVar.a;
+            if (zk8Var2.c == 2) {
+                zk8Var2.e();
+                return;
+            }
+            if (esc.m1 == null) {
+                vscVar = vsc.d();
+            }
+            zk8 zk8Var3 = wscVar.a;
+            if (vscVar != null) {
+                r5 = 1;
+            } else {
+                r5 = 0;
+            }
+            if (vscVar == null || !vscVar.e) {
+                z2 = false;
+            }
+            byte b = zk8Var3.c;
+            if (b != 3) {
+                zk8Var3.g = r5;
+                zk8Var3.h = z2;
+                if (b == 2) {
+                    zk8Var3.d = r5;
+                } else {
+                    zk8Var3.c = r5;
+                }
+                zk8Var3.b.d();
+            }
+            wscVar.a.e();
             return;
         }
-        this.a = new juc[]{new juc(user, this, pl.M(32.0f)), new juc(user, this, pl.M(28.0f)), new juc(user, this, pl.M(35.0f)), new juc(user, this, pl.M(28.0f)), new juc(user, this, pl.M(26.0f))};
-        this.b = new juc[]{new juc(user, this, pl.M(32.0f)), new juc(user, this, pl.M(28.0f)), new juc(user, this, pl.M(35.0f)), new juc(user, this, pl.M(28.0f)), new juc(user, this, pl.M(26.0f))};
-        mpcVar.a(this);
-        setLayerType(2, null);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        juc[] jucVarArr;
-        juc[] jucVarArr2;
-        super.onAttachedToWindow();
-        if (this.L) {
-            for (juc jucVar : this.a) {
-                cm cmVar = jucVar.a;
-                if (cmVar != null) {
-                    cmVar.a();
-                    ValueAnimator valueAnimator = jucVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.start();
-                    }
-                }
-            }
-            for (juc jucVar2 : this.b) {
-                cm cmVar2 = jucVar2.a;
-                if (cmVar2 != null) {
-                    cmVar2.a();
-                    ValueAnimator valueAnimator2 = jucVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.start();
-                    }
-                }
+        wsc wscVar2 = h;
+        if (wscVar2 != null) {
+            h = null;
+            zk8 zk8Var4 = wscVar2.a;
+            if (zk8Var4 != null) {
+                wscVar2.a = null;
+                zk8Var4.h();
             }
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        juc[] jucVarArr;
-        juc[] jucVarArr2;
-        super.onDetachedFromWindow();
-        if (this.L) {
-            for (juc jucVar : this.a) {
-                cm cmVar = jucVar.a;
-                if (cmVar != null) {
-                    ValueAnimator valueAnimator = jucVar.b;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        jucVar.b = null;
-                    }
-                    cmVar.b();
-                }
-            }
-            for (juc jucVar2 : this.b) {
-                cm cmVar2 = jucVar2.a;
-                if (cmVar2 != null) {
-                    ValueAnimator valueAnimator2 = jucVar2.b;
-                    if (valueAnimator2 != null) {
-                        valueAnimator2.cancel();
-                        jucVar2.b = null;
-                    }
-                    cmVar2.b();
-                }
-            }
-            ValueAnimator valueAnimator3 = this.c;
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
+    public final boolean A(boolean z, float f, v5a v5aVar) {
+        return false;
+    }
+
+    @Override
+    public final boolean B() {
+        return false;
+    }
+
+    @Override
+    public final boolean B0() {
+        return true;
+    }
+
+    @Override
+    public final void D0(int i) {
+        la1.b(i, false);
+        pl.f3(new wua((byte) 14), 300L);
+    }
+
+    @Override
+    public final void E(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override
+    public final View F(LaunchActivity launchActivity) {
+        return new ra1(launchActivity);
+    }
+
+    @Override
+    public final void G(View view) {
+        pl.r(this.e);
+        if (this.b == view) {
+            this.b = null;
+        }
+        ra1 ra1Var = (ra1) view;
+        ra1Var.f.b();
+        ra1Var.a.d.e();
+    }
+
+    @Override
+    public final void J(View view) {
+        ra1 ra1Var;
+        esc escVar = esc.m1;
+        if (escVar != null && (ra1Var = this.b) == view && !this.f) {
+            this.f = true;
+            ra1Var.getClass();
+            ra1Var.r = SystemClock.elapsedRealtime();
+            ra1Var.b();
+            escVar.k1 = this.b.a;
+            escVar.l1 = true;
+            escVar.y();
+            try {
+                ((WindowManager) escVar.b.getSystemService("window")).removeView(escVar.u0);
+            } catch (Exception e) {
+                ef4.g(e, true);
             }
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (!this.L || this.H) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        Rect rect = this.K;
-        rect.set(0, 0, width, height);
-        float x = getX();
-        float y = getY();
-        mpc mpcVar = this.I;
-        mpcVar.d(x, y);
-        int measuredWidth = getMeasuredWidth() / 2;
-        juc[] jucVarArr = this.a;
-        jucVarArr[0].b((measuredWidth - pl.M(120.0f)) - this.d, pl.M(120.0f) - this.r);
-        jucVarArr[1].b((measuredWidth - pl.M(180.0f)) - this.e, pl.M(150.0f) - this.s);
-        jucVarArr[2].b((measuredWidth - pl.M(150.0f)) - this.f, pl.M(185.0f) - this.w);
-        jucVarArr[3].b((measuredWidth - pl.M(176.0f)) - this.h, pl.M(240.0f) - this.x);
-        jucVarArr[4].b((measuredWidth - pl.M(130.0f)) - this.n, pl.M(265.0f) - this.y);
-        for (juc jucVar : jucVarArr) {
-            jucVar.a(canvas);
-        }
-        juc[] jucVarArr2 = this.b;
-        jucVarArr2[0].b(pl.M(50.0f) + measuredWidth + this.d, pl.M(120.0f) - this.r);
-        jucVarArr2[1].b(pl.M(110.0f) + measuredWidth + this.e, pl.M(150.0f) - this.s);
-        jucVarArr2[2].b(pl.M(80.0f) + measuredWidth + this.f, pl.M(185.0f) - this.w);
-        jucVarArr2[3].b(pl.M(106.0f) + measuredWidth + this.h, pl.M(240.0f) - this.x);
-        jucVarArr2[4].b(pl.M(60.0f) + measuredWidth + this.n, pl.M(265.0f) - this.y);
-        for (juc jucVar2 : jucVarArr2) {
-            jucVar2.a(canvas);
-        }
-        int alpha = mpcVar.b().getAlpha();
-        Paint paint = this.J;
-        paint.setAlpha(255);
-        canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint, 31);
-        mpcVar.b().setAlpha(255);
-        canvas.drawRect(rect, mpcVar.b());
-        mpcVar.b().setAlpha(alpha);
-        if (mpcVar.e) {
-            int alpha2 = ((Paint) mpcVar.d.a).getAlpha();
-            ((Paint) mpcVar.d.a).setAlpha(255);
-            canvas.drawRect(rect, (Paint) mpcVar.d.a);
-            ((Paint) mpcVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
+    public final View K() {
+        return null;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        juc[] jucVarArr;
-        juc[] jucVarArr2;
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.L) {
-            for (juc jucVar : this.a) {
-                int measuredWidth = getMeasuredWidth();
-                getMeasuredHeight();
-                jucVar.o = measuredWidth;
-                jucVar.k.invalidate();
+    public final boolean L() {
+        esc escVar = esc.m1;
+        if (escVar != null && escVar.d0.isAttachedToWindow()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int N() {
+        return 0;
+    }
+
+    @Override
+    public final int Q() {
+        int i;
+        if (!ra1.a(VoIPService.getSharedInstance())) {
+            return 1;
+        }
+        ytc a = a();
+        if (a != null && (i = a.e) > 0) {
+            return i;
+        }
+        return 9;
+    }
+
+    @Override
+    public final boolean T() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && !sharedInstance.isHangingUp() && sharedInstance.getCallState() != 11 && sharedInstance.getCallState() != 10) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean U() {
+        return false;
+    }
+
+    @Override
+    public final qm8 Y() {
+        return null;
+    }
+
+    public final ytc a() {
+        ztc ztcVar;
+        ra1 ra1Var = this.b;
+        if (ra1Var != null) {
+            ytc ytcVar = ra1Var.a.d;
+            if (ytcVar.e > 0) {
+                return ytcVar;
             }
-            for (juc jucVar2 : this.b) {
-                int measuredWidth2 = getMeasuredWidth();
-                getMeasuredHeight();
-                jucVar2.o = measuredWidth2;
-                jucVar2.k.invalidate();
+        }
+        esc escVar = esc.m1;
+        if (escVar != null && (ztcVar = escVar.d0) != null) {
+            return ztcVar.d;
+        }
+        vsc d = vsc.d();
+        if (d != null) {
+            return d.s.d;
+        }
+        return null;
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final void c0() {
+        this.a = null;
+        if (h == this) {
+            h = null;
+        }
+        esc escVar = esc.m1;
+        if (escVar != null) {
+            escVar.G0 = true;
+            escVar.d0.d.e();
+            escVar.e0.d.e();
+            escVar.c0.e();
+            escVar.b();
+            escVar.u0.d();
+            esc.m1 = null;
+            c();
+        }
+        vsc.b();
+    }
+
+    @Override
+    public final boolean g() {
+        return true;
+    }
+
+    @Override
+    public final long getDuration() {
+        return 0L;
+    }
+
+    @Override
+    public final void j0(View view) {
+        boolean z;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && sharedInstance.getVideoState(false) != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        la1.a = z;
+        ra1 ra1Var = (ra1) view;
+        this.b = ra1Var;
+        ra1Var.b();
+        this.c = la1.c();
+        this.d = ra1.a(VoIPService.getSharedInstance());
+        wqa wqaVar = this.e;
+        pl.r(wqaVar);
+        pl.f3(wqaVar, 500L);
+        this.f = false;
+        if (esc.m1 == null && vsc.d() != null) {
+            vsc d = vsc.d();
+            ztc ztcVar = this.b.a;
+            d.getClass();
+            VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+            if (sharedInstance2 != null) {
+                sharedInstance2.setSinks(d.r.d, ztcVar.d);
+            }
+            try {
+                d.c.removeView(d.a);
+            } catch (Exception e) {
+                ef4.g(e, true);
             }
         }
     }
 
-    public void setState(boolean z) {
-        this.H = z;
-        invalidate();
+    @Override
+    public final long k() {
+        return 0L;
+    }
+
+    @Override
+    public final void l(View view) {
+        la1.a = false;
+        pl.r(this.e);
+        this.b = null;
+        esc escVar = esc.m1;
+        if (escVar != null) {
+            try {
+                if (escVar.u0.getParent() == null) {
+                    xrc xrcVar = escVar.u0;
+                    xrcVar.getClass();
+                    ((WindowManager) escVar.b.getSystemService("window")).addView(xrcVar, iuc.a());
+                }
+            } catch (Exception e) {
+                ef4.g(e, true);
+            }
+            escVar.l1 = false;
+            escVar.k1 = null;
+            escVar.y();
+            escVar.u0.invalidate();
+        } else if (vsc.d() != null) {
+            vsc d = vsc.d();
+            fxb fxbVar = d.a;
+            try {
+                if (fxbVar.getParent() == null) {
+                    d.c.addView(fxbVar, d.d);
+                }
+            } catch (Exception e2) {
+                ef4.g(e2, true);
+            }
+            VoIPService sharedInstance = VoIPService.getSharedInstance();
+            if (sharedInstance != null) {
+                sharedInstance.setSinks(d.r.d, d.s.d);
+            }
+        }
+    }
+
+    @Override
+    public final int n0() {
+        int i;
+        if (!ra1.a(VoIPService.getSharedInstance())) {
+            return 1;
+        }
+        ytc a = a();
+        if (a != null && (i = a.f) > 0) {
+            return i;
+        }
+        return 16;
+    }
+
+    @Override
+    public final float o0() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int p() {
+        return 10;
+    }
+
+    @Override
+    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override
+    public final boolean s() {
+        return false;
+    }
+
+    @Override
+    public final void s0(int i, ArrayList arrayList) {
+        la1.a(i, arrayList, false);
+    }
+
+    @Override
+    public final boolean w0() {
+        return true;
+    }
+
+    @Override
+    public final boolean z() {
+        return true;
+    }
+
+    @Override
+    public final void M(al8 al8Var) {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void R(float f) {
+    }
+
+    @Override
+    public final void b() {
+    }
+
+    @Override
+    public final void d(long j) {
+    }
+
+    @Override
+    public final void j() {
+    }
+
+    @Override
+    public final void l0() {
+    }
+
+    @Override
+    public final void u0(Canvas canvas, int i, int i2) {
     }
 }

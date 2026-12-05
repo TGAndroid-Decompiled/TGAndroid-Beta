@@ -1,21 +1,12 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-public abstract class ln2 {
-    public static List a(Object obj) {
-        List singletonList = Collections.singletonList(obj);
-        singletonList.getClass();
-        return singletonList;
-    }
-
-    public static List b(Object... objArr) {
-        if (objArr.length > 0) {
-            List asList = Arrays.asList(objArr);
-            asList.getClass();
-            return asList;
+import java.util.Collection;
+public abstract class ln2 extends kn2 {
+    public static int c(Iterable iterable, int i) {
+        iterable.getClass();
+        if (iterable instanceof Collection) {
+            return ((Collection) iterable).size();
         }
-        return b54.a;
+        return i;
     }
 }

@@ -35,7 +35,7 @@ public class SQLiteDatabase {
                 closedb(this.sqliteHandle);
             } catch (SQLiteException e) {
                 if (e21.a) {
-                    ve4.e(e.getMessage(), e);
+                    ef4.e(e.getMessage(), e);
                 }
             }
             this.isOpen = false;
@@ -82,7 +82,7 @@ public class SQLiteDatabase {
                 sb.append(query.stringValue(i));
                 sb.append(", ");
             }
-            ve4.b("EXPLAIN QUERY PLAN ".concat(sb.toString()));
+            ef4.b("EXPLAIN QUERY PLAN ".concat(sb.toString()));
         }
         query.dispose();
     }

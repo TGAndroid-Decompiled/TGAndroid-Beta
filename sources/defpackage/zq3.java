@@ -1,11 +1,11 @@
 package defpackage;
 public final class zq3 implements Runnable {
     public final boolean a;
-    public final sq5 b;
+    public final zq5 b;
 
-    public zq3(int i, sq5 sq5Var) {
+    public zq3(int i, zq5 zq5Var) {
         this.a = i;
-        this.b = sq5Var;
+        this.b = zq5Var;
     }
 
     @Override

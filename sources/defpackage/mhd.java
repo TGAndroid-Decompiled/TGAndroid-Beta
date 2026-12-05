@@ -1,19 +1,18 @@
 package defpackage;
-public final class mhd extends pid {
-    public final transient Object[] e;
 
-    public mhd(Object[] objArr) {
-        super((byte) 6);
-        this.e = objArr;
-    }
-
+import android.os.Process;
+public final class mhd extends Thread {
     @Override
-    public final java.lang.Object get(java.lang.Object r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mhd.get(java.lang.Object):java.lang.Object");
-    }
-
-    @Override
-    public final int size() {
-        return 1;
+    public final void run() {
+        Process.setThreadPriority(19);
+        synchronized (this) {
+            while (true) {
+                try {
+                    wait();
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            }
+        }
     }
 }

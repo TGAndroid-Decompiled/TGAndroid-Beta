@@ -1,20 +1,69 @@
 package defpackage;
 
+import android.content.Context;
 import android.os.Bundle;
-public final class jw1 extends cw1 {
-    public final kw1 Qd;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+public abstract class jw1 extends FrameLayout {
+    public final iw1 a;
+    public final zo5 b;
+    public View c;
+    public int d;
+    public boolean e;
 
-    public jw1(kw1 kw1Var, Bundle bundle) {
-        super(bundle);
-        this.Qd = kw1Var;
+    public jw1(Context context, zo5 zo5Var, Bundle bundle) {
+        super(context);
+        this.e = true;
+        this.b = zo5Var;
+        iw1 iw1Var = new iw1(this, bundle);
+        this.a = iw1Var;
+        iw1Var.ob = true;
+    }
+
+    public void a() {
+        int i;
+        iw1 iw1Var = this.a;
+        if (iw1Var.onFragmentCreate()) {
+            this.c = iw1Var.fragmentView;
+            iw1Var.setParentLayout(this.b);
+            View view = this.c;
+            if (view == null) {
+                this.c = iw1Var.createView(getContext());
+            } else {
+                ViewGroup viewGroup = (ViewGroup) view.getParent();
+                if (viewGroup != null) {
+                    iw1Var.onRemoveFromParent();
+                    viewGroup.removeView(this.c);
+                }
+            }
+            wr1 wr1Var = iw1Var.A0;
+            if (wr1Var != null && (i = this.d) != 0) {
+                wr1Var.setPadding(0, i, 0, 0);
+            }
+            iw1Var.Ga();
+            addView(this.c, j0f.c(-1.0f, -1));
+            if (this.e) {
+                iw1Var.onResume();
+            }
+        }
     }
 
     @Override
-    public final void ka(boolean z) {
-        this.Qd.b(z);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
     }
 
     @Override
-    public final void setNavigationBarColor(int i) {
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+    }
+
+    public void setTopPadding(int i) {
+        this.d = i;
+    }
+
+    public void b(boolean z) {
     }
 }

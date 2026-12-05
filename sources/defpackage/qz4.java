@@ -1,6 +1,6 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
 public interface qz4 {
-    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
+    void a(Canvas canvas);
 }

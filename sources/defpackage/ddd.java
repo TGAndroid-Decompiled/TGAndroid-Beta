@@ -1,34 +1,43 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class ddd {
-    public final uo a;
-    public final bb4 b;
-
-    public ddd(uo uoVar, bb4 bb4Var) {
-        this.a = uoVar;
-        this.b = bb4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ddd) {
-            ddd dddVar = (ddd) obj;
-            if (p1f.a(this.a, dddVar.a) && p1f.a(this.b, dddVar.b)) {
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class ddd extends qcd {
+    @Override
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            if (i != 3) {
+                if (i != 4) {
+                    if (i != 5) {
+                        return false;
+                    }
+                    Parcelable.Creator creator = Bundle.CREATOR;
+                    vcd.b(parcel);
+                    b((Bundle) vcd.a(parcel));
+                    return true;
+                }
+                Parcelable.Creator creator2 = Bundle.CREATOR;
+                vcd.b(parcel);
+                d((Bundle) vcd.a(parcel));
                 return true;
             }
-            return false;
+            Parcelable.Creator creator3 = Bundle.CREATOR;
+            vcd.b(parcel);
+            c((Bundle) vcd.a(parcel));
+            return true;
         }
-        return false;
+        Parcelable.Creator creator4 = Bundle.CREATOR;
+        vcd.b(parcel);
+        e((Bundle) vcd.a(parcel));
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
+    public abstract void b(Bundle bundle);
 
-    public final String toString() {
-        up4 up4Var = new up4(this);
-        up4Var.a(this.a, "key");
-        up4Var.a(this.b, "feature");
-        return up4Var.toString();
-    }
+    public abstract void c(Bundle bundle);
+
+    public abstract void d(Bundle bundle);
+
+    public abstract void e(Bundle bundle);
 }

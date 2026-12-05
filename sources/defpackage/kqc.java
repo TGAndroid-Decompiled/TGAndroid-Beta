@@ -1,19 +1,18 @@
 package defpackage;
 
-import android.content.Context;
-public final class kqc extends nt8 {
-    public final qqc W;
+import java.util.ArrayList;
+public interface kqc {
+    void K(ArrayList arrayList);
 
-    public kqc(qqc qqcVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = qqcVar;
-    }
+    void U();
 
-    @Override
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        qqc qqcVar = this.W;
-        qqcVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], qqcVar.Z.getMeasuredWidth()};
-    }
+    void a(float f);
+
+    boolean b();
+
+    void c(int i, boolean z);
+
+    void d();
+
+    boolean z(int i);
 }

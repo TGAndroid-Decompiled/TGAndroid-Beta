@@ -1,33 +1,22 @@
 package defpackage;
 
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
-public final class z56 implements OnBackInvokedCallback {
-    public final LaunchActivity a;
+import org.telegram.tgnet.TLRPC;
+public final class z56 implements df2 {
+    public final rl3 a;
+    public final int b;
 
-    public z56(LaunchActivity launchActivity) {
-        this.a = launchActivity;
+    public z56(rl3 rl3Var, int i) {
+        this.a = rl3Var;
+        this.b = i;
     }
 
-    public final void onBackInvoked() {
-        boolean Q1 = pl.Q1();
-        LaunchActivity launchActivity = this.a;
-        if (Q1) {
-            launchActivity.onBackPressed();
-        } else if (!launchActivity.d0(true)) {
-        } else {
-            ActionBarLayout actionBarLayout = launchActivity.p0;
-            if (actionBarLayout != null) {
-                if (!actionBarLayout.j1) {
-                    actionBarLayout.G();
-                    return;
-                }
-                actionBarLayout.j1 = false;
-                actionBarLayout.d(false);
-                return;
-            }
-            launchActivity.onBackPressed();
-        }
+    @Override
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        this.a.removeSelfFromStack();
+        rt7.f(this.b).k(rt7.s, new Object[0]);
+    }
+
+    @Override
+    public final void a(TLRPC.User user) {
     }
 }

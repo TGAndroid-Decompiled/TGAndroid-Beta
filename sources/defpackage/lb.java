@@ -1,65 +1,65 @@
 package defpackage;
 
 import java.util.List;
-public final class lb implements fa4 {
+public final class lb implements ea4 {
     public final int a;
-    public final d38 d;
+    public final l48 d;
     public final af1 e;
-    public ha4 f;
+    public ga4 f;
     public long g;
     public boolean j;
     public boolean k;
     public boolean l;
     public final mb b = new mb(0, null, "audio/mp4a-latm", true);
-    public final d38 c = new d38(2048);
+    public final l48 c = new l48(2048);
     public int i = -1;
     public long h = -1;
 
     public lb(int i) {
         this.a = i;
-        d38 d38Var = new d38(10);
-        this.d = d38Var;
-        byte[] bArr = d38Var.a;
+        l48 l48Var = new l48(10);
+        this.d = l48Var;
+        byte[] bArr = l48Var.a;
         this.e = new af1(bArr.length, bArr);
     }
 
     @Override
-    public final int b(defpackage.ga4 r20, defpackage.u21 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb.b(ga4, u21):int");
+    public final int b(defpackage.fa4 r20, defpackage.u21 r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lb.b(fa4, u21):int");
     }
 
     @Override
-    public final boolean c(ga4 ga4Var) {
-        cd3 cd3Var = (cd3) ga4Var;
-        int g = g(cd3Var);
+    public final boolean c(fa4 fa4Var) {
+        bd3 bd3Var = (bd3) fa4Var;
+        int g = g(bd3Var);
         int i = g;
         int i2 = 0;
         int i3 = 0;
         do {
-            d38 d38Var = this.d;
-            cd3Var.d(d38Var.a, 0, 2, false);
-            d38Var.N(0);
-            if ((d38Var.H() & 65526) == 65520) {
+            l48 l48Var = this.d;
+            bd3Var.d(l48Var.a, 0, 2, false);
+            l48Var.N(0);
+            if ((l48Var.H() & 65526) == 65520) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                cd3Var.d(d38Var.a, 0, 4, false);
+                bd3Var.d(l48Var.a, 0, 4, false);
                 af1 af1Var = this.e;
                 af1Var.l(14);
                 int f = af1Var.f(13);
                 if (f <= 6) {
                     i++;
-                    cd3Var.f = 0;
-                    cd3Var.a(i, false);
+                    bd3Var.f = 0;
+                    bd3Var.a(i, false);
                 } else {
-                    cd3Var.a(f - 6, false);
+                    bd3Var.a(f - 6, false);
                     i3 += f;
                 }
             } else {
                 i++;
-                cd3Var.f = 0;
-                cd3Var.a(i, false);
+                bd3Var.f = 0;
+                bd3Var.a(i, false);
             }
             i2 = 0;
             i3 = 0;
@@ -76,33 +76,33 @@ public final class lb implements fa4 {
 
     @Override
     public final List e() {
-        is5 is5Var = ks5.b;
-        return te9.e;
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
     }
 
     @Override
-    public final void f(ha4 ha4Var) {
-        this.f = ha4Var;
-        this.b.h(ha4Var, new jcc(0, 1));
-        ha4Var.B();
+    public final void f(ga4 ga4Var) {
+        this.f = ga4Var;
+        this.b.h(ga4Var, new ydc(0, 1));
+        ga4Var.B();
     }
 
-    public final int g(cd3 cd3Var) {
+    public final int g(bd3 bd3Var) {
         int i = 0;
         while (true) {
-            d38 d38Var = this.d;
-            cd3Var.d(d38Var.a, 0, 10, false);
-            d38Var.N(0);
-            if (d38Var.D() != 4801587) {
+            l48 l48Var = this.d;
+            bd3Var.d(l48Var.a, 0, 10, false);
+            l48Var.N(0);
+            if (l48Var.D() != 4801587) {
                 break;
             }
-            d38Var.O(3);
-            int z = d38Var.z();
+            l48Var.O(3);
+            int z = l48Var.z();
             i += z + 10;
-            cd3Var.a(z, false);
+            bd3Var.a(z, false);
         }
-        cd3Var.f = 0;
-        cd3Var.a(i, false);
+        bd3Var.f = 0;
+        bd3Var.a(i, false);
         if (this.h == -1) {
             this.h = i;
         }
@@ -110,7 +110,7 @@ public final class lb implements fa4 {
     }
 
     @Override
-    public final fa4 a() {
+    public final ea4 a() {
         return this;
     }
 

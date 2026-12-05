@@ -1,19 +1,19 @@
 package defpackage;
-public class od0 implements k4a {
+public class od0 implements s5a {
     public final byte a;
     public final long b;
     public final Object c;
 
     public od0(long j, long j2) {
-        m4a m4aVar;
+        u5a u5aVar;
         this.a = (byte) 2;
         this.b = j;
         if (j2 == 0) {
-            m4aVar = m4a.c;
+            u5aVar = u5a.c;
         } else {
-            m4aVar = new m4a(0L, j2);
+            u5aVar = new u5a(0L, j2);
         }
-        this.c = new j4a(m4aVar, m4aVar);
+        this.c = new r5a(u5aVar, u5aVar);
     }
 
     @Override
@@ -34,7 +34,7 @@ public class od0 implements k4a {
     }
 
     @Override
-    public final j4a e(long j) {
+    public final r5a e(long j) {
         long j2;
         long j3;
         byte b = this.a;
@@ -43,11 +43,11 @@ public class od0 implements k4a {
         switch (b) {
             case 0:
                 qd0 qd0Var = (qd0) obj;
-                j4a b2 = qd0Var.i[0].b(j);
+                r5a b2 = qd0Var.i[0].b(j);
                 while (true) {
-                    kj2[] kj2VarArr = qd0Var.i;
-                    if (i < kj2VarArr.length) {
-                        j4a b3 = kj2VarArr[i].b(j);
+                    jj2[] jj2VarArr = qd0Var.i;
+                    if (i < jj2VarArr.length) {
+                        r5a b3 = jj2VarArr[i].b(j);
                         if (b3.a.b < b2.a.b) {
                             b2 = b3;
                         }
@@ -57,12 +57,12 @@ public class od0 implements k4a {
                     }
                 }
             case 1:
-                zm4 zm4Var = (zm4) obj;
-                zm4Var.k.getClass();
-                o17 o17Var = zm4Var.k;
-                long[] jArr = (long[]) o17Var.b;
-                long[] jArr2 = (long[]) o17Var.c;
-                int f = hic.f(jArr, hic.j((zm4Var.e * j) / 1000000, 0L, zm4Var.j - 1), false);
+                in4 in4Var = (in4) obj;
+                in4Var.k.getClass();
+                y17 y17Var = in4Var.k;
+                long[] jArr = (long[]) y17Var.b;
+                long[] jArr2 = (long[]) y17Var.c;
+                int f = wjc.f(jArr, wjc.j((in4Var.e * j) / 1000000, 0L, in4Var.j - 1), false);
                 if (f == -1) {
                     j3 = 0;
                     j2 = 0;
@@ -70,17 +70,17 @@ public class od0 implements k4a {
                     j2 = jArr[f];
                     j3 = jArr2[f];
                 }
-                int i2 = zm4Var.e;
+                int i2 = in4Var.e;
                 long j4 = (j2 * 1000000) / i2;
                 long j5 = this.b;
-                m4a m4aVar = new m4a(j4, j3 + j5);
+                u5a u5aVar = new u5a(j4, j3 + j5);
                 if (j4 != j && f != jArr.length - 1) {
                     int i3 = f + 1;
-                    return new j4a(m4aVar, new m4a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+                    return new r5a(u5aVar, new u5a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
                 }
-                return new j4a(m4aVar, m4aVar);
+                return new r5a(u5aVar, u5aVar);
             default:
-                return (j4a) obj;
+                return (r5a) obj;
         }
     }
 
@@ -90,7 +90,7 @@ public class od0 implements k4a {
             case 0:
                 return this.b;
             case 1:
-                return ((zm4) this.c).b();
+                return ((in4) this.c).b();
             default:
                 return this.b;
         }

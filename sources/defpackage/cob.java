@@ -1,62 +1,43 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TableLayout;
-import android.widget.TextView;
-public final class cob extends TableLayout {
-    public final stb a;
-    public final eob b;
+import java.io.Serializable;
+public final class cob implements o66, Serializable {
+    public tu4 a;
+    public volatile Object b;
+    public final Object c;
 
-    public cob(eob eobVar, Context context, stb stbVar) {
-        super(context);
-        this.b = eobVar;
-        this.a = stbVar;
+    public cob(tu4 tu4Var) {
+        tu4Var.getClass();
+        this.a = tu4Var;
+        this.b = tj5.d;
+        this.c = this;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Path path;
-        Path path2;
-        float f;
-        int left;
-        Path path3;
-        eob eobVar = this.b;
-        RectF rectF = eobVar.w;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        path = eobVar.s;
-        path.rewind();
-        path2 = eobVar.s;
-        path2.addRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), Path.Direction.CW);
-        super.dispatchDraw(canvas);
-        Paint paint = eobVar.r;
-        paint.setColor(mo2.f(0.1f, wtb.v0(wtb.d7, this.a), -1));
-        paint.setStrokeWidth(pl.M(1.0f));
-        float height = getHeight();
-        if (eobVar.E.getVisibility() == 0) {
-            f = 5.0f;
-        } else {
-            f = 4.0f;
+    public final Object getValue() {
+        Object obj;
+        Object obj2 = this.b;
+        tj5 tj5Var = tj5.d;
+        if (obj2 != tj5Var) {
+            return obj2;
         }
-        float f2 = height / f;
-        for (int i = 1; i <= 4; i++) {
-            float f3 = f2 * i;
-            canvas.drawLine(0.0f, f3, getWidth(), f3, paint);
+        synchronized (this.c) {
+            obj = this.b;
+            if (obj == tj5Var) {
+                tu4 tu4Var = this.a;
+                tu4Var.getClass();
+                obj = tu4Var.invoke();
+                this.b = obj;
+                this.a = null;
+            }
         }
-        boolean z = qf6.a0;
-        TextView textView = eobVar.e;
-        if (z) {
-            left = textView.getRight();
-        } else {
-            left = textView.getLeft();
+        return obj;
+    }
+
+    public final String toString() {
+        if (this.b != tj5.d) {
+            return String.valueOf(getValue());
         }
-        float f4 = left;
-        canvas.drawLine(f4, 0.0f, f4, getHeight(), paint);
-        paint.setStrokeWidth(pl.M(2.0f));
-        path3 = eobVar.s;
-        canvas.drawPath(path3, paint);
+        return "Lazy value not initialized yet.";
     }
 }

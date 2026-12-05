@@ -1,115 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-public final class wb4 extends ViewGroup implements as7 {
-    public static final int e = 0;
-    public final stb a;
-    public final TextView b;
-    public final int c;
-    public ArrayList d;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class wb4 implements nc4, qr5 {
+    public final ic4 a;
 
-    public wb4(int i, stb stbVar, Context context) {
-        super(context);
-        this.a = stbVar;
-        this.c = i;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setText(qf6.M0(2131747978, null));
-        textView.setTextSize(13.0f);
-        textView.setTypeface(pl.o());
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(1);
-        uub.X(textView, wtb.G6, stbVar);
-        addView(textView);
+    public wb4(ic4 ic4Var) {
+        this.a = ic4Var;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        for (int i3 = 1; i3 < getChildCount(); i3++) {
-            getChildAt(i3).invalidate();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        es7.e().b(this, es7.l4);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        es7.e().n(this, es7.l4);
-        super.onDetachedFromWindow();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(pl.M(14.0f), getHeight() - 1, getWidth() - pl.M(14.0f), getHeight() - 1, wtb.j0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        this.b.layout(pl.M(14.0f), pl.M(11.0f), getWidth() - pl.M(14.0f), pl.M(31.0f));
-        int width = getWidth() - pl.M(28.0f);
-        int childCount = getChildCount();
-        int M = pl.M(36.0f);
-        for (int i7 = 1; i7 < childCount; i7 = i5) {
-            int i8 = 0;
-            i5 = i7;
-            while (i5 < childCount) {
-                int measuredWidth = getChildAt(i5).getMeasuredWidth();
-                if (i8 != 0) {
-                    measuredWidth = ep9.v(5.0f, i8, measuredWidth);
-                }
-                if (i8 > 0 && measuredWidth > width) {
-                    break;
-                }
-                i5++;
-                i8 = measuredWidth;
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (z && !z2) {
+            ic4 ic4Var = this.a;
+            if (ic4Var.d0 >= 1.0f) {
+                ic4Var.post(new vb4(ic4Var, (byte) 1));
             }
-            int width2 = (getWidth() - i8) / 2;
-            for (int i9 = i7; i9 < i5; i9++) {
-                if (qf6.a0) {
-                    i6 = ((i7 + i5) - 1) - i9;
-                } else {
-                    i6 = i9;
-                }
-                View childAt = getChildAt(i6);
-                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, pl.M(28.0f) + M);
-                width2 = ep9.v(5.0f, childAt.getMeasuredWidth(), width2);
-            }
-            M += pl.M(34.0f);
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - pl.M(28.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), 1073741824));
-        int M2 = pl.M(36.0f);
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 1; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(28.0f), 1073741824));
-            if (i4 > 0 && childAt.getMeasuredWidth() + i4 > M) {
-                M2 = pl.M(34.0f) + M2;
-                i4 = 0;
-            }
-            i4 = ep9.v(5.0f, childAt.getMeasuredWidth(), i4);
-        }
-        if (getChildCount() > 1) {
-            i3 = pl.M(28.0f);
-        }
-        setMeasuredDimension(size, pl.M(13.0f) + M2 + i3);
+    public final void L(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void z0(int i, Drawable drawable) {
     }
 }

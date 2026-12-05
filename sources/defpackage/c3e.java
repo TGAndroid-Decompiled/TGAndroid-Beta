@@ -1,17 +1,15 @@
 package defpackage;
-public final class c3e implements xv7 {
-    public static final c3e a = new Object();
+public abstract class c3e {
+    public static final w2e a;
+    public static final w2e b;
 
     static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+        w2e w2eVar = null;
+        try {
+            w2eVar = (w2e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = w2eVar;
+        b = new Object();
     }
 }

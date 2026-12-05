@@ -1,31 +1,61 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class u4a extends t4a {
-    public final ArrayList j;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
+public final class u4a extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vi8 b;
 
-    public u4a(x79 x79Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(x79Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public u4a(vi8 vi8Var, byte b) {
+        this.a = b;
+        this.b = vi8Var;
     }
 
     @Override
-    public final y4a a() {
-        return new u4a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vi8 vi8Var = this.b;
+        switch (b) {
+            case 0:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) vi8Var.b;
+                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
+                si8 si8Var = secretMediaViewer.Z;
+                si8Var.l0 = false;
+                if (si8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) si8Var.o0.getLayoutParams()).topMargin = si8Var.m0;
+                    si8Var.m0 = -1;
+                    si8Var.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                ((SecretMediaViewer) vi8Var.b).Y.setTranslationY(0.0f);
+                return;
+        }
     }
 
     @Override
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override
-    public final x79 i(dh9 dh9Var, long j) {
-        return (x79) this.j.get((int) (j - this.d));
-    }
-
-    @Override
-    public final boolean j() {
-        return true;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                si8 si8Var = ((SecretMediaViewer) this.b.b).Z;
+                Method method = si8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(si8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class slf {
+public final class slf extends qrf {
 }

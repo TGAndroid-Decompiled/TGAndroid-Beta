@@ -1,4 +1,17 @@
 package defpackage;
-public final class oec extends a6b {
-    public static final oec b = new a6b(-1);
+
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class oec extends efc {
+    public final TwoStepVerificationActivity l0;
+
+    public oec(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.l0 = twoStepVerificationActivity;
+    }
+
+    @Override
+    public final void G0() {
+        this.l0.O = true;
+    }
 }

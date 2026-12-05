@@ -1,35 +1,28 @@
 package defpackage;
 
-import android.text.StaticLayout;
-import java.util.ArrayList;
-public final class alb {
-    public final stb a;
-    public StaticLayout b;
-    public final ArrayList c = new ArrayList(2);
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
+import java.io.IOException;
+public abstract class alb extends Exception {
+    public final String a;
 
-    public alb(stb stbVar) {
-        this.a = stbVar;
+    public alb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
     }
 
-    public static void b(StringBuilder sb, int i, boolean z) {
-        if (sb.length() > 0) {
-            if (z) {
-                sb.append(' ');
-                sb.append(qf6.M0(2131743981, null));
-                sb.append(' ');
-            } else {
-                sb.append(", ");
-            }
+    @Override
+    public final String toString() {
+        String str;
+        String str2 = this.a;
+        if (str2 != null) {
+            str = a10.i("; request-id: ", str2);
+        } else {
+            str = "";
         }
-        sb.append(qf6.M0(i, null));
+        return a10.k(new StringBuilder(), super.toString(), str);
     }
 
-    public final void a(defpackage.u87 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.alb.a(u87):void");
+    public alb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
     }
 }

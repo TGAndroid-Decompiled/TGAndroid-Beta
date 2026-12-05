@@ -1,5 +1,5 @@
 package defpackage;
-public final class z61 implements i16 {
+public final class z61 implements r16 {
     public final byte a;
     public final c71 b;
     public final t61 c;

@@ -1,91 +1,48 @@
 package defpackage;
 
-import java.io.EOFException;
-public final class hw7 {
-    public final iw7 a = new iw7();
-    public final d38 b = new d38(0, new byte[65025]);
-    public int c = -1;
-    public int d;
-    public boolean e;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.RadioButton;
+public final class hw7 extends FrameLayout {
+    public TextView a;
+    public RadioButton b;
+    public di2 c;
+    public boolean d;
+    public gw7 e;
 
-    public final int a(int i) {
-        int i2;
-        int i3 = 0;
-        this.d = 0;
-        do {
-            int i4 = this.d;
-            int i5 = i + i4;
-            iw7 iw7Var = this.a;
-            if (i5 >= iw7Var.c) {
-                break;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        if (this.d) {
+            float f2 = 60.0f;
+            if (ag6.a0) {
+                f = 0.0f;
+            } else {
+                f = 60.0f;
             }
-            int[] iArr = iw7Var.f;
-            this.d = i4 + 1;
-            i2 = iArr[i5];
-            i3 += i2;
-        } while (i2 == 255);
-        return i3;
+            float M = pl.M(f);
+            float height = getHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (!ag6.a0) {
+                f2 = 0.0f;
+            }
+            canvas.drawLine(M, height, measuredWidth - pl.M(f2), getHeight() - 1, lvb.j0);
+        }
     }
 
-    public final boolean b(cd3 cd3Var) {
-        boolean z;
-        boolean z2;
-        int i;
-        if (cd3Var != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.p(z);
-        boolean z3 = this.e;
-        d38 d38Var = this.b;
-        if (z3) {
-            this.e = false;
-            d38Var.K(0);
-        }
-        while (!this.e) {
-            int i2 = this.c;
-            iw7 iw7Var = this.a;
-            if (i2 < 0) {
-                if (iw7Var.b(cd3Var, -1L) && iw7Var.a(cd3Var, true)) {
-                    int i3 = iw7Var.d;
-                    if ((iw7Var.a & 1) == 1 && d38Var.c == 0) {
-                        i3 += a(0);
-                        i = this.d;
-                    } else {
-                        i = 0;
-                    }
-                    try {
-                        cd3Var.l(i3, false);
-                        this.c = i;
-                        i2 = i;
-                    } catch (EOFException unused) {
-                        return false;
-                    }
-                }
-                return false;
-            }
-            int a = a(i2);
-            int i4 = this.c + this.d;
-            if (a > 0) {
-                d38Var.c(d38Var.c + a);
-                try {
-                    cd3Var.c(d38Var.a, d38Var.c, a, false);
-                    d38Var.M(d38Var.c + a);
-                    if (iw7Var.f[i4 - 1] != 255) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    this.e = z2;
-                } catch (EOFException unused2) {
-                }
-            }
-            if (i4 == iw7Var.c) {
-                i4 = -1;
-            }
-            this.c = i4;
-        }
-        return true;
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), 1073741824));
     }
 }

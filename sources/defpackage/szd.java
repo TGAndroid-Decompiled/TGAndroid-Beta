@@ -1,35 +1,23 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.location.LocationRequest;
-public final class szd extends c4 {
-    public static final Parcelable.Creator<szd> CREATOR = new rrd((byte) 28);
-    public final LocationRequest a;
+import j$.util.DesugarCollections;
+import java.util.List;
+public abstract class szd {
+    public static final v0e a = new Object();
+    public static final w0e b = new Object();
 
-    public szd(com.google.android.gms.location.LocationRequest r26, java.util.ArrayList r27, boolean r28, boolean r29, java.lang.String r30, boolean r31, boolean r32, java.lang.String r33, long r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.szd.<init>(com.google.android.gms.location.LocationRequest, java.util.ArrayList, boolean, boolean, java.lang.String, boolean, boolean, java.lang.String, long):void");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof szd) {
-            return p1f.a(this.a, ((szd) obj).a);
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) sce.l(j, obj);
+        if (list instanceof nzd) {
+            unmodifiableList = ((nzd) list).g();
+        } else if (v0e.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
-        return false;
+        sce.d(j, obj, unmodifiableList);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.k(parcel, 1, this.a, i);
-        v4f.s(parcel, r);
-    }
+    public abstract void b(uvd uvdVar, uvd uvdVar2, long j);
 }

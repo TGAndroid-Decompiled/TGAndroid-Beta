@@ -19,7 +19,7 @@ public final class r04 extends View {
     public final RectF G;
     public float H;
     public float I;
-    public final cs9 J;
+    public final ht9 J;
     private final Path K;
     public float L;
     public final RectF M;
@@ -30,12 +30,12 @@ public final class r04 extends View {
     public LinearGradient R;
     public final Paint S;
     public final Paint.FontMetrics T;
-    public h49 U;
+    public r59 U;
     public float V;
     public float W;
-    public final yt8 a;
+    public final vp8 a;
     public float a0;
-    public a59 b;
+    public j69 b;
     public long b0;
     public final Paint c;
     public long c0;
@@ -53,7 +53,7 @@ public final class r04 extends View {
     public float x;
     public float y;
 
-    public r04(Activity activity, yt8 yt8Var) {
+    public r04(Activity activity, vp8 vp8Var) {
         super(activity);
         this.c = new Paint(1);
         Paint paint = new Paint(1);
@@ -69,7 +69,7 @@ public final class r04 extends View {
         this.G = new RectF();
         this.H = Float.NaN;
         this.I = -1.0f;
-        this.J = new cs9();
+        this.J = new ht9();
         this.K = new Path();
         this.L = Float.NaN;
         this.M = new RectF();
@@ -83,7 +83,7 @@ public final class r04 extends View {
         this.a0 = 0.45f;
         this.e0 = new int[2];
         this.f0 = new RectF();
-        this.a = yt8Var;
+        this.a = vp8Var;
         textPaint.setTypeface(pl.o());
         textPaint.setTextSize(pl.M(10.0f));
         textPaint.setTextAlign(Paint.Align.CENTER);
@@ -126,12 +126,12 @@ public final class r04 extends View {
                         q04 q04Var = (q04) arrayList.get(i);
                         if (!q04Var.d) {
                             if (Math.abs(motionEvent.getX() - q04Var.b) < pl.M(34.0f) / 2.0f) {
-                                q59 q59Var = ((c59) this.a.b).d;
-                                ArrayList arrayList2 = q59Var.J;
+                                z69 z69Var = ((l69) this.a.b).d;
+                                ArrayList arrayList2 = z69Var.J;
                                 if (i2 >= 0 && i2 < arrayList2.size()) {
                                     arrayList2.remove(i2);
-                                    q59Var.c();
-                                    q59Var.i0();
+                                    z69Var.c();
+                                    z69Var.i0();
                                 }
                                 invalidate();
                                 return true;

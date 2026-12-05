@@ -1,113 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.LocusId;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import java.util.Arrays;
-public final class wpa {
-    public final xpa a;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+public final class wpa extends yqc {
+    public final ypa h;
 
-    public wpa(Context context, ShortcutInfo shortcutInfo) {
-        bc8[] bc8VarArr;
-        String string;
-        ?? obj = new Object();
-        this.a = obj;
-        obj.a = context;
-        obj.b = shortcutInfo.getId();
-        shortcutInfo.getPackage();
-        Intent[] intents = shortcutInfo.getIntents();
-        obj.c = (Intent[]) Arrays.copyOf(intents, intents.length);
-        obj.d = shortcutInfo.getActivity();
-        obj.e = shortcutInfo.getShortLabel();
-        obj.f = shortcutInfo.getLongLabel();
-        obj.g = shortcutInfo.getDisabledMessage();
-        if (Build.VERSION.SDK_INT >= 28) {
-            shortcutInfo.getDisabledReason();
-        } else {
-            shortcutInfo.isEnabled();
-        }
-        obj.j = shortcutInfo.getCategories();
-        PersistableBundle extras = shortcutInfo.getExtras();
-        bi6 bi6Var = null;
-        if (extras != null && extras.containsKey("extraPersonCount")) {
-            int i = extras.getInt("extraPersonCount");
-            bc8VarArr = new bc8[i];
-            int i2 = 0;
-            while (i2 < i) {
-                StringBuilder sb = new StringBuilder("extraPerson_");
-                int i3 = i2 + 1;
-                sb.append(i3);
-                PersistableBundle persistableBundle = extras.getPersistableBundle(sb.toString());
-                String string2 = persistableBundle.getString("name");
-                String string3 = persistableBundle.getString("uri");
-                String string4 = persistableBundle.getString("key");
-                boolean z = persistableBundle.getBoolean("isBot");
-                boolean z2 = persistableBundle.getBoolean("isImportant");
-                ?? obj2 = new Object();
-                obj2.a = string2;
-                obj2.b = null;
-                obj2.c = string3;
-                obj2.d = string4;
-                obj2.e = z;
-                obj2.f = z2;
-                bc8VarArr[i2] = obj2;
-                i2 = i3;
-            }
-        } else {
-            bc8VarArr = 0;
-        }
-        obj.i = bc8VarArr;
-        shortcutInfo.getUserHandle();
-        shortcutInfo.getLastChangedTimestamp();
-        int i4 = Build.VERSION.SDK_INT;
-        if (i4 >= 30) {
-            shortcutInfo.isCached();
-        }
-        shortcutInfo.isDynamic();
-        shortcutInfo.isPinned();
-        shortcutInfo.isDeclaredInManifest();
-        shortcutInfo.isImmutable();
-        shortcutInfo.isEnabled();
-        shortcutInfo.hasKeyFieldsOnly();
-        xpa xpaVar = this.a;
-        if (i4 >= 29) {
-            if (shortcutInfo.getLocusId() != null) {
-                LocusId locusId = shortcutInfo.getLocusId();
-                z2f.a(locusId, "locusId cannot be null");
-                String id = locusId.getId();
-                if (!TextUtils.isEmpty(id)) {
-                    bi6Var = new bi6(id);
-                } else {
-                    pf6.i("id cannot be empty");
-                    throw null;
-                }
-            }
-        } else {
-            PersistableBundle extras2 = shortcutInfo.getExtras();
-            if (extras2 != null && (string = extras2.getString("extraLocusId")) != null) {
-                bi6Var = new bi6(string);
-            }
-        }
-        xpaVar.k = bi6Var;
-        this.a.m = shortcutInfo.getRank();
-        this.a.n = shortcutInfo.getExtras();
+    public wpa(ypa ypaVar, mdb mdbVar, long j, int i) {
+        super(i, j, mdbVar);
+        this.h = ypaVar;
     }
 
-    public final xpa a() {
-        xpa xpaVar = this.a;
-        if (!TextUtils.isEmpty(xpaVar.e)) {
-            Intent[] intentArr = xpaVar.c;
-            if (intentArr != null && intentArr.length != 0) {
-                return xpaVar;
+    @Override
+    public final void a(ArrayList arrayList) {
+        hna hnaVar;
+        e97 messageObject;
+        ypa ypaVar = this.h;
+        bqa bqaVar = ypaVar.G;
+        int i = 0;
+        while (true) {
+            xoa[] xoaVarArr = bqaVar.n0;
+            if (i < xoaVarArr.length) {
+                hna hnaVar2 = xoaVarArr[i].h;
+                if (hnaVar2 != null && hnaVar2.getAdapter() == ypaVar) {
+                    hnaVar = bqaVar.n0[i].h;
+                    break;
+                }
+                i++;
+            } else {
+                hnaVar = null;
+                break;
             }
-            pf6.i("Shortcut must have an intent");
-            return null;
         }
-        pf6.i("Shortcut must have a non-empty label");
-        return null;
+        if (hnaVar != null) {
+            for (int i2 = 0; i2 < hnaVar.getChildCount(); i2++) {
+                View childAt = hnaVar.getChildAt(i2);
+                if ((childAt instanceof fqa) && (messageObject = ((fqa) childAt).getMessageObject()) != null && messageObject.x4()) {
+                    arrayList.add(Integer.valueOf(messageObject.l.id));
+                }
+            }
+        }
+    }
+
+    @Override
+    public final boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        TL_stories.StoryItem storyItem;
+        fdb fdbVar = this.h.s;
+        ArrayList<TL_stories.StoryViews> arrayList2 = tL_stories_storyViews.views;
+        fdbVar.getClass();
+        if (arrayList != null && arrayList2 != null) {
+            boolean z = false;
+            for (int i = 0; i < arrayList.size(); i++) {
+                Integer num = (Integer) arrayList.get(i);
+                num.getClass();
+                if (i >= arrayList2.size()) {
+                    break;
+                }
+                TL_stories.StoryViews storyViews = arrayList2.get(i);
+                e97 e97Var = (e97) fdbVar.j.get(num);
+                if (e97Var != null && (storyItem = e97Var.l) != null) {
+                    storyItem.views = storyViews;
+                    z = true;
+                }
+            }
+            if (z) {
+                fdbVar.x();
+            }
+        }
+        return true;
     }
 }

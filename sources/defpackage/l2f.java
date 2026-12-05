@@ -1,12 +1,17 @@
 package defpackage;
+public final class l2f implements gx7 {
+    public static final l2f a = new Object();
 
-import java.util.List;
-public interface l2f extends List {
-    Object d(int i);
+    static {
+        wub.z(wub.q(fvd.class, new atd(1)));
+    }
 
-    void e(zte zteVar);
-
-    List zzd();
-
-    l2f zze();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

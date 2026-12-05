@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.json.JSONObject;
-public final class yu0 implements qic {
+public final class yu0 implements fkc {
     public final byte a;
     public final pw0 b;
     public final nw0 c;

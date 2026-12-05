@@ -1,31 +1,28 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class sld extends c4 {
-    public static final Parcelable.Creator<sld> CREATOR = new ukd((byte) 7);
-    public final String a;
+import j$.util.Objects;
+public final class sld extends qjd {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
 
-    public sld(String str) {
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sld)) {
-            return false;
-        }
-        return p1f.a(this.a, ((sld) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public sld(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.s(parcel, r);
+    public final Object get(int i) {
+        rif.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int size() {
+        return this.w;
     }
 }

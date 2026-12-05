@@ -1,31 +1,15 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-public final class ut1 extends nsb {
-    public final cw1 L;
+import org.telegram.tgnet.TLRPC;
+public final class ut1 extends ij8 {
+    public final bw1 a;
 
-    public ut1(cw1 cw1Var, stb stbVar, Activity activity) {
-        super(activity, stbVar);
-        this.L = cw1Var;
-    }
-
-    public final void d() {
-        int i = -(pl.M(16.0f) + getMeasuredHeight());
-        cw1 cw1Var = this.L;
-        int top = cw1Var.a0.getTop() - cw1Var.m1.getMeasuredHeight();
-        setTranslationY(top - ((1.0f - getPrepareProgress()) * (top + i)));
+    public ut1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        d();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        d();
+    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.a.c7(e97Var, fileLocation, i, z, false);
     }
 }

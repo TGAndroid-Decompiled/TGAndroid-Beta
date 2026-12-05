@@ -1,10 +1,19 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface gdb {
-    void c(ArrayList arrayList);
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class gdb {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    void e(long j, long j2, boolean z);
-
-    void h();
+    public static gdb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        ?? obj = new Object();
+        obj.a = tL_storyAlbum.album_id;
+        obj.b = tL_storyAlbum.title;
+        obj.c = tL_storyAlbum.icon_photo;
+        obj.d = tL_storyAlbum.icon_video;
+        return obj;
+    }
 }

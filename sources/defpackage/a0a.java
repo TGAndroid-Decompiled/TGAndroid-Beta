@@ -1,15 +1,23 @@
 package defpackage;
+public abstract class a0a {
+    public boolean a;
+    public boolean b;
+    public long c = 104857600;
 
-import android.os.Build;
-import androidx.core.widget.NestedScrollView;
-public final class a0a {
-    public final zz9 a;
-
-    public a0a(NestedScrollView nestedScrollView) {
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.a = new yz9(nestedScrollView);
-        } else {
-            this.a = new wgf((byte) 25);
+    public final boolean a() {
+        if (!this.a && !this.b) {
+            return false;
         }
+        return true;
+    }
+
+    public void b() {
+        if (a()) {
+            this.b = false;
+            this.a = false;
+            return;
+        }
+        this.a = true;
+        this.b = true;
     }
 }

@@ -1,16 +1,26 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class za5 extends zc9 {
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.LaunchActivity;
+public final class za5 extends a30 {
+    public final LaunchActivity E;
+    public final nd5 F;
+
+    public za5(nd5 nd5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
+        super(launchActivity);
+        this.F = nd5Var;
+        this.E = launchActivity2;
+    }
+
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
-        RecyclerView.S(view);
-        if (!fd5.q5) {
-            rect.set(pl.M(4.0f), 0, pl.M(4.0f), 0);
-        } else {
-            rect.set(0, pl.M(4.0f), 0, pl.M(4.0f));
-        }
+    public final TextView a() {
+        TextView textView = new TextView(this.E);
+        tg4.x(textView, lvb.Yg, null, 1, 20.0f);
+        textView.setGravity(51);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setOnClickListener(new ig3(this, textView, (byte) 24));
+        return textView;
     }
 }

@@ -1,70 +1,66 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class hdc implements RequestDelegate {
-    public final byte a;
-    public final pdc b;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class hdc extends vg4 {
+    public final qdc Y;
 
-    public hdc(pdc pdcVar, byte b) {
-        this.a = b;
-        this.b = pdcVar;
+    public hdc(qdc qdcVar, int i, gdc gdcVar) {
+        super(5, i, gdcVar);
+        this.Y = qdcVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final pdc pdcVar = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pdc pdcVar2 = pdcVar;
-                        switch (b2) {
-                            case 0:
-                                pdcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                pdcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            case 1:
-                pl.e3(new kdc(pdcVar, tL_error, (byte) 0));
-                return;
-            case 2:
-                pl.e3(new kdc(pdcVar, tL_error, (byte) 1));
-                return;
-            case 3:
-                pl.e3(new kdc(pdcVar, tL_error, (byte) 2));
-                return;
-            default:
-                pdcVar.getClass();
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pdc pdcVar2 = pdcVar;
-                        switch (b2) {
-                            case 0:
-                                pdcVar2.p0(tLObject2, tL_error2);
-                                return;
-                            default:
-                                pdcVar2.q0(tLObject2, tL_error2);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final boolean A1() {
+        qdc qdcVar = this.Y;
+        if (qdcVar.n.getAdapter() == qdcVar.w) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean X0() {
+        return ag6.a0;
+    }
+
+    @Override
+    public final int n0(int i, dj2 dj2Var, re9 re9Var) {
+        int i2;
+        View m;
+        qdc qdcVar = this.Y;
+        if (qdcVar.O) {
+            return super.n0(i, dj2Var, re9Var);
+        }
+        int i3 = 0;
+        if (qdcVar.M != null) {
+            return 0;
+        }
+        if (qdcVar.N) {
+            while (true) {
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
+                }
+                gdc gdcVar = qdcVar.n;
+                View q = q(i3);
+                gdcVar.getClass();
+                int S = RecyclerView.S(q);
+                if (S < 1) {
+                    i2 = S;
+                    break;
+                }
+                i3++;
+            }
+            if (i2 == 0 && (m = qdcVar.r.m(i2)) != null && m.getTop() - i > pl.M(58.0f)) {
+                i = m.getTop() - pl.M(58.0f);
+            }
+        }
+        return super.n0(i, dj2Var, re9Var);
+    }
+
+    @Override
+    public final boolean x0() {
+        return false;
     }
 }

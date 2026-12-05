@@ -22,7 +22,7 @@ public abstract class p43 {
         int length = numArr.length;
         if (length != 0) {
             if (length != 1) {
-                set = new LinkedHashSet(vo6.b(numArr.length));
+                set = new LinkedHashSet(fp6.b(numArr.length));
                 for (Integer num : numArr) {
                     set.add(num);
                 }
@@ -45,16 +45,16 @@ public abstract class p43 {
         intent.setFlags(65536);
     }
 
-    public static boolean b(Bundle bundle, bv4 bv4Var, Executor executor, f43 f43Var, CancellationSignal cancellationSignal) {
+    public static boolean b(Bundle bundle, jv4 jv4Var, Executor executor, f43 f43Var, CancellationSignal cancellationSignal) {
         executor.getClass();
         f43Var.getClass();
         if (!bundle.getBoolean("FAILURE_RESPONSE")) {
             return false;
         }
-        Object invoke = bv4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
+        Object invoke = jv4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
         CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (!d53.a(cancellationSignal)) {
-            executor.execute(new zw2(f43Var, invoke, (byte) 17));
+        if (!c53.a(cancellationSignal)) {
+            executor.execute(new yw2(f43Var, invoke, (byte) 17));
             return true;
         }
         return true;

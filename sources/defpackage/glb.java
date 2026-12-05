@@ -1,178 +1,72 @@
 package defpackage;
 
-import android.graphics.RenderEffect;
-import android.graphics.RuntimeShader;
-import android.view.RoundedCorner;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.ArrayList;
-public final class glb extends c43 {
-    public final ArrayList b;
-    public final RuntimeShader c;
-    public RenderEffect d;
-    public int e;
-    public int f;
-    public int g;
-    public float h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
+import android.os.SystemClock;
+import j$.util.Objects;
+public final class glb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public boolean e;
+    public long f;
+    public final oa0 g;
 
-    public glb(View view) {
-        super(view);
-        this.b = new ArrayList();
-        this.i = new float[7];
-        this.j = new float[7];
-        this.k = new float[7];
-        this.l = new float[7];
-        RuntimeShader e = dc.e(pl.x2(null, 2131624238));
-        this.c = e;
-        h(true);
-        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
+    public glb(oa0 oa0Var, int i) {
+        this.g = oa0Var;
+        this.a = i;
     }
 
-    public final void h(boolean z) {
-        RoundedCorner roundedCorner;
-        RoundedCorner roundedCorner2;
-        RoundedCorner roundedCorner3;
-        RoundedCorner roundedCorner4;
-        float f;
-        float radius;
-        float f2;
-        View view = (View) this.a;
-        if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - pl.p) <= 0.01f) {
+    public final void a() {
+        Object l;
+        long j;
+        oa0 oa0Var = this.g;
+        kzb kzbVar = (kzb) oa0Var.e;
+        gob gobVar = (gob) oa0Var.f;
+        t84 t84Var = (t84) oa0Var.a;
+        nzb y0 = t84Var.y0();
+        if (y0.p()) {
+            l = null;
+        } else {
+            l = y0.l(t84Var.A());
+        }
+        int k0 = t84Var.k0();
+        int L = t84Var.L();
+        long k = t84Var.k();
+        if (l != null && k0 == -1) {
+            y0.g(l, kzbVar);
+            k -= wjc.i0(kzbVar.e);
+            j = wjc.i0(kzbVar.d);
+        } else if (k0 != -1) {
+            j = t84Var.getDuration();
+        } else {
+            j = -9223372036854775807L;
+        }
+        boolean g = t84Var.g();
+        if (g && j != -9223372036854775807L && k >= j) {
+            ((eob) oa0Var.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            boolean z = this.e;
+            int i = this.a;
+            if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+                if (elapsedRealtime - this.f >= i) {
+                    ((o84) oa0Var.c).a.t1(new f84(2, new ilb(3, i), 1003));
+                    return;
+                }
+                return;
+            }
+            this.e = true;
+            this.f = elapsedRealtime;
+            this.b = l;
+            this.c = k0;
+            this.d = L;
+            gobVar.g(3);
+            gobVar.a.sendEmptyMessageDelayed(3, i);
             return;
         }
-        RuntimeShader runtimeShader = this.c;
-        int width = view.getWidth();
-        this.f = width;
-        int height = view.getHeight();
-        this.g = height;
-        runtimeShader.setFloatUniform("size", width, height);
-        RuntimeShader runtimeShader2 = this.c;
-        float f3 = pl.p;
-        this.h = f3;
-        runtimeShader2.setFloatUniform("density", f3);
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            roundedCorner4 = null;
-            roundedCorner = null;
-            roundedCorner2 = null;
-            roundedCorner3 = null;
-        } else {
-            roundedCorner = rootWindowInsets.getRoundedCorner(0);
-            roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
-            roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
-            roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
+        gobVar.g(3);
+        if (g && j != -9223372036854775807L) {
+            gobVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil(((float) (j - k)) / t84Var.i().a));
         }
-        RuntimeShader runtimeShader3 = this.c;
-        float f4 = 0.0f;
-        if (roundedCorner4 != null && (view == view.getRootView() || pl.n <= 0)) {
-            f = roundedCorner4.getRadius();
-        } else {
-            f = 0.0f;
-        }
-        if (roundedCorner2 == null) {
-            radius = 0.0f;
-        } else {
-            radius = roundedCorner2.getRadius();
-        }
-        if (roundedCorner3 != null && (view == view.getRootView() || pl.n <= 0)) {
-            f2 = roundedCorner3.getRadius();
-        } else {
-            f2 = 0.0f;
-        }
-        if (roundedCorner != null) {
-            f4 = roundedCorner.getRadius();
-        }
-        runtimeShader3.setFloatUniform("radius", f, radius, f2, f4);
-    }
-
-    public final void i() {
-        RenderEffect renderEffect;
-        boolean z;
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        View view = (View) this.a;
-        ArrayList arrayList = this.b;
-        boolean z5 = false;
-        if (!arrayList.isEmpty()) {
-            boolean z6 = true;
-            if (this.e != Math.min(7, arrayList.size())) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.e = Math.min(7, arrayList.size());
-            int i = 0;
-            while (true) {
-                int i2 = this.e;
-                fArr = this.l;
-                fArr2 = this.k;
-                fArr3 = this.j;
-                fArr4 = this.i;
-                if (i >= i2) {
-                    break;
-                }
-                flb flbVar = (flb) arrayList.get(i);
-                if (!z && Math.abs(fArr4[i] - flbVar.d) <= 0.001f) {
-                    z2 = false;
-                } else {
-                    z2 = true;
-                }
-                float f = flbVar.d;
-                float f2 = flbVar.c;
-                float f3 = flbVar.b;
-                float f4 = flbVar.a;
-                fArr4[i] = f;
-                if (!z2 && Math.abs(fArr3[i] - f4) <= 0.001f) {
-                    z3 = false;
-                } else {
-                    z3 = true;
-                }
-                fArr3[i] = f4;
-                if (!z3 && Math.abs(fArr2[i] - f3) <= 0.001f) {
-                    z4 = false;
-                } else {
-                    z4 = true;
-                }
-                fArr2[i] = f3;
-                if (!z4 && Math.abs(fArr[i] - f2) <= 0.001f) {
-                    z = false;
-                } else {
-                    z = true;
-                }
-                fArr[i] = f2;
-                i++;
-            }
-            if (!z && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - pl.p) <= 0.01f) {
-                z6 = false;
-            }
-            if (z6) {
-                this.c.setIntUniform("count", this.e);
-                this.c.setFloatUniform("t", fArr4);
-                this.c.setFloatUniform("centerX", fArr3);
-                this.c.setFloatUniform("centerY", fArr2);
-                this.c.setFloatUniform("intensity", fArr);
-                h(false);
-                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
-            }
-            z5 = z6;
-        }
-        if (arrayList.isEmpty()) {
-            renderEffect = null;
-        } else {
-            renderEffect = this.d;
-        }
-        view.setRenderEffect(renderEffect);
-        if (z5) {
-            view.invalidate();
-        }
+        this.e = false;
     }
 }

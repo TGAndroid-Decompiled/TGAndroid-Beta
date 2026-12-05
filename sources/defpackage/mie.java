@@ -1,17 +1,29 @@
 package defpackage;
-public final class mie implements xv7 {
-    public static final mie a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
+import java.util.AbstractMap;
+public final class mie extends sge {
+    public final sie r;
+
+    public mie(sie sieVar) {
+        super((byte) 5);
+        this.r = sieVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        sie sieVar = this.r;
+        tef.a(i, sieVar.x);
+        Object[] objArr = sieVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override
+    public final int size() {
+        return this.r.x;
     }
 }

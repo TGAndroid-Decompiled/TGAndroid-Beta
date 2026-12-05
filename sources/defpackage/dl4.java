@@ -1,3 +1,6 @@
 package defpackage;
-public class dl4 extends yk4 {
+public abstract class dl4 {
+    public static int a() {
+        return 2130968730;
+    }
 }

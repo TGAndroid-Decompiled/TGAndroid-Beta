@@ -1,20 +1,50 @@
 package defpackage;
-public final class jg9 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final boolean e;
 
-    public jg9(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
-        this.d = f4;
+import com.google.android.gms.cast.MediaError;
+import java.util.ArrayList;
+public abstract class jg9 {
+    public void a() {
     }
 
-    public jg9(float f, float f2, float f3, float f4, int i) {
-        this(f, f2, f3, f4);
-        this.e = true;
+    public void c() {
+    }
+
+    public void d() {
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void o() {
+    }
+
+    public void b(MediaError mediaError) {
+    }
+
+    public void i(int[] iArr) {
+    }
+
+    public void k(ny6[] ny6VarArr) {
+    }
+
+    public void l(int[] iArr) {
+    }
+
+    public void n(int[] iArr) {
+    }
+
+    public void j(int[] iArr, int i) {
+    }
+
+    public void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+    }
+
+    public void h(String str, long j, int i, long j2, long j3) {
     }
 }

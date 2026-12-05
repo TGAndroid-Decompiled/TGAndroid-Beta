@@ -1,45 +1,38 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vi6 extends AnimatorListenerAdapter {
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class vi6 implements Runnable {
     public final byte a;
-    public final tl6 b;
+    public final dm6 b;
 
-    public vi6(tl6 tl6Var, byte b) {
+    public vi6(dm6 dm6Var, byte b) {
         this.a = b;
-        this.b = tl6Var;
+        this.b = dm6Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final void run() {
         byte b = this.a;
-        tl6 tl6Var = this.b;
+        dm6 dm6Var = this.b;
         switch (b) {
             case 0:
-                if (tl6Var.d == animator) {
-                    tl6Var.d = null;
-                    return;
-                }
+                dm6Var.d0 = false;
+                return;
+            case 1:
+                dm6Var.y0 = false;
+                dm6Var.N1(true, true);
                 return;
             default:
-                tl6Var.c.setVisibility(8);
-                if (tl6Var.d == animator) {
-                    tl6Var.d = null;
+                if (dm6Var.getParentActivity() != null && !dm6Var.getParentActivity().isFinishing() && dm6Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(dm6Var.getParentActivity());
+                    String M0 = ag6.M0(2131745742, null);
+                    qd qdVar = alertDialog$Builder.a;
+                    qdVar.S = M0;
+                    qdVar.U = ag6.M0(2131745621, null);
+                    alertDialog$Builder.j(ag6.M0(2131747505, null), new xi6(dm6Var, (byte) 1));
+                    alertDialog$Builder.o();
                     return;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.c.setVisibility(0);
-                return;
-            default:
-                super.onAnimationStart(animator);
                 return;
         }
     }

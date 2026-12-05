@@ -1,37 +1,40 @@
 package defpackage;
-public final class jef extends cqf {
-    private static final jef zzb;
-    private int zzd;
-    private int zze;
-    private double zzf;
-    private double zzg;
-    private double zzh;
-    private double zzi;
-
-    static {
-        ?? cqfVar = new cqf();
-        zzb = cqfVar;
-        cqf.e(jef.class, cqfVar);
+public abstract class jef {
+    public void a(vcf vcfVar, vcf vcfVar2) {
+        vcfVar.b = vcfVar2;
     }
 
-    @Override
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new bqf(zzb);
-                }
-                return new cqf();
+    public void b(vcf vcfVar, Thread thread) {
+        vcfVar.a = thread;
+    }
+
+    public boolean c(vhf vhfVar, cpe cpeVar, cpe cpeVar2) {
+        synchronized (vhfVar) {
+            if (vhfVar.b == cpeVar) {
+                vhfVar.b = cpeVar2;
+                return true;
             }
-            return new zrf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            return false;
         }
-        return (byte) 1;
+    }
+
+    public boolean d(vhf vhfVar, Object obj, Object obj2) {
+        synchronized (vhfVar) {
+            if (vhfVar.a == obj) {
+                vhfVar.a = obj2;
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public boolean e(vhf vhfVar, vcf vcfVar, vcf vcfVar2) {
+        synchronized (vhfVar) {
+            if (vhfVar.c == vcfVar) {
+                vhfVar.c = vcfVar2;
+                return true;
+            }
+            return false;
+        }
     }
 }

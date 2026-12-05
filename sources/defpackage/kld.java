@@ -1,5 +1,3 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface kld extends IInterface {
+public final class kld extends bcd {
 }

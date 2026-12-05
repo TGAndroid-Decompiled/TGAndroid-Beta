@@ -22,9 +22,9 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 public abstract class gh0 {
-    public static final bb4[] D = new bb4[0];
+    public static final ab4[] D = new ab4[0];
     public boolean A;
-    public volatile eye B;
+    public volatile vze B;
     public final AtomicInteger C;
     public int a;
     public long b;
@@ -35,26 +35,26 @@ public abstract class gh0 {
     public ey g;
     public final Context h;
     public final Looper i;
-    public final rkf j;
-    public final and k;
+    public final gmf j;
+    public final qod k;
     public final Object l;
     public final Object m;
-    public pgd n;
+    public eid n;
     public eh0 o;
     public IInterface p;
     public final ArrayList q;
-    public v4e r;
+    public l6e r;
     public byte s;
-    public final gw8 t;
-    public final v59 u;
+    public final e59 t;
+    public final ct8 u;
     public final short v;
     public final String w;
     public volatile String x;
     public volatile gz y;
     public su2 z;
 
-    public gh0(Context context, Looper looper, rkf rkfVar, int i, gw8 gw8Var, v59 v59Var, String str) {
-        Object obj = t35.d;
+    public gh0(Context context, Looper looper, gmf gmfVar, int i, e59 e59Var, ct8 ct8Var, String str) {
+        Object obj = b45.d;
         this.f = null;
         this.l = new Object();
         this.m = new Object();
@@ -64,16 +64,16 @@ public abstract class gh0 {
         this.A = false;
         this.B = null;
         this.C = new AtomicInteger(0);
-        u2f.i(context, "Context must not be null");
+        n4f.i(context, "Context must not be null");
         this.h = context;
-        u2f.i(looper, "Looper must not be null");
+        n4f.i(looper, "Looper must not be null");
         this.i = looper;
-        u2f.i(rkfVar, "Supervisor must not be null");
-        this.j = rkfVar;
-        this.k = new and(this, looper);
+        n4f.i(gmfVar, "Supervisor must not be null");
+        this.j = gmfVar;
+        this.k = new qod(this, looper);
         this.v = i;
-        this.t = gw8Var;
-        this.u = v59Var;
+        this.t = e59Var;
+        this.u = ct8Var;
         this.w = str;
     }
 
@@ -95,7 +95,7 @@ public abstract class gh0 {
         if (z == z2) {
             z3 = true;
         }
-        u2f.b(z3);
+        n4f.b(z3);
         synchronized (this.l) {
             this.s = i;
             this.p = iInterface;
@@ -103,13 +103,13 @@ public abstract class gh0 {
             if (i != 1) {
                 if (i != 2 && i != 3) {
                     if (i == 4) {
-                        u2f.h(iInterface);
+                        n4f.h(iInterface);
                         IInterface iInterface2 = iInterface;
                         this.c = System.currentTimeMillis();
                     }
                 } else {
-                    v4e v4eVar = this.r;
-                    if (v4eVar != null && (eyVar = this.g) != null) {
+                    l6e l6eVar = this.r;
+                    if (l6eVar != null && (eyVar = this.g) != null) {
                         String str = (String) eyVar.c;
                         String str2 = (String) eyVar.d;
                         StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 70 + String.valueOf(str2).length());
@@ -118,18 +118,18 @@ public abstract class gh0 {
                         sb.append(" on ");
                         sb.append(str2);
                         Log.e("GmsClient", sb.toString());
-                        rkf rkfVar = this.j;
+                        gmf gmfVar = this.j;
                         String str3 = (String) this.g.c;
-                        u2f.h(str3);
+                        n4f.h(str3);
                         String str4 = (String) this.g.d;
                         if (this.w == null) {
                             this.h.getClass();
                         }
-                        rkfVar.c(str3, str4, v4eVar, this.g.b);
+                        gmfVar.c(str3, str4, l6eVar, this.g.b);
                         this.C.incrementAndGet();
                     }
-                    v4e v4eVar2 = new v4e(this, this.C.get());
-                    this.r = v4eVar2;
+                    l6e l6eVar2 = new l6e(this, this.C.get());
+                    this.r = l6eVar2;
                     String o = o();
                     String n = n();
                     boolean p = p();
@@ -137,15 +137,15 @@ public abstract class gh0 {
                     if (p && i() < 17895000) {
                         throw new IllegalStateException("Internal Error, the minimum apk version of this BaseGmsClient is too low to support dynamic lookup. Start service action: ".concat(String.valueOf((String) this.g.c)));
                     }
-                    rkf rkfVar2 = this.j;
+                    gmf gmfVar2 = this.j;
                     String str5 = (String) this.g.c;
-                    u2f.h(str5);
+                    n4f.h(str5);
                     String str6 = (String) this.g.d;
                     String str7 = this.w;
                     if (str7 == null) {
                         str7 = this.h.getClass().getName();
                     }
-                    su2 b = rkfVar2.b(new fef(str5, str6, this.g.b), v4eVar2, str7);
+                    su2 b = gmfVar2.b(new uff(str5, str6, this.g.b), l6eVar2, str7);
                     if (!b.c()) {
                         ey eyVar2 = this.g;
                         String str8 = (String) eyVar2.c;
@@ -165,22 +165,22 @@ public abstract class gh0 {
                             bundle.putParcelable("pendingIntent", b.c);
                         }
                         int i3 = this.C.get();
-                        nhe nheVar = new nhe(this, i2, bundle);
-                        and andVar = this.k;
-                        andVar.sendMessage(andVar.obtainMessage(7, i3, -1, nheVar));
+                        cje cjeVar = new cje(this, i2, bundle);
+                        qod qodVar = this.k;
+                        qodVar.sendMessage(qodVar.obtainMessage(7, i3, -1, cjeVar));
                     }
                 }
             } else {
-                v4e v4eVar3 = this.r;
-                if (v4eVar3 != null) {
-                    rkf rkfVar3 = this.j;
+                l6e l6eVar3 = this.r;
+                if (l6eVar3 != null) {
+                    gmf gmfVar3 = this.j;
                     String str10 = (String) this.g.c;
-                    u2f.h(str10);
+                    n4f.h(str10);
                     String str11 = (String) this.g.d;
                     if (this.w == null) {
                         this.h.getClass();
                     }
-                    rkfVar3.c(str10, str11, v4eVar3, this.g.b);
+                    gmfVar3.c(str10, str11, l6eVar3, this.g.b);
                     this.r = null;
                 }
             }
@@ -188,19 +188,19 @@ public abstract class gh0 {
     }
 
     public void a(eh0 eh0Var) {
-        u2f.i(eh0Var, "Connection progress callbacks cannot be null.");
+        n4f.i(eh0Var, "Connection progress callbacks cannot be null.");
         this.o = eh0Var;
         A(2, null);
     }
 
     public IInterface b(IBinder iBinder) {
         iBinder.getClass();
-        int i = hn5.b;
+        int i = on5.b;
         IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.identitycredentials.internal.IIdentityCredentialService");
-        if (queryLocalInterface instanceof in5) {
-            return (in5) queryLocalInterface;
+        if (queryLocalInterface instanceof pn5) {
+            return (pn5) queryLocalInterface;
         }
-        return new gn5(iBinder);
+        return new nn5(iBinder);
     }
 
     public void c() {
@@ -209,7 +209,7 @@ public abstract class gh0 {
         synchronized (arrayList) {
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                ((wfd) arrayList.get(i)).d();
+                ((lhd) arrayList.get(i)).d();
             }
             arrayList.clear();
         }
@@ -227,14 +227,14 @@ public abstract class gh0 {
     public void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
         byte b;
         IInterface iInterface;
-        pgd pgdVar;
+        eid eidVar;
         long j;
         synchronized (this.l) {
             b = this.s;
             iInterface = this.p;
         }
         synchronized (this.m) {
-            pgdVar = this.n;
+            eidVar = this.n;
         }
         printWriter.append((CharSequence) str).append("mConnectState=");
         if (b != 1) {
@@ -265,10 +265,10 @@ public abstract class gh0 {
             printWriter.append((CharSequence) l()).append("@").append((CharSequence) Integer.toHexString(System.identityHashCode(iInterface.asBinder())));
         }
         printWriter.append(" mServiceBroker=");
-        if (pgdVar == null) {
+        if (eidVar == null) {
             printWriter.println("null");
         } else {
-            printWriter.append("IGmsServiceBroker@").println(Integer.toHexString(System.identityHashCode(pgdVar.a)));
+            printWriter.append("IGmsServiceBroker@").println(Integer.toHexString(System.identityHashCode(eidVar.a)));
         }
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US);
         if (this.c > 0) {
@@ -310,7 +310,7 @@ public abstract class gh0 {
             append2.println(sb2.toString());
         }
         if (this.e > j) {
-            printWriter.append((CharSequence) str).append("lastFailedStatus=").append((CharSequence) h4e.a(this.d));
+            printWriter.append((CharSequence) str).append("lastFailedStatus=").append((CharSequence) x5e.a(this.d));
             PrintWriter append3 = printWriter.append(" lastFailedTime=");
             long j4 = this.e;
             String format3 = simpleDateFormat.format(new Date(j4));
@@ -322,7 +322,7 @@ public abstract class gh0 {
         }
     }
 
-    public bb4[] f() {
+    public ab4[] f() {
         return D;
     }
 
@@ -338,7 +338,7 @@ public abstract class gh0 {
         return 17895000;
     }
 
-    public void j(sm5 sm5Var, Set set) {
+    public void j(zm5 zm5Var, Set set) {
         String attributionTag;
         Bundle h = h();
         if (Build.VERSION.SDK_INT < 31) {
@@ -357,34 +357,34 @@ public abstract class gh0 {
         }
         String str = attributionTag;
         short s = this.v;
-        int i = u35.a;
-        Scope[] scopeArr = qy4.F;
+        int i = c45.a;
+        Scope[] scopeArr = yy4.F;
         Bundle bundle = new Bundle();
-        bb4[] bb4VarArr = qy4.G;
-        qy4 qy4Var = new qy4(6, s, i, null, null, scopeArr, bundle, null, bb4VarArr, bb4VarArr, true, 0, false, str);
-        qy4Var.d = this.h.getPackageName();
-        qy4Var.h = h;
+        ab4[] ab4VarArr = yy4.G;
+        yy4 yy4Var = new yy4(6, s, i, null, null, scopeArr, bundle, null, ab4VarArr, ab4VarArr, true, 0, false, str);
+        yy4Var.d = this.h.getPackageName();
+        yy4Var.h = h;
         if (set != null) {
-            qy4Var.f = (Scope[]) set.toArray(new Scope[0]);
+            yy4Var.f = (Scope[]) set.toArray(new Scope[0]);
         }
         if (w()) {
-            qy4Var.n = new Account("<<default account>>", "com.google");
-            if (sm5Var != null) {
-                qy4Var.e = sm5Var.asBinder();
+            yy4Var.n = new Account("<<default account>>", "com.google");
+            if (zm5Var != null) {
+                yy4Var.e = zm5Var.asBinder();
             }
-        } else if (this instanceof ehd) {
-            qy4Var.n = null;
+        } else if (this instanceof tid) {
+            yy4Var.n = null;
         }
-        qy4Var.r = D;
-        qy4Var.s = f();
+        yy4Var.r = D;
+        yy4Var.s = f();
         if (x()) {
-            qy4Var.y = true;
+            yy4Var.y = true;
         }
         try {
             synchronized (this.m) {
-                pgd pgdVar = this.n;
-                if (pgdVar != null) {
-                    pgdVar.a(new xyd(this, this.C.get()), qy4Var);
+                eid eidVar = this.n;
+                if (eidVar != null) {
+                    eidVar.a(new n0e(this, this.C.get()), yy4Var);
                 } else {
                     Log.w("GmsClient", "mServiceBroker is null, client disconnected");
                 }
@@ -392,8 +392,8 @@ public abstract class gh0 {
         } catch (DeadObjectException e) {
             Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
             int i2 = this.C.get();
-            and andVar = this.k;
-            andVar.sendMessage(andVar.obtainMessage(6, i2, 3));
+            qod qodVar = this.k;
+            qodVar.sendMessage(qodVar.obtainMessage(6, i2, 3));
         } catch (RemoteException e2) {
             e = e2;
             Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
@@ -413,7 +413,7 @@ public abstract class gh0 {
             if (this.s != 5) {
                 if (q()) {
                     IInterface iInterface2 = this.p;
-                    u2f.i(iInterface2, "Client is connected but service is null");
+                    n4f.i(iInterface2, "Client is connected but service is null");
                     iInterface = iInterface2;
                 } else {
                     throw new IllegalStateException("Not connected. Call connect() and wait for onConnected() to be called.");
@@ -483,9 +483,9 @@ public abstract class gh0 {
     }
 
     public void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        cae caeVar = new cae(this, i, iBinder, bundle);
-        and andVar = this.k;
-        andVar.sendMessage(andVar.obtainMessage(1, i2, -1, caeVar));
+        sbe sbeVar = new sbe(this, i, iBinder, bundle);
+        qod qodVar = this.k;
+        qodVar.sendMessage(qodVar.obtainMessage(1, i2, -1, sbeVar));
     }
 
     public boolean v() {
@@ -497,7 +497,7 @@ public abstract class gh0 {
     }
 
     public boolean x() {
-        return this instanceof mj9;
+        return this instanceof sk9;
     }
 
     public final boolean y(int i, int i2, IInterface iInterface) {
@@ -522,7 +522,7 @@ public abstract class gh0 {
         } else {
             i = 4;
         }
-        and andVar = this.k;
-        andVar.sendMessage(andVar.obtainMessage(i, this.C.get(), 16));
+        qod qodVar = this.k;
+        qodVar.sendMessage(qodVar.obtainMessage(i, this.C.get(), 16));
     }
 }

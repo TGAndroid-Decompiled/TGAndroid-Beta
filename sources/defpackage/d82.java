@@ -1,136 +1,47 @@
 package defpackage;
 
-import android.view.View;
+import android.content.Intent;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class d82 implements t34 {
-    public final qic a;
+import org.telegram.ui.ActionBar.e;
+public final class d82 implements s42 {
+    public final fkc a;
     public final e51 b;
+    public final e c;
 
-    public d82(qic qicVar, e51 e51Var) {
-        this.a = qicVar;
+    public d82(e51 e51Var, fkc fkcVar, e eVar) {
+        this.a = fkcVar;
         this.b = e51Var;
+        this.c = eVar;
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new pm8(null, document));
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new pn8((String) arrayList.get(0)));
+        }
         this.b.W(true);
     }
 
     @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, q87 q87Var, boolean z, int i) {
-        this.a.a(new pm8(obj, document));
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
+        if (!arrayList.isEmpty()) {
+            this.a.a(new qn8((jea) arrayList.get(0)));
+        }
         this.b.W(true);
     }
 
     @Override
-    public final boolean z() {
-        return false;
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.c.getParentActivity().startActivityForResult(intent, 28);
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
     }
 
     @Override
-    public final void g(bcc bccVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void j(int i) {
-    }
-
-    @Override
-    public final void m(String str) {
-    }
-
-    @Override
-    public final void n() {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    public final void T() {
     }
 }

@@ -13,13 +13,13 @@ public final class vh implements View.OnClickListener {
     public final Object e;
     public final Object f;
 
-    public vh(m8 m8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, stb stbVar) {
+    public vh(n8 n8Var, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, e eVar, hvb hvbVar) {
         this.a = (byte) 14;
-        this.c = m8Var;
+        this.c = n8Var;
         this.d = arrayList;
         this.e = tL_messages_stickerSet;
         this.b = eVar;
-        this.f = stbVar;
+        this.f = hvbVar;
     }
 
     @Override
@@ -36,11 +36,11 @@ public final class vh implements View.OnClickListener {
         this.f = obj5;
     }
 
-    public vh(AtomicReference atomicReference, ce0 ce0Var, so5 so5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
+    public vh(AtomicReference atomicReference, ce0 ce0Var, zo5 zo5Var, TLRPC.TL_forumTopic tL_forumTopic, e eVar) {
         this.a = (byte) 1;
         this.c = atomicReference;
         this.d = ce0Var;
-        this.e = so5Var;
+        this.e = zo5Var;
         this.f = tL_forumTopic;
         this.b = eVar;
     }

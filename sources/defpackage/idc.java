@@ -1,33 +1,30 @@
 package defpackage;
-public final class idc implements Runnable {
-    public final byte a;
-    public final pdc b;
-    public final byte[] c;
 
-    public idc(pdc pdcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = pdcVar;
-        this.c = bArr;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
+public final class idc extends lp {
+    public final qdc c;
+
+    public idc(qdc qdcVar) {
+        this.c = qdcVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        pdc pdcVar = this.b;
-        switch (b) {
-            case 0:
-                pdcVar.s0(bArr);
-                return;
-            default:
-                pdcVar.B0();
-                pdcVar.W = bArr;
-                pdcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                pdc pdcVar2 = new pdc(9, pdcVar.V);
-                pdcVar2.I = pdcVar.I;
-                pdcVar2.H = pdcVar.H;
-                pdcVar.presentFragment(pdcVar2, true);
-                return;
+    public final int i(int i) {
+        qdc qdcVar = this.c;
+        yd9 adapter = qdcVar.n.getAdapter();
+        pdc pdcVar = qdcVar.s;
+        if (adapter == pdcVar) {
+            if ((pdcVar.d.get(i) instanceof Integer) || i >= pdcVar.x) {
+                return pdcVar.w;
+            }
+            return 1;
         }
+        gcb gcbVar = qdcVar.w;
+        SparseArray sparseArray = gcbVar.s;
+        if (i != gcbVar.E && (sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return 1;
+        }
+        return gcbVar.e.a();
     }
 }

@@ -1,4 +1,13 @@
 package defpackage;
-public interface yb6 {
-    void R(Object obj);
+
+import android.graphics.Rect;
+import android.widget.PopupWindow;
+public abstract class yb6 {
+    public static void a(PopupWindow popupWindow, Rect rect) {
+        popupWindow.setEpicenterBounds(rect);
+    }
+
+    public static void b(PopupWindow popupWindow, boolean z) {
+        popupWindow.setIsClippedToScreen(z);
+    }
 }

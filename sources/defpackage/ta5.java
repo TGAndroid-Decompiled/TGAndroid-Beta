@@ -1,10 +1,17 @@
 package defpackage;
+public final class ta5 extends yd3 {
+    public final nd5 F;
 
-import android.view.View;
-import org.telegram.ui.ActionBar.a;
-public final class ta5 extends View {
+    public ta5(nd5 nd5Var) {
+        this.F = nd5Var;
+    }
+
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), a.getCurrentActionBarHeight());
+    public final void P(ue9 ue9Var) {
+        nd5 nd5Var = this.F;
+        nd5Var.F1.invalidate();
+        nd5Var.P3.invalidate();
+        nd5Var.b.invalidate();
+        nd5Var.A1();
     }
 }

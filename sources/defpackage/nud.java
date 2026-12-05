@@ -1,45 +1,56 @@
 package defpackage;
 
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.os.Bundle;
+import android.os.Parcelable;
 public abstract class nud {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+    public static final int[] a = new int[0];
+    public static final byte[] b = new byte[0];
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length >= 0) {
-                if ((0 - 0) + length <= Integer.MAX_VALUE) {
-                    return;
-                }
-                throw ewd.a();
+    public static Parcelable a(String str, Bundle bundle) {
+        ClassLoader classLoader = nud.class.getClassLoader();
+        n4f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            return null;
+        }
+        bundle2.setClassLoader(classLoader);
+        return bundle2.getParcelable(str);
+    }
+
+    public static void b(Bundle bundle, Bundle bundle2) {
+        if (bundle != null && bundle2 != null) {
+            Parcelable a2 = a("MapOptions", bundle);
+            if (a2 != null) {
+                c(bundle2, "MapOptions", a2);
             }
-            throw new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-        } catch (ewd e) {
-            throw new IllegalArgumentException(e);
+            Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
+            if (a3 != null) {
+                c(bundle2, "StreetViewPanoramaOptions", a3);
+            }
+            Parcelable a4 = a("camera", bundle);
+            if (a4 != null) {
+                c(bundle2, "camera", a4);
+            }
+            if (bundle.containsKey("position")) {
+                bundle2.putString("position", bundle.getString("position"));
+            }
+            if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
+                bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
+            }
         }
     }
 
-    public static eud a(Object obj, Object obj2) {
-        eud eudVar = (eud) ((rkd) obj);
-        cud cudVar = (cud) eudVar.a(5);
-        cudVar.a(eudVar);
-        rkd rkdVar = (rkd) obj2;
-        if (cudVar.a.getClass().isInstance(rkdVar)) {
-            cudVar.a((eud) rkdVar);
-            return cudVar.c();
+    public static void c(Bundle bundle, String str, Parcelable parcelable) {
+        ClassLoader classLoader = nud.class.getClassLoader();
+        n4f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            bundle2 = new Bundle();
         }
-        pf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+        bundle2.setClassLoader(classLoader);
+        bundle2.putParcelable(str, parcelable);
+        bundle.putBundle("map_state", bundle2);
     }
 }

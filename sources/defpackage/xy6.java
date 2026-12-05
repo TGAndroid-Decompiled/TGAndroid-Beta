@@ -1,106 +1,290 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.AlphaAnimation;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.method.LinkMovementMethod;
+import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.ListView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
-import androidx.mediarouter.app.MediaRouteVolumeSlider;
-import androidx.mediarouter.app.OverlayListView;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class xy6 extends ArrayAdapter {
-    public final float a;
-    public final yy6 b;
+import java.util.Collections;
+import java.util.List;
+public final class xy6 extends qp {
+    public TextView E;
+    public LinearLayout F;
+    public Button G;
+    public ProgressBar H;
+    public ListView I;
+    public vy6 J;
+    public final ik K;
+    public boolean L;
+    public long M;
+    public final d1 N;
+    public final t07 f;
+    public final uy6 h;
+    public l07 n;
+    public ArrayList r;
+    public TextView s;
+    public TextView w;
+    public RelativeLayout x;
+    public TextView y;
 
-    public xy6(yy6 yy6Var, Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.b = yy6Var;
-        this.a = i0f.c(context);
+    public xy6(android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xy6.<init>(android.content.Context):void");
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        int i2;
-        int i3 = 0;
-        yy6 yy6Var = this.b;
-        if (view == null) {
-            view = LayoutInflater.from(viewGroup.getContext()).inflate(2131492931, viewGroup, false);
-        } else {
-            yy6.o(yy6Var.f0, (LinearLayout) view.findViewById(2131296736));
-            View findViewById = view.findViewById(2131296577);
-            ViewGroup.LayoutParams layoutParams = findViewById.getLayoutParams();
-            int i4 = yy6Var.e0;
-            layoutParams.width = i4;
-            layoutParams.height = i4;
-            findViewById.setLayoutParams(layoutParams);
+    public final void dismiss() {
+        try {
+            getContext().unregisterReceiver(this.K);
+        } catch (IllegalArgumentException unused) {
         }
-        g07 g07Var = (g07) getItem(i);
-        if (g07Var != null) {
-            boolean z = g07Var.g;
-            TextView textView = (TextView) view.findViewById(2131296566);
-            textView.setEnabled(z);
-            textView.setText(g07Var.d);
-            MediaRouteVolumeSlider mediaRouteVolumeSlider = (MediaRouteVolumeSlider) view.findViewById(2131296578);
-            Context context = viewGroup.getContext();
-            OverlayListView overlayListView = yy6Var.V;
-            int b = i0f.b(context);
-            int i5 = 255;
-            if (Color.alpha(b) != 255) {
-                b = mo2.k(b, ((Integer) overlayListView.getTag()).intValue());
-            }
-            mediaRouteVolumeSlider.a(b, b);
-            mediaRouteVolumeSlider.setTag(g07Var);
-            yy6Var.i0.put(g07Var, mediaRouteVolumeSlider);
-            mediaRouteVolumeSlider.b(!z);
-            mediaRouteVolumeSlider.setEnabled(z);
-            if (z) {
-                if (yy6Var.P) {
-                    if (g07Var.e() && !i07.g()) {
-                        i2 = 0;
-                    } else {
-                        i2 = g07Var.o;
-                    }
-                    if (i2 == 1) {
-                        mediaRouteVolumeSlider.setMax(g07Var.q);
-                        mediaRouteVolumeSlider.setProgress(g07Var.p);
-                        mediaRouteVolumeSlider.setOnSeekBarChangeListener(yy6Var.c0);
-                    }
+        super.dismiss();
+    }
+
+    public final void e(List list) {
+        this.M = SystemClock.uptimeMillis();
+        this.r.clear();
+        this.r.addAll(list);
+        this.J.notifyDataSetChanged();
+        d1 d1Var = this.N;
+        d1Var.removeMessages(3);
+        d1Var.removeMessages(2);
+        if (list.isEmpty()) {
+            i(0);
+            d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
+            return;
+        }
+        i(1);
+    }
+
+    public final void f() {
+        if (this.L) {
+            this.f.getClass();
+            t07.b();
+            ArrayList arrayList = new ArrayList(t07.c().j);
+            int size = arrayList.size();
+            while (true) {
+                int i = size - 1;
+                if (size <= 0) {
+                    break;
                 }
-                mediaRouteVolumeSlider.setMax(100);
-                mediaRouteVolumeSlider.setProgress(100);
-                mediaRouteVolumeSlider.setEnabled(false);
+                r07 r07Var = (r07) arrayList.get(i);
+                if (r07Var.d() || !r07Var.g || !r07Var.h(this.n)) {
+                    arrayList.remove(i);
+                }
+                size = i;
             }
-            ImageView imageView = (ImageView) view.findViewById(2131296577);
-            if (!z) {
-                i5 = (int) (this.a * 255.0f);
+            Collections.sort(arrayList, wy6.b);
+            if (SystemClock.uptimeMillis() - this.M >= 300) {
+                e(arrayList);
+                return;
             }
-            imageView.setAlpha(i5);
-            LinearLayout linearLayout = (LinearLayout) view.findViewById(2131296736);
-            if (yy6Var.a0.contains(g07Var)) {
-                i3 = 4;
-            }
-            linearLayout.setVisibility(i3);
-            HashSet hashSet = yy6Var.Y;
-            if (hashSet != null && hashSet.contains(g07Var)) {
-                AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
-                alphaAnimation.setDuration(0L);
-                alphaAnimation.setFillEnabled(true);
-                alphaAnimation.setFillAfter(true);
-                view.clearAnimation();
-                view.startAnimation(alphaAnimation);
-            }
+            d1 d1Var = this.N;
+            d1Var.removeMessages(1);
+            d1Var.sendMessageAtTime(d1Var.obtainMessage(1, arrayList), this.M + 300);
         }
-        return view;
+    }
+
+    public final void h(l07 l07Var) {
+        if (l07Var != null) {
+            if (!this.n.equals(l07Var)) {
+                this.n = l07Var;
+                if (this.L) {
+                    t07 t07Var = this.f;
+                    uy6 uy6Var = this.h;
+                    t07Var.h(uy6Var);
+                    t07Var.a(l07Var, uy6Var, 1);
+                }
+                f();
+                return;
+            }
+            return;
+        }
+        zf6.i("selector must not be null");
+    }
+
+    public final void i(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        return;
+                    }
+                    setTitle(2131689649);
+                    this.I.setVisibility(8);
+                    this.w.setVisibility(8);
+                    this.H.setVisibility(8);
+                    this.F.setVisibility(0);
+                    this.G.setVisibility(0);
+                    this.E.setVisibility(0);
+                    this.x.setVisibility(0);
+                    return;
+                }
+                setTitle(2131689641);
+                this.I.setVisibility(8);
+                this.w.setVisibility(8);
+                this.H.setVisibility(0);
+                this.F.setVisibility(8);
+                this.G.setVisibility(8);
+                this.E.setVisibility(4);
+                this.x.setVisibility(0);
+                return;
+            }
+            setTitle(2131689641);
+            this.I.setVisibility(0);
+            this.w.setVisibility(8);
+            this.H.setVisibility(8);
+            this.F.setVisibility(8);
+            this.G.setVisibility(8);
+            this.E.setVisibility(8);
+            this.x.setVisibility(8);
+            return;
+        }
+        setTitle(2131689641);
+        this.I.setVisibility(8);
+        this.w.setVisibility(0);
+        this.H.setVisibility(0);
+        this.F.setVisibility(8);
+        this.G.setVisibility(8);
+        this.E.setVisibility(8);
+        this.x.setVisibility(8);
     }
 
     @Override
-    public final boolean isEnabled(int i) {
-        return false;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L = true;
+        this.f.a(this.n, this.h, 1);
+        f();
+        d1 d1Var = this.N;
+        d1Var.removeMessages(2);
+        d1Var.removeMessages(3);
+        d1Var.removeMessages(1);
+        d1Var.sendMessageDelayed(d1Var.obtainMessage(2), 5000L);
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        String string;
+        boolean z;
+        super.onCreate(bundle);
+        setContentView(2131492928);
+        this.r = new ArrayList();
+        this.J = new vy6(getContext(), this.r);
+        this.s = (TextView) findViewById(2131296548);
+        this.w = (TextView) findViewById(2131296547);
+        this.x = (RelativeLayout) findViewById(2131296551);
+        this.y = (TextView) findViewById(2131296552);
+        this.E = (TextView) findViewById(2131296549);
+        this.F = (LinearLayout) findViewById(2131296541);
+        this.G = (Button) findViewById(2131296540);
+        this.H = (ProgressBar) findViewById(2131296546);
+        Context context = getContext();
+        Boolean bool = wqe.a;
+        boolean z2 = false;
+        if (bool == null) {
+            if (!wqe.c(context)) {
+                PackageManager packageManager = context.getPackageManager();
+                Boolean bool2 = wqe.e;
+                if (bool2 == null) {
+                    bool2 = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
+                    wqe.e = bool2;
+                }
+                if (!bool2.booleanValue() && !wqe.a(context) && !wqe.d(context)) {
+                    z = true;
+                    bool = Boolean.valueOf(z);
+                    wqe.a = bool;
+                }
+            }
+            z = false;
+            bool = Boolean.valueOf(z);
+            wqe.a = bool;
+        }
+        if (!bool.booleanValue()) {
+            Boolean bool3 = wqe.c;
+            if (bool3 == null) {
+                SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+                if (Build.VERSION.SDK_INT >= 30 && sensorManager != null && sensorManager.getDefaultSensor(36) != null) {
+                    z2 = true;
+                }
+                bool3 = Boolean.valueOf(z2);
+                wqe.c = bool3;
+            }
+            if (!bool3.booleanValue()) {
+                if (!wqe.c(context) && !wqe.b(context.getResources())) {
+                    if (wqe.d(context)) {
+                        string = context.getString(2131689646);
+                    } else {
+                        PackageManager packageManager2 = context.getPackageManager();
+                        Boolean bool4 = wqe.e;
+                        if (bool4 == null) {
+                            bool4 = Boolean.valueOf(packageManager2.hasSystemFeature("android.hardware.type.watch"));
+                            wqe.e = bool4;
+                        }
+                        if (bool4.booleanValue()) {
+                            string = context.getString(2131689648);
+                        } else if (wqe.a(context)) {
+                            string = context.getString(2131689643);
+                        } else {
+                            string = context.getString(2131689647);
+                        }
+                    }
+                } else {
+                    string = context.getString(2131689645);
+                }
+                this.y.setText(string);
+                this.E.setMovementMethod(LinkMovementMethod.getInstance());
+                this.G.setOnClickListener(new ve5(this, (byte) 26));
+                ListView listView = (ListView) findViewById(2131296539);
+                this.I = listView;
+                listView.setAdapter((ListAdapter) this.J);
+                this.I.setOnItemClickListener(this.J);
+                this.I.setEmptyView(findViewById(16908292));
+                getWindow().setLayout(y1f.a(getContext()), -2);
+                getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+            }
+        }
+        string = context.getString(2131689644);
+        this.y.setText(string);
+        this.E.setMovementMethod(LinkMovementMethod.getInstance());
+        this.G.setOnClickListener(new ve5(this, (byte) 26));
+        ListView listView2 = (ListView) findViewById(2131296539);
+        this.I = listView2;
+        listView2.setAdapter((ListAdapter) this.J);
+        this.I.setOnItemClickListener(this.J);
+        this.I.setEmptyView(findViewById(16908292));
+        getWindow().setLayout(y1f.a(getContext()), -2);
+        getContext().registerReceiver(this.K, new IntentFilter("android.intent.action.SCREEN_OFF"));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.L = false;
+        this.f.h(this.h);
+        d1 d1Var = this.N;
+        d1Var.removeMessages(1);
+        d1Var.removeMessages(2);
+        d1Var.removeMessages(3);
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public final void setTitle(CharSequence charSequence) {
+        this.s.setText(charSequence);
+    }
+
+    @Override
+    public final void setTitle(int i) {
+        this.s.setText(i);
     }
 }

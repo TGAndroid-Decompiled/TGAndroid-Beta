@@ -19,17 +19,17 @@ public final class eq2 implements Runnable {
                 oq2Var.q1.d.f3.g1(1, oq2Var.K1.b);
                 oq2Var.h1.a(false, true);
                 oq2Var.p0 = true;
-                kt4 kt4Var = oq2Var.t1;
-                pl.v1(kt4Var.r);
-                kt4Var.r.clearFocus();
+                st4 st4Var = oq2Var.t1;
+                pl.v1(st4Var.r);
+                st4Var.r.clearFocus();
                 return;
             case 1:
                 oq2Var.s1.d.f3.g1(1, oq2Var.K1.b);
                 oq2Var.i1.a(false, true);
                 oq2Var.p0 = true;
-                kt4 kt4Var2 = oq2Var.u1;
-                pl.v1(kt4Var2.r);
-                kt4Var2.r.clearFocus();
+                st4 st4Var2 = oq2Var.u1;
+                pl.v1(st4Var2.r);
+                st4Var2.r.clearFocus();
                 return;
             default:
                 Bundle bundle = new Bundle();

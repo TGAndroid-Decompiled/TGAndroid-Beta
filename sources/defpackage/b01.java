@@ -17,16 +17,16 @@ public abstract class b01 extends FrameLayout {
         super(context);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, sye.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        addView(imageView, j0f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
         a01 a01Var = new a01(context, true, null, (byte) 0);
         this.d = a01Var;
         a01Var.setReportChanges(true);
-        a01Var.setDelegate(new if9(this, (byte) 12));
+        a01Var.setDelegate(new ng9(this, (byte) 13));
         a01Var.setImportantForAccessibility(2);
-        addView(a01Var, sye.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        addView(a01Var, j0f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
-        addView(imageView2, sye.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        addView(imageView2, j0f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
         imageView.setImageResource(2131232083);
         imageView2.setImageResource(2131232082);
         this.a = (byte) 48;
@@ -35,10 +35,10 @@ public abstract class b01 extends FrameLayout {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int i = wtb.m6;
+        int i = lvb.m6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        uub.s(this.b, i, null, mode);
-        uub.s(this.c, i, null, mode);
+        jwb.s(this.b, i, null, mode);
+        jwb.s(this.c, i, null, mode);
     }
 
     @Override

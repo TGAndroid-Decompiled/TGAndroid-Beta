@@ -15,7 +15,7 @@ public final class up0 {
     public float e;
     public int f;
     public int g;
-    public nqb h;
+    public asb h;
     public TL_keyboard.KeyboardInlineButton i;
     public gr0 j;
     public er0 k;
@@ -25,7 +25,7 @@ public final class up0 {
     public final Paint o = new Paint(1);
     public final RectF p = new RectF();
     public final float[] q = new float[8];
-    public we6 r;
+    public gf6 r;
     public fg0 s;
     public Drawable t;
     public em u;
@@ -37,8 +37,8 @@ public final class up0 {
         this.a = runnable;
     }
 
-    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.stb r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.up0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, stb):boolean");
+    public final boolean a(android.graphics.Canvas r18, android.graphics.RectF r19, boolean r20, boolean r21, boolean r22, defpackage.hvb r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.up0.a(android.graphics.Canvas, android.graphics.RectF, boolean, boolean, boolean, hvb):boolean");
     }
 
     public final float b() {
@@ -51,7 +51,7 @@ public final class up0 {
                 this.a.run();
             }
         }
-        return en4.z(1.0f, this.w, 0.04f, 0.96f);
+        return tg4.A(1.0f, this.w, 0.04f, 0.96f);
     }
 
     public final void c(boolean z) {

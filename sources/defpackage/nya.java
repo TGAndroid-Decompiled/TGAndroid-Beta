@@ -1,37 +1,17 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-public final class nya implements nd {
+import android.view.View;
+public final class nya implements View.OnClickListener {
     public final byte a;
-    public final q0b b;
-    public final TL_stars.TL_starGiftUnique c;
+    public final d2b b;
 
-    public nya(q0b q0bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public nya(d2b d2bVar, byte b) {
         this.a = b;
-        this.b = q0bVar;
-        this.c = tL_starGiftUnique;
+        this.b = d2bVar;
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        q0b q0bVar = this.b;
-        switch (b) {
-            case 0:
-                k11 g = qdVar.g(-1, true, true);
-                g.d();
-                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
-                updatestargiftprice.stargift = q0bVar.p1();
-                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(q0bVar.a).sendRequest(updatestargiftprice, new ts8(q0bVar, g, tL_starGiftUnique, (byte) 16));
-                return;
-            default:
-                Context context = q0bVar.getContext();
-                l11.w(context, "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
-                return;
-        }
+    public final void onClick(android.view.View r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.nya.onClick(android.view.View):void");
     }
 }

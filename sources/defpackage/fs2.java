@@ -4,18 +4,18 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
-public abstract class fs2 extends Activity implements g76, m16 {
-    public final i76 a = new i76(this);
+public abstract class fs2 extends Activity implements p76, v16 {
+    public final r76 a = new r76(this);
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         keyEvent.getClass();
         View decorView = getWindow().getDecorView();
         decorView.getClass();
-        if (knc.d(decorView, keyEvent)) {
+        if (zoc.d(decorView, keyEvent)) {
             return true;
         }
-        return qxe.a(this, decorView, this, keyEvent);
+        return hze.a(this, decorView, this, keyEvent);
     }
 
     @Override
@@ -23,7 +23,7 @@ public abstract class fs2 extends Activity implements g76, m16 {
         keyEvent.getClass();
         View decorView = getWindow().getDecorView();
         decorView.getClass();
-        if (knc.d(decorView, keyEvent)) {
+        if (zoc.d(decorView, keyEvent)) {
             return true;
         }
         return super.dispatchKeyShortcutEvent(keyEvent);
@@ -38,16 +38,16 @@ public abstract class fs2 extends Activity implements g76, m16 {
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        int i = bh9.b;
-        zg9.b(this);
+        int i = gi9.b;
+        ei9.b(this);
     }
 
     @Override
     public void onSaveInstanceState(Bundle bundle) {
         bundle.getClass();
-        i76 i76Var = this.a;
-        i76Var.d("setCurrentState");
-        i76Var.f(x66.c);
+        r76 r76Var = this.a;
+        r76Var.d("setCurrentState");
+        r76Var.f(g76.c);
         super.onSaveInstanceState(bundle);
     }
 }

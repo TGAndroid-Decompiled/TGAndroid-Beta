@@ -1,95 +1,138 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class qva implements okb {
-    public static final Pattern h = Pattern.compile("(?:(\\d+):)?(\\d+):(\\d+)[:.](\\d+)");
-    public final boolean a;
-    public final ku3 b;
-    public LinkedHashMap d;
-    public float e = -3.4028235E38f;
-    public float f = -3.4028235E38f;
-    public final d38 c = new d38();
+import java.util.Arrays;
+public final class qva implements Cloneable {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public qva(List list) {
-        if (list != null && !list.isEmpty()) {
-            this.a = true;
-            String r = hic.r((byte[]) list.get(0));
-            v2f.f(r.startsWith("Format:"));
-            ku3 a = ku3.a(r);
-            a.getClass();
-            this.b = a;
-            b(new d38((byte[]) list.get(1)), StandardCharsets.UTF_8);
-            return;
-        }
-        this.a = false;
-        this.b = null;
-    }
-
-    public static int a(long j, ArrayList arrayList, ArrayList arrayList2) {
+    public qva() {
         int i;
-        ArrayList arrayList3;
-        int size = arrayList.size() - 1;
+        int i2 = 4;
         while (true) {
-            if (size >= 0) {
-                if (((Long) arrayList.get(size)).longValue() == j) {
-                    return size;
-                }
-                if (((Long) arrayList.get(size)).longValue() < j) {
-                    i = size + 1;
-                    break;
-                }
-                size--;
-            } else {
-                i = 0;
+            i = 40;
+            if (i2 >= 32) {
                 break;
             }
+            int i3 = (1 << i2) - 12;
+            if (40 <= i3) {
+                i = i3;
+                break;
+            }
+            i2++;
         }
-        arrayList.add(i, Long.valueOf(j));
-        if (i == 0) {
-            arrayList3 = new ArrayList();
-        } else {
-            arrayList3 = new ArrayList((Collection) arrayList2.get(i - 1));
+        int i4 = i / 4;
+        this.a = new int[i4];
+        this.b = new Object[i4];
+    }
+
+    public final void a(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 != 0 && i <= this.a[i2 - 1]) {
+            c(i, obj);
+            return;
         }
-        arrayList2.add(i, arrayList3);
-        return i;
-    }
-
-    public static long c(String str) {
-        Matcher matcher = h.matcher(str.trim());
-        if (!matcher.matches()) {
-            return -9223372036854775807L;
+        if (i2 >= this.a.length) {
+            int i3 = (i2 + 1) << 2;
+            int i4 = 4;
+            while (true) {
+                if (i4 >= 32) {
+                    break;
+                }
+                int i5 = (1 << i4) - 12;
+                if (i3 <= i5) {
+                    i3 = i5;
+                    break;
+                }
+                i4++;
+            }
+            int i6 = i3 / 4;
+            this.a = Arrays.copyOf(this.a, i6);
+            this.b = Arrays.copyOf(this.b, i6);
         }
-        String group = matcher.group(1);
-        String str2 = hic.a;
-        return (Long.parseLong(matcher.group(4)) * 10000) + (Long.parseLong(matcher.group(3)) * 1000000) + (Long.parseLong(matcher.group(2)) * 60000000) + (Long.parseLong(group) * 3600000000L);
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c = i2 + 1;
     }
 
-    @Override
-    public final void E(byte[] r44, int r45, int r46, defpackage.nkb r47, defpackage.lv2 r48) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qva.E(byte[], int, int, nkb, lv2):void");
+    public final qva clone() {
+        Object clone = super.clone();
+        clone.getClass();
+        qva qvaVar = (qva) clone;
+        qvaVar.a = (int[]) this.a.clone();
+        qvaVar.b = (Object[]) this.b.clone();
+        return qvaVar;
     }
 
-    @Override
-    public final int K() {
-        return 1;
+    public final void c(int i, Object obj) {
+        int a = ss3.a(this.c, i, this.a);
+        if (a >= 0) {
+            this.b[a] = obj;
+            return;
+        }
+        int i2 = ~a;
+        int i3 = this.c;
+        if (i2 < i3) {
+            Object[] objArr = this.b;
+            if (objArr[i2] == gqd.a) {
+                this.a[i2] = i;
+                objArr[i2] = obj;
+                return;
+            }
+        }
+        if (i3 >= this.a.length) {
+            int i4 = (i3 + 1) << 2;
+            int i5 = 4;
+            while (true) {
+                if (i5 >= 32) {
+                    break;
+                }
+                int i6 = (1 << i5) - 12;
+                if (i4 <= i6) {
+                    i4 = i6;
+                    break;
+                }
+                i5++;
+            }
+            int i7 = i4 / 4;
+            this.a = Arrays.copyOf(this.a, i7);
+            this.b = Arrays.copyOf(this.b, i7);
+        }
+        int i8 = this.c;
+        if (i8 - i2 != 0) {
+            int[] iArr = this.a;
+            int i9 = i2 + 1;
+            ft.b(i9, i2, i8, iArr, iArr);
+            Object[] objArr2 = this.b;
+            ft.c(i9, i2, this.c, objArr2, objArr2);
+        }
+        this.a[i2] = i;
+        this.b[i2] = obj;
+        this.c++;
     }
 
-    public final void b(defpackage.d38 r39, java.nio.charset.Charset r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qva.b(d38, java.nio.charset.Charset):void");
-    }
-
-    @Override
-    public final ekb s(int i, int i2, byte[] bArr) {
-        return ep9.c(this, bArr, i2);
-    }
-
-    @Override
-    public final void reset() {
+    public final String toString() {
+        int i = this.c;
+        if (i <= 0) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(i * 28);
+        sb.append('{');
+        int i2 = this.c;
+        for (int i3 = 0; i3 < i2; i3++) {
+            if (i3 > 0) {
+                sb.append(", ");
+            }
+            sb.append(this.a[i3]);
+            sb.append('=');
+            Object obj = this.b[i3];
+            if (obj != this) {
+                sb.append(obj);
+            } else {
+                sb.append("(this Map)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
     }
 }

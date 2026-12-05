@@ -1,12 +1,10 @@
 package defpackage;
+public interface zlb {
+    public static final yrf B = new yrf((byte) 26);
 
-import android.graphics.RectF;
-public final class zlb {
-    public final RectF a;
-    public final float b;
+    int I(mr4 mr4Var);
 
-    public zlb(RectF rectF, float f) {
-        this.a = rectF;
-        this.b = f;
-    }
+    boolean i(mr4 mr4Var);
+
+    bmb w(mr4 mr4Var);
 }

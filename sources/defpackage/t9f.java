@@ -1,25 +1,17 @@
 package defpackage;
+public final class t9f implements gx7 {
+    public static final t9f a = new Object();
 
-import android.os.Build;
-import android.webkit.WebView;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public abstract class t9f {
-    public static InvocationHandler a() {
-        ClassLoader classLoader;
-        if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = to.v();
-        } else {
-            try {
-                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
-                declaredMethod.setAccessible(true);
-                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
-            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                knb.h(e);
-                return null;
-            }
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
+        throw new ClassCastException();
     }
 }

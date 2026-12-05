@@ -2,7 +2,7 @@ package defpackage;
 
 import android.widget.EditText;
 import java.lang.ref.WeakReference;
-public final class e14 extends hz3 {
+public final class e14 extends iz3 {
     public final WeakReference a;
 
     public e14(EditText editText) {

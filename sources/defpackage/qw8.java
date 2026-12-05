@@ -1,181 +1,45 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
-import android.util.SparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class qw8 extends uoa {
-    public final ProfileActivity A2;
-    public boolean z2;
+public final class qw8 extends yd3 {
+    public int F = -1;
+    public final ProfileActivity G;
 
-    public qw8(ProfileActivity profileActivity, Context context, long j, moa moaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, stb stbVar, jm0 jm0Var) {
-        super(context, j, moaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, stbVar, jm0Var);
-        this.A2 = profileActivity;
+    public qw8(ProfileActivity profileActivity) {
+        this.G = profileActivity;
     }
 
     @Override
-    public final void N0(SparseArray sparseArray) {
-        char c;
-        ProfileActivity profileActivity = this.A2;
-        if (profileActivity.s1) {
-            int size = sparseArray.size();
-            int selectedTab = getSelectedTab();
-            if (!uoa.x0(selectedTab) && selectedTab != 8) {
-                if (selectedTab == 9) {
-                    c = 1;
-                } else {
-                    c = 65535;
-                }
-            } else {
-                c = 0;
-            }
-            if (c >= 0) {
-                if (c == 0) {
-                    profileActivity.K1(size);
-                }
-                profileActivity.C5[c].c(size, true);
-            }
-        }
+    public final long K(long j, long j2, long j3) {
+        return 0L;
     }
 
     @Override
-    public final void O0() {
-        FrameLayout frameLayout;
-        qw8 qw8Var;
-        ProfileActivity profileActivity = this.A2;
-        if (profileActivity.s1 && (frameLayout = profileActivity.z5[0]) != null && (qw8Var = profileActivity.O) != null) {
-            ProfileActivity.p3(frameLayout, 1.0f - qw8Var.getBottomButtonStoriesVisibility());
-        }
+    public final void N() {
+        pl.e3(new vj8(this, (byte) 15));
     }
 
     @Override
-    public final boolean S0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
-        return this.A2.g(chatParticipant, z, false, view);
-    }
-
-    @Override
-    public final void S1(boolean z) {
-        int i;
-        int i2;
-        super.S1(z);
-        ProfileActivity profileActivity = this.A2;
-        boolean z2 = profileActivity.t1;
-        sla slaVar = this.b0;
-        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
-            if (!this.z2 && (i2 = profileActivity.u1) > 0 && slaVar != null) {
-                this.z2 = true;
-                slaVar.Q = i2;
-                slaVar.e();
-            }
-            profileActivity.w1 = true;
-            j1(14);
-        } else if (profileActivity.t1 && profileActivity.w1 && !this.z2 && (i = profileActivity.u1) > 0 && slaVar != null) {
-            this.z2 = true;
-            slaVar.Q = i;
-            slaVar.e();
-        }
-    }
-
-    @Override
-    public final void U0() {
+    public final void P(ue9 ue9Var) {
         RectF rectF = ProfileActivity.a7;
-        ProfileActivity profileActivity = this.A2;
-        boolean z = true;
-        profileActivity.X3(true);
-        qw8 qw8Var = profileActivity.O;
-        if (qw8Var == null || !qw8Var.r0()) {
-            z = false;
+        this.G.J3();
+    }
+
+    @Override
+    public final void m() {
+        boolean isEmpty = this.p.isEmpty();
+        boolean isEmpty2 = this.r.isEmpty();
+        boolean isEmpty3 = this.s.isEmpty();
+        boolean isEmpty4 = this.q.isEmpty();
+        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            ofFloat.addUpdateListener(new pd6(this, (byte) 23));
+            ofFloat.setDuration(this.e);
+            ofFloat.start();
+            this.F = this.G.getNotificationCenter().p(null, this.F, true);
         }
-        if (profileActivity.u6 != z) {
-            profileActivity.u6 = z;
-            if (z) {
-                profileActivity.k3(false);
-                pl.e3(new x96(profileActivity, (byte) 4));
-            }
-        }
-    }
-
-    @Override
-    public final void V0(boolean z) {
-        int i;
-        ProfileActivity profileActivity = this.A2;
-        Activity parentActivity = profileActivity.getParentActivity();
-        i = ((e) profileActivity).classGuid;
-        pl.A2(parentActivity, i);
-        profileActivity.a.G0();
-        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
-        fu fuVar = profileActivity.Z;
-        fuVar.setPivotX(fuVar.getMeasuredWidth() / 2.0f);
-        pl.V3(profileActivity.Z, !z, 0.95f, true, true);
-        profileActivity.i4(false);
-    }
-
-    @Override
-    public final void W0() {
-        this.A2.W();
-    }
-
-    @Override
-    public final void X0(float f) {
-        O0();
-        ProfileActivity profileActivity = this.A2;
-        qw8 qw8Var = profileActivity.O;
-        if (qw8Var != null && profileActivity.s1) {
-            if (profileActivity.z5[0] != null) {
-                profileActivity.z5[0].setTranslationX(qw8Var.c0(8, true));
-            }
-            if (profileActivity.z5[1] != null) {
-                profileActivity.z5[1].setTranslationX(profileActivity.O.c0(9, false));
-            }
-            profileActivity.K1(profileActivity.M6);
-            profileActivity.J3();
-        }
-    }
-
-    @Override
-    public final int g1(int i) {
-        RectF rectF = ProfileActivity.a7;
-        return i;
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override
-    public final boolean k0() {
-        ProfileActivity profileActivity = this.A2;
-        if (profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        pl.e3(new rj8(this, (byte) 14));
-    }
-
-    @Override
-    public final void p1(boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qw8.p1(boolean):void");
-    }
-
-    @Override
-    public final boolean v0() {
-        return this.A2.s1;
-    }
-
-    @Override
-    public final boolean w0() {
-        return this.A2.s1;
+        super.m();
     }
 }

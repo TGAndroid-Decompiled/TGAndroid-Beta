@@ -1,17 +1,22 @@
 package defpackage;
-public final class yvd implements xv7 {
-    public static final yvd a = new Object();
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)));
+import java.util.AbstractMap;
+public final class yvd extends wud {
+    public final ewd r;
+
+    public yvd(ewd ewdVar) {
+        super((byte) 4);
+        this.r = ewdVar;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object get(int i) {
+        mwd mwdVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(mwdVar.c.x.get(i), mwdVar.d.get(i));
+    }
+
+    @Override
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

@@ -1,17 +1,11 @@
 package defpackage;
-public final class xte implements xv7 {
-    public static final xte a = new Object();
+public final class xte {
+    public static final su5 a;
 
     static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        int i = lvd.r;
+        Object[] objArr = tyd.F;
+        new yzd("FIDO");
+        a = new su5(Boolean.FALSE);
     }
 }

@@ -1,17 +1,10 @@
 package defpackage;
-public final class d7e implements xv7 {
-    public static final d7e a = new Object();
+public final class d7e {
+    public final uvd a;
+    public final e7e b;
 
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public d7e(uvd uvdVar, String str, Object[] objArr) {
+        this.a = uvdVar;
+        this.b = new e7e(uvdVar.getClass(), str, objArr);
     }
 }

@@ -1,19 +1,14 @@
 package defpackage;
+public final class qja {
+    public double a;
+    public double b;
 
-import android.content.Context;
-public final class qja extends cka {
-    public final sja O;
-
-    public qja(sja sjaVar, Context context, stb stbVar) {
-        super(0, stbVar, context);
-        this.O = sjaVar;
+    public qja(double d, double d2) {
+        this.a = d;
+        this.b = d2;
     }
 
-    @Override
-    public final String a() {
-        if (this.O.f.R1) {
-            return qf6.M0(2131745896, null);
-        }
-        return qf6.M0(2131750441, null);
+    public final double a(double d, double d2) {
+        return Math.sqrt(Math.pow(d2 - this.b, 2.0d) + Math.pow(d - this.a, 2.0d));
     }
 }

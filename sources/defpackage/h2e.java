@@ -1,23 +1,35 @@
 package defpackage;
+public final class h2e extends afe {
+    private static final h2e zzb;
+    private int zzd;
+    private l3e zze;
+    private l3e zzf;
+    private int zzg;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h2e extends c4 {
-    public static final Parcelable.Creator<h2e> CREATOR = new z0e((byte) 3);
-    public final int a;
-    public final zjd b;
-
-    public h2e(int i, zjd zjdVar) {
-        this.a = i;
-        this.b = zjdVar;
+    static {
+        ?? afeVar = new afe();
+        zzb = afeVar;
+        afe.k(h2e.class, afeVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.s(parcel, r);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new cde(zzb);
+                }
+                return new afe();
+            }
+            return new rne(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", w3e.b});
+        }
+        return (byte) 1;
     }
 }

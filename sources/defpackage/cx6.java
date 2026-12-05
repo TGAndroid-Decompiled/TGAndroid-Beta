@@ -1,42 +1,43 @@
 package defpackage;
-
-import android.net.Uri;
-import j$.util.Objects;
 public class cx6 {
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final Uri a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final String f;
-    public final String g;
-
-    static {
-        String str = hic.a;
-        h = "0";
-        i = "1";
-        j = "2";
-        k = "3";
-        l = "4";
-        m = "5";
-        n = "6";
-    }
+    public static final cx6 i = new cx6(new bx6());
+    public static final String j = "0";
+    public static final String k = "1";
+    public static final String l = "2";
+    public static final String m = "3";
+    public static final String n = "4";
+    public static final String o = "5";
+    public static final String p = "6";
+    public static final String q = "7";
+    public final long a;
+    public final long b;
+    public final long c;
+    public final long d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
 
     public cx6(bx6 bx6Var) {
-        this.a = bx6Var.a;
-        this.b = bx6Var.b;
-        this.c = bx6Var.c;
-        this.d = bx6Var.d;
-        this.e = bx6Var.e;
-        this.f = bx6Var.f;
-        this.g = bx6Var.g;
+        this.a = wjc.i0(bx6Var.a);
+        this.c = wjc.i0(bx6Var.b);
+        this.b = bx6Var.a;
+        this.d = bx6Var.b;
+        this.e = bx6Var.c;
+        this.f = bx6Var.d;
+        this.g = bx6Var.e;
+        this.h = bx6Var.f;
+    }
+
+    public final bx6 a() {
+        ?? obj = new Object();
+        obj.a = this.b;
+        obj.b = this.d;
+        obj.c = this.e;
+        obj.d = this.f;
+        obj.e = this.g;
+        obj.f = this.h;
+        return obj;
     }
 
     public final boolean equals(Object obj) {
@@ -47,43 +48,15 @@ public class cx6 {
             return false;
         }
         cx6 cx6Var = (cx6) obj;
-        if (this.a.equals(cx6Var.a) && Objects.equals(this.b, cx6Var.b) && Objects.equals(this.c, cx6Var.c) && this.d == cx6Var.d && this.e == cx6Var.e && Objects.equals(this.f, cx6Var.f) && Objects.equals(this.g, cx6Var.g)) {
+        if (this.b == cx6Var.b && this.d == cx6Var.d && this.e == cx6Var.e && this.f == cx6Var.f && this.g == cx6Var.g && this.h == cx6Var.h) {
             return true;
         }
         return false;
     }
 
     public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4 = this.a.hashCode() * 31;
-        int i2 = 0;
-        String str = this.b;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        int i3 = (hashCode4 + hashCode) * 31;
-        String str2 = this.c;
-        if (str2 == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = str2.hashCode();
-        }
-        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
-        String str3 = this.f;
-        if (str3 == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = str3.hashCode();
-        }
-        int i5 = (i4 + hashCode3) * 31;
-        String str4 = this.g;
-        if (str4 != null) {
-            i2 = str4.hashCode();
-        }
-        return i5 + i2;
+        long j2 = this.b;
+        long j3 = this.d;
+        return (((((((((((int) (j2 ^ (j2 >>> 32))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.e ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0);
     }
 }

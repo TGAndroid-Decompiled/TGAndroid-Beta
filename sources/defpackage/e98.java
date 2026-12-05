@@ -1,71 +1,46 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class e98 extends ReplacementSpan {
-    public final byte a;
-    public int b;
-    public final Object c;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import org.telegram.ui.p;
+public final class e98 implements TextWatcher {
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final p d;
 
-    public e98(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.b = i;
-        paint.setColor(wtb.p1(0.3f, wtb.w0(null, wtb.ee, false)));
+    public e98(p pVar) {
+        this.d = pVar;
     }
 
-    public final void a(int i) {
-        b98 b98Var = (b98) this.c;
-        if (b98Var != null) {
-            b98Var.a = i / 2.0f;
-            b98Var.d();
-            this.b = i;
+    @Override
+    public final void afterTextChanged(android.text.Editable r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e98.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        boolean z = false;
+        if (i2 == 0 && i3 == 1) {
+            if (TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1) {
+                z = true;
+            }
+            this.b = z;
+            this.a = 1;
+        } else if (i2 == 1 && i3 == 0) {
+            if (charSequence.charAt(i) == '/' && i > 0) {
+                this.b = false;
+                this.a = 3;
+                this.c = i - 1;
+                return;
+            }
+            this.a = 2;
+        } else {
+            this.a = -1;
         }
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                b98 b98Var = (b98) obj;
-                if (b98Var != null) {
-                    int i6 = (i3 + i5) / 2;
-                    int i7 = this.b;
-                    b98Var.setBounds((int) (pl.M(3.0f) + f), i6 - this.b, (int) (f + pl.M(5.0f) + i7), i6 + i7);
-                    b98Var.draw(canvas);
-                    return;
-                }
-                return;
-            default:
-                float M = ((i3 + i5) / 2.0f) + pl.M(1.33f);
-                RectF rectF = pl.P;
-                float M2 = pl.M(6.66f) / 2.0f;
-                rectF.set(f, M - M2, this.b + f, M + M2);
-                Paint paint2 = (Paint) obj;
-                paint2.setColor(wtb.p1(0.3f, wtb.w0(null, wtb.ee, false)));
-                canvas.drawRoundRect(rectF, M2, M2, paint2);
-                return;
-        }
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return pl.M(3.0f) + pl.M(3.0f) + this.b;
-            default:
-                return this.b;
-        }
-    }
-
-    public e98(boolean z, int i, int i2) {
-        this.a = (byte) 0;
-        this.b = pl.M(21.0f);
-        this.c = z ? b98.c(i, i2) : b98.a(i, i2);
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

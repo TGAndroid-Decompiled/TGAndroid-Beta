@@ -1,18 +1,17 @@
 package defpackage;
-public enum a4f implements hvd {
-    TYPE_UNKNOWN(0),
-    TYPE_THIN(1),
-    TYPE_THICK(2),
-    TYPE_GMV(3);
-    
-    public final byte a;
+public final class a4f implements gx7 {
+    public static final a4f a = new Object();
 
-    a4f(int i) {
-        this.a = i;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

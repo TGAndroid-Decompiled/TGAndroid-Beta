@@ -1,128 +1,99 @@
 package defpackage;
+public final class jc8 implements ckc {
+    public final byte a;
+    public final rc8 b;
+    public final uc8 c;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-public final class jc8 extends FrameLayout {
-    public final RectF a;
-    public boolean b;
-    public final Activity c;
-    public final rc8 d;
-
-    public jc8(rc8 rc8Var, Activity activity, Activity activity2) {
-        super(activity);
-        this.d = rc8Var;
-        this.c = activity2;
-        this.a = new RectF();
+    public jc8(rc8 rc8Var, uc8 uc8Var, byte b) {
+        this.a = b;
+        this.b = rc8Var;
+        this.c = uc8Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        rc8 rc8Var = this.d;
-        Paint paint = rc8Var.q1;
-        int i = rc8Var.r1 - rc8Var.r0;
-        int M = pl.M(30.0f) + getMeasuredHeight() + rc8Var.r0;
-        float M2 = pl.M(12.0f);
-        int i2 = rc8Var.r0;
-        if (i + i2 < M2) {
-            f = 1.0f - Math.min(1.0f, ((M2 - i) - i2) / M2);
-        } else {
-            f = 1.0f;
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        uc8 uc8Var = this.c;
+        rc8 rc8Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                Long l2 = (Long) obj4;
+                long currentTimeMillis = System.currentTimeMillis();
+                wc8 wc8Var = rc8Var.x;
+                a40 a40Var = wc8Var.G2;
+                tjb tjbVar = (tjb) a40Var.c;
+                if (tjbVar == null) {
+                    ((ljb) wc8Var.K1).g(false);
+                    wc8Var.setActive(true);
+                    wc8Var.N3 = false;
+                    wc8Var.c1 = new zu2(runnable, (byte) 5);
+                    if (bool.booleanValue()) {
+                        wc8Var.e1(false);
+                    }
+                    pl.f3(runnable, 400L);
+                    return;
+                }
+                tjbVar.firstFrameRendered = false;
+                a40Var.a = false;
+                tjbVar.setOnReadyListener(new ib8(runnable, currentTimeMillis, (byte) 1));
+                ((ljb) wc8Var.K1).g(false);
+                x89 x89Var = wc8Var.t0;
+                if (x89Var != null) {
+                    x89Var.setAnimation(uc8Var.u);
+                }
+                if (wc8Var.L2 > 0 && l.longValue() > wc8Var.L2 - 1400) {
+                    l = 0L;
+                }
+                wc8Var.Q0(l.longValue(), true);
+                wc8Var.N3 = false;
+                pl.f3(runnable, 400L);
+                if (bool.booleanValue()) {
+                    wc8Var.e1(false);
+                    return;
+                }
+                return;
+            default:
+                Long l3 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                Long l4 = (Long) obj4;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                wc8 wc8Var2 = rc8Var.x;
+                a40 a40Var2 = wc8Var2.G2;
+                tjb tjbVar2 = (tjb) a40Var2.c;
+                if (tjbVar2 == null) {
+                    ((ljb) wc8Var2.K1).g(false);
+                    wc8Var2.setActive(true);
+                    wc8Var2.N3 = false;
+                    wc8Var2.c1 = new zu2(runnable2, (byte) 6);
+                    if (bool2.booleanValue()) {
+                        wc8Var2.e1(false);
+                    }
+                    pl.f3(runnable2, 400L);
+                    return;
+                }
+                tjbVar2.firstFrameRendered = false;
+                a40Var2.a = false;
+                tjbVar2.setOnReadyListener(new ib8(runnable2, currentTimeMillis2, (byte) 2));
+                ((ljb) wc8Var2.K1).g(false);
+                x89 x89Var2 = wc8Var2.t0;
+                if (x89Var2 != null) {
+                    x89Var2.setAnimation(uc8Var.u);
+                }
+                if (wc8Var2.L2 > 0 && l3.longValue() > wc8Var2.L2 - 1400) {
+                    l3 = 0L;
+                }
+                wc8Var2.Q0(l3.longValue(), true);
+                wc8Var2.N3 = false;
+                pl.f3(runnable2, 400L);
+                if (bool2.booleanValue()) {
+                    wc8Var2.e1(false);
+                    return;
+                }
+                return;
         }
-        int i3 = pl.m;
-        int i4 = i + i3;
-        rc8Var.q0.setBounds(0, i4, getMeasuredWidth(), M - i3);
-        rc8Var.q0.draw(canvas);
-        if (f != 1.0f) {
-            paint.setColor(wtb.v0(wtb.h5, rc8Var.H0));
-            int i5 = rc8Var.r0 + i4;
-            RectF rectF = this.a;
-            rectF.set(rc8Var.s0, rc8Var.r0 + i4, getMeasuredWidth() - rc8Var.s0, pl.M(24.0f) + i5);
-            float f2 = M2 * f;
-            canvas.drawRoundRect(rectF, f2, f2, paint);
-        }
-        int v0 = wtb.v0(wtb.h5, rc8Var.H0);
-        paint.setColor(Color.argb((int) (rc8Var.k1.getAlpha() * 255.0f), (int) (Color.red(v0) * 0.8f), (int) (Color.green(v0) * 0.8f), (int) (Color.blue(v0) * 0.8f)));
-        canvas.drawRect(rc8Var.s0, 0.0f, getMeasuredWidth() - rc8Var.s0, pl.m, paint);
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            rc8 rc8Var = this.d;
-            if (rc8Var.r1 != 0 && motionEvent.getY() < rc8Var.r1 && rc8Var.k1.getAlpha() == 0.0f) {
-                rc8Var.dismiss();
-                return true;
-            }
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        rc8 rc8Var = this.d;
-        rc8Var.p1 = true;
-        super.onLayout(z, i, i2, i3, i4);
-        rc8Var.p1 = false;
-        rc8Var.z0(false);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int size = View.MeasureSpec.getSize(i2);
-        this.b = true;
-        rc8 rc8Var = this.d;
-        kc8 kc8Var = rc8Var.i1;
-        int i4 = rc8Var.s0;
-        setPadding(i4, pl.m, i4, 0);
-        this.b = false;
-        int paddingTop = size - getPaddingTop();
-        View.MeasureSpec.getSize(i);
-        ((FrameLayout.LayoutParams) rc8Var.l1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        this.b = true;
-        int M = pl.M(80.0f);
-        gj4 gj4Var = rc8Var.h1;
-        int i5 = ((rc8) gj4Var.b).u1;
-        for (int i6 = 0; i6 < i5; i6++) {
-            ViewGroup O = gj4Var.O(this.c, i6);
-            O.measure(i, 0);
-            M += O.getMeasuredHeight();
-        }
-        if (M < paddingTop) {
-            i3 = paddingTop - M;
-        } else {
-            i3 = paddingTop / 5;
-        }
-        if (kc8Var.getPaddingTop() != i3) {
-            kc8Var.getPaddingTop();
-            kc8Var.setPadding(0, i3, 0, 0);
-        }
-        this.b = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, 1073741824));
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.d.I && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
     }
 }

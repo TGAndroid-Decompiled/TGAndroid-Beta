@@ -7,7 +7,7 @@ public final class m50 {
     public float f;
     public boolean g;
     public final Paint h;
-    public md2 i;
+    public ld2 i;
     public int p;
     public int q;
     public float r;
@@ -21,21 +21,21 @@ public final class m50 {
     public final float m = 120.0f;
     public final byte n = 61;
     public final float[] o = new float[6];
-    public final oj2[] a = new oj2[2];
+    public final nj2[] a = new nj2[2];
 
     public m50() {
         for (int i = 0; i < 2; i++) {
-            oj2[] oj2VarArr = this.a;
-            oj2 oj2Var = new oj2();
-            oj2VarArr[i] = oj2Var;
-            oj2Var.g = pl.M(24.0f);
-            oj2Var.j = 1.0f;
+            nj2[] nj2VarArr = this.a;
+            nj2 nj2Var = new nj2();
+            nj2VarArr[i] = nj2Var;
+            nj2Var.g = pl.M(24.0f);
+            nj2Var.j = 1.0f;
         }
         this.h = new Paint(1);
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (!hc6.e(32)) {
+        if (!rc6.e(32)) {
             return;
         }
         Paint paint = this.h;
@@ -48,7 +48,7 @@ public final class m50 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (hc6.e(32)) {
+        if (rc6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -104,10 +104,10 @@ public final class m50 {
                 iArr[i3] = (int) (fArr[i3] * f3);
                 i3++;
             }
-            oj2[] oj2VarArr = this.a;
-            oj2 oj2Var = oj2VarArr[0];
-            while (i < oj2Var.f) {
-                float[] fArr4 = oj2Var.i;
+            nj2[] nj2VarArr = this.a;
+            nj2 nj2Var = nj2VarArr[0];
+            while (i < nj2Var.f) {
+                float[] fArr4 = nj2Var.i;
                 fArr4[i] = iArr[i / 2];
                 fArr4[i + 1] = 0.0f;
                 i += 2;
@@ -117,9 +117,9 @@ public final class m50 {
             for (int i4 = 0; i4 < 3; i4++) {
                 iArr[i4] = (int) (fArr[i4 + 3] * f3);
             }
-            oj2 oj2Var2 = oj2VarArr[c2];
-            for (int i5 = 0; i5 < oj2Var2.f; i5 += 2) {
-                float[] fArr5 = oj2Var2.i;
+            nj2 nj2Var2 = nj2VarArr[c2];
+            for (int i5 = 0; i5 < nj2Var2.f; i5 += 2) {
+                float[] fArr5 = nj2Var2.i;
                 fArr5[i5] = iArr[i5 / 2];
                 fArr5[i5 + 1] = 0.0f;
             }
@@ -127,9 +127,9 @@ public final class m50 {
             if (M > pl.M(26.0f)) {
                 M = pl.M(26.0f);
             }
-            oj2 oj2Var3 = oj2VarArr[0];
-            oj2VarArr[c2].g = M;
-            oj2Var3.g = M;
+            nj2 nj2Var3 = nj2VarArr[0];
+            nj2VarArr[c2].g = M;
+            nj2Var3.g = M;
             canvas.save();
             float f13 = (float) (this.r + 0.6d);
             this.r = f13;
@@ -137,29 +137,29 @@ public final class m50 {
             canvas.save();
             float f14 = (this.f * 0.04f) + 1.0f;
             canvas.scale(f14, f14, f, f2);
-            oj2 oj2Var4 = oj2VarArr[0];
+            nj2 nj2Var4 = nj2VarArr[0];
             Paint paint = this.h;
-            oj2Var4.a(f, f2, canvas, paint);
+            nj2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float z2 = en4.z(1.0f, this.f, 0.04f, 1.0f);
-            canvas.scale(z2, z2, f, f2);
-            oj2VarArr[c2].a(f, f2, canvas, paint);
+            float A = tg4.A(1.0f, this.f, 0.04f, 1.0f);
+            canvas.scale(A, A, f, f2);
+            nj2VarArr[c2].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, stb stbVar) {
-        if (!hc6.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, hvb hvbVar) {
+        if (!rc6.e(32)) {
             return;
         }
         byte b = this.n;
         Paint paint = this.h;
         if (z) {
-            paint.setColor(wtb.v0(wtb.Ec, stbVar));
+            paint.setColor(lvb.v0(lvb.Ec, hvbVar));
             paint.setAlpha((int) (b * f3));
         } else {
-            paint.setColor(wtb.v0(wtb.Ze, stbVar));
+            paint.setColor(lvb.v0(lvb.Ze, hvbVar));
             paint.setAlpha((int) (b * f3));
         }
         b(canvas, f, f2);
@@ -172,7 +172,7 @@ public final class m50 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (!hc6.e(32)) {
+        if (!rc6.e(32)) {
             return;
         }
         float f3 = 0.0f;
@@ -218,7 +218,7 @@ public final class m50 {
             }
             float f6 = f5 / 6.0f;
             if (f6 > 0.52f) {
-                f2 = x07.z(f6, 0.4f, f4, f2);
+                f2 = wx6.B(f6, 0.4f, f4, f2);
             }
         }
         while (true) {

@@ -1,41 +1,57 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class d26 implements DialogInterface.OnDismissListener {
+import android.view.View;
+public final class d26 implements View.OnClickListener {
     public final byte a;
-    public final int b;
-    public final qsa c;
-    public final Object d;
+    public final d36 b;
 
-    public d26(qsa qsaVar, Object obj, int i, byte b) {
+    public d26(d36 d36Var, byte b) {
         this.a = b;
-        this.c = qsaVar;
-        this.d = obj;
-        this.b = i;
+        this.b = d36Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        qsa qsaVar = this.c;
+        d36 d36Var = this.b;
         switch (b) {
             case 0:
-                u26 u26Var = (u26) qsaVar;
-                if (u26Var.U1 == ((i26) obj)) {
-                    u26Var.U1 = null;
+                if (d36Var.N0) {
+                    d36Var.v0(null, true);
+                    return;
+                } else {
+                    d36Var.G0(0);
+                    return;
                 }
-                u26Var.s0(false);
-                u26Var.G0(i);
+            case 1:
+                int i = d36Var.a1;
+                d36Var.G0(1);
+                d36Var.postDelayed(new h26(d36Var, (byte) 1), 350L);
+                r26 r26Var = new r26(d36Var, d36Var.getContext(), d36Var.K1);
+                d36Var.U1 = r26Var;
+                r26Var.u1 = new k26(d36Var);
+                r26Var.E0(new y22(d36Var, (byte) 4));
+                r26Var.setOnDismissListener(new m26(d36Var, r26Var, i, (byte) 0));
+                r26Var.show();
+                d36Var.s0(true);
+                return;
+            case 2:
+                d36Var.i0();
+                n8 n8Var = d36Var.L1;
+                if (n8Var != null && n8Var.isShowing()) {
+                    d36Var.L1.d(true);
+                    return;
+                }
+                return;
+            case 3:
+                d36Var.p0();
                 return;
             default:
-                c28 c28Var = (c28) qsaVar;
-                c28Var.i2 = null;
-                if (((boolean[]) obj)[0]) {
-                    c28Var.A0(false);
+                d36Var.G0(2);
+                if (!(d36Var.M0 instanceof dtb)) {
+                    d36Var.h0(true);
+                    return;
                 }
-                c28Var.S0(i);
                 return;
         }
     }

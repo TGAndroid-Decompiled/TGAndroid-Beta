@@ -17,36 +17,36 @@ public final class fy0 extends FrameLayout {
     public boolean e;
     public boolean f;
 
-    public fy0(int i, stb stbVar, Context context) {
+    public fy0(int i, hvb hvbVar, Context context) {
         super(context);
         int i2;
         int i3;
         this.f = false;
         this.d = i;
         if (i != 4) {
-            setBackgroundDrawable(wtb.K0(stbVar, false));
+            setBackgroundDrawable(lvb.K0(hvbVar, false));
         }
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        uub.s(imageView, wtb.J5, stbVar, PorterDuff.Mode.MULTIPLY);
-        if (qf6.a0) {
+        jwb.s(imageView, lvb.J5, hvbVar, PorterDuff.Mode.MULTIPLY);
+        if (ag6.a0) {
             i2 = 5;
         } else {
             i2 = 3;
         }
-        addView(imageView, sye.e(56, 48, i2 | 16));
+        addView(imageView, j0f.e(56, 48, i2 | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
-        uub.s(imageView2, wtb.h7, stbVar, PorterDuff.Mode.SRC_IN);
-        if (qf6.a0) {
+        jwb.s(imageView2, lvb.h7, hvbVar, PorterDuff.Mode.SRC_IN);
+        if (ag6.a0) {
             i3 = 3;
         } else {
             i3 = 5;
         }
-        addView(imageView2, sye.e(56, 48, i3 | 16));
+        addView(imageView2, j0f.e(56, 48, i3 | 16));
         om omVar = new om(context);
         this.a = omVar;
         omVar.setLines(1);
@@ -56,26 +56,26 @@ public final class fy0 extends FrameLayout {
         if (i != 0 && i != 4) {
             if (i == 1) {
                 omVar.setGravity(17);
-                uub.X(omVar, wtb.j5, stbVar);
+                jwb.X(omVar, lvb.j5, hvbVar);
                 omVar.setTextSize(1, 14.0f);
                 omVar.setTypeface(pl.o());
-                addView(omVar, sye.c(-1.0f, -1));
+                addView(omVar, j0f.c(-1.0f, -1));
                 return;
             } else if (i == 2) {
                 omVar.setGravity(17);
-                uub.X(omVar, wtb.Ji, stbVar);
+                jwb.X(omVar, lvb.Ji, hvbVar);
                 omVar.setTextSize(1, 14.0f);
                 omVar.setTypeface(pl.o());
-                omVar.setBackground(otb.e(wtb.v0(wtb.Fi, stbVar), 6.0f));
-                addView(omVar, sye.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                omVar.setBackground(dvb.e(lvb.v0(lvb.Fi, hvbVar), 6.0f));
+                addView(omVar, j0f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
                 return;
             } else {
                 return;
             }
         }
-        uub.X(omVar, wtb.j5, stbVar);
+        jwb.X(omVar, lvb.j5, hvbVar);
         omVar.setTextSize(1, 16.0f);
-        addView(omVar, sye.e(-2, -2, (qf6.a0 ? 5 : 3) | 16));
+        addView(omVar, j0f.e(-2, -2, (ag6.a0 ? 5 : 3) | 16));
     }
 
     public final void a(CharSequence charSequence, int i, Drawable drawable, boolean z) {
@@ -109,7 +109,7 @@ public final class fy0 extends FrameLayout {
             imageView.setImageResource(i);
         }
         imageView.setVisibility(0);
-        boolean z2 = qf6.a0;
+        boolean z2 = ag6.a0;
         if (z) {
             if (z2) {
                 f2 = 21.0f;
@@ -117,16 +117,16 @@ public final class fy0 extends FrameLayout {
                 f2 = 72.0f;
             }
             int M3 = pl.M(f2);
-            if (qf6.a0) {
+            if (ag6.a0) {
                 f5 = 72.0f;
             }
             omVar.setPadding(M3, 0, pl.M(f5), 0);
-            if (qf6.a0) {
+            if (ag6.a0) {
                 M = 0;
             } else {
                 M = pl.M(5.0f);
             }
-            if (qf6.a0) {
+            if (ag6.a0) {
                 i2 = pl.M(5.0f);
             } else {
                 i2 = 5;
@@ -140,7 +140,7 @@ public final class fy0 extends FrameLayout {
             f = 72.0f;
         }
         int M4 = pl.M(f);
-        if (qf6.a0) {
+        if (ag6.a0) {
             f4 = 72.0f;
         }
         omVar.setPadding(M4, 0, pl.M(f4), 0);

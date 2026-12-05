@@ -1,20 +1,28 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class kib extends nh6 {
-    public final lib S;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+public final class kib extends ImageSpan {
+    public final Drawable a;
 
-    public kib(lib libVar, Context context, float f) {
-        super(context, f);
-        this.S = libVar;
+    public kib(Drawable drawable, Drawable drawable2) {
+        super(drawable);
+        this.a = drawable2;
     }
 
     @Override
-    public final void invalidate() {
-        View view = this.S.c;
-        if (view != null) {
-            view.invalidate();
-        }
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(0.0f, pl.M(1.0f) + ((i5 - i3) / 2));
+        this.a.setAlpha(paint.getAlpha());
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
     }
 }

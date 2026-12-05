@@ -21,7 +21,7 @@ public final class sd0 implements nd0 {
         if (i != 1935960438) {
             if (i != 1935963489) {
                 if (i != 1937012852) {
-                    amd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
+                    qnd.f("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(i));
                     return -1;
                 }
                 return 3;

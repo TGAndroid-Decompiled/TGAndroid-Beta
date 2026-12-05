@@ -1,34 +1,28 @@
 package defpackage;
 
 import android.content.Context;
-public final class k94 extends lfc {
-    public final byte Q;
+import android.view.View;
+public final class k94 extends qfc {
+    static {
+        qfc.h(new qfc());
+    }
 
-    public k94(mc9 mc9Var, Context context, int i, int i2, boolean z, jic jicVar, stb stbVar, byte b) {
-        super(mc9Var, context, i, i2, z, jicVar, stbVar);
-        this.Q = b;
+    public static rfc i(String str, CharSequence charSequence, int i) {
+        rfc L = rfc.L(k94.class);
+        L.b = false;
+        L.A = i;
+        L.m = str;
+        L.n = charSequence;
+        return L;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        switch (this.Q) {
-            case 0:
-                return false;
-            default:
-                return super.D(pd9Var);
-        }
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        ((l94) view).a(rfcVar.A, rfcVar.m, rfcVar.n);
     }
 
     @Override
-    public final int I(int i) {
-        switch (this.Q) {
-            case 1:
-                if (i == wtb.i5) {
-                    return -15921907;
-                }
-                return wtb.v0(i, this.x);
-            default:
-                return super.I(i);
-        }
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new l94(0, hvbVar, context);
     }
 }

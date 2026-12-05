@@ -1,42 +1,43 @@
 package defpackage;
-public enum t1c extends q2c {
+public enum t1c extends f4c {
     public t1c() {
-        super("CommentEndBang", 49);
+        super("RCDATAEndTagName", 12);
+    }
+
+    public static void e(p1c p1cVar, jl1 jl1Var) {
+        p1cVar.h("</".concat(p1cVar.h.toString()));
+        jl1Var.q();
+        p1cVar.c = f4c.c;
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        pzb pzbVar = a0cVar.n;
-        char d = kl1Var.d();
-        p1c p1cVar = q2c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                l0c l0cVar = q2c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        StringBuilder sb = pzbVar.e;
-                        sb.append("--!");
-                        sb.append(d);
-                        a0cVar.c = p1cVar;
-                        return;
-                    }
-                    a0cVar.l(this);
-                    a0cVar.i();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.i();
-                a0cVar.c = l0cVar;
-                return;
-            }
-            pzbVar.e.append("--!");
-            a0cVar.c = q2c.l0;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (jl1Var.o()) {
+            String e = jl1Var.e();
+            p1cVar.i.y(e);
+            p1cVar.h.append(e);
             return;
         }
-        a0cVar.m(this);
-        StringBuilder sb2 = pzbVar.e;
-        sb2.append("--!");
-        sb2.append((char) 65533);
-        a0cVar.c = p1cVar;
+        char d = jl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                if (d != '>') {
+                    e(p1cVar, jl1Var);
+                } else if (p1cVar.n()) {
+                    p1cVar.k();
+                    p1cVar.c = f4c.a;
+                } else {
+                    e(p1cVar, jl1Var);
+                }
+            } else if (p1cVar.n()) {
+                p1cVar.c = f4c.f0;
+            } else {
+                e(p1cVar, jl1Var);
+            }
+        } else if (p1cVar.n()) {
+            p1cVar.c = f4c.X;
+        } else {
+            e(p1cVar, jl1Var);
+        }
     }
 }

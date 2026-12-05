@@ -18,7 +18,7 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 import java.util.HashSet;
-public class b61 extends FrameLayout implements le6, ptb {
+public class b61 extends FrameLayout implements ve6, evb {
     public int E;
     public boolean F;
     public int G;
@@ -29,7 +29,7 @@ public class b61 extends FrameLayout implements le6, ptb {
     public float L;
     public ValueAnimator M;
     public boolean N;
-    public we6 O;
+    public gf6 O;
     public boolean P;
     public float Q;
     public boolean R;
@@ -38,7 +38,7 @@ public class b61 extends FrameLayout implements le6, ptb {
     public float U;
     public ValueAnimator V;
     public int W;
-    public stb a;
+    public hvb a;
     public boolean a0;
     public int b;
     public boolean b0;
@@ -50,7 +50,7 @@ public class b61 extends FrameLayout implements le6, ptb {
     public boolean e0;
     public final un f;
     public ValueAnimator f0;
-    public tj2 g0;
+    public sj2 g0;
     public float h;
     public int h0;
     public boolean i0;
@@ -64,11 +64,11 @@ public class b61 extends FrameLayout implements le6, ptb {
     public boolean x;
     public boolean y;
 
-    public b61(stb stbVar, Context context, boolean z) {
+    public b61(hvb hvbVar, Context context, boolean z) {
         super(context);
         this.b = 8;
-        k63 k63Var = k63.h;
-        this.n = new um(350L, k63Var);
+        j63 j63Var = j63.h;
+        this.n = new um(350L, j63Var);
         this.G = -1;
         this.I = true;
         this.J = 0;
@@ -79,27 +79,27 @@ public class b61 extends FrameLayout implements le6, ptb {
         this.e0 = true;
         this.h0 = 255;
         this.s = z;
-        this.a = stbVar;
-        d5f.b(this, 0.02f, 1.2f);
+        this.a = hvbVar;
+        x6f.b(this, 0.02f, 1.2f);
         View view = new View(context);
         this.r = view;
-        addView(view, sye.c(-1.0f, -1));
+        addView(view, j0f.c(-1.0f, -1));
         if (z) {
             int M = pl.M(8.0f);
-            int i = wtb.Fi;
-            int v0 = wtb.v0(i, stbVar);
+            int i = lvb.Fi;
+            int v0 = lvb.v0(i, hvbVar);
             this.E = v0;
-            ShapeDrawable b0 = wtb.b0(M, v0);
-            qub M2 = uub.M(i);
+            ShapeDrawable b0 = lvb.b0(M, v0);
+            fwb M2 = jwb.M(i);
             setBackground(b0);
-            uub.j(this, b0, M2, null, stbVar);
+            jwb.j(this, b0, M2, null, hvbVar);
         }
         Paint paint = new Paint(1);
         this.c = paint;
-        paint.setColor(wtb.v0(wtb.Ji, stbVar));
+        paint.setColor(lvb.v0(lvb.Ji, hvbVar));
         un unVar = new un(true, true, false, false, true);
         this.d = unVar;
-        unVar.n(0.3f, 250L, k63Var);
+        unVar.n(0.3f, 250L, j63Var);
         unVar.setCallback(this);
         unVar.w(pl.M(14.0f));
         if (z) {
@@ -108,13 +108,13 @@ public class b61 extends FrameLayout implements le6, ptb {
         unVar.b = 1;
         un unVar2 = new un(j(), true, false);
         this.e = unVar2;
-        unVar2.n(0.3f, 250L, k63Var);
+        unVar2.n(0.3f, 250L, j63Var);
         unVar2.setCallback(this);
         unVar2.w(pl.M(12.0f));
         unVar2.b = 1;
         un unVar3 = new un(false, false, true);
         this.f = unVar3;
-        unVar3.n(0.3f, 250L, k63Var);
+        unVar3.n(0.3f, 250L, j63Var);
         unVar3.setCallback(this);
         unVar3.w(pl.M(12.0f));
         unVar3.x(pl.o());
@@ -147,7 +147,7 @@ public class b61 extends FrameLayout implements le6, ptb {
             return;
         }
         int i2 = this.b;
-        view.setBackground(wtb.Y(i, i2, i2));
+        view.setBackground(lvb.Y(i, i2, i2));
     }
 
     @Override
@@ -187,26 +187,26 @@ public class b61 extends FrameLayout implements le6, ptb {
             f = 1.0f;
         }
         this.h = f;
-        unVar.t(qf6.E(i, ' '), z, true);
+        unVar.t(ag6.E(i, ' '), z, true);
         invalidate();
     }
 
     public final void d() {
         int i;
-        ShapeDrawable b0 = wtb.b0(pl.M(this.b), this.E);
+        ShapeDrawable b0 = lvb.b0(pl.M(this.b), this.E);
         if (this.y) {
             setBackground(b0);
             return;
         }
         if (this.x) {
-            i = wtb.ob;
+            i = lvb.ob;
         } else {
-            i = wtb.Fi;
+            i = lvb.Fi;
         }
-        qub M = uub.M(i);
-        stb stbVar = this.a;
+        fwb M = jwb.M(i);
+        hvb hvbVar = this.a;
         setBackground(b0);
-        uub.j(this, b0, M, null, stbVar);
+        jwb.j(this, b0, M, null, hvbVar);
     }
 
     @Override
@@ -218,7 +218,7 @@ public class b61 extends FrameLayout implements le6, ptb {
         this.x = true;
         setFilled(true);
         if (!this.y) {
-            this.E = wtb.v0(wtb.ob, this.a);
+            this.E = lvb.v0(lvb.ob, this.a);
             d();
         }
         updateColors();
@@ -252,7 +252,7 @@ public class b61 extends FrameLayout implements le6, ptb {
             ofFloat.addUpdateListener(new z51(this, (byte) 3));
             this.M.addListener(new a61(this, (byte) 0));
             this.M.setDuration(200L);
-            this.M.setInterpolator(k63.f);
+            this.M.setInterpolator(j63.f);
             this.M.start();
         } else {
             unVar.t(charSequence, z, true);
@@ -268,7 +268,7 @@ public class b61 extends FrameLayout implements le6, ptb {
             this.M = ofFloat2;
             ofFloat2.addUpdateListener(new z51(this, (byte) 4));
             this.M.setDuration(200L);
-            this.M.setInterpolator(k63.f);
+            this.M.setInterpolator(j63.f);
             this.M.start();
         }
     }
@@ -297,7 +297,7 @@ public class b61 extends FrameLayout implements le6, ptb {
     }
 
     public boolean j() {
-        return !(this instanceof zj1);
+        return !(this instanceof yj1);
     }
 
     public final void k() {
@@ -325,25 +325,25 @@ public class b61 extends FrameLayout implements le6, ptb {
         int i2 = 0;
         if (this.P) {
             boolean z2 = this.R;
-            we6 we6Var = this.O;
+            gf6 gf6Var = this.O;
             if (z2) {
-                if (we6Var == null) {
-                    we6 we6Var2 = new we6(this.a);
-                    this.O = we6Var2;
-                    we6Var2.setCallback(this);
-                    we6 we6Var3 = this.O;
-                    we6Var3.t = 2.0f;
-                    we6Var3.D = true;
-                    we6Var3.x.setStrokeWidth(0.0f);
-                    this.O.f(wtb.p1(0.02f, -1), wtb.p1(0.375f, -1));
+                if (gf6Var == null) {
+                    gf6 gf6Var2 = new gf6(this.a);
+                    this.O = gf6Var2;
+                    gf6Var2.setCallback(this);
+                    gf6 gf6Var3 = this.O;
+                    gf6Var3.t = 2.0f;
+                    gf6Var3.D = true;
+                    gf6Var3.x.setStrokeWidth(0.0f);
+                    this.O.f(lvb.p1(0.02f, -1), lvb.p1(0.375f, -1));
                 }
-                we6 we6Var4 = this.O;
-                we6Var4.c = -1L;
-                we6Var4.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                gf6 gf6Var4 = this.O;
+                gf6Var4.c = -1L;
+                gf6Var4.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
                 this.O.j(this.b);
                 this.O.draw(canvas);
-            } else if (we6Var != null) {
-                we6Var.a();
+            } else if (gf6Var != null) {
+                gf6Var.a();
                 this.O.draw(canvas);
                 if (this.O.c()) {
                     this.O.b = -1L;
@@ -353,13 +353,13 @@ public class b61 extends FrameLayout implements le6, ptb {
         int i3 = (this.Q > 0.0f ? 1 : (this.Q == 0.0f ? 0 : -1));
         un unVar = this.d;
         if (i3 > 0) {
-            tj2 tj2Var = this.g0;
-            if (tj2Var == null) {
-                tj2Var = new tj2(unVar.a.getColor());
-                this.g0 = tj2Var;
+            sj2 sj2Var = this.g0;
+            if (sj2Var == null) {
+                sj2Var = new sj2(unVar.a.getColor());
+                this.g0 = sj2Var;
             }
             if (this.T) {
-                tj2Var.setBounds(0, 0, getWidth(), getHeight());
+                sj2Var.setBounds(0, 0, getWidth(), getHeight());
                 this.g0.setAlpha((int) (this.Q * 255.0f));
                 float T1 = pl.T1(0.6f, 1.0f, this.Q);
                 canvas.save();
@@ -401,7 +401,7 @@ public class b61 extends FrameLayout implements le6, ptb {
             un unVar2 = this.f;
             float b = b(unVar2.c() + pl.M(15.66f), e) + c + f;
             Rect rect = pl.Q;
-            rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - unVar.e) / 2.0f) - pl.M(1.0f)), (int) en4.e(getMeasuredWidth() - b, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + unVar.e) / 2.0f) - pl.M(1.0f)));
+            rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - unVar.e) / 2.0f) - pl.M(1.0f)), (int) tg4.e(getMeasuredWidth() - b, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + unVar.e) / 2.0f) - pl.M(1.0f)));
             rect.offset(0, (int) ((-pl.M(7.0f)) * this.L));
             unVar.C = (int) (pl.T1(0.5f, 1.0f, this.d0) * (1.0f - this.Q) * this.h0);
             unVar.setBounds(rect);
@@ -409,7 +409,7 @@ public class b61 extends FrameLayout implements le6, ptb {
             if (this.N) {
                 un unVar3 = this.e;
                 b = unVar3.c();
-                rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - unVar3.e) / 2.0f) - pl.M(1.0f)), (int) en4.e(getMeasuredWidth() - b, getWidth(), 2.0f, b), (int) (((getMeasuredHeight() + unVar3.e) / 2.0f) - pl.M(1.0f)));
+                rect.set((int) (((getMeasuredWidth() - b) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - unVar3.e) / 2.0f) - pl.M(1.0f)), (int) tg4.e(getMeasuredWidth() - b, getWidth(), 2.0f, b), (int) (((getMeasuredHeight() + unVar3.e) / 2.0f) - pl.M(1.0f)));
                 rect.offset(0, pl.M(11.0f));
                 canvas.save();
                 float T12 = pl.T1(0.1f, 1.0f, this.L);
@@ -419,21 +419,21 @@ public class b61 extends FrameLayout implements le6, ptb {
                 unVar3.draw(canvas);
                 canvas.restore();
             }
-            float z4 = dq1.z(getMeasuredWidth(), b, 2.0f, c);
+            float y = cq1.y(getMeasuredWidth(), b, 2.0f, c);
             if (this.I) {
                 f2 = 5.0f;
             } else {
                 f2 = 2.0f;
             }
-            int M2 = (int) (z4 + pl.M(f2));
+            int M2 = (int) (y + pl.M(f2));
             int measuredHeight = (int) ((getMeasuredHeight() - pl.M(18.0f)) / 2.0f);
-            float z5 = dq1.z(getMeasuredWidth(), b, 2.0f, c);
+            float y2 = cq1.y(getMeasuredWidth(), b, 2.0f, c);
             if (this.I) {
                 i = 5;
             } else {
                 i = 2;
             }
-            rect.set(M2, measuredHeight, (int) (Math.max(pl.M(9.0f), unVar2.c() + f) + z5 + pl.M(i + 8)), (int) ((pl.M(18.0f) + getMeasuredHeight()) / 2.0f));
+            rect.set(M2, measuredHeight, (int) (Math.max(pl.M(9.0f), unVar2.c() + f) + y2 + pl.M(i + 8)), (int) ((pl.M(18.0f) + getMeasuredHeight()) / 2.0f));
             RectF rectF = pl.P;
             rectF.set(rect);
             if (this.U != 1.0f) {
@@ -467,11 +467,11 @@ public class b61 extends FrameLayout implements le6, ptb {
                 f4 = 0.0f;
             }
             rect.offset(-pl.M(f4), -pl.M(0.4f));
-            float y = en4.y(1.0f, this.Q, this.h0, e);
+            float z4 = tg4.z(1.0f, this.Q, this.h0, e);
             if (this.I) {
                 f3 = 1.0f;
             }
-            unVar2.C = (int) (y * f3);
+            unVar2.C = (int) (z4 * f3);
             unVar2.setBounds(rect);
             canvas.save();
             if (this.I && this.b0) {
@@ -531,14 +531,14 @@ public class b61 extends FrameLayout implements le6, ptb {
             this.y = true;
             int M = pl.M(this.b);
             this.E = i;
-            setBackground(wtb.b0(M, i));
+            setBackground(lvb.b0(M, i));
             return;
         }
         this.F = true;
         this.d.u(i);
-        int p1 = wtb.p1(0.1f, i);
+        int p1 = lvb.p1(0.1f, i);
         int i2 = this.b;
-        this.r.setBackground(wtb.Y(p1, i2, i2));
+        this.r.setBackground(lvb.Y(p1, i2, i2));
     }
 
     public void setCountFilled(boolean z) {
@@ -638,7 +638,7 @@ public class b61 extends FrameLayout implements le6, ptb {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
             this.S = ofFloat;
             ofFloat.addUpdateListener(new z51(this, (byte) 2));
-            this.S.addListener(new y7((byte) 10, this, z));
+            this.S.addListener(new z7((byte) 10, this, z));
             ValueAnimator valueAnimator2 = this.S;
             if (this.T) {
                 j = 240;
@@ -646,7 +646,7 @@ public class b61 extends FrameLayout implements le6, ptb {
                 j = 320;
             }
             valueAnimator2.setDuration(j);
-            this.S.setInterpolator(k63.h);
+            this.S.setInterpolator(j63.h);
             this.S.start();
         }
     }
@@ -689,7 +689,7 @@ public class b61 extends FrameLayout implements le6, ptb {
         un unVar = this.d;
         unVar.u(i);
         if (!this.s) {
-            setRippleColor(wtb.p1(0.1f, unVar.a.getColor()));
+            setRippleColor(lvb.p1(0.1f, unVar.a.getColor()));
         }
     }
 
@@ -709,11 +709,11 @@ public class b61 extends FrameLayout implements le6, ptb {
         int i2;
         if (!this.y) {
             if (this.x) {
-                i2 = wtb.ob;
+                i2 = lvb.ob;
             } else {
-                i2 = wtb.Fi;
+                i2 = lvb.Fi;
             }
-            this.E = wtb.v0(i2, this.a);
+            this.E = lvb.v0(i2, this.a);
         }
         boolean z = this.F;
         un unVar = this.d;
@@ -722,35 +722,35 @@ public class b61 extends FrameLayout implements le6, ptb {
             if (i3 < 0) {
                 if (this.s) {
                     if (this.x) {
-                        i3 = wtb.pb;
+                        i3 = lvb.pb;
                     } else {
-                        i3 = wtb.Ji;
+                        i3 = lvb.Ji;
                     }
                 } else {
-                    i3 = wtb.Fi;
+                    i3 = lvb.Fi;
                 }
             }
-            unVar.u(wtb.v0(i3, this.a));
+            unVar.u(lvb.v0(i3, this.a));
         }
         if (this.s) {
-            setRippleColor(wtb.v0(wtb.i6, this.a));
+            setRippleColor(lvb.v0(lvb.i6, this.a));
         } else if (!this.F) {
-            setRippleColor(wtb.p1(0.1f, unVar.a.getColor()));
+            setRippleColor(lvb.p1(0.1f, unVar.a.getColor()));
         }
         if (!this.F) {
             if (this.s) {
                 if (this.x) {
-                    i = wtb.pb;
+                    i = lvb.pb;
                 } else {
-                    i = wtb.Ji;
+                    i = lvb.Ji;
                 }
             } else {
-                i = wtb.Fi;
+                i = lvb.Fi;
             }
-            this.e.u(wtb.v0(i, this.a));
+            this.e.u(lvb.v0(i, this.a));
         }
         this.f.u(this.E);
-        this.c.setColor(wtb.v0(wtb.Ji, this.a));
+        this.c.setColor(lvb.v0(lvb.Ji, this.a));
         invalidate();
     }
 
@@ -766,7 +766,7 @@ public class b61 extends FrameLayout implements le6, ptb {
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public b61(Context context, stb stbVar) {
-        this(stbVar, context, true);
+    public b61(Context context, hvb hvbVar) {
+        this(hvbVar, context, true);
     }
 }

@@ -1,32 +1,44 @@
 package defpackage;
+public final class o99 {
+    public final by4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-public final class o99 extends ImageReceiver {
-    public final byte K1;
-
-    public o99(View view, byte b) {
-        super(view);
-        this.K1 = b;
+    public o99(by4 by4Var, String str, Object[] objArr) {
+        this.a = by4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 >= 55296) {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            } else {
+                this.d = i | (charAt2 << i2);
+                return;
+            }
+        }
     }
 
-    @Override
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        switch (this.K1) {
-            case 0:
-                if (drawable instanceof l79) {
-                    ((l79) drawable).J(0, false, true);
-                }
-                return super.h0(drawable, str, i, z, i2);
-            default:
-                boolean h0 = super.h0(drawable, str, i, z, i2);
-                if (h0 && (drawable instanceof l79)) {
-                    l79 l79Var = (l79) drawable;
-                    l79Var.J(0, false, true);
-                    l79Var.stop();
-                }
-                return h0;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
+        if ((i & 4) == 4) {
+            return 3;
+        }
+        return 2;
     }
 }

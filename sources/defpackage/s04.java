@@ -19,37 +19,37 @@ public final class s04 {
     }
 
     public final int a(int i) {
-        gk7 gk7Var = (gk7) ((gk7) this.e).a.get(i);
+        rk7 rk7Var = (rk7) ((rk7) this.e).a.get(i);
         int i2 = 1;
         int i3 = 2;
         if (this.a != 2) {
-            if (gk7Var == null) {
+            if (rk7Var == null) {
                 c();
             } else {
                 this.a = (byte) 2;
-                this.e = gk7Var;
+                this.e = rk7Var;
                 this.c = 1;
                 i2 = i3;
             }
         } else {
-            if (gk7Var != null) {
-                this.e = gk7Var;
+            if (rk7Var != null) {
+                this.e = rk7Var;
                 this.c++;
             } else if (i == 65038) {
                 c();
             } else if (i != 65039) {
-                gk7 gk7Var2 = (gk7) this.e;
-                if (gk7Var2.b != null) {
+                rk7 rk7Var2 = (rk7) this.e;
+                if (rk7Var2.b != null) {
                     i3 = 3;
                     if (this.c == 1) {
                         if (d()) {
-                            this.f = (gk7) this.e;
+                            this.f = (rk7) this.e;
                             c();
                         } else {
                             c();
                         }
                     } else {
-                        this.f = gk7Var2;
+                        this.f = rk7Var2;
                         c();
                     }
                 } else {
@@ -67,10 +67,10 @@ public final class s04 {
         if (((VolumeProvider) this.e) == null) {
             if (Build.VERSION.SDK_INT >= 30) {
                 s04Var = this;
-                s04Var.e = new kuc(s04Var, this.a, this.b, this.c, (String) this.d);
+                s04Var.e = new zvc(s04Var, this.a, this.b, this.c, (String) this.d);
             } else {
                 s04Var = this;
-                s04Var.e = new luc(s04Var, s04Var.a, s04Var.b, s04Var.c);
+                s04Var.e = new awc(s04Var, s04Var.a, s04Var.b, s04Var.c);
             }
         } else {
             s04Var = this;
@@ -80,12 +80,12 @@ public final class s04 {
 
     public final void c() {
         this.a = (byte) 1;
-        this.e = (gk7) this.d;
+        this.e = (rk7) this.d;
         this.c = 0;
     }
 
     public final boolean d() {
-        dk7 b = ((gk7) this.e).b.b();
+        ok7 b = ((rk7) this.e).b.b();
         int a = b.a(6);
         if ((a != 0 && b.b.get(a + b.a) != 0) || this.b == 65039) {
             return true;
@@ -93,9 +93,9 @@ public final class s04 {
         return false;
     }
 
-    public s04(gk7 gk7Var) {
+    public s04(rk7 rk7Var) {
         this.a = (byte) 1;
-        this.d = gk7Var;
-        this.e = gk7Var;
+        this.d = rk7Var;
+        this.e = rk7Var;
     }
 }

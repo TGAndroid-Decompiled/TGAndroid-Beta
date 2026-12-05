@@ -1,71 +1,72 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Locale;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
-public final class fp6 {
-    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
-    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
-    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
-    public final ArrayList a = new ArrayList(0);
-    public dm5 b = new dm5("", 0, Collections.EMPTY_MAP, null);
-    public boolean c;
-    public boolean d;
-
-    public fp6(wgf wgfVar, hl2 hl2Var) {
+import java.util.NoSuchElementException;
+public abstract class fp6 {
+    public static Object a(Map map, Object obj) {
+        map.getClass();
+        if (map instanceof xo6) {
+            return ((xo6) map).a();
+        }
+        Object obj2 = map.get(obj);
+        if (obj2 == null && !map.containsKey(obj)) {
+            throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+        }
+        return obj2;
     }
 
-    public static Map a(tzb tzbVar) {
-        boolean z;
-        fz fzVar = tzbVar.m;
-        int i = fzVar.a;
-        if (i > 0) {
-            HashMap hashMap = new HashMap(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 < fzVar.a) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (z) {
-                    String str = fzVar.c[i2];
-                    String str2 = fzVar.b[i2];
-                    if (str == null) {
-                        str = "";
-                    }
-                    ?? obj = new Object();
-                    if (str2 != null) {
-                        obj.a = str2.trim();
-                        if (str2.length() != 0) {
-                            obj.b = str;
-                            obj.c = fzVar;
-                            i2++;
-                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
-                        } else {
-                            pf6.i("String must not be empty");
-                            return null;
-                        }
-                    } else {
-                        pf6.i("Object must not be null");
-                        return null;
-                    }
-                } else {
-                    return DesugarCollections.unmodifiableMap(hashMap);
-                }
-            }
-        } else {
-            return Collections.EMPTY_MAP;
+    public static int b(int i) {
+        if (i < 0) {
+            return i;
+        }
+        if (i < 3) {
+            return i + 1;
+        }
+        if (i < 1073741824) {
+            return (int) ((i / 0.75f) + 1.0f);
+        }
+        return Integer.MAX_VALUE;
+    }
+
+    public static Map c(y38... y38VarArr) {
+        if (y38VarArr.length > 0) {
+            LinkedHashMap linkedHashMap = new LinkedHashMap(b(y38VarArr.length));
+            d(linkedHashMap, y38VarArr);
+            return linkedHashMap;
+        }
+        return c54.a;
+    }
+
+    public static final void d(LinkedHashMap linkedHashMap, y38[] y38VarArr) {
+        for (y38 y38Var : y38VarArr) {
+            linkedHashMap.put(y38Var.a, y38Var.b);
         }
     }
 
-    public final void b(java.lang.Appendable r17, java.lang.String r18) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.fp6.b(java.lang.Appendable, java.lang.String):void");
+    public static Map e(ArrayList arrayList) {
+        int size = arrayList.size();
+        if (size != 0) {
+            int i = 0;
+            if (size != 1) {
+                LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
+                int size2 = arrayList.size();
+                while (i < size2) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    y38 y38Var = (y38) obj;
+                    linkedHashMap.put(y38Var.a, y38Var.b);
+                }
+                return linkedHashMap;
+            }
+            y38 y38Var2 = (y38) arrayList.get(0);
+            y38Var2.getClass();
+            Map singletonMap = Collections.singletonMap(y38Var2.a, y38Var2.b);
+            singletonMap.getClass();
+            return singletonMap;
+        }
+        return c54.a;
     }
 }

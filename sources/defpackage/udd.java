@@ -1,17 +1,12 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class udd extends BasePendingResult {
-    public final Status o;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class udd extends acd {
+    public final TaskCompletionSource b;
 
-    public udd(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override
-    public final tj9 d(Status status) {
-        return this.o;
+    public udd(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

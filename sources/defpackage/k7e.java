@@ -1,240 +1,162 @@
 package defpackage;
+public final class k7e implements gx7 {
+    public static final k7e a = new Object();
+    public static final ud4 b = new ud4("systemInfo", a10.n(wub.p(ild.class, new akd(1))));
+    public static final ud4 c = new ud4("eventName", a10.n(wub.p(ild.class, new akd(2))));
+    public static final ud4 d = new ud4("isThickClient", a10.n(wub.p(ild.class, new akd(37))));
+    public static final ud4 e = new ud4("clientType", a10.n(wub.p(ild.class, new akd(61))));
+    public static final ud4 f = new ud4("modelDownloadLogEvent", a10.n(wub.p(ild.class, new akd(3))));
+    public static final ud4 g = new ud4("customModelLoadLogEvent", a10.n(wub.p(ild.class, new akd(20))));
+    public static final ud4 h = new ud4("customModelInferenceLogEvent", a10.n(wub.p(ild.class, new akd(4))));
+    public static final ud4 i = new ud4("customModelCreateLogEvent", a10.n(wub.p(ild.class, new akd(29))));
+    public static final ud4 j = new ud4("onDeviceFaceDetectionLogEvent", a10.n(wub.p(ild.class, new akd(5))));
+    public static final ud4 k = new ud4("onDeviceFaceLoadLogEvent", a10.n(wub.p(ild.class, new akd(59))));
+    public static final ud4 l = new ud4("onDeviceTextDetectionLogEvent", a10.n(wub.p(ild.class, new akd(6))));
+    public static final ud4 m = new ud4("onDeviceTextDetectionLoadLogEvent", a10.n(wub.p(ild.class, new akd(79))));
+    public static final ud4 n = new ud4("onDeviceBarcodeDetectionLogEvent", a10.n(wub.p(ild.class, new akd(7))));
+    public static final ud4 o = new ud4("onDeviceBarcodeLoadLogEvent", a10.n(wub.p(ild.class, new akd(58))));
+    public static final ud4 p = new ud4("onDeviceImageLabelCreateLogEvent", a10.n(wub.p(ild.class, new akd(48))));
+    public static final ud4 q = new ud4("onDeviceImageLabelLoadLogEvent", a10.n(wub.p(ild.class, new akd(49))));
+    public static final ud4 r = new ud4("onDeviceImageLabelDetectionLogEvent", a10.n(wub.p(ild.class, new akd(18))));
+    public static final ud4 s = new ud4("onDeviceObjectCreateLogEvent", a10.n(wub.p(ild.class, new akd(26))));
+    public static final ud4 t = new ud4("onDeviceObjectLoadLogEvent", a10.n(wub.p(ild.class, new akd(27))));
+    public static final ud4 u = new ud4("onDeviceObjectInferenceLogEvent", a10.n(wub.p(ild.class, new akd(28))));
+    public static final ud4 v = new ud4("onDevicePoseDetectionLogEvent", a10.n(wub.p(ild.class, new akd(44))));
+    public static final ud4 w = new ud4("onDeviceSegmentationLogEvent", a10.n(wub.p(ild.class, new akd(45))));
+    public static final ud4 x = new ud4("onDeviceSmartReplyLogEvent", a10.n(wub.p(ild.class, new akd(19))));
+    public static final ud4 y = new ud4("onDeviceLanguageIdentificationLogEvent", a10.n(wub.p(ild.class, new akd(21))));
+    public static final ud4 z = new ud4("onDeviceTranslationLogEvent", a10.n(wub.p(ild.class, new akd(22))));
+    public static final ud4 A = new ud4("cloudFaceDetectionLogEvent", a10.n(wub.p(ild.class, new akd(8))));
+    public static final ud4 B = new ud4("cloudCropHintDetectionLogEvent", a10.n(wub.p(ild.class, new akd(9))));
+    public static final ud4 C = new ud4("cloudDocumentTextDetectionLogEvent", a10.n(wub.p(ild.class, new akd(10))));
+    public static final ud4 D = new ud4("cloudImagePropertiesDetectionLogEvent", a10.n(wub.p(ild.class, new akd(11))));
+    public static final ud4 E = new ud4("cloudImageLabelDetectionLogEvent", a10.n(wub.p(ild.class, new akd(12))));
+    public static final ud4 F = new ud4("cloudLandmarkDetectionLogEvent", a10.n(wub.p(ild.class, new akd(13))));
+    public static final ud4 G = new ud4("cloudLogoDetectionLogEvent", a10.n(wub.p(ild.class, new akd(14))));
+    public static final ud4 H = new ud4("cloudSafeSearchDetectionLogEvent", a10.n(wub.p(ild.class, new akd(15))));
+    public static final ud4 I = new ud4("cloudTextDetectionLogEvent", a10.n(wub.p(ild.class, new akd(16))));
+    public static final ud4 J = new ud4("cloudWebSearchDetectionLogEvent", a10.n(wub.p(ild.class, new akd(17))));
+    public static final ud4 K = new ud4("automlImageLabelingCreateLogEvent", a10.n(wub.p(ild.class, new akd(23))));
+    public static final ud4 L = new ud4("automlImageLabelingLoadLogEvent", a10.n(wub.p(ild.class, new akd(24))));
+    public static final ud4 M = new ud4("automlImageLabelingInferenceLogEvent", a10.n(wub.p(ild.class, new akd(25))));
+    public static final ud4 N = new ud4("isModelDownloadedLogEvent", a10.n(wub.p(ild.class, new akd(39))));
+    public static final ud4 O = new ud4("deleteModelLogEvent", a10.n(wub.p(ild.class, new akd(40))));
+    public static final ud4 P = new ud4("aggregatedAutomlImageLabelingInferenceLogEvent", a10.n(wub.p(ild.class, new akd(30))));
+    public static final ud4 Q = new ud4("aggregatedCustomModelInferenceLogEvent", a10.n(wub.p(ild.class, new akd(31))));
+    public static final ud4 R = new ud4("aggregatedOnDeviceFaceDetectionLogEvent", a10.n(wub.p(ild.class, new akd(32))));
+    public static final ud4 S = new ud4("aggregatedOnDeviceBarcodeDetectionLogEvent", a10.n(wub.p(ild.class, new akd(33))));
+    public static final ud4 T = new ud4("aggregatedOnDeviceImageLabelDetectionLogEvent", a10.n(wub.p(ild.class, new akd(34))));
+    public static final ud4 U = new ud4("aggregatedOnDeviceObjectInferenceLogEvent", a10.n(wub.p(ild.class, new akd(35))));
+    public static final ud4 V = new ud4("aggregatedOnDeviceTextDetectionLogEvent", a10.n(wub.p(ild.class, new akd(36))));
+    public static final ud4 W = new ud4("aggregatedOnDevicePoseDetectionLogEvent", a10.n(wub.p(ild.class, new akd(46))));
+    public static final ud4 X = new ud4("aggregatedOnDeviceSegmentationLogEvent", a10.n(wub.p(ild.class, new akd(47))));
+    public static final ud4 Y = new ud4("pipelineAccelerationInferenceEvents", a10.n(wub.p(ild.class, new akd(69))));
+    public static final ud4 Z = new ud4("remoteConfigLogEvent", a10.n(wub.p(ild.class, new akd(42))));
+    public static final ud4 a0 = new ud4("inputImageConstructionLogEvent", a10.n(wub.p(ild.class, new akd(50))));
+    public static final ud4 b0 = new ud4("leakedHandleEvent", a10.n(wub.p(ild.class, new akd(51))));
+    public static final ud4 c0 = new ud4("cameraSourceLogEvent", a10.n(wub.p(ild.class, new akd(52))));
+    public static final ud4 d0 = new ud4("imageLabelOptionalModuleLogEvent", a10.n(wub.p(ild.class, new akd(53))));
+    public static final ud4 e0 = new ud4("languageIdentificationOptionalModuleLogEvent", a10.n(wub.p(ild.class, new akd(54))));
+    public static final ud4 f0 = new ud4("faceDetectionOptionalModuleLogEvent", a10.n(wub.p(ild.class, new akd(60))));
+    public static final ud4 g0 = new ud4("nlClassifierOptionalModuleLogEvent", a10.n(wub.p(ild.class, new akd(55))));
+    public static final ud4 h0 = new ud4("nlClassifierClientLibraryLogEvent", a10.n(wub.p(ild.class, new akd(56))));
+    public static final ud4 i0 = new ud4("accelerationAllowlistLogEvent", a10.n(wub.p(ild.class, new akd(57))));
+    public static final ud4 j0 = new ud4("toxicityDetectionCreateEvent", a10.n(wub.p(ild.class, new akd(62))));
+    public static final ud4 k0 = new ud4("toxicityDetectionLoadEvent", a10.n(wub.p(ild.class, new akd(63))));
+    public static final ud4 l0 = new ud4("toxicityDetectionInferenceEvent", a10.n(wub.p(ild.class, new akd(64))));
+    public static final ud4 m0 = new ud4("barcodeDetectionOptionalModuleLogEvent", a10.n(wub.p(ild.class, new akd(65))));
+    public static final ud4 n0 = new ud4("customImageLabelOptionalModuleLogEvent", a10.n(wub.p(ild.class, new akd(66))));
+    public static final ud4 o0 = new ud4("codeScannerScanApiEvent", a10.n(wub.p(ild.class, new akd(67))));
+    public static final ud4 p0 = new ud4("codeScannerOptionalModuleEvent", a10.n(wub.p(ild.class, new akd(68))));
+    public static final ud4 q0 = new ud4("onDeviceExplicitContentCreateLogEvent", a10.n(wub.p(ild.class, new akd(70))));
+    public static final ud4 r0 = new ud4("onDeviceExplicitContentLoadLogEvent", a10.n(wub.p(ild.class, new akd(71))));
+    public static final ud4 s0 = new ud4("onDeviceExplicitContentInferenceLogEvent", a10.n(wub.p(ild.class, new akd(72))));
+    public static final ud4 t0 = new ud4("aggregatedOnDeviceExplicitContentLogEvent", a10.n(wub.p(ild.class, new akd(73))));
+    public static final ud4 u0 = new ud4("onDeviceSelfieFaceCreateLogEvent", a10.n(wub.p(ild.class, new akd(74))));
+    public static final ud4 v0 = new ud4("onDeviceSelfieFaceLoadLogEvent", a10.n(wub.p(ild.class, new akd(75))));
+    public static final ud4 w0 = new ud4("onDeviceSelfieFaceLogEvent", a10.n(wub.p(ild.class, new akd(76))));
+    public static final ud4 x0 = new ud4("aggregatedOnDeviceSelfieFaceLogEvent", a10.n(wub.p(ild.class, new akd(77))));
+    public static final ud4 y0 = new ud4("smartReplyOptionalModuleLogEvent", a10.n(wub.p(ild.class, new akd(78))));
 
-import java.util.Locale;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class k7e {
-    public static final Logger e = Logger.getLogger(k7e.class.getName());
-    public static final boolean f = uqe.e;
-    public gxd a;
-    public final byte[] b;
-    public final int c;
-    public int d;
-
-    public k7e(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) >= 0) {
-            this.b = bArr;
-            this.d = 0;
-            this.c = i;
-            return;
-        }
-        Locale locale = Locale.US;
-        pf6.i(a10.h(length, i, "Array range is invalid. Buffer.length=", ", offset=0, length="));
-        throw null;
-    }
-
-    public static int a(String str) {
-        int length;
-        try {
-            length = jre.c(str);
-        } catch (ere unused) {
-            length = str.getBytes(pee.a).length;
-        }
-        return b(length) + length;
-    }
-
-    public static int b(int i) {
-        return (352 - (Integer.numberOfLeadingZeros(i) * 9)) >>> 6;
-    }
-
-    public static int c(long j) {
-        return (640 - (Long.numberOfLeadingZeros(j) * 9)) >>> 6;
-    }
-
-    public static int r(int i, a3e a3eVar, ime imeVar) {
-        return a3eVar.b(imeVar) + (b(i << 3) << 1);
-    }
-
-    public final void d(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new om2(this.d, this.c, i, e2);
-        }
-    }
-
-    public final void e(int i, h6e h6eVar) {
-        o((i << 3) | 2);
-        o(h6eVar.j());
-        d(h6eVar.j(), h6eVar.b);
-    }
-
-    public final void f(int i, int i2) {
-        o((i << 3) | 5);
-        g(i2);
-    }
-
-    public final void g(int i) {
-        int i2 = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i2] = (byte) i;
-            bArr[i2 + 1] = (byte) (i >> 8);
-            bArr[i2 + 2] = (byte) (i >> 16);
-            bArr[i2 + 3] = (byte) (i >> 24);
-            this.d = i2 + 4;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new om2(i2, this.c, 4, e2);
-        }
-    }
-
-    public final void h(int i, long j) {
-        o((i << 3) | 1);
-        i(j);
-    }
-
-    public final void i(long j) {
-        int i = this.d;
-        try {
-            byte[] bArr = this.b;
-            bArr[i] = (byte) j;
-            bArr[i + 1] = (byte) (j >> 8);
-            bArr[i + 2] = (byte) (j >> 16);
-            bArr[i + 3] = (byte) (j >> 24);
-            bArr[i + 4] = (byte) (j >> 32);
-            bArr[i + 5] = (byte) (j >> 40);
-            bArr[i + 6] = (byte) (j >> 48);
-            bArr[i + 7] = (byte) (j >> 56);
-            this.d = i + 8;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new om2(i, this.c, 8, e2);
-        }
-    }
-
-    public final void j(int i, int i2) {
-        o(i << 3);
-        k(i2);
-    }
-
-    public final void k(int i) {
-        if (i >= 0) {
-            o(i);
-        } else {
-            q(i);
-        }
-    }
-
-    public final void l(int i, String str) {
-        o((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int b = b(str.length() * 3);
-            int b2 = b(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (b2 == b) {
-                int i4 = i2 + b2;
-                this.d = i4;
-                int b3 = jre.b(str, bArr, i4, i3 - i4);
-                this.d = i2;
-                o((b3 - i2) - b2);
-                this.d = b3;
-                return;
-            }
-            o(jre.c(str));
-            int i5 = this.d;
-            this.d = jre.b(str, bArr, i5, i3 - i5);
-        } catch (ere e2) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e2);
-            byte[] bytes = str.getBytes(pee.a);
-            try {
-                int length = bytes.length;
-                o(length);
-                d(length, bytes);
-            } catch (IndexOutOfBoundsException e3) {
-                throw new om2(e3);
-            }
-        } catch (IndexOutOfBoundsException e4) {
-            throw new om2(e4);
-        }
-    }
-
-    public final void m(int i, int i2) {
-        o((i << 3) | i2);
-    }
-
-    public final void n(int i, int i2) {
-        o(i << 3);
-        o(i2);
-    }
-
-    public final void o(int i) {
-        IndexOutOfBoundsException indexOutOfBoundsException;
-        int i2 = this.d;
-        while (true) {
-            int i3 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i4 = i2 + 1;
-                if (i3 == 0) {
-                    bArr[i2] = (byte) i;
-                    this.d = i4;
-                    return;
-                }
-                try {
-                    bArr[i2] = (byte) (i | 128);
-                    i >>>= 7;
-                    i2 = i4;
-                } catch (IndexOutOfBoundsException e2) {
-                    indexOutOfBoundsException = e2;
-                    i2 = i4;
-                }
-                indexOutOfBoundsException = e2;
-                i2 = i4;
-            } catch (IndexOutOfBoundsException e3) {
-                indexOutOfBoundsException = e3;
-            }
-            throw new om2(i2, this.c, 1, indexOutOfBoundsException);
-        }
-    }
-
-    public final void p(int i, long j) {
-        o(i << 3);
-        q(j);
-    }
-
-    public final void q(long j) {
-        int i;
-        int i2 = this.d;
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i3 = this.c;
-        if (z && i3 - i2 >= 10) {
-            int i4 = i2;
-            long j2 = j;
-            while ((j2 & (-128)) != 0) {
-                uqe.c.u(bArr, uqe.f + i4, (byte) (((int) j2) | 128));
-                j2 >>>= 7;
-                i4++;
-            }
-            i = i4 + 1;
-            uqe.c.u(bArr, uqe.f + i4, (byte) j2);
-        } else {
-            int i5 = i2;
-            long j3 = j;
-            while ((j3 & (-128)) != 0) {
-                int i6 = i5 + 1;
-                try {
-                    bArr[i5] = (byte) (((int) j3) | 128);
-                    j3 >>>= 7;
-                    i5 = i6;
-                } catch (IndexOutOfBoundsException e2) {
-                    e = e2;
-                    i = i6;
-                    throw new om2(i, i3, 1, e);
-                }
-            }
-            i = i5 + 1;
-            try {
-                bArr[i5] = (byte) j3;
-            } catch (IndexOutOfBoundsException e3) {
-                e = e3;
-                throw new om2(i, i3, 1, e);
-            }
-        }
-        this.d = i;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        eve eveVar = (eve) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, eveVar.a);
+        hx7Var.a(c, eveVar.b);
+        hx7Var.a(d, null);
+        hx7Var.a(e, eveVar.c);
+        hx7Var.a(f, null);
+        hx7Var.a(g, null);
+        hx7Var.a(h, null);
+        hx7Var.a(i, null);
+        hx7Var.a(j, null);
+        hx7Var.a(k, null);
+        hx7Var.a(l, null);
+        hx7Var.a(m, null);
+        hx7Var.a(n, null);
+        hx7Var.a(o, null);
+        hx7Var.a(p, null);
+        hx7Var.a(q, null);
+        hx7Var.a(r, null);
+        hx7Var.a(s, null);
+        hx7Var.a(t, null);
+        hx7Var.a(u, null);
+        hx7Var.a(v, null);
+        hx7Var.a(w, null);
+        hx7Var.a(x, null);
+        hx7Var.a(y, eveVar.d);
+        hx7Var.a(z, null);
+        hx7Var.a(A, null);
+        hx7Var.a(B, null);
+        hx7Var.a(C, null);
+        hx7Var.a(D, null);
+        hx7Var.a(E, null);
+        hx7Var.a(F, null);
+        hx7Var.a(G, null);
+        hx7Var.a(H, null);
+        hx7Var.a(I, null);
+        hx7Var.a(J, null);
+        hx7Var.a(K, null);
+        hx7Var.a(L, null);
+        hx7Var.a(M, null);
+        hx7Var.a(N, null);
+        hx7Var.a(O, null);
+        hx7Var.a(P, null);
+        hx7Var.a(Q, null);
+        hx7Var.a(R, null);
+        hx7Var.a(S, null);
+        hx7Var.a(T, null);
+        hx7Var.a(U, null);
+        hx7Var.a(V, null);
+        hx7Var.a(W, null);
+        hx7Var.a(X, null);
+        hx7Var.a(Y, null);
+        hx7Var.a(Z, null);
+        hx7Var.a(a0, null);
+        hx7Var.a(b0, null);
+        hx7Var.a(c0, null);
+        hx7Var.a(d0, null);
+        hx7Var.a(e0, null);
+        hx7Var.a(f0, null);
+        hx7Var.a(g0, null);
+        hx7Var.a(h0, null);
+        hx7Var.a(i0, null);
+        hx7Var.a(j0, null);
+        hx7Var.a(k0, null);
+        hx7Var.a(l0, null);
+        hx7Var.a(m0, null);
+        hx7Var.a(n0, null);
+        hx7Var.a(o0, null);
+        hx7Var.a(p0, null);
+        hx7Var.a(q0, null);
+        hx7Var.a(r0, null);
+        hx7Var.a(s0, null);
+        hx7Var.a(t0, null);
+        hx7Var.a(u0, null);
+        hx7Var.a(v0, null);
+        hx7Var.a(w0, null);
+        hx7Var.a(x0, null);
+        hx7Var.a(y0, null);
     }
 }

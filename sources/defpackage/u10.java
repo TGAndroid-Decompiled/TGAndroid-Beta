@@ -3,7 +3,7 @@ package defpackage;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
-public final class u10 implements jic {
+public final class u10 implements yjc {
     public final byte a;
     public final g30 b;
 
@@ -20,9 +20,9 @@ public final class u10 implements jic {
             case 0:
                 g30Var.N1 = !((Boolean) obj2).booleanValue();
                 MediaController z = MediaController.z();
-                v7 v7Var = g30Var.M1;
+                w7 w7Var = g30Var.M1;
                 float floatValue = ((Float) obj).floatValue();
-                v7Var.getClass();
+                w7Var.getClass();
                 z.o0(true, (floatValue * 2.8f) + 0.2f);
                 return;
             default:

@@ -19,7 +19,7 @@ public final class br2 extends n3 {
         int i = this.c;
         Object obj = this.b;
         cr2 cr2Var = this.d;
-        if (i != -1 && i < cr2Var.size() && n1f.a(obj, cr2Var.g(this.c))) {
+        if (i != -1 && i < cr2Var.size() && j3f.a(obj, cr2Var.g(this.c))) {
             return;
         }
         Object obj2 = cr2.w;

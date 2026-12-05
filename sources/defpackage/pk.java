@@ -21,23 +21,23 @@ public final class pk implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = ygc.t0;
+                    int i = nic.t0;
                     a.v();
-                    if (!pl.p2(false) && !mka.A) {
+                    if (!pl.p2(false) && !tla.A) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = pj7.a0(i).j0(parseLong)) != null) {
-                                ah7.s1(i).j4(X1, true, false);
+                            TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(parseLong));
+                            if (X1 == null && (X1 = ak7.a0(i).j0(parseLong)) != null) {
+                                kh7.s1(i).j4(X1, true, false);
                             }
                             if (X1 != null) {
-                                jx2.r(i);
+                                ix2.r(i);
                                 if (stringExtra2 != null) {
-                                    Utilities.h.b(new ow2(stringExtra2, (byte) 0));
+                                    Utilities.h.b(new nw2(stringExtra2, (byte) 0));
                                 }
-                                dda.B(i).q0(bda.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                kea.B(i).q0(iea.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 return;
                             }
                             return;
@@ -46,7 +46,7 @@ public final class pk implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             case 1:

@@ -1,76 +1,45 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
-public final class jja extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final zja c;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import java.util.HashMap;
+public final class jja {
+    public int a;
+    public HashMap b;
 
-    public jja(zja zjaVar, boolean z, byte b) {
-        this.a = b;
-        this.c = zjaVar;
-        this.b = z;
+    public static void a(int i, int i2) {
+        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        zja zjaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = zjaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                if (animator.equals(zjaVar.u1)) {
-                    zjaVar.u1 = null;
-                    return;
-                }
-                return;
+    public static e79 b(int i, String str) {
+        int glCreateShader = GLES20.glCreateShader(i);
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        int[] iArr = new int[1];
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] == 0 && e21.a) {
+            ef4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+        }
+        int i2 = iArr[0];
+        e79 e79Var = new e79((byte) 5);
+        e79Var.b = glCreateShader;
+        e79Var.c = i2;
+        return e79Var;
+    }
+
+    public static void c(int i, int i2, int i3) {
+        if (i != 0) {
+            GLES20.glDeleteShader(i);
+        }
+        if (i2 != 0) {
+            GLES20.glDeleteShader(i2);
+        }
+        if (i3 != 0) {
+            GLES20.glDeleteProgram(i);
         }
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        zja zjaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = zjaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        zjaVar.J1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    return;
-                }
-                return;
-            default:
-                FrameLayout frameLayout = zjaVar.m1;
-                if (animator.equals(zjaVar.u1)) {
-                    if (!z) {
-                        zjaVar.i1.setVisibility(4);
-                        FrameLayout frameLayout2 = zjaVar.T1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        zjaVar.l1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    zjaVar.u1 = null;
-                    return;
-                }
-                return;
-        }
+    public final int d(String str) {
+        return ((Integer) this.b.get(str)).intValue();
     }
 }

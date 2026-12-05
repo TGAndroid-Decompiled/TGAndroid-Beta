@@ -1,28 +1,17 @@
 package defpackage;
-public final class dge extends vfc {
-    public boolean b;
-    public final Object c;
+public final class dge implements gx7 {
+    public static final dge a = new Object();
 
-    public dge(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)));
     }
 
     @Override
-    public final boolean hasNext() {
-        if (!this.b) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (!this.b) {
-            this.b = true;
-            return this.c;
-        }
-        w95.o();
-        return null;
+        throw new ClassCastException();
     }
 }

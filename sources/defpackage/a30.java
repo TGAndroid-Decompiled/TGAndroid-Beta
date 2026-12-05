@@ -45,7 +45,7 @@ public abstract class a30 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], sye.c(-1.0f, -2));
+            addView(this.a[i], j0f.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);
@@ -83,7 +83,7 @@ public abstract class a30 extends FrameLayout {
             }
             AnimatorSet animatorSet2 = new AnimatorSet();
             this.n = animatorSet2;
-            animatorSet2.addListener(new y7(this, z3 ? 1 : 0, (byte) 3));
+            animatorSet2.addListener(new z7(this, z3 ? 1 : 0, (byte) 3));
             textViewArr[z4 ? 1 : 0].setText(charSequence);
             textViewArr[z4 ? 1 : 0].bringToFront();
             textViewArr[z4 ? 1 : 0].setVisibility(0);
@@ -181,7 +181,7 @@ public abstract class a30 extends FrameLayout {
                     break;
                 }
                 TextView textView = textViewArr[i];
-                if ((textView instanceof hp6) && ((hp6) textView).d) {
+                if ((textView instanceof rp6) && ((rp6) textView).d) {
                     this.s = -1;
                     break;
                 }
@@ -286,8 +286,8 @@ public abstract class a30 extends FrameLayout {
         TextView[] textViewArr;
         this.x = i;
         for (TextView textView : this.a) {
-            if (textView instanceof hp6) {
-                ((hp6) textView).setCustomPaddingRight(i);
+            if (textView instanceof rp6) {
+                ((rp6) textView).setCustomPaddingRight(i);
             }
         }
         invalidate();

@@ -1,12 +1,20 @@
 package defpackage;
-public final class bu9 {
-    public final short a;
-    public final int b;
-    public final int c;
 
-    public bu9(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+import android.util.Size;
+public final class bu9 {
+    public final rv9 a;
+    public final sv9 b;
+    public final tv9 c;
+    public final Size d;
+    public final float e;
+    public final boolean f;
+
+    public bu9(rv9 rv9Var, sv9 sv9Var, tv9 tv9Var, Size size, float f, boolean z) {
+        this.a = rv9Var;
+        this.b = sv9Var;
+        this.c = tv9Var;
+        this.d = size;
+        this.e = f;
+        this.f = z;
     }
 }

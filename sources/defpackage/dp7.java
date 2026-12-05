@@ -1,14 +1,51 @@
 package defpackage;
 
-import android.view.View;
-public interface dp7 {
-    void k(int i, View view);
+import java.io.Serializable;
+public final class dp7 extends k08 implements Serializable {
+    public static final dp7 b = new dp7((byte) 0);
+    public static final dp7 c = new dp7((byte) 1);
+    public final byte a;
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public dp7(byte b2) {
+        this.a = b2;
+    }
 
-    boolean n(View view, View view2, int i, int i2);
+    @Override
+    public final k08 a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
+    }
 
-    void q(View view, View view2, int i, int i2);
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
 
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
+    }
 }

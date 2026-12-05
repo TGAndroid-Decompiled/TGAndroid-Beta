@@ -1,100 +1,52 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class kn9 implements ap9 {
-    public final o47 a;
-    public final kl0 b;
-    public final xn9 c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class kn9 extends Drawable {
+    public boolean c;
+    public final Paint a = new Paint(1);
+    public final um b = new um(new l79(this, (byte) 16), 420, j63.h, 0);
+    public int d = 255;
 
-    public kn9(xn9 xn9Var, o47 o47Var, kl0 kl0Var) {
-        this.c = xn9Var;
-        this.a = o47Var;
-        this.b = kl0Var;
+    public kn9(int i) {
+        a(i);
+    }
+
+    public final void a(int i) {
+        this.a.setColor(i);
     }
 
     @Override
-    public final void a() {
-        o47 o47Var = this.a;
-        o47Var.a = (byte) 3;
-        xn9 xn9Var = this.c;
-        xn9Var.h4.remove(o47Var);
-        xn9Var.y4(this.b, o47Var);
-        xn9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void b(int i, int i2) {
-        if (i > 0 && i2 > 0) {
-            o47 o47Var = this.a;
-            o47Var.j = i;
-            o47Var.k = i2;
+    public final void draw(Canvas canvas) {
+        float d = this.b.d(this.c);
+        if (d <= 0.0f) {
+            return;
         }
-        View J1 = this.c.J1(this.b);
-        if (J1 instanceof uo9) {
-            J1.requestLayout();
-            J1.invalidate();
-        }
+        Paint paint = this.a;
+        paint.setAlpha((int) (this.d * d));
+        paint.setShadowLayer(pl.M(12.0f) * d, 0.0f, pl.M(3.0f), lvb.p1(d, 805306368));
+        Rect bounds = getBounds();
+        float M = pl.M(8.0f) * d;
+        float M2 = pl.M(0.0f) * d;
+        float M3 = pl.M(12.0f) * d;
+        canvas.drawRoundRect(bounds.left + M, bounds.top + M2, bounds.right - M, (pl.M(6.0f) * d) + (bounds.bottom - M2), M3, M3, paint);
     }
 
     @Override
-    public final void c(TLRPC.Photo photo) {
-        int i;
-        int i2;
-        o47 o47Var = this.a;
-        o47Var.g = photo;
-        o47Var.a = (byte) 2;
-        TLRPC.PhotoSize x = qe4.x(photo.sizes, pl.Z0(false), false, null, false);
-        if (x != null && (i = x.w) > 0 && (i2 = x.h) > 0) {
-            o47Var.j = i;
-            o47Var.k = i2;
-        }
-        kl0 kl0Var = this.b;
-        TL_iv.PageBlock Q3 = xn9.Q3(kl0Var, o47Var);
-        if (Q3 instanceof TL_iv.pageBlockPhoto) {
-            ((TL_iv.pageBlockPhoto) Q3).photo_id = photo.id;
-        }
-        xn9 xn9Var = this.c;
-        xn9Var.h4.remove(o47Var);
-        xn9Var.v4(kl0Var);
-        xn9Var.p3.onContentChanged();
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void d(TLRPC.Document document) {
-        o47 o47Var = this.a;
-        o47Var.h = document;
-        o47Var.a = (byte) 2;
-        kl0 kl0Var = this.b;
-        TL_iv.PageBlock Q3 = xn9.Q3(kl0Var, o47Var);
-        if (Q3 instanceof TL_iv.pageBlockVideo) {
-            ((TL_iv.pageBlockVideo) Q3).video_id = document.id;
-        }
-        xn9 xn9Var = this.c;
-        xn9Var.h4.remove(o47Var);
-        xn9Var.v4(kl0Var);
-        xn9Var.p3.onContentChanged();
+    public final void setAlpha(int i) {
+        this.d = i;
     }
 
     @Override
-    public final void g(float f) {
-        this.a.f = f;
-        kl0 kl0Var = this.b;
-        xn9 xn9Var = this.c;
-        View J1 = xn9Var.J1(kl0Var);
-        if (J1 instanceof uo9) {
-            J1.requestLayout();
-            J1.invalidate();
-        }
-        xn9Var.p3.onContentChanged();
-    }
-
-    @Override
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void f(TLRPC.Document document) {
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

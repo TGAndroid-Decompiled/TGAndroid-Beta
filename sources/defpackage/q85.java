@@ -1,23 +1,111 @@
 package defpackage;
 
-import android.util.Base64;
-import org.json.JSONObject;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-public final class q85 {
-    public final String a;
-    public final byte[] b;
-    public final byte[] c;
-    public TL_wallet.walletOwnershipProof d;
+import org.telegram.ui.Wallet.c;
+public final class q85 implements yjc {
+    public final byte a;
+    public final b95 b;
+    public final long c;
+    public final int d;
+    public final Object e;
 
-    public q85(JSONObject jSONObject) {
-        byte[] bArr;
-        this.a = jSONObject.getString("clientId");
-        if (jSONObject.has("challengeAnswer")) {
-            bArr = Base64.decode(jSONObject.getString("challengeAnswer"), 2);
-        } else {
-            bArr = null;
+    public q85(b95 b95Var, Object obj, long j, int i, byte b) {
+        this.a = b;
+        this.b = b95Var;
+        this.e = obj;
+        this.c = j;
+        this.d = i;
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        final long j;
+        final int i;
+        final TL_wallet.tonConnectRequest tonconnectrequest;
+        TL_wallet.tonConnectSession tonconnectsession;
+        byte b = this.a;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                final h85 h85Var = (h85) obj3;
+                final TL_wallet.tonConnectPending tonconnectpending = (TL_wallet.tonConnectPending) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                final b95 b95Var = this.b;
+                c cVar = b95Var.b;
+                byte[] bArr = null;
+                if (tL_error == null && tonconnectpending != null) {
+                    ArrayList<TL_wallet.tonConnectRequest> arrayList = tonconnectpending.requests;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (true) {
+                        j = this.c;
+                        i = this.d;
+                        if (i2 < size) {
+                            TL_wallet.tonConnectRequest tonconnectrequest2 = arrayList.get(i2);
+                            i2++;
+                            TL_wallet.tonConnectRequest tonconnectrequest3 = tonconnectrequest2;
+                            if (tonconnectrequest3.session_id == j && tonconnectrequest3.msg_id == i) {
+                                tonconnectrequest = tonconnectrequest3;
+                            }
+                        } else {
+                            tonconnectrequest = null;
+                        }
+                    }
+                    if (tonconnectrequest != null && (tonconnectsession = tonconnectpending.session) != null && tonconnectsession.id == j && tonconnectrequest.expires > b95Var.f.getCurrentTime()) {
+                        final String y = cVar.y();
+                        if (cVar.E() != null) {
+                            bArr = (byte[]) cVar.E().clone();
+                        }
+                        final byte[] bArr2 = bArr;
+                        cVar.F(true, false, false, new yjc() {
+                            @Override
+                            public final void a(Object obj4, Object obj5) {
+                                b95 b95Var2 = b95.this;
+                                h85 h85Var2 = h85Var;
+                                TL_wallet.tonConnectPending tonconnectpending2 = tonconnectpending;
+                                TL_wallet.tonConnectRequest tonconnectrequest4 = tonconnectrequest;
+                                String str = y;
+                                byte[] bArr3 = bArr2;
+                                long j2 = j;
+                                int i3 = i;
+                                v65 v65Var = (v65) obj4;
+                                String str2 = (String) obj5;
+                                b95Var2.getClass();
+                                if (v65Var != null && str2 == null) {
+                                    v65 b2 = v65Var.b();
+                                    Utilities.e.b(new ct0(b95Var2, tonconnectpending2, tonconnectrequest4, b2, str, bArr3, new gg2(b2, h85Var2, (byte) 24), j2, i3));
+                                    return;
+                                }
+                                b95Var2.h = false;
+                                if (str2 == null) {
+                                    str2 = "Recovery phrase is unavailable";
+                                }
+                                h85Var2.a(null, str2);
+                            }
+                        });
+                        return;
+                    }
+                    b95Var.h = false;
+                    h85Var.a(null, "This request has expired or has already been answered");
+                    return;
+                }
+                b95Var.h = false;
+                h85Var.a(null, b95.z(tL_error, "getPending"));
+                return;
+            default:
+                fkc fkcVar = (fkc) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 == null && (bool instanceof TLRPC.TL_boolTrue)) {
+                    this.b.d(this.d, this.c, fkcVar);
+                    return;
+                } else {
+                    fkcVar.a(b95.z(tL_error2, "closeSession"));
+                    return;
+                }
         }
-        this.b = bArr;
-        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
     }
 }

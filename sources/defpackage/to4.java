@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.view.View;
-public final class to4 implements View.OnClickListener {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class to4 extends AnimatorListenerAdapter {
     public final byte a;
-    public final dp4 b;
+    public final zo4 b;
 
-    public to4(dp4 dp4Var, byte b) {
+    public to4(zo4 zo4Var, byte b) {
         this.a = b;
-        this.b = dp4Var;
+        this.b = zo4Var;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        dp4 dp4Var = this.b;
+        zo4 zo4Var = this.b;
         switch (b) {
             case 0:
-                dp4Var.f();
-                return;
-            case 1:
-                dp4Var.f();
+                zo4Var.a.c(false, true);
                 return;
             default:
-                dp4Var.f();
+                zo4Var.y = null;
                 return;
         }
     }

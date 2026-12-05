@@ -1,43 +1,13 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class fef {
-    public final String a;
-    public final String b;
-    public final boolean c;
-
-    public fef(String str, String str2, boolean z) {
-        u2f.f(str);
-        this.a = str;
-        u2f.f(str2);
-        this.b = str2;
-        this.c = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+import sun.misc.Unsafe;
+public abstract class fef {
+    public static boolean a(Unsafe unsafe, zwd zwdVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(zwdVar, j, obj, obj2)) {
+            if (unsafe.getObject(zwdVar, j) != obj && unsafe.getObject(zwdVar, j) != obj) {
+                return false;
+            }
         }
-        if (!(obj instanceof fef)) {
-            return false;
-        }
-        fef fefVar = (fef) obj;
-        if (p1f.a(this.a, fefVar.a) && p1f.a(this.b, fefVar.b) && p1f.a(null, null) && this.c == fefVar.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        String str = this.a;
-        if (str != null) {
-            return str;
-        }
-        u2f.h(null);
-        throw null;
+        return true;
     }
 }

@@ -1,17 +1,25 @@
 package defpackage;
-public final class k1f implements xv7 {
-    public static final k1f a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)));
+import java.util.Map;
+public abstract class k1f {
+    public static int a(int i) {
+        if (i < 3) {
+            u4e.b(i, "expectedSize");
+            return i + 1;
+        } else if (i < 1073741824) {
+            return (int) Math.ceil(i / 0.75d);
+        } else {
+            return Integer.MAX_VALUE;
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static boolean b(Map map, Object obj) {
+        if (map == obj) {
+            return true;
         }
-        throw new ClassCastException();
+        if (obj instanceof Map) {
+            return map.entrySet().equals(((Map) obj).entrySet());
+        }
+        return false;
     }
 }

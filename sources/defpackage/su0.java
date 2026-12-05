@@ -14,12 +14,12 @@ public final class su0 implements nd {
     public final Object e;
     public final Object f;
 
-    public su0(long j, nxa nxaVar, int i, long j2, t46 t46Var) {
+    public su0(long j, bza bzaVar, int i, long j2, c56 c56Var) {
         this.b = j;
-        this.e = nxaVar;
+        this.e = bzaVar;
         this.c = i;
         this.d = j2;
-        this.f = t46Var;
+        this.f = c56Var;
     }
 
     @Override
@@ -37,41 +37,41 @@ public final class su0 implements nd {
                     setcustomverification.enabled = false;
                     setcustomverification.flags |= 1;
                     int i2 = this.c;
-                    setcustomverification.bot = ah7.s1(i2).o1(this.b);
-                    setcustomverification.peer = ah7.s1(i2).j1(this.d);
+                    setcustomverification.bot = kh7.s1(i2).o1(this.b);
+                    setcustomverification.peer = kh7.s1(i2).j1(this.d);
                     ConnectionsManager.getInstance(i2).sendRequest(setcustomverification, new yl(zArr, pu0Var, (byte) 7));
                     return;
                 }
                 return;
             default:
-                final nxa nxaVar = (nxa) obj2;
-                final t46 t46Var = (t46) obj;
+                final bza bzaVar = (bza) obj2;
+                final c56 c56Var = (c56) obj;
                 final e S = LaunchActivity.S();
                 if (S != null) {
                     final TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
                     final long j = this.b;
                     final int i3 = this.c;
                     final long j2 = this.d;
-                    bdc bdcVar = new bdc() {
+                    qec qecVar = new qec() {
                         @Override
-                        public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-                            nxa nxaVar2 = nxaVar;
+                        public final void j(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+                            bza bzaVar2 = bzaVar;
                             int i4 = i3;
                             long j3 = j2;
                             e eVar = e.this;
-                            vz vzVar = new vz(nxaVar2, i4, j3, eVar, t46Var, (byte) 4);
+                            vz vzVar = new vz(bzaVar2, i4, j3, eVar, c56Var, (byte) 4);
                             int currentAccount = eVar.getCurrentAccount();
-                            boolean[] zArr2 = k55.a;
+                            boolean[] zArr2 = s55.a;
                             if (zArr2[currentAccount]) {
                                 return;
                             }
                             zArr2[currentAccount] = true;
-                            k55.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, vzVar);
+                            s55.b(eVar, j, tL_inputCheckPasswordSRP, twoStepVerificationActivity, null, vzVar);
                         }
                     };
                     twoStepVerificationActivity.a0 = (byte) 1;
-                    twoStepVerificationActivity.c0 = bdcVar;
-                    twoStepVerificationActivity.x0(new a55(S, twoStepVerificationActivity, (byte) 1));
+                    twoStepVerificationActivity.c0 = qecVar;
+                    twoStepVerificationActivity.x0(new i55(S, twoStepVerificationActivity, (byte) 1));
                     return;
                 }
                 return;

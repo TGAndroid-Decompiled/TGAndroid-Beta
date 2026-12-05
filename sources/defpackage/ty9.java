@@ -1,23 +1,10 @@
 package defpackage;
-public abstract class ty9 {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
+public final class ty9 {
+    public final String a;
+    public final String b;
 
-    public final boolean a() {
-        if (!this.a && !this.b) {
-            return false;
-        }
-        return true;
-    }
-
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-            return;
-        }
-        this.a = true;
-        this.b = true;
+    public ty9(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 }

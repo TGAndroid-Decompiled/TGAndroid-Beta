@@ -17,7 +17,7 @@ public final class js0 implements Runnable {
                 ps0Var.l0();
                 return;
             default:
-                ps0Var.getSendMessagesHelper().q0(bda.b("/start", ps0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                ps0Var.getSendMessagesHelper().q0(iea.b("/start", ps0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 return;
         }
     }

@@ -1,445 +1,404 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Message;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.media.MediaMetadata;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.SystemClock;
+import android.renderscript.Allocation;
+import android.renderscript.Element;
+import android.renderscript.RenderScript;
+import android.renderscript.ScriptIntrinsicBlur;
+import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.support.v4.media.session.a;
+import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
-import java.lang.ref.WeakReference;
+import android.widget.Button;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
-public class e07 implements n67 {
-    public final byte a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public final Object e;
-    public final Object f;
-    public Object h;
-    public Object n;
-    public Object r;
-    public final Object s;
-    public Object w;
+import java.util.List;
+public final class e07 extends qp {
+    public static final int k0 = 0;
+    public final Context E;
+    public boolean F;
+    public boolean G;
+    public long H;
+    public final d1 I;
+    public RecyclerView J;
+    public c07 K;
+    public d07 L;
+    public HashMap M;
+    public r07 N;
+    public HashMap O;
+    public boolean P;
+    public boolean Q;
+    public boolean R;
+    public ImageButton S;
+    public Button T;
+    public ImageView U;
+    public View V;
+    public ImageView W;
+    public TextView X;
+    public TextView Y;
+    public String Z;
+    public cq4 a0;
+    public final gz6 b0;
+    public MediaDescriptionCompat c0;
+    public vz6 d0;
+    public Bitmap e0;
+    public final t07 f;
+    public Uri f0;
+    public boolean g0;
+    public final uy6 h;
+    public Bitmap h0;
+    public int i0;
+    public final boolean j0;
+    public l07 n;
+    public r07 r;
+    public final ArrayList s;
+    public final ArrayList w;
+    public final ArrayList x;
+    public final ArrayList y;
 
-    public e07(l35 l35Var, g07 g07Var, xz6 xz6Var, int i, g07 g07Var2, ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.w = null;
-        this.c = false;
-        this.d = false;
-        this.s = new WeakReference(l35Var);
-        this.h = g07Var;
-        this.e = xz6Var;
-        this.b = i;
-        this.f = l35Var.d;
-        this.n = g07Var2;
-        this.r = arrayList != null ? new ArrayList(arrayList) : null;
-        l35Var.a.postDelayed(new d07(this, (byte) 1), 15000L);
+    static {
+        Log.isLoggable("MediaRouteCtrlDialog", 3);
     }
 
-    @Override
-    public final boolean a() {
-        return false;
+    public e07(android.content.Context r2) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e07.<init>(android.content.Context):void");
     }
 
-    @Override
-    public final void b(kra kraVar, r7 r7Var) {
-        boolean z;
-        if (kraVar != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.c != z) {
-            this.c = z;
-            View view = (View) this.r;
-            if (z) {
-                this.b = view.getVisibility();
-                ((View) this.r).setVisibility(4);
-            } else if (view.getVisibility() == 4) {
-                ((View) this.r).setVisibility(this.b);
+    public final void e(List list) {
+        for (int size = list.size() - 1; size >= 0; size--) {
+            r07 r07Var = (r07) list.get(size);
+            if (r07Var.d() || !r07Var.g || !r07Var.h(this.n) || this.r == r07Var) {
+                list.remove(size);
             }
         }
-    }
-
-    @Override
-    public final boolean c(r7 r7Var, RectF rectF) {
-        rectF.set(0.0f, 0.0f, ((View) this.r).getWidth(), ((View) this.r).getHeight());
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final boolean e(r7 r7Var) {
-        return false;
     }
 
     public final void f() {
-        byte b = this.a;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                xz6 xz6Var = (xz6) obj;
-                if (!this.c && !this.d) {
-                    this.d = true;
-                    if (xz6Var != null) {
-                        xz6Var.h(0);
-                        xz6Var.d();
-                        return;
-                    }
+        Bitmap bitmap;
+        Uri uri;
+        Uri uri2;
+        Bitmap bitmap2;
+        MediaDescriptionCompat mediaDescriptionCompat = this.c0;
+        if (mediaDescriptionCompat == null) {
+            uri = null;
+            bitmap = null;
+        } else {
+            bitmap = mediaDescriptionCompat.e;
+            uri = mediaDescriptionCompat.f;
+        }
+        vz6 vz6Var = this.d0;
+        if (vz6Var == null) {
+            bitmap2 = this.e0;
+            uri2 = this.f0;
+        } else {
+            Bitmap bitmap3 = vz6Var.a;
+            uri2 = vz6Var.b;
+            bitmap2 = bitmap3;
+        }
+        if (bitmap2 == bitmap && (bitmap2 != null || Objects.equals(uri2, uri))) {
+            return;
+        }
+        vz6 vz6Var2 = this.d0;
+        if (vz6Var2 != null) {
+            vz6Var2.cancel(true);
+        }
+        vz6 vz6Var3 = new vz6(this);
+        this.d0 = vz6Var3;
+        vz6Var3.execute(new Void[0]);
+    }
+
+    public final void h(MediaSessionCompat$Token mediaSessionCompat$Token) {
+        MediaMetadataCompat mediaMetadataCompat;
+        cq4 cq4Var = this.a0;
+        MediaDescriptionCompat mediaDescriptionCompat = null;
+        gz6 gz6Var = this.b0;
+        if (cq4Var != null) {
+            cq4Var.g0(gz6Var);
+            this.a0 = null;
+        }
+        if (mediaSessionCompat$Token == null || !this.G) {
+            return;
+        }
+        cq4 cq4Var2 = new cq4(this.E, mediaSessionCompat$Token);
+        this.a0 = cq4Var2;
+        cq4Var2.d0(gz6Var);
+        MediaMetadata metadata = ((a) this.a0.b).a.getMetadata();
+        if (metadata != null) {
+            ct ctVar = MediaMetadataCompat.d;
+            Parcel obtain = Parcel.obtain();
+            metadata.writeToParcel(obtain, 0);
+            obtain.setDataPosition(0);
+            mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
+            obtain.recycle();
+            mediaMetadataCompat.b = metadata;
+        } else {
+            mediaMetadataCompat = null;
+        }
+        if (mediaMetadataCompat != null) {
+            mediaDescriptionCompat = mediaMetadataCompat.a();
+        }
+        this.c0 = mediaDescriptionCompat;
+        f();
+        k();
+    }
+
+    public final void i(l07 l07Var) {
+        if (l07Var != null) {
+            if (!this.n.equals(l07Var)) {
+                this.n = l07Var;
+                if (this.G) {
+                    t07 t07Var = this.f;
+                    uy6 uy6Var = this.h;
+                    t07Var.h(uy6Var);
+                    t07Var.a(l07Var, uy6Var, 1);
+                    l();
                     return;
                 }
                 return;
-            default:
-                ValueAnimator valueAnimator = (ValueAnimator) this.h;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
+            }
+            return;
+        }
+        zf6.i("selector must not be null");
+    }
+
+    public final void j() {
+        int a;
+        Context context = this.E;
+        int i = -1;
+        if (!context.getResources().getBoolean(2131034115)) {
+            a = -1;
+        } else {
+            a = y1f.a(context);
+        }
+        if (context.getResources().getBoolean(2131034115)) {
+            i = -2;
+        }
+        getWindow().setLayout(a, i);
+        this.e0 = null;
+        this.f0 = null;
+        f();
+        k();
+        n();
+    }
+
+    public final void k() {
+        boolean z;
+        CharSequence charSequence;
+        Bitmap bitmap;
+        if (this.N == null && !this.P) {
+            z = !this.F;
+        } else {
+            z = true;
+        }
+        if (z) {
+            this.R = true;
+            return;
+        }
+        this.R = false;
+        if (!this.r.g() || this.r.d()) {
+            dismiss();
+        }
+        CharSequence charSequence2 = null;
+        if (this.g0 && (((bitmap = this.h0) == null || !bitmap.isRecycled()) && this.h0 != null)) {
+            this.W.setVisibility(0);
+            this.W.setImageBitmap(this.h0);
+            this.W.setBackgroundColor(this.i0);
+            this.V.setVisibility(0);
+            Bitmap bitmap2 = this.h0;
+            RenderScript create = RenderScript.create(this.E);
+            Allocation createFromBitmap = Allocation.createFromBitmap(create, bitmap2);
+            Allocation createTyped = Allocation.createTyped(create, createFromBitmap.getType());
+            ScriptIntrinsicBlur create2 = ScriptIntrinsicBlur.create(create, Element.U8_4(create));
+            create2.setRadius(10.0f);
+            create2.setInput(createFromBitmap);
+            create2.forEach(createTyped);
+            Bitmap copy = bitmap2.copy(bitmap2.getConfig(), true);
+            createTyped.copyTo(copy);
+            createFromBitmap.destroy();
+            createTyped.destroy();
+            create2.destroy();
+            create.destroy();
+            this.U.setImageBitmap(copy);
+        } else {
+            Bitmap bitmap3 = this.h0;
+            if (bitmap3 != null && bitmap3.isRecycled()) {
+                Log.w("MediaRouteCtrlDialog", "Can't set artwork image with recycled bitmap: " + this.h0);
+            }
+            this.W.setVisibility(8);
+            this.V.setVisibility(8);
+            this.U.setImageBitmap(null);
+        }
+        this.g0 = false;
+        this.h0 = null;
+        this.i0 = 0;
+        MediaDescriptionCompat mediaDescriptionCompat = this.c0;
+        if (mediaDescriptionCompat == null) {
+            charSequence = null;
+        } else {
+            charSequence = mediaDescriptionCompat.b;
+        }
+        boolean isEmpty = TextUtils.isEmpty(charSequence);
+        MediaDescriptionCompat mediaDescriptionCompat2 = this.c0;
+        if (mediaDescriptionCompat2 != null) {
+            charSequence2 = mediaDescriptionCompat2.c;
+        }
+        boolean isEmpty2 = TextUtils.isEmpty(charSequence2);
+        TextView textView = this.X;
+        if (!isEmpty) {
+            textView.setText(charSequence);
+        } else {
+            textView.setText(this.Z);
+        }
+        TextView textView2 = this.Y;
+        if (!isEmpty2) {
+            textView2.setText(charSequence2);
+            this.Y.setVisibility(0);
+            return;
+        }
+        textView2.setVisibility(8);
+    }
+
+    public final void l() {
+        ArrayList arrayList = this.s;
+        arrayList.clear();
+        ArrayList arrayList2 = this.w;
+        arrayList2.clear();
+        ArrayList arrayList3 = this.x;
+        arrayList3.clear();
+        arrayList.addAll(DesugarCollections.unmodifiableList(this.r.v));
+        q07 q07Var = this.r.a;
+        t07.b();
+        for (r07 r07Var : DesugarCollections.unmodifiableList(q07Var.b)) {
+            or3 b = this.r.b(r07Var);
+            if (b != null) {
+                g07 g07Var = (g07) b.a;
+                if (g07Var != null && g07Var.d) {
+                    arrayList2.add(r07Var);
                 }
-                mc9 mc9Var = (mc9) obj;
-                mc9Var.setVerticalScrollBarEnabled(true);
-                mc9Var.W1 = false;
-                sc9 adapter = mc9Var.getAdapter();
-                if (adapter instanceof ob9) {
-                    ((ob9) adapter).E();
+                if (g07Var != null && g07Var.e) {
+                    arrayList3.add(r07Var);
                 }
-                this.h = null;
-                int childCount = mc9Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    View childAt = mc9Var.getChildAt(i);
-                    childAt.setTranslationY(0.0f);
-                    if (childAt instanceof lo5) {
-                        ((lo5) childAt).b(false, false);
-                    }
+            }
+        }
+        e(arrayList2);
+        e(arrayList3);
+        wy6 wy6Var = wy6.d;
+        Collections.sort(arrayList, wy6Var);
+        Collections.sort(arrayList2, wy6Var);
+        Collections.sort(arrayList3, wy6Var);
+        this.K.G();
+    }
+
+    public final void n() {
+        boolean z;
+        if (this.G) {
+            if (SystemClock.uptimeMillis() - this.H >= 300) {
+                if (this.N == null && !this.P) {
+                    z = !this.F;
+                } else {
+                    z = true;
                 }
+                if (z) {
+                    this.Q = true;
+                    return;
+                }
+                this.Q = false;
+                if (!this.r.g() || this.r.d()) {
+                    dismiss();
+                }
+                this.H = SystemClock.uptimeMillis();
+                this.K.F();
                 return;
+            }
+            d1 d1Var = this.I;
+            d1Var.removeMessages(1);
+            d1Var.sendEmptyMessageAtTime(1, this.H + 300);
+        }
+    }
+
+    public final void o() {
+        if (this.Q) {
+            n();
+        }
+        if (this.R) {
+            k();
         }
     }
 
     @Override
-    public final boolean g() {
-        return true;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.G = true;
+        this.f.a(this.n, this.h, 1);
+        l();
+        h(t07.e());
     }
 
     @Override
-    public final int getButtonsGlassBackgroundColor() {
-        mm0 mm0Var = (mm0) this.n;
-        return mm0Var.a(mm0Var.e);
-    }
-
-    @Override
-    public final zl0 getButtonsGlassColorProvider() {
-        return (mm0) this.n;
-    }
-
-    @Override
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override
-    public final int getMenuDimAlpha() {
-        return -1;
-    }
-
-    @Override
-    public final int getMenuExtraBelow() {
-        return 0;
-    }
-
-    @Override
-    public final zl0 getMenuGlassColorProvider() {
-        return (mm0) this.n;
-    }
-
-    @Override
-    public final View getMenuHostView() {
-        return (View) this.r;
-    }
-
-    @Override
-    public final int getMenuMaxHeight() {
-        return 0;
-    }
-
-    @Override
-    public final stb getMenuResourcesProvider() {
-        return (stb) this.h;
-    }
-
-    @Override
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override
-    public final View getMenuView() {
-        return (View) this.r;
-    }
-
-    @Override
-    public final kra getOpenMenuOverlay() {
-        if (this.c) {
-            return (kra) this.e;
-        }
-        return null;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean i() {
+    public final void onCreate(Bundle bundle) {
         int i;
-        int[] iArr = (int[]) this.s;
-        Rect rect = (Rect) this.w;
-        View view = (View) this.r;
-        if (view != null && !this.d) {
-            view.getLocationOnScreen(iArr);
-            ((View) this.r).getWindowVisibleDisplayFrame(rect);
-            if (rect.height() > 0) {
-                i = rect.centerY();
-            } else {
-                i = pl.q.y / 2;
-            }
-            if ((((View) this.r).getHeight() / 2) + iArr[1] > i) {
-                return true;
-            }
-            return false;
+        super.onCreate(bundle);
+        setContentView(2131492922);
+        View decorView = getWindow().getDecorView();
+        Context context = this.E;
+        if (z1f.h(context)) {
+            i = 2131099761;
+        } else {
+            i = 2131099760;
         }
-        return false;
+        decorView.setBackgroundColor(context.getColor(i));
+        ImageButton imageButton = (ImageButton) findViewById(2131296520);
+        this.S = imageButton;
+        imageButton.setColorFilter(-1);
+        this.S.setOnClickListener(new uz6(this, (byte) 0));
+        Button button = (Button) findViewById(2131296536);
+        this.T = button;
+        button.setTextColor(-1);
+        this.T.setOnClickListener(new uz6(this, (byte) 1));
+        this.K = new c07(this);
+        RecyclerView recyclerView = (RecyclerView) findViewById(2131296526);
+        this.J = recyclerView;
+        recyclerView.setAdapter(this.K);
+        this.J.setLayoutManager(new g96());
+        this.L = new d07(this);
+        this.M = new HashMap();
+        this.O = new HashMap();
+        this.U = (ImageView) findViewById(2131296528);
+        this.V = findViewById(2131296529);
+        this.W = (ImageView) findViewById(2131296527);
+        TextView textView = (TextView) findViewById(2131296531);
+        this.X = textView;
+        textView.setTextColor(-1);
+        TextView textView2 = (TextView) findViewById(2131296530);
+        this.Y = textView2;
+        textView2.setTextColor(-1);
+        this.Z = context.getResources().getString(2131689638);
+        this.F = true;
+        j();
     }
 
     @Override
-    public final boolean j(r7 r7Var) {
-        return true;
-    }
-
-    @Override
-    public final hm0 k(kra kraVar) {
-        hm0 c = ((dh0) this.f).d.c(kraVar, null, false);
-        c.q((mm0) this.n);
-        op8.r(c, pl.M(21.0f), 6.0f);
-        return c;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    public final void m() {
-        wa1 wa1Var;
-        g07 g07Var = (g07) this.f;
-        int i = this.b;
-        WeakReference weakReference = (WeakReference) this.s;
-        i07.b();
-        if (!this.c && !this.d) {
-            l35 l35Var = (l35) weakReference.get();
-            if (l35Var != null && l35Var.g == this && ((wa1Var = (wa1) this.w) == null || !wa1Var.isCancelled())) {
-                this.c = true;
-                l35Var.g = null;
-                l35 l35Var2 = (l35) weakReference.get();
-                if (l35Var2 != null) {
-                    HashMap hashMap = l35Var2.b;
-                    if (l35Var2.d == g07Var) {
-                        Message obtainMessage = l35Var2.a.obtainMessage(263, g07Var);
-                        obtainMessage.arg1 = i;
-                        obtainMessage.sendToTarget();
-                        xz6 xz6Var = l35Var2.e;
-                        if (xz6Var != null) {
-                            xz6Var.h(i);
-                            l35Var2.e.d();
-                        }
-                        if (!hashMap.isEmpty()) {
-                            for (xz6 xz6Var2 : hashMap.values()) {
-                                xz6Var2.h(i);
-                                xz6Var2.d();
-                            }
-                            hashMap.clear();
-                        }
-                        l35Var2.e = null;
-                    }
-                }
-                l35 l35Var3 = (l35) weakReference.get();
-                if (l35Var3 != null) {
-                    g07 g07Var2 = (g07) this.h;
-                    l35Var3.d = g07Var2;
-                    l35Var3.e = (xz6) this.e;
-                    g07 g07Var3 = (g07) this.n;
-                    i35 i35Var = l35Var3.a;
-                    if (g07Var3 == null) {
-                        Message obtainMessage2 = i35Var.obtainMessage(262, new r28(g07Var, g07Var2));
-                        obtainMessage2.arg1 = i;
-                        obtainMessage2.sendToTarget();
-                    } else {
-                        Message obtainMessage3 = i35Var.obtainMessage(264, new r28(g07Var3, g07Var2));
-                        obtainMessage3.arg1 = i;
-                        obtainMessage3.sendToTarget();
-                    }
-                    l35Var3.b.clear();
-                    l35Var3.g();
-                    l35Var3.l();
-                    ArrayList arrayList = (ArrayList) this.r;
-                    if (arrayList != null) {
-                        l35Var3.d.n(arrayList);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            f();
-        }
-    }
-
-    public final void n(int i, int i2, boolean z, boolean z2) {
-        boolean z3;
-        ob9 ob9Var;
-        sc9 sc9Var;
-        long j;
-        HashMap hashMap = (HashMap) this.w;
-        SparseArray sparseArray = (SparseArray) this.s;
-        w86 w86Var = (w86) this.f;
-        mc9 mc9Var = (mc9) this.e;
-        if (!mc9Var.W1) {
-            if (mc9Var.getItemAnimator() != null) {
-                if (z2) {
-                    xc9 itemAnimator = mc9Var.getItemAnimator();
-                    mb9 mb9Var = new mb9(this, i, i2, z);
-                    if (!itemAnimator.k()) {
-                        n(i, i2, z, false);
-                    } else {
-                        itemAnimator.b.add(mb9Var);
-                        return;
-                    }
-                } else if (mc9Var.getItemAnimator().k()) {
-                    return;
-                }
-            }
-            if (this.b == -1) {
-                w86Var.h1(i, i2, z);
-                return;
-            }
-            int childCount = mc9Var.getChildCount();
-            if (childCount != 0 && mc9Var.getVisibility() == 0 && ah7.e1().getBoolean("view_animations", true)) {
-                if (this.b == 0) {
-                    z3 = true;
-                } else {
-                    z3 = false;
-                }
-                mc9Var.setScrollEnabled(false);
-                ArrayList arrayList = new ArrayList();
-                sparseArray.clear();
-                sc9 adapter = mc9Var.getAdapter();
-                hashMap.clear();
-                int i3 = 0;
-                while (i3 < childCount) {
-                    View childAt = mc9Var.getChildAt(i3);
-                    arrayList.add(childAt);
-                    w86Var.getClass();
-                    sparseArray.put(ad9.G(childAt), childAt);
-                    if (adapter != null && (adapter.b || this.c)) {
-                        if (this.c) {
-                            int b = ((bd9) childAt.getLayoutParams()).a.b();
-                            if (b < 0) {
-                                sc9Var = adapter;
-                                i3++;
-                                adapter = sc9Var;
-                            } else {
-                                sc9Var = adapter;
-                                j = adapter.c(b);
-                            }
-                        } else {
-                            sc9Var = adapter;
-                            j = ((bd9) childAt.getLayoutParams()).a.e;
-                        }
-                        hashMap.put(Long.valueOf(j), childAt);
-                    } else {
-                        sc9Var = adapter;
-                    }
-                    if (childAt instanceof lo5) {
-                        ((lo5) childAt).b(true, true);
-                    }
-                    i3++;
-                    adapter = sc9Var;
-                }
-                sc9 sc9Var2 = adapter;
-                mc9Var.G0();
-                mc9Var.s0();
-                ia iaVar = mc9Var.d;
-                iaVar.l((ArrayList) iaVar.d);
-                iaVar.l((ArrayList) iaVar.e);
-                iaVar.b = 0;
-                ej2 ej2Var = mc9Var.b;
-                sc9 sc9Var3 = mc9Var.x;
-                ej2Var.e(sc9Var3, sc9Var3);
-                mc9Var.v0.f = true;
-                mc9Var.e.j0();
-                ej2Var.m();
-                if (sc9Var2 instanceof ob9) {
-                    ob9Var = (ob9) sc9Var2;
-                } else {
-                    ob9Var = null;
-                }
-                ob9 ob9Var2 = ob9Var;
-                w86Var.h1(i, i2, z);
-                if (sc9Var2 != null) {
-                    sc9Var2.f();
-                }
-                mc9Var.G0();
-                mc9Var.setVerticalScrollBarEnabled(false);
-                x3f x3fVar = (x3f) this.r;
-                if (x3fVar != null) {
-                    x3fVar.c();
-                }
-                mc9Var.W1 = true;
-                if (ob9Var2 != null) {
-                    ob9Var2.c = true;
-                    ob9Var2.d = false;
-                    ob9Var2.e.clear();
-                    ob9Var2.f.clear();
-                }
-                mc9Var.addOnLayoutChangeListener(new nb9(this, sc9Var2, arrayList, z3, ob9Var2));
-                return;
-            }
-            w86Var.h1(i, i2, z);
-        }
-    }
-
-    public void o(int i) {
-        this.b = i;
-    }
-
-    @Override
-    public final void setMenuGlassFrostedProgress(float f) {
-        a35 a35Var = ((dh0) this.f).e;
-        if (a35Var != null) {
-            a35Var.k(f);
-        }
-    }
-
-    public e07(mc9 mc9Var, w86 w86Var) {
-        this.a = (byte) 1;
-        this.s = new SparseArray();
-        this.w = new HashMap();
-        this.e = mc9Var;
-        this.f = w86Var;
-    }
-
-    public e07(kra kraVar, dh0 dh0Var, stb stbVar) {
-        this.a = (byte) 2;
-        this.b = 0;
-        this.s = new int[2];
-        this.w = new Rect();
-        this.e = kraVar;
-        this.f = dh0Var;
-        this.h = stbVar;
-        this.n = h0e.l(stbVar);
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.G = false;
+        this.f.h(this.h);
+        this.I.removeCallbacksAndMessages(null);
+        h(null);
     }
 }

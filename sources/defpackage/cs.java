@@ -1,5 +1,5 @@
 package defpackage;
-public final class cs implements yj7 {
+public final class cs implements jk7 {
     public final int a;
     public final String b;
 
@@ -9,7 +9,7 @@ public final class cs implements yj7 {
     }
 
     @Override
-    public final er4 a() {
+    public final mr4 a() {
         return null;
     }
 
@@ -26,6 +26,6 @@ public final class cs implements yj7 {
     }
 
     @Override
-    public final void b(jx6 jx6Var) {
+    public final void b(tx6 tx6Var) {
     }
 }

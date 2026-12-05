@@ -1,26 +1,44 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class tm8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final cn8 b;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
+public final class tm8 implements Handler.Callback {
+    public final z17 a;
+    public final ghd b;
+    public y73 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = wjc.q(this);
+    public final ds c = new ds((byte) 1);
 
-    public tm8(cn8 cn8Var, byte b) {
-        this.a = b;
-        this.b = cn8Var;
+    public tm8(y73 y73Var, ghd ghdVar, z17 z17Var) {
+        this.f = y73Var;
+        this.b = ghdVar;
+        this.a = z17Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        cn8 cn8Var = this.b;
-        switch (b) {
-            case 0:
-                cn8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                cn8Var.S.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            rm8 rm8Var = (rm8) message.obj;
+            long j = rm8Var.a;
+            long j2 = rm8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            } else if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
         }
+        return true;
     }
 }

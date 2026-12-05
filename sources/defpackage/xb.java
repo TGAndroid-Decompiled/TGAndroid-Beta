@@ -145,7 +145,7 @@ public final class xb extends TextView {
                 return;
             case 23:
                 if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-                    i = op8.f(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
+                    i = xq8.f(52.0f, View.MeasureSpec.getSize(i), Integer.MIN_VALUE);
                 }
                 super.onMeasure(i, i2);
                 return;
@@ -168,16 +168,16 @@ public final class xb extends TextView {
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.a) {
             case 10:
-                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 13:
-                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 21:
-                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 26:
-                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             default:
                 super.setText(charSequence, bufferType);

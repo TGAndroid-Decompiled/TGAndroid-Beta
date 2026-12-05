@@ -78,7 +78,7 @@ public final class b54 implements List, Serializable, RandomAccess {
         if (i == 0) {
             return a54.a;
         }
-        yt3.g(ep9.j(i, "Index: "));
+        zt3.g(io9.j(i, "Index: "));
         return null;
     }
 
@@ -112,14 +112,14 @@ public final class b54 implements List, Serializable, RandomAccess {
         if (i == 0 && i2 == 0) {
             return this;
         }
-        yt3.g(a10.h(i, i2, "fromIndex: ", ", toIndex: "));
+        zt3.g(a10.h(i, i2, "fromIndex: ", ", toIndex: "));
         return null;
     }
 
     @Override
     public final Object[] toArray(Object[] objArr) {
         objArr.getClass();
-        return lb3.c(this, objArr);
+        return kb3.c(this, objArr);
     }
 
     public final String toString() {
@@ -143,7 +143,7 @@ public final class b54 implements List, Serializable, RandomAccess {
 
     @Override
     public final Object[] toArray() {
-        return lb3.b(this);
+        return kb3.b(this);
     }
 
     @Override

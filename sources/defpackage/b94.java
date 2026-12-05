@@ -1,24 +1,24 @@
 package defpackage;
 public final class b94 {
-    public boolean a;
-    public tk8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+    public final d47 a;
+    public final long b;
+    public final long c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final byte i;
 
-    public b94(tk8 tk8Var) {
-        this.b = tk8Var;
-    }
-
-    public final void a(int i) {
-        boolean z;
-        boolean z2 = this.a;
-        if (i > 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a = z2 | z;
-        this.c += i;
+    public b94(d47 d47Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
+        this.a = d47Var;
+        this.b = j;
+        this.c = j2;
+        this.d = z;
+        this.e = z2;
+        this.f = z3;
+        this.g = z4;
+        this.h = z5;
+        this.i = i;
     }
 }

@@ -8,12 +8,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-public final class be0 extends e implements as7 {
+public final class be0 extends e implements nt7 {
     public int E;
     public int F;
     public int G;
-    public era a;
-    public qfc b;
+    public qsa a;
+    public fhc b;
     public t51 c;
     public boolean d;
     public boolean e;
@@ -33,35 +33,35 @@ public final class be0 extends e implements as7 {
         this.a.a(b0(), z);
     }
 
-    public final void a0(ArrayList arrayList, lfc lfcVar) {
+    public final void a0(ArrayList arrayList, ahc ahcVar) {
         boolean z;
         boolean z2;
-        String M0 = qf6.M0(2131752811, null);
-        String M02 = qf6.M0(2131752808, null);
-        cec cecVar = new cec(2);
-        cecVar.m = M0;
-        cecVar.p = M02;
-        cecVar.n = "RestrictedEmoji";
-        cecVar.o = "💤";
-        arrayList.add(cecVar);
-        cec i = cec.i(1, qf6.M0(2131752794, null));
+        String M0 = ag6.M0(2131752811, null);
+        String M02 = ag6.M0(2131752808, null);
+        rfc rfcVar = new rfc(2);
+        rfcVar.m = M0;
+        rfcVar.p = M02;
+        rfcVar.n = "RestrictedEmoji";
+        rfcVar.o = "💤";
+        arrayList.add(rfcVar);
+        rfc i = rfc.i(1, ag6.M0(2131752794, null));
         i.M(this.r);
         arrayList.add(i);
-        arrayList.add(cec.D(null));
+        arrayList.add(rfc.D(null));
         if (this.r) {
-            k69 d = l69.f(this.currentAccount).d("away");
+            t79 d = u79.f(this.currentAccount).d("away");
             if (d != null) {
-                cec cecVar2 = new cec(17);
-                cecVar2.H = d;
-                arrayList.add(cecVar2);
+                rfc rfcVar2 = new rfc(17);
+                rfcVar2.H = d;
+                arrayList.add(rfcVar2);
             } else {
-                cec c = cec.c(2, 2131232029, qf6.M0(2131752810, null));
+                rfc c = rfc.c(2, 2131232029, ag6.M0(2131752810, null));
                 c.r = true;
                 arrayList.add(c);
             }
-            arrayList.add(cec.D(null));
-            arrayList.add(cec.v(qf6.M0(2131752803, null)));
-            cec y = cec.y(3, qf6.M0(2131752802, null));
+            arrayList.add(rfc.D(null));
+            arrayList.add(rfc.v(ag6.M0(2131752803, null)));
+            rfc y = rfc.y(3, ag6.M0(2131752802, null));
             boolean z3 = false;
             if (this.x == 0) {
                 z = true;
@@ -71,7 +71,7 @@ public final class be0 extends e implements as7 {
             y.M(z);
             arrayList.add(y);
             if (this.d) {
-                cec y2 = cec.y(4, qf6.M0(2131752795, null));
+                rfc y2 = rfc.y(4, ag6.M0(2131752795, null));
                 if (this.x == 1) {
                     z2 = true;
                 } else {
@@ -80,33 +80,33 @@ public final class be0 extends e implements as7 {
                 y2.M(z2);
                 arrayList.add(y2);
             }
-            cec y3 = cec.y(5, qf6.M0(2131752801, null));
+            rfc y3 = rfc.y(5, ag6.M0(2131752801, null));
             if (this.x == 2) {
                 z3 = true;
             }
             y3.M(z3);
             arrayList.add(y3);
             if (this.x == 2) {
-                arrayList.add(cec.D(null));
-                arrayList.add(cec.v(qf6.M0(2131752803, null)));
-                arrayList.add(cec.f(qf6.M0(2131752797, null), qf6.Q(this.F), 8));
-                arrayList.add(cec.f(qf6.M0(2131752800, null), qf6.Q(this.G), 9));
+                arrayList.add(rfc.D(null));
+                arrayList.add(rfc.v(ag6.M0(2131752803, null)));
+                arrayList.add(rfc.f(ag6.M0(2131752797, null), ag6.Q(this.F), 8));
+                arrayList.add(rfc.f(ag6.M0(2131752800, null), ag6.Q(this.G), 9));
             }
-            arrayList.add(cec.D(null));
-            cec i2 = cec.i(10, qf6.M0(2131752805, null));
+            arrayList.add(rfc.D(null));
+            rfc i2 = rfc.i(10, ag6.M0(2131752805, null));
             i2.M(this.w);
             arrayList.add(i2);
-            arrayList.add(cec.D(qf6.M0(2131752804, null)));
-            arrayList.add(cec.v(qf6.M0(2131752661, null)));
-            cec y4 = cec.y(6, qf6.M0(2131752754, null));
+            arrayList.add(rfc.D(ag6.M0(2131752804, null)));
+            arrayList.add(rfc.v(ag6.M0(2131752661, null)));
+            rfc y4 = rfc.y(6, ag6.M0(2131752754, null));
             y4.M(this.s);
             arrayList.add(y4);
-            cec y5 = cec.y(7, qf6.M0(2131752749, null));
+            rfc y5 = rfc.y(7, ag6.M0(2131752749, null));
             y5.M(!this.s);
             arrayList.add(y5);
-            arrayList.add(cec.D(null));
-            this.c.a(arrayList, lfcVar, true);
-            arrayList.add(cec.D(null));
+            arrayList.add(rfc.D(null));
+            this.c.a(arrayList, ahcVar, true);
+            arrayList.add(rfc.D(null));
         }
     }
 
@@ -142,16 +142,16 @@ public final class be0 extends e implements as7 {
                 finishFragment();
                 return;
             }
-            k69 d = l69.f(this.currentAccount).d("away");
+            t79 d = u79.f(this.currentAccount).d("away");
             if (this.r) {
                 if (d == null) {
                     wx0.APP_ERROR.a();
-                    View I1 = this.b.I1(2);
+                    View H1 = this.b.H1(2);
                     int i = -this.f;
                     this.f = i;
-                    pl.C3(i, I1, null);
-                    qfc qfcVar = this.b;
-                    qfcVar.C0(qfcVar.H1(2));
+                    pl.C3(i, H1, null);
+                    fhc fhcVar = this.b;
+                    fhcVar.C0(fhcVar.G1(2));
                     return;
                 } else if (!this.c.k(this.b)) {
                     return;
@@ -201,9 +201,9 @@ public final class be0 extends e implements as7 {
         TL_account.TL_businessRecipients tL_businessRecipients;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(qf6.M0(2131752811, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 6));
-        this.a = this.simpleActionBar.B(1, qf6.M0(2131745658, null), null, null);
+        this.simpleActionBar.setTitle(ag6.M0(2131752811, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 6));
+        this.a = this.simpleActionBar.C(1, ag6.M0(2131745618, null), null, null);
         Z(false);
         FrameLayout frameLayout = new FrameLayout(context);
         t51 t51Var = new t51(this, new f00(this, (byte) 8));
@@ -216,13 +216,13 @@ public final class be0 extends e implements as7 {
             tL_businessRecipients = tL_businessAwayMessage.recipients;
         }
         t51Var.j(tL_businessRecipients);
-        qfc qfcVar = new qfc(this, new c(this, (byte) 14), new zd0(this, (byte) 0), null);
-        this.b = qfcVar;
-        qfcVar.y1();
+        fhc fhcVar = new fhc(this, new c(this, (byte) 14), new zd0(this, (byte) 0), null);
+        this.b = fhcVar;
+        fhcVar.x1();
         this.b.setSectionsDrawBackground(true);
-        qfc qfcVar2 = this.b;
-        qfcVar2.g3.r = false;
-        frameLayout.addView(qfcVar2, sye.c(-1.0f, -1));
+        fhc fhcVar2 = this.b;
+        fhcVar2.g3.r = false;
+        frameLayout.addView(fhcVar2, j0f.c(-1.0f, -1));
         d0();
         this.fragmentView = frameLayout;
         return frameLayout;
@@ -234,20 +234,20 @@ public final class be0 extends e implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        lfc lfcVar;
-        if (i == es7.F1) {
-            qfc qfcVar = this.b;
-            if (qfcVar != null && (lfcVar = qfcVar.g3) != null) {
-                lfcVar.O(true);
+        ahc ahcVar;
+        if (i == rt7.H1) {
+            fhc fhcVar = this.b;
+            if (fhcVar != null && (ahcVar = fhcVar.g3) != null) {
+                ahcVar.O(true);
             }
             Z(true);
-        } else if (i == es7.E0) {
+        } else if (i == rt7.G0) {
             d0();
         }
     }
 
     @Override
-    public final mc9 getListViewForSimpleGlass() {
+    public final td9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -265,12 +265,12 @@ public final class be0 extends e implements as7 {
                     return false;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                String M0 = qf6.M0(2131743473, null);
+                String M0 = ag6.M0(2131743431, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                qdVar.U = qf6.M0(2131752793, null);
-                alertDialog$Builder.j(qf6.M0(2131754201, null), new zd0(this, (byte) 1));
-                alertDialog$Builder.g(qf6.M0(2131747294, null), new zd0(this, (byte) 2));
+                qdVar.U = ag6.M0(2131752793, null);
+                alertDialog$Builder.j(ag6.M0(2131754201, null), new zd0(this, (byte) 1));
+                alertDialog$Builder.g(ag6.M0(2131747254, null), new zd0(this, (byte) 2));
                 showDialog(qdVar);
             }
             return false;
@@ -280,17 +280,17 @@ public final class be0 extends e implements as7 {
 
     @Override
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, es7.F1);
-        getNotificationCenter().b(this, es7.E0);
-        l69.f(this.currentAccount).h();
+        getNotificationCenter().b(this, rt7.H1);
+        getNotificationCenter().b(this, rt7.G0);
+        u79.f(this.currentAccount).h();
         d0();
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, es7.F1);
-        getNotificationCenter().n(this, es7.E0);
+        getNotificationCenter().n(this, rt7.H1);
+        getNotificationCenter().n(this, rt7.G0);
         super.onFragmentDestroy();
     }
 

@@ -1,25 +1,30 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class rk6 implements DialogInterface.OnDismissListener {
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class rk6 implements Runnable {
     public final byte a;
-    public final wk6 b;
+    public final sk6 b;
 
-    public rk6(wk6 wk6Var, byte b) {
+    public rk6(sk6 sk6Var, byte b) {
         this.a = b;
-        this.b = wk6Var;
+        this.b = sk6Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
+    public final void run() {
         byte b = this.a;
-        wk6 wk6Var = this.b;
+        sk6 sk6Var = this.b;
         switch (b) {
             case 0:
-                wk6Var.v0.finishFragment();
+                x89 x89Var = sk6Var.h;
+                x89Var.getAnimatedDrawable().J(0, false, false);
+                x89Var.d();
+                EditTextBoldCursor editTextBoldCursor = sk6Var.b;
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
                 return;
             default:
-                wk6Var.v0.finishFragment();
+                sk6Var.b.requestFocus();
                 return;
         }
     }

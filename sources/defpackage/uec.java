@@ -1,81 +1,80 @@
 package defpackage;
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
-public final class uec extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final vec i;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class uec implements Runnable {
+    public final byte a;
+    public final efc b;
 
-    public uec(vec vecVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = vecVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else if (readInt32 == 2058772877) {
-            this.c = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
-        } else {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
-        }
-    }
-
-    public final long a() {
-        vec vecVar = this.i;
-        return (ah7.s1(vecVar.a).n4.s3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(vecVar.a).getCurrentTime()) - this.d;
+    public uec(efc efcVar, byte b) {
+        this.a = b;
+        this.b = efcVar;
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        efc efcVar = this.b;
+        switch (b) {
+            case 0:
+                break;
+            case 1:
+                EditTextBoldCursor editTextBoldCursor = efcVar.n;
+                if (editTextBoldCursor != null) {
+                    if (editTextBoldCursor.length() != 0) {
+                        efcVar.g0[2].L(49);
+                        efcVar.g0[2].P(false, 0.0f);
+                        efcVar.a.d();
+                        return;
+                    }
+                    efcVar.K0(true);
+                    return;
+                }
+                return;
+            case 2:
+                EditTextBoldCursor editTextBoldCursor2 = efcVar.n;
+                if (editTextBoldCursor2 != null && editTextBoldCursor2.getVisibility() == 0) {
+                    efcVar.n.requestFocus();
+                    pl.G3(efcVar.n);
+                    return;
+                }
+                return;
+            case 3:
+                oj6 oj6Var = efcVar.x;
+                if (oj6Var != null && oj6Var.getVisibility() == 0) {
+                    efcVar.x.f[0].requestFocus();
+                    return;
+                }
+                return;
+            case 4:
+                if (efcVar.h0 != null) {
+                    efcVar.K0(false);
+                    return;
+                }
+                return;
+            case 5:
+                efcVar.v0();
+                return;
+            case 6:
+                pl.f3(new uec(efcVar, (byte) 7), 150L);
+                return;
+            default:
+                em2[] em2VarArr = efcVar.x.f;
+                int length = em2VarArr.length;
+                while (i < length) {
+                    em2VarArr[i].B(0.0f);
+                    i++;
+                }
+                return;
         }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
-    }
-
-    public uec(vec vecVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = vecVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
-    }
-
-    public uec(vec vecVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = vecVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+        while (true) {
+            em2[] em2VarArr2 = efcVar.x.f;
+            if (i < em2VarArr2.length) {
+                em2VarArr2[i].B(0.0f);
+                i++;
+            } else {
+                return;
+            }
+        }
     }
 }

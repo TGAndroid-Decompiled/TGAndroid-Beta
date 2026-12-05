@@ -1,54 +1,43 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class f99 extends zc9 {
-    public final byte a;
-    public final s99 b;
+import java.io.InputStream;
+public final class f99 extends h61 {
+    public final long d;
 
-    public f99(s99 s99Var, byte b) {
-        this.a = b;
-        this.b = s99Var;
+    public f99(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
+    }
+
+    public final long e() {
+        return this.d - this.b;
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
-        byte b = this.a;
-        s99 s99Var = this.b;
-        switch (b) {
-            case 0:
-                super.d(rect, view, recyclerView, md9Var);
-                if (!s99Var.n()) {
-                    int S = RecyclerView.S(view);
-                    if (S == 0) {
-                        rect.left = pl.M(6.0f);
-                    }
-                    rect.right = pl.M(4.0f);
-                    if (S == s99Var.b0.b() - 1) {
-                        if ((!s99Var.V.isEmpty() && !ah7.s1(s99Var.K).N3()) || s99Var.n()) {
-                            rect.right = pl.M(2.0f);
-                            return;
-                        } else {
-                            rect.right = pl.M(6.0f);
-                            return;
-                        }
-                    }
-                    return;
-                }
-                rect.left = 0;
-                rect.right = 0;
-                return;
-            default:
-                int S2 = RecyclerView.S(view);
-                if (S2 == 0) {
-                    rect.left = pl.M(8.0f);
-                }
-                if (S2 == s99Var.b0.b() - 1) {
-                    rect.right = pl.M(8.0f);
-                    return;
-                }
-                return;
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = this.d;
+        if (i2 + j > j2 && (i2 = (int) (j2 - j)) == 0) {
+            return -1;
         }
+        return super.read(bArr, i, i2);
+    }
+
+    @Override
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = this.d;
+        if (j2 + j > j3) {
+            j = (int) (j3 - j2);
+        }
+        return super.skip(j);
+    }
+
+    @Override
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

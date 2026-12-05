@@ -1,55 +1,125 @@
 package defpackage;
 
-import android.view.WindowInsets;
-public class q8d extends t8d {
-    public final WindowInsets.Builder c;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
+public final class q8d {
+    public long A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public int E;
+    public int F;
+    public int G;
+    public double H;
+    public double I;
+    public double J;
+    public long K;
+    public boolean L;
+    public int M;
+    public boolean N;
+    public final Runnable O;
+    public final String a;
+    public final int b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+    public final boolean i;
+    public final boolean j;
+    public final boolean k;
+    public final long l;
+    public final String m;
+    public final long n;
+    public final boolean o;
+    public qs0 p;
+    public String q;
+    public String r;
+    public long s;
+    public TLRPC.TL_messageMediaWidget t;
+    public String u;
+    public z8d v;
+    public ct9 w;
+    public final ArrayList x;
+    public ct9 y;
+    public int z;
 
-    public q8d(d9d d9dVar) {
-        super(d9dVar);
-        WindowInsets.Builder h;
-        WindowInsets g = d9dVar.g();
-        if (g != null) {
-            h = xl1.i(g);
+    public q8d(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
+        boolean z2;
+        boolean z3;
+        this.x = new ArrayList();
+        this.O = new i5d(this, (byte) 5);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
+        this.n = j2;
+        this.e = Math.max(0, tL_messageMediaWidget.width);
+        this.f = Math.max(0, tL_messageMediaWidget.height);
+        this.g = tL_messageMediaWidget.payload;
+        this.k = z;
+        boolean z4 = true;
+        if (!z && tL_messageMediaWidget.is_copy) {
+            z2 = true;
         } else {
-            h = xl1.h();
+            z2 = false;
         }
-        this.c = h;
+        this.h = z2;
+        if (!z && tL_messageMediaWidget.can_query && i2 > 0) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.i = z3;
+        this.j = (z || !tL_messageMediaWidget.background_query || i2 <= 0) ? false : z4;
+        this.l = tL_messageMediaWidget.widget_id;
+        String str2 = null;
+        if (!z && !z2) {
+            if (uh3.D(j)) {
+                str2 = "private";
+            } else {
+                TLRPC.Chat M0 = kh7.s1(i).M0(Long.valueOf(-j));
+                if (M0 != null) {
+                    str2 = !ne2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
+                }
+            }
+        }
+        this.m = str2;
+        this.t = tL_messageMediaWidget;
+        this.q = t8d.D(tL_messageMediaWidget.chat_data);
+        this.r = t8d.D(tL_messageMediaWidget.public_data);
+        this.s = tL_messageMediaWidget.public_data_hash;
+        this.o = false;
     }
 
-    @Override
-    public d9d b() {
-        a();
-        d9d h = d9d.h(null, this.c.build());
-        h.a.q(this.b);
-        return h;
+    public final String a() {
+        long j = this.c;
+        return t8d.C(this.b, this.d, j);
     }
 
-    @Override
-    public void d(gu5 gu5Var) {
-        this.c.setMandatorySystemGestureInsets(gu5Var.d());
-    }
-
-    @Override
-    public void e(gu5 gu5Var) {
-        this.c.setStableInsets(gu5Var.d());
-    }
-
-    @Override
-    public void f(gu5 gu5Var) {
-        this.c.setSystemGestureInsets(gu5Var.d());
-    }
-
-    @Override
-    public void g(gu5 gu5Var) {
-        this.c.setSystemWindowInsets(gu5Var.d());
-    }
-
-    @Override
-    public void h(gu5 gu5Var) {
-        this.c.setTappableElementInsets(gu5Var.d());
-    }
-
-    public q8d() {
-        this.c = xl1.h();
+    public q8d(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        this.x = new ArrayList();
+        this.O = new i5d(this, (byte) 5);
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = 0;
+        this.n = j;
+        this.e = 0;
+        this.f = 0;
+        this.g = tL_botProfileWidget.payload;
+        this.k = false;
+        this.h = false;
+        this.i = tL_botProfileWidget.can_query;
+        this.j = tL_botProfileWidget.background_query;
+        this.l = 0L;
+        this.m = null;
+        this.t = null;
+        this.q = t8d.D(tL_botProfileWidget.chat_data);
+        this.r = t8d.D(tL_botProfileWidget.public_data);
+        this.s = tL_botProfileWidget.public_data_hash;
+        this.o = true;
     }
 }

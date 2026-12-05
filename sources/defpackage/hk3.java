@@ -1,20 +1,29 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.view.MotionEvent;
-public final class hk3 extends oi3 {
-    public final sl3 P0;
-
-    public hk3(sl3 sl3Var, Context context, sl3 sl3Var2, int i, int i2) {
-        super(context, sl3Var2, i, i2);
-        this.P0 = sl3Var;
+public final class hk3 extends qm0 {
+    @Override
+    public final int F1() {
+        return pl.M(48.0f);
     }
 
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (!sl3.s2(this.P0).B() && super.dispatchTouchEvent(motionEvent)) {
-            return true;
-        }
         return false;
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
     }
 }

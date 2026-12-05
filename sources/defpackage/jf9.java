@@ -1,19 +1,19 @@
 package defpackage;
-public final class jf9 extends yy2 {
-    public zn7 a;
-    public Object b;
-    public final kf9 c;
-    public int d;
 
-    public jf9(kf9 kf9Var, yy2 yy2Var) {
-        super(yy2Var);
-        this.c = kf9Var;
+import java.io.Serializable;
+import java.util.regex.Pattern;
+public final class jf9 implements Serializable {
+    public final Pattern a;
+
+    public jf9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= Integer.MIN_VALUE;
-        return this.c.a(this);
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

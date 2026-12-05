@@ -26,7 +26,7 @@ public final class i41 {
             return new i41(sharedMemory);
         } catch (Exception e2) {
             e = e2;
-            amd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            qnd.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
             if (sharedMemory != null) {
                 sharedMemory.close();
             }

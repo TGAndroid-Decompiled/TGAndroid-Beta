@@ -1,109 +1,80 @@
 package defpackage;
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Cells.f;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
-public final class lub extends f {
-    public final byte r3 = 1;
-    public final Object s3;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+import java.util.concurrent.CountDownLatch;
+import org.webrtc.Logging;
+import org.webrtc.ThreadUtils;
+import org.webrtc.VideoFrame;
+public final class lub extends irc implements TextureView.SurfaceTextureListener {
+    public mub M;
+    public final Object N;
+    public boolean O;
+    public boolean P;
+    public int Q;
+    public int R;
+    public int S;
 
-    public lub(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
-        super(context, eVar, i, arrayList, arrayList2);
-        this.s3 = f0Var;
+    public lub(String str) {
+        super(str);
+        this.N = new Object();
     }
 
     @Override
-    public final void J1(vtb vtbVar) {
+    public final void g(float f) {
         boolean z;
-        String M0;
-        String str;
-        String str2;
-        CharSequence[] charSequenceArr;
-        boolean z2;
-        int[] iArr;
-        switch (this.r3) {
-            case 0:
-                f0 f0Var = ((f0) this.s3).e.a;
-                ThemeActivity themeActivity = f0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if ((vtbVar.G == null || vtbVar.V) && themeActivity.f != 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        if (vtbVar.b == null) {
-                            charSequenceArr = new CharSequence[]{null, qf6.M0(2131750815, "ExportTheme")};
-                            iArr = new int[]{0, 2131232373};
-                            z2 = false;
-                        } else {
-                            TLRPC.TL_theme tL_theme = vtbVar.G;
-                            if (tL_theme != null && tL_theme.isDefault) {
-                                z = false;
-                            } else {
-                                z = true;
-                            }
-                            String M02 = qf6.M0(2131745171, "ShareFile");
-                            String M03 = qf6.M0(2131750815, "ExportTheme");
-                            TLRPC.TL_theme tL_theme2 = vtbVar.G;
-                            if (tL_theme2 != null && (tL_theme2.isDefault || !tL_theme2.creator)) {
-                                M0 = null;
-                            } else {
-                                M0 = qf6.M0(2131751292, "Edit");
-                            }
-                            TLRPC.TL_theme tL_theme3 = vtbVar.G;
-                            if (tL_theme3 != null && tL_theme3.creator) {
-                                str = qf6.M0(2131743781, "ThemeSetUrl");
-                            } else {
-                                str = null;
-                            }
-                            if (z) {
-                                str2 = qf6.M0(2131751555, "Delete");
-                            } else {
-                                str2 = null;
-                            }
-                            boolean z3 = z;
-                            charSequenceArr = new CharSequence[]{M02, M03, M0, str, str2};
-                            z2 = z3;
-                            iArr = new int[]{2131232371, 2131232373, 2131232124, 2131232211, 2131232116};
-                        }
-                        wh whVar = new wh(f0Var, vtbVar, (byte) 14);
-                        qd qdVar = alertDialog$Builder.a;
-                        qdVar.Q = charSequenceArr;
-                        qdVar.R = iArr;
-                        qdVar.N = whVar;
-                        themeActivity.showDialog(qdVar);
-                        if (z2) {
-                            qdVar.l(qdVar.O0.size() - 1, wtb.w0(null, wtb.q7, false), wtb.w0(null, wtb.p7, false));
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                return;
+        synchronized (this.N) {
+            if (f == 0.0f) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O = z;
         }
+        super.g(f);
     }
 
     @Override
-    public final void K1() {
-        byte b = this.r3;
-        Object obj = this.s3;
-        switch (b) {
-            case 0:
-                ((f0) obj).e.F0(false);
-                return;
-            default:
-                ((ly0) ((rfd) obj).a).w0.run();
-                return;
+    public final void onFrame(VideoFrame videoFrame) {
+        synchronized (this.N) {
+            if (!this.O) {
+                if (this.Q != videoFrame.getRotatedWidth() || this.R != videoFrame.getRotatedHeight() || this.S != videoFrame.getRotation()) {
+                    Logging.d("TextureEglRenderer", this.b + ": " + ("Reporting frame resolution changed to " + videoFrame.getBuffer().getWidth() + "x" + videoFrame.getBuffer().getHeight() + " with rotation " + videoFrame.getRotation()));
+                    mub mubVar = this.M;
+                    if (mubVar != null) {
+                        mubVar.onFrameResolutionChanged(videoFrame.getBuffer().getWidth(), videoFrame.getBuffer().getHeight(), videoFrame.getRotation());
+                    }
+                    this.Q = videoFrame.getRotatedWidth();
+                    this.R = videoFrame.getRotatedHeight();
+                    this.S = videoFrame.getRotation();
+                }
+            }
         }
+        super.onFrame(videoFrame);
     }
 
-    public lub(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, rfd rfdVar) {
-        super(context, eVar, 2, arrayList, arrayList2);
-        this.s3 = rfdVar;
+    @Override
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        a(surfaceTexture, false);
+    }
+
+    @Override
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        ThreadUtils.checkIsOnMainThread();
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        f(new op3(countDownLatch, (byte) 1), false);
+        ThreadUtils.awaitUninterruptibly(countDownLatch);
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        ThreadUtils.checkIsOnMainThread();
+        Logging.d("TextureEglRenderer", this.b + ": " + ("surfaceChanged: size: " + i + "x" + i2));
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

@@ -1,37 +1,26 @@
 package defpackage;
-public final class zp5 extends zm6 {
-    public final byte g;
-    public final String h;
-    public final String i;
+public abstract class zp5 implements jk7 {
+    public final String a;
 
-    public zp5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+    public zp5(String str) {
+        this.a = str;
     }
 
     @Override
-    public final void a(axd axdVar) {
-        switch (this.g) {
-            case 0:
-                axdVar.i(this);
-                return;
-            default:
-                axdVar.s(this);
-                return;
-        }
+    public final mr4 a() {
+        return null;
     }
 
     @Override
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return this.a;
+    }
+
+    @Override
+    public void b(tx6 tx6Var) {
     }
 }

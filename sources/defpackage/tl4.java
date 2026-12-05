@@ -1,31 +1,15 @@
 package defpackage;
+public final class tl4 implements Runnable {
+    public final byte a;
+    public final ul4 b;
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-public final class tl4 implements OnSuccessListener, OnFailureListener {
-    public final xl3 a;
-
-    public tl4(xl3 xl3Var) {
-        this.a = xl3Var;
+    public tl4(ul4 ul4Var, byte b) {
+        this.a = b;
+        this.b = ul4Var;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        ve4.g(exc, true);
-        this.a.a(Collections.EMPTY_LIST);
-    }
-
-    @Override
-    public final void onSuccess(Object obj) {
-        ArrayList arrayList = new ArrayList();
-        for (wjc wjcVar : (List) obj) {
-            if (wjcVar.c == 1) {
-                arrayList.add(wjcVar);
-            }
-        }
-        this.a.a(arrayList);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tl4.run():void");
     }
 }

@@ -1,38 +1,92 @@
 package defpackage;
 
-import java.util.HashSet;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class qrc implements RequestDelegate {
+public final class qrc implements View.OnClickListener {
     public final byte a;
-    public final VoIPService b;
-    public final long c;
-    public final HashSet d;
-    public final AtomicInteger e;
-    public final int f;
-    public final String g;
+    public final esc b;
 
-    public qrc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
+    public qrc(esc escVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = j;
-        this.d = hashSet;
-        this.e = atomicInteger;
-        this.f = i;
-        this.g = str;
+        this.b = escVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void onClick(View view) {
+        VoIPService sharedInstance;
+        byte b = this.a;
+        int i = 1;
+        esc escVar = this.b;
+        switch (b) {
             case 0:
-                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                if (VoIPService.getSharedInstance() != null) {
+                    pl.r(escVar.S0);
+                    escVar.R0 = false;
+                    VoIPService.getSharedInstance().hangUp();
+                    return;
+                }
+                return;
+            case 1:
+                if (escVar.n0 && escVar.m0 && System.currentTimeMillis() - escVar.K0 > 500) {
+                    pl.r(escVar.S0);
+                    escVar.R0 = false;
+                    escVar.K0 = System.currentTimeMillis();
+                    escVar.a0.setRelativePosition(escVar.Z);
+                    escVar.b0 = true;
+                    escVar.H0 = true;
+                    escVar.q0 = escVar.p0;
+                    escVar.y();
+                    return;
+                }
+                return;
+            case 2:
+                if (escVar.H0 && System.currentTimeMillis() - escVar.K0 > 500) {
+                    pl.r(escVar.S0);
+                    escVar.R0 = false;
+                    escVar.K0 = System.currentTimeMillis();
+                    escVar.Z.setRelativePosition(escVar.a0);
+                    escVar.b0 = false;
+                    escVar.H0 = false;
+                    escVar.q0 = escVar.p0;
+                    escVar.y();
+                    return;
+                }
+                return;
+            case 3:
+                if (System.currentTimeMillis() - escVar.K0 >= 500) {
+                    escVar.K0 = System.currentTimeMillis();
+                    boolean z = escVar.C0;
+                    if (!z && escVar.B0) {
+                        escVar.c(!z);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 4:
+                if (System.currentTimeMillis() - escVar.K0 >= 500) {
+                    escVar.K0 = System.currentTimeMillis();
+                    if (escVar.B0) {
+                        escVar.c(!escVar.C0);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 5:
+                if (escVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+                    escVar.s();
+                    if (sharedInstance.isBluetoothOn()) {
+                        i = 2;
+                    } else if (sharedInstance.isSpeakerphoneOn()) {
+                        i = 0;
+                    }
+                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(escVar.b, false, Integer.valueOf(i));
+                    return;
+                }
                 return;
             default:
-                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
+                escVar.g();
                 return;
         }
     }

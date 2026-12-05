@@ -1,95 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stars;
-public final class fza extends FrameLayout {
-    public final bf0 a;
-    public final kza b;
-    public final vn c;
-    public TL_stars.starGiftAttributeBackdrop d;
-    public TL_stars.starGiftAttributePattern e;
-    public float f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class fza implements RequestDelegate {
+    public final byte a = 1;
+    public final d2b b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final Object f;
 
-    public fza(Context context) {
-        super(context);
-        bf0 bf0Var = new bf0(context);
-        this.a = bf0Var;
-        bf0Var.setRoundRadius(pl.M(13.0f));
-        addView(bf0Var, sye.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
-        kza kzaVar = new kza(context);
-        this.b = kzaVar;
-        kzaVar.e = pl.M(18.0f);
-        kzaVar.a.setStrokeWidth(pl.M(3.0f));
-        addView(kzaVar, sye.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
-        vn vnVar = new vn(context, false, false, false);
-        this.c = vnVar;
-        vnVar.setTypeface(pl.o());
-        vnVar.setGravity(17);
-        vnVar.setTextSize(pl.M(12.0f));
-        vnVar.setTextColor(-1);
-        addView(vnVar, sye.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
-        c(false, 0.0f);
-        d5f.a(this);
+    public fza(d2b d2bVar, long j, long j2, fkc fkcVar, long j3) {
+        this.b = d2bVar;
+        this.c = j;
+        this.d = j2;
+        this.f = fkcVar;
+        this.e = j3;
     }
 
-    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.d = stargiftattributebackdrop;
-        this.e = null;
-        bf0 bf0Var = this.a;
-        bf0Var.setScaleX(1.0f);
-        bf0Var.setScaleY(1.0f);
-        if (stargiftattributebackdrop != null) {
-            bf0Var.setAlpha(1.0f);
-            OvalShape ovalShape = new OvalShape();
-            ovalShape.resize(pl.M(26.0f), pl.M(26.0f));
-            ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
-            shapeDrawable.setIntrinsicWidth(pl.M(26.0f));
-            shapeDrawable.setIntrinsicHeight(pl.M(26.0f));
-            shapeDrawable.getPaint().setShader(new RadialGradient(pl.M(13.0f), pl.M(13.0f), pl.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-            bf0Var.setImageDrawable(shapeDrawable);
-            return;
+    @Override
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                d2b d2bVar = this.b;
+                d2bVar.getClass();
+                pl.e3(new lza(d2bVar, (qd) obj, tLObject, this.c, this.d, this.e, tL_error));
+                return;
+            default:
+                pl.e3(new lza(this.b, tLObject, this.c, this.d, (fkc) obj, tL_error, this.e));
+                return;
         }
-        bf0Var.setAlpha(1.0f);
-        bf0Var.setImageDrawable(wtb.K(pl.M(26.0f), wtb.p1(0.25f, -1)));
     }
 
-    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.d = null;
-        this.e = stargiftattributepattern;
-        bf0 bf0Var = this.a;
-        if (stargiftattributepattern == null) {
-            bf0Var.setAlpha(0.25f);
-            bf0Var.setScaleX(0.75f);
-            bf0Var.setScaleY(0.75f);
-            bf0Var.setTranslationY(0.0f);
-            bf0Var.setAnimatedEmojiDrawable(null);
-            bf0Var.setImageResource(2131231979);
-            return;
-        }
-        bf0Var.setAlpha(1.0f);
-        bf0Var.setScaleX(0.95f);
-        bf0Var.setScaleY(0.95f);
-        bf0Var.setTranslationY(pl.M(2.0f));
-        em l = em.l(ygc.t0, 9, stargiftattributepattern.document);
-        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        bf0Var.setAnimatedEmojiDrawable(l);
-    }
-
-    public final void c(boolean z, float f) {
-        this.f = f;
-        kza kzaVar = this.b;
-        kzaVar.d = f;
-        if (!z) {
-            kzaVar.b.e(true, f);
-        }
-        kzaVar.invalidate();
-        this.c.c(Math.round(f * 100.0f) + "%", z, true);
+    public fza(d2b d2bVar, qd qdVar, long j, long j2, long j3) {
+        this.b = d2bVar;
+        this.f = qdVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

@@ -1,77 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-public final class lmc extends View {
-    public final Paint a;
-    public final un b;
-    public boolean c;
+import android.util.Range;
+public final class lmc {
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    public lmc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(Integer.MIN_VALUE);
-        un unVar = new un(false, true, true);
-        this.b = unVar;
-        unVar.n(0.2f, 200L, k63.h);
-        unVar.w(pl.M(13.0f));
-        unVar.u(-1);
-        unVar.x(pl.o());
-        unVar.setCallback(this);
-        unVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (!TextUtils.equals(sb, unVar.i)) {
-            unVar.a();
-            unVar.t(sb, false, true);
-        }
+    public lmc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    public final void a(boolean z) {
-        if (!this.c && z) {
-            return;
+    public final void a(long j, long j2) {
+        boolean z;
+        double doubleValue;
+        long j3;
+        boolean z2 = false;
+        if (j != -9223372036854775807L) {
+            z = true;
+        } else {
+            z = false;
         }
-        this.c = false;
-        animate().cancel();
-        if (z) {
-            op8.t(animate().translationY(pl.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), k63.h, 220L);
-            return;
+        q4f.f(z);
+        if (j2 != -9223372036854775807L) {
+            z2 = true;
         }
-        setTranslationY(pl.M(6.0f));
-        setScaleX(0.8f);
-        setScaleY(0.8f);
-        setAlpha(0.0f);
+        q4f.f(z2);
+        long j4 = this.a;
+        if (j4 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j4) {
+                doubleValue = (j2 - j3) / (j - j4);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
+            }
+        }
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        un unVar = this.b;
-        float c = unVar.c();
-        RectF rectF = pl.P;
-        rectF.set(((getWidth() - c) / 2.0f) - pl.M(6.0f), pl.M(2.0f), ((getWidth() + c) / 2.0f) + pl.M(6.0f), pl.M(23.0f));
-        canvas.drawRoundRect(rectF, pl.M(5.0f), pl.M(5.0f), this.a);
-        unVar.setBounds((int) rectF.left, ((int) rectF.top) - pl.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        unVar.draw(canvas);
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(25.0f), 1073741824));
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (this.b != drawable && !super.verifyDrawable(drawable)) {
-            return false;
+    public final void c(float f) {
+        boolean z;
+        if (f > 0.0f) {
+            z = true;
+        } else {
+            z = false;
         }
-        return true;
+        q4f.f(z);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

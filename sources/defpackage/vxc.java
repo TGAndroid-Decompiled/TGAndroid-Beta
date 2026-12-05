@@ -1,111 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.Handler;
-import android.os.HandlerThread;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicBoolean;
-public final class vxc {
-    public final Context a;
-    public final Handler b;
-    public final int c;
-    public final byte d;
-    public final ArrayList e = new ArrayList();
-    public volatile xxc[] f = new xxc[0];
-    public final AtomicBoolean g = new AtomicBoolean();
-    public final int[] h = new int[2];
-    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
-    public EGLContext j = EGL14.EGL_NO_CONTEXT;
-    public EGLSurface k = EGL14.EGL_NO_SURFACE;
-    public EGLConfig l;
-    public sn3 m;
-    public sn3 n;
-    public sn3 o;
-    public long p;
-    public long q;
-    public int r;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
+public final class vxc implements nt7 {
+    public final int a;
+    public final TL_wallet.walletTransaction[] b;
+    public final fk5 c;
 
-    public vxc(Context context, int i) {
-        this.a = context;
-        this.d = i;
-        this.c = Math.max(1, Math.min(192, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
-        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper());
+    public vxc(int i, TL_wallet.walletTransaction[] wallettransactionArr, fk5 fk5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = fk5Var;
     }
 
-    public final void a() {
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        this.i = eglGetDisplay;
-        int[] iArr = new int[2];
-        if (EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            int[] iArr2 = new int[1];
-            if (EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
-                EGLConfig eGLConfig = eGLConfigArr[0];
-                this.l = eGLConfig;
-                this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
-                EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
-                this.k = eglCreatePbufferSurface;
-                if (EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
-                    Context context = this.a;
-                    sn3 sn3Var = new sn3(context, 2);
-                    byte b = this.d;
-                    sn3Var.C = b;
-                    this.m = sn3Var;
-                    sn3 sn3Var2 = new sn3(context, 2);
-                    sn3Var2.C = b;
-                    this.n = sn3Var2;
-                    this.q = 0L;
-                    this.p = 0L;
-                    this.r = 0;
-                    return;
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == rt7.e4 || i == rt7.f4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 < size) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                    if (wallettransaction != wallettransaction2) {
+                        if (c.z0(wallettransaction2, wallettransaction)) {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    wallettransaction = null;
+                    break;
                 }
-                knb.g("Wallet EGL context failed");
-                return;
             }
-            knb.g("Wallet EGL config failed");
-            return;
-        }
-        knb.g("Wallet EGL initialize failed");
-    }
-
-    public final void b() {
-        sn3 sn3Var = this.m;
-        if (sn3Var != null) {
-            sn3Var.b();
-        }
-        sn3 sn3Var2 = this.n;
-        if (sn3Var2 != null) {
-            sn3Var2.b();
-        }
-        sn3 sn3Var3 = this.o;
-        if (sn3Var3 != null) {
-            sn3Var3.b();
-        }
-        this.o = null;
-        this.n = null;
-        this.m = null;
-        EGLDisplay eGLDisplay = this.i;
-        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-        EGL14.eglDestroySurface(this.i, this.k);
-        EGL14.eglDestroyContext(this.i, this.j);
-        EGL14.eglTerminate(this.i);
-        EGL14.eglReleaseThread();
-        this.i = EGL14.EGL_NO_DISPLAY;
-        this.j = EGL14.EGL_NO_CONTEXT;
-        this.k = EGL14.EGL_NO_SURFACE;
-    }
-
-    public final void c() {
-        if (this.g.compareAndSet(false, true)) {
-            this.b.post(new hqc(this, (byte) 16));
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
         }
     }
 }

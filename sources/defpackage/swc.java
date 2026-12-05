@@ -1,24 +1,56 @@
 package defpackage;
-public final class swc implements Runnable {
-    public final byte a;
-    public final twc b;
 
-    public swc(twc twcVar, byte b) {
-        this.a = b;
-        this.b = twcVar;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
+public final class swc extends pzc {
+    public final byte E = 1;
+    public final Object F;
+
+    public swc(e1d e1dVar, Context context, nnc nncVar) {
+        super(context, nncVar, 0);
+        this.F = e1dVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        twc twcVar = this.b;
+    public final void a() {
+        byte b = this.E;
+        Object obj = this.F;
         switch (b) {
             case 0:
-                pl.e3(new swc(twcVar, (byte) 1));
+                twc twcVar = (twc) obj;
+                twcVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                twcVar.a.invalidate();
                 return;
             default:
-                twcVar.a();
+                setPaused(true);
+                setVisibility(8);
+                ((e1d) obj).a.setVisibility(0);
                 return;
         }
+    }
+
+    @Override
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.E) {
+            case 1:
+                ImageView imageView = ((e1d) this.F).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    return;
+                }
+                return;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                return;
+        }
+    }
+
+    public swc(twc twcVar, Context context, owc owcVar) {
+        super(context, owcVar, 2);
+        this.F = twcVar;
     }
 }

@@ -1,4 +1,8 @@
 package defpackage;
-public interface f93 {
-    h93 createDataSource();
+
+import java.io.Closeable;
+public interface f93 extends Closeable {
+    long position();
+
+    void m9position();
 }

@@ -26,7 +26,7 @@ public final class gq3 extends CharacterStyle implements UpdateAppearance {
         long j = this.b;
         if (j > 0) {
             float max = 1.0f - Math.max(0.0f, Math.min(1.0f, ((float) (uptimeMillis - j)) / 220.0f));
-            textPaint.setAlpha((int) (Color.alpha(f) * dq1.v(max, max, max, 1.0f)));
+            textPaint.setAlpha((int) (Color.alpha(f) * cq1.g(max, max, max, 1.0f)));
         }
     }
 }

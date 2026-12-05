@@ -1,65 +1,80 @@
 package defpackage;
 
+import android.animation.AnimatorSet;
 import android.app.Activity;
-import android.text.style.CharacterStyle;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
-public final class nt1 extends UndoView {
-    public final byte k0 = 1;
-    public final Object l0;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class nt1 extends FrameLayout {
+    public float a;
+    public float b;
+    public final bw1 c;
 
-    public nt1(cw1 cw1Var, Activity activity, cw1 cw1Var2, stb stbVar) {
-        super(activity, cw1Var2, true, stbVar);
-        this.l0 = cw1Var;
+    public nt1(bw1 bw1Var, Activity activity) {
+        super(activity);
+        this.c = bw1Var;
+        setOnLongClickListener(new mt(this, (byte) 2));
     }
 
     @Override
-    public final void b(CharacterStyle characterStyle) {
-        switch (this.k0) {
-            case 0:
-                ((cw1) this.l0).m6(characterStyle, false, null, null);
-                return;
-            default:
-                return;
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        bw1 bw1Var = this.c;
+        if (view == bw1Var.O2) {
+            canvas.save();
+            canvas.clipRect(0, 0, getMeasuredWidth(), pl.M(48.0f));
         }
-    }
-
-    @Override
-    public final void invalidate() {
-        switch (this.k0) {
-            case 1:
-                super.invalidate();
-                ((ab5) this.l0).invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+        gta[] gtaVarArr = bw1Var.S2;
+        if (view != gtaVarArr[0] && view != gtaVarArr[1]) {
+            boolean drawChild = super.drawChild(canvas, view, j);
+            if (view == bw1Var.O2) {
+                canvas.restore();
+            }
+            return drawChild;
         }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth() - pl.M(38.0f), getMeasuredHeight());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 
     @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        float f;
-        int i2;
-        switch (this.k0) {
-            case 0:
-                is1 is1Var = ((cw1) this.l0).m2;
-                if (is1Var != null && (((i2 = is1Var.U) == 1 || i2 == 3) && is1Var.T)) {
-                    f = pl.M(is1Var.getStyleHeight());
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        bw1 bw1Var = this.c;
+        if (bw1Var.P2) {
+            int i3 = 0;
+            while (true) {
+                AnimatorSet[] animatorSetArr = bw1Var.W2;
+                if (i3 < animatorSetArr.length) {
+                    AnimatorSet animatorSet = animatorSetArr[i3];
+                    if (animatorSet != null) {
+                        animatorSet.start();
+                    }
+                    i3++;
                 } else {
-                    f = 0.0f;
+                    bw1Var.P2 = false;
+                    return;
                 }
-                setAdditionalTranslationY(f);
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                return;
-            default:
-                super.k(j, i, obj, obj2, runnable, runnable2);
-                return;
+            }
         }
     }
 
-    public nt1(ab5 ab5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.l0 = ab5Var;
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.a = motionEvent.getY();
+        int action = motionEvent.getAction();
+        bw1 bw1Var = this.c;
+        if (action == 1) {
+            bw1Var.finishPreviewFragment();
+        } else if (motionEvent.getAction() == 2) {
+            float f = this.b - this.a;
+            bw1Var.movePreviewFragment(f);
+            if (f < 0.0f) {
+                this.b = this.a;
+            }
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

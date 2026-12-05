@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class c34 extends lc9 {
+public final class c34 extends sd9 {
     public int E;
     public int F;
     public final s44 G;
@@ -32,8 +32,8 @@ public final class c34 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
+    public final boolean D(ue9 ue9Var) {
+        int i = ue9Var.f;
         if (i != 0 && i != 4 && i != 3 && i != 6) {
             return false;
         }
@@ -59,7 +59,7 @@ public final class c34 extends lc9 {
                 }
                 int intValue = ((Integer) this.y.get(i2)).intValue();
                 s44Var.p1.add(Long.valueOf(g34Var.b.id));
-                if (!ygc.h(s44Var.d1).p() && !s44Var.V0) {
+                if (!nic.h(s44Var.d1).p() && !s44Var.V0) {
                     z2 = false;
                 } else {
                     z2 = true;
@@ -112,7 +112,7 @@ public final class c34 extends lc9 {
             return;
         }
         ArrayList arrayList2 = new ArrayList(this.n);
-        iw6 d0 = iw6.d0(s44Var.d1);
+        sw6 d0 = sw6.d0(s44Var.d1);
         ArrayList arrayList3 = d0.t0[1];
         arrayList.clear();
         int size = arrayList3.size();
@@ -128,7 +128,7 @@ public final class c34 extends lc9 {
         if (q44Var != null) {
             q44Var.f();
         }
-        b38.a(new v62(this, arrayList2, (byte) 2), false).c(this);
+        j48.a(new u62(this, arrayList2, (byte) 2), false).c(this);
     }
 
     public final void G(boolean z) {
@@ -144,12 +144,12 @@ public final class c34 extends lc9 {
         ArrayList arrayList4 = s44Var.r1;
         arrayList4.clear();
         if (s44Var.d2) {
-            iw6 d0 = iw6.d0(i);
+            sw6 d0 = sw6.d0(i);
             if (z || (arrayList = this.h) == null) {
                 arrayList = new ArrayList(d0.t0(5));
                 this.h = arrayList;
             }
-            if (!ygc.h(i).p() && !s44Var.V0) {
+            if (!nic.h(i).p() && !s44Var.V0) {
                 z2 = false;
             } else {
                 z2 = true;
@@ -183,7 +183,7 @@ public final class c34 extends lc9 {
                 int i3 = 0;
                 while (i3 < arrayList.size()) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) arrayList.get(i3);
-                    if (tL_messages_stickerSet2 != null && !u87.V3(tL_messages_stickerSet2)) {
+                    if (tL_messages_stickerSet2 != null && !e97.V3(tL_messages_stickerSet2)) {
                         g34 g34Var2 = new g34();
                         g34Var2.b = tL_messages_stickerSet2.set;
                         g34Var2.c = new ArrayList(tL_messages_stickerSet2.documents);
@@ -215,7 +215,7 @@ public final class c34 extends lc9 {
                     ArrayList arrayList6 = new ArrayList();
                     if (tL_messages_stickerSet3 != null && tL_messages_stickerSet3.documents != null) {
                         for (int i5 = 0; i5 < tL_messages_stickerSet3.documents.size(); i5++) {
-                            boolean n3 = u87.n3(tL_messages_stickerSet3.documents.get(i5));
+                            boolean n3 = e97.n3(tL_messages_stickerSet3.documents.get(i5));
                             ArrayList<TLRPC.Document> arrayList7 = tL_messages_stickerSet3.documents;
                             if (n3) {
                                 arrayList5.add(arrayList7.get(i5));
@@ -255,11 +255,11 @@ public final class c34 extends lc9 {
                 if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
                     g34Var6.c = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
                 } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                    TLRPC.TL_messages_stickerSet m0 = d0.m0(iw6.b0(stickerSet4), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
+                    TLRPC.TL_messages_stickerSet m0 = d0.m0(sw6.b0(stickerSet4), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
                     if (m0 != null) {
                         g34Var6.c = m0.documents;
                     } else {
-                        g34Var6.d = iw6.b0(stickerSetCovered.set);
+                        g34Var6.d = sw6.b0(stickerSetCovered.set);
                     }
                 } else {
                     g34Var6.c = stickerSetCovered.covers;
@@ -269,7 +269,7 @@ public final class c34 extends lc9 {
                     int i7 = 0;
                     while (true) {
                         if (i7 < g34Var6.c.size()) {
-                            if (!u87.n3((TLRPC.Document) g34Var6.c.get(i7))) {
+                            if (!e97.n3((TLRPC.Document) g34Var6.c.get(i7))) {
                                 z3 = true;
                                 break;
                             }
@@ -315,7 +315,7 @@ public final class c34 extends lc9 {
             SparseIntArray sparseIntArray = this.r;
             if (sparseIntArray.indexOfKey(i) >= 0) {
                 int i2 = sparseIntArray.get(i);
-                char[] cArr = nz3.a;
+                char[] cArr = oz3.a;
                 if (i2 >= 8) {
                     return 5;
                 }
@@ -341,7 +341,7 @@ public final class c34 extends lc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(ue9 ue9Var, int i) {
         String str;
         String str2;
         Long l;
@@ -356,8 +356,8 @@ public final class c34 extends lc9 {
         t24 t24Var = s44Var.R;
         int i4 = s44Var.d1;
         ArrayList arrayList = s44Var.r1;
-        int i5 = pd9Var.f;
-        View view = pd9Var.a;
+        int i5 = ue9Var.f;
+        View view = ue9Var.a;
         int i6 = 8;
         boolean z = true;
         g34 g34Var2 = null;
@@ -389,14 +389,14 @@ public final class c34 extends lc9 {
                 } else {
                     g34Var = null;
                 }
-                if (g34Var3 == null || !g34Var3.g || (g34Var != null && !g34Var.e && g34Var.f && !ygc.h(i4).p())) {
+                if (g34Var3 == null || !g34Var3.g || (g34Var != null && !g34Var.e && g34Var.f && !nic.h(i4).p())) {
                     z = false;
                 }
                 if (g34Var3 != null && g34Var3.d != null) {
-                    iw6.d0(i4).n0(g34Var3.d, false);
+                    sw6.d0(i4).n0(g34Var3.d, false);
                     g34Var3.d = null;
                 }
-                up8 up8Var = k34Var.r;
+                dr8 dr8Var = k34Var.r;
                 if (g34Var3 != null) {
                     k34Var.x = g34Var3;
                     k34Var.y = z;
@@ -407,34 +407,34 @@ public final class c34 extends lc9 {
                     }
                     textView.setVisibility(i6);
                     if (g34Var3.f && !g34Var3.b.official) {
-                        up8Var.b(qf6.M0(2131745793, null), new j34(k34Var, (byte) 5), false);
+                        dr8Var.b(ag6.M0(2131745753, null), new j34(k34Var, (byte) 5), false);
                     } else {
-                        up8Var.b(qf6.M0(2131743514, null), new j34(k34Var, (byte) 6), false);
+                        dr8Var.b(ag6.M0(2131743472, null), new j34(k34Var, (byte) 6), false);
                     }
                     k34Var.a(false);
                     return;
                 }
                 return;
             }
-            o9b o9bVar = (o9b) view;
-            o9bVar.getClass();
+            bbb bbbVar = (bbb) view;
+            bbbVar.getClass();
             int i10 = sparseIntArray.get(i3);
             if (i3 == this.c) {
-                o9bVar.b(qf6.M0(2131750792, null), 2131232104, qf6.M0(2131754895, null), 0, 0);
+                bbbVar.b(ag6.M0(2131750792, null), 2131232104, ag6.M0(2131754895, null), 0, 0);
                 return;
             } else if (i3 == this.f) {
-                o9bVar.a(0, qf6.M0(2131746075, null));
+                bbbVar.a(0, ag6.M0(2131746035, null));
                 return;
             } else if (i10 >= strArr.length) {
                 try {
-                    o9bVar.a(0, ((g34) arrayList.get(i10 - strArr.length)).b.title);
+                    bbbVar.a(0, ((g34) arrayList.get(i10 - strArr.length)).b.title);
                     return;
                 } catch (Exception unused) {
-                    o9bVar.a(0, "");
+                    bbbVar.a(0, "");
                     return;
                 }
             } else {
-                o9bVar.a(0, strArr[i10]);
+                bbbVar.a(0, strArr[i10]);
                 return;
             }
         }
@@ -469,14 +469,14 @@ public final class c34 extends lc9 {
         } else {
             int i11 = 0;
             while (true) {
-                String[][] strArr2 = nz3.f;
+                String[][] strArr2 = oz3.f;
                 if (i11 < 8) {
                     String[] strArr3 = strArr2[i11];
                     int length2 = strArr3.length + 1;
                     int i12 = (i3 - size) - 1;
                     if (i12 >= 0 && i3 < size + length2) {
                         str = strArr3[i12];
-                        String str4 = (String) tx3.j.get(str);
+                        String str4 = (String) ux3.j.get(str);
                         if (str4 != null) {
                             String c = s44.c(str, str4);
                             str2 = str;
@@ -493,7 +493,7 @@ public final class c34 extends lc9 {
             }
             str2 = str;
             if (str2 == null) {
-                boolean p = ygc.h(i4).p();
+                boolean p = nic.h(i4).p();
                 int i13 = t24Var.J * 3;
                 int i14 = 0;
                 while (true) {
@@ -541,7 +541,7 @@ public final class c34 extends lc9 {
             }
         } else {
             b44Var.setPadding(0, 0, 0, 0);
-            b44Var.a(tx3.f(str), z);
+            b44Var.a(ux3.f(str), z);
             b44Var.setSpan(null);
         }
         b44Var.setTag(str2);
@@ -549,8 +549,8 @@ public final class c34 extends lc9 {
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        o9b o9bVar;
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        bbb bbbVar;
         s44 s44Var = this.G;
         if (i != 0) {
             if (i != 1) {
@@ -559,29 +559,29 @@ public final class c34 extends lc9 {
                         if (i != 5) {
                             if (i != 6) {
                                 View view = new View(s44Var.getContext());
-                                view.setLayoutParams(new bd9(-1, s44Var.c1));
-                                o9bVar = view;
+                                view.setLayoutParams(new ge9(-1, s44Var.c1));
+                                bbbVar = view;
                             } else {
                                 Context context = s44Var.getContext();
-                                stb stbVar = s44Var.a2;
+                                hvb hvbVar = s44Var.a2;
                                 ?? frameLayout = new FrameLayout(context);
                                 TextView textView = new TextView(context);
                                 frameLayout.a = textView;
                                 textView.setTextSize(1, 13.0f);
-                                uub.X(textView, wtb.d6, stbVar);
+                                jwb.X(textView, lvb.d6, hvbVar);
                                 int M = pl.M(11.0f);
-                                int i2 = wtb.Lf;
-                                ShapeDrawable b0 = wtb.b0(M, mo2.o(wtb.v0(i2, stbVar), 99));
-                                qub g = uub.g(i2, 99);
+                                int i2 = lvb.Lf;
+                                ShapeDrawable b0 = lvb.b0(M, mo2.o(lvb.v0(i2, hvbVar), 99));
+                                fwb g = jwb.g(i2, 99);
                                 textView.setBackground(b0);
-                                uub.j(textView, b0, g, null, stbVar);
+                                jwb.j(textView, b0, g, null, hvbVar);
                                 textView.setTypeface(pl.o());
                                 textView.setPadding(pl.M(6.0f), pl.M(1.66f), pl.M(6.0f), pl.M(2.0f));
-                                frameLayout.addView(textView, sye.e(-2, -2, 17));
-                                o9bVar = frameLayout;
+                                frameLayout.addView(textView, j0f.e(-2, -2, 17));
+                                bbbVar = frameLayout;
                             }
                         } else {
-                            o9bVar = new k34(s44Var, s44Var.getContext());
+                            bbbVar = new k34(s44Var, s44Var.getContext());
                         }
                     } else {
                         Context context2 = s44Var.getContext();
@@ -590,21 +590,21 @@ public final class c34 extends lc9 {
                         su suVar = new su(s44Var, context2, q44Var);
                         suVar.setPadding(pl.M(8.0f), pl.M(4.0f), pl.M(8.0f), 0);
                         suVar.setClipToPadding(false);
-                        suVar.i(new cs1((byte) 2));
+                        suVar.i(new bs1((byte) 2));
                         suVar.setOnItemClickListener(new u(this, (byte) 24));
-                        o9bVar = suVar;
+                        bbbVar = suVar;
                     }
                 } else {
-                    o9bVar = new h34(s44Var, s44Var.getContext());
+                    bbbVar = new h34(s44Var, s44Var.getContext());
                 }
             } else {
-                o9b o9bVar2 = new o9b(s44Var.getContext(), true, false, s44Var.a2, s44Var.j2);
-                o9bVar2.setOnIconClickListener(new lj3(this, (byte) 7));
-                o9bVar = o9bVar2;
+                bbb bbbVar2 = new bbb(s44Var.getContext(), true, false, s44Var.a2, s44Var.j2);
+                bbbVar2.setOnIconClickListener(new kj3(this, (byte) 7));
+                bbbVar = bbbVar2;
             }
         } else {
-            o9bVar = new b44(s44Var.getContext());
+            bbbVar = new b44(s44Var.getContext());
         }
-        return new pd9(o9bVar);
+        return new ue9(bbbVar);
     }
 }

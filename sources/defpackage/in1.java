@@ -2,15 +2,15 @@ package defpackage;
 
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public final class in1 implements Runnable {
-    public final byte a = 1;
-    public final cw1 b;
-    public final ah7 c;
+    public final byte a = 0;
+    public final bw1 b;
+    public final kh7 c;
     public final CharSequence d;
     public final boolean e;
 
-    public in1(cw1 cw1Var, ah7 ah7Var, CharSequence charSequence, boolean z) {
-        this.b = cw1Var;
-        this.c = ah7Var;
+    public in1(bw1 bw1Var, kh7 kh7Var, CharSequence charSequence, boolean z) {
+        this.b = bw1Var;
+        this.c = kh7Var;
         this.d = charSequence;
         this.e = z;
     }
@@ -22,27 +22,27 @@ public final class in1 implements Runnable {
                 this.b.B9(this.d, this.c, this.e);
                 return;
             default:
-                cw1 cw1Var = this.b;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, cw1Var.Da, cw1Var.getParentActivity());
-                String M0 = qf6.M0(2131689472, null);
+                bw1 bw1Var = this.b;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bw1Var.Da, bw1Var.getParentActivity());
+                String M0 = ag6.M0(2131689472, null);
                 qd qdVar = alertDialog$Builder.a;
                 qdVar.S = M0;
-                String M02 = qf6.M0(2131747545, null);
-                ah7 ah7Var = this.c;
-                alertDialog$Builder.j(M02, new ig(cw1Var, ah7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                qdVar.U = qf6.M0(2131745397, null);
-                cw1Var.showDialog(qdVar);
-                ah7Var.B2 = 0;
-                ah7.e1().edit().putInt("secretWebpage2", ah7Var.B2).commit();
+                String M02 = ag6.M0(2131747505, null);
+                kh7 kh7Var = this.c;
+                alertDialog$Builder.j(M02, new ig(bw1Var, kh7Var, this.d, this.e, (byte) 1));
+                alertDialog$Builder.g(ag6.M0(2131752562, null), null);
+                qdVar.U = ag6.M0(2131745357, null);
+                bw1Var.showDialog(qdVar);
+                kh7Var.B2 = 0;
+                kh7.e1().edit().putInt("secretWebpage2", kh7Var.B2).commit();
                 return;
         }
     }
 
-    public in1(cw1 cw1Var, CharSequence charSequence, ah7 ah7Var, boolean z) {
-        this.b = cw1Var;
+    public in1(bw1 bw1Var, CharSequence charSequence, kh7 kh7Var, boolean z) {
+        this.b = bw1Var;
         this.d = charSequence;
-        this.c = ah7Var;
+        this.c = kh7Var;
         this.e = z;
     }
 }

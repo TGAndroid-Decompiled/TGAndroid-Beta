@@ -1,46 +1,117 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.ClippingImageView;
 import org.telegram.ui.PhotoViewer;
-public final class og8 extends pmc {
-    private final Path h0;
-    public final vm0 i0;
-    public final PhotoViewer j0;
+import org.telegram.ui.z;
+public final class og8 implements pj, nd, w38, qr5, ux7 {
+    public final PhotoViewer a;
 
-    public og8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.j0 = photoViewer;
-        this.h0 = new Path();
-        this.i0 = new vm0(photoViewer.c0, this, 0, false);
+    public og8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
     }
 
     @Override
-    public final void b(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        PhotoViewer photoViewer = this.j0;
-        canvas.translate((-getX()) - photoViewer.X7.getX(), (-getY()) - photoViewer.X7.getY());
-        photoViewer.Q(canvas, this.i0, -14803426, 855638016, false, true, false);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (mka.Y && ((b = this.j0.m4) == 1 || b == 2 || b == 3)) {
-            return;
+    public final tad A0(View view, tad tadVar) {
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.a;
+        hg8 hg8Var = photoViewer.u4;
+        Rect rect = photoViewer.t2;
+        Rect rect2 = new Rect(rect);
+        nu5 I0 = pl.I0(tadVar, false);
+        int i = tadVar.a.f(647).d;
+        int i2 = I0.a;
+        int i3 = I0.b;
+        int i4 = I0.c;
+        rect.set(i2, i3, i4, i);
+        if (!rect2.equals(rect)) {
+            byte b = photoViewer.m4;
+            if (b == 1 || b == 3) {
+                ClippingImageView clippingImageView = photoViewer.i0;
+                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
+                photoViewer.j4[0][2] = photoViewer.i0.getTranslationX();
+            }
+            z zVar = photoViewer.h0;
+            if (zVar != null) {
+                zVar.requestLayout();
+            }
         }
-        super.invalidate();
+        View view2 = photoViewer.k0;
+        if (view2 != null) {
+            photoViewer.l0 = rect.bottom;
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
+            int i5 = photoViewer.l0;
+            marginLayoutParams.height = i5;
+            marginLayoutParams.bottomMargin = (-i5) / 2;
+            photoViewer.k0.setLayoutParams(marginLayoutParams);
+        }
+        photoViewer.f0.setPadding(i2, 0, i4, 0);
+        if (photoViewer.G != null) {
+            pl.r(hg8Var);
+            if (photoViewer.e && photoViewer.m4 == 0) {
+                pl.f3(hg8Var, 200L);
+            }
+        }
+        return tad.b;
     }
 
     @Override
-    public final void setTranslationY(float f) {
-        if (getTranslationY() != f) {
-            super.setTranslationY(f);
-            this.j0.f0.invalidate();
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        oj8 oj8Var;
+        int i;
+        Bitmap n;
+        boolean z4;
+        int i2;
+        Drawable[] drawableArr = PhotoViewer.e9;
+        PhotoViewer photoViewer = this.a;
+        if (imageReceiver == photoViewer.B4 && z && !z2) {
+            if (!photoViewer.s1 && ((photoViewer.t4 == 1 || (i2 = photoViewer.d2) == 1 || i2 == 11) && photoViewer.D1 != null && (n = imageReceiver.n()) != null)) {
+                se8 se8Var = photoViewer.D1;
+                int i3 = imageReceiver.V;
+                int i4 = photoViewer.d2;
+                if (i4 != 1 && i4 != 11) {
+                    z4 = true;
+                } else {
+                    z4 = false;
+                }
+                se8Var.b(n, i3, z4, true, photoViewer.E1, null, null);
+            }
+            if (photoViewer.x4.getVisibility() == 0) {
+                photoViewer.f0.requestLayout();
+            }
+            photoViewer.N();
         }
+        if (imageReceiver == photoViewer.B4 && z && (oj8Var = photoViewer.d) != null && oj8Var.J() && !photoViewer.j5 && (i = photoViewer.d2) != 1 && i != 11) {
+            if (!photoViewer.S5) {
+                photoViewer.T5 = true;
+            } else {
+                photoViewer.W1();
+            }
+        }
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        Drawable[] drawableArr = PhotoViewer.e9;
+        this.a.o2(0);
+    }
+
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        Drawable[] drawableArr = PhotoViewer.e9;
+        this.a.F1(z, i, i2, false, false, false);
+    }
+
+    @Override
+    public final void L(ImageReceiver imageReceiver) {
+    }
+
+    @Override
+    public final void z0(int i, Drawable drawable) {
     }
 }

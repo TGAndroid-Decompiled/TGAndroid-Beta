@@ -1,56 +1,45 @@
 package defpackage;
 
-import android.content.ActivityNotFoundException;
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.os.Build;
-import android.util.Log;
-import com.google.android.gms.common.api.GoogleApiActivity;
-public final class bed implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final Intent b;
-    public final Object c;
+import android.os.Looper;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.locks.ReentrantLock;
+public final class bed implements eh0 {
+    public final WeakReference a;
+    public final no b;
+    public final boolean c;
 
-    public bed(Intent intent, Object obj, byte b) {
-        this.a = b;
-        this.b = intent;
-        this.c = obj;
-    }
-
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.c;
-        Intent intent = this.b;
-        switch (b) {
-            case 0:
-                if (intent != null) {
-                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
-                    return;
-                }
-                return;
-            default:
-                if (intent != null) {
-                    ((e76) obj).startActivityForResult(intent, 2);
-                    return;
-                }
-                return;
-        }
+    public bed(ged gedVar, no noVar, boolean z) {
+        this.a = new WeakReference(gedVar);
+        this.b = noVar;
+        this.c = z;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
+    public final void a(su2 su2Var) {
+        boolean z;
+        ged gedVar = (ged) this.a.get();
+        if (gedVar == null) {
+            return;
+        }
+        ReentrantLock reentrantLock = gedVar.b;
+        if (Looper.myLooper() == gedVar.a.o.h) {
+            z = true;
+        } else {
+            z = false;
+        }
+        n4f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", z);
+        reentrantLock.lock();
         try {
-            try {
-                a();
-            } catch (ActivityNotFoundException e) {
-                String str = "Failed to start resolution intent.";
-                if (true == Build.FINGERPRINT.contains("generic")) {
-                    str = "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.";
+            if (gedVar.i(0)) {
+                if (!su2Var.c()) {
+                    gedVar.e(su2Var, this.b, this.c);
                 }
-                Log.e("DialogRedirect", str, e);
+                if (gedVar.j()) {
+                    gedVar.b();
+                }
             }
         } finally {
-            dialogInterface.dismiss();
+            reentrantLock.unlock();
         }
     }
 }

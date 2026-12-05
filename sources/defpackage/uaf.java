@@ -1,3 +1,9 @@
 package defpackage;
-public final class uaf {
+public abstract class uaf {
+    public static boolean a(byte b) {
+        if (b > -65) {
+            return true;
+        }
+        return false;
+    }
 }

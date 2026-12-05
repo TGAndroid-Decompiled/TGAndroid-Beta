@@ -1,7 +1,27 @@
 package defpackage;
-public abstract class h9d extends g9d {
+
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
+public final class h9d implements kr4 {
+    public final Context a;
+
+    public h9d(Context context) {
+        this.a = context;
+    }
+
     @Override
-    public final void d() {
-        this.a.setSystemBarsBehavior(2);
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
+
+    @Override
+    public final void b() {
+        Utilities.e.b(new yg1(this.a, (byte) 29));
     }
 }

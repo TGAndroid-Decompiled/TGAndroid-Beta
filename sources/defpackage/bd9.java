@@ -1,63 +1,28 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.view.ViewGroup;
-public class bd9 extends ViewGroup.MarginLayoutParams {
-    public pd9 a;
-    public final Rect b;
-    public boolean c;
-    public boolean d;
-
-    public bd9(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+public abstract class bd9 extends sd9 {
+    public boolean E(td9 td9Var) {
+        return true;
     }
 
-    public final int a() {
-        pd9 pd9Var = this.a;
-        if (pd9Var == null) {
-            return -1;
-        }
-        return pd9Var.b();
+    public String F(int i) {
+        return null;
     }
 
-    public final int b() {
-        pd9 pd9Var = this.a;
-        if (pd9Var == null) {
-            return -1;
-        }
-        return pd9Var.c();
+    public void G(td9 td9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
     }
 
-    public bd9(int i, int i2) {
-        super(i, i2);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public float H(td9 td9Var) {
+        return td9Var.computeVerticalScrollOffset() / ((e() * td9Var.getChildAt(0).getMeasuredHeight()) - td9Var.getMeasuredHeight());
     }
 
-    public bd9(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        super(marginLayoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public void I() {
     }
 
-    public bd9(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public void J(td9 td9Var) {
     }
 
-    public bd9(bd9 bd9Var) {
-        super((ViewGroup.LayoutParams) bd9Var);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public void K() {
     }
 }

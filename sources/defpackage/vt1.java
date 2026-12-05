@@ -1,15 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vt1 extends bi8 {
-    public final cw1 a;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
+public final class vt1 extends ij8 {
+    public final Bitmap a;
+    public final ArrayList b;
+    public final bw1 c;
 
-    public vt1(cw1 cw1Var) {
-        this.a = cw1Var;
+    public vt1(bw1 bw1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = bw1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
     @Override
-    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return this.a.c7(u87Var, fileLocation, i, z, false);
+    public final void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.H((ws6) this.b.get(0), emcVar, z, i2, z2, 0L);
+    }
+
+    @Override
+    public final or5 k(int i) {
+        return new or5(this.a, null, 0);
     }
 }

@@ -1,12 +1,17 @@
 package defpackage;
-public final class a4e {
-    public final q3e a;
-    public final Integer b;
-    public final lef c;
+public final class a4e implements gx7 {
+    public static final a4e a = new Object();
 
-    public a4e(myd mydVar) {
-        this.a = (q3e) mydVar.b;
-        this.b = (Integer) mydVar.c;
-        this.c = (lef) mydVar.d;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,70 +1,36 @@
 package defpackage;
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class d9b {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public TLRPC.TL_inputStickerSetItem e;
-    public TLRPC.TL_messageMediaDocument f;
-    public TLRPC.InputFile g;
-    public boolean h;
-    public long i;
-    public TLRPC.StickerSet j;
-    public TLRPC.Document k;
-    public String l;
-    public c m;
-    public uy1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public u87 r;
-    public pkc s;
-    public float t;
-    public float u;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
+public final class d9b extends bf0 {
+    public final hvb H;
+    public final f9b I;
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
-        }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                ve4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+    public d9b(f9b f9bVar, Context context, hvb hvbVar) {
+        super(context);
+        this.I = f9bVar;
+        this.H = hvbVar;
     }
 
-    public final float b() {
-        float f;
-        if (this.m == null) {
-            f = 0.9f;
-        } else {
-            f = 1.0f;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int M;
+        f9b f9bVar = this.I;
+        aeb aebVar = f9bVar.r;
+        z8b z8bVar = f9bVar.w;
+        if (z8bVar != null && (z8bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            float M2 = pl.M(1.0f);
+            aebVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            aebVar.a = false;
+            aebVar.b = false;
+            aebVar.v = true;
+            aebVar.o = false;
+            aebVar.z = 1;
+            aebVar.J = this.H;
+            deb.h(0L, canvas, this.a, aebVar);
+            return;
         }
-        if (this.s == null) {
-            return f * this.u;
-        }
-        return zzb.f(this.u, 0.5f, this.t * 0.5f, f);
+        super.onDraw(canvas);
     }
 }

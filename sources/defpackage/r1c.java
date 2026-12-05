@@ -1,48 +1,42 @@
 package defpackage;
-public enum r1c extends q2c {
+
+import java.util.Locale;
+public enum r1c extends f4c {
     public r1c() {
-        super("CommentEnd", 48);
+        super("RcdataLessthanSign", 10);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        pzb pzbVar = a0cVar.n;
-        char d = kl1Var.d();
-        p1c p1cVar = q2c.k0;
-        if (d != 0) {
-            if (d != '!') {
-                if (d != '-') {
-                    l0c l0cVar = q2c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            a0cVar.m(this);
-                            StringBuilder sb = pzbVar.e;
-                            sb.append("--");
-                            sb.append(d);
-                            a0cVar.c = p1cVar;
-                            return;
-                        }
-                        a0cVar.l(this);
-                        a0cVar.i();
-                        a0cVar.c = l0cVar;
-                        return;
-                    }
-                    a0cVar.i();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.m(this);
-                pzbVar.e.append('-');
-                return;
-            }
-            a0cVar.m(this);
-            a0cVar.c = q2c.n0;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        String str;
+        if (jl1Var.m('/')) {
+            p1cVar.e();
+            p1cVar.a(f4c.w);
             return;
         }
-        a0cVar.m(this);
-        StringBuilder sb2 = pzbVar.e;
-        sb2.append("--");
-        sb2.append((char) 65533);
-        a0cVar.c = p1cVar;
+        if (jl1Var.o() && p1cVar.o != null) {
+            String str2 = "</" + p1cVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str2.toLowerCase(locale);
+            String upperCase = str2.toUpperCase(locale);
+            if (jl1Var.p(lowerCase) <= -1 && jl1Var.p(upperCase) <= -1) {
+                k1c d = p1cVar.d(false);
+                String str3 = p1cVar.o;
+                d.e = str3;
+                if (str3 != null) {
+                    str = str3.toLowerCase(locale);
+                } else {
+                    str = "";
+                }
+                d.f = str;
+                p1cVar.i = d;
+                p1cVar.k();
+                jl1Var.q();
+                p1cVar.c = f4c.a;
+                return;
+            }
+        }
+        p1cVar.h("<");
+        p1cVar.c = f4c.c;
     }
 }

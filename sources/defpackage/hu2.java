@@ -63,7 +63,7 @@ public final class hu2 extends ut2 {
             }
             this.f = unmodifiableSet;
         } catch (ClassCastException e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             this.f = this.d;
         }
     }

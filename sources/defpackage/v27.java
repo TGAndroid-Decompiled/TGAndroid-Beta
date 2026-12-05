@@ -1,37 +1,60 @@
 package defpackage;
 
-import java.util.List;
-public final class v27 implements k37, l37, lv2 {
-    public final q37 a;
-    public final int b;
-    public final int c;
+import j$.util.Objects;
+public final class v27 implements e17 {
+    public final z27 a;
 
-    public v27(q37 q37Var, int i, int i2) {
-        this.a = q37Var;
-        this.b = i;
-        this.c = i2;
+    public v27(z27 z27Var) {
+        this.a = z27Var;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        ul8 ul8Var = (ul8) obj;
-        q37 q37Var = this.a;
-        ((w17) q37Var.a.get()).getClass();
-        o37 o37Var = q37Var.n;
-        if (o37Var != null) {
-            o37Var.setFixedSize(this.b, this.c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && obj.getClass() == v27.class) {
+            return Objects.equals(this.a, ((v27) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 
     @Override
-    public final void c(ul8 ul8Var, u07 u07Var, List list) {
-        q37 q37Var = this.a;
-        ul8Var.r0(list, q37Var.f(u07Var, ul8Var, this.b), q37Var.f(u07Var, ul8Var, this.c));
+    public final void e() {
     }
 
     @Override
-    public final void e(ul8 ul8Var, u07 u07Var) {
-        q37 q37Var = this.a;
-        ul8Var.P(q37Var.f(u07Var, ul8Var, this.b), q37Var.f(u07Var, ul8Var, this.c));
+    public final void b(int i) {
+    }
+
+    @Override
+    public final void a(int i, bga bgaVar) {
+    }
+
+    @Override
+    public final void d(int i, b76 b76Var) {
+    }
+
+    @Override
+    public final void f(int i, mm8 mm8Var) {
+    }
+
+    @Override
+    public final void g(int i, aha ahaVar) {
+    }
+
+    @Override
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void h(int i, xm8 xm8Var, mm8 mm8Var, boolean z, boolean z2) {
+    }
+
+    @Override
+    public final void i(int i, xga xgaVar, boolean z, boolean z2, int i2) {
     }
 }

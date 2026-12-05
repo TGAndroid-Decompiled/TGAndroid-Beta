@@ -1,32 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class yq7 {
-    public final long a;
-    public final TLRPC.TL_sponsoredMessage b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public String i;
-    public boolean j;
-    public boolean k;
+import android.view.MotionEvent;
+import android.view.View;
+public final class yq7 extends kj4 {
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
+    }
 
-    public yq7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
-        long j = mmd.d;
-        mmd.d = 1 + j;
-        this.a = j;
-        this.b = tL_sponsoredMessage;
-        String str = tL_sponsoredMessage.title;
-        this.c = str == null ? "" : str;
-        String str2 = tL_sponsoredMessage.message;
-        this.d = str2 == null ? "" : str2;
-        String str3 = tL_sponsoredMessage.button_text;
-        this.e = str3 != null ? str3 : "";
-        this.f = tL_sponsoredMessage.url;
-        this.g = tL_sponsoredMessage.sponsor_info;
-        this.h = tL_sponsoredMessage.additional_info;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        gj4 gj4Var;
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (pl.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getTabsCount(); i5++) {
+            if (i5 >= 0 && i5 < getTabsCount()) {
+                gj4Var = (gj4) this.h.get(i5);
+            } else {
+                gj4Var = null;
+            }
+            i4 = io9.v(24.0f, gj4Var.a(false), i4);
+        }
+        if (getTabsCount() > 0) {
+            i3 = Math.round((i4 * 0.25f) / getTabsCount());
+        }
+        setExtraTabWidth(i3);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * i3) + i4 + paddingRight, 1073741824), i2);
     }
 }

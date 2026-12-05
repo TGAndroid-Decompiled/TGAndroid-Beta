@@ -1,16 +1,17 @@
 package defpackage;
-public final class t4e extends c43 {
-    public final pk7 b;
+public final class t4e implements gx7 {
+    public static final t4e a = new Object();
 
-    public t4e(pk7 pk7Var) {
-        super((byte) 4);
-        this.b = pk7Var;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
     @Override
-    public final Object a(Object obj) {
-        zpf b = hqf.b();
-        pk7 pk7Var = this.b;
-        return new cye(pk7Var, (akb) obj, b, new qib(pk7Var.b()));
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

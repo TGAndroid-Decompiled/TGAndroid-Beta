@@ -1,60 +1,27 @@
 package defpackage;
+public final class sga {
+    public static final double f = Math.random();
+    public static final int g = 0;
+    public final ml4 a;
+    public final vl4 b;
+    public final vha c;
+    public final z64 d;
+    public final jz2 e;
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class sga extends AbstractSet {
-    public final byte a;
-
-    @Override
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof us5) {
-                    ze9 ze9Var = (ze9) ((us5) collection);
-                    ts5 ts5Var = ze9Var.h;
-                    if (ts5Var == null) {
-                        ts5Var = new ts5(ze9Var, (byte) 1);
-                        ze9Var.h = ts5Var;
-                    }
-                    collection = ts5Var;
-                }
-                boolean z = false;
-                if ((collection instanceof Set) && collection.size() > size()) {
-                    Iterator<E> it = iterator();
-                    while (it.hasNext()) {
-                        if (collection.contains(it.next())) {
-                            it.remove();
-                            z = true;
-                        }
-                    }
-                } else {
-                    for (Object obj : collection) {
-                        z |= remove(obj);
-                    }
-                }
-                return z;
-            case 1:
-                return bcf.a(this, collection);
-            default:
-                return gcf.a(this, collection);
-        }
+    public sga(ml4 ml4Var, vl4 vl4Var, vha vhaVar, z64 z64Var, jz2 jz2Var) {
+        ml4Var.getClass();
+        vl4Var.getClass();
+        vhaVar.getClass();
+        z64Var.getClass();
+        jz2Var.getClass();
+        this.a = ml4Var;
+        this.b = vl4Var;
+        this.c = vhaVar;
+        this.d = z64Var;
+        this.e = jz2Var;
     }
 
-    @Override
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
-        }
+    public final java.lang.Object a(defpackage.xy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sga.a(xy2):java.lang.Object");
     }
 }

@@ -1,109 +1,40 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-public final class u3c extends FrameLayout {
-    public final byte a;
-    public float b;
-    public boolean c;
-    public Object d;
-
-    public u3c(Context context, byte b) {
-        super(context);
-        this.a = b;
+public enum u3c extends f4c {
+    public u3c() {
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f = 1.0f;
-        switch (this.a) {
-            case 0:
-                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
-                canvas.save();
-                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                if (isPressed()) {
-                    float f3 = this.b;
-                    if (f3 != 1.0f) {
-                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                boolean z = this.c;
-                float f4 = this.b;
-                int i = 1;
-                if (z) {
-                    float f5 = f4 + 0.013333334f;
-                    this.b = f5;
-                    if (f5 > 1.0f) {
-                        this.c = false;
-                        this.b = 1.0f;
-                    } else {
-                        f = f5;
-                    }
-                } else {
-                    f = f4 - 0.013333334f;
-                    this.b = f;
-                    if (f < 0.0f) {
-                        this.c = true;
-                        this.b = 0.0f;
-                        f = 0.0f;
-                    }
-                }
-                TextView textView = (TextView) this.d;
-                float interpolation = k63.f.getInterpolation(f) * pl.M(8.0f);
-                if (qf6.a0) {
-                    i = -1;
-                }
-                textView.setTranslationX(interpolation * i);
-                invalidate();
-                return;
-        }
-    }
-
-    @Override
-    public final void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        switch (this.a) {
-            case 0:
-                super.setPressed(z);
-                if (this.c != z) {
-                    this.c = z;
-                    invalidate();
-                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
-                        valueAnimator.removeAllListeners();
-                        ((ValueAnimator) this.d).cancel();
-                    }
-                    if (!z) {
-                        float f = this.b;
-                        if (f != 0.0f) {
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                            this.d = ofFloat;
-                            ofFloat.addUpdateListener(new t2c(this, (byte) 1));
-                            ((ValueAnimator) this.d).addListener(new kfb(this, (byte) 6));
-                            a10.o(5.0f, (ValueAnimator) this.d);
-                            ((ValueAnimator) this.d).setDuration(350L);
-                            ((ValueAnimator) this.d).start();
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    a2c a2cVar = f4c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            p1cVar.m(this);
+                            p1cVar.j();
                             return;
                         }
+                        p1cVar.l(this);
+                        p1cVar.j();
+                        p1cVar.c = a2cVar;
                         return;
                     }
+                    p1cVar.m(this);
+                    p1cVar.j();
+                    p1cVar.c = a2cVar;
                     return;
                 }
+                p1cVar.m(this);
+                p1cVar.c = f4c.B0;
                 return;
-            default:
-                super.setPressed(z);
-                return;
+            }
+            p1cVar.m(this);
+            p1cVar.c = f4c.A0;
+            return;
         }
+        p1cVar.c = f4c.z0;
     }
 }

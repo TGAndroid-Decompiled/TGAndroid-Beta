@@ -1,71 +1,112 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-public final class l8d extends WindowInsetsAnimation$Callback {
-    public final b8d a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+import android.os.SystemClock;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
+public final class l8d {
+    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public boolean j;
+    public int l;
+    public long f = -4611686018427387904L;
+    public long g = -4611686018427387904L;
+    public long h = -4611686018427387904L;
+    public final long[] k = new long[10];
 
-    public l8d(b8d b8dVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = b8dVar;
-    }
-
-    public final o8d a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        o8d o8dVar = (o8d) hashMap.get(windowInsetsAnimation);
-        if (o8dVar == null) {
-            o8dVar = new o8d(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                o8dVar.a = new m8d(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, o8dVar);
-        }
-        return o8dVar;
-    }
-
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
-    }
-
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
-    }
-
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
+    public l8d(JSONObject jSONObject) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4 = false;
+        if (jSONObject != null && jSONObject.optBoolean("preview")) {
+            z = true;
         } else {
-            arrayList.clear();
+            z = false;
         }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            o8d a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
+        if (jSONObject != null && !z && jSONObject.optBoolean("canQuery")) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        d9d h = d9d.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
+        this.a = z2;
+        if (z2 && jSONObject.optBoolean("backgroundQuery")) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.b = z3;
+        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
+            z4 = true;
+        }
+        this.c = z4;
     }
 
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        jpb e = this.a.e(a(windowInsetsAnimation), new jpb(bounds));
-        e.getClass();
-        ue3.d();
-        return ue3.a(((gu5) e.b).d(), ((gu5) e.c).d());
+    public final synchronized boolean a(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z) {
+            long[] jArr = this.k;
+            int i = this.l;
+            if (elapsedRealtime - jArr[i] >= 1000) {
+                jArr[i] = elapsedRealtime;
+                this.l = (i + 1) % jArr.length;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final boolean b(long j) {
+        if (this.e < this.d && j - this.f <= 10000) {
+            return true;
+        }
+        return false;
+    }
+
+    public final synchronized boolean c(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z && b(elapsedRealtime)) {
+            this.e = this.d;
+            return true;
+        }
+        return false;
+    }
+
+    public final synchronized boolean d(String str, boolean z, boolean z2) {
+        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z2 && b(elapsedRealtime)) {
+            this.e = this.d;
+            this.h = -4611686018427387904L;
+            this.j = true;
+        } else if (!this.b || z || elapsedRealtime - this.g < 1000) {
+            return false;
+        } else {
+            this.g = elapsedRealtime;
+        }
+        this.i = true;
+        return true;
+    }
+
+    public final synchronized boolean e(String str, boolean z) {
+        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (b(elapsedRealtime)) {
+            this.e = this.d;
+        } else if (elapsedRealtime - this.h > 10000) {
+            return false;
+        }
+        this.h = -4611686018427387904L;
+        this.j = true;
+        this.i = true;
+        return true;
     }
 }

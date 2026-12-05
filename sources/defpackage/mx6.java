@@ -1,222 +1,89 @@
 package defpackage;
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.media.Rating;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Arrays;
-import java.util.MissingFormatArgumentException;
-import org.json.JSONArray;
-import org.json.JSONException;
-public final class mx6 {
-    public final Bundle a;
+import android.net.Uri;
+import j$.util.Objects;
+public class mx6 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public mx6(Bundle bundle) {
-        this.a = new Bundle(bundle);
+    static {
+        String str = wjc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    public static boolean f(Bundle bundle) {
-        if (!"1".equals(bundle.getString("gcm.n.e")) && !"1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")))) {
+    public mx6(lx6 lx6Var) {
+        this.a = lx6Var.a;
+        this.b = lx6Var.b;
+        this.c = lx6Var.c;
+        this.d = lx6Var.d;
+        this.e = lx6Var.e;
+        this.f = lx6Var.f;
+        this.g = lx6Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mx6)) {
             return false;
         }
-        return true;
+        mx6 mx6Var = (mx6) obj;
+        if (this.a.equals(mx6Var.a) && Objects.equals(this.b, mx6Var.b) && Objects.equals(this.c, mx6Var.c) && this.d == mx6Var.d && this.e == mx6Var.e && Objects.equals(this.f, mx6Var.f) && Objects.equals(this.g, mx6Var.g)) {
+            return true;
+        }
+        return false;
     }
 
-    public static String m(String str) {
-        if (str.startsWith("gcm.n.")) {
-            return str.substring(6);
-        }
-        return str;
-    }
-
-    public final boolean a(String str) {
-        String e = e(str);
-        if (!"1".equals(e) && !Boolean.parseBoolean(e)) {
-            return false;
-        }
-        return true;
-    }
-
-    public final Integer b(String str) {
-        String e = e(str);
-        if (!TextUtils.isEmpty(e)) {
-            try {
-                return Integer.valueOf(Integer.parseInt(e));
-            } catch (NumberFormatException unused) {
-                Log.w("NotificationParams", "Couldn't parse value of " + m(str) + "(" + e + ") into an int");
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public final JSONArray c(String str) {
-        String e = e(str);
-        if (!TextUtils.isEmpty(e)) {
-            try {
-                return new JSONArray(e);
-            } catch (JSONException unused) {
-                Log.w("NotificationParams", "Malformed JSON for key " + m(str) + ": " + e + ", falling back to default");
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public final String d(Resources resources, String str, String str2) {
-        String[] strArr;
-        String e = e(str2);
-        if (!TextUtils.isEmpty(e)) {
-            return e;
-        }
-        String e2 = e(str2.concat("_loc_key"));
-        if (TextUtils.isEmpty(e2)) {
-            return null;
-        }
-        int identifier = resources.getIdentifier(e2, "string", str);
-        if (identifier == 0) {
-            Log.w("NotificationParams", m(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
-            return null;
-        }
-        JSONArray c = c(str2.concat("_loc_args"));
-        if (c == null) {
-            strArr = null;
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2;
+        int hashCode3;
+        int hashCode4 = this.a.hashCode() * 31;
+        int i2 = 0;
+        String str = this.b;
+        if (str == null) {
+            hashCode = 0;
         } else {
-            int length = c.length();
-            strArr = new String[length];
-            for (int i = 0; i < length; i++) {
-                strArr[i] = c.optString(i);
-            }
+            hashCode = str.hashCode();
         }
-        if (strArr == null) {
-            return resources.getString(identifier);
-        }
-        try {
-            return resources.getString(identifier, strArr);
-        } catch (MissingFormatArgumentException e3) {
-            Log.w("NotificationParams", "Missing format argument for " + m(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
-            return null;
-        }
-    }
-
-    public final String e(String str) {
-        String replace;
-        Bundle bundle = this.a;
-        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
-            if (!str.startsWith("gcm.n.")) {
-                replace = str;
-            } else {
-                replace = str.replace("gcm.n.", "gcm.notification.");
-            }
-            if (bundle.containsKey(replace)) {
-                str = replace;
-            }
-        }
-        return bundle.getString(str);
-    }
-
-    public final Bundle g() {
-        Bundle bundle = this.a;
-        Bundle bundle2 = new Bundle(bundle);
-        for (String str : bundle.keySet()) {
-            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
-                bundle2.remove(str);
-            }
-        }
-        return bundle2;
-    }
-
-    public final void h(String str, Bitmap bitmap) {
-        Integer num = (Integer) nx6.c.get(str);
-        if (num != null && num.intValue() != 2) {
-            pf6.i(en4.x("The ", str, " key cannot be used to put a Bitmap"));
+        int i3 = (hashCode4 + hashCode) * 31;
+        String str2 = this.c;
+        if (str2 == null) {
+            hashCode2 = 0;
         } else {
-            this.a.putParcelable(str, bitmap);
+            hashCode2 = str2.hashCode();
         }
-    }
-
-    public final void i(long j, String str) {
-        Integer num = (Integer) nx6.c.get(str);
-        if (num != null && num.intValue() != 0) {
-            pf6.i(en4.x("The ", str, " key cannot be used to put a long"));
+        int i4 = (((((i3 + hashCode2) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        if (str3 == null) {
+            hashCode3 = 0;
         } else {
-            this.a.putLong(str, j);
+            hashCode3 = str3.hashCode();
         }
-    }
-
-    public final void j(String str, e89 e89Var) {
-        Rating rating;
-        float f = e89Var.b;
-        Integer num = (Integer) nx6.c.get(str);
-        if (num != null && num.intValue() != 3) {
-            pf6.i(en4.x("The ", str, " key cannot be used to put a Rating"));
-            return;
+        int i5 = (i4 + hashCode3) * 31;
+        String str4 = this.g;
+        if (str4 != null) {
+            i2 = str4.hashCode();
         }
-        Rating rating2 = e89Var.c;
-        if (rating2 == null) {
-            boolean b = e89Var.b();
-            int i = e89Var.a;
-            if (b) {
-                boolean z = true;
-                switch (i) {
-                    case 1:
-                        if (i != 1 || f != 1.0f) {
-                            z = false;
-                        }
-                        rating2 = Rating.newHeartRating(z);
-                        e89Var.c = rating2;
-                        break;
-                    case 2:
-                        if (i != 2 || f != 1.0f) {
-                            z = false;
-                        }
-                        rating2 = Rating.newThumbRating(z);
-                        e89Var.c = rating2;
-                        break;
-                    case 3:
-                    case 4:
-                    case 5:
-                        rating2 = Rating.newStarRating(i, e89Var.a());
-                        e89Var.c = rating2;
-                        break;
-                    case 6:
-                        rating2 = Rating.newPercentageRating((i == 6 && e89Var.b()) ? -1.0f : -1.0f);
-                        e89Var.c = rating2;
-                        break;
-                    default:
-                        rating = null;
-                        break;
-                }
-                this.a.putParcelable(str, rating);
-            }
-            rating2 = Rating.newUnratedRating(i);
-            e89Var.c = rating2;
-        }
-        rating = rating2;
-        this.a.putParcelable(str, rating);
-    }
-
-    public final void k(String str, String str2) {
-        Integer num = (Integer) nx6.c.get(str);
-        if (num != null && num.intValue() != 1) {
-            pf6.i(en4.x("The ", str, " key cannot be used to put a String"));
-        } else {
-            this.a.putCharSequence(str, str2);
-        }
-    }
-
-    public final void l(CharSequence charSequence, String str) {
-        Integer num = (Integer) nx6.c.get(str);
-        if (num != null && num.intValue() != 1) {
-            pf6.i(en4.x("The ", str, " key cannot be used to put a CharSequence"));
-        } else {
-            this.a.putCharSequence(str, charSequence);
-        }
-    }
-
-    public mx6() {
-        this.a = new Bundle();
+        return i5 + i2;
     }
 }

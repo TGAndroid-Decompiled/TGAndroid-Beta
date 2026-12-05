@@ -1,22 +1,27 @@
 package defpackage;
+public final class r38 implements Runnable {
+    public final byte a;
+    public final u38 b;
+    public final ey c;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-public final class r38 extends FrameLayout {
-    public final o79 a;
+    public r38(u38 u38Var, ey eyVar, byte b) {
+        this.a = b;
+        this.b = u38Var;
+        this.c = eyVar;
+    }
 
-    public r38(Context context) {
-        super(context);
-        ?? imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setOnClickListener(new ov7(this, (byte) 5));
-        int M = pl.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView((View) imageView, layoutParams);
-        setPadding(0, pl.M(32.0f), 0, 0);
-        setLayoutParams(new bd9(-1, -2));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ey eyVar = this.c;
+        u38 u38Var = this.b;
+        switch (b) {
+            case 0:
+                u38Var.p(eyVar, true);
+                return;
+            default:
+                u38Var.f.f(new r38(u38Var, eyVar, (byte) 0));
+                return;
+        }
     }
 }

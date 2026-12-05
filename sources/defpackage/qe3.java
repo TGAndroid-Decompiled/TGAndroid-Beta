@@ -1,30 +1,20 @@
 package defpackage;
-public final class qe3 extends q74 {
-    public static final qe3 d;
-    public rz2 c;
 
-    static {
-        int i = wpb.c;
-        int i2 = wpb.d;
-        long j = wpb.e;
-        String str = wpb.a;
-        ?? nz2Var = new nz2();
-        nz2Var.c = new rz2(i, j, str, i2);
-        d = nz2Var;
-    }
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
+public final class qe3 {
+    public static final Logger f = Logger.getLogger(vcc.class.getName());
+    public final oo3 a;
+    public final Executor b;
+    public final mk7 c;
+    public final uy9 d;
+    public final uy9 e;
 
-    @Override
-    public final void c(kz2 kz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override
-    public final String toString() {
-        return "Dispatchers.Default";
+    public qe3(Executor executor, mk7 mk7Var, oo3 oo3Var, uy9 uy9Var, uy9 uy9Var2) {
+        this.b = executor;
+        this.c = mk7Var;
+        this.a = oo3Var;
+        this.d = uy9Var;
+        this.e = uy9Var2;
     }
 }

@@ -1,96 +1,43 @@
 package defpackage;
-public final class va7 implements pz9 {
-    public final tx4 a;
-    public final tfc b;
-    public final y94 c;
 
-    public va7(tfc tfcVar, y94 y94Var, tx4 tx4Var) {
-        this.b = tfcVar;
-        y94Var.getClass();
-        this.c = y94Var;
-        this.a = tx4Var;
+import android.content.Context;
+public final class va7 extends c02 {
+    public final boolean A0;
+    public final eb7 B0;
+    public final c02 z0;
+
+    public va7(eb7 eb7Var, Context context, int i, hvb hvbVar, c02 c02Var, boolean z) {
+        super(i, hvbVar, context, false);
+        this.B0 = eb7Var;
+        this.z0 = c02Var;
+        this.A0 = z;
     }
 
     @Override
-    public final tx4 a() {
-        tx4 tx4Var = this.a;
-        if (op8.A(tx4Var)) {
-            return tx4Var.i();
-        }
-        return ((rx4) tx4Var.c(5)).b();
+    public final boolean b() {
+        return this.z0.b();
     }
 
     @Override
-    public final void b(Object obj, Object obj2) {
-        sz9.k(this.b, obj, obj2);
+    public final boolean c() {
+        return this.z0.c();
     }
 
     @Override
-    public final void c(Object obj) {
-        this.b.getClass();
-        sfc sfcVar = ((tx4) obj).unknownFields;
-        if (sfcVar.e) {
-            sfcVar.e = false;
-        }
-        this.c.getClass();
-        zt2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean d(Object obj) {
-        this.c.getClass();
-        zt2.u(obj);
-        throw null;
-    }
-
-    @Override
-    public final boolean e(tx4 tx4Var, tx4 tx4Var2) {
-        this.b.getClass();
-        if (!tx4Var.unknownFields.equals(tx4Var2.unknownFields)) {
+    public final boolean d() {
+        if (this.A0 && this.B0.u0 && this.w <= 0) {
             return false;
         }
         return true;
     }
 
     @Override
-    public final int f(tx4 tx4Var) {
-        this.b.getClass();
-        return tx4Var.unknownFields.hashCode();
+    public final int getFillColor() {
+        return this.z0.getFillColor();
     }
 
     @Override
-    public final int g(tx4 tx4Var) {
-        this.b.getClass();
-        sfc sfcVar = tx4Var.unknownFields;
-        int i = sfcVar.d;
-        if (i != -1) {
-            return i;
-        }
-        int i2 = 0;
-        for (int i3 = 0; i3 < sfcVar.a; i3++) {
-            int h = pm2.h(sfcVar.b[i3] >>> 3) + pm2.g(2);
-            int g = pm2.g(3);
-            int size = ((m61) sfcVar.c[i3]).size();
-            i2 += pm2.h(size) + size + g + h + (pm2.g(1) << 1);
-        }
-        sfcVar.d = i2;
-        return i2;
-    }
-
-    @Override
-    public final void h(Object obj, ag0 ag0Var, x94 x94Var) {
-        this.b.getClass();
-        tfc.a(obj);
-        this.c.getClass();
-        obj.getClass();
-        throw new ClassCastException();
-    }
-
-    @Override
-    public final void i(Object obj, vu2 vu2Var) {
-        this.c.getClass();
-        zt2.u(obj);
-        throw null;
+    public final boolean j() {
+        return this.z0.j();
     }
 }

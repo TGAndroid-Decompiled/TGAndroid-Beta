@@ -1,50 +1,36 @@
 package defpackage;
 
-import android.location.Location;
 import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class qvd extends lad {
-    public final byte b;
-    public final TaskCompletionSource c;
+import android.os.Parcelable;
+public final class qvd extends c4 {
+    public static final Parcelable.Creator<qvd> CREATOR = new htd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public qvd(TaskCompletionSource taskCompletionSource, byte b) {
-        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = taskCompletionSource;
-                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
-                return;
-            default:
-                this.c = taskCompletionSource;
-                return;
-        }
+    public qvd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
     @Override
-    public final boolean e(Parcel parcel, int i) {
-        byte b = this.b;
-        TaskCompletionSource taskCompletionSource = this.c;
-        switch (b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                asd.b(parcel);
-                p6f.a((Status) asd.a(parcel, Status.CREATOR), (Location) asd.a(parcel, Location.CREATOR), taskCompletionSource);
-                return true;
-            default:
-                if (i != 1) {
-                    return false;
-                }
-                rh6 rh6Var = (rh6) asd.a(parcel, rh6.CREATOR);
-                asd.b(parcel);
-                Status status = rh6Var.a;
-                ?? obj = new Object();
-                obj.a = rh6Var;
-                p6f.a(status, obj, taskCompletionSource);
-                return true;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        q6f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

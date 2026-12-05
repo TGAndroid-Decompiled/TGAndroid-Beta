@@ -1,71 +1,91 @@
 package defpackage;
 
-import android.os.Bundle;
-public abstract class c89 {
-    public static final String a;
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+public final class c89 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
 
-    static {
-        String str = hic.a;
-        a = "0";
+    public c89(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = nic.t0;
     }
 
-    public static c89 a(Bundle bundle) {
-        String str = a;
-        int i = bundle.getInt(str, -1);
-        boolean z = false;
-        boolean z2 = true;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i == 3) {
-                        String str2 = gxb.d;
-                        if (bundle.getInt(str, -1) != 3) {
-                            z2 = false;
-                        }
-                        v2f.f(z2);
-                        if (bundle.getBoolean(gxb.d, false)) {
-                            return new gxb(bundle.getBoolean(gxb.e, false));
-                        }
-                        return new gxb();
-                    }
-                    pf6.i(ep9.j(i, "Unknown RatingType: "));
-                    return null;
-                }
-                String str3 = y0b.d;
-                if (bundle.getInt(str, -1) == 2) {
-                    z = true;
-                }
-                v2f.f(z);
-                int i2 = bundle.getInt(y0b.d, 5);
-                float f = bundle.getFloat(y0b.e, -1.0f);
-                if (f == -1.0f) {
-                    return new y0b(i2);
-                }
-                return new y0b(i2, f);
-            }
-            String str4 = ub8.c;
-            if (bundle.getInt(str, -1) == 1) {
-                z = true;
-            }
-            v2f.f(z);
-            float f2 = bundle.getFloat(ub8.c, -1.0f);
-            if (f2 == -1.0f) {
-                return new ub8();
-            }
-            return new ub8(f2);
+    public static String b(ld2 ld2Var) {
+        e97 messageObject = ld2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
         }
-        String str5 = qj5.d;
-        if (bundle.getInt(str, -1) != 0) {
-            z2 = false;
-        }
-        v2f.f(z2);
-        if (bundle.getBoolean(qj5.d, false)) {
-            return new qj5(bundle.getBoolean(qj5.e, false));
-        }
-        return new qj5();
+        return messageObject.x0() + "_" + messageObject.f1();
     }
 
-    public abstract boolean b();
+    public final boolean a() {
+        for (Map.Entry entry : this.a.entrySet()) {
+            if (!((b89) entry.getValue()).P) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    public abstract Bundle c();
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof b89) {
+            invalidate();
+        }
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((b89) entry.getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            ((b89) entry.getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                b89 b89Var = (b89) hashMap.remove((String) obj);
+                if (b89Var != null) {
+                    b89Var.e();
+                }
+            }
+            arrayList.clear();
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        for (Map.Entry entry : this.a.entrySet()) {
+            ((b89) entry.getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        }
+    }
 }

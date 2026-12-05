@@ -1,12 +1,17 @@
 package defpackage;
+public final class nve implements gx7 {
+    public static final nve a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class nve {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return null;
+        throw new ClassCastException();
     }
 }

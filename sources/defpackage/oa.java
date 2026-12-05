@@ -7,38 +7,38 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 public final class oa extends FrameLayout {
-    public final ura a;
+    public final gta a;
     public final ImageView b;
 
-    public oa(Context context, stb stbVar) {
+    public oa(Context context, hvb hvbVar) {
         super(context);
         int i;
-        ura uraVar = new ura(context);
-        this.a = uraVar;
-        uraVar.setTextSize(16);
-        if (qf6.a0) {
+        gta gtaVar = new gta(context);
+        this.a = gtaVar;
+        gtaVar.setTextSize(16);
+        if (ag6.a0) {
             i = 5;
         } else {
             i = 3;
         }
-        uraVar.setGravity(i);
-        int i2 = wtb.L6;
-        uub.W(uraVar, i2, stbVar);
-        uraVar.setTag(Integer.valueOf(i2));
-        addView(uraVar);
+        gtaVar.setGravity(i);
+        int i2 = lvb.L6;
+        jwb.W(gtaVar, i2, hvbVar);
+        gtaVar.setTag(Integer.valueOf(i2));
+        addView(gtaVar);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         addView(imageView);
-        uraVar.l(qf6.M0(2131753588, null), false);
-        Drawable drawable = getResources().getDrawable(2131232579);
-        Drawable drawable2 = getResources().getDrawable(2131232580);
-        int i3 = wtb.N6;
+        gtaVar.l(ag6.M0(2131753588, null), false);
+        Drawable drawable = getResources().getDrawable(2131232583);
+        Drawable drawable2 = getResources().getDrawable(2131232584);
+        int i3 = lvb.N6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        uub.x(this, drawable, i3, stbVar, mode);
-        uub.x(this, drawable2, wtb.k7, stbVar, mode);
+        jwb.x(this, drawable, i3, hvbVar, mode);
+        jwb.x(this, drawable2, lvb.k7, hvbVar, mode);
         imageView.setImageDrawable(new qo2(drawable, drawable2));
-        uub.h(wtb.h5, stbVar, this);
+        jwb.h(lvb.h5, hvbVar, this);
     }
 
     @Override
@@ -46,13 +46,13 @@ public final class oa extends FrameLayout {
         int M;
         int measuredWidth;
         int i5 = i3 - i;
-        ura uraVar = this.a;
-        int textHeight = ((i4 - i2) - uraVar.getTextHeight()) / 2;
-        boolean z2 = qf6.a0;
+        gta gtaVar = this.a;
+        int textHeight = ((i4 - i2) - gtaVar.getTextHeight()) / 2;
+        boolean z2 = ag6.a0;
         float f = 23.0f;
         ImageView imageView = this.b;
         if (z2) {
-            int measuredWidth2 = getMeasuredWidth() - uraVar.getMeasuredWidth();
+            int measuredWidth2 = getMeasuredWidth() - gtaVar.getMeasuredWidth();
             if (imageView.getVisibility() == 0) {
                 f = 68.0f;
             }
@@ -63,8 +63,8 @@ public final class oa extends FrameLayout {
             }
             M = pl.M(f);
         }
-        uraVar.layout(M, textHeight, uraVar.getMeasuredWidth() + M, uraVar.getMeasuredHeight() + textHeight);
-        if (!qf6.a0) {
+        gtaVar.layout(M, textHeight, gtaVar.getMeasuredWidth() + M, gtaVar.getMeasuredHeight() + textHeight);
+        if (!ag6.a0) {
             measuredWidth = pl.M(24.0f);
         } else {
             measuredWidth = (i5 - imageView.getMeasuredWidth()) - pl.M(24.0f);
@@ -75,7 +75,7 @@ public final class oa extends FrameLayout {
     @Override
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i);
-        this.a.measure(op8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), 1073741824));
+        this.a.measure(xq8.f(94.0f, size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), 1073741824));
         this.b.measure(View.MeasureSpec.makeMeasureSpec(size, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(50.0f), 1073741824));
         setMeasuredDimension(size, pl.M(50.0f));
     }

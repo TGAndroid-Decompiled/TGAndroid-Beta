@@ -20,14 +20,14 @@ public final class lx0 extends AnimatorListenerAdapter {
         int f = mo2.f(1.0f, this.a, this.b);
         vx0 vx0Var = this.d;
         vx0Var.S = f;
-        vx0Var.i();
+        vx0Var.h();
         ux0 ux0Var = vx0Var.f;
         ux0Var.invalidate();
         sx0 sx0Var = vx0Var.Y;
         sx0Var.setBackgroundColor(vx0Var.S);
         qw0 qw0Var = this.c;
         qw0Var.b(sx0Var, 1.0f);
-        vx0Var.a = qw0Var.a(wtb.zj);
+        vx0Var.a = qw0Var.a(lvb.zj);
         ux0Var.invalidate();
     }
 }

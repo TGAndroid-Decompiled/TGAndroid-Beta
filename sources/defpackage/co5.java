@@ -1,5 +1,6 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface co5 extends IInterface {
+import android.view.MotionEvent;
+public interface co5 {
+    boolean a(MotionEvent motionEvent, t45 t45Var);
 }

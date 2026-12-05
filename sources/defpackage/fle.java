@@ -1,21 +1,17 @@
 package defpackage;
-public abstract class fle {
-    public static oie a(int i) {
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        if (i != 4) {
-                            return null;
-                        }
-                        return oie.NEVER;
-                    }
-                    return oie.FAST_IF_RADIO_AWAKE;
-                }
-                return oie.UNMETERED_OR_DAILY;
-            }
-            return oie.UNMETERED_ONLY;
+public final class fle implements gx7 {
+    public static final fle a = new Object();
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return oie.DEFAULT;
+        throw new ClassCastException();
     }
 }

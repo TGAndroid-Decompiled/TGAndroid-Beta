@@ -1,46 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class n79 extends Drawable {
-    public final byte a;
-    public final byte b;
-    public final o79 c;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class n79 implements TextView.OnEditorActionListener {
+    public final n52 a;
+    public final int b;
+    public final t79 c;
+    public final TextView d;
+    public final jv0 e;
+    public final fkc f;
+    public final qd[] g;
+    public final View h;
 
-    public n79(o79 o79Var, int i, int i2) {
-        this.c = o79Var;
-        this.a = i;
-        this.b = i2;
+    public n79(n52 n52Var, int i, t79 t79Var, TextView textView, jv0 jv0Var, fkc fkcVar, qd[] qdVarArr, View view) {
+        this.a = n52Var;
+        this.b = i;
+        this.c = t79Var;
+        this.d = textView;
+        this.e = jv0Var;
+        this.f = fkcVar;
+        this.g = qdVarArr;
+        this.h = view;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect rect = pl.Q;
-        int centerX = getBounds().centerX();
-        float f = this.a;
-        int M = centerX - (pl.M(f) / 2);
-        int centerY = getBounds().centerY();
-        float f2 = this.b;
-        rect.set(M, centerY - (pl.M(f2) / 2), (pl.M(f) / 2) + getBounds().centerX(), (pl.M(f2) / 2) + getBounds().centerY());
-        o79 o79Var = this.c;
-        o79Var.c.j0(rect);
-        o79Var.c.h(canvas, null);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.c.c.setAlpha(i / 255.0f);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.c.p1 = colorFilter;
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        int i2;
+        if (i != 6) {
+            return false;
+        }
+        n52 n52Var = this.a;
+        String obj = n52Var.getText().toString();
+        if (obj.length() > 0 && obj.length() <= 32) {
+            u79 f = u79.f(this.b);
+            t79 t79Var = this.c;
+            if (t79Var == null) {
+                i2 = -1;
+            } else {
+                i2 = t79Var.a;
+            }
+            t79 d = f.d(obj);
+            if (d != null && d.a != i2) {
+                pl.B3(n52Var);
+                this.d.setText(ag6.M0(2131752635, null));
+                this.e.a(Boolean.TRUE);
+                return true;
+            }
+            this.f.a(obj);
+            qd[] qdVarArr = this.g;
+            qd qdVar = qdVarArr[0];
+            if (qdVar != null) {
+                qdVar.dismiss();
+            }
+            if (qdVarArr[0] == q79.f) {
+                q79.f = null;
+            }
+            View view = this.h;
+            if (view != null) {
+                view.requestFocus();
+            }
+            return true;
+        }
+        pl.B3(n52Var);
+        return true;
     }
 }

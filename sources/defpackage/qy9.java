@@ -1,46 +1,29 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class qy9 extends ka {
-    public final sy9 c;
-    public final String d;
+import java.nio.ByteBuffer;
+public final class qy9 extends rg0 {
+    public int d;
 
-    public qy9(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    @Override
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = lye.a(byteBuffer.get());
     }
 
     public final boolean equals(Object obj) {
-        sy9 sy9Var;
         if (this == obj) {
             return true;
         }
-        if (obj == null || qy9.class != obj.getClass()) {
-            return false;
-        }
-        qy9 qy9Var = (qy9) obj;
-        if (this.a != qy9Var.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, qy9Var.d);
-        }
-        sy9 sy9Var2 = this.c;
-        if (sy9Var2 == null || (sy9Var = qy9Var.c) == null || sy9Var2.d == sy9Var.d) {
+        if (obj != null && qy9.class == obj.getClass() && this.d == ((qy9) obj).d) {
             return true;
         }
         return false;
     }
 
-    public qy9(sy9 sy9Var) {
-        super(2, false);
-        this.c = sy9Var;
+    public final int hashCode() {
+        return this.d;
     }
 
-    public qy9(int i) {
-        super(i, false);
-        this.c = null;
+    public final String toString() {
+        return "SLConfigDescriptor{predefined=" + this.d + '}';
     }
 }

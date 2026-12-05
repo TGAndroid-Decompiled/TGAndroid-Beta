@@ -5,15 +5,15 @@ import android.graphics.Point;
 import android.widget.LinearLayout;
 public final class qi extends LinearLayout {
     public boolean a;
-    public final fv7 b;
-    public final fv7 c;
-    public final fv7 d;
+    public final pw7 b;
+    public final pw7 c;
+    public final pw7 d;
 
-    public qi(Context context, fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3) {
+    public qi(Context context, pw7 pw7Var, pw7 pw7Var2, pw7 pw7Var3) {
         super(context);
-        this.b = fv7Var;
-        this.c = fv7Var2;
-        this.d = fv7Var3;
+        this.b = pw7Var;
+        this.c = pw7Var2;
+        this.d = pw7Var3;
         this.a = false;
     }
 
@@ -27,15 +27,15 @@ public final class qi extends LinearLayout {
         } else {
             i3 = 5;
         }
-        fv7 fv7Var = this.b;
-        fv7Var.setItemCount(i3);
-        fv7 fv7Var2 = this.c;
-        fv7Var2.setItemCount(i3);
-        fv7 fv7Var3 = this.d;
-        fv7Var3.setItemCount(i3);
-        fv7Var.getLayoutParams().height = pl.M(42.0f) * i3;
-        fv7Var2.getLayoutParams().height = pl.M(42.0f) * i3;
-        fv7Var3.getLayoutParams().height = pl.M(42.0f) * i3;
+        pw7 pw7Var = this.b;
+        pw7Var.setItemCount(i3);
+        pw7 pw7Var2 = this.c;
+        pw7Var2.setItemCount(i3);
+        pw7 pw7Var3 = this.d;
+        pw7Var3.setItemCount(i3);
+        pw7Var.getLayoutParams().height = pl.M(42.0f) * i3;
+        pw7Var2.getLayoutParams().height = pl.M(42.0f) * i3;
+        pw7Var3.getLayoutParams().height = pl.M(42.0f) * i3;
         this.a = false;
         super.onMeasure(i, i2);
     }

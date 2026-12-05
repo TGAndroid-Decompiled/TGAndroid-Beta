@@ -20,7 +20,7 @@ public final class f14 implements TextWatcher {
             Editable editableText = editText.getEditableText();
             int selectionStart = Selection.getSelectionStart(editableText);
             int selectionEnd = Selection.getSelectionEnd(editableText);
-            kz3 a = kz3.a();
+            lz3 a = lz3.a();
             if (editableText == null) {
                 length = 0;
             } else {
@@ -43,19 +43,19 @@ public final class f14 implements TextWatcher {
     @Override
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         EditText editText = this.a;
-        if (!editText.isInEditMode() && this.c && kz3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
-            int b = kz3.a().b();
+        if (!editText.isInEditMode() && this.c && lz3.j != null && i2 <= i3 && (charSequence instanceof Spannable)) {
+            int b = lz3.a().b();
             if (b != 0) {
                 if (b != 1) {
                     if (b != 3) {
                         return;
                     }
                 } else {
-                    kz3.a().e(i, i3 + i, (Spannable) charSequence);
+                    lz3.a().e(i, i3 + i, (Spannable) charSequence);
                     return;
                 }
             }
-            kz3 a = kz3.a();
+            lz3 a = lz3.a();
             e14 e14Var = this.b;
             if (e14Var == null) {
                 e14Var = new e14(editText);

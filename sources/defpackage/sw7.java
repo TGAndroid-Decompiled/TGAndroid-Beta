@@ -1,28 +1,56 @@
 package defpackage;
-public final class sw7 implements tb1 {
-    public final vs4 a;
-    public final tw7 b;
 
-    public sw7(tw7 tw7Var, vs4 vs4Var) {
-        this.b = tw7Var;
-        this.a = vs4Var;
+import java.io.Serializable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class sw7 implements ThreadFactory {
+    public final byte a;
+    public final ThreadFactory b;
+    public final Serializable c;
+
+    public sw7(ti0 ti0Var) {
+        this.a = (byte) 1;
+        this.b = Executors.defaultThreadFactory();
+        this.c = new AtomicInteger(1);
     }
 
     @Override
-    public final void cancel() {
-        tw7 tw7Var = this.b;
-        xs xsVar = tw7Var.b;
-        vs4 vs4Var = this.a;
-        xsVar.remove(vs4Var);
-        if (qv5.a(tw7Var.c, vs4Var)) {
-            vs4Var.a();
-            tw7Var.c = null;
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Serializable serializable = this.c;
+        ThreadFactory threadFactory = this.b;
+        switch (b) {
+            case 0:
+                Thread newThread = threadFactory.newThread(new gz9(runnable, (byte) 2));
+                int andIncrement = ((AtomicInteger) serializable).getAndIncrement();
+                StringBuilder sb = new StringBuilder(String.valueOf(andIncrement).length() + 14);
+                sb.append("GAC_Executor[");
+                sb.append(andIncrement);
+                sb.append("]");
+                newThread.setName(sb.toString());
+                return newThread;
+            case 1:
+                Thread newThread2 = threadFactory.newThread(runnable);
+                int andIncrement2 = ((AtomicInteger) serializable).getAndIncrement();
+                newThread2.setName("PlayBillingLibrary-" + andIncrement2);
+                return newThread2;
+            default:
+                Thread newThread3 = threadFactory.newThread(new gz9(runnable, (byte) 2));
+                newThread3.setName((String) serializable);
+                return newThread3;
         }
-        vs4Var.b.remove(this);
-        lu4 lu4Var = vs4Var.c;
-        if (lu4Var != null) {
-            lu4Var.invoke();
-        }
-        vs4Var.c = null;
+    }
+
+    public sw7() {
+        this.a = (byte) 0;
+        this.c = new AtomicInteger();
+        this.b = Executors.defaultThreadFactory();
+    }
+
+    public sw7(String str) {
+        this.a = (byte) 2;
+        this.b = Executors.defaultThreadFactory();
+        this.c = str;
     }
 }

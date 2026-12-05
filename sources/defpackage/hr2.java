@@ -11,7 +11,7 @@ public final class hr2 implements SensorEventListener {
     public float G;
     public boolean H;
     public long I;
-    public final eg6 a;
+    public final og6 a;
     public SensorManager b;
     public Sensor c;
     public Sensor d;
@@ -25,8 +25,8 @@ public final class hr2 implements SensorEventListener {
     public boolean x;
     public float y;
 
-    public hr2(eg6 eg6Var) {
-        this.a = eg6Var;
+    public hr2(og6 og6Var) {
+        this.a = og6Var;
     }
 
     public final void a(Location location) {
@@ -36,7 +36,7 @@ public final class hr2 implements SensorEventListener {
         try {
             this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 

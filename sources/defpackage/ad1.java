@@ -12,8 +12,8 @@ public final class ad1 {
     public final um e;
     public final RectF f;
     public String g;
-    public nqb h;
-    public nqb i;
+    public asb h;
+    public asb i;
     public float j;
     public boolean k;
     public final bd1 l;
@@ -22,9 +22,9 @@ public final class ad1 {
         int i2;
         this.l = bd1Var;
         this.c = new u51(bd1Var);
-        k63 k63Var = k63.h;
-        this.d = new um(bd1Var, 0L, 260L, k63Var);
-        this.e = new um(bd1Var, 0L, 260L, k63Var);
+        j63 j63Var = j63.h;
+        this.d = new um(bd1Var, 0L, 260L, j63Var);
+        this.e = new um(bd1Var, 0L, 260L, j63Var);
         this.f = new RectF();
         this.a = i;
         Resources resources = bd1Var.getContext().getResources();
@@ -48,20 +48,20 @@ public final class ad1 {
     }
 
     public final void b(String str) {
-        nqb nqbVar;
+        asb asbVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         bd1 bd1Var = this.l;
         if (str == null) {
-            nqbVar = null;
+            asbVar = null;
         } else {
-            nqb nqbVar2 = new nqb(str, 14.0f, pl.o());
-            nqbVar2.p = a10.d(110.0f, bd1Var.getWidth(), pl.M(40.0f));
-            nqbVar = nqbVar2;
+            asb asbVar2 = new asb(str, 14.0f, pl.o());
+            asbVar2.p = a10.d(110.0f, bd1Var.getWidth(), pl.M(40.0f));
+            asbVar = asbVar2;
         }
-        this.h = nqbVar;
+        this.h = asbVar;
         bd1Var.invalidate();
     }
 }

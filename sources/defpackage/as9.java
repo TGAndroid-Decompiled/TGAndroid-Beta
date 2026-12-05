@@ -1,46 +1,108 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class as9 extends AnimatorListenerAdapter {
+import android.graphics.Rect;
+import android.text.Layout;
+public final class as9 implements wtb {
     public final byte a;
-    public final bs9 b;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public as9(bs9 bs9Var, byte b) {
+    public as9(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = bs9Var;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
+    public final Layout a() {
         byte b = this.a;
-        bs9 bs9Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if (bs9Var.h != null) {
-                    bs9Var.h = null;
-                    bs9Var.e = 0.0f;
-                    bs9Var.g();
-                    bs9Var.n.e();
-                    rk3 rk3Var = bs9Var.a;
-                    if (rk3Var != null) {
-                        rk3Var.onPause();
-                        bs9Var.a.onFragmentDestroy();
-                        bs9Var.removeAllViews();
-                        bs9Var.a = null;
-                        es7.e().k(272, new Object[0]);
-                    }
-                    bs9Var.d(false);
-                    return;
-                }
-                return;
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
             default:
-                if (bs9Var.h != null) {
-                    bs9Var.h = null;
-                    bs9Var.d(true);
-                    return;
-                }
-                return;
+                return ((wtb) obj).a();
+        }
+    }
+
+    @Override
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override
+    public final CharSequence getPrefix() {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+                return null;
+            default:
+                return ((wtb) this.b).getPrefix();
+        }
+    }
+
+    @Override
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((wtb) this.b).getRow();
+        }
+    }
+
+    @Override
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((wtb) obj).getText();
+        }
+    }
+
+    @Override
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((wtb) this.b).getX() + this.c;
+        }
+    }
+
+    @Override
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((wtb) this.b).getY() + this.d;
         }
     }
 }

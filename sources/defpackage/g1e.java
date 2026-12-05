@@ -1,25 +1,48 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-public final class g1e {
-    public static t0e a(Object obj, Object obj2) {
-        t0e t0eVar = (t0e) obj;
-        t0e t0eVar2 = (t0e) obj2;
-        if (!t0eVar2.isEmpty()) {
-            if (!t0eVar.a) {
-                if (t0eVar.isEmpty()) {
-                    t0eVar = new t0e();
-                } else {
-                    ?? linkedHashMap = new LinkedHashMap(t0eVar);
-                    linkedHashMap.a = true;
-                    t0eVar = linkedHashMap;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+public final class g1e extends ConnectivityManager.NetworkCallback {
+    public final n1e a;
+
+    public g1e(n1e n1eVar) {
+        this.a = n1eVar;
+    }
+
+    @Override
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override
+    public final void onLost(Network network) {
+        n1e n1eVar = this.a;
+        synchronized (n1eVar.h) {
+            if (n1eVar.d != null && n1eVar.e != null) {
+                n1e.j.b("the network is lost", new Object[0]);
+                if (n1eVar.e.remove(network)) {
+                    n1eVar.d.remove(network);
                 }
-            }
-            t0eVar.b();
-            if (!t0eVar2.isEmpty()) {
-                t0eVar.putAll(t0eVar2);
+                n1eVar.b();
             }
         }
-        return t0eVar;
+    }
+
+    @Override
+    public final void onUnavailable() {
+        n1e n1eVar = this.a;
+        synchronized (n1eVar.h) {
+            if (n1eVar.d != null && n1eVar.e != null) {
+                n1e.j.b("all networks are unavailable.", new Object[0]);
+                n1eVar.d.clear();
+                n1eVar.e.clear();
+                n1eVar.b();
+            }
+        }
+    }
+
+    @Override
+    public final void onAvailable(Network network) {
     }
 }

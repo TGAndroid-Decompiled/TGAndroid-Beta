@@ -1,34 +1,43 @@
 package defpackage;
-public final class vpb extends spb {
-    public final Runnable c;
+public final class vpb {
+    public final byte a;
 
-    public vpb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
+    public vpb(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final void run() {
-        this.c.run();
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(lb3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        if (this.b) {
-            str = "Blocking";
-        } else {
-            str = "Non-blocking";
+    public final int a(cqb cqbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return Integer.MIN_VALUE;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        sb.append(str);
-        sb.append(']');
-        return sb.toString();
+    }
+
+    public final int b(cqb cqbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return Integer.MIN_VALUE;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
+        }
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
+        }
     }
 }

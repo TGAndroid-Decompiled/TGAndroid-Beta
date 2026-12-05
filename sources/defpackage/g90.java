@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.List;
-public final class g90 extends c13 {
+public final class g90 extends b13 {
     public final List a;
     public final String b;
 
@@ -12,8 +12,8 @@ public final class g90 extends c13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof c13) {
-                g90 g90Var = (g90) ((c13) obj);
+            if (obj instanceof b13) {
+                g90 g90Var = (g90) ((b13) obj);
                 if (this.a.equals(g90Var.a)) {
                     String str = g90Var.b;
                     String str2 = this.b;

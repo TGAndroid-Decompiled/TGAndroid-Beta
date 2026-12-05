@@ -1,22 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-public abstract class hye extends lad implements n3f {
-    public hye() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
-    }
-
-    @Override
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+public abstract class hye {
+    public static wy2 a(wy2 wy2Var) {
+        xy2 xy2Var;
+        wy2 intercepted;
+        wy2Var.getClass();
+        if (wy2Var instanceof xy2) {
+            xy2Var = (xy2) wy2Var;
+        } else {
+            xy2Var = null;
         }
-        asd.b(parcel);
-        t((ehe) asd.a(parcel, ehe.CREATOR));
-        return true;
+        if (xy2Var != null && (intercepted = xy2Var.intercepted()) != null) {
+            return intercepted;
+        }
+        return wy2Var;
     }
 }

@@ -1,15 +1,17 @@
 package defpackage;
-public final class nvd {
-    public static final nvd a;
-    public static final nvd[] b;
+public final class nvd implements gx7 {
+    public static final nvd a = new Object();
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new nvd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)));
     }
 
-    public static nvd[] values() {
-        return (nvd[]) b.clone();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

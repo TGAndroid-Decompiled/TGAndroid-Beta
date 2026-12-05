@@ -1,27 +1,6 @@
 package defpackage;
-public final class tab implements Runnable {
-    public final uab a;
-
-    public tab(uab uabVar) {
-        this.a = uabVar;
-    }
-
-    public final void a() {
-        uab uabVar = this.a;
-        if (uabVar.R) {
-            return;
-        }
-        uabVar.R = true;
-        uabVar.J.clear();
-        uabVar.K.clear();
-        uabVar.G.clear();
-        uabVar.F.clear();
-        uabVar.H.clear();
-        uabVar.I.clear();
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tab.run():void");
+public final class tab extends q31 {
+    public tab(android.content.Context r15, org.telegram.tgnet.TLObject r16, int r17, int r18, org.telegram.tgnet.TLRPC.Document r19, defpackage.hvb r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tab.<init>(android.content.Context, org.telegram.tgnet.TLObject, int, int, org.telegram.tgnet.TLRPC$Document, hvb):void");
     }
 }

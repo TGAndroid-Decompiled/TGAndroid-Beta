@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-public final class zk implements iic {
+public final class zk implements xjc {
     public final SpannableStringBuilder a;
     public final byte b;
     public final boolean c;
@@ -49,7 +49,7 @@ public final class zk implements iic {
                         break;
                     }
                     URLSpan uRLSpan = uRLSpanArr[length];
-                    if (!(uRLSpan instanceof iec) || z3) {
+                    if (!(uRLSpan instanceof xfc) || z3) {
                         spannableStringBuilder2.removeSpan(uRLSpan);
                     }
                     length--;
@@ -60,7 +60,7 @@ public final class zk implements iic {
                 if (!z6 && (this.b & 4) != 0) {
                     Linkify.addLinks(spannableStringBuilder2, 4);
                 }
-                Pattern pattern = ua6.a;
+                Pattern pattern = eb6.a;
                 String[] strArr = {"http://", "https://", "tg://", "tonsite://"};
                 qk qkVar = pl.d0;
                 if (TextUtils.indexOf((CharSequence) spannableStringBuilder2, (char) 9472) >= 0) {
@@ -156,7 +156,7 @@ public final class zk implements iic {
                             for (int i16 = i9; i16 < uRLSpanArr2.length; i16++) {
                                 URLSpan uRLSpan2 = uRLSpanArr2[i16];
                                 spannableStringBuilder2.removeSpan(uRLSpan2);
-                                if (!(uRLSpan2 instanceof iec) || z3) {
+                                if (!(uRLSpan2 instanceof xfc) || z3) {
                                     spannableStringBuilder2.removeSpan(uRLSpan2);
                                 }
                             }

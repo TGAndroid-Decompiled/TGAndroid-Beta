@@ -46,8 +46,8 @@ public final class zv0 extends WebViewClient {
             tLObject.a = Utilities.c.nextLong();
             lw0Var.e.b = System.currentTimeMillis();
             lw0Var.e.c = pw0.r(lw0Var.getUrl());
-            lw0Var.e.d = o4d.a(lw0Var);
-            x0e.c(lw0Var.e);
+            lw0Var.e.d = d6d.a(lw0Var);
+            n2e.c(lw0Var.e);
         }
         lw0Var.b("doUpdateVisitedHistory " + str + " " + z);
         pw0 pw0Var = lw0Var.R;
@@ -63,7 +63,7 @@ public final class zv0 extends WebViewClient {
         lw0 lw0Var = this.e;
         lw0Var.b("onPageCommitVisible " + str);
         boolean z = this.c;
-        if (z && !t5d.a("DOCUMENT_START_SCRIPT") && (pw0Var = lw0Var.R) != null) {
+        if (z && !i7d.a("DOCUMENT_START_SCRIPT") && (pw0Var = lw0Var.R) != null) {
             boolean z2 = pw0.R0;
             if (pw0Var.o()) {
                 lw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -91,7 +91,7 @@ public final class zv0 extends WebViewClient {
         lw0Var.b = true;
         lw0Var.b("onPageFinished");
         boolean z = this.c;
-        if (z && !t5d.a("DOCUMENT_START_SCRIPT") && (pw0Var = lw0Var.R) != null) {
+        if (z && !i7d.a("DOCUMENT_START_SCRIPT") && (pw0Var = lw0Var.R) != null) {
             boolean z2 = pw0.R0;
             if (pw0Var.o()) {
                 lw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -236,7 +236,7 @@ public final class zv0 extends WebViewClient {
 
     @Override
     public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        stb stbVar;
+        hvb hvbVar;
         Integer valueOf;
         Boolean valueOf2;
         int i = Build.VERSION.SDK_INT;
@@ -267,20 +267,20 @@ public final class zv0 extends WebViewClient {
             Context context = lw0Var.getContext();
             pw0 pw0Var = lw0Var.R;
             if (pw0Var == null) {
-                stbVar = null;
+                hvbVar = null;
             } else {
-                stbVar = pw0Var.e;
+                hvbVar = pw0Var.e;
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
             qd qdVar = alertDialog$Builder.a;
-            qdVar.S = qf6.M0(2131752061, null);
-            qdVar.U = pl.P2(qf6.M0(2131752062, null), -1, 0, new yv0(this, (byte) 2), null);
-            alertDialog$Builder.j(qf6.M0(2131747545, null), null);
+            qdVar.S = ag6.M0(2131752061, null);
+            qdVar.U = pl.P2(ag6.M0(2131752062, null), -1, 0, new yv0(this, (byte) 2), null);
+            alertDialog$Builder.j(ag6.M0(2131747505, null), null);
             qdVar.setOnDismissListener(new o1(this, (byte) 7));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             return false;
         }
     }
@@ -359,7 +359,7 @@ public final class zv0 extends WebViewClient {
             } catch (Exception e2) {
                 e = e2;
                 httpURLConnection2 = httpURLConnection;
-                ve4.g(e, true);
+                ef4.g(e, true);
                 if (httpURLConnection2 != null) {
                     httpURLConnection2.disconnect();
                 }
@@ -421,7 +421,7 @@ public final class zv0 extends WebViewClient {
                             return true;
                         }
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ef4.g(e, true);
                     }
                 }
                 if (parse != null && parse.getScheme() != null && !"https".equals(parse.getScheme()) && !"http".equals(parse.getScheme()) && !"tonsite".equals(parse.getScheme())) {
@@ -432,7 +432,7 @@ public final class zv0 extends WebViewClient {
             }
             if (lw0Var.R != null && l11.g(parse, false, null)) {
                 if (z || !"1".equals(parse.getQueryParameter("embed")) || !"t.me".equals(parse.getAuthority())) {
-                    if (ah7.s1(lw0Var.R.N).M3 != null && ah7.s1(lw0Var.R.N).M3.contains(parse.getScheme())) {
+                    if (kh7.s1(lw0Var.R.N).M3 != null && kh7.s1(lw0Var.R.N).M3.contains(parse.getScheme())) {
                         pw0 pw0Var = lw0Var.R;
                         if (lw0Var.f != null) {
                             tv0 tv0Var4 = pw0Var.c;

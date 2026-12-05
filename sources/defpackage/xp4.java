@@ -1,14 +1,19 @@
 package defpackage;
-public final class xp4 extends yy2 {
-    public zd9 a;
-    public wp4 b;
-    public Object c;
+public final class xp4 extends xy2 {
+    public yp4 a;
+    public Object b;
+    public final yp4 c;
     public int d;
+
+    public xp4(yp4 yp4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.c = yp4Var;
+    }
 
     @Override
     public final Object invokeSuspend(Object obj) {
-        this.c = obj;
+        this.b = obj;
         this.d |= Integer.MIN_VALUE;
-        return qte.a(null, this);
+        return this.c.c(null, this);
     }
 }

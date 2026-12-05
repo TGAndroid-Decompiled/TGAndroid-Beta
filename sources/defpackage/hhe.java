@@ -1,13 +1,17 @@
 package defpackage;
-public final class hhe {
-    public final Throwable a;
+public final class hhe implements gx7 {
+    public static final hhe a = new Object();
 
     static {
-        new hhe(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    public hhe(Throwable th) {
-        boolean z = ggf.d;
-        this.a = th;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

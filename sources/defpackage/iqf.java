@@ -1,3 +1,3 @@
 package defpackage;
-public interface iqf extends kqf {
+public abstract class iqf {
 }

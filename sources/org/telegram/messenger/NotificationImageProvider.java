@@ -12,7 +12,7 @@ import java.io.FileNotFoundException;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-public class NotificationImageProvider extends ContentProvider implements as7 {
+public class NotificationImageProvider extends ContentProvider implements nt7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -26,7 +26,7 @@ public class NotificationImageProvider extends ContentProvider implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.Y1) {
+        if (i == rt7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -57,8 +57,8 @@ public class NotificationImageProvider extends ContentProvider implements as7 {
 
     @Override
     public final boolean onCreate() {
-        for (int i = 0; i < ygc.c(); i++) {
-            es7.f(i).a(this, es7.Y1);
+        for (int i = 0; i < nic.c(); i++) {
+            rt7.f(i).a(this, rt7.a2);
         }
         return true;
     }
@@ -100,7 +100,7 @@ public class NotificationImageProvider extends ContentProvider implements as7 {
                         while (!file.exists()) {
                             if (System.currentTimeMillis() - currentTimeMillis >= 3000) {
                                 if (e21.a) {
-                                    ve4.l("Waiting for " + str3 + " to download timed out");
+                                    ef4.l("Waiting for " + str3 + " to download timed out");
                                 }
                                 if (!TextUtils.isEmpty(queryParameter2)) {
                                     File file2 = new File(queryParameter2);
@@ -139,8 +139,8 @@ public class NotificationImageProvider extends ContentProvider implements as7 {
 
     @Override
     public final void shutdown() {
-        for (int i = 0; i < ygc.c(); i++) {
-            es7.f(i).n(this, es7.Y1);
+        for (int i = 0; i < nic.c(); i++) {
+            rt7.f(i).n(this, rt7.a2);
         }
     }
 

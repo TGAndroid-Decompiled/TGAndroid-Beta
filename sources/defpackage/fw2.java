@@ -1,32 +1,41 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
-public final class fw2 extends v0a {
-    public final ContactsActivity L;
+public final class fw2 extends kw2 {
+    public final ContactsActivity P;
 
-    public fw2(ContactsActivity contactsActivity, Context context, bm6 bm6Var, boolean z, boolean z2, boolean z3) {
-        this.L = contactsActivity;
-        this.d = new ArrayList();
-        this.e = new ArrayList();
-        this.I = new ArrayList();
-        this.c = context;
-        this.h = bm6Var;
-        this.r = z;
-        this.s = z2;
-        this.y = 0L;
-        this.w = z3;
-        this.x = true;
-        c1a c1aVar = new c1a(true);
-        this.f = c1aVar;
-        c1aVar.a = new t0a(this);
+    public fw2(ContactsActivity contactsActivity, Context context, int i, boolean z, lm6 lm6Var, int i2) {
+        super(context, i, z, lm6Var, i2);
+        this.P = contactsActivity;
     }
 
     @Override
-    public final void F() {
-        if (!this.E && !this.f.e() && b() == 0) {
-            this.L.c.e(false, true);
+    public final int R() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fw2.R():int");
+    }
+
+    @Override
+    public final void f() {
+        boolean z = false;
+        X(false);
+        ContactsActivity contactsActivity = this.P;
+        td9 td9Var = contactsActivity.d;
+        if (td9Var != null && td9Var.getAdapter() == this) {
+            int b = b();
+            boolean z2 = contactsActivity.G;
+            td9 td9Var2 = contactsActivity.d;
+            if (z2) {
+                if (b != 2) {
+                    z = true;
+                }
+                td9Var2.setFastScrollVisible(z);
+                return;
+            }
+            if (b != 0) {
+                z = true;
+            }
+            td9Var2.setFastScrollVisible(z);
         }
     }
 }

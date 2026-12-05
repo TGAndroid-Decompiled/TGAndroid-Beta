@@ -1,10 +1,7 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-public final class e9b {
-    public Bitmap a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+public final class e9b extends gta {
+    @Override
+    public final boolean k(CharSequence charSequence) {
+        return l(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+    }
 }

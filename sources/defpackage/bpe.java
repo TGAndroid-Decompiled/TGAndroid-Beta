@@ -1,17 +1,10 @@
 package defpackage;
-public final class bpe implements xv7 {
-    public static final bpe a = new Object();
+
+import java.util.logging.Logger;
+public abstract class bpe {
+    public static final int a = 0;
 
     static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(bpe.class.getName());
     }
 }

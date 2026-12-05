@@ -1,29 +1,45 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-public final class ra8 extends peb {
-    public final hib I;
-    public final ob8 J;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class ra8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
+    public final byte a;
+    public final PeerConnection b;
+    public final MediaStream c;
 
-    public ra8(ob8 ob8Var, Context context, ta8 ta8Var, x73 x73Var, hib hibVar) {
-        super(context, ta8Var, x73Var);
-        this.J = ob8Var;
-        this.I = hibVar;
+    public ra8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = mediaStream;
     }
 
     @Override
-    public final void b(boolean z) {
-        jb8 jb8Var = this.J.K1;
-        if (jb8Var != null) {
-            hib hibVar = ((yhb) jb8Var).d;
-            hibVar.i1 = z;
-            hibVar.U();
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        MediaStream mediaStream = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$removeStream$19(mediaStream);
+                return;
+            default:
+                peerConnection.lambda$dispose$47(mediaStream);
+                return;
         }
     }
 
     @Override
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

@@ -1,20 +1,23 @@
 package defpackage;
-public interface ime {
-    void a(Object obj, byte[] bArr, int i, int i2, pp6 pp6Var);
 
-    boolean b(kde kdeVar, kde kdeVar2);
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ime extends c4 {
+    public static final Parcelable.Creator<ime> CREATOR = new obe((byte) 14);
+    public final int a;
+    public final ord b;
 
-    int c(kde kdeVar);
+    public ime(int i, ord ordVar) {
+        this.a = i;
+        this.b = ordVar;
+    }
 
-    boolean d(Object obj);
-
-    int e(kde kdeVar);
-
-    void f(Object obj, gxd gxdVar);
-
-    kde zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.k(parcel, 3, this.b, i);
+        q6f.s(parcel, r);
+    }
 }

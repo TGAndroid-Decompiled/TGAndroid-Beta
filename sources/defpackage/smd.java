@@ -1,3 +1,4 @@
 package defpackage;
-public final class smd extends mad {
+public abstract class smd {
+    public static final gl2 a = new gl2((byte) 20);
 }

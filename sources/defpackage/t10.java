@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.messenger.MediaController;
-public final class t10 implements m7, cc9 {
+public final class t10 implements n7, jd9 {
     public final byte a;
     public final g30 b;
 
@@ -26,7 +26,7 @@ public final class t10 implements m7, cc9 {
     }
 
     @Override
-    public final void k(int i) {
+    public final void h(int i) {
         byte b = this.a;
         g30 g30Var = this.b;
         switch (b) {
@@ -44,25 +44,25 @@ public final class t10 implements m7, cc9 {
             case 1:
                 if (i != 1 && i != 2) {
                     if (i == 4) {
-                        if (mka.N0 == 1) {
-                            mka.D(0);
+                        if (tla.N0 == 1) {
+                            tla.D(0);
                         } else {
-                            mka.D(1);
+                            tla.D(1);
                         }
-                    } else if (mka.N0 == 2) {
-                        mka.D(0);
+                    } else if (tla.N0 == 2) {
+                        tla.D(0);
                     } else {
-                        mka.D(2);
+                        tla.D(2);
                     }
                 } else {
-                    boolean z = mka.J0;
-                    if ((z && i == 1) || (mka.I0 && i == 2)) {
+                    boolean z = tla.J0;
+                    if ((z && i == 1) || (tla.I0 && i == 2)) {
                         MediaController.z().n0(0);
                     } else {
                         MediaController.z().n0(i);
                     }
                     g30Var.p1.f();
-                    if (z != mka.J0) {
+                    if (z != tla.J0) {
                         g30Var.n1.G0();
                         g30Var.H0(false);
                     }

@@ -8,7 +8,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import j$.util.Objects;
 import org.telegram.ui.ProfileActivity;
-public final class ch0 implements um5 {
+public final class ch0 implements bn5 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -20,9 +20,9 @@ public final class ch0 implements um5 {
     }
 
     @Override
-    public final void a(nkb nkbVar, RectF rectF) {
+    public final void a(amb ambVar, RectF rectF) {
         byte b = this.a;
-        nkbVar.b = true;
+        ambVar.b = true;
     }
 
     @Override
@@ -36,12 +36,12 @@ public final class ch0 implements um5 {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                y3a y3aVar = (y3a) obj2;
-                sl0.a(y3aVar, canvas, rectF3, y3aVar, (FrameLayout) obj);
+                g5a g5aVar = (g5a) obj2;
+                sl0.a(g5aVar, canvas, rectF3, g5aVar, (FrameLayout) obj);
                 return;
             case 1:
-                mc9 mc9Var = (mc9) obj2;
-                sl0.a(mc9Var, canvas, rectF3, mc9Var, (FrameLayout) obj);
+                td9 td9Var = (td9) obj2;
+                sl0.a(td9Var, canvas, rectF3, td9Var, (FrameLayout) obj);
                 return;
             case 2:
                 ((zt0) obj2).f.d(canvas, rectF3, (sd) obj);
@@ -50,41 +50,41 @@ public final class ch0 implements um5 {
                 ((y71) obj2).c0.d(canvas, rectF3, (bh0) obj);
                 return;
             case 4:
-                ab3 ab3Var = (ab3) obj2;
+                za3 za3Var = (za3) obj2;
                 b6 b6Var = (b6) obj;
-                int childCount = ab3Var.a.getChildCount();
+                int childCount = za3Var.a.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    View childAt = ab3Var.a.getChildAt(i);
-                    if (childAt instanceof mc9) {
-                        mc9 mc9Var2 = (mc9) childAt;
-                        sl0.a(mc9Var2, canvas, rectF3, mc9Var2, b6Var);
+                    View childAt = za3Var.a.getChildAt(i);
+                    if (childAt instanceof td9) {
+                        td9 td9Var2 = (td9) childAt;
+                        sl0.a(td9Var2, canvas, rectF3, td9Var2, b6Var);
                     }
                 }
                 return;
             case 5:
-                ((pi5) obj2).n.x(canvas, rectF3, (FrameLayout) obj);
+                ((xi5) obj2).n.x(canvas, rectF3, (FrameLayout) obj);
                 return;
             case 6:
-                ((eq6) obj2).S.x(canvas, rectF3, (b66) obj);
+                ((pq6) obj2).S.x(canvas, rectF3, (k66) obj);
                 return;
             case 7:
-                xq7 xq7Var = (xq7) obj2;
-                b66 b66Var = (b66) obj;
-                uq7[] uq7VarArr = xq7Var.b;
-                int length = uq7VarArr.length;
+                lr7 lr7Var = (lr7) obj2;
+                k66 k66Var = (k66) obj;
+                hr7[] hr7VarArr = lr7Var.b;
+                int length = hr7VarArr.length;
                 int i2 = 0;
                 while (i2 < length) {
-                    uq7 uq7Var = uq7VarArr[i2];
-                    tq7 tq7Var = uq7Var.g;
-                    if (tq7Var != null && tq7Var.H && tq7Var.getVisibility() == 0 && tq7Var.getAlpha() > 0.0f) {
-                        float alpha = tq7Var.getAlpha();
-                        if (uq7Var != uq7VarArr[2]) {
-                            if (xq7Var.x.getVisibility() == 0 && xq7Var.x.getAlpha() > 0.0f) {
-                                alpha *= xq7Var.x.getAlpha();
+                    hr7 hr7Var = hr7VarArr[i2];
+                    gr7 gr7Var = hr7Var.g;
+                    if (gr7Var != null && gr7Var.H && gr7Var.getVisibility() == 0 && gr7Var.getAlpha() > 0.0f) {
+                        float alpha = gr7Var.getAlpha();
+                        if (hr7Var != hr7VarArr[2]) {
+                            if (lr7Var.x.getVisibility() == 0 && lr7Var.x.getAlpha() > 0.0f) {
+                                alpha *= lr7Var.x.getAlpha();
                             }
                         }
                         rectF2 = rectF3;
-                        sl0.b(tq7Var, canvas, rectF2, tq7Var, b66Var, (int) (Math.min(1.0f, alpha) * 255.0f));
+                        sl0.b(gr7Var, canvas, rectF2, gr7Var, k66Var, (int) (Math.min(1.0f, alpha) * 255.0f));
                         i2++;
                         rectF3 = rectF2;
                     }
@@ -95,27 +95,27 @@ public final class ch0 implements um5 {
                 return;
             case 8:
                 ProfileActivity profileActivity = (ProfileActivity) obj2;
-                nnc nncVar = (nnc) obj;
+                cpc cpcVar = (cpc) obj;
                 RectF rectF4 = ProfileActivity.a7;
                 Paint paint = profileActivity.U6;
                 ViewGroup viewGroup = (ViewGroup) profileActivity.fragmentView;
-                qw8 qw8Var = profileActivity.O;
-                if (qw8Var != null && qw8Var.getParent() == profileActivity.a) {
+                wx8 wx8Var = profileActivity.O;
+                if (wx8Var != null && wx8Var.getParent() == profileActivity.a) {
                     f = profileActivity.W5;
                 } else {
                     f = 0.0f;
                 }
                 int i3 = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
                 if (i3 < 0) {
-                    tx8 tx8Var = profileActivity.d1;
+                    az8 az8Var = profileActivity.d1;
                     RectF rectF5 = ProfileActivity.a7;
-                    if (zoc.c(tx8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
+                    if (pqc.c(az8Var, viewGroup, rectF5) && RectF.intersects(rectF5, rectF3)) {
                         sl0.a(new ks0(profileActivity, (byte) 8), canvas, rectF3, profileActivity.d1, viewGroup);
                     }
-                    iv8 iv8Var = profileActivity.a;
-                    Objects.requireNonNull(iv8Var);
-                    sl0.a(new ks0(iv8Var, (byte) 9), canvas, rectF3, profileActivity.a, viewGroup);
-                    nncVar.e(canvas, rectF3);
+                    pw8 pw8Var = profileActivity.a;
+                    Objects.requireNonNull(pw8Var);
+                    sl0.a(new ks0(pw8Var, (byte) 9), canvas, rectF3, profileActivity.a, viewGroup);
+                    cpcVar.e(canvas, rectF3);
                 }
                 if (f > 0.0f) {
                     if (i3 < 0) {
@@ -123,7 +123,7 @@ public final class ch0 implements um5 {
                     } else {
                         f2 = Float.MAX_VALUE;
                     }
-                    paint.setColor(wtb.v0(wtb.a7, profileActivity.A0));
+                    paint.setColor(lvb.v0(lvb.a7, profileActivity.A0));
                     paint.setAlpha((int) (f * 255.0f));
                     canvas.drawRect(rectF3.left, rectF3.top, rectF3.right, Math.min(rectF3.bottom, f2), paint);
                 }
@@ -133,10 +133,10 @@ public final class ch0 implements um5 {
                 ProfileActivity.F1(profileActivity.n0, canvas, rectF3, viewGroup);
                 return;
             case 9:
-                ((f5b) obj2).V.d(canvas, rectF3, (c4b) obj);
+                ((t6b) obj2).V.d(canvas, rectF3, (o5b) obj);
                 return;
             default:
-                ((pnb) obj2).V.d(canvas, rectF3, (c4b) obj);
+                ((cpb) obj2).V.d(canvas, rectF3, (o5b) obj);
                 return;
         }
     }

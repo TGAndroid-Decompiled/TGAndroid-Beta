@@ -1,35 +1,65 @@
 package defpackage;
-public abstract class tp5 {
-    public static final te9 a;
 
-    static {
-        is5 is5Var = ks5.b;
-        Object[] objArr = new Object[192];
-        objArr[0] = "Blues";
-        objArr[1] = "Classic Rock";
-        objArr[2] = "Country";
-        objArr[3] = "Dance";
-        objArr[4] = "Disco";
-        objArr[5] = "Funk";
-        objArr[6] = "Grunge";
-        objArr[7] = "Hip-Hop";
-        objArr[8] = "Jazz";
-        objArr[9] = "Metal";
-        objArr[10] = "New Age";
-        objArr[11] = "Oldies";
-        System.arraycopy(new String[]{"Other", "Pop", "R&B", "Rap", "Reggae", "Rock", "Techno", "Industrial", "Alternative", "Ska", "Death Metal", "Pranks", "Soundtrack", "Euro-Techno", "Ambient", "Trip-Hop", "Vocal", "Jazz+Funk", "Fusion", "Trance", "Classical", "Instrumental", "Acid", "House", "Game", "Sound Clip", "Gospel", "Noise", "AlternRock", "Bass", "Soul", "Punk", "Space", "Meditative", "Instrumental Pop", "Instrumental Rock", "Ethnic", "Gothic", "Darkwave", "Techno-Industrial", "Electronic", "Pop-Folk", "Eurodance", "Dream", "Southern Rock", "Comedy", "Cult", "Gangsta", "Top 40", "Christian Rap", "Pop/Funk", "Jungle", "Native American", "Cabaret", "New Wave", "Psychadelic", "Rave", "Showtunes", "Trailer", "Lo-Fi", "Tribal", "Acid Punk", "Acid Jazz", "Polka", "Retro", "Musical", "Rock & Roll", "Hard Rock", "Folk", "Folk-Rock", "National Folk", "Swing", "Fast Fusion", "Bebob", "Latin", "Revival", "Celtic", "Bluegrass", "Avantgarde", "Gothic Rock", "Progressive Rock", "Psychedelic Rock", "Symphonic Rock", "Slow Rock", "Big Band", "Chorus", "Easy Listening", "Acoustic", "Humour", "Speech", "Chanson", "Opera", "Chamber Music", "Sonata", "Symphony", "Booty Bass", "Primus", "Porn Groove", "Satire", "Slow Jam", "Club", "Tango", "Samba", "Folklore", "Ballad", "Power Ballad", "Rhythmic Soul", "Freestyle", "Duet", "Punk Rock", "Drum Solo", "A capella", "Euro-House", "Dance Hall", "Goa", "Drum & Bass", "Club-House", "Hardcore", "Terror", "Indie", "BritPop", "Afro-Punk", "Polsk Punk", "Beat", "Christian Gangsta Rap", "Heavy Metal", "Black Metal", "Crossover", "Contemporary Christian", "Christian Rock", "Merengue", "Salsa", "Thrash Metal", "Anime", "Jpop", "Synthpop", "Abstract", "Art Rock", "Baroque", "Bhangra", "Big beat", "Breakbeat", "Chillout", "Downtempo", "Dub", "EBM", "Eclectic", "Electro", "Electroclash", "Emo", "Experimental", "Garage", "Global", "IDM", "Illbient", "Industro-Goth", "Jam Band", "Krautrock", "Leftfield", "Lounge", "Math Rock", "New Romantic", "Nu-Breakz", "Post-Punk", "Post-Rock", "Psytrance", "Shoegaze", "Space Rock", "Trop Rock", "World Music", "Neoclassical", "Audiobook", "Audio theatre", "Neue Deutsche Welle", "Podcast", "Indie-Rock", "G-Funk", "Dubstep", "Garage Rock", "Psybient"}, 0, objArr, 12, 180);
-        l1f.a(192, objArr);
-        a = ks5.o(192, objArr);
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class tp5 extends l7f {
+    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
+    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
+    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
 
-    public static String a(int i) {
-        if (i >= 0) {
-            te9 te9Var = a;
-            if (i < te9Var.d) {
-                return (String) te9Var.get(i);
+    @Override
+    public final lk7 b(nk7 nk7Var, ByteBuffer byteBuffer) {
+        String str;
+        CharsetDecoder charsetDecoder = this.b;
+        CharsetDecoder charsetDecoder2 = this.a;
+        String str2 = null;
+        try {
+            str = charsetDecoder2.decode(byteBuffer).toString();
+        } catch (CharacterCodingException unused) {
+            try {
+                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = charBuffer;
+            } catch (CharacterCodingException unused2) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                str = null;
+            } catch (Throwable th) {
+                charsetDecoder.reset();
+                byteBuffer.rewind();
+                throw th;
             }
-            return null;
+        } finally {
+            charsetDecoder2.reset();
+            byteBuffer.rewind();
         }
-        return null;
+        byte[] bArr = new byte[byteBuffer.limit()];
+        byteBuffer.get(bArr);
+        if (str == null) {
+            return new lk7(new vp5(bArr, null, null));
+        }
+        Matcher matcher = c.matcher(str);
+        String str3 = null;
+        for (int i = 0; matcher.find(i); i = matcher.end()) {
+            String group = matcher.group(1);
+            String group2 = matcher.group(2);
+            if (group != null) {
+                String c2 = wzd.c(group);
+                c2.getClass();
+                if (!c2.equals("streamurl")) {
+                    if (c2.equals("streamtitle")) {
+                        str2 = group2;
+                    }
+                } else {
+                    str3 = group2;
+                }
+            }
+        }
+        return new lk7(new vp5(bArr, str2, str3));
     }
 }

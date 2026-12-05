@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 public class c71 extends e {
     public a71 a;
-    public mc9 b;
+    public td9 b;
     public final ArrayList c;
     public ArrayList d;
     public int e;
@@ -62,21 +62,21 @@ public class c71 extends e {
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new ee0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 13));
-        this.simpleActionBar.setTitle(qf6.M0(2131747626, null));
-        mc9 mc9Var = new mc9(context, null);
-        this.b = mc9Var;
-        mc9Var.y1();
+        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 13));
+        this.simpleActionBar.setTitle(ag6.M0(2131747586, null));
+        td9 td9Var = new td9(context, null);
+        this.b = td9Var;
+        td9Var.x1();
         this.b.setSectionsDrawBackground(true);
-        zd3 zd3Var = new zd3();
-        zd3Var.C = false;
-        zd3Var.m = false;
-        this.b.setItemAnimator(zd3Var);
-        this.b.setLayoutManager(new w86());
-        mc9 mc9Var2 = this.b;
+        yd3 yd3Var = new yd3();
+        yd3Var.C = false;
+        yd3Var.m = false;
+        this.b.setItemAnimator(yd3Var);
+        this.b.setLayoutManager(new g96());
+        td9 td9Var2 = this.b;
         a71 a71Var = new a71(this);
         this.a = a71Var;
-        mc9Var2.setAdapter(a71Var);
+        td9Var2.setAdapter(a71Var);
         this.b.setOnItemClickListener(new bh0(this, (byte) 20));
         frameLayout.addView(this.b);
         Z();
@@ -84,7 +84,7 @@ public class c71 extends e {
     }
 
     @Override
-    public final mc9 getListViewForSimpleGlass() {
+    public final td9 getListViewForSimpleGlass() {
         return this.b;
     }
 

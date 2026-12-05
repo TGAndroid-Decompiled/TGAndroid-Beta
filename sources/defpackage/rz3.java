@@ -5,7 +5,7 @@ import android.text.Selection;
 import android.text.Spannable;
 import android.widget.TextView;
 import java.lang.ref.WeakReference;
-public final class rz3 extends hz3 {
+public final class rz3 extends iz3 {
     public final WeakReference a;
     public final WeakReference b;
 
@@ -25,7 +25,7 @@ public final class rz3 extends hz3 {
                 if (inputFilter2 == inputFilter) {
                     if (textView.isAttachedToWindow()) {
                         CharSequence text = textView.getText();
-                        kz3 a = kz3.a();
+                        lz3 a = lz3.a();
                         if (text == null) {
                             length = 0;
                         } else {

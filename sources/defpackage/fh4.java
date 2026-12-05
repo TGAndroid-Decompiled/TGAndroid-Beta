@@ -1,53 +1,56 @@
 package defpackage;
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class fh4 implements Comparator {
-    public final byte a;
-    public final LongSparseIntArray b;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
+public abstract class fh4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public gta b;
+    public gta c;
+    public ImageView d;
+    public eh4 e;
+    public xb f;
+    public xb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public n8 y;
 
-    public fh4(LongSparseIntArray longSparseIntArray, byte b) {
-        this.a = b;
-        this.b = longSparseIntArray;
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        FrameLayout frameLayout3 = frameLayout;
+        while (frameLayout3 != frameLayout2) {
+            float y = frameLayout3.getY() + f;
+            f2 += frameLayout3.getX();
+            if (frameLayout3 instanceof ScrollView) {
+                y -= frameLayout3.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout3.getParent() instanceof View)) {
+                break;
+            }
+            ?? r3 = (View) frameLayout3.getParent();
+            boolean z = r3 instanceof ViewGroup;
+            frameLayout3 = r3;
+            if (!z) {
+                return;
+            }
+        }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
-        switch (b) {
-            case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i > i2) {
-                    return 1;
-                }
-                if (i >= i2) {
-                    return 0;
-                }
-                return -1;
-            case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 > i4) {
-                    return 1;
-                }
-                if (i3 >= i4) {
-                    return 0;
-                }
-                return -1;
-            default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 < i6) {
-                    return 1;
-                }
-                if (i5 <= i6) {
-                    return 0;
-                }
-                return -1;
-        }
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(127.0f), 1073741824));
     }
 }

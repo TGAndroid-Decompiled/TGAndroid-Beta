@@ -1,46 +1,81 @@
 package defpackage;
-public final class uad extends vad {
-    public final transient int r;
-    public final transient int s;
-    public final vad w;
 
-    public uad(vad vadVar, int i, int i2) {
-        super((byte) 0);
-        this.w = vadVar;
-        this.r = i;
-        this.s = i2;
+import android.view.View;
+import android.view.Window;
+public class uad extends rbf {
+    public final Window a;
+    public final vp8 b;
+
+    public uad(Window window, vp8 vp8Var) {
+        this.a = window;
+        this.b = vp8Var;
     }
 
     @Override
-    public final Object get(int i) {
-        gaf.a(i, this.s);
-        return this.w.get(i + this.r);
+    public final void a() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i == 8) {
+                            ((mc9) this.b.b).l();
+                        }
+                    } else {
+                        f(2);
+                    }
+                } else {
+                    f(4);
+                }
+            }
+        }
     }
 
     @Override
-    public final int i() {
-        return this.w.j() + this.r + this.s;
+    public final void c(boolean z) {
+        if (z) {
+            Window window = this.a;
+            window.clearFlags(67108864);
+            window.addFlags(Integer.MIN_VALUE);
+            f(8192);
+            return;
+        }
+        g(8192);
     }
 
     @Override
-    public final int j() {
-        return this.w.j() + this.r;
+    public final void d() {
+        this.a.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(4096);
     }
 
     @Override
-    public final Object[] k() {
-        return this.w.k();
+    public final void e() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i != 1) {
+                    if (i != 2) {
+                        if (i == 8) {
+                            ((mc9) this.b.b).p();
+                        }
+                    } else {
+                        g(2);
+                    }
+                } else {
+                    g(4);
+                    this.a.clearFlags(1024);
+                }
+            }
+        }
     }
 
-    @Override
-    public final int size() {
-        return this.s;
+    public final void f(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    @Override
-    public final vad subList(int i, int i2) {
-        gaf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void g(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

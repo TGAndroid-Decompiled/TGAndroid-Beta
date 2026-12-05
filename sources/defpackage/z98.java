@@ -1,33 +1,31 @@
 package defpackage;
+
+import java.io.IOException;
 public final class z98 implements Runnable {
     public final byte a;
-    public final Runnable b;
-    public final long c;
+    public final boolean b;
+    public final Object c;
 
-    public z98(Runnable runnable, long j, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = j;
+    public z98(ct8 ct8Var, IOException iOException, boolean z) {
+        this.a = (byte) 17;
+        this.c = ct8Var;
+        this.b = z;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
-            case 0:
-                Runnable runnable = this.b;
-                pl.r(runnable);
-                pl.f3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-            case 1:
-                Runnable runnable2 = this.b;
-                pl.r(runnable2);
-                pl.f3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-            default:
-                Runnable runnable3 = this.b;
-                pl.r(runnable3);
-                pl.f3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.z98.run():void");
+    }
+
+    public z98(ba8 ba8Var, int i) {
+        this.a = (byte) 0;
+        this.c = ba8Var;
+        this.b = i;
+    }
+
+    public z98(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 }

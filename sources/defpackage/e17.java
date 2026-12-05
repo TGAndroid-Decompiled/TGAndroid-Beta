@@ -1,58 +1,20 @@
 package defpackage;
+public interface e17 {
+    void a(int i, bga bgaVar);
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
-public class e17 {
-    public final MediaSession a;
-    public final d17 b;
-    public final n17 c;
-    public final Bundle e;
-    public yk8 g;
-    public ArrayList h;
-    public nx6 i;
-    public byte j;
-    public int k;
-    public b17 l;
-    public p27 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+    void b(int i);
 
-    public e17(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        d17 d17Var = new d17(this);
-        this.b = d17Var;
-        this.c = new n17(a.getSessionToken(), d17Var);
-        this.e = bundle;
-        a.setFlags(3);
-    }
+    void c(int i, int i2, int i3);
 
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
+    void d(int i, b76 b76Var);
 
-    public final b17 b() {
-        b17 b17Var;
-        synchronized (this.d) {
-            b17Var = this.l;
-        }
-        return b17Var;
-    }
+    void e();
 
-    public p27 c() {
-        p27 p27Var;
-        synchronized (this.d) {
-            p27Var = this.m;
-        }
-        return p27Var;
-    }
+    void f(int i, mm8 mm8Var);
 
-    public void d(p27 p27Var) {
-        synchronized (this.d) {
-            this.m = p27Var;
-        }
-    }
+    void g(int i, aha ahaVar);
+
+    void h(int i, xm8 xm8Var, mm8 mm8Var, boolean z, boolean z2);
+
+    void i(int i, xga xgaVar, boolean z, boolean z2, int i2);
 }

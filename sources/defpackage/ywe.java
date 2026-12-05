@@ -1,19 +1,21 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Arrays;
+import android.os.Parcel;
+import android.os.Parcelable;
 public abstract class ywe {
-    public static final Object a(tn7 tn7Var, fp8 fp8Var, Serializable serializable) {
-        tn7Var.getClass();
-        fp8Var.getClass();
-        Object obj = tn7Var.a.get(fp8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        if (obj == null) {
-            return serializable;
+        return null;
+    }
+
+    public static void b(Parcel parcel, Parcelable parcelable, int i) {
+        if (parcelable != null) {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, i);
+            return;
         }
-        return obj;
+        parcel.writeInt(0);
     }
 }

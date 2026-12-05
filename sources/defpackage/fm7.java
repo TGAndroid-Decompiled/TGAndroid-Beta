@@ -1,81 +1,47 @@
 package defpackage;
 public final class fm7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+    public final byte a;
+    public final byte b;
+    public final float c;
 
-    public final boolean a(int i) {
+    public fm7(float f, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f;
+    }
+
+    public static fm7 a(int i) {
         int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+        int i3 = (i >> 13) & 7;
+        if (i3 == 0) {
+            return null;
+        }
+        int i4 = (i >> 10) & 7;
+        int i5 = i & 511;
+        if ((i & 512) != 0) {
+            i2 = -1;
+        } else {
+            i2 = 1;
+        }
+        return new fm7((i5 * i2) / 10.0f, i3, i4);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof fm7) {
+            fm7 fm7Var = (fm7) obj;
+            if (this.a == fm7Var.a && this.b == fm7Var.b && Float.compare(this.c, fm7Var.c) == 0) {
+                return true;
+            }
             return false;
         }
-        this.a = i2;
-        this.b = hmd.a[3 - i3];
-        int i8 = hmd.b[i5];
-        this.d = i8;
-        byte b = 2;
-        if (i2 == 2) {
-            i8 /= 2;
-            this.d = i8;
-        } else if (i2 == 0) {
-            i8 /= 4;
-            this.d = i8;
-        }
-        int i9 = (i >>> 9) & 1;
-        int i10 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 == 3) {
-                    i10 = 384;
-                } else {
-                    zf8.d();
-                    return false;
-                }
-            }
-        } else if (i2 != 3) {
-            i10 = 576;
-        }
-        this.g = i10;
-        if (i3 == 3) {
-            if (i2 == 3) {
-                i7 = hmd.c[i4 - 1];
-            } else {
-                i7 = hmd.d[i4 - 1];
-            }
-            this.f = i7;
-            this.c = x07.y(i7, 12, i8, i9) << 2;
-        } else {
-            int i11 = 144;
-            if (i2 == 3) {
-                if (i3 == 2) {
-                    i6 = hmd.e[i4 - 1];
-                } else {
-                    i6 = hmd.f[i4 - 1];
-                }
-                this.f = i6;
-                this.c = x07.y(i6, 144, i8, i9);
-            } else {
-                int i12 = hmd.g[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i11 = 72;
-                }
-                this.c = x07.y(i11, i12, i8, i9);
-            }
-        }
-        if (((i >> 6) & 3) == 3) {
-            b = 1;
-        }
-        this.e = b;
-        return true;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
+    }
+
+    public final String toString() {
+        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
     }
 }

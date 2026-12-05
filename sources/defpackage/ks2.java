@@ -1,4 +1,4 @@
 package defpackage;
 public interface ks2 {
-    Object X(sn2 sn2Var);
+    Object X(rn2 rn2Var);
 }

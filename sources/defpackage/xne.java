@@ -1,17 +1,20 @@
 package defpackage;
-public final class xne implements xv7 {
-    public static final xne a = new Object();
+public interface xne {
+    void a(Object obj, byte[] bArr, int i, int i2, zp6 zp6Var);
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
-    }
+    boolean b(afe afeVar, afe afeVar2);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    int c(afe afeVar);
+
+    boolean d(Object obj);
+
+    int e(afe afeVar);
+
+    void f(Object obj, wyd wydVar);
+
+    afe zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

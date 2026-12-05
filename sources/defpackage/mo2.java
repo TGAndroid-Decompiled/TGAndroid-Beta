@@ -88,7 +88,7 @@ public abstract class mo2 {
     }
 
     public static void c(int i, int i2, int i3, float[] fArr) {
-        float z;
+        float y;
         float abs;
         float min;
         float min2;
@@ -101,19 +101,19 @@ public abstract class mo2 {
         float f5 = (max + min3) / 2.0f;
         float f6 = 0.0f;
         if (max == min3) {
-            z = 0.0f;
+            y = 0.0f;
             abs = 0.0f;
         } else {
             if (max == f) {
-                z = ((f2 - f3) / f4) % 6.0f;
+                y = ((f2 - f3) / f4) % 6.0f;
             } else if (max == f2) {
-                z = dq1.z(f3, f, f4, 2.0f);
+                y = cq1.y(f3, f, f4, 2.0f);
             } else {
-                z = dq1.z(f, f2, f4, 4.0f);
+                y = cq1.y(f, f2, f4, 4.0f);
             }
             abs = f4 / (1.0f - Math.abs((2.0f * f5) - 1.0f));
         }
-        float f7 = (z * 60.0f) % 360.0f;
+        float f7 = (y * 60.0f) % 360.0f;
         if (f7 < 0.0f) {
             f7 += 360.0f;
         }
@@ -164,7 +164,7 @@ public abstract class mo2 {
             dArr[2] = (d4 + (pow2 * 0.1192d) + (pow * 0.0193d)) * 100.0d;
             return;
         }
-        pf6.i("outXyz must have a length of 3.");
+        zf6.i("outXyz must have a length of 3.");
     }
 
     public static int e(double d, double d2, double d3) {
@@ -206,7 +206,7 @@ public abstract class mo2 {
             double h2 = h(i2) + 0.05d;
             return Math.max(h, h2) / Math.min(h, h2);
         }
-        l32.b(Integer.toHexString(i2), "background can not be translucent: #");
+        k32.b(Integer.toHexString(i2), "background can not be translucent: #");
         return 0.0d;
     }
 
@@ -239,7 +239,7 @@ public abstract class mo2 {
             }
             return i3;
         }
-        l32.b(Integer.toHexString(i2), "background can not be translucent: #");
+        k32.b(Integer.toHexString(i2), "background can not be translucent: #");
         return 0;
     }
 
@@ -257,7 +257,7 @@ public abstract class mo2 {
             dArr[2] = (n2 - n3) * 200.0d;
             return;
         }
-        pf6.i("outLab must have a length of 3.");
+        zf6.i("outLab must have a length of 3.");
     }
 
     public static int k(int i, int i2) {
@@ -271,7 +271,7 @@ public abstract class mo2 {
         if (i5 == 0) {
             return 0;
         }
-        return dq1.i(255, i2, i3 * i4, (i * 255) * i2) / (i5 * 255);
+        return cq1.i(255, i2, i3 * i4, (i * 255) * i2) / (i5 * 255);
     }
 
     public static int m(int i) {
@@ -292,7 +292,7 @@ public abstract class mo2 {
         if (i2 >= 0 && i2 <= 255) {
             return (i & 16777215) | (i2 << 24);
         }
-        pf6.i("alpha must be between 0 and 255.");
+        zf6.i("alpha must be between 0 and 255.");
         return 0;
     }
 }

@@ -1,253 +1,137 @@
 package defpackage;
 
 import android.content.Context;
-import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public class ooa extends ub9 {
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class ooa extends sd9 {
     public final Context c;
-    public boolean d;
-    public os2 e;
-    public final uoa f;
+    public final ArrayList d = new ArrayList();
+    public int e;
+    public final bqa f;
 
-    public ooa(uoa uoaVar, Context context) {
-        this.f = uoaVar;
+    public ooa(bqa bqaVar, Context context) {
+        this.f = bqaVar;
         this.c = context;
+        E(false);
     }
 
     @Override
-    public boolean D(pd9 pd9Var) {
-        return false;
+    public final boolean D(ue9 ue9Var) {
+        return true;
     }
 
-    @Override
-    public final boolean E(mc9 mc9Var) {
-        int i;
-        uoa uoaVar = this.f;
-        if (!uoaVar.u0()) {
-            if (this != uoaVar.K && uoaVar.C1(this) == -1) {
-                i = uoaVar.t1;
-            } else {
-                i = uoaVar.p1[0];
-            }
-            int ceil = (int) Math.ceil(e() / i);
-            if (mc9Var.getChildCount() != 0 && mc9Var.getChildAt(0).getMeasuredHeight() * ceil > mc9Var.getMeasuredHeight()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public String F(int i) {
-        ArrayList arrayList = this.f.w1[0].e;
-        if (!arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (i <= ((tna) arrayList.get(i2)).b) {
-                    return ((tna) arrayList.get(i2)).a;
-                }
-            }
-            return ((tna) a10.g(1, arrayList)).a;
-        }
-        return "";
-    }
-
-    @Override
-    public final void G(mc9 mc9Var, float f, int[] iArr) {
-        int i;
-        int measuredHeight = mc9Var.getChildAt(0).getMeasuredHeight();
-        uoa uoaVar = this.f;
-        if (uoaVar.D1(this) == -1 && this != uoaVar.L) {
-            int C1 = uoaVar.C1(this);
-            int[] iArr2 = uoaVar.p1;
-            if (C1 != -1) {
-                i = iArr2[1];
-            } else {
-                i = iArr2[0];
-            }
-        } else {
-            i = uoaVar.t1;
-        }
-        int ceil = (int) (Math.ceil(e() / i) * measuredHeight);
-        int measuredHeight2 = mc9Var.getMeasuredHeight() - mc9Var.getPaddingTop();
-        if (measuredHeight == 0) {
-            iArr[1] = 0;
-            iArr[0] = 0;
-            return;
-        }
-        float f2 = f * (ceil - measuredHeight2);
-        iArr[0] = ((int) (f2 / measuredHeight)) * i;
-        iArr[1] = ((int) f2) % measuredHeight;
-    }
-
-    @Override
-    public final float H(mc9 mc9Var) {
-        int i;
-        uoa uoaVar = this.f;
-        if (this != uoaVar.L && uoaVar.D1(this) == -1) {
-            int C1 = uoaVar.C1(this);
-            int[] iArr = uoaVar.p1;
-            if (C1 != -1) {
-                i = iArr[1];
-            } else {
-                i = iArr[0];
-            }
-        } else {
-            i = uoaVar.t1;
-        }
-        int ceil = (int) Math.ceil(e() / i);
-        if (mc9Var.getChildCount() != 0) {
-            int measuredHeight = mc9Var.getChildAt(0).getMeasuredHeight();
-            View childAt = mc9Var.getChildAt(0);
-            int S = RecyclerView.S(childAt);
-            if (S < 0) {
-                return 0.0f;
-            }
-            return (((S / i) * measuredHeight) - (childAt.getTop() - mc9Var.getPaddingTop())) / ((ceil * measuredHeight) - (mc9Var.getMeasuredHeight() - mc9Var.getPaddingTop()));
-        }
-        return 0.0f;
-    }
-
-    @Override
-    public void I() {
-        this.f.r1(0, true);
-    }
-
-    @Override
-    public final void J(mc9 mc9Var) {
-        if (this.d) {
-            this.d = false;
-            int i = 0;
-            for (int i2 = 0; i2 < mc9Var.getChildCount(); i2++) {
-                View childAt = mc9Var.getChildAt(i2);
-                if (childAt instanceof yoa) {
-                    i = ((yoa) childAt).getMessageId();
-                }
-                if (i != 0) {
-                    break;
-                }
-            }
-            if (i == 0) {
-                this.f.N(0, mc9Var, true);
-            }
-        }
-    }
-
-    @Override
-    public final void K() {
-        this.d = true;
-        pna R = this.f.R(0);
-        if (R != null) {
-            uoa.q1(R, null, false);
-        }
-    }
-
-    public int L(int i) {
-        return this.f.w1[0].m + i;
-    }
-
-    @Override
-    public int b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ooa.b():int");
-    }
-
-    @Override
-    public int d(int i) {
-        joa[] joaVarArr = this.f.w1;
-        if (!this.d && joaVarArr[0].c().size() == 0) {
-            joa joaVar = joaVarArr[0];
-            if (!joaVar.g && joaVar.l) {
-                return 2;
-            }
-        }
-        joaVarArr[0].getClass();
-        joaVarArr[0].c().size();
-        joaVarArr[0].getClass();
-        return 0;
-    }
-
-    @Override
-    public int e() {
-        return this.f.w1[0].e();
-    }
-
-    @Override
-    public void t(pd9 pd9Var, int i) {
-        int i2;
-        boolean z;
-        char c;
-        uoa uoaVar = this.f;
-        int[] iArr = uoaVar.p1;
-        joa[] joaVarArr = uoaVar.w1;
-        if (pd9Var.f == 0) {
-            ArrayList c2 = joaVarArr[0].c();
-            int d = i - joaVarArr[0].d();
-            View view = pd9Var.a;
-            if (view instanceof yoa) {
-                yoa yoaVar = (yoa) view;
-                int messageId = yoaVar.getMessageId();
-                boolean z2 = true;
-                if (this == uoaVar.K) {
-                    i2 = iArr[0];
-                } else if (uoaVar.C1(this) != -1) {
-                    i2 = iArr[1];
-                } else {
-                    i2 = uoaVar.t1;
-                }
-                if (d >= 0 && d < c2.size()) {
-                    u87 u87Var = (u87) c2.get(d);
-                    if (u87Var.f1() == messageId) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    if (uoaVar.F1) {
-                        SparseArray[] sparseArrayArr = uoaVar.c1;
-                        if (u87.B0(u87Var.k) == uoaVar.m1) {
-                            c = 0;
-                        } else {
-                            c = 1;
-                        }
-                        if (sparseArrayArr[c].indexOfKey(u87Var.f1()) < 0) {
-                            z2 = false;
-                        }
-                        yoaVar.i(z2, z);
-                    } else {
-                        yoaVar.i(false, z);
-                    }
-                    yoaVar.k(i2, u87Var, false);
+    public final void E(boolean z) {
+        bqa bqaVar = this.f;
+        long j = bqaVar.m1;
+        e eVar = bqaVar.y1;
+        if (eVar != null) {
+            if (uh3.y(j)) {
+                TLRPC.Chat M0 = kh7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                if (M0 == null || !ne2.V(M0)) {
                     return;
                 }
-                yoaVar.k(i2, null, false);
-                yoaVar.i(false, false);
+            } else if (kh7.s1(eVar.getCurrentAccount()).X1(Long.valueOf(j)) == null) {
+                return;
+            }
+            mg7 L0 = kh7.s1(eVar.getCurrentAccount()).L0(j);
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            int i = 0;
+            if (L0 != null) {
+                ArrayList arrayList2 = L0.b;
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    TLObject tLObject = (TLObject) arrayList2.get(i2);
+                    if ((tLObject instanceof TLRPC.Chat) && ne2.r0((TLRPC.Chat) tLObject)) {
+                        arrayList.add(tLObject);
+                    } else {
+                        arrayList.add(tLObject);
+                    }
+                }
+            }
+            if (!arrayList.isEmpty() && !nic.h(eVar.getCurrentAccount()).p()) {
+                i = L0.c;
+            }
+            this.e = i;
+            if (z) {
+                f();
             }
         }
     }
 
     @Override
-    public pd9 x(ViewGroup viewGroup, int i) {
-        uoa uoaVar = this.f;
-        stb stbVar = uoaVar.I1;
-        Context context = this.c;
-        if (i != 0 && i != 19) {
-            ki H = uoa.H(0, uoaVar.m1, stbVar, context);
-            H.setLayoutParams(new bd9(-1, -1));
-            return new pd9(H);
+    public final int b() {
+        return this.d.size();
+    }
+
+    @Override
+    public final int d(int i) {
+        if (this.e > 0 && i == this.d.size() - 1) {
+            return 18;
         }
-        if (this.e == null) {
-            this.e = new os2(viewGroup.getContext(), stbVar);
+        return 17;
+    }
+
+    @Override
+    public final void t(ue9 ue9Var, int i) {
+        t19 t19Var;
+        int i2 = ue9Var.f;
+        View view = ue9Var.a;
+        if (i2 == 17) {
+            if (view instanceof t19) {
+                t19Var = (t19) view;
+            } else {
+                return;
+            }
+        } else if (i2 == 18) {
+            if (view instanceof zoa) {
+                t19Var = ((zoa) view).b;
+            } else {
+                return;
+            }
+        } else {
+            t19Var = null;
         }
-        yoa yoaVar = new yoa(context, this.e, uoaVar.y1.getCurrentAccount());
-        if (i == 19) {
-            yoaVar.x0 = true;
+        t19 t19Var2 = t19Var;
+        if (t19Var2 != null) {
+            ArrayList arrayList = this.d;
+            t19Var2.x(arrayList.get(i), null, null, null, false, false);
+            boolean z = true;
+            if (i == arrayList.size() - 1) {
+                z = false;
+            }
+            t19Var2.N = z;
         }
-        yoaVar.setGradientView(uoaVar.E);
-        if (uoaVar.C1(this) != -1) {
-            yoaVar.e0 = true;
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        View t19Var;
+        int currentAccount;
+        boolean z;
+        bqa bqaVar = this.f;
+        if (i == 18) {
+            e eVar = bqaVar.y1;
+            if (eVar == null) {
+                currentAccount = nic.t0;
+            } else {
+                currentAccount = eVar.getCurrentAccount();
+            }
+            int i2 = currentAccount;
+            if (bqaVar.m1 > 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            boolean z2 = z;
+            t19Var = new zoa(i2, this.c, z2, bqaVar.I1, new yma(this, (byte) 2));
+        } else {
+            t19Var = new t19(this.c, bqaVar.I1);
         }
-        yoaVar.setLayoutParams(new bd9(-1, -2));
-        return new pd9(yoaVar);
+        t19Var.setLayoutParams(new ge9(-1, -2));
+        return new ue9(t19Var);
     }
 }

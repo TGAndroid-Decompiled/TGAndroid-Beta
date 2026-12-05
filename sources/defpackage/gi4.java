@@ -1,40 +1,83 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class gi4 extends ReplacementSpan {
-    public final stb a;
-    public final Paint b;
-    public final int c;
-    public final nqb d;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+public final class gi4 extends pj5 {
+    public final ri4 E;
+    public final TextView r;
+    public final fi4 s;
+    public int w;
+    public final tl x;
+    public boolean y;
 
-    public gi4(String str, int i, stb stbVar) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.a = stbVar;
-        this.c = i;
-        this.d = new nqb(str, 9.33f, pl.o());
-        paint.setStyle(Paint.Style.FILL);
+    public gi4(defpackage.ri4 r12, android.content.Context r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gi4.<init>(ri4, android.content.Context):void");
     }
 
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int v0 = wtb.v0(this.c, this.a);
-        int p1 = wtb.p1(0.15f, v0);
-        Paint paint2 = this.b;
-        paint2.setColor(p1);
-        float f2 = (i5 + i3) / 2.0f;
-        RectF rectF = pl.P;
-        float M = pl.M(14.66f) / 2.0f;
-        rectF.set(f, f2 - M, this.d.j() + f + pl.M(9.33f), M + f2);
-        canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint2);
-        this.d.c(f + pl.M(4.66f), f2, 1.0f, v0, canvas);
+    public final void d(int i, boolean z) {
+        int i2;
+        boolean z2;
+        float f;
+        ri4 ri4Var = this.E;
+        if (ri4Var.getUserConfig().p()) {
+            i2 = 2131750572;
+        } else {
+            i2 = 2131750571;
+        }
+        String M0 = ag6.M0(i2, null);
+        TextView textView = this.r;
+        textView.setText(M0);
+        int i3 = 0;
+        if (i < 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z2) {
+            int[] iArr = lvb.r8;
+            i3 = ri4Var.getThemedColor(iArr[i % iArr.length]);
+        }
+        this.w = i3;
+        fi4 fi4Var = this.s;
+        if (!z2) {
+            fi4Var.setEmojiColor(i3);
+        }
+        if (!z) {
+            this.x.a(this.w, true);
+        }
+        if (z2 != this.y) {
+            this.y = z2;
+            ViewPropertyAnimator animate = textView.animate();
+            float f2 = 0.0f;
+            if (z2) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            ViewPropertyAnimator duration = animate.alpha(f).setDuration(320L);
+            j63 j63Var = j63.h;
+            duration.setInterpolator(j63Var).start();
+            ViewPropertyAnimator animate2 = fi4Var.animate();
+            if (!z2) {
+                f2 = 1.0f;
+            }
+            animate2.alpha(f2).setDuration(320L).setInterpolator(j63Var).start();
+        }
     }
 
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (this.d.j() + pl.M(9.33f));
+    public final void e(CharSequence charSequence, boolean z) {
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        boolean z2 = false;
+        if (charSequence.length() > 12) {
+            charSequence = charSequence.subSequence(0, 12);
+        }
+        fi4 fi4Var = this.s;
+        CharSequence m = ux3.m(charSequence, fi4Var.getPaint().getFontMetricsInt(), false, null, 0);
+        if (z && !ag6.a0) {
+            z2 = true;
+        }
+        fi4Var.c(m, z2, true);
     }
 }

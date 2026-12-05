@@ -1,34 +1,33 @@
 package defpackage;
-public enum vk7 {
-    TERMINATOR(new int[]{0, 0, 0}, 0),
-    NUMERIC(new int[]{10, 12, 14}, 1),
-    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
-    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
-    BYTE(new int[]{8, 16, 16}, 4),
-    ECI(new int[]{0, 0, 0}, 7),
-    KANJI(new int[]{8, 10, 12}, 8),
-    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
-    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
-    HANZI(new int[]{8, 10, 12}, 13);
-    
-    public final int[] a;
-    public final byte b;
+public final class vk7 {
+    public final char a;
+    public final int b;
+    public final vk7 c;
+    public final int d;
 
-    vk7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
-    }
-
-    public final int a(yjc yjcVar) {
-        char c;
-        byte b = yjcVar.a;
-        if (b <= 9) {
-            c = 0;
-        } else if (b <= 26) {
-            c = 1;
+    public vk7(char c, bv3 bv3Var, int i, vk7 vk7Var) {
+        char c2;
+        int length;
+        int i2;
+        if (c == 65535) {
+            c2 = 1000;
         } else {
-            c = 2;
+            c2 = c;
         }
-        return this.a[c];
+        this.a = c2;
+        this.b = i;
+        this.c = vk7Var;
+        if (c2 == 1000) {
+            length = 1;
+        } else {
+            length = String.valueOf(c).getBytes(bv3Var.a[i].charset()).length;
+        }
+        if (vk7Var == null) {
+            i2 = 0;
+        } else {
+            i2 = vk7Var.b;
+        }
+        length = i2 != i ? length + 3 : length;
+        this.d = vk7Var != null ? length + vk7Var.d : length;
     }
 }

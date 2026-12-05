@@ -1,16 +1,17 @@
 package defpackage;
-
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class goe {
-    public static final byte[] a;
+public final class goe implements gx7 {
+    public static final goe a = new Object();
 
     static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

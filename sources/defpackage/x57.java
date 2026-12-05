@@ -1,15 +1,10 @@
 package defpackage;
+public final class x57 {
+    public final String a;
+    public final long b;
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
-public interface x57 {
-    void F0(String str);
-
-    Paint.FontMetricsInt Z();
-
-    void m0(TLRPC.TL_document tL_document, String str, Object obj);
-
-    void y(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
-
-    void z0(int i, int i2, CharSequence charSequence, boolean z);
+    public x57(String str, long j) {
+        this.a = str;
+        this.b = j;
+    }
 }

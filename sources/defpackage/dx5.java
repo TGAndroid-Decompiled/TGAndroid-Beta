@@ -1,135 +1,64 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class dx5 implements Runnable {
-    public final byte a;
-    public final ex5 b;
-    public final String c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class dx5 extends FrameLayout implements evb {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
+    public int d;
+    public int e;
+    public final gx5 f;
 
-    public dx5(ex5 ex5Var, String str, byte b) {
-        this.a = b;
-        this.b = ex5Var;
-        this.c = str;
+    public dx5(gx5 gx5Var, Context context) {
+        super(context);
+        this.f = gx5Var;
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setBackground(lvb.L(46, lvb.w0(null, lvb.R7, false), lvb.w0(null, lvb.Y7, false)));
+        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        imageView.setImageResource(2131231616);
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        addView(imageView, j0f.d(46, 46.0f, 19, 13.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        zt2.s(textView, 1, 16.0f);
+        jwb.X(textView, lvb.G6, null);
+        addView(textView, j0f.d(-1, -2.0f, 51, 72.0f, 9.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTextSize(1, 14.0f);
+        jwb.X(textView2, lvb.y6, null);
+        addView(textView2, j0f.d(-1, -2.0f, 51, 72.0f, 32.0f, 0.0f, 0.0f));
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
-        int i;
-        String str;
-        String K;
-        char c;
-        ?? r2 = 0;
-        switch (this.a) {
-            case 0:
-                ex5 ex5Var = this.b;
-                String str2 = this.c;
-                ex5Var.getClass();
-                pl.e3(new dx5(ex5Var, str2, (byte) 1));
-                return;
-            case 1:
-                ex5 ex5Var2 = this.b;
-                String str3 = this.c;
-                c1a c1aVar = ex5Var2.e;
-                jw3 jw3Var = ex5Var2.n.c2;
-                if (jw3Var != null) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (jw3Var != null) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                c1aVar.g(str3, true, z, true, z2, 0L, false, 0, 0);
-                vq3 vq3Var = Utilities.g;
-                dx5 dx5Var = new dx5(ex5Var2, str3, (byte) 2);
-                ex5Var2.h = dx5Var;
-                vq3Var.b(dx5Var);
-                return;
-            default:
-                ex5 ex5Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = ex5Var3.n.U1;
-                String lowerCase = str4.trim().toLowerCase();
-                if (lowerCase.length() == 0) {
-                    pl.e3(new qw5(ex5Var3, new ArrayList(), new ArrayList(), (byte) 2));
-                    return;
-                }
-                String S0 = qf6.D0().S0(lowerCase, true, false);
-                S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
-                if (S0 != null) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                int i2 = i + 1;
-                String[] strArr = new String[i2];
-                strArr[0] = lowerCase;
-                if (S0 != null) {
-                    strArr[1] = S0;
-                }
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                int i3 = 0;
-                while (i3 < arrayList.size()) {
-                    TLObject tLObject = (TLObject) arrayList.get(i3);
-                    boolean z3 = tLObject instanceof TLRPC.User;
-                    if (z3) {
-                        TLRPC.User user = (TLRPC.User) tLObject;
-                        str = jx2.m(r2, user.first_name, user.last_name).toLowerCase();
-                        K = mhc.p(user);
-                    } else {
-                        TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                        str = chat.title;
-                        K = oe2.K(chat, r2);
-                    }
-                    String S02 = qf6.D0().S0(str, true, r2);
-                    if (str.equals(S02)) {
-                        S02 = null;
-                    }
-                    char c2 = r2;
-                    int i4 = r2;
-                    while (true) {
-                        if (i4 < i2) {
-                            String str5 = strArr[i4];
-                            if (!str.startsWith(str5) && !ep9.s(" ", str5, str) && (S02 == null || (!S02.startsWith(str5) && !ep9.s(" ", str5, S02)))) {
-                                if (K != null && K.startsWith(str5)) {
-                                    c = 2;
-                                } else {
-                                    c = c2;
-                                }
-                            } else {
-                                c = 1;
-                            }
-                            if (c != 0) {
-                                if (c == 1) {
-                                    if (z3) {
-                                        TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(pl.s0(user2.first_name, user2.last_name, str5));
-                                    } else {
-                                        arrayList3.add(pl.s0(((TLRPC.Chat) tLObject).title, null, str5));
-                                    }
-                                } else {
-                                    arrayList3.add(pl.s0(a10.i("@", K), null, "@" + str5));
-                                }
-                                arrayList2.add(tLObject);
-                            } else {
-                                c2 = c;
-                                i4++;
-                            }
-                        }
-                    }
-                    i3++;
-                    r2 = 0;
-                }
-                pl.e3(new qw5(ex5Var3, arrayList2, arrayList3, (byte) 2));
-                return;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(58.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0 = lvb.w0(null, lvb.R7, false);
+        int w02 = lvb.w0(null, lvb.Y7, false);
+        ImageView imageView = this.a;
+        if (imageView != null) {
+            if (w0 != this.d || w02 != this.e) {
+                this.d = w0;
+                this.e = w02;
+                imageView.setBackground(lvb.L(46, w0, w02));
+                invalidate();
+            }
         }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

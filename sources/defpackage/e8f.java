@@ -1,20 +1,16 @@
 package defpackage;
-public interface e8f {
-    boolean a(Object obj);
+public abstract class e8f {
+    public static final long a(java.lang.String r21, long r22, long r24, long r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.e8f.a(java.lang.String, long, long, long):long");
+    }
 
-    void b(Object obj);
-
-    void c(Object obj, byte[] bArr, int i, int i2, dmd dmdVar);
-
-    void d(Object obj, yc9 yc9Var);
-
-    void e(uye uyeVar, uye uyeVar2);
-
-    boolean f(uye uyeVar, uye uyeVar2);
-
-    int g(uye uyeVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    public static int b(int i, int i2, String str) {
+        int i3;
+        if ((i2 & 8) != 0) {
+            i3 = Integer.MAX_VALUE;
+        } else {
+            i3 = 2097150;
+        }
+        return (int) a(str, i, 1L, i3);
+    }
 }

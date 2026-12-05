@@ -1,5 +1,5 @@
 package defpackage;
-public final class k24 implements eoc {
+public final class k24 implements tpc {
     public final boolean a;
     public final s44 b;
 
@@ -26,7 +26,7 @@ public final class k24 implements eoc {
             }
             if (s44Var.B1 != i2) {
                 s44Var.B1 = i2;
-                ah7.d1().edit().putInt("selected_page", i2).commit();
+                kh7.d1().edit().putInt("selected_page", i2).commit();
             }
         }
         if (i == 0) {

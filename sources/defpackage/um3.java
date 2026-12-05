@@ -2,56 +2,80 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
 public final class um3 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final pd9 b;
-    public final nh3 c;
-    public final rj3 d;
+    public final byte a = 1;
+    public final ue9 b;
+    public final View c;
+    public final ViewPropertyAnimator d;
+    public final qj3 e;
 
-    public um3(rj3 rj3Var, pd9 pd9Var, nh3 nh3Var, byte b) {
-        this.a = b;
-        this.d = rj3Var;
-        this.b = pd9Var;
-        this.c = nh3Var;
+    public um3(qj3 qj3Var, ue9 ue9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = qj3Var;
+        this.b = ue9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.setAlpha(1.0f);
+                return;
+            default:
+                super.onAnimationCancel(animator);
+                return;
+        }
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        pd9 pd9Var = this.b;
-        rj3 rj3Var = this.d;
-        nh3 nh3Var = this.c;
+        ue9 ue9Var = this.b;
+        qj3 qj3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
         switch (b) {
             case 0:
-                animator.removeAllListeners();
-                nh3Var.setClipProgress(0.0f);
-                nh3Var.setElevation(0.0f);
-                rj3Var.d(pd9Var);
-                rj3Var.x.remove(pd9Var);
-                rj3Var.A();
+                viewPropertyAnimator.setListener(null);
+                this.c.setAlpha(1.0f);
+                qj3Var.d(ue9Var);
+                qj3Var.x.remove(ue9Var);
+                qj3Var.A();
                 return;
             default:
-                animator.removeAllListeners();
-                nh3Var.setClipProgress(0.0f);
-                nh3Var.setElevation(0.0f);
-                rj3Var.d(pd9Var);
-                rj3Var.x.remove(pd9Var);
-                rj3Var.A();
+                viewPropertyAnimator.setListener(null);
+                qj3Var.u(ue9Var);
+                qj3Var.v.remove(ue9Var);
+                qj3Var.A();
+                View view = ue9Var.a;
+                if (view instanceof mh3) {
+                    ((mh3) view).setMoving(false);
+                    return;
+                }
                 return;
         }
     }
 
     @Override
     public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        rj3 rj3Var = this.d;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                rj3Var.y();
+                this.e.y();
                 return;
             default:
-                rj3Var.y();
                 return;
         }
+    }
+
+    public um3(qj3 qj3Var, ue9 ue9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = qj3Var;
+        this.b = ue9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
     }
 }

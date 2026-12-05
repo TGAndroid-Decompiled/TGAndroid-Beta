@@ -1,11 +1,38 @@
 package defpackage;
 public abstract class l1f {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                h7d.j(ep9.j(i2, "at index "));
-                return;
+    public static int a(rk0 rk0Var, boolean z) {
+        byte b;
+        int i = rk0Var.b;
+        int i2 = rk0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
+        }
+        byte[][] bArr = (byte[][]) rk0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b2 = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                if (z) {
+                    b = bArr[i4][i6];
+                } else {
+                    b = bArr[i6][i4];
+                }
+                if (b == b2) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b2 = b;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
             }
         }
+        return i3;
     }
 }

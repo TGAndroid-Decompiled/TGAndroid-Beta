@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class hkf {
+public final class hkf extends bcd implements xnf {
 }

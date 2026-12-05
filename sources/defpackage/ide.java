@@ -1,17 +1,28 @@
 package defpackage;
-public final class ide implements xv7 {
-    public static final ide a = new Object();
 
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
+import java.lang.ref.WeakReference;
+public final class ide extends WeakReference {
+    public final int a;
+
+    public ide(Exception exc) {
+        super(exc, null);
+        this.a = System.identityHashCode(exc);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final boolean equals(Object obj) {
+        if (obj != null && obj.getClass() == ide.class) {
+            if (this == obj) {
+                return true;
+            }
+            ide ideVar = (ide) obj;
+            if (this.a == ideVar.a && get() == ideVar.get()) {
+                return true;
+            }
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
     }
 }

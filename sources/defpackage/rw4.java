@@ -1,43 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class rw4 extends bf0 {
-    public final byte H;
+import android.animation.ValueAnimator;
+public final class rw4 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final an0 b;
 
-    public rw4(Context context, byte b) {
-        super(context);
-        this.H = b;
+    public rw4(an0 an0Var, byte b) {
+        this.a = b;
+        this.b = an0Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.H) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        an0 an0Var = this.b;
+        switch (b) {
             case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
+                ((cx4) an0Var.c).invalidate();
                 return;
             default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setAlpha(float f) {
-        int i;
-        switch (this.H) {
-            case 1:
-                super.setAlpha(f);
-                if (f > 0.0f) {
-                    i = 0;
-                } else {
-                    i = 4;
-                }
-                setVisibility(i);
-                return;
-            default:
-                super.setAlpha(f);
+                ((cx4) an0Var.c).invalidate();
                 return;
         }
     }

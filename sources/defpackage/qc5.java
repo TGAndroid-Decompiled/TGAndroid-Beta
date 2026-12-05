@@ -1,35 +1,37 @@
 package defpackage;
-public final class qc5 implements Runnable {
-    public final byte a;
-    public final rc5 b;
 
-    public qc5(rc5 rc5Var, byte b) {
-        this.a = b;
-        this.b = rc5Var;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class qc5 extends n8 {
+    public final nd5 p;
+
+    public qc5(nd5 nd5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = nd5Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rc5 rc5Var = this.b;
-        switch (b) {
-            case 0:
-                tb tbVar = rc5Var.b;
-                if (tbVar != null) {
-                    tbVar.setVisibility(0);
-                }
-                pl.f3(new qc5(rc5Var, (byte) 2), 16L);
-                return;
-            case 1:
-                tb tbVar2 = rc5Var.b;
-                if (tbVar2 != null) {
-                    tbVar2.setVisibility(4);
-                    return;
-                }
-                return;
-            default:
-                rc5Var.b();
-                return;
+    public final void dismiss() {
+        d(true);
+        nd5 nd5Var = this.p;
+        if (nd5Var.Q4 != this) {
+            return;
         }
+        nd5Var.Q4 = null;
+        AnimatorSet animatorSet = nd5Var.P4;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            nd5Var.P4 = null;
+        }
+        nd5Var.N1.X = true;
+        nd5Var.P4 = new AnimatorSet();
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(ObjectAnimator.ofInt(nd5Var.H4, go.b, 0));
+        nd5Var.P4.playTogether(arrayList);
+        nd5Var.P4.setDuration(220L);
+        nd5Var.P4.addListener(new sw4(this, (byte) 2));
+        nd5Var.P4.start();
     }
 }

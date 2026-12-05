@@ -48,7 +48,7 @@ public final class or implements View.OnClickListener {
                     } else {
                         str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
                     }
-                    StringBuilder p = op8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
+                    StringBuilder p = xq8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
                     p.append(view2.getClass());
                     p.append(str);
                     throw new IllegalStateException(p.toString());
@@ -58,9 +58,9 @@ public final class or implements View.OnClickListener {
         try {
             method2.invoke(this.d, view);
         } catch (IllegalAccessException e) {
-            yt3.f("Could not execute non-public method for android:onClick", e);
+            zt3.f("Could not execute non-public method for android:onClick", e);
         } catch (InvocationTargetException e2) {
-            yt3.f("Could not execute method for android:onClick", e2);
+            zt3.f("Could not execute method for android:onClick", e2);
         }
     }
 }

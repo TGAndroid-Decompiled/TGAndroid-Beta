@@ -1,24 +1,15 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-public abstract class xda extends zda {
-    public static List a(sda sdaVar) {
-        sdaVar.getClass();
-        Iterator it = sdaVar.iterator();
-        if (!it.hasNext()) {
-            return b54.a;
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            return ln2.a(next);
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(next);
-        while (it.hasNext()) {
-            arrayList.add(it.next());
-        }
-        return arrayList;
-    }
+import org.telegram.tgnet.TLObject;
+public final class xda {
+    public TLObject a;
+    public e97 b;
+    public ArrayList c;
+    public String d;
+    public ArrayList e;
+    public ArrayList f;
+    public wda g;
+    public Object h;
+    public boolean i;
 }

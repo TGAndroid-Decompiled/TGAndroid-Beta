@@ -1,57 +1,49 @@
 package defpackage;
-public final class d8c {
-    public static final d8c b;
-    public static final String c;
-    public final ks5 a;
 
-    static {
-        is5 is5Var = ks5.b;
-        b = new d8c(te9.e);
-        String str = hic.a;
-        c = "0";
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Build;
+import android.util.Log;
+import java.util.concurrent.TimeUnit;
+public final class d8c extends BroadcastReceiver {
+    public e8c a;
+    public final e8c b;
+
+    public d8c(e8c e8cVar, e8c e8cVar2) {
+        this.b = e8cVar;
+        this.a = e8cVar2;
     }
 
-    public d8c(te9 te9Var) {
-        this.a = ks5.q(te9Var);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            ks5 ks5Var = this.a;
-            if (i2 >= ks5Var.size()) {
-                return false;
-            }
-            c8c c8cVar = (c8c) ks5Var.get(i2);
-            boolean[] zArr = c8cVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
-                    break;
-                } else if (zArr[i3]) {
-                    if (c8cVar.b.c == i) {
-                        return true;
-                    }
-                } else {
-                    i3++;
-                }
-            }
-            i2++;
+    public final void a() {
+        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
+            Log.d("FirebaseMessaging", "Connectivity change received registered");
         }
+        this.b.a.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final synchronized void onReceive(Context context, Intent intent) {
+        boolean z;
+        e8c e8cVar = this.a;
+        if (e8cVar == null) {
+            return;
         }
-        if (obj != null && d8c.class == obj.getClass()) {
-            return this.a.equals(((d8c) obj).a);
+        if (!e8cVar.d()) {
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+        if (!Log.isLoggable("FirebaseMessaging", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3))) {
+            z = false;
+        } else {
+            z = true;
+        }
+        if (z) {
+            Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
+        }
+        e8c e8cVar2 = this.a;
+        e8cVar2.d.e.schedule(e8cVar2, 0L, TimeUnit.SECONDS);
+        context.unregisterReceiver(this);
+        this.a = null;
     }
 }

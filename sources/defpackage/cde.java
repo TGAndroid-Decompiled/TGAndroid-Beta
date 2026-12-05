@@ -1,52 +1,53 @@
 package defpackage;
-public final class cde extends uye {
-    private static final cde zzf;
-    private static volatile k7f zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
+public abstract class cde implements Cloneable {
+    public final afe a;
+    public afe b;
 
-    static {
-        ?? uyeVar = new uye();
-        zzf = uyeVar;
-        uye.g(cde.class, uyeVar);
+    public cde(afe afeVar) {
+        this.a = afeVar;
+        if (!afeVar.m()) {
+            this.b = (afe) afeVar.d(4);
+        } else {
+            zf6.i("Default instance must be immutable.");
+            throw null;
+        }
     }
 
-    @Override
-    public final Object d(int i) {
-        k7f k7fVar;
-        switch (tde.a[i - 1]) {
-            case 1:
-                return new uye();
-            case 2:
-                return new qye(zzf);
-            case 3:
-                return new z7f(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                k7f k7fVar2 = zzg;
-                if (k7fVar2 == null) {
-                    synchronized (cde.class) {
-                        k7f k7fVar3 = zzg;
-                        k7fVar = k7fVar3;
-                        if (k7fVar3 == null) {
-                            ?? obj = new Object();
-                            zzg = obj;
-                            k7fVar = obj;
-                        }
-                    }
-                    return k7fVar;
-                }
-                return k7fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                h7d.b();
-                break;
+    public final afe a() {
+        boolean m = this.b.m();
+        afe afeVar = this.b;
+        if (m) {
+            afeVar.getClass();
+            fne.c.a(afeVar.getClass()).zzf(afeVar);
+            afeVar.j();
+            afeVar = this.b;
         }
-        return null;
+        afeVar.getClass();
+        if (afe.c(afeVar, true)) {
+            return afeVar;
+        }
+        throw new sqe();
+    }
+
+    public final void b() {
+        if (!this.b.m()) {
+            afe afeVar = (afe) this.a.d(4);
+            fne.c.a(afeVar.getClass()).zzg(afeVar, this.b);
+            this.b = afeVar;
+        }
+    }
+
+    public final Object clone() {
+        cde cdeVar = (cde) this.a.d(5);
+        boolean m = this.b.m();
+        afe afeVar = this.b;
+        if (m) {
+            afeVar.getClass();
+            fne.c.a(afeVar.getClass()).zzf(afeVar);
+            afeVar.j();
+            afeVar = this.b;
+        }
+        cdeVar.b = afeVar;
+        return cdeVar;
     }
 }

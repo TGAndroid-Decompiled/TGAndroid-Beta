@@ -1,4 +1,34 @@
 package defpackage;
-public interface cn4 {
-    boolean run();
+
+import android.content.Context;
+import android.view.View;
+public final class cn4 extends View {
+    public final byte a;
+    public final byte b;
+
+    public cn4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                return;
+            default:
+                this.b = i;
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), 1073741824));
+                return;
+        }
+    }
 }

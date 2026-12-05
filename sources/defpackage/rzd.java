@@ -1,21 +1,31 @@
 package defpackage;
-
-import java.nio.charset.Charset;
-public final class rzd {
-    public static final bud b = new bud((byte) 1);
-    public final f0e a;
-
-    public rzd() {
-        x1e x1eVar;
-        try {
-            x1eVar = (x1e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            x1eVar = b;
+public abstract class rzd {
+    public static final int a(et etVar, Object obj, int i) {
+        int i2 = etVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        x1e[] x1eVarArr = {bud.b, x1eVar};
-        ?? obj = new Object();
-        obj.a = x1eVarArr;
-        Charset charset = nud.a;
-        this.a = obj;
+        try {
+            int a = ss3.a(i2, i, etVar.a);
+            if (a < 0 || yv5.a(obj, etVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && etVar.a[i3] == i) {
+                if (yv5.a(obj, etVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && etVar.a[i4] == i; i4--) {
+                if (yv5.a(obj, etVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            jg.b();
+            return 0;
+        }
     }
 }

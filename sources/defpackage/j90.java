@@ -1,5 +1,5 @@
 package defpackage;
-public final class j90 extends d13 {
+public final class j90 extends c13 {
     public final int a;
 
     public j90(int i) {
@@ -10,8 +10,8 @@ public final class j90 extends d13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof d13) {
-            if (this.a == ((j90) ((d13) obj)).a) {
+        if (obj instanceof c13) {
+            if (this.a == ((j90) ((c13) obj)).a) {
                 return true;
             }
         }
@@ -23,6 +23,6 @@ public final class j90 extends d13 {
     }
 
     public final String toString() {
-        return ep9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
+        return io9.k(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

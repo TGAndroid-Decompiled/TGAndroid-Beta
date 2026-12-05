@@ -1,11 +1,11 @@
 package defpackage;
 
-import android.view.KeyboardShortcutGroup;
-import android.view.Menu;
-import android.view.Window;
-import java.util.List;
-public abstract class d8d {
-    public static void a(Window.Callback callback, List<KeyboardShortcutGroup> list, Menu menu, int i) {
-        callback.onProvideKeyboardShortcuts(list, menu, i);
-    }
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+public interface d8d {
+    Bitmap canvasBitmap(int i);
+
+    Paint font(int i);
+
+    Bitmap image(int i);
 }

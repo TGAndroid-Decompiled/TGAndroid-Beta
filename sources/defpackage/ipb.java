@@ -1,11 +1,22 @@
 package defpackage;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class ipb extends ViewOutlineProvider {
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(16.0f));
+import java.nio.ByteBuffer;
+public abstract class ipb {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
+
+    public ipb() {
+        if (lif.F == null) {
+            lif.F = new lif((byte) 28);
+        }
+    }
+
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
+        }
+        return 0;
     }
 }

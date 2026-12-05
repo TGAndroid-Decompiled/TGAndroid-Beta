@@ -1,11 +1,46 @@
 package defpackage;
-public abstract class lpd {
-    public static final bb4 a;
-    public static final bb4[] b;
+public final class lpd extends opd {
+    public final transient int h;
+    public final transient int n;
+    public final opd r;
 
-    static {
-        bb4 bb4Var = new bb4("moduleinstall", 7L);
-        a = bb4Var;
-        b = new bb4[]{bb4Var};
+    public lpd(opd opdVar, int i, int i2) {
+        super((byte) 1);
+        this.r = opdVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override
+    public final Object get(int i) {
+        iif.b(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final opd subList(int i, int i2) {
+        iif.d(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

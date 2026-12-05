@@ -1,31 +1,35 @@
 package defpackage;
 
 import org.telegram.tgnet.tl.TL_wallet;
-public final class a0d implements qic {
+import org.telegram.ui.Wallet.WalletEngine2;
+public final class a0d implements Runnable {
     public final byte a;
-    public final k0d b;
+    public final WalletEngine2 b;
+    public final yjc c;
+    public final TL_wallet.walletTransaction d;
+    public final String e;
 
-    public a0d(k0d k0dVar, byte b) {
+    public a0d(WalletEngine2 walletEngine2, yjc yjcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
         this.a = b;
-        this.b = k0dVar;
+        this.b = walletEngine2;
+        this.c = yjcVar;
+        this.d = wallettransaction;
+        this.e = str;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
-        k0d k0dVar = this.b;
+        String str = this.e;
+        TL_wallet.walletTransaction wallettransaction = this.d;
+        yjc yjcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                k0dVar.r0((String) obj);
-                return;
-            case 1:
-                k0dVar.r0 = (TL_wallet.walletTransaction) obj;
-                return;
-            case 2:
-                k0dVar.r0 = (TL_wallet.walletTransaction) obj;
+                walletEngine2.lambda$emulateRotateKey$32(yjcVar, wallettransaction, str);
                 return;
             default:
-                k0dVar.r0 = (TL_wallet.walletTransaction) obj;
+                walletEngine2.lambda$previewTonConnect$1(yjcVar, wallettransaction, str);
                 return;
         }
     }

@@ -1,228 +1,91 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-public final class vwb {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public Drawable d;
-    public Drawable e;
-    public final wwb f;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class vwb implements RequestDelegate {
+    public final byte a;
+    public final cyb b;
 
-    public vwb(wwb wwbVar) {
-        this.f = wwbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(2.0f));
+    public vwb(cyb cybVar, byte b) {
+        this.a = b;
+        this.b = cybVar;
     }
 
-    public final void a(Canvas canvas, float f) {
-        float f2;
-        int i;
-        float f3;
-        float f4;
-        StaticLayout noThemeStaticLayout;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        byte b;
-        float f10;
-        wwb wwbVar = this.f;
-        ImageReceiver imageReceiver = wwbVar.Q;
-        float f11 = wwbVar.e;
-        t77 t77Var = wwbVar.T;
-        t77 t77Var2 = wwbVar.S;
-        float f12 = wwbVar.d;
-        float f13 = wwbVar.c;
-        byte b2 = wwbVar.L;
-        RectF rectF = wwbVar.w;
-        if (!wwbVar.a0 && wwbVar.E == null) {
-            f4 = 0.5f;
-            f2 = 255.0f;
-            f3 = 4.0f;
-        } else {
-            eg2 eg2Var = wwbVar.H;
-            f2 = 255.0f;
-            h14 h14Var = (h14) eg2Var.a.f.get(eg2Var.c);
-            if (wwbVar.H.a.l()) {
-                i = wtb.v0(wtb.Fi, wwbVar.y);
-            } else {
-                i = h14Var.j;
-            }
-            Paint paint = this.a;
-            paint.setColor(i);
-            paint.setAlpha((int) (wwbVar.N * f * 255.0f));
-            f3 = 4.0f;
-            f4 = 0.5f;
-            float z = en4.z(1.0f, wwbVar.N, pl.M(4.0f), paint.getStrokeWidth() * 0.5f);
-            rectF.set(z, z, wwbVar.getWidth() - z, wwbVar.getHeight() - z);
-            float f14 = wwbVar.a;
-            canvas.drawRoundRect(rectF, f14, f14, paint);
-        }
-        int i2 = (int) (f * f2);
-        Paint paint2 = this.b;
-        paint2.setAlpha(i2);
-        Paint paint3 = this.c;
-        paint3.setAlpha(i2);
-        rectF.set(f13, f13, wwbVar.getWidth() - f13, wwbVar.getHeight() - f13);
-        i14 i14Var = wwbVar.H.a;
-        if (i14Var != null) {
-            if (i14Var.l()) {
-                wwbVar.H.a.getClass();
-            } else if (b2 != 4) {
-                if (b2 == 2) {
-                    wwbVar.H.getClass();
-                    return;
-                }
-                float M = pl.M(8.0f) + f13;
-                if (b2 == 3) {
-                    f5 = 5.0f;
-                } else {
-                    f5 = 22.0f;
-                }
-                float M2 = pl.M(f5) + f13;
-                if (b2 != 0 && b2 != 3) {
-                    M = 0.12f * wwbVar.getMeasuredHeight();
-                    f6 = f11;
-                    rectF.set(wwbVar.getMeasuredWidth() - (wwbVar.getMeasuredWidth() * 0.65f), M, wwbVar.getMeasuredWidth() - (wwbVar.getMeasuredWidth() * 0.1f), wwbVar.getMeasuredHeight() * 0.32f);
-                } else {
-                    f6 = f11;
-                    if (b2 == 3) {
-                        f7 = 1.2f;
-                    } else {
-                        f7 = 1.0f;
+    @Override
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final cyb cybVar = this.b;
+        switch (b) {
+            case 0:
+                cybVar.getClass();
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        cyb cybVar2 = cybVar;
+                        switch (b2) {
+                            case 0:
+                                cybVar2.a1(tLObject2);
+                                return;
+                            default:
+                                cybVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        cybVar2.Y0 = tL_wallPaper;
+                                        cybVar2.g1(false);
+                                        cybVar2.o1();
+                                        cybVar2.W0.add(0, cybVar2.Y0);
+                                        ayb aybVar = cybVar2.S0;
+                                        if (aybVar != null) {
+                                            aybVar.f();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
                     }
-                    rectF.set(M2, M, (f7 * f6) + M2, M + f12);
-                }
-                if (b2 == 3) {
-                    paint2 = paint3;
-                }
-                if (b2 != 0 && b2 != 3) {
-                    f9 = 2.0f;
-                    f8 = f12;
-                    t77Var2.setBounds((int) rectF.left, ((int) rectF.top) - pl.M(2.0f), pl.M(f3) + ((int) rectF.right), pl.M(2.0f) + ((int) rectF.bottom));
-                    t77Var2.Q = (int) (rectF.height() * f4);
-                    t77Var2.c(canvas, paint2);
-                } else {
-                    f8 = f12;
-                    f9 = 2.0f;
-                    canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint2);
-                }
-                if (b2 != 0 && b2 != 3) {
-                    rectF.set(wwbVar.getMeasuredWidth() * 0.1f, wwbVar.getMeasuredHeight() * 0.35f, wwbVar.getMeasuredWidth() * 0.65f, wwbVar.getMeasuredHeight() * 0.55f);
-                    b = 3;
-                } else {
-                    float M3 = f13 + pl.M(5.0f);
-                    float M4 = f8 + pl.M(f3) + M;
-                    b = 3;
-                    if (b2 == 3) {
-                        f10 = 0.8f;
-                    } else {
-                        f10 = 1.0f;
-                    }
-                    rectF.set(M3, M4, (f6 * f10) + M3, M4 + f8);
-                }
-                if (b2 != 0 && b2 != b) {
-                    t77Var.setBounds(((int) rectF.left) - pl.M(f3), ((int) rectF.top) - pl.M(f9), (int) rectF.right, pl.M(f9) + ((int) rectF.bottom));
-                    t77Var.Q = (int) (rectF.height() * f4);
-                    t77Var.c(canvas, paint3);
-                    return;
-                }
-                canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
-                if (wwbVar.V != 0) {
-                    float centerY = rectF.centerY();
-                    float height = (rectF.height() / f9) + rectF.left;
-                    float height2 = rectF.right - (rectF.height() / f9);
-                    rectF.set(height - pl.M(8.0f), centerY - pl.M(8.0f), height + pl.M(8.0f), pl.M(8.0f) + centerY);
-                    imageReceiver.k0(rectF);
-                    imageReceiver.h(canvas, null);
-                    Drawable drawable = this.e;
-                    if (drawable == null) {
-                        drawable = wwbVar.getContext().getDrawable(2131231975).mutate();
-                        this.e = drawable;
-                    }
-                    int i3 = (int) height2;
-                    int i4 = (int) centerY;
-                    drawable.setBounds(i3 - pl.M(8.0f), i4 - pl.M(8.0f), pl.M(8.0f) + i3, pl.M(8.0f) + i4);
-                    this.e.draw(canvas);
-                    return;
-                }
+                });
                 return;
-            } else {
+            default:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        TLObject tLObject2 = tLObject;
+                        cyb cybVar2 = cybVar;
+                        switch (b2) {
+                            case 0:
+                                cybVar2.a1(tLObject2);
+                                return;
+                            default:
+                                cybVar2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
+                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
+                                    if (tL_wallPaper.pattern) {
+                                        cybVar2.Y0 = tL_wallPaper;
+                                        cybVar2.g1(false);
+                                        cybVar2.o1();
+                                        cybVar2.W0.add(0, cybVar2.Y0);
+                                        ayb aybVar = cybVar2.S0;
+                                        if (aybVar != null) {
+                                            aybVar.f();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
-            }
         }
-        if (wwbVar.U == null) {
-            float f15 = wwbVar.b;
-            canvas.drawRoundRect(rectF, f15, f15, wwbVar.s);
-            canvas.save();
-            noThemeStaticLayout = wwbVar.getNoThemeStaticLayout();
-            canvas.translate((wwbVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, pl.M(18.0f));
-            noThemeStaticLayout.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    public final void b(Canvas canvas, float f) {
-        i14 i14Var;
-        Path path;
-        int[] iArr;
-        int i;
-        wwb wwbVar = this.f;
-        float f2 = wwbVar.b;
-        Paint paint = wwbVar.r;
-        if (this.d != null) {
-            canvas.save();
-            path = wwbVar.x;
-            canvas.clipPath(path);
-            Drawable drawable = this.d;
-            if (drawable instanceof BitmapDrawable) {
-                float intrinsicWidth = drawable.getIntrinsicWidth();
-                float intrinsicHeight = this.d.getIntrinsicHeight();
-                if (intrinsicWidth / intrinsicHeight > wwbVar.getWidth() / wwbVar.getHeight()) {
-                    int width = (int) ((wwbVar.getWidth() * intrinsicHeight) / intrinsicWidth);
-                    int width2 = (width - wwbVar.getWidth()) / 2;
-                    this.d.setBounds(width2, 0, width + width2, wwbVar.getHeight());
-                } else {
-                    int height = (int) ((wwbVar.getHeight() * intrinsicHeight) / intrinsicWidth);
-                    int height2 = (wwbVar.getHeight() - height) / 2;
-                    this.d.setBounds(0, height2, wwbVar.getWidth(), height + height2);
-                }
-            } else {
-                drawable.setBounds(0, 0, wwbVar.getWidth(), wwbVar.getHeight());
-            }
-            this.d.setAlpha((int) (255.0f * f));
-            this.d.draw(canvas);
-            Drawable drawable2 = this.d;
-            if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof nl7) && (i = (iArr = ((nl7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
-                int alpha = paint.getAlpha();
-                paint.setAlpha((int) (alpha * f));
-                float f3 = wwbVar.c;
-                RectF rectF = pl.P;
-                rectF.set(f3, f3, wwbVar.getWidth() - f3, wwbVar.getHeight() - f3);
-                canvas.drawRoundRect(rectF, f2, f2, paint);
-                paint.setAlpha(alpha);
-            }
-            canvas.restore();
-            return;
-        }
-        eg2 eg2Var = wwbVar.H;
-        if (eg2Var != null && (i14Var = eg2Var.a) != null && i14Var.l() && wwbVar.O != null) {
-            return;
-        }
-        canvas.drawRoundRect(wwbVar.w, f2, f2, wwbVar.s);
     }
 }

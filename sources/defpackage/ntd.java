@@ -1,17 +1,8 @@
 package defpackage;
-public final class ntd implements xv7 {
-    public static final ntd a = new Object();
+public abstract class ntd {
+    public static final int a = 0;
 
     static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ntd.class.getClassLoader();
     }
 }

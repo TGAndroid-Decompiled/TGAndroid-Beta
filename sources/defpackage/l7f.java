@@ -1,17 +1,19 @@
 package defpackage;
-public final class l7f implements xv7 {
-    public static final l7f a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import java.nio.ByteBuffer;
+public abstract class l7f {
+    public final lk7 a(nk7 nk7Var) {
+        boolean z;
+        ByteBuffer byteBuffer = nk7Var.c;
+        byteBuffer.getClass();
+        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
+            z = true;
+        } else {
+            z = false;
         }
-        throw new ClassCastException();
+        q4f.f(z);
+        return b(nk7Var, byteBuffer);
     }
+
+    public abstract lk7 b(nk7 nk7Var, ByteBuffer byteBuffer);
 }

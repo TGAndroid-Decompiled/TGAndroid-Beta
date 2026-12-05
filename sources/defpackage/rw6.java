@@ -1,9 +1,7 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class rw6 {
-    public long a;
-    public long b = Long.MIN_VALUE;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
+    public final ArrayList a = new ArrayList();
+    public Integer b;
 }

@@ -1,18 +1,23 @@
 package defpackage;
-public abstract class d1d {
-    public static wq3 a;
-    public static final int[] b = new int[129];
 
-    static {
-        int i = 0;
-        while (true) {
-            int[] iArr = b;
-            if (i < 129) {
-                iArr[i] = (int) (Math.max(0.0d, Math.min(1.0d, 7.5d - Math.sqrt(i))) * 255.0d);
-                i++;
-            } else {
-                return;
-            }
-        }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class d1d extends c4 {
+    public static final Parcelable.Creator<d1d> CREATOR = new zcf((byte) 9);
+    public String a;
+    public String b;
+    public czb c;
+    public gic d;
+    public gic e;
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.k(parcel, 4, this.c, i);
+        q6f.k(parcel, 5, this.d, i);
+        q6f.k(parcel, 6, this.e, i);
+        q6f.s(parcel, r);
     }
 }

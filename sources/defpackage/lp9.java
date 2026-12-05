@@ -1,12 +1,24 @@
 package defpackage;
+public final class lp9 implements nd {
+    public final byte a;
+    public final ap9 b;
 
-import org.telegram.tgnet.tl.TL_iv;
-public final class lp9 {
-    public final TL_iv.RichText a;
-    public final int b;
+    public lp9(ap9 ap9Var, byte b) {
+        this.a = b;
+        this.b = ap9Var;
+    }
 
-    public lp9(TL_iv.RichText richText, int i) {
-        this.a = richText;
-        this.b = i;
+    @Override
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        ap9 ap9Var = this.b;
+        switch (b) {
+            case 1:
+                ap9Var.b();
+                return;
+            default:
+                ap9Var.b();
+                return;
+        }
     }
 }

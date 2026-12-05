@@ -1,44 +1,19 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
 public final class d39 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+    public static final d39 a;
+    public static final d39[] b;
 
-    public d39(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        List unmodifiableList;
-        this.c = str;
-        this.a = i2;
-        if (arrayList == null) {
-            unmodifiableList = Collections.EMPTY_LIST;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-        }
-        this.d = unmodifiableList;
-        this.b = bArr;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        b = new d39[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
     }
 
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            if (s != 3) {
-                return 0;
-            }
-            return 512;
-        }
-        return 2048;
+    public static d39 valueOf(String str) {
+        return (d39) Enum.valueOf(d39.class, str);
     }
 
-    public d39(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    public static d39[] values() {
+        return (d39[]) b.clone();
     }
 }

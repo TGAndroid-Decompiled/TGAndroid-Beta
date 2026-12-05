@@ -1,50 +1,35 @@
 package defpackage;
+public final class uif extends rrf {
+    private static final uif zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private long zzg;
 
-import android.os.Parcel;
-public final class uif extends mad {
-    public final wo5 Z(zv7 zv7Var, String str, int i) {
-        Parcel R = R();
-        vrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        wo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    static {
+        uif uifVar = new uif();
+        zzb = uifVar;
+        rrf.e(uif.class, uifVar);
     }
 
-    public final wo5 a0(zv7 zv7Var, String str, int i) {
-        Parcel R = R();
-        vrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        wo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final wo5 b0(zv7 zv7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        vrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        wo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final wo5 c0(zv7 zv7Var, String str, int i, zv7 zv7Var2) {
-        Parcel R = R();
-        vrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        vrd.b(R, zv7Var2);
-        Parcel P = P(R, 8);
-        wo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    @Override
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new qrf(zzb);
+                }
+                return new uif();
+            }
+            return new otf(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
+        }
+        return (byte) 1;
     }
 }

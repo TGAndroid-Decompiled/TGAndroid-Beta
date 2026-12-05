@@ -29,22 +29,22 @@ public final class tm0 implements View.OnAttachStateChangeListener {
                 }
                 return;
             case 1:
-                nqb nqbVar = (nqb) obj2;
-                nqbVar.k = pm.update(nqbVar.l, (View) obj, nqbVar.k, nqbVar.b);
+                asb asbVar = (asb) obj2;
+                asbVar.k = pm.update(asbVar.l, (View) obj, asbVar.k, asbVar.b);
                 return;
             default:
-                dvc dvcVar = (dvc) obj2;
-                cvc cvcVar = dvcVar.m;
-                if (cvcVar != null) {
-                    cvcVar.setPaused(!dvcVar.n);
+                twc twcVar = (twc) obj2;
+                swc swcVar = twcVar.m;
+                if (swcVar != null) {
+                    swcVar.setPaused(!twcVar.n);
                 }
-                dvcVar.a.isAttachedToWindow();
-                int i = dvcVar.v0;
+                twcVar.a.isAttachedToWindow();
+                int i = twcVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        es7.f(i).n(dvcVar.x0, 68);
+                        rt7.f(i).n(twcVar.x0, 70);
                     }
-                    dvcVar.v0 = -1;
+                    twcVar.v0 = -1;
                     return;
                 }
                 return;
@@ -73,46 +73,46 @@ public final class tm0 implements View.OnAttachStateChangeListener {
                 paint.setShader(null);
                 return;
             case 1:
-                pm.release((View) obj, ((nqb) obj2).k);
+                pm.release((View) obj, ((asb) obj2).k);
                 return;
             default:
-                dvc dvcVar = (dvc) obj2;
-                fm1 fm1Var = dvcVar.a;
-                dvcVar.f();
-                dvcVar.M = false;
-                dvcVar.N = 0L;
-                dvcVar.k();
-                nva nvaVar = dvcVar.Z;
-                if (nvaVar != null) {
-                    nvaVar.d();
-                    dvcVar.Z = null;
+                twc twcVar = (twc) obj2;
+                em1 em1Var = twcVar.a;
+                twcVar.f();
+                twcVar.M = false;
+                twcVar.N = 0L;
+                twcVar.k();
+                axa axaVar = twcVar.Z;
+                if (axaVar != null) {
+                    axaVar.d();
+                    twcVar.Z = null;
                 }
-                dvcVar.a0 = 1.0f;
-                fm1Var.invalidate();
-                if (fm1Var.getParent() instanceof View) {
-                    ((View) fm1Var.getParent()).invalidate();
+                twcVar.a0 = 1.0f;
+                em1Var.invalidate();
+                if (em1Var.getParent() instanceof View) {
+                    ((View) em1Var.getParent()).invalidate();
                 }
-                dvcVar.l();
-                nxc nxcVar = dvcVar.k;
-                WeakHashMap weakHashMap = nxcVar.e;
-                weakHashMap.remove((fm1) obj);
+                twcVar.l();
+                ezc ezcVar = twcVar.k;
+                WeakHashMap weakHashMap = ezcVar.e;
+                weakHashMap.remove((em1) obj);
                 if (weakHashMap.isEmpty()) {
-                    nxcVar.a();
+                    ezcVar.a();
                 }
-                fm1Var.isAttachedToWindow();
-                int i = dvcVar.v0;
+                em1Var.isAttachedToWindow();
+                int i = twcVar.v0;
                 if (-1 != i) {
                     if (i >= 0) {
-                        es7.f(i).n(dvcVar.x0, 68);
+                        rt7.f(i).n(twcVar.x0, 70);
                     }
-                    dvcVar.v0 = -1;
+                    twcVar.v0 = -1;
                 }
-                cvc cvcVar = dvcVar.m;
-                if (cvcVar != null) {
-                    cvcVar.setPaused(true);
+                swc swcVar = twcVar.m;
+                if (swcVar != null) {
+                    swcVar.setPaused(true);
                 }
-                dvcVar.l.stop();
-                dvcVar.H = false;
+                twcVar.l.stop();
+                twcVar.H = false;
                 return;
         }
     }

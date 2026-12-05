@@ -7,8 +7,8 @@ public final class nx0 extends pw0 {
     public final byte U0;
     public final Object V0;
 
-    public nx0(Object obj, Context context, stb stbVar, int i, byte b) {
-        super(i, stbVar, context, true);
+    public nx0(Object obj, Context context, hvb hvbVar, int i, byte b) {
+        super(i, hvbVar, context, true);
         this.U0 = b;
         this.V0 = obj;
     }
@@ -27,7 +27,7 @@ public final class nx0 extends pw0 {
                     if (vx0Var.o()) {
                         r = vx0Var.x0.e;
                     } else {
-                        r = mhc.r(ah7.s1(vx0Var.I).X1(Long.valueOf(vx0Var.J)));
+                        r = bjc.r(kh7.s1(vx0Var.I).X1(Long.valueOf(vx0Var.J)));
                     }
                     pwVar.a(r, str);
                     pw pwVar2 = vx0Var.Z0;
@@ -66,7 +66,7 @@ public final class nx0 extends pw0 {
                 vx0Var.K();
                 return;
             default:
-                ((s32) obj).U.setWebView(lw0Var);
+                ((r32) obj).U.setWebView(lw0Var);
                 return;
         }
     }
@@ -93,10 +93,10 @@ public final class nx0 extends pw0 {
         switch (this.U0) {
             case 1:
                 if (motionEvent.getAction() == 0) {
-                    s32 s32Var = (s32) this.V0;
-                    if (!s32Var.c0) {
-                        s32Var.c0 = true;
-                        s32Var.J.O();
+                    r32 r32Var = (r32) this.V0;
+                    if (!r32Var.c0) {
+                        r32Var.c0 = true;
+                        r32Var.J.O();
                     }
                 }
                 return super.dispatchTouchEvent(motionEvent);

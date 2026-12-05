@@ -1,3 +1,8 @@
 package defpackage;
-public final class dy9 extends c43 {
+
+import java.util.ArrayList;
+public interface dy9 {
+    void onRejoinRequested();
+
+    void onStreamChannels(ArrayList arrayList);
 }

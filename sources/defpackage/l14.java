@@ -6,7 +6,7 @@ import android.os.Build;
 import android.util.Pair;
 import android.view.View;
 import java.util.ArrayList;
-public final class l14 implements b25, cc9, f0a, ta4 {
+public final class l14 implements j25, jd9, m1a, sa4 {
     public final byte a;
     public final s44 b;
 
@@ -16,7 +16,7 @@ public final class l14 implements b25, cc9, f0a, ta4 {
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void A(int i, float f, float f2, ta4 ta4Var) {
         this.b.S();
     }
 
@@ -40,7 +40,7 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                     s44Var.i0.G0();
                     s44Var.q0.k(i, 0);
                     if (i != s44Var.s0 && i != s44Var.t0) {
-                        ArrayList arrayList = ah7.s1(i7).A3;
+                        ArrayList arrayList = kh7.s1(i7).A3;
                         s44Var.k0.H((String) arrayList.get(i - s44Var.u0));
                         int i8 = i - s44Var.u0;
                         if (i8 > 0) {
@@ -63,13 +63,13 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                             y34Var.g1(i2, 0);
                         }
                         if (i == s44Var.t0) {
-                            ArrayList arrayList2 = ah7.s1(i7).A3;
+                            ArrayList arrayList2 = kh7.s1(i7).A3;
                             if (!arrayList2.isEmpty()) {
                                 a44Var.a((String) arrayList2.get(0), true);
                             }
                         }
                     }
-                    s44Var.C(2);
+                    s44Var.D(2);
                     return;
                 }
                 return;
@@ -81,17 +81,17 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                 a24 a24Var = s44Var.E0;
                 if (!s44Var.T0) {
                     if (i == s44Var.I1) {
-                        s44Var.u1.g(new bcc(s44Var.getContext(), new n24(s44Var), s44Var.y1, s44Var.z1, s44Var.A1, null, s44Var.a2));
+                        s44Var.u1.g(new qdc(s44Var.getContext(), new n24(s44Var), s44Var.y1, s44Var.z1, s44Var.A1, null, s44Var.a2));
                         return;
                     }
                     if (e24Var != null && (f44Var = e24Var.r) != null && f44Var.getSelectedCategory() != null) {
                         e24Var.b(null, false);
-                        f44Var.P1(null);
+                        f44Var.O1(null);
                     }
                     if (i == s44Var.G1) {
                         a24Var.G0();
                         s44Var.F(k44Var.E("recent"), 0);
-                        s44Var.C(0);
+                        s44Var.D(0);
                         int i9 = s44Var.G1;
                         if (i9 > 0) {
                             i6 = i9;
@@ -103,7 +103,7 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                     } else if (i == s44Var.H1) {
                         a24Var.G0();
                         s44Var.F(k44Var.E("fav"), 0);
-                        s44Var.C(0);
+                        s44Var.D(0);
                         int i10 = s44Var.H1;
                         if (i10 > 0) {
                             i5 = i10;
@@ -115,7 +115,7 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                     } else if (i == s44Var.J1) {
                         a24Var.G0();
                         s44Var.F(k44Var.E("premium"), 0);
-                        s44Var.C(0);
+                        s44Var.D(0);
                         int i11 = s44Var.J1;
                         if (i11 > 0) {
                             i4 = i11;
@@ -133,7 +133,7 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                             s44Var.J0 = false;
                             a24Var.G0();
                             s44Var.F(k44Var.E(arrayList3.get(i12)), 0);
-                            s44Var.C(0);
+                            s44Var.D(0);
                             s44Var.m(0);
                             int i13 = s44Var.H1;
                             if (i13 <= 0 && (i13 = s44Var.G1) <= 0) {
@@ -170,24 +170,24 @@ public final class l14 implements b25, cc9, f0a, ta4 {
         int i7 = s44Var.D1;
         int[] iArr = s44Var.E1;
         f34 f34Var = s44Var.Q;
-        fz3 fz3Var = s44Var.C1;
+        gz3 gz3Var = s44Var.C1;
         if (view instanceof b44) {
             b44 b44Var = (b44) view;
-            pd9 pd9Var = null;
+            ue9 ue9Var = null;
             if (b44Var.c) {
                 View G = f34Var.G(view);
                 if (G != null) {
-                    pd9Var = f34Var.U(G);
+                    ue9Var = f34Var.U(G);
                 }
-                if (pd9Var != null && pd9Var.b() <= s44Var.getRecentEmoji().size()) {
+                if (ue9Var != null && ue9Var.b() <= s44Var.getRecentEmoji().size()) {
                     s44Var.u1.n();
                 }
-                f34Var.H1(view);
+                f34Var.G1(view);
                 return true;
             } else if (b44Var.getSpan() == null && (str = (String) b44Var.getTag()) != null) {
                 String replace = str.replace("🏻", "").replace("🏼", "").replace("🏽", "").replace("🏾", "").replace("🏿", "");
                 if (!b44Var.c) {
-                    str2 = (String) tx3.j.get(replace);
+                    str2 = (String) ux3.j.get(replace);
                 } else {
                     str2 = null;
                 }
@@ -196,7 +196,7 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                 } else {
                     z = false;
                 }
-                if (z || nz3.l.contains(replace)) {
+                if (z || oz3.l.contains(replace)) {
                     s44Var.S1 = b44Var;
                     s44Var.V1 = s44Var.T1;
                     s44Var.W1 = s44Var.U1;
@@ -204,60 +204,60 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                         replace = s44.c(replace, str2);
                     } else {
                         int indexOf = ft2.a.indexOf(str2) + 1;
-                        ez3 ez3Var = fz3Var.c;
-                        int[] iArr2 = ez3Var.n;
+                        fz3 fz3Var = gz3Var.c;
+                        int[] iArr2 = fz3Var.n;
                         if (iArr2[0] != indexOf) {
                             iArr2[0] = indexOf;
-                            ez3Var.invalidate();
+                            fz3Var.invalidate();
                         }
                     }
-                    fz3Var.getClass();
-                    ez3 ez3Var2 = fz3Var.c;
-                    int i8 = fz3Var.e;
+                    gz3Var.getClass();
+                    fz3 fz3Var2 = gz3Var.c;
+                    int i8 = gz3Var.e;
                     if (ft2.a(replace, null, null) != null) {
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    fz3Var.d = z2;
+                    gz3Var.d = z2;
                     int i9 = 3;
-                    Drawable[] drawableArr = ez3Var2.b;
-                    int[] iArr3 = ez3Var2.n;
-                    ez3Var2.f = z2;
-                    ez3Var2.e = replace;
+                    Drawable[] drawableArr = fz3Var2.b;
+                    int[] iArr3 = fz3Var2.n;
+                    fz3Var2.f = z2;
+                    fz3Var2.e = replace;
                     int i10 = 5;
                     if (z2) {
                         drawableArr[0] = ft2.a(replace, -1, -1);
-                        drawableArr[1] = ft2.a(ez3Var2.e, 0, -2);
-                        drawableArr[2] = ft2.a(ez3Var2.e, 1, -2);
-                        drawableArr[3] = ft2.a(ez3Var2.e, 2, -2);
-                        drawableArr[4] = ft2.a(ez3Var2.e, 3, -2);
-                        drawableArr[5] = ft2.a(ez3Var2.e, 4, -2);
-                        drawableArr[6] = ft2.a(ez3Var2.e, -2, 0);
-                        drawableArr[7] = ft2.a(ez3Var2.e, -2, 1);
-                        drawableArr[8] = ft2.a(ez3Var2.e, -2, 2);
-                        drawableArr[9] = ft2.a(ez3Var2.e, -2, 3);
-                        drawableArr[10] = ft2.a(ez3Var2.e, -2, 4);
+                        drawableArr[1] = ft2.a(fz3Var2.e, 0, -2);
+                        drawableArr[2] = ft2.a(fz3Var2.e, 1, -2);
+                        drawableArr[3] = ft2.a(fz3Var2.e, 2, -2);
+                        drawableArr[4] = ft2.a(fz3Var2.e, 3, -2);
+                        drawableArr[5] = ft2.a(fz3Var2.e, 4, -2);
+                        drawableArr[6] = ft2.a(fz3Var2.e, -2, 0);
+                        drawableArr[7] = ft2.a(fz3Var2.e, -2, 1);
+                        drawableArr[8] = ft2.a(fz3Var2.e, -2, 2);
+                        drawableArr[9] = ft2.a(fz3Var2.e, -2, 3);
+                        drawableArr[10] = ft2.a(fz3Var2.e, -2, 4);
                         Pair c = ft2.c(replace);
                         if (c != null) {
                             int intValue = ((Integer) c.first).intValue();
                             if (iArr3[0] != intValue) {
                                 iArr3[0] = intValue;
-                                ez3Var2.invalidate();
+                                fz3Var2.invalidate();
                             }
                             int intValue2 = ((Integer) c.second).intValue();
                             if (iArr3[1] != intValue2) {
                                 iArr3[1] = intValue2;
-                                ez3Var2.invalidate();
+                                fz3Var2.invalidate();
                             }
                             if (iArr3[0] == iArr3[1]) {
                                 z3 = true;
                             } else {
                                 z3 = false;
                             }
-                            ez3Var2.H = z3;
+                            fz3Var2.H = z3;
                         }
-                        ez3Var2.J = true;
+                        fz3Var2.J = true;
                     } else {
                         for (int i11 = 0; i11 < 6; i11++) {
                             if (i11 != 0) {
@@ -265,48 +265,48 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                             } else {
                                 str3 = replace;
                             }
-                            drawableArr[i11] = tx3.f(str3);
+                            drawableArr[i11] = ux3.f(str3);
                         }
                     }
-                    ez3Var2.invalidate();
+                    fz3Var2.invalidate();
                     int i12 = i8 * 6;
-                    if (fz3Var.d) {
+                    if (gz3Var.d) {
                         i2 = 3;
                     } else {
                         i2 = 0;
                     }
-                    fz3Var.setWidth(pl.M(i2 + 30) + i12);
+                    gz3Var.setWidth(pl.M(i2 + 30) + i12);
                     float f3 = 15.0f;
-                    if (fz3Var.d) {
+                    if (gz3Var.d) {
                         f = 11.66f;
                     } else {
                         f = 15.0f;
                     }
                     int M = pl.M(f);
-                    if (fz3Var.d) {
+                    if (gz3Var.d) {
                         i3 = 2;
                     } else {
                         i3 = 1;
                     }
-                    fz3Var.setHeight((i3 * i8) + M);
+                    gz3Var.setHeight((i3 * i8) + M);
                     int i13 = i8 * 6;
-                    if (!fz3Var.d) {
+                    if (!gz3Var.d) {
                         i9 = 0;
                     }
                     int M2 = pl.M(i9 + 30) + i13;
-                    if (fz3Var.d) {
+                    if (gz3Var.d) {
                         f3 = 11.66f;
                     }
                     int M3 = pl.M(f3);
-                    if (fz3Var.d) {
+                    if (gz3Var.d) {
                         i4 = 2;
                     } else {
                         i4 = 1;
                     }
                     int i14 = (i4 * i8) + M3;
                     b44Var.getLocationOnScreen(iArr);
-                    if (!fz3Var.d) {
-                        int i15 = ez3Var2.n[0];
+                    if (!gz3Var.d) {
+                        int i15 = fz3Var2.n[0];
                         int i16 = i15 * i7;
                         int i17 = i15 << 2;
                         if (!pl.Q1()) {
@@ -336,12 +336,12 @@ public final class l14 implements b25, cc9, f0a, ta4 {
                     } else {
                         f2 = 22.0f;
                     }
-                    ez3Var2.setArrowX((pl.M(f2) - i19) + ((int) pl.O(0.5f)));
-                    fz3Var.setFocusable(true);
-                    fz3Var.showAsDropDown(view, i19, (((view.getMeasuredHeight() - i7) / 2) + ((-view.getMeasuredHeight()) - i14)) - i6);
+                    fz3Var2.setArrowX((pl.M(f2) - i19) + ((int) pl.O(0.5f)));
+                    gz3Var.setFocusable(true);
+                    gz3Var.showAsDropDown(view, i19, (((view.getMeasuredHeight() - i7) / 2) + ((-view.getMeasuredHeight()) - i14)) - i6);
                     s44Var.h.requestDisallowInterceptTouchEvent(true);
-                    f34Var.i1(true);
-                    f34Var.H1(view);
+                    f34Var.h1(true);
+                    f34Var.G1(view);
                     return true;
                 }
             }
@@ -352,16 +352,16 @@ public final class l14 implements b25, cc9, f0a, ta4 {
     @Override
     public final void o(int i) {
         s44 s44Var = this.b;
-        vs3 vs3Var = s44Var.k2;
-        if (Build.VERSION.SDK_INT >= 31 && vs3Var != null) {
-            if (a0e.a(i, 4)) {
-                vs3Var.h(s44Var.n2.e());
+        ws3 ws3Var = s44Var.k2;
+        if (Build.VERSION.SDK_INT >= 31 && ws3Var != null) {
+            if (q1e.a(i, 4)) {
+                ws3Var.h(s44Var.n2.e());
             }
-            vs3Var.e(s44Var.l2, s44Var.getWidth(), s44Var.getHeight());
+            ws3Var.e(s44Var.l2, s44Var.getWidth(), s44Var.getHeight());
         }
     }
 
     @Override
-    public final void G(float f, int i) {
+    public final void J(float f, int i) {
     }
 }

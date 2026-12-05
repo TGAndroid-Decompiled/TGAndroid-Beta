@@ -1,52 +1,35 @@
 package defpackage;
+public final class mhb implements Runnable {
+    public final byte a;
+    public final bjb b;
+    public final boolean c;
 
-import android.view.ScaleGestureDetector;
-import org.telegram.messenger.Utilities;
-public final class mhb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final nhb a;
-
-    public mhb(nhb nhbVar) {
-        this.a = nhbVar;
+    public mhb(bjb bjbVar, boolean z, byte b) {
+        this.a = b;
+        this.b = bjbVar;
+        this.c = z;
     }
 
     @Override
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        tgb tgbVar;
-        nhb nhbVar = this.a;
-        ohb ohbVar = nhbVar.y0;
-        if (!nhbVar.u0 || (tgbVar = ohbVar.C0) == null || ohbVar.g0 != 0 || tgbVar.s || ohbVar.B0.getFilledProgress() >= 1.0f) {
-            return false;
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        bjb bjbVar = this.b;
+        switch (b) {
+            case 0:
+                bjbVar.S = null;
+                bjbVar.e = false;
+                bjbVar.p(z);
+                return;
+            case 1:
+                bjbVar.d(z);
+                return;
+            default:
+                if (!z) {
+                    bjbVar.K0.b(false, false);
+                    return;
+                }
+                return;
         }
-        float scaleFactor = ohbVar.U1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        ohbVar.U1 = scaleFactor;
-        ohbVar.U1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        ohbVar.C0.setZoom(ohbVar.U1);
-        iad iadVar = ohbVar.W0;
-        if (iadVar != null) {
-            iadVar.b(false, ohbVar.U1);
-        }
-        ohbVar.j0(true);
-        return true;
-    }
-
-    @Override
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        nhb nhbVar = this.a;
-        ohb ohbVar = nhbVar.y0;
-        if (ohbVar.C0 != null && ohbVar.g0 == 0 && !ohbVar.L0) {
-            nhbVar.u0 = true;
-            return super.onScaleBegin(scaleGestureDetector);
-        }
-        return false;
-    }
-
-    @Override
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        nhb nhbVar = this.a;
-        nhbVar.u0 = false;
-        ohb ohbVar = nhbVar.y0;
-        ohbVar.d(false);
-        ohbVar.c();
-        super.onScaleEnd(scaleGestureDetector);
     }
 }

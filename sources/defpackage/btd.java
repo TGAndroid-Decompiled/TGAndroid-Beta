@@ -1,17 +1,20 @@
 package defpackage;
-public final class btd implements xv7 {
-    public static final btd a = new Object();
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class btd extends c4 {
+    public static final Parcelable.Creator<btd> CREATOR = new htd((byte) 0);
+    public final int a;
+
+    public btd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.s(parcel, r);
     }
 }

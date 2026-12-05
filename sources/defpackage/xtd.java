@@ -1,17 +1,18 @@
 package defpackage;
-public final class xtd implements xv7 {
-    public static final xtd a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class xtd {
+    public static final int a = 0;
 
     static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)));
+        xtd.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        throw new ClassCastException();
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

@@ -42,7 +42,7 @@ public final class sw0 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 vx0Var.T = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                vx0Var.i();
+                vx0Var.h();
                 return;
         }
     }

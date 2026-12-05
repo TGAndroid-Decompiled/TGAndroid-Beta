@@ -1,17 +1,17 @@
 package defpackage;
-public final class sbf {
-    public final boolean equals(Object obj) {
-        if (obj == this || (obj instanceof sbf)) {
-            return true;
+public final class sbf implements gx7 {
+    public static final sbf a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+        throw new ClassCastException();
     }
 }

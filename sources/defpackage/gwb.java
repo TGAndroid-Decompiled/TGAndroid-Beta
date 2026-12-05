@@ -1,7 +1,6 @@
 package defpackage;
-public final class gwb extends u87 {
-    @Override
-    public final boolean l5() {
-        return false;
-    }
+
+import android.view.View;
+public interface gwb {
+    int f(View view);
 }

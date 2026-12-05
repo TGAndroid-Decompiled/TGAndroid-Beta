@@ -126,7 +126,7 @@ public class PredefMacros {
     }
 
     public static final Atom Braket_macro(TeXParser teXParser, String[] strArr) {
-        return new TeXFormula(teXParser, en4.x("\\left\\langle ", strArr[1].replaceAll("\\|", "\\\\middle\\\\vert "), "\\right\\rangle")).root;
+        return new TeXFormula(teXParser, wx6.o("\\left\\langle ", strArr[1].replaceAll("\\|", "\\\\middle\\\\vert "), "\\right\\rangle")).root;
     }
 
     public static final Atom DeclareMathSizes_macro(TeXParser teXParser, String[] strArr) {
@@ -182,7 +182,7 @@ public class PredefMacros {
     }
 
     public static final Atom Set_macro(TeXParser teXParser, String[] strArr) {
-        return new TeXFormula(teXParser, en4.x("\\left\\{", strArr[1].replaceFirst("\\|", "\\\\middle\\\\vert "), "\\right\\}")).root;
+        return new TeXFormula(teXParser, wx6.o("\\left\\{", strArr[1].replaceFirst("\\|", "\\\\middle\\\\vert "), "\\right\\}")).root;
     }
 
     public static final Atom TStroke_macro(TeXParser teXParser, String[] strArr) {
@@ -1585,9 +1585,9 @@ public class PredefMacros {
         String str = "";
         for (int i = 0; i < 13; i++) {
             while (parseInt >= iArr[i]) {
-                StringBuilder r = en4.r(str);
-                r.append(strArr2[i]);
-                str = r.toString();
+                StringBuilder s = tg4.s(str);
+                s.append(strArr2[i]);
+                str = s.toString();
                 parseInt -= iArr[i];
             }
         }

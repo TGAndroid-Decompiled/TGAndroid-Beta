@@ -1,58 +1,34 @@
 package defpackage;
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicBoolean;
-public abstract class qv5 {
-    public static final qc a = new qc((byte) 1);
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class qv5 implements Parcelable {
+    public static final Parcelable.Creator<qv5> CREATOR = new f41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == null) {
-            if (obj2 == null) {
-                return true;
-            }
-            return false;
-        }
-        return obj.equals(obj2);
+    public qv5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
     }
 
-    public static int b(int i, int i2) {
-        if (i < i2) {
-            return -1;
-        }
-        if (i == i2) {
-            return 0;
-        }
-        return 1;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public static Task c(Task task, Task task2) {
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        cw2 cw2Var = new cw2(taskCompletionSource, new AtomicBoolean(false), cancellationTokenSource, (byte) 1);
-        qc qcVar = a;
-        task.continueWithTask(qcVar, cw2Var);
-        task2.continueWithTask(qcVar, cw2Var);
-        return taskCompletionSource.getTask();
-    }
-
-    public static void d(RuntimeException runtimeException, String str) {
-        StackTraceElement[] stackTrace = runtimeException.getStackTrace();
-        int length = stackTrace.length;
-        int i = -1;
-        for (int i2 = 0; i2 < length; i2++) {
-            if (str.equals(stackTrace[i2].getClassName())) {
-                i = i2;
-            }
-        }
-        runtimeException.setStackTrace((StackTraceElement[]) Arrays.copyOfRange(stackTrace, i + 1, length));
-    }
-
-    public static void e(String str) {
-        RuntimeException runtimeException = new RuntimeException(en4.x("lateinit property ", str, " has not been initialized"));
-        d(runtimeException, qv5.class.getName());
-        throw runtimeException;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
     }
 }

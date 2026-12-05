@@ -32,7 +32,7 @@ public final class pk0 implements Cloneable {
             this.b = i3;
             return;
         }
-        pf6.i("Num bits must be between 0 and 32");
+        zf6.i("Num bits must be between 0 and 32");
     }
 
     public final void c(int i) {

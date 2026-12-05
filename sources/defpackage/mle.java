@@ -1,30 +1,17 @@
 package defpackage;
-public abstract class mle {
-    public static npa a;
+public final class mle implements gx7 {
+    public static final mle a = new Object();
 
-    public static final void a() {
-        try {
-            npa npaVar = a;
-            if (npaVar == null) {
-                npaVar = (npa) ((t73) ((dm4) cl4.c().b(dm4.class))).o.mo11get();
-                npaVar.getClass();
-                a = npaVar;
-            }
-            if (npaVar != null) {
-                if (npaVar.i) {
-                    if (npaVar != null) {
-                        npaVar.a();
-                        return;
-                    } else {
-                        qv5.e("sharedSessionRepository");
-                        throw null;
-                    }
-                }
-                return;
-            }
-            qv5.e("sharedSessionRepository");
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
             throw null;
-        } catch (Exception unused) {
         }
+        throw new ClassCastException();
     }
 }

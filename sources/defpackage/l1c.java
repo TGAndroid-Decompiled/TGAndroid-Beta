@@ -1,15 +1,11 @@
 package defpackage;
-public enum l1c extends q2c {
-    public l1c() {
-        super("BogusComment", 42);
+public abstract class l1c {
+    public static final hta b = new hta(null, 0, 0);
+    public final l1c a;
+
+    public l1c(l1c l1cVar) {
+        this.a = l1cVar;
     }
 
-    @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        kl1Var.q();
-        pzb pzbVar = new pzb();
-        pzbVar.e.append(kl1Var.f('>'));
-        a0cVar.g(pzbVar);
-        a0cVar.a(q2c.a);
-    }
+    public abstract void a(pk0 pk0Var, byte[] bArr);
 }

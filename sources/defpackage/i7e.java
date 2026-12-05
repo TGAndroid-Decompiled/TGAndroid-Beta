@@ -1,17 +1,12 @@
 package defpackage;
-public final class i7e implements xv7 {
-    public static final i7e a = new Object();
 
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import android.content.res.Configuration;
+import android.os.Build;
+public abstract class i7e {
+    public static cg6 a(Configuration configuration) {
+        if (Build.VERSION.SDK_INT >= 24) {
+            return new cg6(new fg6(ji0.j(configuration)));
         }
-        throw new ClassCastException();
+        return cg6.a(configuration.locale);
     }
 }

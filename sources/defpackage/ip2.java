@@ -20,7 +20,7 @@ public final class ip2 implements Runnable {
                 op2Var.a0(j);
                 return;
             default:
-                op2Var.presentFragment(cw1.ga(j));
+                op2Var.presentFragment(bw1.ga(j));
                 return;
         }
     }

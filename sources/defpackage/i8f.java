@@ -1,10 +1,21 @@
 package defpackage;
-public final class i8f {
-    public final s8f a;
-    public final rqd b;
 
-    public i8f(qib qibVar) {
-        this.a = (s8f) qibVar.b;
-        this.b = (rqd) qibVar.c;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class i8f {
+    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.setResult(obj);
+        } else {
+            taskCompletionSource.setException(gzd.a(status));
+        }
+    }
+
+    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
+        if (status.b()) {
+            taskCompletionSource.trySetResult(obj);
+        } else {
+            taskCompletionSource.trySetException(gzd.a(status));
+        }
     }
 }

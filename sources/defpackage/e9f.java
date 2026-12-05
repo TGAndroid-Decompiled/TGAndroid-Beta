@@ -1,26 +1,26 @@
 package defpackage;
+public final class e9f {
+    public final String a;
 
-import java.io.UnsupportedEncodingException;
-public abstract class e9f {
-    public static byte[] a(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8");
-            } catch (UnsupportedEncodingException e) {
-                throw new Error(e);
-            }
-        }
-        return null;
+    public e9f(String str) {
+        this.a = str;
     }
 
-    public static int b(String str) {
-        if (str != null) {
-            try {
-                return str.getBytes("UTF-8").length;
-            } catch (UnsupportedEncodingException unused) {
-                throw new RuntimeException();
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return 0;
+        if ((obj instanceof e9f) && this.a.equals(((e9f) obj).a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
+    }
+
+    public final String toString() {
+        return wx6.o("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

@@ -30,9 +30,9 @@ public final class v30 implements ThreadFactory {
                 thread.setDaemon(true);
                 return thread;
             case 5:
-                return new Thread(runnable, "Lottie-" + l79.Q0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + u89.Q0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + l79.R0.getAndIncrement());
+                return new Thread(runnable, "LottieLow-" + u89.R0.getAndIncrement());
             case 7:
                 return new Thread(runnable, "RoundVideoFiles");
             case 8:

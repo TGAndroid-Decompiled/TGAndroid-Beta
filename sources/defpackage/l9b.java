@@ -1,28 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class l9b extends LinearLayout {
-    public TextView a;
-    public boolean b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class l9b extends FrameLayout {
+    public final float a;
+    public final m9b b;
+
+    public l9b(m9b m9bVar, Context context, float f) {
+        super(context);
+        this.b = m9bVar;
+        this.a = f;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
-        if (this.b && (view = (View) getParent()) != null && getMeasuredHeight() < (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - pl.M(24.0f))) {
-            setMeasuredDimension(getMeasuredWidth(), measuredHeight);
-        }
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        u31.a(this.b.c, new ty(this, (byte) 19));
     }
 
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
-        this.b = z;
-        requestLayout();
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        u31.h(this.b.c);
     }
 }

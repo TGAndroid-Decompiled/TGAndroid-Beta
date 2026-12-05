@@ -1,14 +1,32 @@
 package defpackage;
-public abstract class xze {
-    public static float a(float f, float f2, float f3, float f4) {
-        double d = f - f3;
-        double d2 = f2 - f4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+
+import android.os.IBinder;
+import android.os.IInterface;
+public final class xze extends w35 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        if (queryLocalInterface instanceof gif) {
+            return (gif) queryLocalInterface;
+        }
+        return new gif(iBinder);
     }
 
-    public static float b(int i, int i2, int i3, int i4) {
-        double d = i - i3;
-        double d2 = i2 - i4;
-        return (float) Math.sqrt((d2 * d2) + (d * d));
+    @Override
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

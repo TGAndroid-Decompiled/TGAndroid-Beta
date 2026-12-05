@@ -1,28 +1,16 @@
 package defpackage;
 
 import android.content.Context;
-public final class ss1 extends iw1 {
-    public final cw1 N;
+public final class ss1 extends nhc {
+    public final bw1 d0;
 
-    public ss1(cw1 cw1Var, Context context, stb stbVar, mr1 mr1Var, jm0 jm0Var) {
-        super(context, stbVar, mr1Var, jm0Var);
-        this.N = cw1Var;
+    public ss1(bw1 bw1Var, Context context) {
+        super(context);
+        this.d0 = bw1Var;
     }
 
     @Override
-    public final void setVisibility(int i) {
-        boolean z;
-        super.setVisibility(i);
-        prf prfVar = this.N.Bd;
-        boolean z2 = false;
-        if (i == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (getMeasuredWidth() > 0) {
-            z2 = true;
-        }
-        prfVar.s(3, z, z2);
+    public final hvb getResourceProvider() {
+        return this.d0.Da;
     }
 }

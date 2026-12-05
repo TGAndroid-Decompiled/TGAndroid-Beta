@@ -1,28 +1,53 @@
 package defpackage;
-public final class xvb implements ewb {
-    public boolean a;
-    public final cw1 b;
 
-    public xvb(cw1 cw1Var, boolean z) {
-        this.b = cw1Var;
-        this.a = z;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+public final class xvb extends View {
+    public static final int c = 0;
+    public final Paint a;
+    public int[] b;
+
+    public xvb(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        this.b = new int[7];
     }
 
     @Override
-    public final void E(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        aw1 aw1Var = this.b.Da;
-        aw1Var.q(aw1Var.f, aw1Var.g, z, Boolean.valueOf(z2), false);
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() * 0.5f;
+        float measuredHeight = getMeasuredHeight() * 0.5f;
+        float M = pl.M(5.0f);
+        float M2 = pl.M(20.0f) - M;
+        Paint.Style style = Paint.Style.FILL;
+        Paint paint = this.a;
+        paint.setStyle(style);
+        int i = 0;
+        paint.setColor(this.b[0]);
+        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
+        double d = 0.0d;
+        while (i < 6) {
+            i++;
+            paint.setColor(this.b[i]);
+            canvas.drawCircle((((float) Math.sin(d)) * M2) + measuredWidth, measuredHeight - (((float) Math.cos(d)) * M2), M, paint);
+            d += 1.0471975511965976d;
+        }
     }
 
     @Override
-    public final boolean b() {
-        return this.a;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setText(ag6.M0(2131751972, "ColorPickerMainColor"));
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        accessibilityNodeInfo.setEnabled(true);
     }
 
     @Override
-    public final boolean p() {
-        return true;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(pl.M(62.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(62.0f), 1073741824));
     }
 }

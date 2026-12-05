@@ -1,93 +1,47 @@
 package defpackage;
 
-import android.os.SystemClock;
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class p29 implements RequestTimeDelegate {
-    public final byte a;
-    public final lka b;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class p29 extends as4 {
+    public final pz9 b;
+    public final rq3 c;
+    public final AtomicBoolean d;
 
-    public p29(lka lkaVar, byte b) {
-        this.a = b;
-        this.b = lkaVar;
+    public p29(pz9 pz9Var) {
+        super(pz9Var);
+        this.b = pz9Var;
+        this.c = new rq3();
+        this.d = new AtomicBoolean(false);
     }
 
     @Override
-    public final void run(final long j) {
-        byte b = this.a;
-        final lka lkaVar = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        lka lkaVar2 = lkaVar;
-                        switch (b2) {
-                            case 0:
-                                lkaVar2.e = SystemClock.elapsedRealtime();
-                                lkaVar2.c = false;
-                                if (j2 == -1) {
-                                    lkaVar2.d = false;
-                                    lkaVar2.b = 0L;
-                                } else {
-                                    lkaVar2.b = j2;
-                                    lkaVar2.d = true;
-                                }
-                                es7.e().k(282, lkaVar2);
-                                return;
-                            default:
-                                lkaVar2.e = SystemClock.elapsedRealtime();
-                                lkaVar2.c = false;
-                                if (j2 == -1) {
-                                    lkaVar2.d = false;
-                                    lkaVar2.b = 0L;
-                                } else {
-                                    lkaVar2.b = j2;
-                                    lkaVar2.d = true;
-                                }
-                                es7.e().k(282, lkaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        long j2 = j;
-                        lka lkaVar2 = lkaVar;
-                        switch (b2) {
-                            case 0:
-                                lkaVar2.e = SystemClock.elapsedRealtime();
-                                lkaVar2.c = false;
-                                if (j2 == -1) {
-                                    lkaVar2.d = false;
-                                    lkaVar2.b = 0L;
-                                } else {
-                                    lkaVar2.b = j2;
-                                    lkaVar2.d = true;
-                                }
-                                es7.e().k(282, lkaVar2);
-                                return;
-                            default:
-                                lkaVar2.e = SystemClock.elapsedRealtime();
-                                lkaVar2.c = false;
-                                if (j2 == -1) {
-                                    lkaVar2.d = false;
-                                    lkaVar2.b = 0L;
-                                } else {
-                                    lkaVar2.b = j2;
-                                    lkaVar2.d = true;
-                                }
-                                es7.e().k(282, lkaVar2);
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final void a(long j, int i, int i2, int i3, i9c i9cVar) {
+        h().a(j, i, i2, i3, i9cVar);
+    }
+
+    @Override
+    public final void b(l48 l48Var, int i, int i2) {
+        h().b(l48Var, i, i2);
+    }
+
+    @Override
+    public final int c(y83 y83Var, int i, boolean z) {
+        return h().c(y83Var, i, z);
+    }
+
+    @Override
+    public final void e(int i, l48 l48Var) {
+        h().e(i, l48Var);
+    }
+
+    @Override
+    public final int f(y83 y83Var, int i, boolean z) {
+        return h().f(y83Var, i, z);
+    }
+
+    public final j9c h() {
+        if (this.d.get()) {
+            return this.c;
         }
+        return this.b;
     }
 }

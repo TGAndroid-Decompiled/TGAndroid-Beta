@@ -79,7 +79,7 @@ public final class e54 implements Set, Serializable {
     @Override
     public final Object[] toArray(Object[] objArr) {
         objArr.getClass();
-        return lb3.c(this, objArr);
+        return kb3.c(this, objArr);
     }
 
     public final String toString() {
@@ -88,6 +88,6 @@ public final class e54 implements Set, Serializable {
 
     @Override
     public final Object[] toArray() {
-        return lb3.b(this);
+        return kb3.b(this);
     }
 }

@@ -1,25 +1,32 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-public final class xw8 extends URLSpan {
-    public final String a;
-    public final gx8 b;
+import android.graphics.Paint;
+import org.telegram.ui.ProfileActivity;
+public final class xw8 extends Paint {
+    public final byte a;
+    public final Object b;
 
-    public xw8(gx8 gx8Var, String str, String str2) {
-        super(str);
-        this.b = gx8Var;
-        this.a = str2;
+    public xw8(Object obj, byte b) {
+        super(1);
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void onClick(View view) {
-        l11.u(this.b.e.getParentActivity(), this.a);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
+                return;
+            default:
+                super.setAlpha(i);
+                bv9 bv9Var = (bv9) obj;
+                bv9Var.a.setAlpha(Math.round(i * 0.2f));
+                bv9Var.invalidate();
+                return;
+        }
     }
 }

@@ -1,86 +1,118 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 public interface oj8 {
-    boolean B();
+    void A(int i);
 
-    boolean B0();
+    CharSequence B(int i);
 
-    boolean C(boolean z, float f, n4a n4aVar);
+    void C();
 
-    void C0(int i);
+    int D(int i, emc emcVar);
 
-    boolean D();
+    void E(boolean z);
 
-    void F(Rect rect);
+    void F();
 
-    View G(LaunchActivity launchActivity);
+    int G();
 
-    void H(View view);
+    boolean H();
 
-    void L(View view);
+    void I();
 
-    View M();
+    boolean J();
+
+    boolean K();
+
+    void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2);
+
+    pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
 
     boolean N();
 
-    void O(tj8 tj8Var);
+    boolean O();
 
-    int P();
+    boolean P();
 
-    void R();
+    boolean Q();
 
-    int S();
+    int R(Object obj);
 
-    void T(float f);
+    int S(int i);
 
-    boolean W();
+    boolean T();
 
-    boolean X();
+    boolean U();
 
-    jl8 a0();
+    e97 V();
 
-    void b();
+    void W();
 
-    boolean c0();
+    void X(int i);
 
-    void d(long j);
+    void Y(bw1 bw1Var);
 
-    void e0();
+    void Z(int i);
 
-    boolean g();
+    long a();
 
-    long getDuration();
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(emc emcVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
 
     void j();
 
-    long k();
+    or5 k(int i);
 
-    void l(View view);
+    boolean l();
 
-    void l0(View view);
+    void m();
 
-    void n0();
+    void n();
 
-    int o0();
+    boolean o();
 
-    int p();
+    boolean p();
 
-    float q0();
+    boolean q();
 
-    void r(SurfaceTexture surfaceTexture, Bitmap bitmap);
+    void r();
 
-    void t0(int i, ArrayList arrayList);
+    boolean s();
 
-    boolean u();
+    boolean t();
 
-    void w0(Canvas canvas, int i, int i2);
+    HashMap u();
 
-    boolean x0();
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

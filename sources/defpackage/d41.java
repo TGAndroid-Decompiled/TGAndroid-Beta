@@ -63,20 +63,20 @@ public abstract class d41 {
         return sb.toString();
     }
 
-    public static te9 b(xu4 xu4Var, ArrayList arrayList) {
-        hs5 p = ks5.p();
+    public static yf9 b(fv4 fv4Var, ArrayList arrayList) {
+        os5 p = rs5.p();
         for (int i = 0; i < arrayList.size(); i++) {
             Bundle bundle = (Bundle) arrayList.get(i);
             bundle.getClass();
-            p.c(xu4Var.apply(bundle));
+            p.c(fv4Var.apply(bundle));
         }
         return p.f();
     }
 
-    public static ArrayList c(Collection collection, xu4 xu4Var) {
+    public static ArrayList c(Collection collection, fv4 fv4Var) {
         ArrayList arrayList = new ArrayList(collection.size());
         for (Object obj : collection) {
-            arrayList.add((Bundle) xu4Var.apply(obj));
+            arrayList.add((Bundle) fv4Var.apply(obj));
         }
         return arrayList;
     }

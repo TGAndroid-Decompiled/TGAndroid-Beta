@@ -1,59 +1,56 @@
 package defpackage;
-public abstract class s19 extends ta1 implements d16 {
-    public final boolean a;
 
-    public s19(java.lang.Object r9, java.lang.Class r10, java.lang.String r11, java.lang.String r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s19.<init>(java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
-    }
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class s19 extends dsb {
+    public final e7b a0;
+    public final int b0;
+    public final vj8 c0;
 
-    @Override
-    public final d16 getReflected() {
-        if (!this.a) {
-            a16 compute = compute();
-            if (compute != this) {
-                return (d16) compute;
-            }
-            throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
-        }
-        rkc.e("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
-        return null;
-    }
-
-    @Override
-    public final a16 compute() {
-        if (this.a) {
-            return this;
-        }
-        return super.compute();
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof s19) {
-            s19 s19Var = (s19) obj;
-            if (getOwner().equals(s19Var.getOwner()) && getName().equals(s19Var.getName()) && getSignature().equals(s19Var.getSignature()) && qv5.a(getBoundReceiver(), s19Var.getBoundReceiver())) {
-                return true;
-            }
-            return false;
-        } else if (!(obj instanceof d16)) {
-            return false;
+    public s19(int i, hvb hvbVar, Context context) {
+        super(context, hvbVar);
+        int i2;
+        this.a0 = new e7b(1, 15);
+        this.c0 = new vj8(this, (byte) 23);
+        if (i == 1) {
+            i2 = lvb.Wk;
         } else {
-            return obj.equals(compute());
+            i2 = lvb.Dk;
         }
+        this.b0 = i2;
     }
 
-    public final int hashCode() {
-        int hashCode = getName().hashCode();
-        return getSignature().hashCode() + ((hashCode + (getOwner().hashCode() * 31)) * 31);
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e = rc6.e(131072);
+        vj8 vj8Var = this.c0;
+        if (e) {
+            e7b e7bVar = this.a0;
+            e7bVar.d();
+            e7bVar.a(canvas, lvb.w0(null, this.b0, false));
+            yi2.d().a(15, vj8Var);
+        } else {
+            yi2.d().g(vj8Var);
+        }
+        super.dispatchDraw(canvas);
     }
 
-    public final String toString() {
-        a16 compute = compute();
-        if (compute != this) {
-            return compute.toString();
-        }
-        return "property " + getName() + " (Kotlin reflection is not available)";
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        yi2.d().g(this.c0);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        x89 x89Var = this.e;
+        float width = (x89Var.getWidth() / 2.0f) + x89Var.getX();
+        float y = x89Var.getY();
+        float height = ((x89Var.getHeight() / 2.0f) + (y + x89Var.getPaddingTop())) - pl.M(3.0f);
+        RectF rectF = pl.P;
+        rectF.set(width - pl.M(16.0f), height - pl.M(16.0f), width + pl.M(16.0f), height + pl.M(16.0f));
+        this.a0.g(rectF);
     }
 }

@@ -1,23 +1,17 @@
 package defpackage;
+public final class tke implements gx7 {
+    public static final tke a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class tke extends c4 {
-    public static final Parcelable.Creator<tke> CREATOR = new y9e((byte) 14);
-    public final int a;
-    public final ypd b;
-
-    public tke(int i, ypd ypdVar) {
-        this.a = i;
-        this.b = ypdVar;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,12 +1,9 @@
 package defpackage;
-
-import android.net.Uri;
 public final class bx6 {
-    public Uri a;
-    public String b;
-    public String c;
-    public int d;
-    public int e;
-    public String f;
-    public String g;
+    public long a;
+    public long b = Long.MIN_VALUE;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
 }

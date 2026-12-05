@@ -1,17 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class rgc extends c4 {
-    public static final Parcelable.Creator<rgc> CREATOR = new yse((byte) 29);
-    public String a;
-    public String b;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class rgc implements View.OnClickListener {
+    public final byte a;
+    public final UndoView b;
+
+    public rgc(UndoView undoView, byte b) {
+        this.a = b;
+        this.b = undoView;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    public final void onClick(View view) {
+        byte b = this.a;
+        UndoView undoView = this.b;
+        switch (b) {
+            case 0:
+                int i = UndoView.j0;
+                if (undoView.a()) {
+                    undoView.d(1, false);
+                    return;
+                }
+                return;
+            default:
+                int i2 = UndoView.j0;
+                undoView.d(1, false);
+                return;
+        }
     }
 }

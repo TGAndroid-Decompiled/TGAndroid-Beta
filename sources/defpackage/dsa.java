@@ -1,23 +1,16 @@
 package defpackage;
-public final class dsa implements k4a {
-    @Override
-    public final boolean c() {
-        return true;
-    }
+
+import android.telephony.SubscriptionManager;
+import org.telegram.messenger.Utilities;
+public final class dsa extends SubscriptionManager.OnSubscriptionsChangedListener {
+    public boolean a;
 
     @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final j4a e(long j) {
-        m4a m4aVar = new m4a(j, 0L);
-        return new j4a(m4aVar, m4aVar);
-    }
-
-    @Override
-    public final long h() {
-        return -9223372036854775807L;
+    public final void onSubscriptionsChanged() {
+        if (this.a) {
+            this.a = false;
+        } else {
+            Utilities.d.b(new cl6((byte) 29));
+        }
     }
 }

@@ -1,94 +1,509 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
-public final class w6d implements n7d {
-    public final ty2 a;
+import android.net.Uri;
+import android.os.Build;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import j$.util.concurrent.atomic.DesugarAtomicInteger;
+import java.net.IDN;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+public final class w6d implements kr4 {
+    public static w6d A;
+    public static final Object y = new Object();
+    public static w6d z;
     public final String b;
-    public final j7d c;
-    public final stb d;
-    public final Paint e = new Paint(1);
-    private final Path f = new Path();
-    public o7d h;
-    public int n;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public final ServerSocket i;
+    public WebView o;
+    public kz5 p;
+    public boolean q;
     public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public boolean v;
+    public int w;
+    public q6d x;
+    public final Object a = new Object();
+    public final ExecutorService j = Executors.newCachedThreadPool();
+    public final ExecutorService k = Executors.newSingleThreadExecutor();
+    public final AtomicInteger l = new AtomicInteger(1);
+    public final HashMap m = new HashMap();
+    public final ArrayDeque n = new ArrayDeque();
 
-    public w6d(ty2 ty2Var, int i, TLRPC.BotInlineResult botInlineResult, stb stbVar) {
-        this.a = ty2Var;
-        this.d = stbVar;
-        String w = c7d.w(i, botInlineResult);
-        this.b = w;
-        this.c = c7d.h(w);
-    }
-
-    public final void a(Canvas canvas, float f, float f2) {
-        int i;
-        j7d j7dVar = this.c;
-        if (j7dVar != null && (i = this.n) > 0) {
-            int min = Math.min(c7d.c(this.b, j7dVar, i), pl.M(320.0f));
-            float M = pl.M(mka.T0);
-            canvas.save();
-            canvas.translate(f, f2);
-            this.f.rewind();
-            RectF rectF = pl.P;
-            rectF.set(0.0f, 0.0f, this.n, min);
-            this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
-            canvas.clipPath(this.f);
-            Paint paint = this.e;
-            paint.setColor(wtb.v0(wtb.rb, this.d) | (-16777216));
-            canvas.drawRect(rectF, paint);
-            o7d o7dVar = this.h;
-            if (o7dVar != null && o7dVar.c(canvas, this.n)) {
-                this.a.postInvalidateOnAnimation();
-            }
-            canvas.restore();
+    public w6d(du9 du9Var, String str, byte[] bArr) {
+        String r;
+        this.b = (String) du9Var.d;
+        String str2 = (String) du9Var.b;
+        this.c = str2;
+        String str3 = (String) du9Var.c;
+        String o = str3.isEmpty() ? "/" : wx6.o("/", str3, "/");
+        this.d = o;
+        this.e = str;
+        String concat = "https://".concat(str2);
+        this.f = concat;
+        byte[] bArr2 = new byte[32];
+        new SecureRandom().nextBytes(bArr2);
+        String encodeToString = Base64.encodeToString(bArr2, 11);
+        this.h = encodeToString;
+        if (str3.isEmpty()) {
+            r = "tdesktop-web-proxy-bridge-v1\n".concat(str2);
+        } else {
+            r = tg4.r("tdesktop-web-proxy-bridge-v2\n", str2, "\n", str3);
         }
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(bArr, "HmacSHA256"));
+        StringBuilder m = wub.m(concat, o, "?bridge=", Base64.encodeToString(mac.doFinal(r.getBytes(StandardCharsets.UTF_8)), 11), "#android=");
+        m.append(encodeToString);
+        this.g = m.toString();
+        this.i = new ServerSocket(0, 64, InetAddress.getByName("127.0.0.1"));
     }
 
-    public final void c(int i) {
-        j7d j7dVar = this.c;
-        if (j7dVar != null && i > 0) {
-            this.n = i;
-            j7dVar.m(i);
-            if (!this.r) {
-                this.r = true;
-                j7dVar.k(u7d.a(this.d, true));
-                o7d o7dVar = this.h;
-                if (o7dVar == null) {
-                    o7dVar = new o7d(this, pl.p);
-                    this.h = o7dVar;
+    public static byte[] f(String str) {
+        byte[] bArr;
+        if (str == null) {
+            return null;
+        }
+        String trim = str.trim();
+        if ((trim.length() == 32 || trim.length() == 34) && trim.matches("[0-9a-fA-F]+")) {
+            int length = trim.length() / 2;
+            bArr = new byte[length];
+            for (int i = 0; i < length; i++) {
+                int i2 = i << 1;
+                bArr[i] = (byte) Integer.parseInt(trim.substring(i2, i2 + 2), 16);
+            }
+        } else {
+            try {
+                bArr = Base64.decode(trim, 10);
+            } catch (Exception unused) {
+                return null;
+            }
+        }
+        if (bArr.length != 16 && (bArr.length != 17 || (bArr[0] & 255) != 221)) {
+            return null;
+        }
+        return bArr;
+    }
+
+    public static du9 k(String str) {
+        String str2;
+        String str3;
+        String[] split;
+        if (str != null) {
+            int indexOf = str.indexOf(47);
+            if (indexOf >= 0) {
+                str2 = str.substring(0, indexOf);
+            } else {
+                str2 = str;
+            }
+            String l = l(str2);
+            if (indexOf >= 0) {
+                str3 = str.substring(indexOf + 1);
+            } else {
+                str3 = "";
+            }
+            if (!TextUtils.isEmpty(l) && str3.length() <= 128) {
+                if (!str3.isEmpty()) {
+                    for (String str4 : str3.split("/", -1)) {
+                        if (!str4.isEmpty() && Character.isLetterOrDigit(str4.charAt(0))) {
+                            for (int i = 0; i < str4.length(); i++) {
+                                char charAt = str4.charAt(i);
+                                if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && ((charAt < '0' || charAt > '9') && charAt != '_' && charAt != '-'))) {
+                                    return null;
+                                }
+                            }
+                        } else {
+                            return null;
+                        }
+                    }
                 }
-                o7dVar.b(j7dVar);
-                this.h.q(true);
-                c7d.u(j7dVar);
+                return new du9(l, str3);
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public static String l(String str) {
+        String[] split;
+        if (str == null) {
+            return "";
+        }
+        String trim = str.trim();
+        if (trim.endsWith(".")) {
+            trim = zt2.m(1, 0, trim);
+        }
+        try {
+            String lowerCase = IDN.toASCII(trim, 2).toLowerCase(Locale.US);
+            if (lowerCase.length() <= 253 && lowerCase.indexOf(46) > 0 && !lowerCase.contains(":") && !lowerCase.matches("[0-9.]+")) {
+                for (String str2 : lowerCase.split("\\.", -1)) {
+                    if (str2.isEmpty() || str2.length() > 63 || str2.startsWith("-") || str2.endsWith("-")) {
+                        return "";
+                    }
+                }
+                return lowerCase;
+            }
+        } catch (Exception unused) {
+        }
+        return "";
+    }
+
+    public static int o(String str, String str2) {
+        boolean z2;
+        du9 k = k(str);
+        byte[] f = f(str2);
+        if (k != null && f != null) {
+            try {
+                z2 = i7d.a("WEB_MESSAGE_LISTENER");
+            } catch (Throwable th) {
+                ef4.g(th, true);
+                z2 = false;
+            }
+            if (z2) {
+                synchronized (y) {
+                    w6d w6dVar = z;
+                    if (w6dVar != null && !w6dVar.i.isClosed() && z.b.equals((String) k.d) && z.e.equals(str2)) {
+                        return z.i.getLocalPort();
+                    }
+                    w6d w6dVar2 = z;
+                    if (w6dVar2 != null) {
+                        w6dVar2.q();
+                        z = null;
+                    }
+                    try {
+                        w6d w6dVar3 = new w6d(k, str2, f);
+                        z = w6dVar3;
+                        hs hsVar = hs.f;
+                        if (hsVar != null) {
+                            hsVar.d.add(w6dVar3);
+                        }
+                        w6dVar3.j.execute(new t6d(w6dVar3, (byte) 1));
+                        pl.e3(new t6d(w6dVar3, (byte) 2));
+                        return z.i.getLocalPort();
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        w6d w6dVar4 = z;
+                        if (w6dVar4 != null) {
+                            w6dVar4.q();
+                            z = null;
+                        }
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    public static void p() {
+        synchronized (y) {
+            w6d w6dVar = z;
+            if (w6dVar != null) {
+                w6dVar.q();
+                z = null;
             }
         }
     }
 
     @Override
-    public final void i() {
-        this.a.invalidate();
+    public final void b() {
+        pl.e3(new t6d(this, (byte) 2));
+    }
+
+    public final void c() {
+        int andUpdate;
+        while (true) {
+            try {
+                Socket accept = this.i.accept();
+                accept.setTcpNoDelay(true);
+                synchronized (this.a) {
+                    if (!this.u && this.m.size() < 64) {
+                        while (true) {
+                            andUpdate = DesugarAtomicInteger.getAndUpdate(this.l, new Object());
+                            if (andUpdate != 0 && !this.m.containsKey(Integer.valueOf(andUpdate))) {
+                                break;
+                            }
+                        }
+                        v6d v6dVar = new v6d(andUpdate, accept);
+                        this.m.put(Integer.valueOf(andUpdate), v6dVar);
+                        if (this.t) {
+                            v6dVar.e = true;
+                            n(1, andUpdate, null);
+                        }
+                        this.j.execute(new ixc(this, v6dVar, (byte) 23));
+                    } else {
+                        try {
+                            accept.close();
+                        } catch (Exception unused) {
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                synchronized (this.a) {
+                    if (this.u) {
+                        return;
+                    }
+                    ef4.g(e, true);
+                    h();
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void d(v6d v6dVar, boolean z2) {
+        boolean z3;
+        synchronized (this.a) {
+            if (this.m.get(Integer.valueOf(v6dVar.a)) != v6dVar) {
+                return;
+            }
+            this.m.remove(Integer.valueOf(v6dVar.a));
+            if (z2 && this.t && v6dVar.e) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            this.a.notifyAll();
+            try {
+                v6dVar.b.close();
+            } catch (Exception unused) {
+            }
+            if (z3) {
+                n(3, v6dVar.a, null);
+            }
+        }
+    }
+
+    public final void e() {
+        boolean z2;
+        synchronized (this.a) {
+            if (!this.u && this.o == null) {
+                hs hsVar = hs.f;
+                if (hsVar != null) {
+                    if (hsVar.a == 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (z2) {
+                        this.v = true;
+                        return;
+                    }
+                }
+                this.v = false;
+                g();
+                try {
+                    WebView webView = new WebView(a.b);
+                    this.o = webView;
+                    this.q = i7d.a("WEB_MESSAGE_ARRAY_BUFFER");
+                    this.r = false;
+                    webView.setBackgroundColor(0);
+                    WebSettings settings = webView.getSettings();
+                    settings.setJavaScriptEnabled(true);
+                    settings.setDomStorageEnabled(false);
+                    settings.setDatabaseEnabled(false);
+                    settings.setAllowFileAccess(false);
+                    settings.setAllowContentAccess(false);
+                    settings.setCacheMode(2);
+                    settings.setJavaScriptCanOpenWindowsAutomatically(false);
+                    settings.setSupportMultipleWindows(false);
+                    settings.setGeolocationEnabled(false);
+                    settings.setMediaPlaybackRequiresUserGesture(true);
+                    settings.setMixedContentMode(1);
+                    if (Build.VERSION.SDK_INT >= 26) {
+                        settings.setSafeBrowsingEnabled(true);
+                    }
+                    webView.setWebViewClient(new fv(this, (byte) 3));
+                    HashSet hashSet = new HashSet();
+                    hashSet.add(this.f);
+                    f7d.a(webView, "TelegramWebProxy", hashSet, new t0c(this, (byte) 20));
+                    webView.loadUrl(this.g);
+                } catch (Exception e) {
+                    ef4.g(e, true);
+                    h();
+                }
+            }
+        }
+    }
+
+    public final void g() {
+        WebView webView = this.o;
+        this.o = null;
+        this.p = null;
+        this.r = false;
+        if (webView != null) {
+            try {
+                webView.stopLoading();
+                webView.loadUrl("about:blank");
+                webView.removeAllViews();
+                webView.destroy();
+            } catch (Exception e) {
+                ef4.g(e, true);
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.a) {
+            if (!this.u && !this.v) {
+                this.v = true;
+                int i = 0;
+                this.t = false;
+                this.p = null;
+                this.n.clear();
+                this.w = 0;
+                ArrayList arrayList = new ArrayList(this.m.values());
+                this.m.clear();
+                this.a.notifyAll();
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    try {
+                        ((v6d) obj).b.close();
+                    } catch (Exception unused) {
+                    }
+                }
+                pl.e3(new t6d(this, (byte) 3));
+            }
+        }
+    }
+
+    public final void i(String str, kz5 kz5Var) {
+        w6d w6dVar;
+        try {
+            JSONObject jSONObject = new JSONObject(str);
+            String optString = jSONObject.optString("t");
+            if ("tproxy-android-init".equals(optString) && jSONObject.optInt("v") == 1 && this.h.equals(jSONObject.optString("nonce"))) {
+                synchronized (this.a) {
+                    if (!this.u && this.p == null) {
+                        this.p = kz5Var;
+                        if (this.q) {
+                            this.r = true;
+                            n(16, 0, new byte[]{1});
+                            return;
+                        }
+                        WebView webView = this.o;
+                        tyc tycVar = new tyc(this, webView, kz5Var, (byte) 10);
+                        pl.f3(tycVar, 5000L);
+                        try {
+                            w6dVar = this;
+                        } catch (Exception e) {
+                            e = e;
+                            w6dVar = this;
+                        }
+                        try {
+                            webView.evaluateJavascript("(function(){\n'use strict';\ntry {\n var bridge=window.TelegramWebProxy;\n if(!bridge||typeof bridge.postMessage!=='function'||typeof bridge.onmessage!=='function')return false;\n var nativePost=bridge.postMessage;\n var receive=bridge.onmessage;\n var prefix='tproxy-base64:';\n var maxBytes=1048584;\n var maxChars=1398112;\n function post(value){\n  if(value instanceof ArrayBuffer){\n   if(value.byteLength>maxBytes)throw new Error('WEB proxy frame too large');\n   var bytes=new Uint8Array(value),parts=[];\n   for(var i=0;i<bytes.length;i+=8192){\n    parts.push(String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+8192,bytes.length))));\n   }\n   nativePost.call(bridge,prefix+btoa(parts.join('')));\n  }else nativePost.call(bridge,value);\n }\n function onmessage(event){\n  var data=event.data;\n  if(typeof data==='string'&&data.indexOf(prefix)===0){\n   try {\n    var encoded=data.substring(prefix.length);\n    if(encoded.length>maxChars)throw new Error('WEB proxy frame too large');\n    var binary=atob(encoded);\n    if(binary.length>maxBytes)throw new Error('WEB proxy frame too large');\n    var bytes=new Uint8Array(binary.length);\n    for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);\n    receive.call(bridge,{data:bytes.buffer});\n   }catch(error){nativePost.call(bridge,'{\"t\":\"close\"}');}\n  }else receive.call(bridge,event);\n }\n bridge.postMessage=post;\n bridge.onmessage=onmessage;\n return bridge.postMessage===post&&bridge.onmessage===onmessage;\n}catch(error){return false;}\n})()\n", new s5d(w6dVar, tycVar, webView, kz5Var, (byte) 2));
+                        } catch (Exception e2) {
+                            e = e2;
+                            Exception exc = e;
+                            pl.r(tycVar);
+                            ef4.g(exc, true);
+                            ef4.d("WEB proxy: Base64 bridge installation threw an exception; transport stopped");
+                            w6dVar.q();
+                        }
+                    }
+                }
+            } else if ("close".equals(optString) || "failed".equals(jSONObject.optString("state"))) {
+                h();
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    public final boolean j(WebView webView) {
+        String url = webView.getUrl();
+        if (url != null) {
+            Uri parse = Uri.parse(url);
+            if ("https".equalsIgnoreCase(parse.getScheme()) && this.c.equalsIgnoreCase(parse.getHost()) && parse.getUserInfo() == null && parse.getPort() == -1 && this.d.equals(parse.getPath())) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final void m(byte[] r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w6d.m(byte[]):void");
+    }
+
+    public final void n(int i, int i2, byte[] bArr) {
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        byte[] array = ByteBuffer.allocate(bArr.length + 8).put((byte) i).put((byte) (i2 >> 16)).put((byte) (i2 >> 8)).put((byte) i2).putInt(bArr.length).put(bArr).array();
+        synchronized (this.a) {
+            if (!this.u && this.n.size() < 8192 && this.w <= 67108864 - array.length) {
+                this.n.add(array);
+                this.w += array.length;
+                pl.e3(new t6d(this, (byte) 4));
+                return;
+            }
+            h();
+        }
+    }
+
+    public final void q() {
+        synchronized (this.a) {
+            if (this.u) {
+                return;
+            }
+            this.u = true;
+            this.t = false;
+            this.v = false;
+            ArrayList arrayList = new ArrayList(this.m.values());
+            this.m.clear();
+            this.n.clear();
+            this.w = 0;
+            this.a.notifyAll();
+            try {
+                this.i.close();
+            } catch (Exception unused) {
+            }
+            hs hsVar = hs.f;
+            if (hsVar != null) {
+                hsVar.d.remove(this);
+            }
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                try {
+                    ((v6d) obj).b.close();
+                } catch (Exception unused2) {
+                }
+            }
+            pl.e3(new t6d(this, (byte) 0));
+            this.j.shutdownNow();
+            this.k.shutdownNow();
+        }
     }
 
     @Override
-    public final void k() {
-        ty2 ty2Var = this.a;
-        ty2Var.requestLayout();
-        ty2Var.invalidate();
-    }
-
-    @Override
-    public final void b(boolean z) {
-    }
-
-    @Override
-    public final void d() {
-    }
-
-    @Override
-    public final void setCursor(String str) {
+    public final void a() {
     }
 }

@@ -1,17 +1,43 @@
 package defpackage;
-public final class mqd implements xv7 {
-    public static final mqd a = new Object();
+public abstract class mqd {
+    public static final ct8 a = new ct8("NO_THREAD_ELEMENTS", (byte) 19);
+    public static final oo2 b = new oo2((byte) 6);
+    public static final oo2 c = new oo2((byte) 7);
+    public static final oo2 d = new oo2((byte) 8);
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    public static final void a(jz2 jz2Var, Object obj) {
+        if (obj != a) {
+            if (obj instanceof syb) {
+                fz2[] fz2VarArr = ((syb) obj).b;
+                int length = fz2VarArr.length - 1;
+                if (length < 0) {
+                    return;
+                }
+                fz2 fz2Var = fz2VarArr[length];
+                throw null;
+            }
+            jz2Var.fold(null, c).getClass();
+            ucc.d();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
+    public static final Object b(jz2 jz2Var) {
+        Object fold = jz2Var.fold(0, b);
+        fold.getClass();
+        return fold;
+    }
+
+    public static final Object c(jz2 jz2Var, Object obj) {
         if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+            obj = b(jz2Var);
         }
-        throw new ClassCastException();
+        if (obj == 0) {
+            return a;
+        }
+        if (obj instanceof Integer) {
+            return jz2Var.fold(new syb(((Number) obj).intValue(), jz2Var), d);
+        }
+        ucc.d();
+        return null;
     }
 }

@@ -20,9 +20,9 @@ public class SequenceParameterSetRbsp {
     public SequenceParameterSetRbsp(InputStream inputStream) {
         int i;
         ?? obj = new Object();
-        yk1 yk1Var = new yk1((byte) 0);
-        yk1Var.b = new char[50];
-        obj.e = yk1Var;
+        xk1 xk1Var = new xk1((byte) 0);
+        xk1Var.b = new char[50];
+        obj.e = xk1Var;
         obj.a = inputStream;
         obj.b = inputStream.read();
         obj.c = inputStream.read();

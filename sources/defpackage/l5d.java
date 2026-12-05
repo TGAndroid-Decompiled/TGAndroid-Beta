@@ -1,127 +1,45 @@
 package defpackage;
 
-import java.net.URI;
-import java.security.SecureRandom;
-import java.util.TreeMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 public final class l5d {
-    public final khe a;
-    public short b;
+    public ii2 a;
+    public qd b;
+    public TextView c;
 
-    public l5d() {
+    public static void a(Context context, fkc fkcVar, Runnable runnable) {
         ?? obj = new Object();
-        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
-        this.a = obj;
-    }
-
-    public final i5d a(String str) {
-        String str2;
-        boolean z;
-        String str3;
-        int i;
-        SocketFactory socketFactory;
-        Matcher matcher;
-        Matcher matcher2;
-        short s = this.b;
-        if (str != null) {
-            if (s >= 0) {
-                URI create = URI.create(str);
-                if (create != null) {
-                    if (s >= 0) {
-                        String scheme = create.getScheme();
-                        String userInfo = create.getUserInfo();
-                        SecureRandom secureRandom = nk7.a;
-                        String host = create.getHost();
-                        if (host == null) {
-                            String rawAuthority = create.getRawAuthority();
-                            if (rawAuthority != null && (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) != null && matcher2.matches()) {
-                                host = matcher2.group(2);
-                            } else {
-                                host = null;
-                            }
-                            if (host == null) {
-                                String uri = create.toString();
-                                if (uri != null && (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) != null && matcher.matches()) {
-                                    host = matcher.group(2);
-                                } else {
-                                    str2 = null;
-                                    int port = create.getPort();
-                                    String rawPath = create.getRawPath();
-                                    String rawQuery = create.getRawQuery();
-                                    if (scheme == null && scheme.length() != 0) {
-                                        if (!"wss".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
-                                            if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
-                                                pf6.i("Bad scheme: ".concat(scheme));
-                                                return null;
-                                            }
-                                            z = false;
-                                        } else {
-                                            z = true;
-                                        }
-                                        if (str2 != null && str2.length() != 0) {
-                                            if (rawPath == null || rawPath.length() == 0) {
-                                                str3 = "/";
-                                            } else {
-                                                if (!rawPath.startsWith("/")) {
-                                                    rawPath = "/".concat(rawPath);
-                                                }
-                                                str3 = rawPath;
-                                            }
-                                            if (port >= 0) {
-                                                i = port;
-                                            } else if (z) {
-                                                i = 443;
-                                            } else {
-                                                i = 80;
-                                            }
-                                            this.a.getClass();
-                                            if (z) {
-                                                socketFactory = SSLSocketFactory.getDefault();
-                                            } else {
-                                                socketFactory = SocketFactory.getDefault();
-                                            }
-                                            qta qtaVar = new qta(socketFactory, new ra(str2, i), s, null, null);
-                                            qtaVar.d = 1;
-                                            qtaVar.e = (short) 250;
-                                            qtaVar.f = true;
-                                            if (port >= 0) {
-                                                str2 = str2 + ":" + port;
-                                            }
-                                            if (rawQuery != null) {
-                                                str3 = en4.x(str3, "?", rawQuery);
-                                            }
-                                            return new i5d(z, userInfo, str2, str3, qtaVar);
-                                        }
-                                        pf6.i("The host part is empty.");
-                                        return null;
-                                    }
-                                    pf6.i("The scheme part is empty.");
-                                    return null;
-                                }
-                            }
-                        }
-                        str2 = host;
-                        int port2 = create.getPort();
-                        String rawPath2 = create.getRawPath();
-                        String rawQuery2 = create.getRawQuery();
-                        if (scheme == null) {
-                        }
-                        pf6.i("The scheme part is empty.");
-                        return null;
-                    }
-                    pf6.i("The given timeout value is negative.");
-                    return null;
-                }
-                pf6.i("The given URI is null.");
-                return null;
-            }
-            pf6.i("The given timeout value is negative.");
-            return null;
-        }
-        pf6.i("The given URI is null.");
-        return null;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+        String M0 = ag6.M0(2131743789, null);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.S = M0;
+        LinearLayout i = io9.i(context, 1);
+        TextView textView = new TextView(context);
+        textView.setLetterSpacing(0.025f);
+        jwb.X(textView, lvb.j5, null);
+        textView.setTextSize(1, 14.0f);
+        i.addView(textView, j0f.t(-1, -2, 0, 24, 0, 24, 0));
+        ii2 ii2Var = new ii2(1, null, context);
+        obj.a = ii2Var;
+        ii2Var.getTextView().getLayoutParams().width = -1;
+        obj.a.getTextView().setTextSize(1, 14.0f);
+        i.addView(obj.a, j0f.t(-1, 48, 3, 8, 0, 8, 0));
+        boolean[] zArr = new boolean[1];
+        textView.setText(pl.U2(ag6.M0(2131752892, null)));
+        obj.a.e(pl.P2(ag6.M0(2131752893, null), -1, 0, new yg1(context, (byte) 28), null), "", false, false, false);
+        alertDialog$Builder.n(i);
+        alertDialog$Builder.j(ag6.M0(2131751728, null), new me((byte) 1, fkcVar, zArr));
+        alertDialog$Builder.g(ag6.M0(2131752562, null), new ucc((byte) 16));
+        obj.b = qdVar;
+        qdVar.show();
+        TextView textView2 = (TextView) obj.b.c(-1);
+        obj.c = textView2;
+        textView2.setEnabled(false);
+        obj.c.setAlpha(0.5f);
+        obj.a.setOnClickListener(new o2d(obj, (byte) 1));
+        obj.a.setBackground(lvb.f0(lvb.w0(null, lvb.i6, false), 7, -1));
+        obj.b.setOnDismissListener(new eg(zArr, runnable));
     }
 }

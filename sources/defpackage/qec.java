@@ -1,4 +1,6 @@
 package defpackage;
-public abstract class qec extends nz2 {
-    public static final int c = 0;
+
+import org.telegram.tgnet.TLRPC;
+public interface qec {
+    void j(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP);
 }

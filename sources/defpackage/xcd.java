@@ -1,18 +1,21 @@
 package defpackage;
 
-import android.os.Bundle;
-public interface xcd {
-    void F0(int i);
-
-    void H1();
-
-    void J(Bundle bundle);
-
-    void a();
-
-    ih0 c(ih0 ih0Var);
-
-    boolean m1();
-
-    void x1(su2 su2Var, no noVar, boolean z);
+import android.util.Log;
+public final class xcd {
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
+        }
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
+        }
+    }
 }

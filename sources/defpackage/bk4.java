@@ -1,73 +1,157 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class bk4 extends ka {
-    public CharSequence c;
-    public gg7 d;
-    public TLRPC.TL_dialogFilterSuggested e;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class bk4 extends od9 {
+    public final Context r;
+    public final ak4 s = new ak4(this);
+    public final ek4 w;
 
-    public final boolean equals(Object obj) {
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        if (obj == this) {
-            return true;
+    public bk4(ek4 ek4Var, Context context) {
+        this.w = ek4Var;
+        this.r = context;
+    }
+
+    @Override
+    public final String F(int i) {
+        return null;
+    }
+
+    @Override
+    public final void G(td9 td9Var, float f, int[] iArr) {
+        iArr[0] = 0;
+        iArr[1] = 0;
+    }
+
+    @Override
+    public final int M(int i) {
+        ek4 ek4Var = this.w;
+        ArrayList arrayList = ek4Var.n;
+        int i2 = 1;
+        if (i >= arrayList.size()) {
+            return 1;
         }
-        if (!(obj instanceof bk4)) {
-            return false;
+        int size = ((ArrayList) ek4Var.r.get(arrayList.get(i))).size();
+        if (i == 0) {
+            i2 = 0;
         }
-        bk4 bk4Var = (bk4) obj;
-        int i = bk4Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
+        return size + i2;
+    }
+
+    @Override
+    public final Object O(int i, int i2) {
+        return null;
+    }
+
+    @Override
+    public final int P(int i, int i2) {
+        if (i < this.w.n.size()) {
+            if (i != 0 && i2 == 0) {
+                return 0;
+            }
+            return 1;
         }
-        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, bk4Var.c)) {
-            return false;
+        return 2;
+    }
+
+    @Override
+    public final int R() {
+        ek4 ek4Var = this.w;
+        ArrayList arrayList = ek4Var.n;
+        int i = 0;
+        if (ek4Var.f.isEmpty() || (arrayList.isEmpty() && ek4Var.N)) {
+            return 0;
         }
-        int i3 = this.a;
-        if (i3 == 2) {
-            gg7 gg7Var = this.d;
-            if (gg7Var == null) {
-                z3 = true;
-            } else {
-                z3 = false;
-            }
-            gg7 gg7Var2 = bk4Var.d;
-            if (gg7Var2 == null) {
-                z4 = true;
-            } else {
-                z4 = false;
-            }
-            if (z3 != z4) {
-                return false;
-            }
-            if (gg7Var != null && gg7Var.a != gg7Var2.a) {
-                return false;
-            }
+        int size = arrayList.size();
+        if (!arrayList.isEmpty() && !ek4Var.O) {
+            i = 1;
         }
-        if (i3 == 5) {
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
-            if (tL_dialogFilterSuggested == null) {
-                z = true;
-            } else {
-                z = false;
-            }
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = bk4Var.e;
-            if (tL_dialogFilterSuggested2 == null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            if (z != z2) {
-                return false;
-            }
-            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
-                return false;
-            }
+        return size + i;
+    }
+
+    @Override
+    public final View T(int i, View view) {
+        ek4 ek4Var = this.w;
+        ArrayList arrayList = ek4Var.n;
+        if (view == null) {
+            view = new q95(this.r, null);
+            view.setBackgroundColor(lvb.w0(null, lvb.e7, false) & (-218103809));
         }
+        if (i == 0) {
+            view.setAlpha(0.0f);
+            return view;
+        }
+        if (i < arrayList.size()) {
+            view.setAlpha(1.0f);
+            ((q95) view).setText(ag6.e0(((e97) ((ArrayList) ek4Var.r.get((String) arrayList.get(i))).get(0)).k.date, false));
+        }
+        return view;
+    }
+
+    @Override
+    public final boolean V(int i, int i2, ue9 ue9Var) {
         return true;
+    }
+
+    @Override
+    public final void W(int i, int i2, ue9 ue9Var) {
+        boolean z;
+        ek4 ek4Var = this.w;
+        ArrayList arrayList = ek4Var.n;
+        int i3 = ue9Var.f;
+        View view = ue9Var.a;
+        if (i3 != 2) {
+            ArrayList arrayList2 = (ArrayList) ek4Var.r.get((String) arrayList.get(i));
+            int i4 = ue9Var.f;
+            boolean z2 = false;
+            if (i4 != 0) {
+                if (i4 == 1) {
+                    if (i != 0) {
+                        i2--;
+                    }
+                    yla ylaVar = (yla) view;
+                    e97 e97Var = (e97) arrayList2.get(i2);
+                    if (ylaVar.getMessage() != null && ylaVar.getMessage().f1() == e97Var.f1()) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (i2 != arrayList2.size() - 1 || (i == arrayList.size() - 1 && ek4Var.N)) {
+                        z2 = true;
+                    }
+                    ylaVar.E = z2;
+                    ylaVar.e();
+                    ylaVar.c0 = e97Var;
+                    ylaVar.requestLayout();
+                    ylaVar.getViewTreeObserver().addOnPreDrawListener(new a52(this, ylaVar, e97Var, z, (byte) 4));
+                    return;
+                }
+                return;
+            }
+            ((q95) view).setText(ag6.e0(((e97) arrayList2.get(0)).k.date, false));
+        }
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        q95 q95Var;
+        Context context = this.r;
+        if (i != 0) {
+            if (i != 1) {
+                vn4 vn4Var = new vn4(context, null);
+                vn4Var.setViewType(5);
+                vn4Var.setIsSingleCell(true);
+                q95Var = vn4Var;
+            } else {
+                yla ylaVar = new yla(1, null, context);
+                ylaVar.setDelegate(this.s);
+                q95Var = ylaVar;
+            }
+        } else {
+            q95Var = new q95(context, null);
+        }
+        return wx6.h(q95Var, q95Var, -1, -2);
     }
 }

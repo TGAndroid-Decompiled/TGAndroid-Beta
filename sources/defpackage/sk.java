@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class sk implements su3 {
+public final class sk implements tu3 {
     public final byte a = 0;
     public final float b;
     public final Object c;
@@ -14,7 +14,7 @@ public final class sk implements su3 {
     }
 
     @Override
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    public final void a(axa axaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -31,16 +31,16 @@ public final class sk implements su3 {
                 view.setTag(2131296666, null);
                 return;
             default:
-                cx4 cx4Var = (cx4) obj2;
-                zw4 zw4Var = (zw4) obj;
-                bx4 bx4Var = cx4Var.h1;
+                kx4 kx4Var = (kx4) obj2;
+                hx4 hx4Var = (hx4) obj;
+                jx4 jx4Var = kx4Var.h1;
                 if (!z) {
-                    bx4Var.setTranslationY(f3);
-                    bx4Var.L = false;
-                    cx4Var.j1 = null;
-                    cx4Var.k1 = null;
-                    if (zw4Var != null) {
-                        zw4Var.run();
+                    jx4Var.setTranslationY(f3);
+                    jx4Var.L = false;
+                    kx4Var.j1 = null;
+                    kx4Var.k1 = null;
+                    if (hx4Var != null) {
+                        hx4Var.run();
                         return;
                     }
                     return;
@@ -49,9 +49,9 @@ public final class sk implements su3 {
         }
     }
 
-    public sk(cx4 cx4Var, float f, zw4 zw4Var) {
-        this.c = cx4Var;
+    public sk(kx4 kx4Var, float f, hx4 hx4Var) {
+        this.c = kx4Var;
         this.b = f;
-        this.d = zw4Var;
+        this.d = hx4Var;
     }
 }

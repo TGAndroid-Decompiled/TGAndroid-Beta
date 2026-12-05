@@ -1,83 +1,95 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-public final class lq8 implements ac9 {
+import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class lq8 extends hnb implements jv4 {
     public final byte a;
-    public final int b;
-    public final e c;
-    public final Object d;
+    public boolean b;
+    public Object c;
+    public final jv4 d;
 
-    public lq8(Object obj, int i, e eVar, byte b) {
+    public lq8(jv4 jv4Var, wy2 wy2Var, byte b) {
+        super(2, wy2Var);
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = eVar;
+        this.d = jv4Var;
     }
 
     @Override
-    public final void c(int i, View view) {
-        ga9 ga9Var;
+    public final wy2 create(Object obj, wy2 wy2Var) {
         byte b = this.a;
-        e eVar = this.c;
-        int i2 = this.b;
-        Object obj = this.d;
+        jv4 jv4Var = this.d;
         switch (b) {
             case 0:
-                qq8 qq8Var = (qq8) obj;
-                if (view instanceof eq8) {
-                    eq8 eq8Var = (eq8) view;
-                    PremiumPreviewFragment.v0(i2, eq8Var.f.a);
-                    qq8Var.t(new dq8(eVar, (int) eq8Var.f.a, false));
-                    return;
-                }
-                return;
+                lq8 lq8Var = new lq8(jv4Var, wy2Var, (byte) 0);
+                lq8Var.c = obj;
+                return lq8Var;
             default:
-                a2a a2aVar = (a2a) obj;
-                ArrayList arrayList = a2aVar.r;
-                s1a s1aVar = a2aVar.d;
-                if (i >= 0 && i < arrayList.size()) {
-                    if (!ygc.h(i2).p()) {
-                        new dq8(eVar, 24, true).show();
-                        return;
-                    }
-                    long j = ((x1a) arrayList.get(i)).a.h;
-                    if (a2aVar.h == j) {
-                        ga9Var = null;
+                lq8 lq8Var2 = new lq8(jv4Var, wy2Var, (byte) 1);
+                lq8Var2.c = obj;
+                return lq8Var2;
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        vgc vgcVar = vgc.a;
+        eo7 eo7Var = (eo7) obj;
+        wy2 wy2Var = (wy2) obj2;
+        switch (b) {
+            case 0:
+                return ((lq8) create(eo7Var, wy2Var)).invokeSuspend(vgcVar);
+            default:
+                return ((lq8) create(eo7Var, wy2Var)).invokeSuspend(vgcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        jv4 jv4Var = this.d;
+        sz2 sz2Var = sz2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        e6f.b(obj);
                     } else {
-                        ga9Var = ((x1a) arrayList.get(i)).a;
+                        xob.c("call to 'resume' before 'invoke' with coroutine");
+                        return null;
                     }
-                    if (a2aVar.f(ga9Var)) {
-                        for (int i3 = 0; i3 < s1aVar.getChildCount(); i3++) {
-                            if (s1aVar.getChildAt(i3) == view) {
-                                float f = 50.0f;
-                                if (i3 <= 1) {
-                                    if (i3 == 0) {
-                                        f = 90.0f;
-                                    }
-                                    s1aVar.A0(-pl.M(f), 0, null);
-                                } else if (i3 >= s1aVar.getChildCount() - 2) {
-                                    if (i3 == s1aVar.getChildCount() - 1) {
-                                        f = 80.0f;
-                                    }
-                                    s1aVar.A0(pl.M(f), 0, null);
-                                }
-                            }
-                        }
-                        s1aVar.N(new e62((byte) 3));
-                        if (a2aVar.h == j) {
-                            a2aVar.h = 0L;
-                            return;
-                        }
-                        a2aVar.h = j;
-                        ((z1a) view).a(true, true);
-                        return;
+                } else {
+                    e6f.b(obj);
+                    this.b = true;
+                    obj = jv4Var.invoke((eo7) this.c, this);
+                    if (obj == sz2Var) {
+                        return sz2Var;
                     }
-                    return;
                 }
-                return;
+                eo7 eo7Var = (eo7) obj;
+                eo7Var.getClass();
+                ((AtomicBoolean) eo7Var.b.b).set(true);
+                return eo7Var;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        eo7 eo7Var2 = (eo7) this.c;
+                        e6f.b(obj);
+                        return eo7Var2;
+                    }
+                    xob.c("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                e6f.b(obj);
+                eo7 eo7Var3 = new eo7(new LinkedHashMap(((eo7) this.c).a()), false);
+                this.c = eo7Var3;
+                this.b = true;
+                if (jv4Var.invoke(eo7Var3, this) == sz2Var) {
+                    return sz2Var;
+                }
+                return eo7Var3;
         }
     }
 }

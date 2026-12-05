@@ -35,13 +35,13 @@ public final class hq3 extends ReplacementSpan {
                 charCount++;
             }
             float f5 = f4;
-            float d = x07.d((float) ((uptimeMillis - hq3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
-            if (d > 0.0f) {
+            float x = wx6.x((float) ((uptimeMillis - hq3Var.a) - ((i7 - i) * 22)), 320.0f, 1.0f, 0.0f);
+            if (x > 0.0f) {
                 float measureText = paint.measureText(charSequence2, i, i7) + f;
                 float measureText2 = paint.measureText(charSequence2, i7, charCount);
-                float f6 = d - 1.0f;
+                float f6 = x - 1.0f;
                 float f7 = (((1.4f * f6 * f6) + (2.4f * f6 * f6 * f6) + 1.0f) * 0.39999998f) + 0.6f;
-                float min = 1.0f - Math.min(1.0f, d * 1.6f);
+                float min = 1.0f - Math.min(1.0f, x * 1.6f);
                 float alpha = (1.0f - ((min * min) * min)) * Color.alpha(i6);
                 if (!(charSequence2 instanceof Spanned)) {
                     f2 = alpha;

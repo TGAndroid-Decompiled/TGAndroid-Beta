@@ -1,129 +1,74 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
-public final class lbb extends qbb {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class lbb implements n7, yj7 {
+    public final zbb a;
 
-    public lbb(int i, String str, String str2) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+    public lbb(zbb zbbVar) {
+        this.a = zbbVar;
     }
 
     @Override
-    public final u87 f(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.i;
-            if (i < arrayList.size()) {
-                return (u87) arrayList.get(i);
+    public final void a(String str) {
+        zbb zbbVar = this.a;
+        new gt5(zbbVar.getContext(), zbbVar.e2, null, zbbVar.H0).show();
+    }
+
+    @Override
+    public final void h(int i) {
+        String str;
+        zbb zbbVar = this.a;
+        e eVar = zbbVar.B1;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = zbbVar.I1;
+        if (tL_messages_stickerSet != null) {
+            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+            if (stickerSet != null && stickerSet.emojis) {
+                str = "https://" + kh7.s1(zbbVar.a).P2 + "/addemoji/" + zbbVar.I1.set.short_name;
+            } else {
+                str = "https://" + kh7.s1(zbbVar.a).P2 + "/addstickers/" + zbbVar.I1.set.short_name;
             }
-            return null;
-        }
-        return null;
-    }
-
-    @Override
-    public final int g() {
-        return this.J;
-    }
-
-    @Override
-    public final ArrayList h() {
-        return this.F;
-    }
-
-    @Override
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override
-    public final boolean k() {
-        return this.G;
-    }
-
-    @Override
-    public final boolean l() {
-        return false;
-    }
-
-    @Override
-    public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
-        tL_stories_searchPosts.offset = this.H;
-        tL_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tL_stories_searchPosts.flags |= 1;
-            tL_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tL_stories_searchPosts.flags |= 2;
-            tL_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject c2 = ah7.s1(i2).c2(str2);
-            if (c2 == null) {
-                ah7.s1(i2).a2().a(str2, null, new p42(this, z, i, list));
-                return true;
+            String str2 = str;
+            if (i == 1) {
+                Context context = zbbVar.D1;
+                if (context == null && eVar != null) {
+                    context = eVar.getParentActivity();
+                }
+                if (context == null) {
+                    context = zbbVar.getContext();
+                }
+                nbb nbbVar = new nbb(zbbVar, context, str2, str2, zbbVar.H0);
+                if (eVar != null) {
+                    eVar.showDialog(nbbVar);
+                    if (eVar instanceof bw1) {
+                        boolean X7 = ((bw1) eVar).X7();
+                        nbbVar.g0 = X7;
+                        nbbVar.h = X7;
+                        return;
+                    }
+                    return;
+                }
+                nbbVar.show();
+            } else if (i == 2) {
+                try {
+                    pl.g(str2);
+                    new c41((FrameLayout) zbbVar.b, zbbVar.H0).k(false).j();
+                } catch (Exception e) {
+                    ef4.g(e, true);
+                }
+            } else if (i == 3) {
+                if (zbbVar.H1) {
+                    zbbVar.A0();
+                } else {
+                    zbbVar.C0();
+                }
+            } else if (i == 4) {
+                ecb.c(zbbVar.I1.set, zbbVar.H0, zbbVar.getContext(), new o6b(zbbVar, (byte) 1));
+            } else if (i == 5) {
+                ecb.b(zbbVar.I1.set, zbbVar.H0, zbbVar.getContext(), new mbb(zbbVar, (byte) 2));
             }
-            tLObject = c2;
         }
-        if (tLObject != null) {
-            tL_stories_searchPosts.flags |= 4;
-            tL_stories_searchPosts.peer = ah7.k1(tLObject);
-        }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new iv9(this, (byte) 10));
-        return true;
-    }
-
-    @Override
-    public final boolean r(int i) {
-        return false;
-    }
-
-    public lbb(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
-    }
-
-    @Override
-    public final void j() {
-    }
-
-    @Override
-    public final void s() {
-    }
-
-    @Override
-    public final void x() {
     }
 }

@@ -1,8 +1,54 @@
 package defpackage;
-public interface mud {
-    public static final int D = 0;
 
-    static {
-        ztd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", kve.PURCHASES_UPDATED_ACTION, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", kve.LOCAL_PURCHASES_UPDATED_ACTION, "com.android.vending.billing.ALTERNATIVE_BILLING", kve.ALTERNATIVE_BILLING_ACTION}, null);
+import j$.util.Objects;
+public final class mud extends esd {
+    public static final mud e = new mud(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
+
+    public mud(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+    }
+
+    @Override
+    public final Object get(int i) {
+        jdf.a(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.d;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final boolean l() {
+        return false;
+    }
+
+    @Override
+    public final Object[] m() {
+        return this.c;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
     }
 }

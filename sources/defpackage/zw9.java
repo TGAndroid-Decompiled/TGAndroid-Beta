@@ -1,12 +1,20 @@
 package defpackage;
-public final class zw9 extends br6 {
-    @Override
-    public final boolean V0(nq6 nq6Var) {
-        return false;
+
+import java.util.ArrayList;
+public final class zw9 implements dy9 {
+    public final cx9 a;
+
+    public zw9(cx9 cx9Var) {
+        this.a = cx9Var;
     }
 
     @Override
-    public final boolean W0(nq6 nq6Var) {
-        return false;
+    public final void onRejoinRequested() {
+        pl.e3(new l79(this, (byte) 29));
+    }
+
+    @Override
+    public final void onStreamChannels(ArrayList arrayList) {
+        pl.e3(new hi9(this, arrayList, (byte) 25));
     }
 }

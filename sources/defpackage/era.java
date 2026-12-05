@@ -1,285 +1,136 @@
 package defpackage;
 
+import android.app.Person;
+import android.content.ComponentName;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
+import android.os.PersistableBundle;
 import android.text.TextUtils;
-import android.view.View;
-public final class era extends View implements ta4 {
-    public final dn0 E;
-    public int F;
-    public int G;
-    public int H;
-    public final bra a;
-    public final int b;
-    public final dra c;
-    public final cra d;
-    public final Drawable e;
-    public final tj2 f;
-    public final TextPaint h;
-    public final Paint n;
-    public final RectF r;
-    public CharSequence s;
-    public float w;
-    public final dn0 x;
-    public final dn0 y;
+import androidx.core.graphics.drawable.IconCompat;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+public final class era {
+    public Context a;
+    public String b;
+    public Intent[] c;
+    public ComponentName d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public IconCompat h;
+    public jd8[] i;
+    public Set j;
+    public li6 k;
+    public boolean l;
+    public int m;
+    public PersistableBundle n;
 
-    public era(Context context, bra braVar, int i, String str, dra draVar, cra craVar) {
-        super(context);
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        this.n = new Paint(1);
-        this.r = new RectF();
-        k63 k63Var = k63.h;
-        this.x = new dn0(0, this, k63Var, 380L, true);
-        this.y = new dn0(1, this, k63Var, 250L, false);
-        this.E = new dn0(2, this, k63Var, 380L, true);
-        this.a = braVar;
-        this.b = i;
-        this.c = draVar;
-        this.d = craVar;
-        this.s = str;
-        this.e = context.getDrawable(2131231248).mutate();
-        tj2 tj2Var = new tj2(pl.M(18.0f), pl.M(2.0f), -1);
-        this.f = tj2Var;
-        tj2Var.setCallback(this);
-        textPaint.setTypeface(pl.o());
-        textPaint.setTextSize(pl.M(15.0f));
-        d();
-        CharSequence charSequence = this.s;
-        if (charSequence != null) {
-            f = textPaint.measureText(charSequence, 0, charSequence.length());
-        } else {
-            f = 0.0f;
+    public static ArrayList a(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list.size());
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            arrayList.add(new dra(context, (ShortcutInfo) it.next()).a());
         }
-        this.w = f;
-        setContentDescription(str);
-        setOnClickListener(new xs8(this, (byte) 28));
+        return arrayList;
     }
 
-    @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        if (i == 0 || i == 2) {
-            this.a.r();
+    public final Intent b() {
+        Intent[] intentArr = this.c;
+        return intentArr[intentArr.length - 1];
+    }
+
+    public final ShortcutInfo c() {
+        String str;
+        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
+        IconCompat iconCompat = this.h;
+        if (iconCompat != null) {
+            intents.setIcon(zxe.a(iconCompat, this.a));
         }
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        boolean z3;
-        ua4 ua4Var;
-        dn0 dn0Var = this.x;
-        if (dn0Var.f == z && (z2 || (ua4Var = dn0Var.h) == null || !ua4Var.h)) {
-            return;
+        if (!TextUtils.isEmpty(this.f)) {
+            intents.setLongLabel(this.f);
         }
-        bra braVar = this.a;
-        if (z2 && braVar.N()) {
-            z3 = true;
-        } else {
-            z3 = false;
+        if (!TextUtils.isEmpty(this.g)) {
+            intents.setDisabledMessage(this.g);
         }
-        dn0Var.a(z, z3);
-        D(0, dn0Var.e, 0.0f, null);
-        braVar.requestLayout();
-    }
-
-    public final void b(boolean z) {
-        this.y.a(z, this.a.N());
-        invalidate();
-    }
-
-    public final void c(boolean z, boolean z2) {
-        boolean z3;
-        ua4 ua4Var;
-        dn0 dn0Var = this.E;
-        if (dn0Var.f == z && (z2 || (ua4Var = dn0Var.h) == null || !ua4Var.h)) {
-            return;
+        ComponentName componentName = this.d;
+        if (componentName != null) {
+            intents.setActivity(componentName);
         }
-        bra braVar = this.a;
-        if (z2 && braVar.N()) {
-            z3 = true;
-        } else {
-            z3 = false;
+        Set<String> set = this.j;
+        if (set != null) {
+            intents.setCategories(set);
         }
-        dn0Var.a(z, z3);
-        D(2, dn0Var.e, 0.0f, null);
-        braVar.requestLayout();
-    }
-
-    public final void d() {
-        int i;
-        bra braVar = this.a;
-        stb stbVar = braVar.a;
-        this.F = wtb.v0(wtb.Fi, stbVar);
-        this.G = mo2.f(0.5f, wtb.v0(wtb.a7, stbVar), this.F);
-        int v0 = wtb.v0(wtb.Ji, stbVar);
-        this.H = v0;
-        int i2 = braVar.r0;
-        dra draVar = this.c;
-        dra draVar2 = dra.b;
-        if (draVar != draVar2) {
-            v0 = i2;
+        intents.setRank(this.m);
+        PersistableBundle persistableBundle = this.n;
+        if (persistableBundle != null) {
+            intents.setExtras(persistableBundle);
         }
-        this.e.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        this.f.b(v0);
-        this.h.setColor(v0);
-        if (draVar == draVar2) {
-            i = wtb.p1(0.2f, this.H);
-        } else {
-            i = braVar.t0;
-        }
-        setBackground(wtb.Y(i, pl.M(23.0f), pl.M(23.0f)));
-        invalidate();
-    }
-
-    public int getButtonId() {
-        return this.b;
-    }
-
-    public int getButtonWidth() {
-        if (this.d != cra.a && !TextUtils.isEmpty(this.s)) {
-            return x07.e(32.0f, (int) Math.ceil(this.w), pl.M(46.0f));
-        }
-        return pl.M(46.0f);
-    }
-
-    public cra getShape() {
-        return this.d;
-    }
-
-    public float getShownFactor() {
-        return this.E.e;
-    }
-
-    public dra getStyle() {
-        return this.c;
-    }
-
-    public float getTargetVisibleFactor() {
-        if (this.E.f) {
-            if (this.c == dra.b || this.x.f) {
-                return 1.0f;
+        int i = 0;
+        if (Build.VERSION.SDK_INT >= 29) {
+            jd8[] jd8VarArr = this.i;
+            if (jd8VarArr != null && jd8VarArr.length > 0) {
+                int length = jd8VarArr.length;
+                Person[] personArr = new Person[length];
+                while (i < length) {
+                    jd8 jd8Var = this.i[i];
+                    jd8Var.getClass();
+                    personArr[i] = to.G(jd8Var);
+                    i++;
+                }
+                intents.setPersons(personArr);
             }
-            return 0.0f;
-        }
-        return 0.0f;
-    }
-
-    public float getVisibleFactor() {
-        float f;
-        float f2 = this.E.e;
-        if (this.c == dra.b) {
-            f = 1.0f;
-        } else {
-            f = this.x.e;
-        }
-        return f2 * f;
-    }
-
-    @Override
-    public final boolean isShown() {
-        return this.E.f;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        if (this.c == dra.b) {
-            int f2 = mo2.f(this.x.e, this.G, this.F);
-            Paint paint = this.n;
-            paint.setColor(f2);
-            RectF rectF = this.r;
-            rectF.set(0.0f, 0.0f, width, height);
-            float f3 = height / 2.0f;
-            canvas.drawRoundRect(rectF, f3, f3, paint);
-        }
-        float f4 = this.y.e;
-        if (f4 < 1.0f) {
-            float T1 = pl.T1(1.0f, 0.6f, f4);
-            canvas.save();
-            canvas.scale(T1, T1, width / 2.0f, height / 2.0f);
-            float f5 = 1.0f - f4;
-            int i = (int) (f5 * 255.0f);
-            if (this.d != cra.a && !TextUtils.isEmpty(this.s)) {
-                TextPaint textPaint = this.h;
-                int alpha = textPaint.getAlpha();
-                textPaint.setAlpha((int) (alpha * f5));
-                float descent = ((height - textPaint.descent()) - textPaint.ascent()) / 2.0f;
-                CharSequence charSequence = this.s;
-                f = 0.0f;
-                canvas.drawText(charSequence, 0, charSequence.length(), (width - this.w) / 2.0f, descent, textPaint);
-                textPaint.setAlpha(alpha);
-            } else {
-                f = 0.0f;
-                Drawable drawable = this.e;
-                float intrinsicWidth = drawable.getIntrinsicWidth();
-                float intrinsicHeight = drawable.getIntrinsicHeight();
-                drawable.setBounds((int) ((width - intrinsicWidth) / 2.0f), (int) ((height - intrinsicHeight) / 2.0f), (int) ((intrinsicWidth + width) / 2.0f), (int) ((intrinsicHeight + height) / 2.0f));
-                drawable.setAlpha(i);
-                drawable.draw(canvas);
+            li6 li6Var = this.k;
+            if (li6Var != null) {
+                intents.setLocusId(li6Var.b);
             }
-            canvas.restore();
+            intents.setLongLived(this.l);
         } else {
-            f = 0.0f;
+            PersistableBundle persistableBundle2 = this.n;
+            if (persistableBundle2 == null) {
+                persistableBundle2 = new PersistableBundle();
+                this.n = persistableBundle2;
+            }
+            jd8[] jd8VarArr2 = this.i;
+            if (jd8VarArr2 != null && jd8VarArr2.length > 0) {
+                persistableBundle2.putInt("extraPersonCount", jd8VarArr2.length);
+                while (i < this.i.length) {
+                    PersistableBundle persistableBundle3 = this.n;
+                    StringBuilder sb = new StringBuilder("extraPerson_");
+                    int i2 = i + 1;
+                    sb.append(i2);
+                    String sb2 = sb.toString();
+                    jd8 jd8Var2 = this.i[i];
+                    jd8Var2.getClass();
+                    PersistableBundle persistableBundle4 = new PersistableBundle();
+                    CharSequence charSequence = jd8Var2.a;
+                    if (charSequence != null) {
+                        str = charSequence.toString();
+                    } else {
+                        str = null;
+                    }
+                    persistableBundle4.putString("name", str);
+                    persistableBundle4.putString("uri", jd8Var2.c);
+                    persistableBundle4.putString("key", jd8Var2.d);
+                    persistableBundle4.putBoolean("isBot", jd8Var2.e);
+                    persistableBundle4.putBoolean("isImportant", jd8Var2.f);
+                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
+                    i = i2;
+                }
+            }
+            li6 li6Var2 = this.k;
+            if (li6Var2 != null) {
+                this.n.putString("extraLocusId", li6Var2.a);
+            }
+            this.n.putBoolean("extraLongLived", this.l);
+            intents.setExtras(this.n);
         }
-        if (f4 > f) {
-            float T12 = pl.T1(0.6f, 1.0f, f4);
-            canvas.save();
-            canvas.scale(T12, T12, width / 2.0f, height / 2.0f);
-            tj2 tj2Var = this.f;
-            tj2Var.setBounds(0, 0, (int) width, (int) height);
-            tj2Var.setAlpha((int) (f4 * 255.0f));
-            tj2Var.draw(canvas);
-            canvas.restore();
+        if (Build.VERSION.SDK_INT >= 33) {
+            t4.k(intents);
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(getButtonWidth(), pl.M(46.0f));
-    }
-
-    public void setText(CharSequence charSequence) {
-        float f;
-        if (TextUtils.equals(this.s, charSequence)) {
-            return;
-        }
-        this.s = charSequence;
-        setContentDescription(charSequence);
-        CharSequence charSequence2 = this.s;
-        if (charSequence2 != null) {
-            f = this.h.measureText(charSequence2, 0, charSequence2.length());
-        } else {
-            f = 0.0f;
-        }
-        this.w = f;
-        requestLayout();
-        this.a.requestLayout();
-    }
-
-    @Override
-    public void setTranslationX(float f) {
-        super.setTranslationX(f);
-        this.a.invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.f && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void G(float f, int i) {
+        return intents.build();
     }
 }

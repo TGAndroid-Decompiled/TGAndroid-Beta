@@ -1,25 +1,104 @@
 package defpackage;
-public abstract class hqf {
-    public static faf a;
 
-    public static synchronized zpf a(npf npfVar) {
-        zpf zpfVar;
-        synchronized (hqf.class) {
-            faf fafVar = a;
-            if (fafVar == null) {
-                fafVar = new faf((byte) 4);
-                a = fafVar;
-            }
-            zpfVar = (zpf) fafVar.c(npfVar);
-        }
-        return zpfVar;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
+public abstract class hqf extends AbstractList implements zrf {
+    public boolean a;
+
+    public hqf(boolean z) {
+        this.a = z;
     }
 
-    public static synchronized zpf b() {
-        zpf a2;
-        synchronized (hqf.class) {
-            a2 = a(new Object());
+    @Override
+    public boolean add(Object obj) {
+        h();
+        return super.add(obj);
+    }
+
+    @Override
+    public boolean addAll(int i, Collection collection) {
+        h();
+        return super.addAll(i, collection);
+    }
+
+    @Override
+    public void clear() {
+        h();
+        super.clear();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return a2;
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void h() {
+        if (this.a) {
+            return;
+        }
+        b8d.b();
+    }
+
+    @Override
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override
+    public abstract Object remove(int i);
+
+    @Override
+    public final boolean remove(Object obj) {
+        h();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
+        }
+        remove(indexOf);
+        return true;
+    }
+
+    @Override
+    public final boolean removeAll(Collection collection) {
+        h();
+        return super.removeAll(collection);
+    }
+
+    @Override
+    public final boolean retainAll(Collection collection) {
+        h();
+        return super.retainAll(collection);
+    }
+
+    @Override
+    public boolean addAll(Collection collection) {
+        h();
+        return super.addAll(collection);
     }
 }

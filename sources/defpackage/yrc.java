@@ -1,33 +1,19 @@
 package defpackage;
 
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
-public final class yrc implements Runnable {
-    public final byte a;
-    public final VoIPService b;
-    public final HashSet c;
-    public final String d;
+import android.content.Context;
+public final class yrc extends wu8 {
+    public final esc W;
 
-    public yrc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
+    public yrc(esc escVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = escVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
-                return;
-            default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
-                return;
-        }
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        esc escVar = this.W;
+        escVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], escVar.Z.getMeasuredWidth()};
     }
 }

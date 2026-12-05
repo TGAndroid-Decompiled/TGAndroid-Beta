@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-public final class wr0 extends koa {
+public final class wr0 extends rpa {
     public final es0 v3;
 
     public wr0(es0 es0Var, Context context) {
@@ -11,7 +11,7 @@ public final class wr0 extends koa {
     }
 
     @Override
-    public final boolean H1() {
+    public final boolean G1() {
         return this.v3.b;
     }
 
@@ -30,10 +30,10 @@ public final class wr0 extends koa {
         es0 es0Var = this.v3;
         bs0 bs0Var = es0Var.K;
         if (es0Var.b) {
-            ona onaVar = es0Var.r;
+            woa woaVar = es0Var.r;
             int i4 = 0;
-            for (int i5 = 0; i5 < onaVar.getChildCount(); i5++) {
-                int bottom2 = onaVar.getChildAt(i5).getBottom() - onaVar.getPaddingTop();
+            for (int i5 = 0; i5 < woaVar.getChildCount(); i5++) {
+                int bottom2 = woaVar.getChildAt(i5).getBottom() - woaVar.getPaddingTop();
                 if (bottom2 > i4) {
                     i4 = bottom2;
                 }
@@ -63,7 +63,7 @@ public final class wr0 extends koa {
     }
 
     @Override
-    public final ub9 getMovingAdapter() {
+    public final bd9 getMovingAdapter() {
         es0 es0Var = this.v3;
         if (es0Var.H.E == 0 && !es0Var.a0.H.F1) {
             return es0Var.w;
@@ -72,12 +72,12 @@ public final class wr0 extends koa {
     }
 
     @Override
-    public final ub9 getSupportingAdapter() {
+    public final bd9 getSupportingAdapter() {
         return this.v3.x;
     }
 
     @Override
-    public final ona getSupportingListView() {
+    public final woa getSupportingListView() {
         return this.v3.r;
     }
 }

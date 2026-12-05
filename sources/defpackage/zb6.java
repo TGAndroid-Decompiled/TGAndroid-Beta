@@ -1,18 +1,40 @@
 package defpackage;
 
-import android.os.Looper;
-public final class zb6 {
-    public final ii5 a;
-    public volatile xb6 b;
+import java.util.WeakHashMap;
+public final class zb6 implements Runnable {
+    public final byte a;
+    public final bc6 b;
 
-    public zb6(Looper looper, Object obj, String str) {
-        this.a = new ii5(looper);
-        u2f.i(obj, "Listener must not be null");
-        u2f.f(str);
-        this.b = new xb6(obj, str);
+    public zb6(bc6 bc6Var, byte b) {
+        this.a = b;
+        this.b = bc6Var;
     }
 
-    public final void a(yb6 yb6Var) {
-        this.a.execute(new qv4(this, yb6Var, (byte) 15));
+    @Override
+    public final void run() {
+        byte b = this.a;
+        bc6 bc6Var = this.b;
+        switch (b) {
+            case 0:
+                yt3 yt3Var = bc6Var.c;
+                if (yt3Var != null) {
+                    yt3Var.setListSelectionHidden(true);
+                    yt3Var.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                yt3 yt3Var2 = bc6Var.c;
+                if (yt3Var2 != null) {
+                    WeakHashMap weakHashMap = zoc.a;
+                    if (yt3Var2.isAttachedToWindow() && bc6Var.c.getCount() > bc6Var.c.getChildCount() && bc6Var.c.getChildCount() <= bc6Var.y) {
+                        bc6Var.P.setInputMethodMode(2);
+                        bc6Var.g();
+                        return;
+                    }
+                    return;
+                }
+                return;
+        }
     }
 }

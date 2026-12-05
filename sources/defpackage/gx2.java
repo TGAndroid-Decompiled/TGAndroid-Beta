@@ -1,30 +1,31 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class gx2 {
-    public int a;
-    public String b;
-    public String c;
-    public boolean d;
-    public final ArrayList e = new ArrayList(4);
-    public final ArrayList f = new ArrayList(4);
-    public final ArrayList g = new ArrayList(4);
-    public final ArrayList h = new ArrayList(4);
-    public String i;
-    public String j;
-    public boolean k;
-    public int l;
-    public TLRPC.User m;
+import android.database.ContentObserver;
+import org.telegram.messenger.Utilities;
+public final class gx2 extends ContentObserver {
+    public final sc a;
+    public final ix2 b;
 
-    public static String a(String str, String str2) {
-        if (!TextUtils.isEmpty(str)) {
-            return str.substring(0, 1);
+    public gx2(ix2 ix2Var) {
+        super(null);
+        this.b = ix2Var;
+        this.a = new sc((byte) 26);
+    }
+
+    @Override
+    public final boolean deliverSelfNotifications() {
+        return false;
+    }
+
+    @Override
+    public final void onChange(boolean z) {
+        super.onChange(z);
+        synchronized (this.b.f) {
+            if (this.b.d) {
+                return;
+            }
+            Utilities.e.a(this.a);
+            Utilities.e.c(this.a, 500L);
         }
-        if (!TextUtils.isEmpty(str2)) {
-            return str2.substring(0, 1);
-        }
-        return "#";
     }
 }

@@ -1,14 +1,33 @@
 package defpackage;
 
-import android.view.View;
-public interface tj4 {
-    boolean f(mj4 mj4Var);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class tj4 extends AnimatorListenerAdapter {
+    public final byte a = 0;
+    public final z42 b;
 
-    void i();
+    public tj4(z42 z42Var) {
+        this.b = z42Var;
+    }
 
-    void i0(u87 u87Var);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z42 z42Var = this.b;
+        switch (b) {
+            case 0:
+                ((ek4) z42Var.d).m0.e();
+                return;
+            default:
+                vn4 vn4Var = z42Var.b;
+                vn4Var.setAlpha(1.0f);
+                fe9.w0(vn4Var);
+                ((ek4) z42Var.d).b.removeView(vn4Var);
+                return;
+        }
+    }
 
-    void s(u87 u87Var, View view, int i);
-
-    boolean x0();
+    public tj4(z42 z42Var, fe9 fe9Var) {
+        this.b = z42Var;
+    }
 }

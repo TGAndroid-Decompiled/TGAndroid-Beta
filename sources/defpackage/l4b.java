@@ -1,37 +1,26 @@
 package defpackage;
+public final class l4b implements Runnable {
+    public final byte a;
+    public final m4b b;
+    public final long c;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class l4b implements TextWatcher {
-    public boolean a;
-    public int b = 2;
-    public final EditTextBoldCursor c;
-    public final iz7 d;
-    public final long e;
-    public final boolean f;
-    public final b61 h;
-    public final TextView n;
-
-    public l4b(EditTextBoldCursor editTextBoldCursor, iz7 iz7Var, long j, boolean z, b61 b61Var, TextView textView) {
-        this.c = editTextBoldCursor;
-        this.d = iz7Var;
-        this.e = j;
-        this.f = z;
-        this.h = b61Var;
-        this.n = textView;
+    public l4b(m4b m4bVar, long j, byte b) {
+        this.a = b;
+        this.b = m4bVar;
+        this.c = j;
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.l4b.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final void run() {
+        byte b = this.a;
+        m4b m4bVar = this.b;
+        switch (b) {
+            case 0:
+                m4bVar.q.c0(m4bVar.b, m4bVar.c, this.c, true, true, m4bVar.n);
+                return;
+            default:
+                m4bVar.q.c0(m4bVar.b, m4bVar.c, this.c, true, true, m4bVar.n);
+                return;
+        }
     }
 }

@@ -1,148 +1,70 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProxyListActivity;
-import org.telegram.ui.StickersActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.WallpapersListActivity;
-public final class bx1 implements Runnable {
+public final class bx1 implements InputFilter {
     public final byte a;
-    public final e b;
 
-    public bx1(e eVar, byte b) {
+    public bx1(byte b) {
         this.a = b;
-        this.b = eVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
             case 0:
-                int i = ChatActivityEnterView.Y7;
-                if (eVar != 0) {
-                    new dq8(eVar, 11, false).show();
-                    return;
-                } else if (eVar.getContext() instanceof LaunchActivity) {
-                    ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
-                    return;
-                } else {
-                    return;
-                }
-            case 1:
-                eVar.presentFragment(new StickersActivity(0, null));
-                return;
-            case 2:
-                eVar.presentFragment(new ywc());
-                return;
-            case 3:
-                ?? obj = new Object();
-                obj.a = true;
-                eVar.showAsSheet(new PremiumPreviewFragment(0, "effect"), obj);
-                return;
-            case 4:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.V0 = true;
-                eVar.presentFragment(themeActivity);
-                return;
-            case 5:
-                if (eVar instanceof PremiumPreviewFragment) {
-                    PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
-                    premiumPreviewFragment.q0 = true;
-                    premiumPreviewFragment.getMediaDataController().U0(false);
-                    premiumPreviewFragment.a.C0(0);
-                } else {
-                    PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
-                    premiumPreviewFragment2.q0 = true;
-                    if (eVar != 0) {
-                        eVar.presentFragment(premiumPreviewFragment2);
-                    } else {
-                        e S = LaunchActivity.S();
-                        if (S != null) {
-                            S.presentFragment(premiumPreviewFragment2);
+                int i5 = ChatActivityEnterView.Y7;
+                for (int i6 = i; i6 < i2; i6++) {
+                    char charAt = charSequence.charAt(i6);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
                         }
+                        return sb;
                     }
                 }
-                if (eVar != 0 && (eVar.getParentActivity() instanceof LaunchActivity)) {
-                    try {
-                        eVar.getFragmentView().performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    ((LaunchActivity) eVar.getParentActivity()).w0.c(false);
-                    return;
-                }
-                return;
-            case 6:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 7:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 8:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 9:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 10:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList(), null, true));
-                return;
-            case 11:
-                eVar.presentFragment(new ProxyListActivity());
-                return;
-            case 12:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 13:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 14:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 15:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 16:
-                eVar.presentFragment(new FiltersSetupActivity());
-                return;
-            case 17:
-                eVar.presentFragment(new DataSettingsActivity());
-                return;
-            case 18:
-            case 19:
-            case 24:
-            case 28:
+                return sb;
             default:
-                ep9.n(0, eVar);
-                return;
-            case 20:
-                eVar.presentFragment(new WallpapersListActivity(0));
-                return;
-            case 21:
-                eVar.presentFragment(new WallpapersListActivity(1));
-                return;
-            case 22:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList(), null, true));
-                return;
-            case 23:
-                eVar.presentFragment(new WallpapersListActivity(0));
-                return;
-            case 25:
-            case 26:
-                ep9.n(3, eVar);
-                return;
-            case 27:
-                eVar.presentFragment(new NotificationsSettingsActivity());
-                return;
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (n2d.l0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i7 = 0; i7 < sb3.length(); i7++) {
+                    char charAt3 = sb3.charAt(i7);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                } else if (!sb3.startsWith("00")) {
+                    return null;
+                } else {
+                    return spanned.subSequence(i3, i4);
+                }
         }
     }
 }

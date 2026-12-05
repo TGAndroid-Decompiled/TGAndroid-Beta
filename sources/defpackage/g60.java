@@ -1,15 +1,15 @@
 package defpackage;
-public final class g60 implements xv7 {
+public final class g60 implements gx7 {
     public static final g60 a = new Object();
-    public static final ld4 b = ld4.c("clientType");
-    public static final ld4 c = ld4.c("androidClientInfo");
+    public static final ud4 b = ud4.c("clientType");
+    public static final ud4 c = ud4.c("androidClientInfo");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        xk2 xk2Var = (xk2) obj;
-        yv7 yv7Var = (yv7) obj2;
-        ((x80) xk2Var).getClass();
-        yv7Var.a(b, wk2.a);
-        yv7Var.a(c, ((x80) xk2Var).a);
+        wk2 wk2Var = (wk2) obj;
+        hx7 hx7Var = (hx7) obj2;
+        ((x80) wk2Var).getClass();
+        hx7Var.a(b, vk2.a);
+        hx7Var.a(c, ((x80) wk2Var).a);
     }
 }

@@ -281,7 +281,7 @@ public abstract class h10 {
             Looper myLooper = Looper.myLooper();
             if (myLooper != null && myLooper != Looper.getMainLooper()) {
                 kt2 kt2Var = new kt2();
-                pe0.a().execute(new mg2(applicationContext, kt2Var, (byte) 28));
+                pe0.a().execute(new lg2(applicationContext, kt2Var, (byte) 28));
                 kt2Var.b();
                 AudioManager audioManager2 = a;
                 audioManager2.getClass();

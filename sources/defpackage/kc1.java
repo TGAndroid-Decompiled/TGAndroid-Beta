@@ -14,17 +14,17 @@ import android.view.View;
 import android.view.ViewParent;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
-public final class kc1 extends ow3 {
+public final class kc1 extends pw3 {
     public vm0 d0;
     public hm0 e0;
-    public final stb f0;
+    public final hvb f0;
     public final rm0 g0;
     public final qc1 h0;
 
-    public kc1(qc1 qc1Var, Context context, psa psaVar, int i, x73 x73Var, stb stbVar, rm0 rm0Var) {
-        super(context, psaVar, null, i, true, x73Var);
+    public kc1(qc1 qc1Var, Context context, bua buaVar, int i, w73 w73Var, hvb hvbVar, rm0 rm0Var) {
+        super(context, buaVar, null, i, true, w73Var);
         this.h0 = qc1Var;
-        this.f0 = stbVar;
+        this.f0 = hvbVar;
         this.g0 = rm0Var;
     }
 
@@ -72,18 +72,18 @@ public final class kc1 extends ow3 {
     }
 
     @Override
-    public final void h(Canvas canvas, iw3 iw3Var) {
+    public final void h(Canvas canvas, jw3 jw3Var) {
         float W1;
         Bitmap bitmap;
         ?? r1;
         int i;
         int i2;
         WindowInsets rootWindowInsets;
-        iw3 iw3Var2 = iw3Var;
+        jw3 jw3Var2 = jw3Var;
         qc1 qc1Var = this.h0;
-        pjb pjbVar = qc1Var.d;
+        clb clbVar = qc1Var.d;
         RectF rectF = qc1Var.z0;
-        rectF.set(0.0f, 0.0f, iw3Var2.getWidth(), pl.M(29.0f) + iw3Var2.getHeight());
+        rectF.set(0.0f, 0.0f, jw3Var2.getWidth(), pl.M(29.0f) + jw3Var2.getHeight());
         int i3 = 0;
         if (qc1Var.h0 != null) {
             if (this.e0 == null) {
@@ -104,8 +104,8 @@ public final class kc1 extends ow3 {
                     i = 0;
                     i2 = 0;
                 }
-                hm0 c = qc1Var.h0.c(iw3Var2, null, false);
-                c.q(h0e.i(this.f0));
+                hm0 c = qc1Var.h0.c(jw3Var2, null, false);
+                c.q(x1e.i(this.f0));
                 this.e0 = c;
                 c.u(pl.M(29.0f), pl.M(29.0f), i, i2, true);
                 hm0 hm0Var = this.e0;
@@ -122,13 +122,13 @@ public final class kc1 extends ow3 {
         } else if (qc1Var.g()) {
             vm0 vm0Var = this.d0;
             if (vm0Var == null) {
-                vm0Var = new vm0(this.g0, iw3Var2, 7, false);
+                vm0Var = new vm0(this.g0, jw3Var2, 7, false);
                 this.d0 = vm0Var;
             }
-            qc1Var.h(vm0Var, canvas, qc1Var.z0, pl.M(29.0f), false, 0.0f, -iw3Var2.getY(), false);
-            pjbVar.m = pl.M(29.0f);
-            pjbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, pl.M(29.0f) + ((int) rectF.bottom));
-            pjbVar.draw(canvas);
+            qc1Var.h(vm0Var, canvas, qc1Var.z0, pl.M(29.0f), false, 0.0f, -jw3Var2.getY(), false);
+            clbVar.m = pl.M(29.0f);
+            clbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, pl.M(29.0f) + ((int) rectF.bottom));
+            clbVar.draw(canvas);
         } else {
             Paint paint = qc1Var.e;
             FrameLayout frameLayout = qc1Var.K;
@@ -137,18 +137,18 @@ public final class kc1 extends ow3 {
                 qc1Var.t0.postScale(frameLayout.getWidth() / qc1Var.r0.getWidth(), frameLayout.getHeight() / qc1Var.r0.getHeight());
                 float f = 0.0f;
                 float f2 = 0.0f;
-                iw3 iw3Var3 = iw3Var2;
-                while (i3 < 8 && iw3Var3 != null) {
-                    f += iw3Var3.getX();
-                    f2 += iw3Var3.getY();
-                    ViewParent parent = iw3Var3.getParent();
+                jw3 jw3Var3 = jw3Var2;
+                while (i3 < 8 && jw3Var3 != null) {
+                    f += jw3Var3.getX();
+                    f2 += jw3Var3.getY();
+                    ViewParent parent = jw3Var3.getParent();
                     if (parent instanceof View) {
                         r1 = (View) parent;
                     } else {
                         r1 = 0;
                     }
                     i3++;
-                    iw3Var3 = r1;
+                    jw3Var3 = r1;
                 }
                 qc1Var.t0.postTranslate(-f, -f2);
                 qc1Var.s0.setLocalMatrix(qc1Var.t0);
@@ -194,13 +194,13 @@ public final class kc1 extends ow3 {
                         objectAnimator3.cancel();
                     }
                     kc1Var.getEditText().setScrollY(qc1Var.b0);
-                    aw3 editText = kc1Var.getEditText();
+                    bw3 editText = kc1Var.getEditText();
                     int i2 = qc1Var.b0;
                     qc1Var.c0 = i;
                     ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", i2, i);
                     qc1Var.g0 = ofInt;
                     ofInt.setDuration(240L);
-                    qc1Var.g0.setInterpolator(k63.h);
+                    qc1Var.g0.setInterpolator(j63.h);
                     qc1Var.g0.addListener(new a91(this, (byte) 2));
                     qc1Var.g0.start();
                     return false;

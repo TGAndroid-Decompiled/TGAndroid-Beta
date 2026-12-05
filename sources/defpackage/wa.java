@@ -2,13 +2,13 @@ package defpackage;
 
 import android.app.Activity;
 import android.content.Context;
-public final class wa extends qfc {
+public final class wa extends fhc {
     public final byte n3 = 3;
     public final Object o3;
 
-    public wa(Context context, int i, rn8 rn8Var, ez8 ez8Var, ez8 ez8Var2, stb stbVar, sla slaVar) {
-        super(context, i, 0, false, rn8Var, ez8Var, ez8Var2, stbVar, 3, 1);
-        this.o3 = slaVar;
+    public wa(Context context, int i, zo8 zo8Var, l09 l09Var, l09 l09Var2, hvb hvbVar, ana anaVar) {
+        super(context, i, 0, false, zo8Var, l09Var, l09Var2, hvbVar, 3, 1);
+        this.o3 = anaVar;
     }
 
     @Override
@@ -16,10 +16,10 @@ public final class wa extends qfc {
         int i;
         switch (this.n3) {
             case 1:
-                x22 x22Var = ((h32) this.o3).d;
-                int M = pl.M(30.0f) + x22Var.f3.b[0];
-                if (!x22Var.l1) {
-                    i = x22Var.T.c;
+                w22 w22Var = ((g32) this.o3).d;
+                int M = pl.M(30.0f) + w22Var.f3.b[0];
+                if (!w22Var.l1) {
+                    i = w22Var.T.c;
                 } else {
                     i = 0;
                 }
@@ -33,11 +33,11 @@ public final class wa extends qfc {
     }
 
     @Override
-    public final void M1() {
+    public final void L1() {
         switch (this.n3) {
             case 1:
-                h32 h32Var = (h32) this.o3;
-                h32Var.d.q1(h32Var, 0);
+                g32 g32Var = (g32) this.o3;
+                g32Var.d.q1(g32Var, 0);
                 return;
             default:
                 return;
@@ -45,10 +45,10 @@ public final class wa extends qfc {
     }
 
     @Override
-    public final void R1() {
+    public final void Q1() {
         switch (this.n3) {
             case 2:
-                pl.e0(((kgb) this.o3).b, new lm7(this, (byte) 2));
+                pl.e0(((xhb) this.o3).b, new wm7(this, (byte) 2));
                 return;
             default:
                 return;
@@ -87,8 +87,8 @@ public final class wa extends qfc {
         switch (b) {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
-                h32 h32Var = (h32) obj;
-                h32Var.d.q1(h32Var, 0);
+                g32 g32Var = (g32) obj;
+                g32Var.d.q1(g32Var, 0);
                 return;
             case 2:
             default:
@@ -96,32 +96,32 @@ public final class wa extends qfc {
                 return;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((sla) obj).r();
+                ((ana) obj).r();
                 return;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((nfc) obj).c = -1;
+                ((chc) obj).c = -1;
                 return;
         }
     }
 
-    public wa(kgb kgbVar, Activity activity, int i, jn7 jn7Var, bq6 bq6Var, x73 x73Var) {
-        super(activity, i, 0, false, jn7Var, bq6Var, null, x73Var, -1, 0);
-        this.o3 = kgbVar;
+    public wa(xhb xhbVar, Activity activity, int i, un7 un7Var, mq6 mq6Var, w73 w73Var) {
+        super(activity, i, 0, false, un7Var, mq6Var, null, w73Var, -1, 0);
+        this.o3 = xhbVar;
     }
 
-    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, qo5 qo5Var) {
-        super(activity, i, 0, false, cVar, uaVar, null, qo5Var);
+    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, xo5 xo5Var) {
+        super(activity, i, 0, false, cVar, uaVar, null, xo5Var);
         this.o3 = fbVar;
     }
 
-    public wa(h32 h32Var, Context context, int i, c cVar, b32 b32Var, b32 b32Var2, stb stbVar) {
-        super(context, i, 0, false, cVar, b32Var, b32Var2, stbVar);
-        this.o3 = h32Var;
+    public wa(g32 g32Var, Context context, int i, c cVar, a32 a32Var, a32 a32Var2, hvb hvbVar) {
+        super(context, i, 0, false, cVar, a32Var, a32Var2, hvbVar);
+        this.o3 = g32Var;
     }
 
-    public wa(nfc nfcVar, nfc nfcVar2, aab aabVar, mfc mfcVar, mfc mfcVar2) {
-        super(nfcVar2, aabVar, mfcVar, mfcVar2);
-        this.o3 = nfcVar;
+    public wa(chc chcVar, chc chcVar2, o6b o6bVar, bhc bhcVar, bhc bhcVar2) {
+        super(chcVar2, o6bVar, bhcVar, bhcVar2);
+        this.o3 = chcVar;
     }
 }

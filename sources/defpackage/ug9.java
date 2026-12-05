@@ -1,8 +1,12 @@
 package defpackage;
-public interface ug9 {
-    void e();
+public final class ug9 {
+    public final hi6 a;
 
-    void g();
+    public ug9(hi6 hi6Var) {
+        this.a = hi6Var;
+    }
 
-    void j();
+    public final String toString() {
+        return "Removed[" + this.a + ']';
+    }
 }

@@ -1,33 +1,23 @@
 package defpackage;
-public final class jpd extends bpd {
-    public final i39 a;
 
-    public jpd(i39 i39Var) {
-        this.a = i39Var;
-    }
+import android.content.pm.PackageInfo;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+public abstract class jpd {
+    public static final yrf a = new yrf((byte) 23);
 
-    @Override
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof jpd) {
-            return this.a.equals(((jpd) obj).a);
+    public static void a(PackageInfo packageInfo, File file) {
+        try {
+            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
+            dataOutputStream.writeLong(packageInfo.lastUpdateTime);
+            dataOutputStream.close();
+        } catch (IOException unused) {
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return en4.x("Optional.of(", this.a.toString(), ")");
+    public static void b(android.content.Context r18, java.util.concurrent.Executor r19, defpackage.e19 r20, boolean r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jpd.b(android.content.Context, java.util.concurrent.Executor, e19, boolean):void");
     }
 }

@@ -1,94 +1,184 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
-public abstract class jhb {
-    public float b;
-    public bka d;
-    public ImageReceiver e;
-    public ta8 f;
-    public boolean a = false;
-    public final RectF c = new RectF();
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+public final class jhb extends bgb {
+    public final nb9 J;
+    public final ihb K;
+    public final ha9 L;
+    public final ImageReceiver M;
+    public final um N;
+    public final un O;
+    public boolean P;
 
-    public static hhb b(cka ckaVar) {
-        if (ckaVar == null) {
-            return null;
+    public jhb(Context context, dgb dgbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction, yx3 yx3Var) {
+        super(context, dgbVar, tL_mediaAreaSuggestedReaction);
+        TLRPC.TL_availableReaction tL_availableReaction;
+        ArrayList arrayList;
+        ihb ihbVar = new ihb(this);
+        this.K = ihbVar;
+        ha9 ha9Var = new ha9(this);
+        this.L = ha9Var;
+        this.M = new ImageReceiver(this);
+        this.N = new um(this);
+        this.O = new un(false, false, false);
+        nb9 d = nb9.d(tL_mediaAreaSuggestedReaction.reaction);
+        this.J = d;
+        if (tL_mediaAreaSuggestedReaction.flipped) {
+            ihbVar.b(true, false);
         }
-        bf0 imageView = ckaVar.getImageView();
-        hhb hhbVar = new hhb(imageView, (byte) 2);
-        int[] iArr = new int[2];
-        imageView.getLocationOnScreen(iArr);
-        int i = iArr[0];
-        float height = imageView.getHeight() + iArr[1];
-        RectF rectF = hhbVar.c;
-        rectF.set(i, iArr[1], imageView.getWidth() + i, height);
-        hhbVar.d = new bka(imageView.getContext(), null, false, 2131231622, ckaVar.E);
-        hhbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
-        return hhbVar;
-    }
-
-    public static ihb c(ni3 ni3Var) {
-        if (ni3Var != null) {
-            ImageReceiver imageReceiver = ni3Var.r;
-            if (ni3Var.getRootView() != null) {
-                float f = imageReceiver.N0;
-                ihb ihbVar = new ihb(ni3Var, f / 2.0f);
-                int[] iArr = new int[2];
-                float[] fArr = new float[2];
-                ni3Var.getRootView().getLocationOnScreen(iArr);
-                pl.r1(ni3Var, (ViewGroup) ni3Var.getRootView(), fArr);
-                float f2 = iArr[0] + fArr[0] + imageReceiver.L0;
-                float f3 = iArr[1] + fArr[1] + imageReceiver.M0;
-                RectF rectF = ihbVar.c;
-                rectF.set(f2, f3, f2 + f, f + f3);
-                ihbVar.e = imageReceiver;
-                ihbVar.b = Math.max(rectF.width(), rectF.height()) / 2.0f;
-                return ihbVar;
+        ihbVar.c(getScaleX());
+        ha9Var.e(d);
+        yx3Var.getClass();
+        String str = d.f;
+        str = str == null ? e97.U(em.e(yx3Var.b, d.g)) : str;
+        if (str != null && (arrayList = (ArrayList) yx3Var.e.get(str)) != null && !arrayList.isEmpty()) {
+            int min = Math.min(1, arrayList.size());
+            for (int i = 0; i < min; i++) {
+                yx3Var.m((TLRPC.Document) arrayList.get(i));
             }
-            return null;
         }
-        return null;
+        if (this.J.f != null && (tL_availableReaction = (TLRPC.TL_availableReaction) sw6.d0(nic.t0).r.get(this.J.f)) != null) {
+            this.M.d0(lr5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", null, "webp", tL_availableReaction, 1);
+        }
+        un unVar = this.O;
+        unVar.b = 17;
+        unVar.x(pl.p1("fonts/rcondensedbold.ttf"));
+        this.O.w(pl.M(18.0f));
+        this.O.N = pl.q.x;
+        if (tL_mediaAreaSuggestedReaction.dark) {
+            this.K.a();
+            this.O.u(-1);
+        }
     }
 
-    public static hhb d(hib hibVar) {
-        ob8 currentPeerView;
-        ta8 ta8Var;
-        float x;
-        if (hibVar != null) {
-            hhb hhbVar = new hhb(hibVar, (byte) 1);
-            xhb xhbVar = hibVar.o0;
-            if (xhbVar != null && (currentPeerView = xhbVar.getCurrentPeerView()) != null && (ta8Var = currentPeerView.W0) != null) {
-                vhb vhbVar = hibVar.s;
-                float f = 0.0f;
-                if (vhbVar == null) {
-                    x = 0.0f;
-                } else {
-                    x = vhbVar.getX();
+    @Override
+    public final void a(Canvas canvas) {
+        float f;
+        int i;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ihb ihbVar = this.K;
+        ihbVar.setBounds(0, 0, measuredWidth, measuredHeight);
+        ihbVar.draw(canvas);
+        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
+        float centerX = ihbVar.getBounds().centerX() - measuredWidth2;
+        float centerY = ihbVar.getBounds().centerY() - measuredWidth2;
+        float centerX2 = ihbVar.getBounds().centerX() + measuredWidth2;
+        float centerY2 = ihbVar.getBounds().centerY() + measuredWidth2;
+        float height = (ihbVar.getBounds().height() * 0.427f) + ihbVar.getBounds().top;
+        float f2 = height - measuredWidth2;
+        float f3 = height + measuredWidth2;
+        if (this.P) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = this.N.e(false, f);
+        Rect rect = pl.Q;
+        rect.set((int) centerX, (int) pl.T1(centerY, f2, e), (int) centerX2, (int) pl.T1(centerY2, f3, e));
+        if (ihbVar.a == 1) {
+            i = -1;
+        } else {
+            i = -16777216;
+        }
+        ha9 ha9Var = this.L;
+        ha9Var.d(i);
+        ha9Var.c(rect);
+        ha9Var.a(canvas);
+        float height2 = (ihbVar.getBounds().height() * 0.839f) + ihbVar.getBounds().top;
+        un unVar = this.O;
+        unVar.setBounds(ihbVar.getBounds().left, (int) (height2 - pl.M(10.0f)), ihbVar.getBounds().right, (int) (pl.M(10.0f) + height2));
+        canvas.save();
+        canvas.scale(e, e, ihbVar.getBounds().centerX(), height2);
+        unVar.draw(canvas);
+        canvas.restore();
+    }
+
+    public final void c(TL_stories.StoryViews storyViews, boolean z) {
+        boolean z2;
+        boolean z3;
+        float f = 0.0f;
+        um umVar = this.N;
+        if (storyViews != null) {
+            for (int i = 0; i < storyViews.reactions.size(); i++) {
+                if (qb9.c(storyViews.reactions.get(i).reaction, this.J)) {
+                    if (z && this.P) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    if (storyViews.reactions.get(i).count > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    this.P = z3;
+                    this.O.t(pl.p0(storyViews.reactions.get(i).count, 0), z2, true);
+                    if (!z) {
+                        if (this.P) {
+                            f = 1.0f;
+                        }
+                        umVar.e(true, f);
+                        return;
+                    }
+                    return;
                 }
-                vhb vhbVar2 = hibVar.s;
-                if (vhbVar2 != null) {
-                    f = vhbVar2.getY();
-                }
-                hhbVar.c.set(ta8Var.getX() + currentPeerView.getX() + hibVar.Y + x + hibVar.w.getLeft(), ta8Var.getY() + currentPeerView.getY() + hibVar.X + f + hibVar.w.getTop(), (((x + hibVar.Y) + hibVar.w.getRight()) - (hibVar.w.getWidth() - currentPeerView.getRight())) - (currentPeerView.getWidth() - ta8Var.getRight()), (((f + hibVar.X) + hibVar.w.getBottom()) - (hibVar.w.getHeight() - currentPeerView.getBottom())) - (currentPeerView.getHeight() - ta8Var.getBottom()));
-                hhbVar.a = true;
-                hhbVar.b = pl.M(8.0f);
-                ob8 x2 = hibVar.x();
-                if (x2 != null) {
-                    hhbVar.f = x2.W0;
-                }
-                return hhbVar;
             }
-            return null;
         }
-        return null;
+        this.P = false;
+        invalidate();
+        if (!z) {
+            if (this.P) {
+                f = 1.0f;
+            }
+            umVar.e(true, f);
+        }
     }
 
-    public abstract void e();
+    public em getAnimatedEmojiDrawable() {
+        return this.L.b;
+    }
 
-    public abstract void f(boolean z);
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
+    }
 
-    public void a(Canvas canvas, float f) {
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L.b(true);
+        this.M.I();
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.L.b(false);
+        this.M.K();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.O.w(Math.min(pl.M(18.0f), getMeasuredHeight() * 0.156f));
+    }
+
+    @Override
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            this.K.c(f);
+            super.setScaleX(f);
+        }
     }
 }

@@ -17,7 +17,7 @@ public final class gn0 {
         }
         synchronized (this) {
             if (!this.b) {
-                SharedPreferences sharedPreferences = mha.a;
+                SharedPreferences sharedPreferences = tia.a;
                 this.c = sharedPreferences.contains(this.a);
                 this.d = sharedPreferences.getBoolean(this.a, true);
                 this.b = true;

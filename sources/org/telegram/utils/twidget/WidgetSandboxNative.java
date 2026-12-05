@@ -49,8 +49,6 @@ final class WidgetSandboxNative {
 
     public static native void repaint(long j);
 
-    public static native int reserveThreads(int i);
-
     public static native void safeArea(long j, byte[] bArr);
 
     public static native void theme(long j, byte[] bArr);

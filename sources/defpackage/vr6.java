@@ -1,27 +1,33 @@
 package defpackage;
 
-import java.io.File;
-public final class vr6 extends File {
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+public final class vr6 implements Runnable {
     public final byte a;
+    public final fkc b;
+    public final Uri c;
 
-    public vr6(File file, String str, byte b) {
-        super(file, str);
+    public vr6(fkc fkcVar, Uri uri, byte b) {
         this.a = b;
+        this.b = fkcVar;
+        this.c = uri;
     }
 
     @Override
-    public final boolean delete() {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        Uri uri = this.c;
+        fkc fkcVar = this.b;
+        switch (b) {
             case 0:
-                if (e21.a) {
-                    ve4.d("delete voice file (trimmed)");
-                }
-                return super.delete();
+                ConcurrentHashMap concurrentHashMap = MediaController.W1;
+                fkcVar.a(uri);
+                return;
             default:
-                if (e21.a) {
-                    ve4.d("delete voice file (from resume)");
-                }
-                return super.delete();
+                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
+                fkcVar.a(uri);
+                return;
         }
     }
 }

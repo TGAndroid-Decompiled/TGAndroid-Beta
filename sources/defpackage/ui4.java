@@ -1,36 +1,55 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class ui4 extends AnimatorListenerAdapter {
+import org.telegram.utils.twidget.z;
+public final class ui4 implements Runnable {
     public final byte a;
-    public final aj4 b;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
 
-    public ui4(aj4 aj4Var, byte b) {
+    public ui4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
         this.a = b;
-        this.b = aj4Var;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        aj4 aj4Var = this.b;
-        switch (b) {
+    public final void run() {
+        z8d z8dVar;
+        e9d e9dVar;
+        switch (this.a) {
             case 0:
-                if (aj4Var.D0 == animator) {
-                    aj4Var.D0 = null;
+                vi4 vi4Var = (vi4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    zi4 zi4Var = vi4Var.K;
+                    zi4Var.a = true;
+                    zi4Var.b = true;
+                }
+                if (z2) {
+                    vi4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(vi4Var.b0 - currentTimeMillis) > 30) {
+                    vi4Var.b0 = currentTimeMillis;
+                    vi4Var.e0.run();
                     return;
                 }
                 return;
             default:
-                aj4Var.W = aj4Var.e0;
-                aj4Var.d0 = aj4Var.h0;
-                aj4Var.a0 = aj4Var.f0;
-                aj4Var.b0 = aj4Var.g0;
-                aj4Var.e0 = -1;
-                aj4Var.f0 = -1;
-                aj4Var.g0 = -1;
-                aj4Var.h0 = -1;
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (z8dVar = zVar.R) != null && (e9dVar = z8dVar.g) != null && e9dVar.w && !e9dVar.x) {
+                    e9dVar.l(z4, z5, z6);
+                    return;
+                }
                 return;
         }
     }

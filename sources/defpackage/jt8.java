@@ -1,42 +1,25 @@
 package defpackage;
+public final class jt8 {
+    public final cq4 a;
+    public final long b;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-public final class jt8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final nt8 b;
-
-    public jt8(nt8 nt8Var, byte b) {
-        this.a = b;
-        this.b = nt8Var;
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nt8 nt8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    return;
-                }
-                return;
-            case 1:
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationEnd(animator);
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    return;
-                }
-                return;
+    public jt8(lt8 lt8Var, cq4 cq4Var) {
+        long length;
+        long j;
+        this.a = cq4Var;
+        long length2 = ((lt8Var.b.length() + lt8Var.a.length()) << 1) + 128;
+        q66 q66Var = (q66) cq4Var.b;
+        if (q66Var == null) {
+            j = 1024;
+        } else {
+            long length3 = (((int[]) q66Var.b).length << 2) + 64;
+            if (((int[]) q66Var.c) == null) {
+                length = 0;
+            } else {
+                length = ((int[]) q66Var.c).length << 2;
+            }
+            j = length + length3;
         }
+        this.b = length2 + j;
     }
 }

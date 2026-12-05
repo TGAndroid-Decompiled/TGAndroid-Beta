@@ -1,77 +1,388 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.graphics.Bitmap;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class qu8 implements qic {
-    public final byte a;
-    public final ProfileActivity b;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
+public abstract class qu8 extends FrameLayout implements VoIPService.StateListener {
+    public final boolean E;
+    public boolean a;
+    public final vpc b;
+    public final u8 c;
+    public final LinearLayout d;
+    public final x89 e;
+    public final TextView[] f;
+    public final ztc h;
+    public byte n;
+    public byte r;
+    public boolean s;
+    public boolean w;
+    public float x;
+    public int y;
 
-    public qu8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public qu8(LaunchActivity launchActivity, boolean z) {
+        super(launchActivity);
+        int i;
+        this.n = (byte) 1;
+        this.r = (byte) 1;
+        this.E = z;
+        if (z) {
+            i = 3;
+        } else {
+            i = 2;
+        }
+        this.f = new TextView[i];
+        vpc vpcVar = new vpc(launchActivity);
+        this.b = vpcVar;
+        pl.y3(vpcVar, 2130706432);
+        vpcVar.setAdapter(new jf5(this, (byte) 3));
+        vpcVar.setPageMargin(0);
+        vpcVar.setOffscreenPageLimit(1);
+        addView(vpcVar, j0f.c(-1.0f, -1));
+        vpcVar.b(new ou8(this));
+        ztc ztcVar = new ztc(launchActivity, false, false);
+        this.h = ztcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        ytc ytcVar = ztcVar.d;
+        ytcVar.setScalingType(scalingType);
+        ztcVar.b0 = (byte) 1;
+        ztcVar.d0 = true;
+        ytcVar.setAlpha(0.0f);
+        ytcVar.setRotateTextureWithScreen(true);
+        ytcVar.setUseCameraRotation(true);
+        addView(ztcVar, j0f.c(-1.0f, -1));
+        a aVar = new a(launchActivity, null);
+        aVar.setBackButtonDrawable(new ee0(false));
+        aVar.setBackgroundColor(0);
+        jwb.l(aVar, 1, lvb.Yg, null);
+        aVar.setOccupyStatusBar(true);
+        aVar.setActionBarMenuOnItemClick(new ku8(this, (byte) 1));
+        addView(aVar);
+        u8 u8Var = new u8(this, getContext());
+        this.c = u8Var;
+        u8Var.setMinWidth(pl.M(64.0f));
+        u8Var.setTag(-1);
+        u8Var.setTextSize(1, 14.0f);
+        int i2 = lvb.eh;
+        jwb.X(u8Var, i2, null);
+        u8Var.setGravity(17);
+        u8Var.setTypeface(pl.o());
+        u8Var.setText(ag6.M0(2131742833, null));
+        int M = pl.M(6.0f);
+        int o = mo2.o(lvb.w0(null, i2, false), 76);
+        u8Var.setForeground(lvb.i0(M, M, M, M, 0, o, o));
+        u8Var.setPadding(0, pl.M(12.0f), 0, pl.M(12.0f));
+        u8Var.setOnClickListener(new au8(this, (byte) 2));
+        addView(u8Var, j0f.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
+        LinearLayout linearLayout = new LinearLayout(launchActivity);
+        this.d = linearLayout;
+        addView(linearLayout, j0f.e(-2, 64, 80));
+        int i3 = 0;
+        while (true) {
+            TextView[] textViewArr = this.f;
+            if (i3 >= textViewArr.length) {
+                break;
+            }
+            textViewArr[i3] = new TextView(launchActivity);
+            this.f[i3].setTextSize(1, 12.0f);
+            this.f[i3].setTextColor(-1);
+            this.f[i3].setTypeface(pl.o());
+            this.f[i3].setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
+            this.f[i3].setGravity(16);
+            this.f[i3].setSingleLine(true);
+            this.d.addView(this.f[i3], j0f.o(-2, -1));
+            if (i3 == 0) {
+                if (this.E) {
+                    this.f[i3].setText(ag6.M0(2131742852, null));
+                }
+                this.f[i3].setText(ag6.M0(2131742998, null));
+            } else {
+                if (i3 != 1 || !this.E) {
+                    this.f[i3].setText(ag6.M0(2131743086, null));
+                }
+                this.f[i3].setText(ag6.M0(2131742998, null));
+            }
+            this.f[i3].setOnClickListener(new w0(this, i3, (byte) 19));
+            i3++;
+        }
+        setAlpha(0.0f);
+        setTranslationX(pl.M(32.0f));
+        animate().alpha(1.0f).translationX(0.0f).setDuration(150L).start();
+        setWillNotDraw(false);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            this.h.d.setMirror(sharedInstance.isFrontFaceCamera());
+            this.h.d.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), new Object());
+            sharedInstance.setLocalSink(this.h.d, false);
+        }
+        this.b.setCurrentItem(this.E ? 1 : 0);
+        ?? imageView = new ImageView(launchActivity);
+        this.e = imageView;
+        imageView.setPadding(pl.M(9.0f), pl.M(9.0f), pl.M(9.0f), pl.M(9.0f));
+        imageView.setBackground(lvb.K(pl.M(48.0f), mo2.o(-16777216, 76)));
+        u89 u89Var = new u89(2131624329, pl.M(24.0f), pl.M(24.0f), true, null);
+        imageView.setAnimation(u89Var);
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        this.w = true;
+        u89Var.I(69);
+        imageView.setOnClickListener(new cy5(this, u89Var, (byte) 27));
+        addView((View) imageView, j0f.d(48, 48.0f, 83, 24.0f, 0.0f, 0.0f, 136.0f));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        c();
+        nd5 nd5Var = ((ec5) this).F;
+        boolean z3 = nd5Var.p2.w;
+        nd5Var.p2 = null;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (z2) {
+            if (sharedInstance != null) {
+                sharedInstance.setupCaptureDevice(z, z3);
+            }
+            if (z && sharedInstance != null) {
+                sharedInstance.setVideoState(false, 0);
+            }
+            nd5Var.G1(true, false);
+            nd5Var.P2.B();
+            nd5Var.y0(true);
+            nd5Var.k1.requestLayout();
+        } else if (sharedInstance != null) {
+            sharedInstance.setVideoState(false, 0);
+        }
+        animate().alpha(0.0f).translationX(pl.M(32.0f)).setDuration(150L).setListener(new e58(this, (byte) 24));
+        invalidate();
+    }
+
+    public final void b() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (this.n != this.r && sharedInstance != null) {
+            boolean isFrontFaceCamera = sharedInstance.isFrontFaceCamera();
+            byte b = this.n;
+            if ((b == 1 && !isFrontFaceCamera) || (b == 2 && isFrontFaceCamera)) {
+                c();
+                this.s = false;
+                VoIPService.getSharedInstance().switchCamera();
+                this.h.setAlpha(0.0f);
+            }
+            this.r = this.n;
+        }
+    }
+
+    public final void c() {
+        ztc ztcVar = this.h;
+        if (this.s) {
+            try {
+                Bitmap bitmap = ztcVar.d.getBitmap();
+                if (bitmap != null) {
+                    Bitmap createBitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), ztcVar.d.getMatrix(), true);
+                    bitmap.recycle();
+                    Bitmap createScaledBitmap = Bitmap.createScaledBitmap(createBitmap, 80, (int) (createBitmap.getHeight() / (createBitmap.getWidth() / 80.0f)), true);
+                    if (createScaledBitmap != null) {
+                        if (createScaledBitmap != createBitmap) {
+                            createBitmap.recycle();
+                        }
+                        Utilities.blurBitmap(createScaledBitmap, 7);
+                        File h = org.telegram.messenger.a.h();
+                        createScaledBitmap.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(new File(h, "cthumb" + ((int) this.r) + ".jpg")));
+                        View findViewWithTag = this.b.findViewWithTag(Integer.valueOf(this.r - (!this.E ? 1 : 0)));
+                        if (findViewWithTag instanceof ImageView) {
+                            ((ImageView) findViewWithTag).setImageBitmap(createScaledBitmap);
+                        }
+                    }
+                }
+            } catch (Throwable unused) {
+            }
+        }
+    }
+
+    public final void d() {
+        TextView textView;
+        int i = this.y;
+        TextView[] textViewArr = this.f;
+        TextView textView2 = textViewArr[i];
+        if (i < textViewArr.length - 1) {
+            textView = textViewArr[i + 1];
+        } else {
+            textView = null;
+        }
+        getMeasuredWidth();
+        float measuredWidth = (textView2.getMeasuredWidth() / 2) + textView2.getLeft();
+        float measuredWidth2 = (getMeasuredWidth() / 2) - measuredWidth;
+        if (textView != null) {
+            measuredWidth2 -= (((textView.getMeasuredWidth() / 2) + textView.getLeft()) - measuredWidth) * this.x;
+        }
+        for (int i2 = 0; i2 < textViewArr.length; i2++) {
+            int i3 = this.y;
+            float f = 0.9f;
+            float f2 = 0.7f;
+            if (i2 >= i3 && i2 <= i3 + 1) {
+                float f3 = this.x;
+                float f4 = 0.3f * f3;
+                if (i2 == i3) {
+                    f2 = 1.0f - f4;
+                    f = 1.0f - (f3 * 0.1f);
+                } else {
+                    f2 = 0.7f + f4;
+                    f = 0.9f + (f3 * 0.1f);
+                }
+            }
+            textViewArr[i2].setAlpha(f2);
+            textViewArr[i2].setScaleX(f);
+            textViewArr[i2].setScaleY(f);
+        }
+        this.d.setTranslationX(measuredWidth2);
+        this.c.invalidate();
+        boolean z = this.E;
+        ztc ztcVar = this.h;
+        if (z && this.y == 0 && this.x <= 0.0f) {
+            ztcVar.setVisibility(4);
+            return;
+        }
+        ztcVar.setVisibility(0);
+        int i4 = this.y + (!z ? 1 : 0);
+        byte b = this.n;
+        float f5 = this.x;
+        if (i4 == b) {
+            ztcVar.setTranslationX((-f5) * getMeasuredWidth());
+        } else {
+            ztcVar.setTranslationX((1.0f - f5) * getMeasuredWidth());
+        }
+    }
+
+    public int getBackgroundColor() {
+        return mo2.o(lvb.w0(null, lvb.Xg, false), (int) (getAlpha() * 1.0f * 255.0f));
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                View view = (View) obj;
-                RectF rectF = ProfileActivity.a7;
-                if (view instanceof arb) {
-                    arb arbVar = (arb) view;
-                    arbVar.a.setLoading(profileActivity.o5);
-                    arbVar.b.setLoading(profileActivity.o5);
-                    return;
-                }
-                return;
-            case 1:
-                RectF rectF2 = ProfileActivity.a7;
-                profileActivity.w2((Boolean) obj);
-                return;
-            case 2:
-                View view2 = (View) obj;
-                RectF rectF3 = ProfileActivity.a7;
-                if (view2 instanceof hj5) {
-                    ((hj5) view2).setTextColor(wtb.v0(wtb.L6, profileActivity.A0));
-                } else if (view2 instanceof arb) {
-                    ((arb) view2).updateColors();
-                } else if (view2 instanceof qqb) {
-                    ((qqb) view2).updateColors();
-                } else if (view2 instanceof t1) {
-                    ((t1) view2).updateColors();
-                } else if (view2 instanceof qt7) {
-                    ((qt7) view2).getCheckBox().invalidate();
-                } else if (view2 instanceof wz8) {
-                    wz8 wz8Var = (wz8) view2;
-                    uk2 uk2Var = wz8Var.r;
-                    int M = pl.M(8.0f);
-                    int i = wtb.o6;
-                    stb stbVar = wz8Var.a;
-                    int p1 = wtb.p1(0.1f, wtb.v0(i, stbVar));
-                    int p12 = wtb.p1(0.22f, wtb.v0(i, stbVar));
-                    uk2Var.setBackground(wtb.i0(M, M, M, M, p1, p12, p12));
-                    uk2Var.setTextColor(wtb.v0(i, stbVar));
-                } else if (view2 instanceof fy8) {
-                    ((fy8) view2).updateColors();
-                }
-                gx8 gx8Var = profileActivity.d;
-                profileActivity.a.getClass();
-                gx8Var.d(RecyclerView.S(view2));
-                profileActivity.d.getClass();
-                return;
-            default:
-                RectF rectF4 = ProfileActivity.a7;
-                profileActivity.getClass();
-                ArrayList arrayList = new ArrayList(1);
-                arrayList.add((TLRPC.InputStickerSet) obj);
-                profileActivity.showDialog(new p04(profileActivity, profileActivity.getParentActivity(), profileActivity.A0, arrayList));
-                return;
+    public final void invalidate() {
+        super.invalidate();
+        if (getParent() != null) {
+            ((View) getParent()).invalidate();
         }
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.registerStateListener(this);
+        }
+    }
+
+    @Override
+    public final void onCameraFirstFrameAvailable() {
+        if (!this.s) {
+            this.s = true;
+            this.h.animate().alpha(1.0f).setDuration(250L);
+        }
+    }
+
+    @Override
+    public final void onCameraSwitch(boolean z) {
+        if (VoIPService.getSharedInstance() != null) {
+            this.h.d.setMirror(VoIPService.getSharedInstance().isFrontFaceCamera());
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.unregisterStateListener(this);
+        }
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        d();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
+            z = true;
+        } else {
+            z = false;
+        }
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.c.getLayoutParams();
+        if (z) {
+            int M = pl.M(80.0f);
+            marginLayoutParams.leftMargin = M;
+            marginLayoutParams.rightMargin = M;
+        } else {
+            int M2 = pl.M(16.0f);
+            marginLayoutParams.leftMargin = M2;
+            marginLayoutParams.rightMargin = M2;
+        }
+        x89 x89Var = this.e;
+        if (x89Var != null) {
+            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) x89Var.getLayoutParams();
+            if (z) {
+                int M3 = pl.M(88.0f);
+                marginLayoutParams2.leftMargin = M3;
+                marginLayoutParams2.rightMargin = M3;
+            } else {
+                int M4 = pl.M(24.0f);
+                marginLayoutParams2.leftMargin = M4;
+                marginLayoutParams2.rightMargin = M4;
+            }
+        }
+        super.onMeasure(i, i2);
+        measureChildWithMargins(this.d, 0, 0, View.MeasureSpec.makeMeasureSpec(pl.M(64.0f), 1073741824), 0);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    public void setBottomPadding(int i) {
+        ((FrameLayout.LayoutParams) this.c.getLayoutParams()).bottomMargin = pl.M(64.0f) + i;
+        ((FrameLayout.LayoutParams) this.d.getLayoutParams()).bottomMargin = i;
+        ((FrameLayout.LayoutParams) this.e.getLayoutParams()).bottomMargin = pl.M(136.0f) + i;
+    }
+
+    @Override
+    public final void onAudioSettingsChanged() {
+    }
+
+    @Override
+    public final void onScreenOnChange(boolean z) {
+    }
+
+    @Override
+    public final void onSignalBarsCountChanged(int i) {
+    }
+
+    @Override
+    public final void onStateChanged(int i) {
+    }
+
+    @Override
+    public final void onVideoAvailableChange(boolean z) {
+    }
+
+    @Override
+    public final void onMediaStateUpdated(int i, int i2) {
     }
 }

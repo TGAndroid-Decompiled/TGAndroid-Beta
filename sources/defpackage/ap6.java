@@ -1,22 +1,19 @@
 package defpackage;
 
-import java.util.regex.Pattern;
-public final class ap6 extends rt5 {
-    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
+import java.util.Map;
+public final class ap6 implements fv4 {
+    public final cp6 a;
 
-    @Override
-    public final zm6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        ?? zm6Var = new zm6();
-        zm6Var.g = zt2.m(1, 1, a);
-        return zm6Var;
+    public ap6(cp6 cp6Var) {
+        this.a = cp6Var;
     }
 
     @Override
-    public final char c() {
-        return '$';
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        cp6 cp6Var = this.a;
+        cp6Var.getClass();
+        entry.getClass();
+        return new zo6(entry, cp6Var);
     }
 }

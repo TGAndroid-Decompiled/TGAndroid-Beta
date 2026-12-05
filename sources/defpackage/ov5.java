@@ -1,15 +1,17 @@
 package defpackage;
+public final class ov5 {
+    public volatile boolean a;
+    public volatile int b;
 
-import android.os.IInterface;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class ov5 extends lad implements IInterface {
-    public final byte b;
-    public final TaskCompletionSource c;
-
-    public ov5(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 7, false);
-        this.b = b;
-        this.c = taskCompletionSource;
-        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
+    public final int a() {
+        if (!this.a) {
+            synchronized (this) {
+                if (!this.a) {
+                    this.b = tia.a.getInt("round_video_video_bitrate", 1200000);
+                    this.a = true;
+                }
+            }
+        }
+        return this.b;
     }
 }

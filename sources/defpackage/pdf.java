@@ -1,36 +1,47 @@
 package defpackage;
-public final class pdf extends cqf {
-    private static final gqf zzb = new Object();
-    private static final pdf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private fqf zzh = dqf.d;
-
-    static {
-        pdf pdfVar = new pdf();
-        zzd = pdfVar;
-        cqf.e(pdf.class, pdfVar);
+public abstract class pdf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
+        }
+        if (i >= 0) {
+            if (i2 < 0) {
+                zf6.i(io9.j(i2, "negative size: "));
+                return;
+            }
+            a = qdf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = qdf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
     }
 
-    @Override
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzd;
-                    }
-                    return new bqf(zzd);
-                }
-                return new pdf();
-            }
-            return new zrf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", qaf.E});
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
         }
-        return (byte) 1;
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = qdf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return qdf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return qdf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        zf6.i(io9.j(i2, "negative size: "));
+        return null;
     }
 }

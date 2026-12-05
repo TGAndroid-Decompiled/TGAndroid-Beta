@@ -1,34 +1,24 @@
 package defpackage;
 public abstract class c7f {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
+    public final byte a = 1;
+
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
         }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case ':':
-                    case ';':
-                    case '<':
-                    case '=':
-                    case '>':
-                    case '?':
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case '[':
-                            case '\\':
-                            case ']':
-                                break;
-                            default:
-                        }
-                }
-            }
-            return false;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = hf9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
         }
-        return true;
     }
 }

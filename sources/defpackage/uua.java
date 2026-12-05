@@ -1,20 +1,97 @@
 package defpackage;
-public abstract class uua implements yj7 {
-    @Override
-    public final er4 a() {
-        return null;
+
+import java.util.Map;
+public final class uua implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final tua c;
+
+    public uua(tua tuaVar, Comparable comparable, Object obj) {
+        this.c = tuaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((uua) obj).a);
     }
 
     @Override
-    public final void b(jx6 jx6Var) {
+    public final boolean equals(Object obj) {
+        boolean equals;
+        boolean equals2;
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null) {
+                    if (key == null) {
+                        equals = true;
+                    } else {
+                        equals = false;
+                    }
+                } else {
+                    equals = comparable.equals(key);
+                }
+                if (equals) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null) {
+                        if (value == null) {
+                            equals2 = true;
+                        } else {
+                            equals2 = false;
+                        }
+                    } else {
+                        equals2 = obj2.equals(value);
+                    }
+                    if (equals2) {
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override
+    public final int hashCode() {
+        int hashCode;
+        int i = 0;
+        Comparable comparable = this.a;
+        if (comparable == null) {
+            hashCode = 0;
+        } else {
+            hashCode = comparable.hashCode();
+        }
+        Object obj = this.b;
+        if (obj != null) {
+            i = obj.hashCode();
+        }
+        return hashCode ^ i;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

@@ -19,8 +19,8 @@ public final class b30 implements ValueAnimator.AnimatorUpdateListener {
     @Override
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         ViewGroup viewGroup;
-        u3a u3aVar;
-        k63 k63Var;
+        c5a c5aVar;
+        j63 j63Var;
         byte b = this.a;
         boolean z = this.b;
         Object obj = this.c;
@@ -47,130 +47,130 @@ public final class b30 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 2:
-                md2 md2Var = (md2) obj;
-                md2Var.Ib = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                md2Var.invalidate();
-                if (z && md2Var.getParent() != null) {
-                    ((View) md2Var.getParent()).invalidate();
+                ld2 ld2Var = (ld2) obj;
+                ld2Var.Ib = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ld2Var.invalidate();
+                if (z && ld2Var.getParent() != null) {
+                    ((View) ld2Var.getParent()).invalidate();
                     return;
                 }
                 return;
             case 3:
-                e73 e73Var = (e73) obj;
-                e73Var.y = null;
-                e73Var.j = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                e73Var.k();
-                e73Var.l();
-                e73Var.n.setCustomEmojiEnterProgress(Utilities.i(e73Var.j, 1.0f, 0.0f));
-                e73Var.a.invalidate();
-                e73Var.m.invalidateOutline();
-                if (e73Var.x) {
-                    e73Var.j(z, e73Var.j);
+                d73 d73Var = (d73) obj;
+                d73Var.y = null;
+                d73Var.j = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d73Var.k();
+                d73Var.l();
+                d73Var.n.setCustomEmojiEnterProgress(Utilities.i(d73Var.j, 1.0f, 0.0f));
+                d73Var.a.invalidate();
+                d73Var.m.invalidateOutline();
+                if (d73Var.x) {
+                    d73Var.j(z, d73Var.j);
                     return;
                 }
                 return;
             case 4:
-                s26 s26Var = (s26) obj;
+                b36 b36Var = (b36) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s26Var.e = floatValue3;
+                b36Var.e = floatValue3;
                 if (!z) {
-                    s26Var.c.setAlpha(1.0f - floatValue3);
+                    b36Var.c.setAlpha(1.0f - floatValue3);
                 }
-                s26Var.b.invalidate();
+                b36Var.b.invalidate();
                 return;
             case 5:
-                p77 p77Var = (p77) obj;
-                p77Var.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p77Var.invalidate();
+                z77 z77Var = (z77) obj;
+                z77Var.N = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z77Var.invalidate();
                 if (z) {
-                    p77Var.requestLayout();
+                    z77Var.requestLayout();
                     return;
                 }
                 return;
             case 6:
-                ua7 ua7Var = (ua7) obj;
+                eb7 eb7Var = (eb7) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ua7Var.E = floatValue4;
-                ua7Var.H.setAlpha(floatValue4);
-                ua7Var.K.setAlpha(ua7Var.E);
-                if (!z && (viewGroup = ua7Var.Z) != null) {
-                    viewGroup.setAlpha(ua7Var.E);
+                eb7Var.E = floatValue4;
+                eb7Var.H.setAlpha(floatValue4);
+                eb7Var.K.setAlpha(eb7Var.E);
+                if (!z && (viewGroup = eb7Var.Z) != null) {
+                    viewGroup.setAlpha(eb7Var.E);
                 }
-                ua7Var.F.invalidate();
-                ua7Var.G.invalidate();
+                eb7Var.F.invalidate();
+                eb7Var.G.invalidate();
                 return;
             case 7:
-                a28 a28Var = (a28) obj;
+                h38 h38Var = (h38) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a28Var.e = floatValue5;
+                h38Var.e = floatValue5;
                 if (!z) {
-                    a28Var.c.setAlpha(1.0f - floatValue5);
+                    h38Var.c.setAlpha(1.0f - floatValue5);
                 }
-                a28Var.b.invalidate();
+                h38Var.b.invalidate();
                 return;
             case 8:
-                v3a v3aVar = (v3a) obj;
-                v3aVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                v3aVar.b.invalidate();
-                v3aVar.c.invalidate();
-                if (v3aVar.T) {
-                    v3aVar.O.invalidate();
+                d5a d5aVar = (d5a) obj;
+                d5aVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d5aVar.b.invalidate();
+                d5aVar.c.invalidate();
+                if (d5aVar.T) {
+                    d5aVar.O.invalidate();
                 }
-                v3aVar.e();
-                TextView textView = v3aVar.E;
+                d5aVar.e();
+                TextView textView = d5aVar.E;
                 if (textView != null) {
-                    textView.setAlpha(v3aVar.s);
+                    textView.setAlpha(d5aVar.s);
                 }
-                if (!v3aVar.T && (u3aVar = v3aVar.O) != null && u3aVar.getSeekBarWaveform() != null) {
-                    i4a seekBarWaveform = v3aVar.O.getSeekBarWaveform();
+                if (!d5aVar.T && (c5aVar = d5aVar.O) != null && c5aVar.getSeekBarWaveform() != null) {
+                    q5a seekBarWaveform = d5aVar.O.getSeekBarWaveform();
                     if (z) {
-                        k63Var = k63.g;
+                        j63Var = j63.g;
                     } else {
-                        k63Var = k63.i;
+                        j63Var = j63.i;
                     }
-                    seekBarWaveform.L = k63Var.getInterpolation(Utilities.i(v3aVar.s * 1.25f, 1.0f, 0.0f));
-                    md2 md2Var2 = seekBarWaveform.n;
-                    if (md2Var2 != null) {
-                        md2Var2.invalidate();
+                    seekBarWaveform.L = j63Var.getInterpolation(Utilities.i(d5aVar.s * 1.25f, 1.0f, 0.0f));
+                    ld2 ld2Var2 = seekBarWaveform.n;
+                    if (ld2Var2 != null) {
+                        ld2Var2.invalidate();
                         return;
                     }
                     return;
                 }
                 return;
             case 9:
-                odb odbVar = (odb) obj;
-                odbVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                odbVar.invalidate();
+                dfb dfbVar = (dfb) obj;
+                dfbVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dfbVar.invalidate();
                 if (z) {
-                    odbVar.requestLayout();
+                    dfbVar.requestLayout();
                     return;
                 }
                 return;
             case 10:
-                asb asbVar = (asb) obj;
-                asbVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ksb ksbVar = asbVar.C;
-                if (ksbVar != null) {
-                    ksbVar.invalidate();
+                ntb ntbVar = (ntb) obj;
+                ntbVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xtb xtbVar = ntbVar.C;
+                if (xtbVar != null) {
+                    xtbVar.invalidate();
                 }
-                gsb gsbVar = asbVar.W;
-                if (gsbVar != null && ((md2) gsbVar).getCurrentMessagesGroup() == null && z) {
-                    ((md2) asbVar.W).setSelectedBackgroundProgress(1.0f - asbVar.U);
+                ttb ttbVar = ntbVar.W;
+                if (ttbVar != null && ((ld2) ttbVar).getCurrentMessagesGroup() == null && z) {
+                    ((ld2) ntbVar.W).setSelectedBackgroundProgress(1.0f - ntbVar.U);
                     return;
                 }
                 return;
             default:
-                nsc nscVar = (nsc) obj;
-                TextView[] textViewArr = nscVar.h;
-                nscVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nscVar.invalidate();
+                cuc cucVar = (cuc) obj;
+                TextView[] textViewArr = cucVar.h;
+                cucVar.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cucVar.invalidate();
                 if (z) {
-                    textViewArr[0].setAlpha(1.0f - nscVar.s);
-                    textViewArr[0].setScaleX(1.0f - nscVar.s);
-                    textViewArr[0].setScaleY(1.0f - nscVar.s);
-                    textViewArr[1].setAlpha(nscVar.s);
-                    textViewArr[1].setScaleX(nscVar.s);
-                    textViewArr[1].setScaleY(nscVar.s);
+                    textViewArr[0].setAlpha(1.0f - cucVar.s);
+                    textViewArr[0].setScaleX(1.0f - cucVar.s);
+                    textViewArr[0].setScaleY(1.0f - cucVar.s);
+                    textViewArr[1].setAlpha(cucVar.s);
+                    textViewArr[1].setScaleX(cucVar.s);
+                    textViewArr[1].setScaleY(cucVar.s);
                     return;
                 }
                 return;

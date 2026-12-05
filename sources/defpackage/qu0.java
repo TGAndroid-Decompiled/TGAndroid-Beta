@@ -22,17 +22,17 @@ public final class qu0 implements View.OnFocusChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((iz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((q08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             case 1:
-                ((iz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((q08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             case 2:
-                ((iz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((q08) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 return;
             default:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((fm2) editTextBoldCursor);
+                passcodeActivity.w.setEditText((em2) editTextBoldCursor);
                 passcodeActivity.w.setDispatchBackWhenEmpty(true);
                 return;
         }

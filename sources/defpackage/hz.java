@@ -1,9 +1,9 @@
 package defpackage;
-public final class hz implements ta4, yz2 {
+public final class hz implements sa4, xz2 {
     public final tz a;
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void A(int i, float f, float f2, ta4 ta4Var) {
         this.a.Z0();
     }
 
@@ -14,6 +14,6 @@ public final class hz implements ta4, yz2 {
     }
 
     @Override
-    public final void G(float f, int i) {
+    public final void J(float f, int i) {
     }
 }

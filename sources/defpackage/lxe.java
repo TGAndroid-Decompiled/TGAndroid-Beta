@@ -1,4 +1,12 @@
 package defpackage;
-public final class lxe {
-    public final String a;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class lxe {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
+    }
 }

@@ -1,3 +1,12 @@
 package defpackage;
-public enum q9d extends s9d {
+
+import android.view.View;
+public interface q9d {
+    void Q();
+
+    View S();
+
+    void p(tad tadVar);
+
+    void w();
 }

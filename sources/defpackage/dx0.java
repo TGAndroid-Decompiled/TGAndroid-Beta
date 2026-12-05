@@ -6,6 +6,7 @@ import org.telegram.messenger.voip.VoIPPreNotificationService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.ui.LaunchActivity;
 public final class dx0 implements RequestDelegate {
     public final byte a;
@@ -26,24 +27,36 @@ public final class dx0 implements RequestDelegate {
                 return;
             case 1:
                 String str = LaunchActivity.C1;
-                pl.e3(new z46(tLObject, i, (byte) 1));
+                pl.e3(new i56(tLObject, i, (byte) 1));
                 return;
             case 2:
                 String str2 = LaunchActivity.C1;
-                pl.e3(new z46(tLObject, i, (byte) 0));
+                pl.e3(new i56(tLObject, i, (byte) 0));
                 return;
             case 3:
-                OpusDred.lambda$download$8(i, tLObject, tL_error);
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    es7.a(i, (TL_feed.FeedSettings) tLObject);
+                    return;
+                }
                 return;
             case 4:
-                pl.e3(new z46(i, tLObject));
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    es7.a(i, (TL_feed.FeedSettings) tLObject);
+                    return;
+                }
                 return;
             case 5:
-                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
+                OpusDred.lambda$download$8(i, tLObject, tL_error);
                 return;
             case 6:
+                pl.e3(new i56(i, tLObject));
+                return;
+            case 7:
+                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
+                return;
+            case 8:
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    ah7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    kh7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
                     return;
                 }
                 return;

@@ -1,14 +1,15 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
 public abstract class mve {
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable != null) {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-            return;
+    public final byte a = 1;
+
+    public abstract Object d();
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return d().toString();
+            default:
+                return super.toString();
         }
-        parcel.writeInt(0);
     }
 }

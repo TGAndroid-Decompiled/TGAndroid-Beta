@@ -1,17 +1,22 @@
 package defpackage;
-public final class j8f implements xv7 {
-    public static final j8f a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+public abstract class j8f {
+    public static final Object a(Task task, ou5 ou5Var) {
+        if (task.isComplete()) {
+            Exception exception = task.getException();
+            if (exception == null) {
+                if (!task.isCanceled()) {
+                    return task.getResult();
+                }
+                throw new CancellationException("Task " + task + " was cancelled normally.");
+            }
+            throw exception;
         }
-        throw new ClassCastException();
+        wb1 wb1Var = new wb1(1, hye.a(ou5Var));
+        wb1Var.s();
+        task.addOnCompleteListener(pq3.b, new e43(wb1Var));
+        return wb1Var.q();
     }
 }

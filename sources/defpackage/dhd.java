@@ -1,29 +1,52 @@
 package defpackage;
-public final class dhd extends ar2 {
-    public final byte f;
-    public final cr2 h;
 
-    public dhd(cr2 cr2Var, byte b) {
-        super(cr2Var, (byte) 0);
-        this.f = b;
-        this.h = cr2Var;
+import android.os.Parcel;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+public final class dhd extends ih0 {
+    public final byte q;
+
+    public dhd(ued uedVar, byte b) {
+        super(n50.a, uedVar);
+        this.q = b;
     }
 
     @Override
-    public final Object b(int i) {
-        byte b = this.f;
-        cr2 cr2Var = this.h;
-        switch (b) {
+    public final void a(zk9 zk9Var) {
+        a(zk9Var);
+    }
+
+    @Override
+    public final zk9 d(Status status) {
+        byte b = this.q;
+        return status;
+    }
+
+    @Override
+    public final void n(w35 w35Var) {
+        switch (this.q) {
             case 0:
-                Object[] objArr = cr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new uid(cr2Var, i);
+                xgd xgdVar = (xgd) w35Var;
+                hhd hhdVar = (hhd) xgdVar.k();
+                ahd ahdVar = new ahd(this, (byte) 0);
+                GoogleSignInOptions googleSignInOptions = xgdVar.F;
+                Parcel e = hhdVar.e();
+                int i = ugd.a;
+                e.writeStrongBinder(ahdVar);
+                ugd.c(e, googleSignInOptions);
+                hhdVar.f(e, 102);
+                return;
             default:
-                Object[] objArr2 = cr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+                xgd xgdVar2 = (xgd) w35Var;
+                hhd hhdVar2 = (hhd) xgdVar2.k();
+                ahd ahdVar2 = new ahd(this, (byte) 1);
+                GoogleSignInOptions googleSignInOptions2 = xgdVar2.F;
+                Parcel e2 = hhdVar2.e();
+                int i2 = ugd.a;
+                e2.writeStrongBinder(ahdVar2);
+                ugd.c(e2, googleSignInOptions2);
+                hhdVar2.f(e2, 103);
+                return;
         }
     }
 }

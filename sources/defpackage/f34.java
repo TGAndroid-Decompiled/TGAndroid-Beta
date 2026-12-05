@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class f34 extends mc9 {
+public final class f34 extends td9 {
     public boolean f3;
     public final SparseArray g3;
     public final ArrayList h3;
@@ -34,15 +34,15 @@ public final class f34 extends mc9 {
         this.j3 = new ArrayList();
         this.k3 = new ArrayList();
         this.l3 = -1;
-        k63 k63Var = k63.f;
+        j63 j63Var = j63.f;
     }
 
-    public final long G1() {
+    public final long F1() {
         s44 s44Var = this.o3;
         return Math.max(400L, Math.min(45, s44Var.u2 - s44Var.t2) * 35) + Math.max(600L, Math.min(55, s44Var.u2 - s44Var.t2) * 40) + 150;
     }
 
-    public final void H1(View view) {
+    public final void G1(View view) {
         if (this.m3 != null) {
             int i = 0;
             while (i < this.m3.size()) {
@@ -60,7 +60,7 @@ public final class f34 extends mc9 {
         }
     }
 
-    public final void I1() {
+    public final void H1() {
         s44 s44Var = this.o3;
         int i = s44Var.c;
         f34 f34Var = s44Var.Q;
@@ -89,7 +89,7 @@ public final class f34 extends mc9 {
         canvas2.save();
         canvas.clipRect(rectF);
         if (this.l3 != getChildCount()) {
-            I1();
+            H1();
             this.l3 = getChildCount();
         }
         int i2 = 0;
@@ -108,7 +108,7 @@ public final class f34 extends mc9 {
         }
         sparseArray.clear();
         int i4 = 1;
-        if (s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < G1() && s44Var.s2 != null && s44Var.t2 >= 0) {
+        if (s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < F1() && s44Var.s2 != null && s44Var.t2 >= 0) {
             z = true;
         } else {
             z = false;
@@ -123,7 +123,7 @@ public final class f34 extends mc9 {
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
                     if (arrayList4 == null) {
                         if (!arrayList.isEmpty()) {
-                            arrayList4 = (ArrayList) en4.l(i4, arrayList);
+                            arrayList4 = (ArrayList) tg4.m(i4, arrayList);
                         } else {
                             arrayList4 = new ArrayList();
                         }
@@ -133,7 +133,7 @@ public final class f34 extends mc9 {
                 }
                 if (z && childAt != null && RecyclerView.S(childAt) == s44Var.t2 - i4) {
                     z2 = z;
-                    float interpolation = k63.g.getInterpolation(yze.a(((float) (SystemClock.elapsedRealtime() - s44Var.v2)) / 140.0f, f, 1.0f));
+                    float interpolation = j63.g.getInterpolation(p1f.a(((float) (SystemClock.elapsedRealtime() - s44Var.v2)) / 140.0f, f, 1.0f));
                     if (interpolation < 1.0f && (Build.VERSION.SDK_INT < 30 || !canvas2.quickReject(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()))) {
                         float f2 = 1.0f - interpolation;
                         i = i5;
@@ -187,7 +187,7 @@ public final class f34 extends mc9 {
             }
             if (d34Var == null) {
                 if (!arrayList2.isEmpty()) {
-                    d34Var = (d34) en4.l(1, arrayList2);
+                    d34Var = (d34) tg4.m(1, arrayList2);
                 } else {
                     d34Var = new d34(this);
                 }
@@ -234,7 +234,7 @@ public final class f34 extends mc9 {
         f34 f34Var = s44Var.Q;
         s44Var.n2.g();
         if (this.l3 != getChildCount()) {
-            I1();
+            H1();
             this.l3 = getChildCount();
         }
         int i = 0;
@@ -252,7 +252,7 @@ public final class f34 extends mc9 {
             i2++;
         }
         sparseArray.clear();
-        if (s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < G1() && s44Var.s2 != null && s44Var.t2 >= 0) {
+        if (s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < F1() && s44Var.s2 != null && s44Var.t2 >= 0) {
             z = true;
         } else {
             z = false;
@@ -265,7 +265,7 @@ public final class f34 extends mc9 {
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
                     if (arrayList4 == null) {
                         if (!arrayList.isEmpty()) {
-                            arrayList4 = (ArrayList) en4.l(1, arrayList);
+                            arrayList4 = (ArrayList) tg4.m(1, arrayList);
                         } else {
                             arrayList4 = new ArrayList();
                         }
@@ -274,7 +274,7 @@ public final class f34 extends mc9 {
                     arrayList4.add((b44) childAt);
                 }
                 if (z && childAt != null && RecyclerView.S(childAt) == s44Var.t2 - 1) {
-                    float interpolation = k63.g.getInterpolation(yze.a(((float) (SystemClock.elapsedRealtime() - s44Var.v2)) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = j63.g.getInterpolation(p1f.a(((float) (SystemClock.elapsedRealtime() - s44Var.v2)) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f) {
                         float f = 1.0f - interpolation;
                         canvas.saveLayerAlpha(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom(), (int) (255.0f * f), 31);
@@ -319,7 +319,7 @@ public final class f34 extends mc9 {
             }
             if (d34Var == null) {
                 if (!arrayList2.isEmpty()) {
-                    d34Var = (d34) en4.l(1, arrayList2);
+                    d34Var = (d34) tg4.m(1, arrayList2);
                 } else {
                     d34Var = new d34(this);
                 }
@@ -408,7 +408,7 @@ public final class f34 extends mc9 {
                             int S = RecyclerView.S(view);
                             try {
                                 if (view instanceof b44) {
-                                    s44Var.H((b44) view, null);
+                                    s44Var.G((b44) view, null);
                                     performHapticFeedback(3, 1);
                                 } else if (view instanceof i34) {
                                     s44Var.S.E(S, (i34) view);
@@ -452,7 +452,7 @@ public final class f34 extends mc9 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        I1();
+        H1();
     }
 
     @Override
@@ -487,7 +487,7 @@ public final class f34 extends mc9 {
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         s44 s44Var = this.o3;
         if (!s44Var.f) {
-            boolean h = py2.e().h(motionEvent, this, s44Var.h2, this.o2);
+            boolean h = oy2.e().h(motionEvent, this, s44Var.h2, this.o2);
             if (!super.onInterceptTouchEvent(motionEvent) && !h) {
                 return false;
             }
@@ -507,7 +507,7 @@ public final class f34 extends mc9 {
         }
         super.onLayout(z, i, i2, i3, i4);
         s44Var.h(true);
-        I1();
+        H1();
     }
 
     @Override
@@ -536,8 +536,8 @@ public final class f34 extends mc9 {
         String str;
         s44 s44Var = this.o3;
         int[] iArr = s44Var.E1;
-        fz3 fz3Var = s44Var.C1;
-        if (s44Var.S1 != null && fz3Var != null) {
+        gz3 gz3Var = s44Var.C1;
+        if (s44Var.S1 != null && gz3Var != null) {
             if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
                 if (motionEvent.getAction() == 2) {
                     float f = s44Var.V1;
@@ -549,26 +549,26 @@ public final class f34 extends mc9 {
                     }
                     getLocationOnScreen(iArr);
                     float x = motionEvent.getX() + iArr[0];
-                    fz3Var.c.getLocationOnScreen(iArr);
+                    gz3Var.c.getLocationOnScreen(iArr);
                     int M = (int) (x - (pl.M(3.0f) + iArr[0]));
-                    boolean z = fz3Var.d;
-                    ez3 ez3Var = fz3Var.c;
+                    boolean z = gz3Var.d;
+                    fz3 fz3Var = gz3Var.c;
                     if (!z) {
-                        int max = Math.max(0, Math.min(5, M / (pl.M(4.0f) + fz3Var.e)));
-                        if (ez3Var.n[0] != max) {
-                            pl.Y3(ez3Var);
-                            int[] iArr2 = ez3Var.n;
+                        int max = Math.max(0, Math.min(5, M / (pl.M(4.0f) + gz3Var.e)));
+                        if (fz3Var.n[0] != max) {
+                            pl.Y3(fz3Var);
+                            int[] iArr2 = fz3Var.n;
                             if (iArr2[0] != max) {
                                 iArr2[0] = max;
-                                ez3Var.invalidate();
+                                fz3Var.invalidate();
                             }
                         }
                     }
                 }
             } else {
-                if (fz3Var != null && fz3Var.isShowing() && !fz3Var.d) {
-                    fz3Var.dismiss();
-                    int i = fz3Var.c.n[0];
+                if (gz3Var != null && gz3Var.isShowing() && !gz3Var.d) {
+                    gz3Var.dismiss();
+                    int i = gz3Var.c.n[0];
                     if (i >= 1 && i <= 5) {
                         str = (String) ft2.a.get(i - 1);
                     } else {
@@ -577,35 +577,35 @@ public final class f34 extends mc9 {
                     String str2 = (String) s44Var.S1.getTag();
                     if (!s44Var.S1.c) {
                         if (str != null) {
-                            tx3.j.put(str2, str);
+                            ux3.j.put(str2, str);
                             str2 = s44.c(str2, str);
                         } else {
-                            tx3.j.remove(str2);
+                            ux3.j.remove(str2);
                         }
-                        s44Var.S1.a(tx3.f(str2), s44Var.S1.c);
-                        s44Var.H(s44Var.S1, null);
+                        s44Var.S1.a(ux3.f(str2), s44Var.S1.c);
+                        s44Var.G(s44Var.S1, null);
                         try {
                             performHapticFeedback(3, 1);
                         } catch (Exception unused) {
                         }
-                        tx3.q();
+                        ux3.q();
                     } else {
                         String replace = str2.replace("🏻", "").replace("🏼", "").replace("🏽", "").replace("🏾", "").replace("🏿", "");
                         b44 b44Var = s44Var.S1;
                         if (str != null) {
-                            s44Var.H(b44Var, s44.c(replace, str));
+                            s44Var.G(b44Var, s44.c(replace, str));
                         } else {
-                            s44Var.H(b44Var, replace);
+                            s44Var.G(b44Var, replace);
                         }
                     }
                 }
-                if (fz3Var == null || !fz3Var.d) {
+                if (gz3Var == null || !gz3Var.d) {
                     s44Var.S1 = null;
                 }
                 s44Var.V1 = -10000.0f;
                 s44Var.W1 = -10000.0f;
             }
-            if (fz3Var == null || !fz3Var.d || fz3Var.isShowing()) {
+            if (gz3Var == null || !gz3Var.d || gz3Var.isShowing()) {
                 return true;
             }
         }

@@ -1,15 +1,46 @@
 package defpackage;
-public final class mjd {
-    public static final mjd a;
-    public static final mjd[] b;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new mjd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class mjd extends w35 {
+    public final Context F;
+
+    public mjd(jg4 jg4Var, d45 d45Var, e45 e45Var, Context context, Looper looper) {
+        super(45, jg4Var, d45Var, e45Var, context, looper);
+        this.F = context;
     }
 
-    public static mjd[] values() {
-        return (mjd[]) b.clone();
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        if (queryLocalInterface instanceof dpe) {
+            return (dpe) queryLocalInterface;
+        }
+        return new dpe(iBinder);
+    }
+
+    @Override
+    public final int i() {
+        return 12200000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

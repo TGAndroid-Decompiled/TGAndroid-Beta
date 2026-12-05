@@ -1,86 +1,44 @@
 package defpackage;
 
-import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
-public class fl7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+public abstract class fl7 implements Closeable, o76 {
+    public static final w23 e = new w23("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final cn6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public fl7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public fl7(cn6 cn6Var, Executor executor) {
+        this.b = cn6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) cn6Var.b).incrementAndGet();
+        cn6Var.a(executor, nod.a, cancellationTokenSource.getToken()).addOnFailureListener(fff.f);
     }
 
-    public final wb6 a(Callable callable) {
-        return (wb6) super.submit(callable);
-    }
-
-    @Override
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
-    }
-
-    @Override
-    public void close() {
-        a3.f(this);
-    }
-
-    @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
+    public final synchronized Task c(lu5 lu5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new bl7("This detector is already closed!", 14));
+        } else if (lu5Var.b >= 32 && lu5Var.c >= 32) {
+            return this.b.a(this.d, new ira(this, lu5Var), this.c.getToken());
+        } else {
+            return Tasks.forException(new bl7("InputImage width and height should be at least 32!", 3));
+        }
     }
 
     @Override
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new gcc(Executors.callable(runnable, obj));
-    }
-
-    @Override
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override
-    public final Future submit(Runnable runnable) {
-        return (wb6) super.submit(runnable);
-    }
-
-    public final String toString() {
-        return super.toString() + "[" + this.a + "]";
-    }
-
-    @Override
-    public final Future submit(Runnable runnable, Object obj) {
-        return (wb6) super.submit(runnable, obj);
-    }
-
-    @Override
-    public final Future submit(Callable callable) {
-        return (wb6) super.submit(callable);
-    }
-
-    @Override
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new gcc(callable);
+    @ly7(f76.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.g(this.d);
+        }
     }
 }

@@ -1,13 +1,13 @@
 package defpackage;
 
 import java.util.List;
-public final class zs2 implements vda {
-    public final vda a;
-    public final ks5 b;
+public final class zs2 implements cfa {
+    public final cfa a;
+    public final rs5 b;
 
-    public zs2(vda vdaVar, List list) {
-        this.a = vdaVar;
-        this.b = ks5.q(list);
+    public zs2(cfa cfaVar, List list) {
+        this.a = cfaVar;
+        this.b = rs5.q(list);
     }
 
     @Override
@@ -21,8 +21,8 @@ public final class zs2 implements vda {
     }
 
     @Override
-    public final boolean r(ye6 ye6Var) {
-        return this.a.r(ye6Var);
+    public final boolean r(if6 if6Var) {
+        return this.a.r(if6Var);
     }
 
     @Override
@@ -31,7 +31,7 @@ public final class zs2 implements vda {
     }
 
     @Override
-    public final void u(long j) {
-        this.a.u(j);
+    public final void t(long j) {
+        this.a.t(j);
     }
 }

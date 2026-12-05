@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class ss implements lab {
+public final class ss implements xbb {
     public final View a;
     public final TLRPC.StickerSetCovered b;
     public final us c;
@@ -15,12 +15,12 @@ public final class ss implements lab {
 
     @Override
     public final void a() {
-        e19 e19Var = ((rs) this.a).f;
-        if (e19Var != null) {
-            e19Var.a(true, true);
+        l29 l29Var = ((rs) this.a).f;
+        if (l29Var != null) {
+            l29Var.a(true, true);
         }
-        bm6 bm6Var = this.c.a;
+        lm6 lm6Var = this.c.a;
         TLRPC.StickerSetCovered stickerSetCovered = this.b;
-        bm6Var.k(stickerSetCovered.set.id, stickerSetCovered);
+        lm6Var.k(stickerSetCovered.set.id, stickerSetCovered);
     }
 }

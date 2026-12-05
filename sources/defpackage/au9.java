@@ -1,153 +1,149 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-public abstract class au9 extends FrameLayout {
-    public ValueAnimator E;
-    public float F;
-    public final zt9 a;
-    public final File b;
-    public long c;
-    public long d;
-    public final Paint e;
-    public final Paint f;
-    public final xt9 h;
-    public op0 n;
-    public vc1 r;
-    public float s;
-    public zu9 w;
-    public ValueAnimator x;
-    public boolean y;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CaptureRequest;
+import android.hardware.camera2.CaptureResult;
+import android.hardware.camera2.TotalCaptureResult;
+import android.os.SystemClock;
+public final class au9 extends CameraCaptureSession.CaptureCallback {
+    public final fu9 a;
 
-    public au9(Context context) {
-        super(context);
-        this.c = -1L;
-        this.d = -1L;
-        this.e = new Paint(1);
-        Paint paint = new Paint(1);
-        this.f = paint;
-        this.h = new xt9(this, (byte) 0);
-        this.s = 1.0f;
-        this.y = false;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.b = wdb.w(ygc.t0, "mp4");
-        zt9 zt9Var = new zt9(this, context);
-        this.a = zt9Var;
-        zt9Var.setScaleX(0.0f);
-        zt9Var.setScaleY(0.0f);
-        addView(zt9Var);
-        zt9Var.setDelegate(new yt9(this));
-        zt9Var.initTexture();
-        setWillNotDraw(false);
+    public au9(fu9 fu9Var) {
+        this.a = fu9Var;
     }
 
-    public final void a(boolean z) {
-        vc1 vc1Var = this.r;
-        if (vc1Var != null) {
-            vc1Var.run();
-            this.r = null;
-        }
-        pl.r(this.h);
-        this.a.destroy(true, null);
-        try {
-            this.b.delete();
-        } catch (Exception unused) {
-        }
-        if (z) {
-            if (getParent() instanceof ViewGroup) {
-                ((ViewGroup) getParent()).removeView(this);
-                return;
+    @Override
+    public final void onCaptureCompleted(CameraCaptureSession cameraCaptureSession, CaptureRequest captureRequest, TotalCaptureResult totalCaptureResult) {
+        byte b;
+        Object valueOf;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        int i;
+        fu9 fu9Var = this.a;
+        ju9 ju9Var = fu9Var.j;
+        if (cameraCaptureSession == fu9Var.z) {
+            if (fu9Var.P) {
+                Object tag = captureRequest.getTag();
+                if ((tag instanceof Integer) && ((Integer) tag).intValue() == fu9Var.T) {
+                    fu9Var.Q++;
+                    Integer num = (Integer) totalCaptureResult.get(CaptureResult.FLASH_MODE);
+                    Integer num2 = (Integer) totalCaptureResult.get(CaptureResult.FLASH_STATE);
+                    if (!fu9Var.O ? !(num == null || num.intValue() == 0) : !(num != null && num.intValue() == 2)) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    if (fu9Var.O && num2 != null && num2.intValue() != 3 && num2.intValue() != 4) {
+                        z3 = false;
+                    } else {
+                        z3 = true;
+                    }
+                    if (z2 && z3) {
+                        ju9Var.b("torch result confirmed: enabled=" + fu9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", frames=" + fu9Var.Q + ", retries=" + fu9Var.R);
+                        fu9Var.P = false;
+                    } else {
+                        int i2 = fu9Var.Q;
+                        if (i2 == 3 && (i = fu9Var.R) == 0) {
+                            fu9Var.R = i + 1;
+                            fu9Var.Q = 0;
+                            ju9Var.b("torch result not applied; rebuilding request: enabled=" + fu9Var.O + ", resultMode=" + num + ", flashState=" + num2);
+                            fu9Var.a();
+                        } else if (i2 >= 6) {
+                            ju9Var.b("torch result failed: enabled=" + fu9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", retries=" + fu9Var.R);
+                            fu9Var.P = false;
+                        }
+                    }
+                }
             }
-            return;
-        }
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.F, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new p89(this, (byte) 10));
-        this.E.addListener(new rb9(this, (byte) 2));
-        this.E.setInterpolator(k63.h);
-        this.E.setDuration(280L);
-        this.E.start();
-    }
-
-    public final long b() {
-        if (this.c < 0) {
-            return 0L;
-        }
-        long j = this.d;
-        if (j < 0) {
-            j = System.currentTimeMillis();
-        }
-        return Math.min(59500L, j - this.c);
-    }
-
-    public abstract void c();
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        RectF rectF = pl.P;
-        zt9 zt9Var = this.a;
-        rectF.set(((1.0f - zt9Var.getScaleX()) * (zt9Var.getWidth() / 2.0f)) + zt9Var.getX(), ((1.0f - zt9Var.getScaleY()) * (zt9Var.getHeight() / 2.0f)) + zt9Var.getY(), (zt9Var.getX() + zt9Var.getWidth()) - ((1.0f - zt9Var.getScaleX()) * (zt9Var.getWidth() / 2.0f)), (zt9Var.getY() + zt9Var.getHeight()) - ((1.0f - zt9Var.getScaleY()) * (zt9Var.getHeight() / 2.0f)));
-        int p1 = wtb.p1(this.s, 536870912);
-        Paint paint = this.e;
-        paint.setShadowLayer(pl.M(2.0f), 0.0f, pl.M(0.66f), p1);
-        paint.setAlpha((int) (this.s * 255.0f));
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.width() / 2.0f, rectF.height() / 2.0f) - 1.0f, paint);
-        super.dispatchDraw(canvas);
-        zu9 zu9Var = this.w;
-        if (zu9Var != null && zu9Var.getWidth() > 0 && this.w.getHeight() > 0) {
-            canvas.save();
-            canvas.translate(rectF.left, rectF.top);
-            canvas.scale(rectF.width() / this.w.getWidth(), rectF.height() / this.w.getHeight());
-            float alpha = this.w.getAlpha();
-            this.w.setDraw(true);
-            this.w.setAlpha(1.0f - this.s);
-            this.w.draw(canvas);
-            this.w.setAlpha(alpha);
-            this.w.setDraw(false);
-            canvas.restore();
-        }
-        if (this.c > 0) {
-            float i = Utilities.i(((float) b()) / 59500.0f, 1.0f, 0.0f);
-            Paint paint2 = this.f;
-            paint2.setStrokeWidth(pl.M(3.33f));
-            paint2.setColor(wtb.p1(this.s, -1090519041));
-            paint2.setShadowLayer(pl.M(1.0f), 0.0f, pl.M(0.33f), wtb.p1(this.s, 536870912));
-            rectF.inset(-pl.M(7.665f), -pl.M(7.665f));
-            canvas.drawArc(rectF, -90.0f, i * 360.0f, false, paint2);
-            if (this.d <= 0) {
-                invalidate();
+            Long l = (Long) totalCaptureResult.get(CaptureResult.SENSOR_TIMESTAMP);
+            if (l != null && l.longValue() > fu9Var.Y0) {
+                long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                if (fu9Var.X0 == 0) {
+                    fu9Var.X0 = l.longValue();
+                    fu9Var.Z0 = 1L;
+                } else {
+                    long longValue = l.longValue() - fu9Var.Y0;
+                    fu9Var.b1++;
+                    fu9Var.c1 += longValue;
+                    double d = longValue;
+                    fu9Var.d1 = (d * d) + fu9Var.d1;
+                    long j = fu9Var.e1;
+                    if (j == 0 || longValue < j) {
+                        fu9Var.e1 = longValue;
+                    }
+                    fu9Var.f1 = Math.max(fu9Var.f1, longValue);
+                    if (longValue > 50000000) {
+                        fu9Var.g1++;
+                    }
+                    if (longValue > 100000000) {
+                        fu9Var.h1++;
+                    }
+                    fu9Var.Z0++;
+                }
+                long j2 = fu9Var.a1;
+                if (j2 != 0) {
+                    long j3 = elapsedRealtimeNanos - j2;
+                    fu9Var.i1++;
+                    fu9Var.j1 += j3;
+                    fu9Var.k1 = Math.max(fu9Var.k1, j3);
+                }
+                fu9Var.a1 = elapsedRealtimeNanos;
+                fu9Var.Y0 = l.longValue();
+                long longValue2 = l.longValue() - fu9Var.X0;
+                if (longValue2 >= 3000000000L) {
+                    float f = (((float) (fu9Var.Z0 - 1)) * 1.0E9f) / ((float) longValue2);
+                    tv9 tv9Var = fu9Var.I;
+                    if (tv9Var == null) {
+                        b = 0;
+                    } else {
+                        b = tv9Var.a;
+                    }
+                    StringBuilder sb = new StringBuilder("camera capture rate: measuredFps=");
+                    sb.append(f);
+                    sb.append(", requestedFps=");
+                    sb.append((int) fu9Var.h.a);
+                    sb.append(", activeFps=");
+                    if (b == 0) {
+                        valueOf = "unknown";
+                    } else {
+                        valueOf = Integer.valueOf(b);
+                    }
+                    sb.append(valueOf);
+                    sb.append(", targetMet=");
+                    if (b != 0 && f < b * 0.85f) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    sb.append(z);
+                    sb.append(", fpsRange=");
+                    sb.append(fu9Var.J);
+                    sb.append(", sensorIntervalMs={avg=");
+                    sb.append(fu9.d(fu9Var.c1, fu9Var.b1));
+                    sb.append(", min=");
+                    sb.append(((float) fu9Var.e1) / 1000000.0f);
+                    sb.append(", max=");
+                    sb.append(((float) fu9Var.f1) / 1000000.0f);
+                    sb.append(", jitter=");
+                    sb.append(fu9.V(fu9Var.d1, fu9Var.c1, fu9Var.b1));
+                    sb.append("}, sensorGaps={over50ms=");
+                    sb.append(fu9Var.g1);
+                    sb.append(", over100ms=");
+                    sb.append(fu9Var.h1);
+                    sb.append("}, callbackIntervalMs={avg=");
+                    sb.append(fu9.d(fu9Var.j1, fu9Var.i1));
+                    sb.append(", max=");
+                    sb.append(((float) fu9Var.k1) / 1000000.0f);
+                    sb.append("}");
+                    ju9Var.b(sb.toString());
+                    fu9Var.O();
+                    fu9Var.X0 = l.longValue();
+                    fu9Var.Y0 = l.longValue();
+                    fu9Var.Z0 = 1L;
+                    fu9Var.a1 = elapsedRealtimeNanos;
+                }
             }
         }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        zt9 zt9Var = this.a;
-        int measuredWidth = ((i3 - i) - zt9Var.getMeasuredWidth()) - pl.M(16.0f);
-        int M = pl.M(72.0f);
-        zt9Var.layout(measuredWidth, M, zt9Var.getMeasuredWidth() + measuredWidth, zt9Var.getMeasuredHeight() + M);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int min = (int) (Math.min(size, size2) * 0.43f);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(min, 1073741824));
-        setMeasuredDimension(size, size2);
     }
 }

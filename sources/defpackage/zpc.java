@@ -1,88 +1,61 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import org.telegram.messenger.voip.VoIPService;
-public final class zpc implements nd, wpc, lw7, ftc {
+public final class zpc implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final qqc b;
+    public final mqc b;
 
-    public zpc(qqc qqcVar, byte b) {
+    public zpc(mqc mqcVar, byte b) {
         this.a = b;
-        this.b = qqcVar;
+        this.b = mqcVar;
     }
 
     @Override
-    public final void c(gtc gtcVar) {
-        int i;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        qqc qqcVar = this.b;
+        mqc mqcVar = this.b;
         switch (b) {
-            case 4:
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    pl.r(qqcVar.S0);
-                    qqcVar.R0 = false;
-                    boolean isMicMute = sharedInstance.isMicMute();
-                    boolean z = !isMicMute;
-                    if (qqcVar.w0.isTouchExplorationEnabled()) {
-                        if (!isMicMute) {
-                            i = 2131754724;
-                        } else {
-                            i = 2131754723;
-                        }
-                        gtcVar.announceForAccessibility(qf6.M0(i, null));
+            case 0:
+                mqcVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = mqcVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (mqcVar.E) {
+                        mqcVar.E(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        View view2 = viewArr[0];
+                        mqcVar.E(view2, (-view2.getMeasuredWidth()) * floatValue);
+                    } else {
+                        mqcVar.E(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        View view3 = viewArr[0];
+                        mqcVar.E(view3, view3.getMeasuredWidth() * floatValue);
                     }
-                    sharedInstance.setMicMute(z, false, true);
-                    qqcVar.q0 = qqcVar.p0;
-                    qqcVar.y();
+                    mqcVar.c = floatValue;
+                    mqcVar.w(true);
+                    bqc bqcVar = mqcVar.N;
+                    if (bqcVar != null) {
+                        bqcVar.w.invalidate();
+                        mqcVar.N.w.l1();
+                        mqcVar.N.invalidate();
+                        return;
+                    }
                     return;
                 }
                 return;
+            case 1:
+                mqcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
+            case 2:
+                mqcVar.O.onAnimationUpdate(valueAnimator);
+                mqcVar.N.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mqcVar.N.w.l1();
+                mqcVar.N.invalidate();
+                return;
             default:
-                pl.r(qqcVar.S0);
-                qqcVar.R0 = false;
-                if (qqcVar.b.checkSelfPermission("android.permission.CAMERA") != 0) {
-                    qqcVar.b.requestPermissions(new String[]{"android.permission.CAMERA"}, 102);
-                    return;
-                } else {
-                    qqcVar.t();
-                    return;
-                }
+                mqcVar.getClass();
+                mqcVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                return;
         }
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        this.b.u0.b();
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        WindowInsets g = d9dVar.g();
-        qqc qqcVar = this.b;
-        qqcVar.r0 = g;
-        ((FrameLayout.LayoutParams) qqcVar.j0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) qqcVar.f0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) qqcVar.I.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) qqcVar.J.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) qqcVar.L.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + pl.M(56.0f);
-        ((FrameLayout.LayoutParams) qqcVar.Y.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + pl.M(135.0f);
-        ((FrameLayout.LayoutParams) qqcVar.O.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + pl.M(17.0f);
-        ((FrameLayout.LayoutParams) qqcVar.E.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + pl.M(93.0f);
-        ((FrameLayout.LayoutParams) qqcVar.P.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop();
-        ((FrameLayout.LayoutParams) qqcVar.S.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + pl.M(118.0f);
-        ((FrameLayout.LayoutParams) qqcVar.R.getLayoutParams()).topMargin = qqcVar.r0.getSystemWindowInsetTop() + pl.M(380.0f);
-        ((FrameLayout.LayoutParams) qqcVar.a0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        ((FrameLayout.LayoutParams) qqcVar.M0.getLayoutParams()).bottomMargin = qqcVar.r0.getSystemWindowInsetBottom();
-        qqcVar.Z.setInsets(qqcVar.r0);
-        qqcVar.a0.setInsets(qqcVar.r0);
-        qqcVar.s.requestLayout();
-        kqc kqcVar = qqcVar.o0;
-        if (kqcVar != null) {
-            kqcVar.setBottomPadding(qqcVar.r0.getSystemWindowInsetBottom());
-        }
-        return d9d.b;
     }
 }

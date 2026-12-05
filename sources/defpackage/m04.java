@@ -23,7 +23,7 @@ public final class m04 implements Runnable {
                 p04Var.dismiss();
                 e eVar = p04Var.i1;
                 if (eVar != null && eVar.getParentActivity() != null) {
-                    zzb.x(null, 2131754428, c41.b0(eVar), null);
+                    wub.y(null, 2131754428, c41.b0(eVar), null);
                     return;
                 }
                 return;

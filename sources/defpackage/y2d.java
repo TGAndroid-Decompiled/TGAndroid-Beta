@@ -1,57 +1,101 @@
 package defpackage;
 
-import java.math.RoundingMode;
-public final class y2d implements k4a {
-    public final st9 a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class y2d extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public vzc c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public y2d(st9 st9Var, int i, long j, long j2) {
-        this.a = st9Var;
-        this.b = i;
-        this.c = j;
-        long j3 = (j2 - j) / st9Var.c;
-        this.d = j3;
-        this.e = i(j3);
+    public y2d(Context context) {
+        super(context);
+        setClipChildren(false);
+        setClipToPadding(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setSingleLine(true);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(21);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(pl.p1("fonts/rmedium.ttf"));
+        addView(textView);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        imageView.setImportantForAccessibility(2);
+        addView(imageView, j0f.c(16.0f, 16));
     }
 
-    @Override
-    public final boolean c() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final j4a e(long j) {
-        st9 st9Var = this.a;
-        long j2 = (st9Var.b * j) / (this.b * 1000000);
-        long j3 = this.d - 1;
-        long j4 = hic.j(j2, 0L, j3);
-        int i = st9Var.c;
-        long j5 = this.c;
-        long i2 = i(j4);
-        m4a m4aVar = new m4a(i2, (i * j4) + j5);
-        if (i2 < j && j4 != j3) {
-            long j6 = j4 + 1;
-            return new j4a(m4aVar, new m4a(i(j6), (i * j6) + j5));
+    public final void a() {
+        float f;
+        float height = (((getHeight() * 0.5f) - pl.M(19.0f)) * this.d) + pl.M(19.0f);
+        float width = getWidth() - (c() * 0.5f);
+        TextView textView = this.a;
+        textView.setPivotX(textView.getWidth());
+        textView.setPivotY(textView.getHeight() * 0.5f);
+        textView.setScaleX((this.d * 0.42857146f) + 1.0f);
+        textView.setScaleY((this.d * 0.42857146f) + 1.0f);
+        textView.setTranslationX(((getWidth() - c()) - b()) - textView.getWidth());
+        textView.setTranslationY(height - (textView.getHeight() * 0.5f));
+        ImageView imageView = this.b;
+        imageView.setTranslationX(width - pl.M(8.0f));
+        imageView.setTranslationY(height - pl.M(8.0f));
+        imageView.setAlpha(1.0f - this.d);
+        vzc vzcVar = this.c;
+        if (vzcVar != null) {
+            vzcVar.setTranslationX(width - pl.M(20.0f));
+            this.c.setTranslationY(height - pl.M(20.0f));
+            this.c.setPivotX(pl.M(20.0f));
+            this.c.setPivotY(pl.M(20.0f));
+            this.c.setScaleX(((this.d * 0.4f) + 0.6f) * ((this.e * 0.12f) + 1.0f));
+            this.c.setScaleY(((this.d * 0.4f) + 0.6f) * (1.0f - (this.e * 0.18f)));
+            vzc vzcVar2 = this.c;
+            if (this.f) {
+                f = 0.0f;
+            } else {
+                f = this.d;
+            }
+            vzcVar2.setAlpha(f);
         }
-        return new j4a(m4aVar, m4aVar);
+    }
+
+    public final float b() {
+        return ((pl.M(7.0f) - pl.M(2.0f)) * this.d) + pl.M(2.0f);
+    }
+
+    public final float c() {
+        return ((pl.M(23.0f) - pl.M(16.0f)) * this.d) + pl.M(16.0f);
     }
 
     @Override
-    public final long h() {
-        return this.e;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.a;
+        textView.layout(0, 0, textView.getMeasuredWidth(), textView.getMeasuredHeight());
+        this.b.layout(0, 0, pl.M(16.0f), pl.M(16.0f));
+        vzc vzcVar = this.c;
+        if (vzcVar != null) {
+            vzcVar.layout(0, 0, pl.M(40.0f), pl.M(40.0f));
+        }
+        a();
     }
 
-    public final long i(long j) {
-        long j2 = this.a.b;
-        String str = hic.a;
-        return hic.b0(j * this.b, 1000000L, j2, RoundingMode.DOWN);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((int) (Math.max(0, View.MeasureSpec.getSize(i) - Math.round(b() + c())) / ((this.d * 0.42857146f) + 1.0f)), Integer.MIN_VALUE);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(pl.M(16.0f), 1073741824);
+        TextView textView = this.a;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(pl.M(16.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(16.0f), 1073741824));
+        vzc vzcVar = this.c;
+        if (vzcVar != null) {
+            vzcVar.measure(View.MeasureSpec.makeMeasureSpec(pl.M(40.0f), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(40.0f), 1073741824));
+        }
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(c() + b() + wub.A(this.d, 0.42857146f, 1.0f, textView.getMeasuredWidth())), i), View.resolveSize(pl.M(40.0f), i2));
     }
 }

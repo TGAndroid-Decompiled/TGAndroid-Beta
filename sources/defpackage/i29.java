@@ -1,50 +1,32 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Point;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.LinearLayout;
-public final class i29 extends LinearLayout {
-    public boolean a;
-    public final l29 b;
+public final class i29 extends View {
+    public final j29 a;
 
-    public i29(l29 l29Var, Activity activity) {
-        super(activity);
-        this.b = l29Var;
-        this.a = false;
+    public i29(j29 j29Var, Context context) {
+        super(context);
+        this.a = j29Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        l29 l29Var = this.b;
-        fv7 fv7Var = l29Var.I;
-        fv7 fv7Var2 = l29Var.H;
-        this.a = true;
-        Point point = pl.q;
-        if (point.x > point.y) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        fv7Var2.setItemCount(i3);
-        fv7Var.setItemCount(i3);
-        fv7Var2.getLayoutParams().height = pl.M(54.0f) * i3;
-        fv7Var.getLayoutParams().height = pl.M(54.0f) * i3;
-        this.a = false;
-        int size = View.MeasureSpec.getSize(i);
-        l29Var.O = size;
-        if (size != 0) {
-            l29Var.c(false);
-        }
-        super.onMeasure(i, i2);
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    public final void onDraw(Canvas canvas) {
+        j29 j29Var = this.a;
+        RectF rectF = j29Var.E;
+        Bitmap bitmap = j29Var.H;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawBitmap(j29Var.H, (Rect) null, rectF, j29Var.y);
         }
-        super.requestLayout();
     }
 }

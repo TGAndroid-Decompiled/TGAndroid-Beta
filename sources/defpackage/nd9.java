@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class nd9 {
+public interface nd9 {
 }

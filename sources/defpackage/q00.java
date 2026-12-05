@@ -7,16 +7,16 @@ public final class q00 {
     public static final q00 d;
     public final int a;
     public final int b;
-    public final ws5 c;
+    public final dt5 c;
 
     static {
         q00 q00Var;
         if (Build.VERSION.SDK_INT >= 33) {
-            ?? cs5Var = new cs5(4);
+            ?? js5Var = new js5(4);
             for (int i = 1; i <= 10; i++) {
-                cs5Var.c(Integer.valueOf(hic.t(i)));
+                js5Var.c(Integer.valueOf(wjc.t(i)));
             }
-            q00Var = new q00(2, cs5Var.g());
+            q00Var = new q00(2, js5Var.g());
         } else {
             q00Var = new q00(2, 10);
         }
@@ -25,9 +25,9 @@ public final class q00 {
 
     public q00(int i, Set set) {
         this.a = i;
-        ws5 q = ws5.q(set);
+        dt5 q = dt5.q(set);
         this.c = q;
-        vfc n = q.n();
+        khc n = q.n();
         int i2 = 0;
         while (n.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) n.next()).intValue()));
@@ -52,11 +52,11 @@ public final class q00 {
     public final int hashCode() {
         int hashCode;
         int i = ((this.a * 31) + this.b) * 31;
-        ws5 ws5Var = this.c;
-        if (ws5Var == null) {
+        dt5 dt5Var = this.c;
+        if (dt5Var == null) {
             hashCode = 0;
         } else {
-            hashCode = ws5Var.hashCode();
+            hashCode = dt5Var.hashCode();
         }
         return i + hashCode;
     }

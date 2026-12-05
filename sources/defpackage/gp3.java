@@ -60,7 +60,7 @@ public final class gp3 extends View {
     public final Paint U0;
     private final Path V;
     public ep3 V0;
-    public l79 W;
+    public u89 W;
     public hm0 W0;
     private final Path X0;
     public Paint Y0;
@@ -68,7 +68,7 @@ public final class gp3 extends View {
     public final dp3 a;
     public int a0;
     public float a1;
-    public wx1 b;
+    public vx1 b;
     public final Paint b0;
     public long b1;
     public a c;
@@ -131,15 +131,15 @@ public final class gp3 extends View {
         this.s = new RectF();
         this.w = new RectF();
         this.x = new float[2];
-        k63 k63Var = k63.g;
-        this.F = new um(this, 0L, 220L, k63Var);
-        k63 k63Var2 = k63.h;
-        this.G = new um(this, 0L, 320L, k63Var2);
-        k63 k63Var3 = k63.j;
-        this.H = new um(this, 0L, 200L, k63Var3);
-        this.I = new um(this, 0L, 300L, k63Var2);
-        this.J = new um(this, 0L, 200L, k63Var3);
-        this.K = new um(this, 0L, 160L, k63Var2);
+        j63 j63Var = j63.g;
+        this.F = new um(this, 0L, 220L, j63Var);
+        j63 j63Var2 = j63.h;
+        this.G = new um(this, 0L, 320L, j63Var2);
+        j63 j63Var3 = j63.j;
+        this.H = new um(this, 0L, 200L, j63Var3);
+        this.I = new um(this, 0L, 300L, j63Var2);
+        this.J = new um(this, 0L, 200L, j63Var3);
+        this.K = new um(this, 0L, 160L, j63Var2);
         this.L = 0;
         this.P = new float[3];
         this.Q = -1;
@@ -150,8 +150,8 @@ public final class gp3 extends View {
         this.d0 = new Paint(1);
         this.e0 = new Paint(1);
         this.f0 = new Paint(1);
-        this.g0 = new um(this, 0L, 320L, new k63(0.25d, 0.1d, 0.25d, 1.0d));
-        this.h0 = new um(this, 0L, 150L, k63Var);
+        this.g0 = new um(this, 0L, 320L, new j63(0.25d, 0.1d, 0.25d, 1.0d));
+        this.h0 = new um(this, 0L, 150L, j63Var);
         this.m0 = new RectF();
         this.n0 = new RectF();
         this.o0 = new int[2];
@@ -160,9 +160,9 @@ public final class gp3 extends View {
         this.x0 = new Matrix();
         this.z0 = new float[5];
         this.K0 = new int[2];
-        this.M0 = new um(this, 0L, 220L, k63Var);
-        this.N0 = new um(this, 0L, 420L, k63Var3);
-        this.O0 = new um(this, 0L, 260L, k63Var);
+        this.M0 = new um(this, 0L, 220L, j63Var);
+        this.N0 = new um(this, 0L, 420L, j63Var3);
+        this.O0 = new um(this, 0L, 260L, j63Var);
         this.P0 = new Paint(1);
         this.Q0 = new RectF();
         this.S0 = new Matrix();
@@ -180,7 +180,7 @@ public final class gp3 extends View {
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeWidth(pl.O(2.0f));
         paint2.setColor(-1);
-        Drawable e = a10.e(context, 2131232714);
+        Drawable e = a10.e(context, 2131232718);
         this.n = e;
         e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }

@@ -1,27 +1,43 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class wp8 extends fd9 {
+import android.view.View;
+import java.io.Serializable;
+public final class wp8 implements nd, dkc {
     public final byte a;
-    public final dq8 b;
+    public final xp8 b;
 
-    public wp8(dq8 dq8Var, byte b) {
+    public wp8(xp8 xp8Var, byte b) {
         this.a = b;
-        this.b = dq8Var;
+        this.b = xp8Var;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        if (((rfc) obj).d == 1) {
+            hsb hsbVar = (hsb) view;
+            boolean z = !hsbVar.e.h;
+            xp8 xp8Var = this.b;
+            xp8Var.n = z;
+            hsbVar.setChecked(z);
+            xp8Var.d.g3.O(true);
+            xp8Var.Z(true);
+        }
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        dq8 dq8Var = this.b;
+        xp8 xp8Var = this.b;
         switch (b) {
             case 0:
-                dq8Var.b.invalidate();
-                dq8Var.y0();
+                xp8Var.d0();
                 return;
             default:
-                dq8Var.b.invalidate();
-                dq8Var.y0();
+                xp8Var.finishFragment();
                 return;
         }
     }

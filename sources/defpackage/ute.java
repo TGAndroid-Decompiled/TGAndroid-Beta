@@ -1,11 +1,17 @@
 package defpackage;
-public final class ute {
-    public static final ku5 a;
+public final class ute implements gx7 {
+    public static final ute a = new Object();
 
     static {
-        int i = vtd.r;
-        Object[] objArr = dxd.F;
-        new iyd("FIDO");
-        a = new ku5(Boolean.FALSE);
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

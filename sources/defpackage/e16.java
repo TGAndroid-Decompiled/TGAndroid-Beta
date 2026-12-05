@@ -1,8 +1,6 @@
 package defpackage;
-public interface e16 {
-    void b(a40 a40Var, Object obj);
-
-    Object c(prf prfVar);
-
-    bea d();
+public class e16 extends lfa {
+    public e16(int i) {
+        super(io9.j(i, "An unknown field for index "));
+    }
 }

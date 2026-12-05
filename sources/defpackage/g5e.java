@@ -1,23 +1,32 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class g5e extends c4 {
-    public static final Parcelable.Creator<g5e> CREATOR = new z0e((byte) 20);
-    public final int a;
-    public final String b;
+import java.util.Arrays;
+public final class g5e {
+    public final jif a;
+    public final Boolean b;
+    public final kpf c;
 
-    public g5e(int i, String str) {
-        this.a = i;
-        this.b = str;
+    public g5e(c0e c0eVar) {
+        this.a = (jif) c0eVar.b;
+        this.b = (Boolean) c0eVar.c;
+        this.c = (kpf) c0eVar.d;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof g5e)) {
+            return false;
+        }
+        g5e g5eVar = (g5e) obj;
+        if (k3f.a(this.a, g5eVar.a) && k3f.a(this.b, g5eVar.b) && k3f.a(null, null) && k3f.a(this.c, g5eVar.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

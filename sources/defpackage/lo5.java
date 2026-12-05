@@ -1,40 +1,50 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface lo5 {
-    boolean a();
+import android.os.IBinder;
+import android.os.Parcel;
+import android.support.v4.media.session.PlaybackStateCompat;
+public final class lo5 implements no5 {
+    public IBinder a;
 
-    void b(boolean z, boolean z2);
+    @Override
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(1);
+            playbackStateCompat.writeToParcel(obtain, 0);
+            this.a.transact(3, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
 
-    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 
-    float getAlpha();
+    @Override
+    public final void g(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(9, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
 
-    float getCheckBoxTranslation();
-
-    float getDeltaBottom();
-
-    int getHeight();
-
-    int getMeasuredHeight();
-
-    u87 getMessageObject();
-
-    float getPivotX();
-
-    float getScaleX();
-
-    float getScaleY();
-
-    float getSlidingOffsetX();
-
-    float getX();
-
-    float getY();
-
-    boolean j();
-
-    boolean l();
-
-    boolean n();
+    @Override
+    public final void i(int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
+            obtain.writeInt(i);
+            this.a.transact(12, obtain, null, 1);
+        } finally {
+            obtain.recycle();
+        }
+    }
 }

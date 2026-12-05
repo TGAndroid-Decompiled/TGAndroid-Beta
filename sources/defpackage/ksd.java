@@ -1,27 +1,17 @@
 package defpackage;
-
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class ksd {
-    public static final int a = 0;
+public final class ksd implements gx7 {
+    public static final ksd a = new Object();
 
     static {
-        ksd.class.getClassLoader();
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)));
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
-
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail <= 0) {
-            return;
-        }
-        throw new BadParcelableException(ep9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        throw new ClassCastException();
     }
 }

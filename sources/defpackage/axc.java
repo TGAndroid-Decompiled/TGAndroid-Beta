@@ -1,95 +1,87 @@
 package defpackage;
 
-import android.content.ClipboardManager;
-import java.util.ArrayList;
-import org.telegram.utils.twidget.z;
-public final class axc implements Runnable {
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class axc implements fkc {
     public final byte a;
-    public final int b;
-    public final Object c;
+    public final pyc b;
 
-    public axc(Object obj, int i, byte b) {
+    public axc(pyc pycVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = pycVar;
     }
 
     @Override
-    public final void run() {
-        CharSequence text;
+    public final void a(Object obj) {
         byte b = this.a;
-        int i = this.b;
-        Object obj = this.c;
+        int i = 0;
+        pyc pycVar = this.b;
         switch (b) {
             case 0:
-                bxc bxcVar = (bxc) obj;
-                pl.e3(new jhc(bxcVar, i, bxc.k(bxcVar.R, i), (byte) 3));
+                Boolean bool = (Boolean) obj;
+                pycVar.J0.setClickable(!bool.booleanValue());
+                pycVar.K0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    pycVar.k0 = 1;
+                    pycVar.x0.setPosition(1);
+                    pycVar.x0.post(new wwc(pycVar, (byte) 9));
+                    return;
+                }
                 return;
             case 1:
-                fyc fycVar = (fyc) obj;
-                if (fycVar.r && !fycVar.y && i == fycVar.l0) {
-                    fycVar.postDelayed(fycVar.m0, 500L);
+                pycVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                fhc[] fhcVarArr = pycVar.z0;
+                fhc fhcVar = fhcVarArr[1];
+                if (fhcVar != null) {
+                    pyc.g1(fhcVar, true);
+                    fhcVarArr[1].z0(0);
+                    fhcVarArr[1].post(new wwc(pycVar, (byte) 9));
                     return;
                 }
                 return;
             case 2:
-                hzc hzcVar = (hzc) obj;
-                ArrayList arrayList = hzcVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) hzcVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i2 = 0; i < arrayList.size() && i2 < split.length; i2++) {
-                            ((l1d) arrayList.get(i)).setText(split[i2]);
-                            i++;
+                float floatValue = ((Float) obj).floatValue();
+                if (pycVar.I0 != floatValue) {
+                    pycVar.I0 = floatValue;
+                    float w = cq1.w(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i2 = 0;
+                    while (true) {
+                        int childCount = pycVar.H0.getChildCount();
+                        zvb zvbVar = pycVar.H0;
+                        if (i2 < childCount) {
+                            View childAt = zvbVar.getChildAt(i2);
+                            childAt.setAlpha(w);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i2++;
+                        } else {
+                            if (floatValue != 0.0f) {
+                                i = 4;
+                            }
+                            zvbVar.setImportantForAccessibility(i);
+                            pycVar.H0.requestLayout();
+                            return;
                         }
-                        hzcVar.d0();
-                        return;
                     }
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 3:
-                s0d s0dVar = (s0d) obj;
-                if (!s0dVar.r && i == s0dVar.K) {
-                    s0dVar.M = false;
-                    s0dVar.a.g3.O(true);
-                    return;
-                }
-                return;
-            case 4:
-                z4d z4dVar = (z4d) obj;
-                mlc mlcVar = z4dVar.a;
-                if (i == -1) {
-                    if (mlcVar.c0()) {
-                        mlcVar.f0();
-                        z4dVar.n();
-                    }
-                    z4dVar.K = false;
-                    return;
-                } else if (i == 1) {
-                    if (z4dVar.L) {
-                        z4dVar.L = false;
-                        mlcVar.g0();
-                        return;
-                    }
-                    return;
-                } else if (i != -3 && i == -2 && mlcVar.c0()) {
-                    z4dVar.L = true;
-                    mlcVar.f0();
-                    z4dVar.n();
-                    return;
                 } else {
                     return;
                 }
+            case 3:
+                pycVar.H0((String) obj);
+                return;
             default:
-                try {
-                    ((z) obj).h(i);
-                    return;
-                } catch (Exception unused2) {
-                    return;
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!pycVar.isFinished) {
+                    if (user == null) {
+                        pl.e3(new wwc(pycVar, (byte) 17));
+                        return;
+                    } else {
+                        pycVar.presentFragment(new x1d(user));
+                        return;
+                    }
                 }
+                return;
         }
     }
 }

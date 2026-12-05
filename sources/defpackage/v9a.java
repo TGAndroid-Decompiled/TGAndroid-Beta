@@ -1,45 +1,25 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import java.util.concurrent.atomic.AtomicLongFieldUpdater;
-import sun.misc.Unsafe;
-public class v9a {
-    public static final AtomicLongFieldUpdater b;
-    public static final AtomicLongFieldUpdater c;
-    public static final AtomicIntegerFieldUpdater d;
-    public static final long e;
-    public static final long f;
-    public static final long g;
-    private volatile int _availablePermits$volatile;
-    public final vb1 a;
-    private volatile long deqIdx$volatile;
-    private volatile long enqIdx$volatile;
-    private volatile Object head$volatile;
-    private volatile Object tail$volatile;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class v9a extends qfc {
+    public static final int b = 0;
 
     static {
-        Unsafe unsafe = rx.a;
-        f = unsafe.objectFieldOffset(v9a.class.getDeclaredField("head$volatile"));
-        b = AtomicLongFieldUpdater.newUpdater(v9a.class, "deqIdx$volatile");
-        g = unsafe.objectFieldOffset(v9a.class.getDeclaredField("tail$volatile"));
-        c = AtomicLongFieldUpdater.newUpdater(v9a.class, "enqIdx$volatile");
-        d = AtomicIntegerFieldUpdater.newUpdater(v9a.class, "_availablePermits$volatile");
-        e = unsafe.objectFieldOffset(v9a.class.getDeclaredField("_availablePermits$volatile"));
+        qfc.h(new qfc());
     }
 
-    public v9a() {
-        x9a x9aVar = new x9a(0L, null, 2);
-        this.head$volatile = x9aVar;
-        this.tail$volatile = x9aVar;
-        this._availablePermits$volatile = 1;
-        this.a = new vb1(this, (byte) 2);
+    @Override
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        w9a w9aVar = (w9a) view;
+        w9aVar.setUser((TLRPC.User) rfcVar.H);
+        w9aVar.c(rfcVar.e, false);
+        w9aVar.setDivider(z);
     }
 
-    public final void a(defpackage.yn7 r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v9a.a(yn7):void");
-    }
-
-    public final void b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v9a.b():void");
+    @Override
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new w9a(context, true, false, hvbVar, false);
     }
 }

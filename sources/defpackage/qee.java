@@ -1,79 +1,56 @@
 package defpackage;
+public final class qee extends l0f {
+    private static final qee zzj;
+    private static volatile a9f zzk;
+    private int zzc;
+    private long zze;
+    private wde zzf;
+    private jee zzh;
+    private yde zzi;
+    private String zzd = "";
+    private String zzg = "";
 
-import java.util.ListIterator;
-public final class qee extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final cfe d;
-
-    public qee(cfe cfeVar, int i) {
-        super((byte) 12);
-        int size = cfeVar.size();
-        cdf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = cfeVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
+    static {
+        qee qeeVar = new qee();
+        zzj = qeeVar;
+        l0f.g(qee.class, qeeVar);
     }
 
     @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final Object d(int i) {
+        a9f a9fVar;
+        switch (jfe.a[i - 1]) {
+            case 1:
+                return new qee();
+            case 2:
+                return new h0f(zzj);
+            case 3:
+                return new p9f(zzj, "\u0001\u0006\u0000\u0001\u0001\u0011\u0006\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဂ\u0001\u0003ဉ\u0002\u0006ဈ\u0003\u0010ဉ\u0004\u0011ဉ\u0005", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+            case 4:
+                return zzj;
+            case 5:
+                a9f a9fVar2 = zzk;
+                if (a9fVar2 == null) {
+                    synchronized (qee.class) {
+                        a9f a9fVar3 = zzk;
+                        a9fVar = a9fVar3;
+                        if (a9fVar3 == null) {
+                            ?? obj = new Object();
+                            zzk = obj;
+                            a9fVar = obj;
+                        }
+                    }
+                    return a9fVar;
+                }
+                return a9fVar2;
+            case 6:
+                return (byte) 1;
+            case 7:
+                break;
+            default:
+                b8d.b();
+                break;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        w95.o();
         return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

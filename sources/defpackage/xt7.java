@@ -1,22 +1,17 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-public final class xt7 implements Runnable {
-    public final byte a;
-    public final fu7 b;
-    public final LongSparseIntArray c;
-    public final ArrayList d;
-
-    public xt7(fu7 fu7Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = fu7Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+import android.app.Notification;
+import android.graphics.drawable.Icon;
+public abstract class xt7 {
+    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
+        bigPictureStyle.bigPicture(icon);
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xt7.run():void");
+    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
+        bigPictureStyle.setContentDescription(charSequence);
+    }
+
+    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
+        bigPictureStyle.showBigPictureWhenCollapsed(z);
     }
 }

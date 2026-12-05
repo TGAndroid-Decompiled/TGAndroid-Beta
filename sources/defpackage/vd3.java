@@ -6,102 +6,69 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class vd3 extends AnimatorListenerAdapter {
     public final byte a;
-    public final pd9 b;
-    public final int c;
+    public final wd3 b;
+    public final ViewPropertyAnimator c;
     public final View d;
-    public final int e;
-    public final ViewPropertyAnimator f;
-    public final sra h;
+    public final yd3 e;
 
-    public vd3(sra sraVar, pd9 pd9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+    public vd3(yd3 yd3Var, wd3 wd3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
         this.a = b;
-        this.h = sraVar;
-        this.b = pd9Var;
-        this.c = i;
+        this.e = yd3Var;
+        this.b = wd3Var;
+        this.c = viewPropertyAnimator;
         this.d = view;
-        this.e = i2;
-        this.f = viewPropertyAnimator;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                    return;
-                }
-                return;
-            default:
-                if (i2 != 0) {
-                    view.setTranslationX(0.0f);
-                }
-                if (i != 0) {
-                    view.setTranslationY(0.0f);
-                }
-                View view2 = this.b.a;
-                if (view2 instanceof nh3) {
-                    ((nh3) view2).setMoving(false);
-                    return;
-                } else if (view2 instanceof cm3) {
-                    ((cm3) view2).a = false;
-                    return;
-                } else {
-                    return;
-                }
-        }
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        pd9 pd9Var = this.b;
-        sra sraVar = this.h;
-        ViewPropertyAnimator viewPropertyAnimator = this.f;
+        yd3 yd3Var = this.e;
+        View view = this.d;
+        ViewPropertyAnimator viewPropertyAnimator = this.c;
+        wd3 wd3Var = this.b;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                zd3 zd3Var = (zd3) sraVar;
-                zd3Var.P(pd9Var);
-                zd3Var.v(pd9Var);
-                zd3Var.z.remove(pd9Var);
-                zd3Var.G();
-                zd3Var.z(pd9Var);
+                view.setAlpha(1.0f);
+                if (yd3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
+                }
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                ue9 ue9Var = wd3Var.a;
+                yd3Var.O();
+                yd3Var.d(wd3Var.a);
+                yd3Var.B.remove(wd3Var.a);
+                yd3Var.G();
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                rj3 rj3Var = (rj3) sraVar;
-                rj3Var.v(pd9Var);
-                rj3Var.w.remove(pd9Var);
-                rj3Var.A();
-                View view = pd9Var.a;
-                if (view instanceof nh3) {
-                    ((nh3) view).setMoving(false);
-                } else if (view instanceof cm3) {
-                    ((cm3) view).a = false;
+                view.setAlpha(1.0f);
+                if (yd3Var.A(view) > 0.0f) {
+                    view.setScaleX(1.0f);
+                    view.setScaleY(1.0f);
                 }
-                View view2 = this.d;
-                view2.setTranslationX(0.0f);
-                view2.setTranslationY(0.0f);
+                view.setTranslationX(0.0f);
+                view.setTranslationY(0.0f);
+                ue9 ue9Var2 = wd3Var.b;
+                yd3Var.O();
+                yd3Var.d(wd3Var.b);
+                yd3Var.B.remove(wd3Var.b);
+                yd3Var.G();
                 return;
         }
     }
 
     @Override
     public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-    }
-
-    private final void a(Animator animator) {
-    }
-
-    private final void b(Animator animator) {
+        switch (this.a) {
+            case 0:
+                ue9 ue9Var = this.b.a;
+                return;
+            default:
+                ue9 ue9Var2 = this.b.b;
+                return;
+        }
     }
 }

@@ -1,7 +1,19 @@
 package defpackage;
 
-import java.util.regex.Pattern;
+import java.util.Map;
 public abstract class mm5 {
-    public static final Pattern a = Pattern.compile("bytes (\\d+)-(\\d+)/(?:\\d+|\\*)");
-    public static final Pattern b = Pattern.compile("bytes (?:(?:\\d+-\\d+)|\\*)/(\\d+)");
+    public final String a;
+    public final int b;
+    public final Map c;
+    public int d = -1;
+
+    public mm5(int i, String str, Map map) {
+        this.a = str;
+        this.b = i;
+        this.c = map;
+    }
+
+    public Map a() {
+        return this.c;
+    }
 }

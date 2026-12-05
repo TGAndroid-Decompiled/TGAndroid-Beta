@@ -1,37 +1,36 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class rsf extends aof {
-    public final transient htf h;
-    public final transient atf n;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class rsf extends c4 {
+    public static final Parcelable.Creator<rsf> CREATOR = new tsf((byte) 0);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public rsf(htf htfVar, atf atfVar) {
-        super((byte) 2);
-        this.h = htfVar;
-        this.n = atfVar;
+    public rsf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.h.get(obj) != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        q6f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

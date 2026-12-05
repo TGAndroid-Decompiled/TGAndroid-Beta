@@ -19,6 +19,9 @@ public final class k implements View.OnClickListener {
             case 0:
                 editTextBoldCursor.setText("");
                 return;
+            case 1:
+                editTextBoldCursor.setText("");
+                return;
             default:
                 editTextBoldCursor.setText("");
                 return;

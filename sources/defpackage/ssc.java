@@ -1,26 +1,33 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class ssc {
-    public float a;
-    public float b;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
+public final class ssc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final vsc b;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = rsc.a[scalingType.ordinal()];
-        if (i != 1) {
-            if (i != 2) {
-                if (i == 3) {
-                    return 0.5625f;
-                }
-                zf8.d();
-                return 0.0f;
-            }
-            return 0.0f;
-        }
-        return 1.0f;
+    public ssc(vsc vscVar, byte b) {
+        this.a = b;
+        this.b = vscVar;
     }
 
-    public final android.graphics.Point b(boolean r8, int r9, int r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ssc.b(boolean, int, int, int, int):android.graphics.Point");
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        vsc vscVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = vscVar.d;
+                layoutParams.x = (int) floatValue;
+                pl.P3(vscVar.c, vscVar.a, layoutParams);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = vscVar.d;
+                layoutParams2.y = (int) floatValue2;
+                pl.P3(vscVar.c, vscVar.a, layoutParams2);
+                return;
+        }
     }
 }

@@ -1,240 +1,621 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
+import android.content.pm.PackageInfo;
+import android.os.Build;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-public final class rha extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public byte e;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
+public final class rha extends sd9 {
+    public final Context c;
+    public final SessionsActivity d;
 
-    public rha(Context context) {
-        super(context);
+    public rha(SessionsActivity sessionsActivity, Context context) {
+        this.d = sessionsActivity;
+        this.c = context;
+        C(true);
+    }
+
+    @Override
+    public final boolean D(ue9 ue9Var) {
         int i;
         int i2;
-        float f;
-        float f2;
+        int b = ue9Var.b();
+        SessionsActivity sessionsActivity = this.d;
+        i = sessionsActivity.terminateAllSessionsRow;
+        if (b != i) {
+            if (b < sessionsActivity.K || b >= sessionsActivity.L) {
+                if (b < sessionsActivity.M || b >= sessionsActivity.N) {
+                    if ((b < sessionsActivity.G || b >= sessionsActivity.H) && b != sessionsActivity.y) {
+                        i2 = sessionsActivity.ttlRow;
+                        if (b != i2) {
+                            return false;
+                        }
+                        return true;
+                    }
+                    return true;
+                }
+                return true;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.S;
+    }
+
+    @Override
+    public final long c(int i) {
+        int i2;
+        int i3;
+        int hash;
+        SessionsActivity sessionsActivity = this.d;
+        i2 = sessionsActivity.terminateAllSessionsRow;
+        if (i == i2) {
+            hash = Objects.hash(0, 0);
+        } else if (i == sessionsActivity.E) {
+            hash = Objects.hash(0, 1);
+        } else if (i == sessionsActivity.O) {
+            hash = Objects.hash(0, 2);
+        } else if (i == sessionsActivity.I) {
+            hash = Objects.hash(0, 3);
+        } else if (i == sessionsActivity.R) {
+            hash = Objects.hash(0, 4);
+        } else if (i == sessionsActivity.U) {
+            hash = Objects.hash(0, 5);
+        } else if (i == sessionsActivity.P) {
+            hash = Objects.hash(0, 6);
+        } else if (i == sessionsActivity.x) {
+            hash = Objects.hash(0, 7);
+        } else if (i == sessionsActivity.J) {
+            hash = Objects.hash(0, 8);
+        } else if (i == sessionsActivity.F) {
+            hash = Objects.hash(0, 9);
+        } else if (i == sessionsActivity.T) {
+            hash = Objects.hash(0, 10);
+        } else if (i == sessionsActivity.y) {
+            hash = Objects.hash(0, 11);
+        } else {
+            int i4 = sessionsActivity.K;
+            if (i >= i4 && i < sessionsActivity.L) {
+                TLObject tLObject = (TLObject) sessionsActivity.d.get(i - i4);
+                if (tLObject instanceof TLRPC.TL_authorization) {
+                    hash = Objects.hash(1, Long.valueOf(((TLRPC.TL_authorization) tLObject).hash));
+                } else {
+                    if (tLObject instanceof TLRPC.TL_webAuthorization) {
+                        hash = Objects.hash(1, Long.valueOf(((TLRPC.TL_webAuthorization) tLObject).hash));
+                    }
+                    hash = Objects.hash(0, -1);
+                }
+            } else {
+                int i5 = sessionsActivity.M;
+                if (i >= i5 && i < sessionsActivity.N) {
+                    hash = Objects.hash(3, Long.valueOf(((TL_account.TL_connectedBot) sessionsActivity.f.get(i - i5)).bot_id));
+                } else {
+                    int i6 = sessionsActivity.G;
+                    if (i >= i6 && i < sessionsActivity.H) {
+                        TLObject tLObject2 = (TLObject) sessionsActivity.e.get(i - i6);
+                        if (tLObject2 instanceof TLRPC.TL_authorization) {
+                            hash = Objects.hash(2, Long.valueOf(((TLRPC.TL_authorization) tLObject2).hash));
+                        } else {
+                            if (tLObject2 instanceof TLRPC.TL_webAuthorization) {
+                                hash = Objects.hash(2, Long.valueOf(((TLRPC.TL_webAuthorization) tLObject2).hash));
+                            }
+                            hash = Objects.hash(0, -1);
+                        }
+                    } else if (i != sessionsActivity.Q) {
+                        i3 = sessionsActivity.ttlRow;
+                        if (i == i3) {
+                            hash = Objects.hash(0, 13);
+                        }
+                        hash = Objects.hash(0, -1);
+                    } else {
+                        hash = Objects.hash(0, 12);
+                    }
+                }
+            }
+        }
+        return hash;
+    }
+
+    @Override
+    public final int d(int i) {
+        int i2;
+        int i3;
+        SessionsActivity sessionsActivity = this.d;
+        i2 = sessionsActivity.terminateAllSessionsRow;
+        if (i != i2) {
+            if (i != sessionsActivity.E && i != sessionsActivity.O && i != sessionsActivity.I && i != sessionsActivity.R && i != sessionsActivity.U && i != sessionsActivity.P) {
+                if (i != sessionsActivity.x && i != sessionsActivity.J && i != sessionsActivity.F && i != sessionsActivity.T) {
+                    if (i != sessionsActivity.y) {
+                        if (i < sessionsActivity.K || i >= sessionsActivity.L) {
+                            if (i < sessionsActivity.M || i >= sessionsActivity.N) {
+                                if (i < sessionsActivity.G || i >= sessionsActivity.H) {
+                                    if (i != sessionsActivity.Q) {
+                                        i3 = sessionsActivity.ttlRow;
+                                        if (i == i3) {
+                                            return 6;
+                                        }
+                                        return 0;
+                                    }
+                                    return 5;
+                                }
+                                return 4;
+                            }
+                            return 4;
+                        }
+                        return 4;
+                    }
+                    return 4;
+                }
+                return 2;
+            }
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void t(ue9 ue9Var, int i) {
+        int i2;
+        String G;
+        int i3 = ue9Var.f;
+        boolean z = false;
+        if (i3 != 0) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 5) {
+                        View view = ue9Var.a;
+                        if (i3 != 6) {
+                            aga agaVar = (aga) view;
+                            SessionsActivity sessionsActivity = this.d;
+                            if (i == sessionsActivity.y) {
+                                TLRPC.TL_authorization tL_authorization = sessionsActivity.h;
+                                if (tL_authorization == null) {
+                                    tL_authorization = new TLRPC.TL_authorization();
+                                    tL_authorization.flags = 1;
+                                    tL_authorization.current = true;
+                                    tL_authorization.platform = "Android";
+                                    tL_authorization.device_model = Build.MANUFACTURER + " " + Build.MODEL;
+                                    StringBuilder sb = new StringBuilder("SDK ");
+                                    sb.append(Build.VERSION.SDK_INT);
+                                    tL_authorization.system_version = sb.toString();
+                                    tL_authorization.app_name = "Telegram Android";
+                                    tL_authorization.app_version = "";
+                                    try {
+                                        PackageInfo packageInfo = a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0);
+                                        tL_authorization.app_version = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
+                                        boolean z2 = e21.a;
+                                        StringBuilder sb2 = new StringBuilder();
+                                        sb2.append(tL_authorization.app_version);
+                                        sb2.append(" beta");
+                                        tL_authorization.app_version = sb2.toString();
+                                    } catch (Exception e) {
+                                        ef4.g(e, true);
+                                    }
+                                    tL_authorization.country = "";
+                                    tL_authorization.region = "";
+                                    tL_authorization.ip = "";
+                                }
+                                if (!this.d.d.isEmpty() || !this.d.e.isEmpty() || this.d.Q != -1) {
+                                    z = true;
+                                }
+                                agaVar.c(tL_authorization, z);
+                                return;
+                            }
+                            int i4 = sessionsActivity.K;
+                            if (i >= i4 && i < sessionsActivity.L) {
+                                TLObject tLObject = (TLObject) sessionsActivity.d.get(i - i4);
+                                if (i != this.d.L - 1) {
+                                    z = true;
+                                }
+                                agaVar.c(tLObject, z);
+                                return;
+                            }
+                            int i5 = sessionsActivity.M;
+                            if (i >= i5 && i < sessionsActivity.N) {
+                                int i6 = i - i5;
+                                ArrayList arrayList = sessionsActivity.f;
+                                if (arrayList != null && i6 >= 0 && i6 < arrayList.size()) {
+                                    TL_account.TL_connectedBot tL_connectedBot = (TL_account.TL_connectedBot) this.d.f.get(i6);
+                                    SessionsActivity sessionsActivity2 = this.d;
+                                    if (i != sessionsActivity2.N - 1 && i != sessionsActivity2.L - 1) {
+                                        z = true;
+                                    }
+                                    agaVar.c(tL_connectedBot, z);
+                                    return;
+                                }
+                                return;
+                            }
+                            int i7 = sessionsActivity.G;
+                            if (i >= i7 && i < sessionsActivity.H) {
+                                TLObject tLObject2 = (TLObject) sessionsActivity.e.get(i - i7);
+                                if (i != this.d.H - 1) {
+                                    z = true;
+                                }
+                                agaVar.c(tLObject2, z);
+                                return;
+                            }
+                            return;
+                        }
+                        bub bubVar = (bub) view;
+                        int i8 = this.d.s;
+                        if (i8 > 30 && i8 <= 183) {
+                            G = ag6.G(i8 / 30, "Months", new Object[0]);
+                        } else if (i8 == 365) {
+                            G = ag6.G(i8 / 365, "Years", new Object[0]);
+                        } else {
+                            G = ag6.G(i8 / 7, "Weeks", new Object[0]);
+                        }
+                        bubVar.c(ag6.M0(2131749018, null), G, true, false);
+                        return;
+                    }
+                    return;
+                }
+                pj5 pj5Var = (pj5) ue9Var.a;
+                SessionsActivity sessionsActivity3 = this.d;
+                if (i == sessionsActivity3.x) {
+                    pj5Var.setText(ag6.M0(2131751650, null));
+                    return;
+                } else if (i == sessionsActivity3.J) {
+                    if (!sessionsActivity3.w) {
+                        pj5Var.setText(ag6.M0(2131747440, null));
+                        return;
+                    } else {
+                        pj5Var.setText(ag6.M0(2131747437, null));
+                        return;
+                    }
+                } else if (i == sessionsActivity3.F) {
+                    pj5Var.setText(ag6.M0(2131748482, null));
+                    return;
+                } else if (i == sessionsActivity3.T) {
+                    pj5Var.setText(ag6.M0(2131743800, null));
+                    return;
+                } else {
+                    return;
+                }
+            }
+            tsb tsbVar = (tsb) ue9Var.a;
+            tsbVar.setFixedSize(0);
+            SessionsActivity sessionsActivity4 = this.d;
+            if (i == sessionsActivity4.E) {
+                if (!sessionsActivity4.w) {
+                    tsbVar.setText(ag6.M0(2131752031, null));
+                    return;
+                } else {
+                    tsbVar.setText(ag6.M0(2131752030, null));
+                    return;
+                }
+            } else if (i == sessionsActivity4.O) {
+                if (!sessionsActivity4.w) {
+                    if (sessionsActivity4.d.isEmpty()) {
+                        tsbVar.setText("");
+                        return;
+                    } else {
+                        tsbVar.setText(ag6.M0(2131745226, null));
+                        return;
+                    }
+                }
+                tsbVar.setText(ag6.M0(2131743797, null));
+                return;
+            } else if (i == sessionsActivity4.I) {
+                tsbVar.setText(ag6.M0(2131748481, null));
+                return;
+            } else if (i == sessionsActivity4.R || i == sessionsActivity4.U || i == sessionsActivity4.P) {
+                tsbVar.setText("");
+                tsbVar.setFixedSize(12);
+                return;
+            } else {
+                return;
+            }
+        }
+        dsb dsbVar = (dsb) ue9Var.a;
+        i2 = this.d.terminateAllSessionsRow;
+        if (i == i2) {
+            int i9 = lvb.p7;
+            dsbVar.g(i9, i9);
+            dsbVar.setTag(Integer.valueOf(i9));
+            if (!this.d.w) {
+                dsbVar.o(2131232076, ag6.M0(2131743802, null), false);
+            } else {
+                dsbVar.o(2131232076, ag6.M0(2131743801, null), false);
+            }
+        } else if (i == this.d.Q) {
+            int i10 = lvb.q6;
+            dsbVar.g(i10, i10);
+            dsbVar.setTag(Integer.valueOf(i10));
+            dsbVar.o(2131232328, ag6.M0(2131753879, null), !this.d.d.isEmpty());
+        }
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        int i2;
         int i3;
         int i4;
-        float f3;
-        float f4;
         int i5;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        uub.X(textView, wtb.G6, null);
-        textView.setTextSize(1, 16.0f);
-        if (qf6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = qf6.a0;
-        if (z) {
-            f = 16.0f;
-            i2 = 5;
-        } else {
-            i2 = 3;
-            f = 71.0f;
-        }
-        if (z) {
-            f2 = 71.0f;
-        } else {
-            f2 = 16.0f;
-        }
-        addView(textView, sye.d(-2, -2.0f, i2, f, 10.0f, f2, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        uub.X(textView2, wtb.z6, null);
-        op8.w(textView2, 1, 13.0f, 1, 1);
-        textView2.setSingleLine(true);
-        if (qf6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView2.setGravity(i3);
-        boolean z2 = qf6.a0;
-        if (z2) {
-            f3 = 16.0f;
-            i4 = 5;
-        } else {
-            i4 = 3;
-            f3 = 71.0f;
-        }
-        if (z2) {
-            f4 = 71.0f;
-        } else {
-            f4 = 16.0f;
-        }
-        addView(textView2, sye.d(-2, -2.0f, i4, f3, 33.0f, f4, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        uub.s(imageView, wtb.m6, null, PorterDuff.Mode.MULTIPLY);
-        if (qf6.a0) {
-            i5 = 5;
-        } else {
-            i5 = 3;
-        }
-        addView(imageView, sye.d(48, 48.0f, i5, 10.0f, 8.0f, 10.0f, 0.0f));
-    }
-
-    public final void a(CharSequence charSequence, String[] strArr, boolean z, boolean z2) {
-        TextView textView = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        TextView textView2 = this.b;
-        if (z) {
-            textView2.setText(charSequence);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i = 0; i < strArr.length; i++) {
-                if (i != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(2131232717).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    uub.x(this, mutate, wtb.G6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new qha(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
-                }
-                spannableStringBuilder.append((CharSequence) strArr[i]);
-            }
-            textView.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = pl.M(10.0f);
-        } else {
-            textView.setText(charSequence);
-            if (strArr != null) {
-                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                for (int i2 = 0; i2 < strArr.length; i2++) {
-                    if (i2 != 0) {
-                        spannableStringBuilder2.append((CharSequence) " > ");
-                        Drawable mutate2 = getContext().getResources().getDrawable(2131232717).mutate();
-                        mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                        uub.x(this, mutate2, wtb.z6, null, PorterDuff.Mode.MULTIPLY);
-                        spannableStringBuilder2.setSpan(new qha(mutate2), spannableStringBuilder2.length() - 2, spannableStringBuilder2.length() - 1, 33);
-                    }
-                    spannableStringBuilder2.append((CharSequence) strArr[i2]);
-                }
-                textView2.setText(spannableStringBuilder2);
-                textView2.setVisibility(0);
-                layoutParams.topMargin = pl.M(10.0f);
-            } else {
-                layoutParams.topMargin = pl.M(21.0f);
-                textView2.setVisibility(8);
-            }
-        }
-        int M = pl.M(16.0f);
-        layoutParams.rightMargin = M;
-        layoutParams.leftMargin = M;
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        int M2 = pl.M(16.0f);
-        layoutParams2.rightMargin = M2;
-        layoutParams2.leftMargin = M2;
-        this.c.setVisibility(8);
-        this.d = z2;
-        setWillNotDraw(!z2);
-        this.e = (byte) 16;
-    }
-
-    public final void b(CharSequence charSequence, String[] strArr, int i, boolean z) {
+        int i6;
+        int i7;
+        int i8;
         float f;
+        int i9;
         float f2;
+        int i10;
         float f3;
-        TextView textView = this.a;
-        textView.setText(charSequence);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        float f4 = 71.0f;
-        if (qf6.a0) {
-            f = 16.0f;
-        } else {
-            f = 71.0f;
-        }
-        layoutParams.leftMargin = pl.M(f);
-        if (qf6.a0) {
-            f2 = 71.0f;
-        } else {
-            f2 = 16.0f;
-        }
-        layoutParams.rightMargin = pl.M(f2);
-        TextView textView2 = this.b;
-        if (strArr != null) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            for (int i2 = 0; i2 < strArr.length; i2++) {
-                if (i2 != 0) {
-                    spannableStringBuilder.append((CharSequence) " > ");
-                    Drawable mutate = getContext().getResources().getDrawable(2131232717).mutate();
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    uub.x(this, mutate, wtb.z6, null, PorterDuff.Mode.MULTIPLY);
-                    spannableStringBuilder.setSpan(new qha(mutate), spannableStringBuilder.length() - 2, spannableStringBuilder.length() - 1, 33);
-                }
-                spannableStringBuilder.append((CharSequence) strArr[i2]);
-            }
-            textView2.setText(spannableStringBuilder);
-            textView2.setVisibility(0);
-            layoutParams.topMargin = pl.M(10.0f);
-            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-            if (qf6.a0) {
-                f3 = 16.0f;
-            } else {
-                f3 = 71.0f;
-            }
-            layoutParams2.leftMargin = pl.M(f3);
-            if (!qf6.a0) {
-                f4 = 16.0f;
-            }
-            layoutParams2.rightMargin = pl.M(f4);
-        } else {
-            layoutParams.topMargin = pl.M(21.0f);
-            textView2.setVisibility(8);
-        }
-        ImageView imageView = this.c;
+        int i11;
+        int i12;
+        float f4;
+        int i13;
+        float f5;
+        int i14;
+        int i15;
+        int i16;
+        int i17;
+        Context context = this.c;
         if (i != 0) {
-            imageView.setImageResource(i);
-            imageView.setVisibility(0);
+            if (i != 1) {
+                if (i != 2) {
+                    SessionsActivity sessionsActivity = this.d;
+                    if (i != 5) {
+                        if (i != 6) {
+                            boolean z = sessionsActivity.w;
+                            ?? frameLayout2 = new FrameLayout(context);
+                            frameLayout2.s = new um((View) frameLayout2);
+                            frameLayout2.x = nic.t0;
+                            LinearLayout linearLayout = new LinearLayout(context);
+                            frameLayout2.w = linearLayout;
+                            int i18 = 0;
+                            linearLayout.setOrientation(0);
+                            linearLayout.setWeightSum(1.0f);
+                            frameLayout2.a = z;
+                            int i19 = 72;
+                            int i20 = 15;
+                            int i21 = 21;
+                            int i22 = 3;
+                            if (z) {
+                                boolean z2 = ag6.a0;
+                                if (z2) {
+                                    i14 = 5;
+                                } else {
+                                    i14 = 3;
+                                }
+                                int i23 = i14 | 48;
+                                if (z2) {
+                                    i15 = 15;
+                                } else {
+                                    i15 = 49;
+                                }
+                                float f6 = i15;
+                                if (z2) {
+                                    i20 = 49;
+                                }
+                                frameLayout2.addView(linearLayout, j0f.d(-1, 30.0f, i23, f6, 11.0f, i20, 0.0f));
+                                pc0 pc0Var = new pc0((hvb) null);
+                                frameLayout2.n = pc0Var;
+                                pc0Var.s(pl.M(10.0f));
+                                bf0 bf0Var = new bf0(context);
+                                frameLayout2.h = bf0Var;
+                                bf0Var.setRoundRadius(pl.M(10.0f));
+                                boolean z3 = ag6.a0;
+                                if (z3) {
+                                    i16 = 5;
+                                } else {
+                                    i16 = 3;
+                                }
+                                int i24 = i16 | 48;
+                                if (z3) {
+                                    i17 = 0;
+                                } else {
+                                    i17 = 21;
+                                }
+                                float f7 = i17;
+                                if (z3) {
+                                    i18 = 21;
+                                }
+                                frameLayout2.addView(bf0Var, j0f.d(20, 20.0f, i24, f7, 13.0f, i18, 0.0f));
+                            } else {
+                                bf0 bf0Var2 = new bf0(context);
+                                frameLayout2.f = bf0Var2;
+                                bf0Var2.setRoundRadius(pl.M(10.0f));
+                                boolean z4 = ag6.a0;
+                                if (z4) {
+                                    i2 = 5;
+                                } else {
+                                    i2 = 3;
+                                }
+                                int i25 = i2 | 48;
+                                if (z4) {
+                                    i3 = 0;
+                                } else {
+                                    i3 = 16;
+                                }
+                                float f8 = i3;
+                                if (z4) {
+                                    i4 = 16;
+                                } else {
+                                    i4 = 0;
+                                }
+                                frameLayout2.addView(bf0Var2, j0f.d(42, 42.0f, i25, f8, 9.0f, i4, 0.0f));
+                                frameLayout2.n = new pc0((hvb) null);
+                                bf0 bf0Var3 = new bf0(context);
+                                frameLayout2.h = bf0Var3;
+                                bf0Var3.setRoundRadius(pl.M(10.0f));
+                                boolean z5 = ag6.a0;
+                                if (z5) {
+                                    i5 = 5;
+                                } else {
+                                    i5 = 3;
+                                }
+                                int i26 = i5 | 48;
+                                if (z5) {
+                                    i6 = 0;
+                                } else {
+                                    i6 = 16;
+                                }
+                                float f9 = i6;
+                                if (z5) {
+                                    i18 = 16;
+                                }
+                                frameLayout2.addView(bf0Var3, j0f.d(42, 42.0f, i26, f9, 9.0f, i18, 0.0f));
+                                boolean z6 = ag6.a0;
+                                if (z6) {
+                                    i7 = 5;
+                                } else {
+                                    i7 = 3;
+                                }
+                                int i27 = i7 | 48;
+                                if (z6) {
+                                    i8 = 15;
+                                } else {
+                                    i8 = 72;
+                                }
+                                float f10 = i8;
+                                if (z6) {
+                                    i20 = 72;
+                                }
+                                frameLayout2.addView(linearLayout, j0f.d(-1, 30.0f, i27, f10, 6.333f, i20, 0.0f));
+                            }
+                            TextView textView = new TextView(context);
+                            frameLayout2.b = textView;
+                            int i28 = lvb.G6;
+                            jwb.X(textView, i28, null);
+                            if (!z) {
+                                f = 15.0f;
+                            } else {
+                                f = 16.0f;
+                            }
+                            textView.setTextSize(1, f);
+                            textView.setLines(1);
+                            textView.setTypeface(pl.o());
+                            textView.setMaxLines(1);
+                            textView.setSingleLine(true);
+                            TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+                            textView.setEllipsize(truncateAt);
+                            if (ag6.a0) {
+                                i9 = 5;
+                            } else {
+                                i9 = 3;
+                            }
+                            textView.setGravity(i9 | 48);
+                            TextView textView2 = new TextView(context);
+                            frameLayout2.c = textView2;
+                            float f11 = 13.0f;
+                            if (!z) {
+                                f2 = 12.0f;
+                            } else {
+                                f2 = 13.0f;
+                            }
+                            textView2.setTextSize(1, f2);
+                            if (ag6.a0) {
+                                i10 = 3;
+                            } else {
+                                i10 = 5;
+                            }
+                            textView2.setGravity(i10 | 48);
+                            if (ag6.a0) {
+                                linearLayout.addView(textView2, j0f.t(-2, -1, 51, 0, 2, 0, 0));
+                                linearLayout.addView(textView, j0f.q(0, -1, 1.0f, 53, 10, 0, 0, 0));
+                            } else {
+                                linearLayout.addView(textView, j0f.q(0, -1, 1.0f, 51, 0, 0, 10, 0));
+                                linearLayout.addView(textView2, j0f.t(-2, -1, 53, 0, 2, 0, 0));
+                            }
+                            if (ag6.a0) {
+                                if (z) {
+                                    i19 = 21;
+                                }
+                            } else {
+                                if (z) {
+                                    i19 = 21;
+                                }
+                                i21 = i19;
+                                i19 = 21;
+                            }
+                            TextView textView3 = new TextView(context);
+                            frameLayout2.d = textView3;
+                            jwb.X(textView3, i28, null);
+                            if (!z) {
+                                f3 = 13.0f;
+                            } else {
+                                f3 = 14.0f;
+                            }
+                            xq8.w(textView3, 1, f3, 1, 1);
+                            textView3.setSingleLine(true);
+                            textView3.setEllipsize(truncateAt);
+                            if (ag6.a0) {
+                                i11 = 5;
+                            } else {
+                                i11 = 3;
+                            }
+                            textView3.setGravity(i11 | 48);
+                            if (ag6.a0) {
+                                i12 = 5;
+                            } else {
+                                i12 = 3;
+                            }
+                            int i29 = i12 | 48;
+                            float f12 = i21;
+                            if (!z) {
+                                f4 = 28.0f;
+                            } else {
+                                f4 = 36.0f;
+                            }
+                            float f13 = i19;
+                            frameLayout2.addView(textView3, j0f.d(-1, -2.0f, i29, f12, f4, f13, 0.0f));
+                            TextView textView4 = new TextView(context);
+                            frameLayout2.e = textView4;
+                            jwb.X(textView4, lvb.A6, null);
+                            if (z) {
+                                f11 = 14.0f;
+                            }
+                            xq8.w(textView4, 1, f11, 1, 1);
+                            textView4.setSingleLine(true);
+                            textView4.setEllipsize(truncateAt);
+                            if (ag6.a0) {
+                                i13 = 5;
+                            } else {
+                                i13 = 3;
+                            }
+                            textView4.setGravity(i13 | 48);
+                            if (ag6.a0) {
+                                i22 = 5;
+                            }
+                            int i30 = i22 | 48;
+                            if (!z) {
+                                f5 = 46.0f;
+                            } else {
+                                f5 = 59.0f;
+                            }
+                            frameLayout2.addView(textView4, j0f.d(-1, -2.0f, i30, f12, f5, f13, 0.0f));
+                            frameLayout = frameLayout2;
+                        } else {
+                            frameLayout = new bub(context);
+                        }
+                    } else {
+                        frameLayout = new sha(sessionsActivity, context);
+                    }
+                } else {
+                    frameLayout = new pj5(context);
+                }
+            } else {
+                frameLayout = new tsb(context);
+            }
         } else {
-            imageView.setVisibility(8);
+            frameLayout = new dsb(context);
         }
-        this.e = (byte) 69;
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.d) {
-            if (qf6.a0) {
-                M = 0.0f;
-            } else {
-                M = pl.M(this.e);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (qf6.a0) {
-                i = pl.M(this.e);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(64.0f) + (this.d ? 1 : 0), 1073741824));
+        return new ue9(frameLayout);
     }
 }

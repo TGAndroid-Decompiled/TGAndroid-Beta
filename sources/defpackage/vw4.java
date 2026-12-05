@@ -1,62 +1,59 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class vw4 extends AbstractList implements RandomAccess {
-    public final fw4[] a;
-    public final yw4 b;
+import androidx.recyclerview.widget.RecyclerView;
+public final class vw4 implements Runnable {
+    public final byte a;
+    public final ww4 b;
+    public final yw4 c;
 
-    public vw4(fw4[] fw4VarArr, yw4 yw4Var) {
-        this.a = fw4VarArr;
-        this.b = yw4Var;
+    public vw4(ww4 ww4Var, yw4 yw4Var, byte b) {
+        this.a = b;
+        this.b = ww4Var;
+        this.c = yw4Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.a(this.a[i]);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        fw4 fw4Var;
-        if (obj instanceof ms6) {
-            fw4Var = this.b.b((ms6) obj);
-        } else {
-            fw4Var = null;
-        }
-        if (fw4Var != null) {
-            c23 c23Var = fw4.k;
-            fw4[] fw4VarArr = this.a;
-            int binarySearch = Arrays.binarySearch(fw4VarArr, fw4Var, c23Var);
-            if (binarySearch >= 0 && fw4VarArr[binarySearch] == fw4Var) {
-                return binarySearch;
-            }
-            for (int i = 0; i < fw4VarArr.length; i++) {
-                if (fw4VarArr[i].a == fw4Var.a) {
-                    return i;
+    public final void run() {
+        byte b = this.a;
+        yw4 yw4Var = this.c;
+        ww4 ww4Var = this.b;
+        switch (b) {
+            case 0:
+                su suVar = ww4Var.c.d;
+                suVar.getClass();
+                int S = RecyclerView.S(yw4Var);
+                if (S != -1) {
+                    hd9 hd9Var = suVar.U0;
+                    if (hd9Var != null) {
+                        hd9Var.c(S, yw4Var);
+                        return;
+                    }
+                    id9 id9Var = suVar.V0;
+                    if (id9Var != null) {
+                        id9Var.f(0.0f, 0.0f, S, yw4Var);
+                        return;
+                    }
+                    return;
                 }
-            }
-            return -1;
+                return;
+            default:
+                su suVar2 = ww4Var.c.d;
+                suVar2.getClass();
+                int S2 = RecyclerView.S(yw4Var);
+                if (S2 != -1) {
+                    jd9 jd9Var = suVar2.W0;
+                    if (jd9Var != null) {
+                        jd9Var.c(S2, yw4Var);
+                        return;
+                    }
+                    kd9 kd9Var = suVar2.X0;
+                    if (kd9Var != null) {
+                        kd9Var.mo11f(0.0f, 0.0f, S2, yw4Var);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        return -1;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
-    }
-
-    @Override
-    public final int size() {
-        return this.a.length;
     }
 }

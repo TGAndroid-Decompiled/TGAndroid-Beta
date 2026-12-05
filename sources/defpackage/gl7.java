@@ -1,69 +1,34 @@
 package defpackage;
+public enum gl7 {
+    TERMINATOR(new int[]{0, 0, 0}, 0),
+    NUMERIC(new int[]{10, 12, 14}, 1),
+    ALPHANUMERIC(new int[]{9, 11, 13}, 2),
+    STRUCTURED_APPEND(new int[]{0, 0, 0}, 3),
+    BYTE(new int[]{8, 16, 16}, 4),
+    ECI(new int[]{0, 0, 0}, 7),
+    KANJI(new int[]{8, 10, 12}, 8),
+    FNC1_FIRST_POSITION(new int[]{0, 0, 0}, 5),
+    FNC1_SECOND_POSITION(new int[]{0, 0, 0}, 9),
+    HANZI(new int[]{8, 10, 12}, 13);
+    
+    public final int[] a;
+    public final byte b;
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-public final class gl7 extends wte implements ScheduledFuture, wb6, Future {
-    public final u2 b;
-    public final ScheduledFuture c;
-
-    public gl7(u2 u2Var, ScheduledFuture scheduledFuture) {
-        this.b = u2Var;
-        this.c = scheduledFuture;
+    gl7(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
+    public final int a(nlc nlcVar) {
+        char c;
+        byte b = nlcVar.a;
+        if (b <= 9) {
+            c = 0;
+        } else if (b <= 26) {
+            c = 1;
+        } else {
+            c = 2;
         }
-        return e;
-    }
-
-    @Override
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override
-    public final Object d() {
-        return this.b;
-    }
-
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
-    }
-
-    @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        return this.a[c];
     }
 }

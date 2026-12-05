@@ -1,31 +1,39 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.VideoTrack;
-public final class r98 implements NativeLifecycleLock.NativePointerCallable {
-    public final byte a;
-    public final long b;
-    public final String c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
+public final class r98 extends t98 {
+    public int H;
+    public final pa8 I;
 
-    public r98(long j, String str, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = str;
+    public r98(pa8 pa8Var, Context context, hvb hvbVar) {
+        super(context, hvbVar);
+        this.I = pa8Var;
+        this.H = 0;
     }
 
     @Override
-    public final Object call(long j) {
-        AudioTrack lambda$createAudioTrack$6;
-        VideoTrack lambda$createVideoTrack$3;
-        switch (this.a) {
-            case 0:
-                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
-                return lambda$createAudioTrack$6;
-            default:
-                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
-                return lambda$createVideoTrack$3;
+    public final void a() {
+        pa8 pa8Var = this.I;
+        if (pa8Var.getParentActivity() != null) {
+            pl.m3(pa8Var.getParentActivity(), pa8Var.isLightStatusBar());
         }
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = pa8Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = pa8Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        pa8Var.K0();
+        pa8Var.D0();
     }
 }

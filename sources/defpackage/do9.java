@@ -1,27 +1,12 @@
 package defpackage;
+public final class do9 implements is9, rm9 {
+    public final dp9 a;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-public final class do9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
-
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
+    public do9(dp9 dp9Var) {
+        this.a = dp9Var;
     }
 
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap != null && hashMap.containsKey(str)) {
-            return true;
-        }
-        return false;
+    public final void a(defpackage.tm9 r11, defpackage.rp9 r12, boolean r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.do9.a(tm9, rp9, boolean):void");
     }
 }

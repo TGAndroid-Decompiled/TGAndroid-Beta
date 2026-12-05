@@ -1,30 +1,19 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class k98 implements NativeLifecycleLock.NativeRunnable {
-    public final byte a;
-    public final PeerConnection b;
-    public final boolean c;
-
-    public k98(PeerConnection peerConnection, boolean z, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = z;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class k98 extends c4 {
+    public static final Parcelable.Creator<k98> CREATOR = new shd((byte) 13);
+    public int a;
+    public String b;
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setAudioRecording$11(z);
-                return;
-            default:
-                peerConnection.lambda$setAudioPlayout$10(z);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        int i2 = this.a;
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        q6f.l(parcel, 3, this.b);
+        q6f.s(parcel, r);
     }
 }

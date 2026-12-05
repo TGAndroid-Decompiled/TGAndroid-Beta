@@ -1,12 +1,10 @@
 package defpackage;
-public interface j08 {
-    void D();
+public final class j08 extends lb6 {
+    public int g;
+    public char h;
 
-    void a();
-
-    void b();
-
-    void c(int i);
-
-    void t();
+    @Override
+    public final void a(qyd qydVar) {
+        qydVar.m(this);
+    }
 }

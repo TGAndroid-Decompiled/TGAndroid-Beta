@@ -1,5 +1,5 @@
 package defpackage;
-public abstract class ph0 implements gq6 {
+public abstract class ph0 implements rq6 {
     public final long a;
     public final long b;
     public long c;
@@ -15,7 +15,7 @@ public abstract class ph0 implements gq6 {
         if (j >= this.a && j <= this.b) {
             return;
         }
-        w95.o();
+        ea5.o();
     }
 
     @Override

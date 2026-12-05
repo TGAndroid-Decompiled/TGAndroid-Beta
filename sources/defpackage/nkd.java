@@ -1,3 +1,3 @@
 package defpackage;
-public final class nkd extends mad implements ykd {
+public final class nkd extends bcd {
 }

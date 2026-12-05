@@ -1,6 +1,9 @@
 package defpackage;
-public interface a77 {
-    void a(i67 i67Var);
 
-    i67 getItemData();
+import android.graphics.Point;
+import android.view.Display;
+public abstract class a77 {
+    public static void a(Display display, Point point) {
+        display.getRealSize(point);
+    }
 }

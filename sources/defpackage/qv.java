@@ -17,26 +17,26 @@ public final class qv implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                zrb zrbVar = ((o) ((tm5) obj)).Q0;
-                if (zrbVar != null && zrbVar.w()) {
-                    zrbVar.v();
+                mtb mtbVar = ((o) ((an5) obj)).Q0;
+                if (mtbVar != null && mtbVar.w()) {
+                    mtbVar.v();
                     return;
                 }
                 return;
             default:
-                hc4 hc4Var = (hc4) obj;
-                float f = hc4Var.T;
+                ic4 ic4Var = (ic4) obj;
+                float f = ic4Var.d0;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < hc4Var.Q; i5++) {
-                            if (hc4Var.l(i5)) {
+                        for (int i5 = 0; i5 < ic4Var.a0; i5++) {
+                            if (ic4Var.p(i5)) {
                             }
                         }
                         return;
                     }
                     return;
                 }
-                hc4Var.requestLayout();
+                ic4Var.requestLayout();
                 return;
         }
     }

@@ -11,10 +11,10 @@ public final class t20 extends fo {
     public final byte b;
     public final Object c;
 
-    public t20(r1d r1dVar) {
+    public t20(h3d h3dVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = r1dVar;
+        this.c = h3dVar;
     }
 
     @Override
@@ -27,16 +27,16 @@ public final class t20 extends fo {
                 a aVar = (a) obj;
                 g30 g30Var = (g30) obj2;
                 g30Var.G2 = f;
-                ura titleTextView = aVar.getTitleTextView();
+                gta titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f3 = 1.0f - f;
                 titleTextView.setTranslationX(pl.M(-52.0f) * f3);
                 backButton.setTranslationX(pl.M(-52.0f) * f3);
-                r7 r7Var = g30Var.a2;
-                if (r7Var != null && r7Var.getSearchContainer() != null) {
-                    r7Var.getSearchContainer().setClipChildren(false);
-                    r7Var.getSearchContainer().setClipToPadding(false);
-                    FrameLayout searchContainer = r7Var.getSearchContainer();
+                s7 s7Var = g30Var.a2;
+                if (s7Var != null && s7Var.getSearchContainer() != null) {
+                    s7Var.getSearchContainer().setClipChildren(false);
+                    s7Var.getSearchContainer().setClipToPadding(false);
+                    FrameLayout searchContainer = s7Var.getSearchContainer();
                     float f4 = 66.0f;
                     if (pl.Q1()) {
                         f2 = 74.0f;
@@ -44,13 +44,13 @@ public final class t20 extends fo {
                         f2 = 66.0f;
                     }
                     searchContainer.setPadding(0, 0, pl.M(f2), 0);
-                    FrameLayout searchContainer2 = r7Var.getSearchContainer();
+                    FrameLayout searchContainer2 = s7Var.getSearchContainer();
                     if (pl.Q1()) {
                         f4 = 74.0f;
                     }
                     searchContainer2.setTranslationX((pl.M(-52.0f) * f3) + pl.M(f4));
-                    if (r7Var.getSearchClearButton() != null) {
-                        r7Var.getSearchClearButton().setTranslationX(pl.M(52.0f) * f3);
+                    if (s7Var.getSearchClearButton() != null) {
+                        s7Var.getSearchClearButton().setTranslationX(pl.M(52.0f) * f3);
                     }
                 }
                 backButton.setScaleX(pl.T1(0.6f, 1.0f, f));
@@ -59,52 +59,52 @@ public final class t20 extends fo {
                 g30Var.b.invalidate();
                 return;
             case 1:
-                cw1.Id = f;
-                cw1 cw1Var = (cw1) obj2;
-                ColorMatrix colorMatrix = cw1Var.j7;
+                bw1.Nd = f;
+                bw1 bw1Var = (bw1) obj2;
+                ColorMatrix colorMatrix = bw1Var.j7;
                 colorMatrix.setSaturation(f);
-                cw1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                bw1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 return;
             case 2:
-                ty2 ty2Var = (ty2) obj;
-                ty2 ty2Var2 = (ty2) obj2;
-                ty2Var2.i0 = f;
-                ty2Var2.invalidate();
+                sy2 sy2Var = (sy2) obj;
+                sy2 sy2Var2 = (sy2) obj2;
+                sy2Var2.i0 = f;
+                sy2Var2.invalidate();
                 return;
             case 3:
-                aj4 aj4Var = (aj4) obj2;
-                aj4Var.y0 = f;
-                int i = aj4Var.W;
-                stb stbVar = aj4Var.a;
-                aj4Var.V.setColor(mo2.f(f, wtb.v0(i, stbVar), wtb.v0(aj4Var.e0, stbVar)));
-                su suVar = aj4Var.G;
-                suVar.m1();
+                kj4 kj4Var = (kj4) obj2;
+                kj4Var.y0 = f;
+                int i = kj4Var.W;
+                hvb hvbVar = kj4Var.a;
+                kj4Var.V.setColor(mo2.f(f, lvb.v0(i, hvbVar), lvb.v0(kj4Var.e0, hvbVar)));
+                su suVar = kj4Var.G;
+                suVar.l1();
                 suVar.invalidate();
-                ((aj4) obj).invalidate();
+                ((kj4) obj).invalidate();
                 return;
             case 4:
                 ((View) obj).setAlpha(f);
-                kd8 kd8Var = ((PhotoViewer) obj2).D1;
-                if (kd8Var != null) {
-                    kd8Var.setVideoThumbFlashAlpha(f);
+                se8 se8Var = ((PhotoViewer) obj2).D1;
+                if (se8Var != null) {
+                    se8Var.setVideoThumbFlashAlpha(f);
                     return;
                 }
                 return;
             case 5:
-                r1d r1dVar = (r1d) obj;
-                r1d r1dVar2 = (r1d) obj2;
-                r1dVar2.y = f;
-                r1dVar2.invalidate();
+                h3d h3dVar = (h3d) obj;
+                h3d h3dVar2 = (h3d) obj2;
+                h3dVar2.y = f;
+                h3dVar2.invalidate();
                 return;
             default:
-                iad iadVar = (iad) obj;
-                iad iadVar2 = (iad) obj2;
-                iadVar2.F = f;
-                had hadVar = iadVar2.M;
-                if (hadVar != null) {
-                    hadVar.b(f);
+                xbd xbdVar = (xbd) obj;
+                xbd xbdVar2 = (xbd) obj2;
+                xbdVar2.F = f;
+                wbd wbdVar = xbdVar2.M;
+                if (wbdVar != null) {
+                    wbdVar.b(f);
                 }
-                iadVar2.invalidate();
+                xbdVar2.invalidate();
                 return;
         }
     }
@@ -118,21 +118,21 @@ public final class t20 extends fo {
                 a aVar = (a) obj;
                 return Float.valueOf(((g30) obj2).G2);
             case 1:
-                return Float.valueOf(cw1.Id);
+                return Float.valueOf(bw1.Nd);
             case 2:
-                ty2 ty2Var = (ty2) obj;
-                return Float.valueOf(((ty2) obj2).i0);
+                sy2 sy2Var = (sy2) obj;
+                return Float.valueOf(((sy2) obj2).i0);
             case 3:
-                aj4 aj4Var = (aj4) obj;
-                return Float.valueOf(((aj4) obj2).y0);
+                kj4 kj4Var = (kj4) obj;
+                return Float.valueOf(((kj4) obj2).y0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                r1d r1dVar = (r1d) obj;
-                return Float.valueOf(((r1d) obj2).y);
+                h3d h3dVar = (h3d) obj;
+                return Float.valueOf(((h3d) obj2).y);
             default:
-                iad iadVar = (iad) obj;
-                return Float.valueOf(((iad) obj2).F);
+                xbd xbdVar = (xbd) obj;
+                return Float.valueOf(((xbd) obj2).F);
         }
     }
 
@@ -142,10 +142,10 @@ public final class t20 extends fo {
         this.c = frameLayout;
     }
 
-    public t20(iad iadVar) {
+    public t20(xbd xbdVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = iadVar;
+        this.c = xbdVar;
     }
 
     public t20(PhotoViewer photoViewer) {
@@ -154,10 +154,10 @@ public final class t20 extends fo {
         this.c = photoViewer;
     }
 
-    public t20(cw1 cw1Var) {
+    public t20(bw1 bw1Var) {
         super("", (byte) 0);
         this.b = (byte) 1;
-        this.c = cw1Var;
+        this.c = bw1Var;
     }
 
     public t20(g30 g30Var) {

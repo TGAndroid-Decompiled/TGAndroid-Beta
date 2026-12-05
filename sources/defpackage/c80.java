@@ -1,10 +1,10 @@
 package defpackage;
-public final class c80 implements xv7 {
+public final class c80 implements gx7 {
     public static final c80 a = new Object();
-    public static final ld4 b = new ld4("storageMetrics", a10.n(a10.m(x19.class, new jy(1))));
+    public static final ud4 b = new ud4("storageMetrics", a10.n(a10.m(e39.class, new jy(1))));
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((yv7) obj2).a(b, ((m35) obj).a);
+        ((hx7) obj2).a(b, ((u35) obj).a);
     }
 }

@@ -1,140 +1,90 @@
 package defpackage;
 
-import android.content.Context;
 import android.util.SparseArray;
-import org.telegram.tgnet.TLRPC;
-public final class dq6 extends uoa {
-    public final eq6 z2;
+import java.util.Arrays;
+import java.util.List;
+public final class dq6 implements s5a {
+    public final hj2 a;
+    public final SparseArray b;
+    public final long c;
+    public final int d;
 
-    public dq6(eq6 eq6Var, Context context, long j, moa moaVar, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i, eq6 eq6Var2, cq6 cq6Var, stb stbVar, jm0 jm0Var) {
-        super(context, j, moaVar, 0, null, chatFull, userFull, i, 0, eq6Var2, cq6Var, 0, stbVar, jm0Var);
-        this.z2 = eq6Var;
-    }
-
-    @Override
-    public final boolean I() {
-        eq6 eq6Var = this.z2;
-        if (!eq6Var.d0() && eq6Var.a != 3) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void N0(SparseArray sparseArray) {
-        boolean z;
-        int size = sparseArray.size();
-        eq6 eq6Var = this.z2;
-        eq6Var.w = sparseArray;
-        b61 b61Var = eq6Var.O;
-        if (b61Var != null) {
-            if (size > 0) {
-                z = true;
-            } else {
-                z = false;
+    public dq6(SparseArray sparseArray, long j, int i, long j2, long j3) {
+        hj2 hj2Var;
+        int i2;
+        this.b = sparseArray;
+        this.c = j;
+        this.d = i;
+        List list = (List) sparseArray.get(i);
+        if (list != null && !list.isEmpty()) {
+            int size = list.size();
+            int[] iArr = new int[size];
+            long[] jArr = new long[size];
+            long[] jArr2 = new long[size];
+            long[] jArr3 = new long[size];
+            int i3 = 0;
+            for (int i4 = 0; i4 < size; i4++) {
+                cq6 cq6Var = (cq6) list.get(i4);
+                jArr3[i4] = cq6Var.a;
+                jArr[i4] = cq6Var.b;
             }
-            b61Var.setEnabled(z);
-            eq6Var.O.c(size, true);
-            if (eq6Var.S.getClosestTab() == 8) {
-                eq6Var.O.i(qf6.G(size, "ArchiveStories", new Object[0]), true, true);
-            }
-        }
-    }
-
-    @Override
-    public final void V0(boolean z) {
-        eq6 eq6Var = this.z2;
-        pl.A2(eq6Var.getParentActivity(), eq6.a0(eq6Var));
-    }
-
-    @Override
-    public final void W0() {
-        super.W0();
-        this.z2.f0();
-    }
-
-    @Override
-    public final void X0(float f) {
-        int i;
-        eq6 eq6Var = this.z2;
-        if (eq6Var.a != 1) {
-            return;
-        }
-        if (Math.round(f - 8.0f) > 0) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        in6 in6Var = eq6Var.K;
-        if (in6Var != null && eq6Var.M != i) {
-            eq6Var.M = i;
-            in6Var.r(eq6Var.L[i], true);
-        }
-        eq6Var.g0(true);
-    }
-
-    @Override
-    public final int getInitialTab() {
-        return this.z2.T;
-    }
-
-    @Override
-    public final String getStoriesHashtag() {
-        return this.z2.h;
-    }
-
-    @Override
-    public final String getStoriesHashtagUsername() {
-        return this.z2.n;
-    }
-
-    @Override
-    public final boolean k0() {
-        eq6 eq6Var = this.z2;
-        if (eq6Var.a == 0 && eq6Var.e == eq6Var.getUserConfig().e() && eq6Var.f == 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean l0() {
-        return this.z2.d0();
-    }
-
-    @Override
-    public final boolean n0() {
-        if (this.z2.a == 2) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void p1(boolean z) {
-        if (this.F1 != z) {
-            super.p1(z);
-            eq6 eq6Var = this.z2;
-            if (eq6Var.d0()) {
-                if (z) {
-                    w1(null);
+            while (true) {
+                i2 = size - 1;
+                if (i3 >= i2) {
+                    break;
                 }
-                this.R1 = z;
+                int i5 = i3 + 1;
+                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
+                jArr2[i3] = jArr3[i5] - jArr3[i3];
+                i3 = i5;
             }
-            dn0 dn0Var = eq6Var.P;
-            if (dn0Var != null) {
-                dn0Var.a(z, true);
+            int i6 = i2;
+            while (i6 > 0 && jArr3[i6] >= j) {
+                i6--;
             }
+            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
+            jArr2[i6] = j - jArr3[i6];
+            if (i6 < i2) {
+                qnd.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
+                int i7 = i6 + 1;
+                iArr = Arrays.copyOf(iArr, i7);
+                jArr = Arrays.copyOf(jArr, i7);
+                jArr2 = Arrays.copyOf(jArr2, i7);
+                jArr3 = Arrays.copyOf(jArr3, i7);
+            }
+            hj2Var = new hj2(iArr, jArr, jArr2, jArr3);
+        } else {
+            hj2Var = null;
         }
+        this.a = hj2Var;
     }
 
     @Override
-    public final boolean s() {
-        return !this.z2.d0();
+    public final boolean c() {
+        List list = (List) this.b.get(this.d);
+        if (list != null && !list.isEmpty()) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final boolean w0() {
-        return this.z2.d0();
+    public final boolean d() {
+        return false;
+    }
+
+    @Override
+    public final r5a e(long j) {
+        hj2 hj2Var = this.a;
+        if (hj2Var != null) {
+            return hj2Var.e(j);
+        }
+        u5a u5aVar = u5a.c;
+        return new r5a(u5aVar, u5aVar);
+    }
+
+    @Override
+    public final long h() {
+        return this.c;
     }
 }

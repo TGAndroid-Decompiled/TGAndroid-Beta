@@ -1,29 +1,17 @@
 package defpackage;
+public final class cte implements gx7 {
+    public static final cte a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class cte extends c4 {
-    public static final Parcelable.Creator<cte> CREATOR = new yse((byte) 13);
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public cte(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final String toString() {
-        return a10.k(zzb.l("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
+    static {
+        wub.z(wub.r(jxd.class, new bwd(1)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.l(parcel, 2, this.b);
-        v4f.l(parcel, 3, this.c);
-        v4f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

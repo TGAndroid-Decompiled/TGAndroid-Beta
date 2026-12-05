@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class q24 extends x86 {
+public final class q24 extends h96 {
     public final int r;
 
     public q24(Context context, int i) {

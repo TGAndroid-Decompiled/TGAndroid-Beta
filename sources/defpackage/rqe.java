@@ -1,20 +1,17 @@
 package defpackage;
+public final class rqe implements gx7 {
+    public static final rqe a = new Object();
 
-import android.os.Build;
-import android.widget.EdgeEffect;
-public abstract class rqe {
-    public static float a(EdgeEffect edgeEffect) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return iv3.b(edgeEffect);
-        }
-        return 0.0f;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
     }
 
-    public static float b(EdgeEffect edgeEffect, float f, float f2) {
-        if (Build.VERSION.SDK_INT >= 31) {
-            return iv3.c(edgeEffect, f, f2);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        hv3.a(edgeEffect, f, f2);
-        return f;
+        throw new ClassCastException();
     }
 }

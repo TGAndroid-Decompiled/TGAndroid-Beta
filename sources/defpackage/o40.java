@@ -12,14 +12,14 @@ public final class o40 extends d4 {
         writableByteChannel.write(d());
         ByteBuffer allocate = ByteBuffer.allocate(28);
         allocate.position(6);
-        wwe.d(1, allocate);
-        wwe.d(0, allocate);
-        wwe.d(0, allocate);
+        nye.d(1, allocate);
+        nye.d(0, allocate);
+        nye.d(0, allocate);
         allocate.putInt(0);
-        wwe.d(this.f, allocate);
-        wwe.d(this.h, allocate);
-        wwe.d(0, allocate);
-        wwe.d(0, allocate);
+        nye.d(this.f, allocate);
+        nye.d(this.h, allocate);
+        nye.d(0, allocate);
+        nye.d(0, allocate);
         boolean equals = this.e.equals("mlpa");
         long j = this.n;
         if (equals) {

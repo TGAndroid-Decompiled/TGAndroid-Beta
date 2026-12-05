@@ -1,12 +1,15 @@
 package defpackage;
-public final class vlb {
-    public final float a;
-    public final float b;
-    public final float c;
+public final class vlb implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-    public vlb(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public vlb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
+    }
+
+    @Override
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((vlb) obj).a);
     }
 }

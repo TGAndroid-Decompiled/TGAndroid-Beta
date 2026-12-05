@@ -1,5 +1,5 @@
 package defpackage;
-public final class ga0 extends t13 {
+public final class ga0 extends s13 {
     public final ha0 a;
     public final String b;
     public final String c;
@@ -14,8 +14,8 @@ public final class ga0 extends t13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof t13) {
-                ga0 ga0Var = (ga0) ((t13) obj);
+            if (obj instanceof s13) {
+                ga0 ga0Var = (ga0) ((s13) obj);
                 if (this.a.equals(ga0Var.a) && this.b.equals(ga0Var.b) && this.c.equals(ga0Var.c) && this.d == ga0Var.d) {
                     return true;
                 }
@@ -39,6 +39,6 @@ public final class ga0 extends t13 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return x07.p(sb, this.d, "}");
+        return wx6.q(sb, this.d, "}");
     }
 }

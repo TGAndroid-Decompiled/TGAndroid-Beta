@@ -1,39 +1,17 @@
 package defpackage;
+public final class rxd implements gx7 {
+    public static final rxd a = new Object();
 
-import java.io.Serializable;
-public final class rxd extends twd implements Serializable {
-    public final twd a;
-
-    public rxd(twd twdVar) {
-        this.a = twdVar;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
     }
 
     @Override
-    public final twd a() {
-        return this.a;
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        if (obj instanceof rxd) {
-            return this.a.equals(((rxd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+        throw new ClassCastException();
     }
 }

@@ -1,88 +1,84 @@
 package defpackage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 public final class uv6 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final byte c;
-    public final Object d;
+    public final byte a = 1;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final Object e;
+    public final Object f;
+    public final Serializable h;
 
-    public uv6(o1a o1aVar, int i, boolean z) {
-        this.a = (byte) 2;
-        this.d = o1aVar;
-        this.c = i;
-        this.b = z;
+    public uv6(sw6 sw6Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
+        this.e = sw6Var;
+        this.c = z;
+        this.f = tL_messages_stickerSet;
+        this.b = i;
+        this.h = str;
+        this.d = z2;
     }
 
     @Override
     public final void run() {
-        int i;
-        NativeByteBuffer byteBufferValue;
         byte b = this.a;
-        boolean z = this.b;
-        byte b2 = this.c;
-        Object obj = this.d;
+        Object obj = this.f;
+        Serializable serializable = this.h;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                iw6 iw6Var = (iw6) obj;
+                sw6 sw6Var = (sw6) obj2;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+                String str = (String) serializable;
+                boolean z = this.c;
+                int i = this.b;
                 if (z) {
-                    i = 2;
-                } else {
-                    i = 3;
-                    if (b2 != 0) {
-                        if (b2 == 1) {
-                            i = 4;
-                        } else if (b2 == 3) {
-                            i = 6;
-                        } else {
-                            i = 7;
-                            if (b2 != 5) {
-                                if (b2 == 7) {
-                                    i = 8;
-                                } else {
-                                    i = 5;
-                                }
-                            }
+                    long j = 1000;
+                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
+                        pl.f3(new au6(sw6Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 0L);
+                        if (tL_messages_stickerSet == null) {
+                            return;
                         }
                     }
                 }
-                try {
-                    SQLiteCursor queryFinalized = iw6Var.getMessagesStorage().b.queryFinalized("SELECT document FROM web_recent_v3 WHERE type = " + i + " ORDER BY date DESC", new Object[0]);
-                    ArrayList arrayList = new ArrayList();
-                    while (queryFinalized.next()) {
-                        if (!queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
-                            TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                arrayList.add(TLdeserialize);
-                            }
-                            byteBufferValue.reuse();
-                        }
+                if (tL_messages_stickerSet != null) {
+                    if (!z) {
+                        sw6Var.J1(str, tL_messages_stickerSet, i);
                     }
-                    queryFinalized.dispose();
-                    pl.e3(new aw6(iw6Var, z, arrayList, b2));
+                    pl.e3(new ll6(sw6Var, str, tL_messages_stickerSet, (byte) 3));
                     return;
-                } catch (Throwable th) {
-                    iw6Var.getMessagesStorage().p(th, true);
+                } else if (!z) {
+                    sw6Var.J1(str, null, i);
+                    return;
+                } else {
                     return;
                 }
             case 1:
-                ((si8) obj).a.b.M2(b2, z);
+                ((a67) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
                 return;
             default:
-                o1a o1aVar = (o1a) obj;
-                o1aVar.o = null;
-                o1aVar.c(b2, z, true);
+                pl.e3(new pub(lvb.n1((gvb) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 1));
                 return;
         }
     }
 
-    public uv6(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
+    public uv6(a67 a67Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
+        this.e = a67Var;
+        this.f = charSequence;
+        this.b = i;
+        this.h = arrayList;
+        this.c = z;
+        this.d = z2;
+    }
+
+    public uv6(gvb gvbVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
+        this.e = gvbVar;
+        this.h = str;
+        this.b = i;
+        this.c = z;
+        this.f = document;
+        this.d = z2;
     }
 }

@@ -1,14 +1,12 @@
 package defpackage;
-
-import java.util.LinkedHashMap;
 public final class tnc {
-    public final LinkedHashMap a = new LinkedHashMap();
+    public final double a;
+    public final int b;
+    public final int c;
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        for (pnc pncVar : linkedHashMap.values()) {
-            pncVar.a();
-        }
-        linkedHashMap.clear();
+    public tnc(int i, int i2, double d) {
+        this.a = d;
+        this.b = i;
+        this.c = i2;
     }
 }

@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class jv extends View implements yrb, qw {
-    public final tm5 a;
+public final class jv extends View implements ltb, qw {
+    public final an5 a;
     public final qx b;
     public ow c;
     public TL_iv.pageBlockKicker d;
     public int e;
     public int f;
 
-    public jv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public jv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
     }
 
@@ -30,7 +30,7 @@ public final class jv extends View implements yrb, qw {
             return -1;
         }
         int i = owVar.s;
-        return op8.h(this.a, 18.0f, owVar.m() + i);
+        return xq8.h(this.a, 18.0f, owVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class jv extends View implements yrb, qw {
             return -1;
         }
         int i = owVar.s;
-        return op8.C(this.a, 18.0f, owVar.n() + i);
+        return xq8.C(this.a, 18.0f, owVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class jv extends View implements yrb, qw {
             return -1;
         }
         int i = owVar.s;
-        return op8.C(this.a, 18.0f, owVar.o() + i);
+        return xq8.C(this.a, 18.0f, owVar.o() + i);
     }
 
     public int getMinWidth() {
-        return op8.a(this);
+        return xq8.a(this);
     }
 
     @Override
@@ -114,8 +114,8 @@ public final class jv extends View implements yrb, qw {
         int i3;
         Layout.Alignment alignment;
         int size = View.MeasureSpec.getSize(i);
-        tm5 tm5Var = this.a;
-        tm5Var.getClass();
+        an5 an5Var = this.a;
+        an5Var.getClass();
         this.e = pl.M(18.0f);
         TL_iv.pageBlockKicker pageblockkicker = this.d;
         if (pageblockkicker != null) {
@@ -127,21 +127,21 @@ public final class jv extends View implements yrb, qw {
                 i3 = 0;
             }
             TL_iv.RichText richText = this.d.text;
-            tm5 tm5Var2 = this.a;
-            int h = op8.h(tm5Var2, 36.0f, size);
+            an5 an5Var2 = this.a;
+            int h = xq8.h(an5Var2, 36.0f, size);
             int i4 = this.f;
             TL_iv.pageBlockKicker pageblockkicker2 = this.d;
             qx qxVar = this.b;
             if (qxVar != null && qxVar.H) {
-                alignment = g6b.a();
+                alignment = u7b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             jvVar = this;
-            ow n = o.n(tm5Var2, jvVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
+            ow n = o.n(an5Var2, jvVar, null, richText, h, i4, pageblockkicker2, alignment, 0, this.b);
             jvVar.c = n;
             if (n != null) {
-                tm5Var.getClass();
+                an5Var.getClass();
                 i3 += jvVar.c.d.getHeight() + pl.M(16.0f);
                 ow owVar = jvVar.c;
                 owVar.s = jvVar.e;

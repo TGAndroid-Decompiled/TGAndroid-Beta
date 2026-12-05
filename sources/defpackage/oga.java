@@ -1,34 +1,33 @@
 package defpackage;
 public final class oga {
-    public final nha a;
-    public final nha b;
+    public final uga a;
+    public final fs b;
 
-    public oga(nha nhaVar, nha nhaVar2) {
-        nhaVar.getClass();
-        nhaVar2.getClass();
-        this.a = nhaVar;
-        this.b = nhaVar2;
+    public oga(uga ugaVar, fs fsVar) {
+        this.a = ugaVar;
+        this.b = fsVar;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof oga) {
+                oga ogaVar = (oga) obj;
+                if (!this.a.equals(ogaVar.a) || !this.b.equals(ogaVar.b)) {
+                    return false;
+                }
+                return true;
             }
+            return false;
         }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
+        return true;
     }
 
-    public final java.lang.Object b(defpackage.yy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oga.b(yy2):java.lang.Object");
+    public final int hashCode() {
+        int hashCode = this.a.hashCode();
+        return this.b.hashCode() + ((hashCode + (k74.SESSION_START.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + k74.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

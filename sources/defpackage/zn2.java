@@ -1,10 +1,12 @@
 package defpackage;
-public interface zn2 {
-    void a(boolean z);
 
-    void b();
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class zn2 extends bl8 {
+    public final ko2 E;
 
-    void c(int i, int i2, boolean z);
-
-    int d(int i);
+    public zn2(ko2 ko2Var, Context context, Bitmap bitmap) {
+        super(context, bitmap);
+        this.E = ko2Var;
+    }
 }

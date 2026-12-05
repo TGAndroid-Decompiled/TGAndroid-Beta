@@ -1,31 +1,63 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class hgb implements DialogInterface.OnDismissListener {
+import android.content.Context;
+import android.view.View;
+public final class hgb extends dqc {
     public final byte a;
-    public final ohb b;
+    public final Context b;
+    public final fhb c;
 
-    public hgb(ohb ohbVar, byte b) {
+    public hgb(fhb fhbVar, Context context, byte b) {
         this.a = b;
-        this.b = ohbVar;
+        this.c = fhbVar;
+        this.b = context;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        ohb ohbVar = this.b;
-        switch (b) {
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
             case 0:
-                ohbVar.Y0.x(3, false);
-                ohbVar.r0 = null;
+                ((ahb) view).b(i2);
                 return;
             default:
-                dhb dhbVar = ohbVar.Y0;
-                if (dhbVar != null) {
-                    dhbVar.x(4, false);
-                    return;
-                }
+                ((ahb) view).b(i2);
                 return;
+        }
+    }
+
+    @Override
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        fhb fhbVar = this.c;
+        switch (b) {
+            case 0:
+                return new ahb(fhbVar, context);
+            default:
+                return new ahb(fhbVar, context);
+        }
+    }
+
+    @Override
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
+    }
+
+    @Override
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.C1;
+            default:
+                return 5;
         }
     }
 }

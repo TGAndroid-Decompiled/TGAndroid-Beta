@@ -1,16 +1,17 @@
 package defpackage;
-
-import android.os.Build;
-public abstract class oyd {
-    public static final int a;
+public final class oyd implements gx7 {
+    public static final oyd a = new Object();
 
     static {
-        int i;
-        if (Build.VERSION.SDK_INT >= 31) {
-            i = 33554432;
-        } else {
-            i = 0;
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        a = i;
+        throw new ClassCastException();
     }
 }

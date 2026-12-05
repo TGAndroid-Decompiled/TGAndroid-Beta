@@ -1,3 +1,5 @@
 package defpackage;
-public abstract class b2a {
+public final class b2a {
+    public String a;
+    public fx2 b;
 }

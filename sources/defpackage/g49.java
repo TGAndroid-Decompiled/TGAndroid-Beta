@@ -1,128 +1,90 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class g49 extends View {
-    public final int a;
-    public em b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class g49 implements TextWatcher {
+    public final byte a;
+    public final h49 b;
 
-    public g49(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
-    }
-
-    public String getKey() {
-        return this.f;
+    public g49(h49 h49Var, byte b) {
+        this.a = b;
+        this.b = h49Var;
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        em emVar = this.b;
-        if (emVar != null) {
-            emVar.b(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        em emVar = this.b;
-        if (emVar != null) {
-            emVar.o(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float f;
-        vl vlVar;
-        if (isPressed()) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = en4.z(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            em emVar = this.b;
-            if (emVar == null || (vlVar = emVar.k) == null || !vlVar.B()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            em emVar2 = this.b;
-            if (emVar2 != null) {
-                float f5 = width / 2.0f;
-                emVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                m49.b(canvas, this.b);
-            }
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
+        h49 h49Var = this.b;
+        switch (b) {
+            case 0:
+                h49Var.Z(true);
+                return;
+            case 1:
+                if (!h49Var.L) {
+                    EditTextBoldCursor editTextBoldCursor = h49Var.a[1];
+                    int selectionStart = editTextBoldCursor.getSelectionStart();
+                    String obj = editTextBoldCursor.getText().toString();
+                    StringBuilder sb = new StringBuilder(obj.length());
+                    int i = 0;
+                    while (i < obj.length()) {
+                        int i2 = i + 1;
+                        String substring = obj.substring(i, i2);
+                        if ("0123456789".contains(substring)) {
+                            sb.append(substring);
+                        }
+                        i = i2;
+                    }
+                    h49Var.L = true;
+                    int intValue = Utilities.z(sb.toString()).intValue();
+                    if (intValue >= 0 && intValue <= 65535 && obj.equals(sb.toString())) {
+                        if (selectionStart >= 0) {
+                            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                        }
+                    } else if (intValue < 0) {
+                        editTextBoldCursor.setText("0");
+                    } else if (intValue > 65535) {
+                        editTextBoldCursor.setText("65535");
+                    } else {
+                        editTextBoldCursor.setText(sb.toString());
+                    }
+                    h49Var.L = false;
+                    h49Var.Z(true);
+                    return;
+                }
+                return;
+            default:
+                h49Var.Z(true);
+                return;
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-        } else if (j == this.d && this.b != null) {
-        } else {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = em.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
     @Override
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
-        }
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,30 +1,25 @@
 package defpackage;
-public final class ok6 implements Runnable {
-    public final byte a;
-    public final wk6 b;
-    public final int c;
 
-    public ok6(wk6 wk6Var, int i, byte b) {
-        this.a = b;
-        this.b = wk6Var;
-        this.c = i;
+import android.view.View;
+public final class ok6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final pk6 d;
+    public long a = System.currentTimeMillis();
+    public final nk6 c = new nk6(this, (byte) 0);
+
+    public ok6(pk6 pk6Var) {
+        this.d = pk6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        wk6 wk6Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new ok6(wk6Var, i, (byte) 1));
-                return;
-            case 1:
-                wk6Var.z(i);
-                return;
-            default:
-                wk6Var.f.f[i].E(1.0f);
-                return;
-        }
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

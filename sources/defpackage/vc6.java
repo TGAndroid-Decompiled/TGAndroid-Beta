@@ -1,127 +1,163 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public final class vc6 extends Drawable {
-    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-    public int g;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class vc6 extends l5a {
+    public final byte d;
+    public final View e;
 
-    public vc6(boolean z) {
-        float f;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.g = 255;
-        this.e = z;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = f;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public vc6(View view, byte b) {
+        this.d = b;
+        this.e = view;
     }
 
-    public final void a(boolean z, boolean z2) {
-        long j;
-        float f;
-        float f2 = 0.0f;
-        if (this.e == z) {
-            if (this.f == null) {
-                float f3 = this.d;
-                if (z) {
-                    f = 1.0f;
-                } else {
-                    f = 0.0f;
-                }
-                if (f3 == f) {
+    @Override
+    public final boolean a() {
+        if (i() > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        if (i() < h()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void c(boolean z) {
+        int i;
+        int max;
+        switch (this.d) {
+            case 0:
+                i = 5;
+                break;
+            default:
+                i = 1;
+                break;
+        }
+        if (z) {
+            i *= -1;
+        }
+        int min = Math.min(h(), Math.max(0, i() + i));
+        switch (this.d) {
+            case 0:
+                n5a n5aVar = ((xc6) this.e).h;
+                float f = min / 100.0f;
+                n5aVar.y.n(true, f);
+                n5aVar.setProgress(f);
+                return;
+            case 1:
+                if (((qj8) this.e).s.f8 > 0 && (max = Math.max(0, Math.min(((qj8) this.e).s.f8 - 1, min))) != ((qj8) this.e).s.e8) {
+                    qj8 qj8Var = (qj8) this.e;
+                    qj8Var.r = qj8Var.s.e8;
+                    ((qj8) this.e).s.e8 = max;
+                    ((qj8) this.e).s.O();
+                    ((qj8) this.e).invalidate();
+                    int i2 = ((qj8) this.e).s.e8;
+                    qj8 qj8Var2 = (qj8) this.e;
+                    if (i2 != qj8Var2.r) {
+                        qj8Var2.s.x1(1);
+                        return;
+                    }
                     return;
                 }
-            } else {
                 return;
-            }
+            default:
+                ((eua) this.e).setOption(min);
+                return;
         }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
+    }
+
+    @Override
+    public final CharSequence d() {
+        switch (this.d) {
+            case 1:
+                StringBuilder sb = new StringBuilder(ag6.M0(2131754730, "AccDescrVideoQuality"));
+                if (((qj8) this.e).s.f8 > 0) {
+                    sb.append(", ");
+                    sb.append(((qj8) this.e).s.e8 + 1);
+                    sb.append(" / ");
+                    sb.append(((qj8) this.e).s.f8);
+                }
+                sb.append(", ");
+                sb.append(((qj8) this.e).h);
+                sb.append(" – ");
+                sb.append(((qj8) this.e).n);
+                return sb.toString();
+            case 2:
+                eua euaVar = (eua) this.e;
+                int i = euaVar.J;
+                String[] strArr = euaVar.G;
+                if (i < strArr.length) {
+                    return strArr[i];
+                }
+                return null;
+            default:
+                return super.d();
         }
-        if (!z2) {
-            if (z) {
-                f2 = 1.0f;
-            }
-            this.d = f2;
-            invalidateSelf();
-            return;
+    }
+
+    @Override
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.d) {
+            case 0:
+                super.e(view, accessibilityNodeInfo);
+                accessibilityNodeInfo.setEnabled(true);
+                return;
+            default:
+                super.e(view, accessibilityNodeInfo);
+                return;
         }
-        float f4 = this.d;
-        if (z) {
-            f2 = 1.0f;
+    }
+
+    public final int h() {
+        switch (this.d) {
+            case 0:
+                return 100;
+            case 1:
+                return Math.max(0, ((qj8) this.e).s.f8 - 1);
+            default:
+                return ((eua) this.e).G.length - 1;
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f4, f2);
-        this.f = ofFloat;
-        if (z) {
-            j = 420;
-        } else {
-            j = 340;
+    }
+
+    public final int i() {
+        switch (this.d) {
+            case 0:
+                return rc6.c();
+            case 1:
+                return ((qj8) this.e).s.e8;
+            default:
+                return ((eua) this.e).J;
         }
-        ofFloat.setDuration(j);
-        this.f.setInterpolator(k63.h);
-        this.f.addUpdateListener(new yh4(this, (byte) 22));
-        this.f.start();
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vc6.draw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return pl.M(24.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return pl.M(24.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.g = i;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
+        switch (this.d) {
+            case 0:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                StringBuilder sb = new StringBuilder(ag6.M0(2131748611, null));
+                sb.append(", ");
+                int c = rc6.c();
+                if (c <= 0) {
+                    sb.append(ag6.M0(2131748619, null));
+                } else if (c >= 100) {
+                    sb.append(ag6.M0(2131748618, null));
+                } else {
+                    sb.append(ag6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
+                }
+                accessibilityEvent.setContentDescription(sb);
+                ((xc6) this.e).setContentDescription(sb);
+                return;
+            default:
+                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
+                return;
+        }
     }
 }

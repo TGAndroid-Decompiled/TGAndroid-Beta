@@ -1,36 +1,46 @@
 package defpackage;
-public final class uhf extends cqf {
-    private static final uhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final class uhf extends ckf {
+    public final transient int h;
+    public final transient int n;
+    public final ckf r;
 
-    static {
-        ?? cqfVar = new cqf();
-        zzb = cqfVar;
-        cqf.e(uhf.class, cqfVar);
+    public uhf(ckf ckfVar, int i, int i2) {
+        super((byte) 2);
+        this.r = ckfVar;
+        this.h = i;
+        this.n = i2;
     }
 
     @Override
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new bqf(zzb);
-                }
-                return new cqf();
-            }
-            return new zrf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
-        }
-        return (byte) 1;
+    public final Object get(int i) {
+        uef.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override
+    public final ckf subList(int i, int i2) {
+        uef.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

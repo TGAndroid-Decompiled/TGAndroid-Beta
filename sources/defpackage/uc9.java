@@ -1,18 +1,14 @@
 package defpackage;
-public abstract class uc9 {
-    public abstract void a();
+public final class uc9 {
+    public final p07 a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
-    }
-
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
+    public uc9(p07 p07Var, int i, int i2, boolean z) {
+        this.a = p07Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 }

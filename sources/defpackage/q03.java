@@ -1,40 +1,47 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
+import android.util.Log;
 import j$.util.Objects;
 import java.io.File;
-import java.io.FilenameFilter;
-import java.util.ArrayList;
-public final class q03 implements FilenameFilter {
-    public final byte a;
+import java.util.Collections;
+import java.util.List;
+public final class q03 {
+    public final o83 a;
+    public final z17 b;
 
-    public q03(byte b) {
-        this.a = b;
+    public q03(o83 o83Var, jg4 jg4Var) {
+        this.a = o83Var;
+        this.b = new z17(jg4Var);
     }
 
-    @Override
-    public final boolean accept(File file, String str) {
-        switch (this.a) {
-            case 0:
-                return str.startsWith("aqs.");
-            case 1:
-                return str.startsWith(".ae");
-            case 2:
-                Object[] objArr = {"trigger-type-anomaly", "trigger-type-oom"};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i = 0; i < 2; i++) {
-                    Object obj = objArr[i];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                return DesugarCollections.unmodifiableList(arrayList).contains(str);
-            case 3:
-                return str.startsWith("event");
-            default:
-                if (!str.startsWith("event") || str.endsWith("_")) {
-                    return false;
-                }
-                return true;
+    public final String a(String str) {
+        String substring;
+        z17 z17Var = this.b;
+        synchronized (z17Var) {
+            if (Objects.equals((String) z17Var.c, str)) {
+                return (String) z17Var.d;
+            }
+            p03 p03Var = z17.n;
+            File file = new File((File) ((jg4) z17Var.b).d, str);
+            file.mkdirs();
+            List g = jg4.g(file.listFiles(p03Var));
+            if (g.isEmpty()) {
+                substring = null;
+                Log.w("FirebaseCrashlytics", "Unable to read App Quality Sessions session id.", null);
+            } else {
+                substring = ((File) Collections.min(g, z17.r)).getName().substring(4);
+            }
+            return substring;
+        }
+    }
+
+    public final void b(String str) {
+        z17 z17Var = this.b;
+        synchronized (z17Var) {
+            if (!Objects.equals((String) z17Var.c, str)) {
+                z17.g0((jg4) z17Var.b, str, (String) z17Var.d);
+                z17Var.c = str;
+            }
         }
     }
 }

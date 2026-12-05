@@ -7,18 +7,18 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import java.util.List;
 public final class e41 extends Binder {
-    public final ks5 a;
+    public final rs5 a;
 
     public e41(List list) {
-        this.a = ks5.q(list);
+        this.a = rs5.q(list);
     }
 
-    public static ks5 a(IBinder iBinder) {
+    public static rs5 a(IBinder iBinder) {
         int readInt;
         if (iBinder instanceof e41) {
             return ((e41) iBinder).a;
         }
-        hs5 p = ks5.p();
+        os5 p = rs5.p();
         int i = 0;
         int i2 = 1;
         while (i2 != 0) {
@@ -61,14 +61,14 @@ public final class e41 extends Binder {
         if (parcel2 == null) {
             return false;
         }
-        ks5 ks5Var = this.a;
-        int size = ks5Var.size();
+        rs5 rs5Var = this.a;
+        int size = rs5Var.size();
         int readInt = parcel.readInt();
         while (true) {
             if (readInt < size) {
                 if (parcel2.dataSize() < n61.a) {
                     parcel2.writeInt(1);
-                    parcel2.writeBundle((Bundle) ks5Var.get(readInt));
+                    parcel2.writeBundle((Bundle) rs5Var.get(readInt));
                     readInt++;
                 } else {
                     i3 = 2;

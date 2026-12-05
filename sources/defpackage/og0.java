@@ -3,28 +3,28 @@ package defpackage;
 import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-public abstract class og0 implements xy2, uz2, Serializable {
-    private final xy2 completion;
+public abstract class og0 implements wy2, tz2, Serializable {
+    private final wy2 completion;
 
-    public og0(xy2 xy2Var) {
-        this.completion = xy2Var;
+    public og0(wy2 wy2Var) {
+        this.completion = wy2Var;
     }
 
-    public xy2 create(xy2 xy2Var) {
-        xy2Var.getClass();
+    public wy2 create(wy2 wy2Var) {
+        wy2Var.getClass();
         throw new UnsupportedOperationException("create(Continuation) has not been overridden");
     }
 
     @Override
-    public uz2 getCallerFrame() {
-        xy2 xy2Var = this.completion;
-        if (xy2Var instanceof uz2) {
-            return (uz2) xy2Var;
+    public tz2 getCallerFrame() {
+        wy2 wy2Var = this.completion;
+        if (wy2Var instanceof tz2) {
+            return (tz2) wy2Var;
         }
         return null;
     }
 
-    public final xy2 getCompletion() {
+    public final wy2 getCompletion() {
         return this.completion;
     }
 
@@ -38,12 +38,12 @@ public abstract class og0 implements xy2, uz2, Serializable {
         Object obj;
         Integer num;
         int i2;
-        gb3 gb3Var = (gb3) getClass().getAnnotation(gb3.class);
+        fb3 fb3Var = (fb3) getClass().getAnnotation(fb3.class);
         String str2 = null;
-        if (gb3Var == null) {
+        if (fb3Var == null) {
             return null;
         }
-        int v = gb3Var.v();
+        int v = fb3Var.v();
         if (v <= 1) {
             int i3 = -1;
             try {
@@ -65,22 +65,22 @@ public abstract class og0 implements xy2, uz2, Serializable {
                 i = -1;
             }
             if (i >= 0) {
-                i3 = gb3Var.l()[i];
+                i3 = fb3Var.l()[i];
             }
-            dl7 dl7Var = fmd.b;
-            dl7 dl7Var2 = fmd.a;
-            if (dl7Var == null) {
+            ol7 ol7Var = vnd.b;
+            ol7 ol7Var2 = vnd.a;
+            if (ol7Var == null) {
                 try {
-                    dl7 dl7Var3 = new dl7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                    fmd.b = dl7Var3;
-                    dl7Var = dl7Var3;
+                    ol7 ol7Var3 = new ol7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
+                    vnd.b = ol7Var3;
+                    ol7Var = ol7Var3;
                 } catch (Exception unused2) {
-                    fmd.b = dl7Var2;
-                    dl7Var = dl7Var2;
+                    vnd.b = ol7Var2;
+                    ol7Var = ol7Var2;
                 }
             }
-            if (dl7Var != dl7Var2 && (method = dl7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = dl7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-                Method method3 = dl7Var.c;
+            if (ol7Var != ol7Var2 && (method = ol7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = ol7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
+                Method method3 = ol7Var.c;
                 if (method3 != null) {
                     obj = method3.invoke(invoke2, null);
                 } else {
@@ -91,39 +91,39 @@ public abstract class og0 implements xy2, uz2, Serializable {
                 }
             }
             if (str2 == null) {
-                str = gb3Var.c();
+                str = fb3Var.c();
             } else {
-                str = str2 + '/' + gb3Var.c();
+                str = str2 + '/' + fb3Var.c();
             }
-            return new StackTraceElement(str, gb3Var.m(), gb3Var.f(), i3);
+            return new StackTraceElement(str, fb3Var.m(), fb3Var.f(), i3);
         }
         throw new IllegalStateException(("Debug metadata version mismatch. Expected: 1, got " + v + ". Please update the Kotlin standard library.").toString());
     }
 
     public Object invokeSuspend(Object obj) {
-        j4f.b(obj);
-        return gfc.a;
+        e6f.b(obj);
+        return vgc.a;
     }
 
     @Override
     public final void resumeWith(Object obj) {
         while (true) {
             og0 og0Var = this;
-            xy2 xy2Var = og0Var.completion;
-            xy2Var.getClass();
+            wy2 wy2Var = og0Var.completion;
+            wy2Var.getClass();
             try {
                 obj = og0Var.invokeSuspend(obj);
-                if (obj == tz2.a) {
+                if (obj == sz2.a) {
                     return;
                 }
             } catch (Throwable th) {
-                obj = new rj9(th);
+                obj = new xk9(th);
             }
             og0Var.releaseIntercepted();
-            if (xy2Var instanceof og0) {
-                this = xy2Var;
+            if (wy2Var instanceof og0) {
+                this = wy2Var;
             } else {
-                xy2Var.resumeWith(obj);
+                wy2Var.resumeWith(obj);
                 return;
             }
         }
@@ -139,8 +139,8 @@ public abstract class og0 implements xy2, uz2, Serializable {
         return sb.toString();
     }
 
-    public xy2 create(Object obj, xy2 xy2Var) {
-        xy2Var.getClass();
+    public wy2 create(Object obj, wy2 wy2Var) {
+        wy2Var.getClass();
         throw new UnsupportedOperationException("create(Any?;Continuation) has not been overridden");
     }
 

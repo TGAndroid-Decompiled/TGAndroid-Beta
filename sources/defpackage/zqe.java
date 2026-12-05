@@ -1,38 +1,55 @@
 package defpackage;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.util.Arrays;
-public abstract class zqe implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class zqe extends pse {
+    public final boolean a;
+
+    public zqe(boolean z) {
+        this.a = z;
     }
 
-    public static zqe d(byte... bArr) {
-        bArr.getClass();
-        ore oreVar = new ore(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return xdf.a(oreVar);
-        } finally {
-            try {
-                oreVar.close();
-            } catch (IOException unused) {
-            }
+    @Override
+    public final int compareTo(Object obj) {
+        int i;
+        pse pseVar = (pse) obj;
+        int zza = pseVar.zza();
+        int c = pse.c((byte) -32);
+        if (c != zza) {
+            return c - pseVar.zza();
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final zqe b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (zqe) cls.cast(this);
+        zqe zqeVar = (zqe) pseVar;
+        int i2 = 21;
+        if (true != this.a) {
+            i = 20;
+        } else {
+            i = 21;
         }
-        throw new Exception(en4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+        if (true != zqeVar.a) {
+            i2 = 20;
+        }
+        return i - i2;
     }
 
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && zqe.class == obj.getClass() && this.a == ((zqe) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(pse.c((byte) -32)), Boolean.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Boolean.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        return pse.c((byte) -32);
     }
 }

@@ -1,10 +1,17 @@
 package defpackage;
-public abstract class k1e {
-    public static final e16 a(e16 e16Var) {
-        e16Var.getClass();
-        if (e16Var.d().c()) {
-            return e16Var;
+public final class k1e implements gx7 {
+    public static final k1e a = new Object();
+
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return new zu7(e16Var);
+        throw new ClassCastException();
     }
 }

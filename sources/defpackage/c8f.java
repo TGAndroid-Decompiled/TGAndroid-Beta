@@ -1,44 +1,21 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ResolveInfo;
 public abstract class c8f {
-    public static long a;
-    public static Method b;
-
-    public static void a(String str) {
-        if (str.length() > 127) {
-            str = str.substring(0, 127);
-        }
-        Trace.beginSection(str);
-    }
-
-    public static boolean b() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return k7c.a();
-        }
-        try {
-            Method method = b;
-            if (method == null) {
-                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
-                b = method;
+    public static boolean a(Context context) {
+        ApplicationInfo applicationInfo;
+        Intent putExtra = new Intent().addFlags(268435456).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
+        for (ResolveInfo resolveInfo : context.getPackageManager().queryIntentActivities(putExtra, 0)) {
+            ActivityInfo activityInfo = resolveInfo.activityInfo;
+            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & 129) != 0) {
+                context.startActivity(putExtra);
+                return true;
             }
-            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
-        } catch (Exception e) {
-            if (e instanceof InvocationTargetException) {
-                Throwable cause = e.getCause();
-                if (!(cause instanceof RuntimeException)) {
-                    knb.h(cause);
-                    return false;
-                }
-                throw ((RuntimeException) cause);
-            }
-            Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
-            return false;
         }
+        return false;
     }
 }

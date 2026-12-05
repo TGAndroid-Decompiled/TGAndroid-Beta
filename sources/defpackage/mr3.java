@@ -4,18 +4,18 @@ import org.telegram.tgnet.TLRPC;
 public final class mr3 extends TLRPC.TL_document {
     public final TLRPC.ThemeSettings a;
     public final TLRPC.Document b;
-    public final vtb c;
-    public final utb d;
+    public final kvb c;
+    public final jvb d;
 
     public mr3(TLRPC.ThemeSettings themeSettings) {
         this.a = themeSettings;
-        vtb O0 = wtb.O0(wtb.q0(themeSettings));
+        kvb O0 = lvb.O0(lvb.q0(themeSettings));
         this.c = O0;
         O0.getClass();
-        utb utbVar = new utb();
-        vtb.g(utbVar, themeSettings);
-        utbVar.b = O0;
-        this.d = utbVar;
+        jvb jvbVar = new jvb();
+        kvb.g(jvbVar, themeSettings);
+        jvbVar.b = O0;
+        this.d = jvbVar;
         TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
         if (wallPaper instanceof TLRPC.TL_wallPaper) {
             TLRPC.Document document = ((TLRPC.TL_wallPaper) wallPaper).document;

@@ -1,16 +1,30 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ttc {
-    public final String a;
-    public final ArrayList b;
-    public final int c;
-    public final qq2 d;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
+public final class ttc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final AudioManager c;
 
-    public ttc(String str, ArrayList arrayList, int i, qq2 qq2Var) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = i;
-        this.d = qq2Var;
+    public ttc(VoIPService voIPService, AudioManager audioManager, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = audioManager;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
+                return;
+            default:
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
+                return;
+        }
     }
 }

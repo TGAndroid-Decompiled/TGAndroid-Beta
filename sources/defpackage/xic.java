@@ -1,74 +1,58 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.json.JSONArray;
-import org.json.JSONException;
-public final class xic extends c4 {
-    public static final Parcelable.Creator<xic> CREATOR = new ukd((byte) 22);
-    public final ArrayList a;
+import org.telegram.messenger.support.LongSparseLongArray;
+import org.telegram.tgnet.TLRPC;
+public final class xic {
+    public static final xic[] f = new xic[4];
+    public final int a;
+    public final LongSparseLongArray b = new LongSparseLongArray();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final wic e = new wic(this);
 
-    public xic(ArrayList arrayList) {
-        this.a = arrayList;
+    public xic(int i) {
+        this.a = i;
     }
 
-    public final JSONArray b() {
-        try {
-            JSONArray jSONArray = new JSONArray();
-            ArrayList arrayList = this.a;
-            if (arrayList != null) {
-                for (int i = 0; i < arrayList.size(); i++) {
-                    yic yicVar = (yic) arrayList.get(i);
-                    JSONArray jSONArray2 = new JSONArray();
-                    jSONArray2.put((int) yicVar.c);
-                    jSONArray2.put((int) yicVar.b);
-                    jSONArray2.put((int) yicVar.c);
-                    jSONArray.put(i, jSONArray2);
-                }
-            }
-            return jSONArray;
-        } catch (JSONException e) {
-            rkc.f("Error encoding UvmEntries to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof xic) {
-            ArrayList arrayList = ((xic) obj).a;
-            ArrayList arrayList2 = this.a;
-            if (arrayList2 == null) {
-                if (arrayList == null) {
-                    return true;
-                }
-                return false;
-            } else if (arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2)) {
-                return true;
+    public final void a(td9 td9Var) {
+        long j;
+        TLRPC.UserStatus userStatus;
+        long currentTimeMillis = System.currentTimeMillis();
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        for (int i = 0; i < td9Var.getChildCount(); i++) {
+            View childAt = td9Var.getChildAt(i);
+            if (childAt instanceof mh3) {
+                j = ((mh3) childAt).getDialogId();
+            } else if (childAt instanceof kic) {
+                j = ((kic) childAt).getDialogId();
             } else {
-                return false;
+                j = 0;
+            }
+            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+            LongSparseLongArray longSparseLongArray = this.b;
+            int i3 = this.a;
+            if (i2 > 0) {
+                TLRPC.User X1 = kh7.s1(i3).X1(Long.valueOf(j));
+                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
+                    longSparseLongArray.put(j, currentTimeMillis);
+                    arrayList.add(Long.valueOf(j));
+                }
+            } else {
+                TLRPC.Chat M0 = kh7.s1(i3).M0(Long.valueOf(-j));
+                if (ne2.T(M0) && !ne2.p0(M0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
+                    longSparseLongArray.put(j, currentTimeMillis);
+                    arrayList.add(Long.valueOf(j));
+                }
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        HashSet hashSet;
-        ArrayList arrayList = this.a;
-        if (arrayList == null) {
-            hashSet = null;
-        } else {
-            hashSet = new HashSet(arrayList);
+        if (!arrayList.isEmpty()) {
+            this.d.addAll(arrayList);
+            wic wicVar = this.e;
+            pl.r(wicVar);
+            pl.f3(wicVar, 300L);
         }
-        return Arrays.hashCode(new Object[]{hashSet});
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.p(parcel, 1, this.a);
-        v4f.s(parcel, r);
     }
 }

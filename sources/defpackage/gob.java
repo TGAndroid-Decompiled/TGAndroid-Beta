@@ -1,56 +1,66 @@
 package defpackage;
-public final class gob {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
 
-    public final int a(int i) {
-        float f;
-        if (i <= 0) {
-            return Integer.MAX_VALUE;
-        }
-        int i2 = 0;
-        for (float f2 : this.f) {
-            if (f2 <= i) {
-                i2++;
-            } else {
-                i2 += (int) Math.ceil((f2 * 1.12f) / f);
-            }
-        }
-        return Math.max(1, i2);
+import android.os.Handler;
+import java.util.ArrayList;
+public final class gob {
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
+
+    public gob(Handler handler) {
+        this.a = handler;
     }
 
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
+    public static fob d() {
+        fob fobVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            if (arrayList.isEmpty()) {
+                fobVar = new Object();
+            } else {
+                fobVar = (fob) arrayList.remove(arrayList.size() - 1);
             }
         }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+        return fobVar;
+    }
+
+    public final fob a(int i) {
+        fob d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
+    }
+
+    public final fob b(int i, int i2, int i3) {
+        fob d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final fob c(int i, Object obj) {
+        fob d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        boolean z;
+        if (i != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        q4f.f(z);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
     }
 }

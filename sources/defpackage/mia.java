@@ -1,168 +1,49 @@
 package defpackage;
-public final class mia extends pia {
-    public final byte f;
-    public final qia g;
 
-    public mia(qia qiaVar, byte b, boolean z) {
-        super(0);
-        this.f = b;
-        this.g = qiaVar;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+public final class mia extends LinearLayout implements evb {
+    public final hvb a;
+    public final ya6 b;
+    public final ya6 c;
+    public final b61 d;
+    public final b61 e;
+
+    public mia(Context context, hvb hvbVar) {
+        super(context);
+        this.a = hvbVar;
+        setOrientation(1);
+        int i = lvb.G6;
+        ya6 a = n8f.a(context, 15.0f, i, true, hvbVar);
+        this.b = a;
+        a.setGravity(17);
+        addView(a, j0f.t(-1, -2, 55, 32, 20, 32, 0));
+        ya6 a2 = n8f.a(context, 13.0f, i, false, hvbVar);
+        this.c = a2;
+        a2.setGravity(17);
+        addView(a2, j0f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        b61 i2 = wub.i(24, hvbVar, context, true);
+        this.d = i2;
+        b61 i3 = wub.i(24, hvbVar, context, true);
+        this.e = i3;
+        linearLayout.addView(i2, j0f.q(0, 42, 1.0f, 112, 0, 0, 12, 0));
+        linearLayout.addView(i3, j0f.q(0, 42, 1.0f, 112, 0, 0, 0, 0));
+        addView(linearLayout, j0f.t(-1, -2, 55, 24, 18, 24, 16));
     }
 
     @Override
-    public final void a() {
-        byte b = this.f;
-        qia qiaVar = this.g;
-        switch (b) {
-            case 0:
-                hia hiaVar = qiaVar.h;
-                double atan2 = Math.atan2(hiaVar.c - hiaVar.j, hiaVar.b - hiaVar.i) + 3.141592653589793d;
-                hia hiaVar2 = qiaVar.h;
-                double d = hiaVar2.k / 5.5f;
-                this.d = hiaVar2.b + ((float) (Math.cos(atan2) * d));
-                this.e = qiaVar.h.c + ((float) (Math.sin(atan2) * d));
-                return;
-            case 1:
-                hia hiaVar3 = qiaVar.h;
-                float f = hiaVar3.c;
-                this.d = hiaVar3.b + hiaVar3.d;
-                this.e = f;
-                return;
-            case 2:
-                hia hiaVar4 = qiaVar.h;
-                float min = Math.min(hiaVar4.d, hiaVar4.e);
-                hia hiaVar5 = qiaVar.h;
-                this.d = (0.95105654f * min) + hiaVar5.b;
-                this.e = ((-0.309017f) * min) + hiaVar5.c;
-                return;
-            case 3:
-                hia hiaVar6 = qiaVar.h;
-                this.d = hiaVar6.b;
-                this.e = hiaVar6.c - Math.abs(hiaVar6.e);
-                return;
-            case 4:
-                hia hiaVar7 = qiaVar.h;
-                float f2 = hiaVar7.i;
-                float f3 = hiaVar7.j;
-                hiaVar7.i = f2;
-                hiaVar7.j = f3;
-                this.d = f2;
-                this.e = f3;
-                return;
-            default:
-                hia hiaVar8 = qiaVar.h;
-                this.d = hiaVar8.b;
-                this.e = hiaVar8.c;
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.G6));
     }
 
     @Override
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        int i = 0;
-        qia qiaVar = this.g;
-        switch (b) {
-            case 0:
-                hia hiaVar = qiaVar.h;
-                double atan2 = Math.atan2(hiaVar.c - hiaVar.j, hiaVar.b - hiaVar.i) + 1.5707963267948966d;
-                hia hiaVar2 = qiaVar.h;
-                hia hiaVar3 = qiaVar.h;
-                float f3 = hiaVar3.b;
-                float f4 = hiaVar3.c;
-                qiaVar.getClass();
-                hiaVar3.k = Math.min((xze.a(hiaVar2.b, hiaVar2.c, hiaVar2.i, hiaVar2.j) * 5.5f) / 2.0f, Math.max(100.0f, (-((float) ((Math.cos(atan2) * (f4 - f2)) - (Math.sin(atan2) * (f3 - f))))) * 5.5f));
-                a();
-                return;
-            case 1:
-                this.d = f;
-                this.e = f2;
-                hia hiaVar4 = qiaVar.h;
-                float a = xze.a(hiaVar4.b, hiaVar4.c, f, f2);
-                hiaVar4.e = a;
-                hiaVar4.d = a;
-                return;
-            case 2:
-                hia hiaVar5 = qiaVar.h;
-                float a2 = xze.a(hiaVar5.b, hiaVar5.c, f, f2);
-                hiaVar5.e = a2;
-                hiaVar5.d = a2;
-                hia hiaVar6 = qiaVar.h;
-                hiaVar6.h = (float) ((((float) Math.atan2(hiaVar6.c - f2, f - hiaVar6.b)) - 0.3141592653589793d) + hiaVar6.h);
-                a();
-                return;
-            case 3:
-                hia hiaVar7 = qiaVar.h;
-                hiaVar7.h = (float) ((((float) Math.atan2(hiaVar7.c - f2, f - hiaVar7.b)) - 1.5707963267948966d) + hiaVar7.h);
-                while (i < qiaVar.m.size()) {
-                    pia piaVar = (pia) qiaVar.m.get(i);
-                    if (piaVar instanceof oia) {
-                        piaVar.a();
-                    }
-                    i++;
-                }
-                return;
-            case 4:
-                hia hiaVar8 = qiaVar.h;
-                hiaVar8.i = f;
-                hiaVar8.j = f2;
-                this.d = f;
-                this.e = f2;
-                float f5 = hiaVar8.c;
-                float f6 = hiaVar8.e;
-                float f7 = f5 - f6;
-                int i2 = (f2 > f7 ? 1 : (f2 == f7 ? 0 : -1));
-                if (i2 > 0 && f2 < f5 + f6) {
-                    float f8 = hiaVar8.b;
-                    if (f <= f8) {
-                        float f9 = f8 - hiaVar8.d;
-                        if (f > f9) {
-                            this.d = f9;
-                            f = f9;
-                        }
-                    }
-                    if (f > f5) {
-                        float f10 = f8 + hiaVar8.d;
-                        if (f < f10) {
-                            this.d = f10;
-                            f = f10;
-                        }
-                    }
-                }
-                float f11 = hiaVar8.b;
-                float f12 = hiaVar8.d;
-                if (f > f11 - f12 && f < f11 + f12) {
-                    if (f2 <= f5 && i2 > 0) {
-                        this.e = f7;
-                        f2 = f7;
-                    } else if (f2 > f5) {
-                        float f13 = f5 + f6;
-                        if (f2 < f13) {
-                            this.e = f13;
-                            f2 = f13;
-                        }
-                    }
-                }
-                hiaVar8.i = f;
-                hiaVar8.j = f2;
-                return;
-        }
-        while (i < qiaVar.m.size()) {
-            pia piaVar2 = (pia) qiaVar.m.get(i);
-            if (piaVar2 != this) {
-                piaVar2.a();
-            }
-            i++;
-        }
-        hia hiaVar9 = qiaVar.h;
-        hiaVar9.b = f;
-        hiaVar9.c = f2;
-        this.d = f;
-        this.e = f2;
-    }
-
-    public mia(qia qiaVar, byte b) {
-        this.f = b;
-        this.g = qiaVar;
+    public final void updateColors() {
+        int i = lvb.G6;
+        hvb hvbVar = this.a;
+        this.b.setTextColor(lvb.v0(i, hvbVar));
+        this.c.setTextColor(lvb.v0(i, hvbVar));
     }
 }

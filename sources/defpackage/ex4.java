@@ -1,31 +1,62 @@
 package defpackage;
-public final class ex4 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final pi2 e;
 
-    public ex4(String str, String str2, String str3, String str4, pi2 pi2Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = pi2Var;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+public final class ex4 extends AbstractList implements RandomAccess {
+    public final nw4[] a;
+    public final ap3 b;
+
+    public ex4(nw4[] nw4VarArr, ap3 ap3Var) {
+        this.a = nw4VarArr;
+        this.b = ap3Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ex4) {
-            ex4 ex4Var = (ex4) obj;
-            if (this.a.equals(ex4Var.a) && this.b.equals(ex4Var.b) && this.c.equals(ex4Var.c) && this.d.equals(ex4Var.d) && this.e == ex4Var.e) {
-                return true;
-            }
-            return false;
+    @Override
+    public final boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
         }
         return false;
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override
+    public final Object get(int i) {
+        return this.b.C(this.a[i]);
+    }
+
+    @Override
+    public final int indexOf(Object obj) {
+        nw4 nw4Var;
+        if (obj instanceof ws6) {
+            nw4Var = this.b.I((ws6) obj);
+        } else {
+            nw4Var = null;
+        }
+        if (nw4Var != null) {
+            b23 b23Var = nw4.k;
+            nw4[] nw4VarArr = this.a;
+            int binarySearch = Arrays.binarySearch(nw4VarArr, nw4Var, b23Var);
+            if (binarySearch >= 0 && nw4VarArr[binarySearch] == nw4Var) {
+                return binarySearch;
+            }
+            for (int i = 0; i < nw4VarArr.length; i++) {
+                if (nw4VarArr[i].a == nw4Var.a) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+        return -1;
+    }
+
+    @Override
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
+    }
+
+    @Override
+    public final int size() {
+        return this.a.length;
     }
 }

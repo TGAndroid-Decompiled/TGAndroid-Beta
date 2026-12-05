@@ -1,17 +1,6 @@
 package defpackage;
-public final class wue implements xv7 {
-    public static final wue a = new Object();
-
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class wue {
+    public static final java.lang.Object a(defpackage.pp4 r8, defpackage.jv8 r9, boolean r10, defpackage.xy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wue.a(pp4, jv8, boolean, xy2):java.lang.Object");
     }
 }

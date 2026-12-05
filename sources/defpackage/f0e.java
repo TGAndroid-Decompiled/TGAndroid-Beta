@@ -1,32 +1,35 @@
 package defpackage;
-public final class f0e implements x1e {
-    public x1e[] a;
 
-    @Override
-    public final boolean zza(Class cls) {
-        for (x1e x1eVar : this.a) {
-            if (x1eVar.zza(cls)) {
-                return true;
-            }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class f0e extends c4 {
+    public static final Parcelable.Creator<f0e> CREATOR = new p2e((byte) 15);
+    public final long a;
+    public final ri5[] b;
+    public final int c;
+    public final boolean d;
+
+    public f0e(long j, ri5[] ri5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = ri5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
+        } else {
+            this.c = -1;
         }
-        return false;
     }
 
     @Override
-    public final n5e zzb(Class cls) {
-        x1e[] x1eVarArr;
-        String str;
-        for (x1e x1eVar : this.a) {
-            if (x1eVar.zza(cls)) {
-                return x1eVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        if (name.length() != 0) {
-            str = "No factory is available for message type: ".concat(name);
-        } else {
-            str = new String("No factory is available for message type: ");
-        }
-        throw new UnsupportedOperationException(str);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        q6f.o(parcel, 3, this.b, i);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        q6f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

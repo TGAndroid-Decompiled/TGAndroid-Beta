@@ -1,111 +1,110 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-public final class bq5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.regex.Pattern;
+public final class bq5 {
+    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
+    public static final String h = "\\Q/\\E";
+    public final qu5 a;
+    public final Context b;
+    public final String c;
+    public final vl4 d;
+    public final o83 e;
+    public va0 f;
 
-    public bq5(URL url) {
-        this.a = url;
+    public bq5(Context context, String str, vl4 vl4Var, o83 o83Var) {
+        if (context != null) {
+            if (str != null) {
+                this.b = context;
+                this.c = str;
+                this.d = vl4Var;
+                this.e = o83Var;
+                this.a = new Object();
+                return;
+            }
+            zf6.i("appIdentifier must not be null");
+            throw null;
+        }
+        zf6.i("appContext must not be null");
+        throw null;
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        int i;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
+    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
+        String lowerCase;
+        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
+        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", str2, null);
         }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() <= 1048576) {
-            InputStream inputStream = openConnection.getInputStream();
-            try {
-                h61 h61Var = new h61(inputStream);
-                ArrayDeque arrayDeque = new ArrayDeque(20);
-                int i2 = 128;
-                int i3 = 0;
-                loop0: while (true) {
-                    int i4 = 2;
-                    if (i3 < 2147483639) {
-                        int min = Math.min(i2, 2147483639 - i3);
-                        byte[] bArr = new byte[min];
-                        arrayDeque.add(bArr);
-                        int i5 = 0;
-                        while (i5 < min) {
-                            int read = h61Var.read(bArr, i5, min - i5);
-                            if (read == -1) {
-                                a = q1e.a(arrayDeque, i3);
-                                break loop0;
-                            }
-                            i5 += read;
-                            i3 += read;
-                        }
-                        long j = i2;
-                        if (i2 < 4096) {
-                            i4 = 4;
-                        }
-                        long j2 = j * i4;
-                        if (j2 > 2147483647L) {
-                            i = Integer.MAX_VALUE;
-                        } else if (j2 < -2147483648L) {
-                            i = Integer.MIN_VALUE;
-                        } else {
-                            i = (int) j2;
-                        }
-                        i2 = i;
-                    } else if (h61Var.read() == -1) {
-                        a = q1e.a(arrayDeque, 2147483639);
-                    } else {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
-                    }
+        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
+        return lowerCase;
+    }
+
+    public final defpackage.rl4 b(boolean r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bq5.b(boolean):rl4");
+    }
+
+    public final synchronized va0 c() {
+        String str;
+        va0 va0Var = this.f;
+        if (va0Var != null && (va0Var.b != null || !this.e.a())) {
+            return this.f;
+        }
+        aje ajeVar = aje.b;
+        ajeVar.k("Determining Crashlytics installation ID...");
+        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
+        String string = sharedPreferences.getString("firebase.installation.id", null);
+        ajeVar.k("Cached Firebase Installation ID: " + string);
+        if (this.e.a()) {
+            rl4 b = b(false);
+            ajeVar.k("Fetched Firebase Installation ID: " + b.a);
+            if (b.a == null) {
+                if (string == null) {
+                    str = "SYN_" + UUID.randomUUID().toString();
+                } else {
+                    str = string;
                 }
-                if (inputStream != null) {
-                    inputStream.close();
+                b = new rl4(str, null);
+            }
+            if (Objects.equals(b.a, string)) {
+                this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
+            } else {
+                this.f = new va0(a(b.a, sharedPreferences), b.a, b.b);
+            }
+        } else if (string != null && string.startsWith("SYN_")) {
+            this.f = new va0(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
+        } else {
+            this.f = new va0(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
+        }
+        ajeVar.k("Install IDs: " + this.f);
+        return this.f;
+    }
+
+    public final String d() {
+        String str;
+        qu5 qu5Var = this.a;
+        Context context = this.b;
+        synchronized (qu5Var) {
+            String str2 = qu5Var.a;
+            if (str2 == null) {
+                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
+                if (installerPackageName == null) {
+                    installerPackageName = "";
                 }
-                if (Log.isLoggable("FirebaseMessaging", 2)) {
-                    Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-                }
-                if (a.length <= 1048576) {
-                    Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-                    if (decodeByteArray != null) {
-                        if (Log.isLoggable("FirebaseMessaging", 3)) {
-                            Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-                        }
-                        return decodeByteArray;
-                    }
-                    jg.f(url, "Failed to decode image: ");
-                    return null;
-                }
-                yt3.e("Image exceeds max size of 1048576");
-                return null;
-            } catch (Throwable th) {
-                if (inputStream != null) {
-                    try {
-                        inputStream.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                }
-                throw th;
+                str2 = installerPackageName;
+                qu5Var.a = str2;
+            }
+            if ("".equals(str2)) {
+                str = null;
+            } else {
+                str = qu5Var.a;
             }
         }
-        yt3.e("Content-Length exceeds max size of 1048576");
-        return null;
-    }
-
-    @Override
-    public final void close() {
-        this.b.cancel(true);
+        return str;
     }
 }

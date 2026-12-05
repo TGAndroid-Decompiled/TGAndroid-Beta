@@ -1,11 +1,12 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 public interface l7d {
-    Bitmap canvas(int i);
+    String[] P0();
 
-    Paint deviceFont(int i);
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
 
-    Bitmap image(int i);
+    StaticsBoundaryInterface getStatics();
 }

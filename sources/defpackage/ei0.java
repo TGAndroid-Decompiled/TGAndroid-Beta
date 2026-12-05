@@ -5,15 +5,15 @@ import android.os.Parcelable;
 import j$.util.Objects;
 import java.util.Arrays;
 public final class ei0 extends c4 {
-    public static final Parcelable.Creator<ei0> CREATOR = new jcd((byte) 21);
+    public static final Parcelable.Creator<ei0> CREATOR = new ydd((byte) 21);
     public final boolean a;
     public final byte[] b;
     public final String c;
 
     public ei0(boolean z, byte[] bArr, String str) {
         if (z) {
-            u2f.h(bArr);
-            u2f.h(str);
+            n4f.h(bArr);
+            n4f.h(str);
         }
         this.a = z;
         this.b = bArr;
@@ -40,11 +40,11 @@ public final class ei0 extends c4 {
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
         parcel.writeInt(this.a ? 1 : 0);
-        v4f.c(parcel, 2, this.b);
-        v4f.l(parcel, 3, this.c);
-        v4f.s(parcel, r);
+        q6f.c(parcel, 2, this.b);
+        q6f.l(parcel, 3, this.c);
+        q6f.s(parcel, r);
     }
 }

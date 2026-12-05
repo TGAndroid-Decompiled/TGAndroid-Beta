@@ -1,46 +1,53 @@
 package defpackage;
 
 import java.util.Iterator;
-public final class il1 implements Iterator {
-    public final int a;
-    public boolean b;
-    public int c;
+public final class il1 implements Iterable {
+    public final char a;
+    public final char b;
+
+    static {
+        new il1((char) 1, (char) 0);
+    }
 
     public il1(char c, char c2) {
-        boolean z;
-        this.a = c2;
-        if (qv5.b(c, c2) <= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.b = z;
-        this.c = z ? c : c2;
+        this.a = c;
+        this.b = (char) f5f.a(c, c2, 1);
     }
 
-    @Override
-    public final boolean hasNext() {
-        return this.b;
-    }
-
-    @Override
-    public final Object next() {
-        int i = this.c;
-        if (i == this.a) {
-            if (this.b) {
-                this.b = false;
-            } else {
-                w95.o();
-                return null;
+    public final boolean equals(Object obj) {
+        if (obj instanceof il1) {
+            char c = this.a;
+            char c2 = this.b;
+            if (yv5.b(c, c2) > 0) {
+                il1 il1Var = (il1) obj;
+                if (yv5.b(il1Var.a, il1Var.b) > 0) {
+                    return true;
+                }
             }
-        } else {
-            this.c = i + 1;
+            il1 il1Var2 = (il1) obj;
+            if (c == il1Var2.a && c2 == il1Var2.b) {
+                return true;
+            }
+            return false;
         }
-        return Character.valueOf((char) i);
+        return false;
+    }
+
+    public final int hashCode() {
+        char c = this.a;
+        char c2 = this.b;
+        if (yv5.b(c, c2) > 0) {
+            return -1;
+        }
+        return (c * 31) + c2;
     }
 
     @Override
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public final Iterator iterator() {
+        return new hl1(this.a, this.b);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

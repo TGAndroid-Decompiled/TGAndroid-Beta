@@ -1,137 +1,162 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-public final class ts4 implements LayoutInflater.Factory2 {
-    public final dt4 a;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
+public final class ts4 extends FrameLayout {
+    public final RectF a;
+    public final FragmentContextView b;
 
-    public ts4(dt4 dt4Var) {
-        this.a = dt4Var;
+    public ts4(FragmentContextView fragmentContextView, Context context) {
+        super(context);
+        this.b = fragmentContextView;
+        this.a = new RectF();
     }
 
     @Override
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        as4 as4Var;
-        Activity activity;
-        qt4 g;
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        int M;
+        super.dispatchDraw(canvas);
+        FragmentContextView fragmentContextView = this.b;
+        e eVar = fragmentContextView.h;
+        un unVar = fragmentContextView.j0;
+        if (fragmentContextView.U == 4 && fragmentContextView.h0) {
+            int M2 = pl.M(24.0f) + ((int) Math.ceil(unVar.c()));
+            if (M2 != fragmentContextView.f0) {
+                LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, M2, 0.0f, new int[]{-10121218, -6983683}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                fragmentContextView.d0 = linearGradient;
+                fragmentContextView.c0.setShader(linearGradient);
+                fragmentContextView.f0 = M2;
+            }
+            le2 groupCall = fragmentContextView.n.getGroupCall();
+            if (eVar != null && groupCall != null && groupCall.k()) {
+                long currentTimeMillis = (groupCall.b.schedule_date * 1000) - eVar.getConnectionsManager().getCurrentTimeMillis();
+                f = 1.0f;
+                if (currentTimeMillis >= 0) {
+                    if (currentTimeMillis < 5000) {
+                        f = 1.0f - (((float) currentTimeMillis) / 5000.0f);
+                    } else {
+                        f = 0.0f;
+                    }
+                }
+                if (currentTimeMillis < 6000) {
+                    invalidate();
+                }
+            } else {
+                f = 0.0f;
+            }
+            fragmentContextView.e0.reset();
+            fragmentContextView.e0.postTranslate((-fragmentContextView.f0) * 0.7f * f, 0.0f);
+            fragmentContextView.d0.setLocalMatrix(fragmentContextView.e0);
+            int measuredWidth = (getMeasuredWidth() - M2) - pl.M(10.0f);
+            float f2 = measuredWidth;
+            float M3 = pl.M(10.0f);
+            RectF rectF = this.a;
+            rectF.set(f2, M3, measuredWidth + M2, pl.M(28.0f) + M);
+            canvas.save();
+            float a = fragmentContextView.k0.a(0.1f);
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            canvas.translate(f2, M3);
+            RectF rectF2 = pl.P;
+            rectF2.set(0.0f, 0.0f, M2, pl.M(28.0f));
+            canvas.drawRoundRect(rectF2, pl.M(16.0f), pl.M(16.0f), fragmentContextView.c0);
+            canvas.translate(pl.M(12.0f), pl.M(6.0f));
+            unVar.setBounds(0, 0, pl.q.x, pl.M(16.0f));
+            unVar.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        l02 l02Var;
+        le2 groupCall;
         int i;
-        Activity activity2;
-        boolean equals = es4.class.getName().equals(str);
-        dt4 dt4Var = this.a;
-        if (equals) {
-            return new es4(context, attributeSet, dt4Var);
-        }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, e79.a);
-            int i2 = 0;
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
+        int i2;
+        FragmentContextView fragmentContextView = this.b;
+        if (fragmentContextView.U == 4 && fragmentContextView.h0 && fragmentContextView.k0 != null) {
+            boolean contains = this.a.contains(motionEvent.getX(), motionEvent.getY());
+            if (motionEvent.getAction() == 0) {
+                fragmentContextView.k0.c(contains);
+            } else if (motionEvent.getAction() == 2) {
+                if (!contains) {
+                    fragmentContextView.k0.c(false);
+                }
+            } else if (motionEvent.getAction() == 1) {
+                if (contains) {
+                    ss4 ss4Var = fragmentContextView.m0;
+                    e eVar = fragmentContextView.h;
+                    if (eVar != null && (l02Var = fragmentContextView.n) != null && (groupCall = l02Var.getGroupCall()) != null && groupCall.b != null) {
+                        if (fragmentContextView.S0 != 0) {
+                            eVar.getConnectionsManager().cancelRequest(fragmentContextView.S0, true);
+                            fragmentContextView.S0 = 0;
+                        }
+                        TL_phone.toggleGroupCallStartSubscription togglegroupcallstartsubscription = new TL_phone.toggleGroupCallStartSubscription();
+                        togglegroupcallstartsubscription.call = groupCall.h(groupCall.a);
+                        TLRPC.GroupCall groupCall2 = groupCall.b;
+                        boolean z = !fragmentContextView.i0;
+                        fragmentContextView.i0 = z;
+                        groupCall2.schedule_start_subscribed = z;
+                        togglegroupcallstartsubscription.subscribed = z;
+                        fragmentContextView.S0 = eVar.getConnectionsManager().sendRequest(togglegroupcallstartsubscription, null);
+                        if (fragmentContextView.l0) {
+                            pl.r(ss4Var);
+                            fragmentContextView.l0 = false;
+                        }
+                        ss4Var.run();
+                        c41 b0 = c41.b0(eVar);
+                        if (fragmentContextView.i0) {
+                            i = 2131624191;
+                            i2 = 2131748523;
+                        } else {
+                            i = 2131624190;
+                            i2 = 2131748524;
+                        }
+                        zt2.u(null, i2, b0, i, 36);
+                    }
+                }
+                fragmentContextView.k0.c(false);
+            } else if (motionEvent.getAction() == 3) {
+                fragmentContextView.k0.c(false);
             }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = as4.class.isAssignableFrom(xs4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    if (view != null) {
-                        i2 = view.getId();
-                    }
-                    if (i2 == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    if (resourceId != -1) {
-                        as4Var = dt4Var.C(resourceId);
-                    } else {
-                        as4Var = null;
-                    }
-                    if (as4Var == null && string != null) {
-                        as4Var = dt4Var.D(string);
-                    }
-                    if (as4Var == null && i2 != -1) {
-                        as4Var = dt4Var.C(i2);
-                    }
-                    if (as4Var == null) {
-                        xs4 H = dt4Var.H();
-                        context.getClassLoader();
-                        as4Var = H.a(attributeValue);
-                        as4Var.E = true;
-                        if (resourceId != 0) {
-                            i = resourceId;
-                        } else {
-                            i = i2;
-                        }
-                        as4Var.O = i;
-                        as4Var.P = i2;
-                        as4Var.Q = string;
-                        as4Var.F = true;
-                        as4Var.K = dt4Var;
-                        cs4 cs4Var = dt4Var.w;
-                        as4Var.L = cs4Var;
-                        Context context2 = cs4Var.b;
-                        as4Var.V = true;
-                        if (cs4Var == null) {
-                            activity2 = null;
-                        } else {
-                            activity2 = cs4Var.a;
-                        }
-                        if (activity2 != null) {
-                            as4Var.V = true;
-                        }
-                        g = dt4Var.a(as4Var);
-                        if (dt4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + as4Var + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else if (!as4Var.F) {
-                        as4Var.F = true;
-                        as4Var.K = dt4Var;
-                        cs4 cs4Var2 = dt4Var.w;
-                        as4Var.L = cs4Var2;
-                        Context context3 = cs4Var2.b;
-                        as4Var.V = true;
-                        if (cs4Var2 == null) {
-                            activity = null;
-                        } else {
-                            activity = cs4Var2.a;
-                        }
-                        if (activity != null) {
-                            as4Var.V = true;
-                        }
-                        g = dt4Var.g(as4Var);
-                        if (dt4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + as4Var + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(i2) + " with another fragment for " + attributeValue);
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    rt4 rt4Var = st4.a;
-                    st4.b(new it4(as4Var, "Attempting to use <fragment> tag to add fragment " + as4Var + " to container " + viewGroup));
-                    st4.a(as4Var).getClass();
-                    as4Var.W = viewGroup;
-                    g.j();
-                    g.i();
-                    knb.g(en4.x("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
+        } else {
+            u51 u51Var = fragmentContextView.k0;
+            if (u51Var != null) {
+                u51Var.c(false);
             }
         }
-        return null;
+        u51 u51Var2 = fragmentContextView.k0;
+        if ((u51Var2 != null && u51Var2.i) || super.dispatchTouchEvent(motionEvent)) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+    public final void invalidate() {
+        super.invalidate();
+        FragmentContextView fragmentContextView = this.b;
+        hd0 hd0Var = fragmentContextView.b0;
+        if (hd0Var != null && hd0Var.getVisibility() == 0) {
+            fragmentContextView.b0.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.b.j0 && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

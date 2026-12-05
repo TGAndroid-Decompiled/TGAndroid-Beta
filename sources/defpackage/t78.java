@@ -1,72 +1,33 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import org.telegram.ui.p;
-public final class t78 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final boolean b;
-    public final p c;
-
-    public t78(p pVar, boolean z, byte b) {
-        this.a = b;
-        this.c = pVar;
-        this.b = z;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
+public abstract class t78 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    pVar.w = null;
-                    return;
+    public static String a(pz0 pz0Var, String str) {
+        nx2 parent = pz0Var.getParent();
+        ArrayList arrayList = ((xh0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            pz0 pz0Var2 = (pz0) obj;
+            if (pz0Var2.getType().equals(pz0Var.getType())) {
+                if (pz0Var2 == pz0Var) {
+                    break;
                 }
-                return;
-            default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    pVar.w = null;
-                    return;
-                }
-                return;
+                i++;
+            }
         }
-    }
-
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        p pVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = pVar.w;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        pVar.r.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.n.getContentView().setVisibility(4);
-                        return;
-                    }
-                }
-                return;
-            default:
-                AnimatorSet animatorSet2 = pVar.w;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    if (!z) {
-                        pVar.s.setVisibility(4);
-                        return;
-                    } else {
-                        pVar.V.setVisibility(4);
-                        return;
-                    }
-                }
-                return;
+        String concat = String.format("/%s[%d]", pz0Var.getType(), Integer.valueOf(i)).concat(str);
+        if (parent instanceof pz0) {
+            return a((pz0) parent, concat);
         }
+        return concat;
     }
 }

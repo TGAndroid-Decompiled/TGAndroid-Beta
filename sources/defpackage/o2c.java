@@ -1,31 +1,17 @@
 package defpackage;
-public enum o2c extends q2c {
+public enum o2c extends f4c {
     public o2c() {
-        super("TagOpen", 7);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char i = kl1Var.i();
-        if (i != '!') {
-            if (i != '/') {
-                if (i != '?') {
-                    if (kl1Var.o()) {
-                        a0cVar.d(true);
-                        a0cVar.c = q2c.r;
-                        return;
-                    }
-                    a0cVar.m(this);
-                    a0cVar.f('<');
-                    a0cVar.c = q2c.a;
-                    return;
-                }
-                a0cVar.a(q2c.g0);
-                return;
-            }
-            a0cVar.a(q2c.n);
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (jl1Var.m('/')) {
+            p1cVar.f('/');
+            p1cVar.e();
+            p1cVar.a(f4c.W);
             return;
         }
-        a0cVar.a(q2c.h0);
+        p1cVar.c = f4c.S;
     }
 }

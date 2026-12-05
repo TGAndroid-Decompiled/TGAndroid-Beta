@@ -1,48 +1,23 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-public final class v83 extends b2 {
-    public final byte f;
+import java.io.Serializable;
+import java.util.Iterator;
+public final class v83 extends xy2 {
+    public Serializable a;
+    public Iterator b;
+    public Object c;
+    public final yrf d;
+    public int e;
 
-    public v83(String str, byte b) {
-        super(str);
-        this.f = b;
+    public v83(yrf yrfVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.d = yrfVar;
     }
 
     @Override
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(d());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                wwe.f(0, allocate);
-                wwe.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                c(writableByteChannel);
-                return;
-            default:
-                super.getBox(writableByteChannel);
-                return;
-        }
-    }
-
-    @Override
-    public final long getSize() {
-        int i;
-        switch (this.f) {
-            case 1:
-                long b = b();
-                long j = 8 + b;
-                if (b + 16 >= 4294967296L) {
-                    i = 16;
-                } else {
-                    i = 8;
-                }
-                return j + i;
-            default:
-                return super.getSize();
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= Integer.MIN_VALUE;
+        return this.d.Q(null, null, this);
     }
 }

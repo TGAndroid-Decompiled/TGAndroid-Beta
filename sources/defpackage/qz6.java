@@ -1,63 +1,17 @@
 package defpackage;
+public final class qz6 {
+    public final Object a;
+    public final byte b;
 
-import android.view.View;
-import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-public final class qz6 extends lz6 {
-    public final ImageView A;
-    public final ProgressBar B;
-    public final TextView C;
-    public final RelativeLayout D;
-    public final CheckBox E;
-    public final float F;
-    public final int G;
-    public final g6 H;
-    public final rz6 I;
-    public final View z;
-
-    public qz6(defpackage.rz6 r4, android.view.View r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qz6.<init>(rz6, android.view.View):void");
-    }
-
-    public final boolean v(g07 g07Var) {
-        int i;
-        if (!g07Var.g()) {
-            oz3 b = this.I.x.r.b(g07Var);
-            if (b != null) {
-                vz6 vz6Var = (vz6) b.b;
-                if (vz6Var != null) {
-                    i = vz6Var.b;
-                } else {
-                    i = 1;
-                }
-                if (i != 3) {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void w(boolean z, boolean z2) {
-        CheckBox checkBox = this.E;
-        int i = 0;
-        checkBox.setEnabled(false);
-        this.z.setEnabled(false);
-        checkBox.setChecked(z);
-        if (z) {
-            this.A.setVisibility(4);
-            this.B.setVisibility(0);
-        }
-        if (z2) {
-            if (z) {
-                i = this.G;
-            }
-            this.I.D(i, this.D);
+    public qz6(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof r07) {
+            this.b = (byte) 2;
+        } else {
+            ab8.i();
+            throw null;
         }
     }
 }

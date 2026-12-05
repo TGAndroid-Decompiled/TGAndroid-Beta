@@ -1,43 +1,62 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
-public final class pg2 implements ResultCallback {
-    public final zub a;
-    public final gm1 b;
+import android.os.SystemClock;
+public final class pg2 implements sq6 {
+    public long a;
+    public long b;
+    public boolean c;
+    public Object d;
+    public Object e;
 
-    public pg2(zub zubVar, gm1 gm1Var) {
-        this.a = zubVar;
-        this.b = gm1Var;
+    public final void a(long j) {
+        this.a = j;
+        if (this.c) {
+            ((eob) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+        }
+    }
+
+    public final void b() {
+        if (!this.c) {
+            ((eob) this.d).getClass();
+            this.b = SystemClock.elapsedRealtime();
+            this.c = true;
+        }
     }
 
     @Override
-    public final void onComplete(Object obj) {
-        gm1 gm1Var;
-        i14 i14Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            gm1Var = this.b;
-            if (hasNext) {
-                i14Var = (i14) it.next();
+    public final void c(bm8 bm8Var) {
+        if (this.c) {
+            a(j());
+        }
+        this.e = bm8Var;
+    }
+
+    @Override
+    public final bm8 i() {
+        return (bm8) this.e;
+    }
+
+    @Override
+    public final long j() {
+        long j;
+        long j2 = this.a;
+        if (this.c) {
+            ((eob) this.d).getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime() - this.b;
+            bm8 bm8Var = (bm8) this.e;
+            if (bm8Var.a == 1.0f) {
+                j = wjc.T(elapsedRealtime);
             } else {
-                gm1Var.onComplete(null);
-                return;
+                j = elapsedRealtime * bm8Var.c;
             }
-        } while (!this.a.equals(i14Var.c));
-        i14Var.k();
-        gm1Var.onComplete(i14Var);
+            return j + j2;
+        }
+        return j2;
     }
 
     @Override
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override
-    public final void onError(Throwable th) {
+    public final boolean k() {
+        return false;
     }
 }

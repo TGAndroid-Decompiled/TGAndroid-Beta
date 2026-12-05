@@ -1,33 +1,48 @@
 package defpackage;
-public final class m99 implements Runnable {
-    public final byte a;
-    public final q99 b;
 
-    public m99(q99 q99Var, byte b) {
-        this.a = b;
-        this.b = q99Var;
+import android.media.Rating;
+public abstract class m99 {
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
     }
 
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().u()) {
-                    this.b.a.getImageReceiver().y().start();
-                }
-                this.b.F = false;
-                return;
-            default:
-                q99 q99Var = this.b;
-                s99 s99Var = q99Var.Q;
-                try {
-                    q99Var.performHapticFeedback(0);
-                } catch (Exception unused) {
-                }
-                s99Var.n0 = s99Var.U.indexOf(q99Var.e);
-                s99Var.m0 = q99Var.e;
-                s99Var.invalidate();
-                return;
-        }
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
+    }
+
+    public static float c(Rating rating) {
+        return rating.getStarRating();
+    }
+
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
+    }
+
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
     }
 }

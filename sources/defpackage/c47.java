@@ -1,29 +1,10 @@
 package defpackage;
+public interface c47 {
+    c47 a();
 
-import android.util.Pair;
-public final class c47 implements Runnable {
-    public final byte a;
-    public final d47 b;
-    public final Pair c;
+    c47 b();
 
-    public c47(d47 d47Var, Pair pair, byte b) {
-        this.a = b;
-        this.b = d47Var;
-        this.c = pair;
-    }
+    c47 c(arf arfVar);
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Pair pair = this.c;
-        d47 d47Var = this.b;
-        switch (b) {
-            case 0:
-                d47Var.b.i.I(((Integer) pair.first).intValue(), (t37) pair.second);
-                return;
-            default:
-                d47Var.b.i.y(((Integer) pair.first).intValue(), (t37) pair.second);
-                return;
-        }
-    }
+    qh0 d(nx6 nx6Var);
 }

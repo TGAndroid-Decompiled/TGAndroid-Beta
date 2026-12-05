@@ -1,96 +1,146 @@
 package defpackage;
 
-import android.content.ComponentName;
 import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-public final class w9d implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public u9d e;
-    public boolean f;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+public final class w9d extends g9 implements m67 {
+    public final Context c;
+    public final o67 d;
+    public aj2 e;
+    public WeakReference f;
+    public final x9d h;
 
-    public w9d(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new iv7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
-    }
-
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            u9d u9dVar = this.e;
-            if (u9dVar != null && u9dVar.isBinderAlive()) {
-                if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-                }
-                this.e.a((v9d) this.d.poll());
-            } else {
-                c();
-                return;
-            }
-        }
-    }
-
-    public final synchronized Task b(Intent intent) {
-        v9d v9dVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        v9dVar = new v9d(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        v9dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new dzb(scheduledThreadPoolExecutor.schedule(new y6d(v9dVar, (byte) 3), 20L, TimeUnit.SECONDS), (byte) 26));
-        this.d.add(v9dVar);
-        a();
-        return v9dVar.b.getTask();
-    }
-
-    public final void c() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.w9d.c():void");
+    public w9d(x9d x9dVar, Context context, aj2 aj2Var) {
+        this.h = x9dVar;
+        this.c = context;
+        this.e = aj2Var;
+        o67 o67Var = new o67(context);
+        o67Var.l = true;
+        this.d = o67Var;
+        o67Var.e = this;
     }
 
     @Override
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+    public final boolean B(o67 o67Var, MenuItem menuItem) {
+        aj2 aj2Var = this.e;
+        if (aj2Var != null) {
+            return ((ofa) aj2Var.b).B(this, menuItem);
         }
-        this.f = false;
-        if (!(iBinder instanceof u9d)) {
-            Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-            ArrayDeque arrayDeque = this.d;
-            while (!arrayDeque.isEmpty()) {
-                ((v9d) arrayDeque.poll()).b.trySetResult(null);
+        return false;
+    }
+
+    @Override
+    public final void R1(o67 o67Var) {
+        if (this.e != null) {
+            h();
+            c9 c9Var = this.h.f.d;
+            if (c9Var != null) {
+                c9Var.l();
             }
+        }
+    }
+
+    @Override
+    public final void b() {
+        x9d x9dVar = this.h;
+        if (x9dVar.i != this) {
             return;
         }
-        this.e = (u9d) iBinder;
-        a();
+        if (x9dVar.p) {
+            x9dVar.j = this;
+            x9dVar.k = this.e;
+        } else {
+            this.e.F(this);
+        }
+        this.e = null;
+        x9dVar.a(false);
+        ActionBarContextView actionBarContextView = x9dVar.f;
+        if (actionBarContextView.w == null) {
+            actionBarContextView.e();
+        }
+        x9dVar.c.setHideOnContentScrollEnabled(x9dVar.t);
+        x9dVar.i = null;
     }
 
     @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
         }
-        a();
+        return null;
+    }
+
+    @Override
+    public final o67 d() {
+        return this.d;
+    }
+
+    @Override
+    public final cnb e() {
+        return new cnb(this.c);
+    }
+
+    @Override
+    public final CharSequence f() {
+        return this.h.f.getSubtitle();
+    }
+
+    @Override
+    public final CharSequence g() {
+        return this.h.f.getTitle();
+    }
+
+    @Override
+    public final void h() {
+        if (this.h.i != this) {
+            return;
+        }
+        o67 o67Var = this.d;
+        o67Var.w();
+        try {
+            this.e.K(this, o67Var);
+        } finally {
+            o67Var.v();
+        }
+    }
+
+    @Override
+    public final boolean i() {
+        return this.h.f.J;
+    }
+
+    @Override
+    public final void l(View view) {
+        this.h.f.setCustomView(view);
+        this.f = new WeakReference(view);
+    }
+
+    @Override
+    public final void m(int i) {
+        n(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void n(CharSequence charSequence) {
+        this.h.f.setSubtitle(charSequence);
+    }
+
+    @Override
+    public final void o(int i) {
+        p(this.h.a.getResources().getString(i));
+    }
+
+    @Override
+    public final void p(CharSequence charSequence) {
+        this.h.f.setTitle(charSequence);
+    }
+
+    @Override
+    public final void q(boolean z) {
+        this.a = z;
+        this.h.f.setTitleOptional(z);
     }
 }

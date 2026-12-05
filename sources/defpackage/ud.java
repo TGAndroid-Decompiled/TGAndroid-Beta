@@ -19,12 +19,12 @@ public final class ud implements Animation.AnimationListener {
                 ((wd) obj).o1.setAlpha(0.0f);
                 return;
             case 1:
-                ((dp4) obj).f.post(new vl4(this, (byte) 5));
+                ((lp4) obj).f.post(new qk4(this, (byte) 6));
                 return;
             default:
-                tz6 tz6Var = ((rz6) obj).x;
-                tz6Var.P = false;
-                tz6Var.o();
+                e07 e07Var = ((c07) obj).x;
+                e07Var.P = false;
+                e07Var.o();
                 return;
         }
     }
@@ -42,13 +42,13 @@ public final class ud implements Animation.AnimationListener {
             case 0:
                 return;
             case 1:
-                dp4 dp4Var = (dp4) obj;
-                dp4Var.i.setEnabled(false);
-                dp4Var.g.setVisibility(0);
-                dp4Var.h.setVisibility(0);
+                lp4 lp4Var = (lp4) obj;
+                lp4Var.i.setEnabled(false);
+                lp4Var.g.setVisibility(0);
+                lp4Var.h.setVisibility(0);
                 return;
             default:
-                ((rz6) obj).x.P = true;
+                ((c07) obj).x.P = true;
                 return;
         }
     }

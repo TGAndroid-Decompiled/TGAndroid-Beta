@@ -1,57 +1,8 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class ly7 implements TextWatcher {
-    public final my7 a;
-
-    public ly7(my7 my7Var) {
-        this.a = my7Var;
-    }
-
-    @Override
-    public final void afterTextChanged(Editable editable) {
-        String obj;
-        boolean z;
-        wj i;
-        long j;
-        if (editable == null) {
-            obj = "";
-        } else {
-            obj = editable.toString();
-        }
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
-        }
-        if (!obj.isEmpty() && !".".equals(obj)) {
-            z = false;
-        } else {
-            z = true;
-        }
-        if (z) {
-            i = null;
-        } else {
-            i = wj.i(obj, xj.b);
-        }
-        if (!z && i == null) {
-            editable.delete(obj.length() - 1, obj.length());
-            return;
-        }
-        if (z) {
-            j = 0;
-        } else {
-            j = i.b;
-        }
-        this.a.z0(j);
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ly7 {
+    f76 value();
 }

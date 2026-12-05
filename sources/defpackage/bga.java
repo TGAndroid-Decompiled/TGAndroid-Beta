@@ -1,159 +1,75 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
-public final class bga implements RequestDelegate {
-    public final byte a;
-    public final SessionsActivity b;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class bga {
+    public static final yf9 d;
+    public static final yf9 e;
+    public static final yf9 f;
+    public static final yf9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public bga(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    static {
+        ps5 ps5Var = rs5.b;
+        yf9 yf9Var = yf9.e;
+        d = yf9Var;
+        e = rs5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        e3f.a(7, objArr);
+        f = rs5.o(7, objArr);
+        g = yf9Var;
+        String str = wjc.a;
+        h = "0";
+        i = "1";
+        j = "2";
     }
 
-    @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new d1a(sessionsActivity, (byte) 22));
-                return;
-            case 1:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b2) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                        zt2.v(null, 2131754270, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    } else {
-                                        zt2.v(null, 2131743517, c41.b0(sessionsActivity2), 2131624012, 36);
-                                    }
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    zt2.v(null, 2131754275, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    zt2.v(null, 2131754275, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                for (int i = 0; i < 4; i++) {
-                    ygc h = ygc.h(i);
-                    if (h.o()) {
-                        h.d = false;
-                        h.u(false);
-                        ah7.s1(i).l4(mka.e, mka.f);
-                        ConnectionsManager.getInstance(i).setUserId(h.e());
-                    }
-                }
-                return;
-            case 2:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b2) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                        zt2.v(null, 2131754270, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    } else {
-                                        zt2.v(null, 2131743517, c41.b0(sessionsActivity2), 2131624012, 36);
-                                    }
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    zt2.v(null, 2131754275, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    zt2.v(null, 2131754275, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                for (int i2 = 0; i2 < 4; i2++) {
-                    ygc h2 = ygc.h(i2);
-                    if (h2.o()) {
-                        h2.d = false;
-                        h2.u(false);
-                        ah7.s1(i2).l4(mka.e, mka.f);
-                        ConnectionsManager.getInstance(i2).setUserId(h2.e());
-                    }
-                }
-                return;
-            default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        SessionsActivity sessionsActivity2 = sessionsActivity;
-                        switch (b2) {
-                            case 0:
-                                if (sessionsActivity2.getParentActivity() != null) {
-                                    if (tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                        zt2.v(null, 2131754270, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    } else {
-                                        zt2.v(null, 2131743517, c41.b0(sessionsActivity2), 2131624012, 36);
-                                    }
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                            case 1:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    zt2.v(null, 2131754275, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (sessionsActivity2.getParentActivity() != null && tL_error2 == null && (tLObject2 instanceof TLRPC.TL_boolTrue)) {
-                                    zt2.v(null, 2131754275, c41.b0(sessionsActivity2), 2131623990, 36);
-                                    sessionsActivity2.p0(false);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+    public bga(int i2) {
+        boolean z;
+        if (i2 != 0) {
+            z = true;
+        } else {
+            z = false;
         }
+        q4f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", z);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof bga) {
+            bga bgaVar = (bga) obj;
+            if (this.a == bgaVar.a && TextUtils.equals(this.b, bgaVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, Integer.valueOf(this.a));
+    }
+
+    public bga(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

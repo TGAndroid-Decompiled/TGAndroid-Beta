@@ -1,76 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class wy9 {
-    public long a;
-    public boolean b;
-    public int c;
-    public u87 d;
-    public int e;
-    public long f;
-    public long g;
-    public long h;
-    public boolean i;
-    public int j;
-    public int k;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+import com.google.android.gms.common.data.DataHolder;
+public final class wy9 extends c4 {
+    public static final Parcelable.Creator<wy9> CREATOR = new oue((byte) 8);
+    public String a;
+    public DataHolder b;
+    public ParcelFileDescriptor c;
+    public long d;
+    public byte[] e;
 
-    public static wy9 a(int i, TLRPC.Message message) {
-        ?? obj = new Object();
-        obj.a = u87.R1(ygc.h(i).e(), message);
-        obj.b = false;
-        obj.c = message.id;
-        obj.d = new u87(i, message, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        return obj;
-    }
-
-    public static wy9 b(int i, TLRPC.savedDialog saveddialog, ArrayList arrayList) {
-        TLRPC.Message message;
-        ?? obj = new Object();
-        obj.a = vh3.n(saveddialog.peer);
-        obj.b = saveddialog.pinned;
-        obj.c = saveddialog.top_message;
-        obj.f = saveddialog.unread_count;
-        obj.g = saveddialog.read_inbox_max_id;
-        obj.h = saveddialog.read_outbox_max_id;
-        int i2 = 0;
-        while (true) {
-            if (i2 < arrayList.size()) {
-                message = (TLRPC.Message) arrayList.get(i2);
-                if (obj.c == message.id) {
-                    break;
-                }
-                i2++;
-            } else {
-                message = null;
-                break;
-            }
-        }
-        TLRPC.Message message2 = message;
-        if (message2 != null) {
-            obj.d = new u87(i, message2, null, null, null, null, null, false, false, 0L, false, false, true, 0);
-        }
-        return obj;
-    }
-
-    public final int c() {
-        TLRPC.Message message;
-        u87 u87Var = this.d;
-        if (u87Var != null && (message = u87Var.k) != null) {
-            if ((message.flags & 32768) != 0) {
-                return message.edit_date;
-            }
-            return message.date;
-        }
-        return this.j;
-    }
-
-    public final boolean d() {
-        TLRPC.Message message;
-        u87 u87Var = this.d;
-        if (u87Var != null && (message = u87Var.k) != null && (message.action instanceof TLRPC.TL_messageActionHistoryClear)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.k(parcel, 3, this.b, i);
+        q6f.k(parcel, 4, this.c, i);
+        long j = this.d;
+        q6f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        q6f.c(parcel, 6, this.e);
+        q6f.s(parcel, r);
+        this.c = null;
     }
 }

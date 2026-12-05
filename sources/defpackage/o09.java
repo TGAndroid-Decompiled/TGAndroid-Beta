@@ -1,27 +1,28 @@
 package defpackage;
-public final class o09 implements Runnable {
-    public final byte a;
-    public final q09 b;
-    public final int c;
+public final class o09 extends yd3 {
+    public final ana F;
 
-    public o09(q09 q09Var, int i, byte b) {
-        this.a = b;
-        this.b = q09Var;
-        this.c = i;
+    public o09(ana anaVar) {
+        this.F = anaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        q09 q09Var = this.b;
-        switch (b) {
-            case 0:
-                q09Var.b.e(i, q09Var.d.i(i));
-                return;
-            default:
-                q09Var.b.e(i, q09Var.d.i(i));
-                return;
-        }
+    public final void M() {
+        this.F.r();
+    }
+
+    @Override
+    public final void O() {
+        this.F.r();
+    }
+
+    @Override
+    public final void P(ue9 ue9Var) {
+        this.F.r();
+    }
+
+    @Override
+    public final void Q() {
+        this.F.r();
     }
 }

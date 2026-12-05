@@ -1,10 +1,7 @@
 package defpackage;
 public abstract class off {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
+    public static boolean a(byte b) {
+        if (b > -65) {
             return true;
         }
         return false;

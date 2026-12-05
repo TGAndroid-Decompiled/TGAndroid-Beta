@@ -1,22 +1,28 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public abstract class vnb {
-    public int a;
-    public ByteBuffer b;
-    public int c;
-    public int d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.Switch;
+public final class vnb extends AnimatorListenerAdapter {
+    public final byte a;
+    public final Switch b;
 
-    public vnb() {
-        if (wgf.F == null) {
-            wgf.F = new wgf((byte) 28);
-        }
+    public vnb(Switch r1, byte b) {
+        this.a = b;
+        this.b = r1;
     }
 
-    public final int a(int i) {
-        if (i < this.d) {
-            return this.b.getShort(this.c + i);
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Switch r1 = this.b;
+        switch (b) {
+            case 0:
+                r1.d = null;
+                return;
+            default:
+                r1.e = null;
+                return;
         }
-        return 0;
     }
 }

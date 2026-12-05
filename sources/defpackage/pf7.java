@@ -1,233 +1,90 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.RectF;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.telephony.TelephonyManager;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.Locale;
-import org.telegram.messenger.MusicPlayerService;
-import org.telegram.messenger.a;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.PasscodeActivity;
-import org.telegram.ui.PasskeysActivity;
-public final class pf7 implements Runnable {
-    public final byte a;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class pf7 implements RequestDelegate {
+    public final byte a = 2;
     public final Object b;
+    public final long c;
+    public final int d;
+    public final int e;
+    public final long f;
+    public final boolean g;
+    public final Object h;
 
-    public pf7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public pf7(kh7 kh7Var, long j, int i, int i2, long j2, boolean z, ho1 ho1Var) {
+        this.b = kh7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = ho1Var;
     }
 
     @Override
-    public final void run() {
-        int i;
-        String d;
-        TelephonyManager telephonyManager;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.b;
+        Object obj = this.h;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((no1) obj).run();
+                kh7 kh7Var = (kh7) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                long j = this.c;
+                if (j != 0) {
+                    kh7Var.getMessagesStorage().s1(j);
+                }
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i = tL_messages_affectedHistory.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        kh7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
+                    }
+                    kh7Var.X3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    ak7 messagesStorage = kh7Var.getMessagesStorage();
+                    messagesStorage.a.b(new bj7(messagesStorage, j2, (byte) 4));
+                    return;
+                }
                 return;
             case 1:
-                lbb lbbVar = ((eh7) obj).E;
-                if (lbbVar != null) {
-                    lbbVar.p(3, true);
+                kh7 kh7Var2 = (kh7) obj2;
+                ho1 ho1Var = (ho1) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    kh7Var2.X3(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
+                    kh7Var2.getMessagesStorage().a.b(new yf7(kh7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, ho1Var));
                     return;
                 }
-                return;
-            case 2:
-                ((kg2) obj).a(null);
-                return;
-            case 3:
-                ((pl7) obj).invalidateSelf();
-                return;
-            case 4:
-                kgb kgbVar = (kgb) obj;
-                if (kgbVar.J) {
-                    kgbVar.J = false;
-                    kgbVar.invalidate();
-                    return;
-                }
-                return;
-            case 5:
-                ((MusicPlayerService) obj).stopSelf();
-                return;
-            case 6:
-                ((wn7) obj).invalidateSelf();
-                return;
-            case 7:
-                lp7 lp7Var = (lp7) obj;
-                kc3 kc3Var = (kc3) lp7Var.a.get();
-                if (kc3Var != null) {
-                    int h = lp7Var.c.h();
-                    lc3 lc3Var = kc3Var.a;
-                    synchronized (lc3Var) {
-                        int i2 = lc3Var.n;
-                        if (i2 == 0 || lc3Var.e) {
-                            if (i2 != h || lc3Var.o == null) {
-                                lc3Var.n = h;
-                                if (h != 1 && h != 0 && h != 8) {
-                                    if (lc3Var.o == null) {
-                                        Context context = lc3Var.a;
-                                        String str = hic.a;
-                                        if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
-                                            String networkCountryIso = telephonyManager.getNetworkCountryIso();
-                                            if (!TextUtils.isEmpty(networkCountryIso)) {
-                                                d = gyd.d(networkCountryIso);
-                                                lc3Var.o = d;
-                                            }
-                                        }
-                                        d = gyd.d(Locale.getDefault().getCountry());
-                                        lc3Var.o = d;
-                                    }
-                                    lc3Var.l = lc3Var.c(h);
-                                    lc3Var.d.getClass();
-                                    long elapsedRealtime = SystemClock.elapsedRealtime();
-                                    if (lc3Var.g > 0) {
-                                        i = (int) (elapsedRealtime - lc3Var.h);
-                                    } else {
-                                        i = 0;
-                                    }
-                                    lc3Var.e(lc3Var.i, i, lc3Var.l);
-                                    lc3Var.h = elapsedRealtime;
-                                    lc3Var.i = 0L;
-                                    lc3Var.k = 0L;
-                                    lc3Var.j = 0L;
-                                    ata ataVar = lc3Var.f;
-                                    ataVar.a.clear();
-                                    ataVar.c = -1;
-                                    ataVar.d = 0;
-                                    ataVar.e = 0;
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                }
-                return;
-            case 8:
-                pl.G3(((up7) ((oz3) obj).b).F1);
-                return;
-            case 9:
-                ((ViewGroup) obj).setVisibility(8);
-                return;
-            case 10:
-                ((uq7) obj).k.setVisibility(8);
-                return;
-            case 11:
-                ((fl3) obj).jumpDrawablesToCurrentState();
-                return;
-            case 12:
-                ((cr7) obj).a(Boolean.FALSE);
-                return;
-            case 13:
-                ((oa6) obj).setLoading(null);
-                return;
-            case 14:
-                try {
-                    a.b.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", (String) null, (Bundle) obj);
-                    return;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
-            case 15:
-                ((NotificationsSettingsActivity) obj).A0();
-                return;
-            case 16:
-                es7.f(((uu7) obj).a).k(43, new Object[0]);
-                return;
-            case 17:
-                OldVideoPlayerRewinder.a((OldVideoPlayerRewinder) obj);
-                return;
-            case 18:
-                ((jy7) obj).run();
-                return;
-            case 19:
-                EditTextBoldCursor editTextBoldCursor = ((ny7) obj).j1;
-                editTextBoldCursor.requestFocus();
-                pl.G3(editTextBoldCursor);
-                return;
-            case 20:
-                ty7 ty7Var = (ty7) obj;
-                ty7Var.a.g3.O(true);
-                ty7Var.a0(true);
-                return;
-            case 21:
-                ((wz7) obj).c();
-                return;
-            case 22:
-                yt8 yt8Var = ((l28) obj).b.a;
-                if (yt8Var != null) {
-                    yt8Var.Z();
-                    return;
-                }
-                return;
-            case 23:
-                m28 m28Var = ((l28) obj).b;
-                if (m28Var.d == null) {
-                    m28Var.L = null;
-                    return;
-                }
-                int currentColor = m28Var.f.getCurrentColor();
-                m28Var.l(m28Var.b, false, false);
-                ey d2 = m28Var.d(m28Var.b, currentColor, new RectF(m28Var.h));
-                m28Var.b();
-                hia hiaVar = m28Var.d;
-                RectF rectF = new RectF();
-                m28Var.h = rectF;
-                hiaVar.a(rectF);
-                m28Var.p(m28Var.e(hiaVar, currentColor, new RectF(m28Var.h)), false);
-                m28Var.p(d2, false);
-                m28Var.e(hiaVar, currentColor, null);
-                m28Var.d = null;
-                m28Var.J = 0.0f;
-                m28Var.L = null;
-                return;
-            case 24:
-                ((PasscodeActivity) ((ej6) obj).n).v0();
-                return;
-            case 25:
-                try {
-                    ((x38) obj).d.N.performHapticFeedback(3, 2);
-                    return;
-                } catch (Exception unused) {
-                    return;
-                }
-            case 26:
-                ((PasskeysActivity) obj).a0();
-                return;
-            case 27:
-                ((l58) obj).a.finishFragment();
-                return;
-            case 28:
-                rj.u0(((q58) obj).e.getParentActivity(), qf6.M0(2131743458, null), true);
+                pl.e3(new ob7(ho1Var, (byte) 1));
                 return;
             default:
-                double currentTimeMillis = System.currentTimeMillis();
-                x58 x58Var = (x58) ((zy3) obj).b;
-                double d3 = currentTimeMillis - x58Var.H;
-                x58Var.H = currentTimeMillis;
-                int i3 = (int) (x58Var.F - d3);
-                x58Var.F = i3;
-                if (i3 <= 1000) {
-                    x58Var.r.setVisibility(0);
-                    x58Var.n.setVisibility(8);
-                    x58Var.q();
-                    return;
-                }
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
                 return;
         }
+    }
+
+    public pf7(kh7 kh7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
+        this.b = kh7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = inputPeer;
+    }
+
+    public pf7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

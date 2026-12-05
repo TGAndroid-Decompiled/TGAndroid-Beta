@@ -1,48 +1,77 @@
 package defpackage;
-public final class epd extends lld {
-    public static final epd r = new epd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
 
-    public epd(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+import java.util.Iterator;
+import java.util.Map;
+public final class epd implements Iterator {
+    public final byte a;
+    public Iterator b;
+
+    public epd(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                return;
+            default:
+                it.getClass();
+                this.b = it;
+                return;
+        }
     }
 
     @Override
-    public final Object get(int i) {
-        zdf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            case 2:
+                return this.b.hasNext();
+            case 3:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
+        }
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final Object next() {
+        switch (this.a) {
+            case 0:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 1:
+                return ((Map.Entry) this.b.next()).getValue();
+            case 2:
+                return (String) this.b.next();
+            case 3:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
+        }
     }
 
     @Override
-    public final int i() {
-        return this.n;
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 
-    @Override
-    public final int j() {
-        return 0;
-    }
-
-    @Override
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override
-    public final int size() {
-        return this.n;
+    public epd(auf aufVar) {
+        this.a = (byte) 4;
+        this.b = aufVar.a.iterator();
     }
 }

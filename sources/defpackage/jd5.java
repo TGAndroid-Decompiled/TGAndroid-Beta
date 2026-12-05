@@ -1,67 +1,92 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.view.View;
-public final class jd5 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final View f;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.widget.ImageView;
+public final class jd5 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public ImageView g;
 
-    public jd5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public jd5() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = 1.0f;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pl.M(1.5f));
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                kd5 kd5Var = (kd5) view;
-                kd5Var.M = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                kd5Var.N = mo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                kd5Var.G.setColorFilter(new PorterDuffColorFilter(kd5Var.M, PorterDuff.Mode.MULTIPLY));
-                kd5Var.F.setColor(kd5Var.M);
-                kd5Var.r.setColor(kd5Var.N);
-                kd5Var.K.d(mo2.o(kd5Var.N, 38));
-                kd5Var.invalidate();
-                return;
-            case 1:
-                ge5 ge5Var = (ge5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ge5Var.B0 = mo2.f(floatValue, i4, i3);
-                int f = mo2.f(floatValue, i2, i);
-                ge5Var.D0 = f;
-                ge5Var.T.setColor(f);
-                if (ge5Var.S > 0.0f) {
-                    ge5Var.invalidate();
-                    return;
-                }
-                return;
-            default:
-                t5b t5bVar = (t5b) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                t5bVar.r = mo2.f(floatValue2, i4, i3);
-                t5bVar.s = mo2.f(floatValue2, i2, i);
-                t5bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{t5bVar.r, t5bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                t5bVar.invalidate();
-                return;
+    public final void draw(Canvas canvas) {
+        int i;
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        canvas.drawCircle(centerX, centerY, pl.M(10.0f), this.a);
+        if (this.f) {
+            i = -1147527;
+        } else {
+            i = -1;
         }
+        Paint paint = this.b;
+        paint.setColor(i);
+        paint.setAlpha((int) (this.d * 255.0f));
+        canvas.drawCircle(centerX, centerY, pl.M(5.0f), paint);
+        if (this.f) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = elapsedRealtime - this.c;
+            if (j > 17) {
+                j = 17;
+            }
+            this.c = elapsedRealtime;
+            boolean z = this.e;
+            if (!z) {
+                float f = (((float) j) / 2000.0f) + this.d;
+                this.d = f;
+                if (f >= 1.0f) {
+                    this.d = 1.0f;
+                    this.e = true;
+                }
+            } else if (z) {
+                float f2 = this.d - (((float) j) / 2000.0f);
+                this.d = f2;
+                if (f2 < 0.5f) {
+                    this.d = 0.5f;
+                    this.e = false;
+                }
+            }
+            this.g.invalidate();
+        }
+    }
+
+    @Override
+    public final int getIntrinsicHeight() {
+        return pl.M(24.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pl.M(24.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -2,54 +2,46 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
-public final class r1a extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final a2a d;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+public final class r1a extends om {
+    public final um d;
+    public final int e;
+    public final ScrollSlidingTextTabStrip f;
 
-    public r1a(a2a a2aVar, Context context) {
+    public r1a(ScrollSlidingTextTabStrip scrollSlidingTextTabStrip, Context context, int i) {
         super(context);
-        this.d = a2aVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
+        this.f = scrollSlidingTextTabStrip;
+        this.e = i;
+        this.d = new um(360L, this, j63.h);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = wtb.p1(0.15f, wtb.v0(wtb.o6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(p1);
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        Path path = this.a;
-        Paint paint2 = ha9.S;
-        ha9.h(rectF, pl.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            a2a a2aVar = this.d;
-            if (i5 < a2aVar.getChildCount()) {
-                width = Math.min(width, a2aVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, a2aVar.getChildAt(i5).getRight());
-                i5++;
-            } else {
-                setPivotX((width + i6) / 2.0f);
-                return;
-            }
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.d.d(this.f.o0);
+        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+        if (i > 0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (pl.T1(1.0f, 0.5f, d) * 255.0f));
+        } else {
+            canvas2 = canvas;
         }
+        super.onDraw(canvas2);
+        if (i > 0) {
+            canvas2.restore();
+        }
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.f.r == this.e) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
     }
 }

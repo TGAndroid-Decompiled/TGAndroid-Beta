@@ -1,17 +1,12 @@
 package defpackage;
-public final class xp5 extends o35 {
-    @Override
-    public final bb4[] f() {
-        return aqd.c;
-    }
+public final class xp5 {
+    public final short a;
+    public final boolean b;
+    public final int c;
 
-    @Override
-    public final boolean p() {
-        return true;
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public xp5(int i, int i2, boolean z) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
     }
 }

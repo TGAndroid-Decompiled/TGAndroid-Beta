@@ -1,17 +1,13 @@
 package defpackage;
-public final class d3f implements xv7 {
-    public static final d3f a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, new krd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import java.io.DataInputStream;
+public abstract class d3f {
+    public static float[] a(DataInputStream dataInputStream) {
+        int readInt = dataInputStream.readInt();
+        float[] fArr = new float[readInt];
+        for (int i = 0; i < readInt; i++) {
+            fArr[i] = dataInputStream.readFloat();
         }
-        throw new ClassCastException();
+        return fArr;
     }
 }

@@ -6,7 +6,7 @@ public final class s90 {
     public List b;
     public List c;
     public Boolean d;
-    public o13 e;
+    public n13 e;
     public List f;
     public int g;
     public byte h;
@@ -23,7 +23,7 @@ public final class s90 {
         if ((this.h & 1) == 0) {
             sb.append(" uiOrientation");
         }
-        knb.g(zt2.n("Missing required properties:", sb));
+        xob.c(zt2.n("Missing required properties:", sb));
         return null;
     }
 }

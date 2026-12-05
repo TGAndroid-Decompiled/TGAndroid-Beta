@@ -1,34 +1,15 @@
 package defpackage;
-
-import java.util.List;
-public final class iba implements Runnable {
+public final class iba implements yjc {
     public final byte a;
-    public final dda b;
-    public final String c;
-    public final List d;
+    public final tba b;
 
-    public iba(dda ddaVar, String str, List list, byte b) {
+    public iba(tba tbaVar, byte b) {
         this.a = b;
-        this.b = ddaVar;
-        this.c = str;
-        this.d = list;
+        this.b = tbaVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        dda ddaVar = this.b;
-        switch (b) {
-            case 0:
-                ddaVar.r.remove(str);
-                list.remove(str);
-                return;
-            default:
-                ddaVar.r.remove(str);
-                list.remove(str);
-                return;
-        }
+    public final void a(java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.iba.a(java.lang.Object, java.lang.Object):void");
     }
 }

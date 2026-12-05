@@ -1,34 +1,40 @@
 package defpackage;
+public final class eg9 extends bt5 {
+    public static final eg9 n;
+    public final transient dx7 e;
+    public final transient int f;
+    public transient at5 h;
 
-import android.app.Activity;
-import android.widget.ImageView;
-public final class eg9 extends m31 {
-    public final fg9 c;
+    static {
+        ?? obj = new Object();
+        obj.d(3);
+        n = new eg9(obj);
+    }
 
-    public eg9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        fg9 fg9Var = new fg9();
-        this.c = fg9Var;
-        imageView.setImageDrawable(fg9Var);
+    public eg9(dx7 dx7Var) {
+        this.e = dx7Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = dx7Var.c;
+            if (i < i2) {
+                q4f.j(i, i2);
+                j += dx7Var.b[i];
+                i++;
+            } else {
+                this.f = kye.d(j);
+                return;
+            }
+        }
     }
 
     @Override
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        fg9 fg9Var = this.c;
-        fg9Var.getClass();
-        fg9Var.g = System.currentTimeMillis();
-        fg9Var.invalidateSelf();
+    public final boolean m() {
+        throw null;
     }
 
     @Override
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        fg9 fg9Var = this.c;
-        fg9Var.g = -1L;
-        fg9Var.invalidateSelf();
+    public final int size() {
+        return this.f;
     }
 }

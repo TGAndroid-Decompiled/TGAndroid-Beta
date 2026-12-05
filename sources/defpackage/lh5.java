@@ -1,7 +1,8 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class lh5 implements b1a {
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class lh5 implements TextWatcher {
     public final mh5 a;
 
     public lh5(mh5 mh5Var) {
@@ -9,41 +10,33 @@ public final class lh5 implements b1a {
     }
 
     @Override
-    public final boolean C1(int i) {
-        return true;
-    }
-
-    @Override
-    public final bm6 D0() {
-        return this.a.x.U1;
-    }
-
-    @Override
-    public final bm6 a1() {
-        return null;
-    }
-
-    @Override
-    public final void o(int i) {
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
         mh5 mh5Var = this.a;
-        nh5 nh5Var = mh5Var.x;
-        if (i >= 0 && i == mh5Var.n && !mh5Var.h) {
-            boolean z = true;
-            int i2 = mh5Var.f - 1;
-            if (nh5Var.p1.getVisibility() != 0) {
-                z = false;
-            }
-            mh5Var.f();
-            if (mh5Var.f > i2) {
-                nh5Var.E0(i2);
-            }
-            if (!mh5Var.d.e() && nh5Var.j1.W0()) {
-                nh5Var.p1.e(false, z);
-            }
+        qh5 qh5Var = mh5Var.h;
+        if (mh5Var.c != 0) {
+            qh5Var.getConnectionsManager().cancelRequest(mh5Var.c, true);
+            mh5Var.c = 0;
         }
+        vh4 vh4Var = mh5Var.d;
+        if (vh4Var != null) {
+            pl.r(vh4Var);
+        }
+        mh5Var.e = null;
+        if (trim.isEmpty()) {
+            qh5Var.i0(null);
+            return;
+        }
+        vh4 vh4Var2 = new vh4(this, trim, (byte) 29);
+        mh5Var.d = vh4Var2;
+        pl.f3(vh4Var2, 300L);
     }
 
     @Override
-    public final void X1(ArrayList arrayList) {
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

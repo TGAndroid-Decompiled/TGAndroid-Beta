@@ -1,29 +1,35 @@
 package defpackage;
 
-import org.webrtc.AudioTrack;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-public final class l47 implements NativeLifecycleLock.NativePointerCallable {
+import android.util.Pair;
+public final class l47 implements Runnable {
     public final byte a;
-    public final MediaStream b;
-    public final AudioTrack c;
+    public final n47 b;
+    public final Pair c;
+    public final ue6 d;
+    public final rx6 e;
 
-    public l47(MediaStream mediaStream, AudioTrack audioTrack, byte b) {
+    public l47(n47 n47Var, Pair pair, ue6 ue6Var, rx6 rx6Var, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = audioTrack;
+        this.b = n47Var;
+        this.c = pair;
+        this.d = ue6Var;
+        this.e = rx6Var;
     }
 
     @Override
-    public final Object call(long j) {
+    public final void run() {
         byte b = this.a;
-        AudioTrack audioTrack = this.c;
-        MediaStream mediaStream = this.b;
+        rx6 rx6Var = this.e;
+        ue6 ue6Var = this.d;
+        Pair pair = this.c;
+        n47 n47Var = this.b;
         switch (b) {
             case 0:
-                return MediaStream.d(mediaStream, audioTrack, j);
+                n47Var.b.i.s(((Integer) pair.first).intValue(), (d47) pair.second, ue6Var, rx6Var);
+                return;
             default:
-                return MediaStream.g(mediaStream, audioTrack, j);
+                n47Var.b.i.u(((Integer) pair.first).intValue(), (d47) pair.second, ue6Var, rx6Var);
+                return;
         }
     }
 }

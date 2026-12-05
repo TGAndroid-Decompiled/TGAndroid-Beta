@@ -9,33 +9,33 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Shader;
 public final class ts2 extends qs2 {
-    public final dia d;
-    public final dia e;
+    public final kja d;
+    public final kja e;
 
     public ts2() {
         super((byte) 0);
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new dia(tileMode);
-        this.e = new dia(tileMode);
+        this.d = new kja(tileMode);
+        this.e = new kja(tileMode);
     }
 
     @Override
-    public final void F(Canvas canvas, t1d t1dVar) {
+    public final void D(Canvas canvas, j3d j3dVar) {
         Paint paint = (Paint) this.a;
-        boolean f = f(t1dVar.k, t1dVar);
-        Bitmap bitmap = t1dVar.h;
-        dia diaVar = this.d;
-        boolean c = f | diaVar.c(bitmap);
-        Bitmap d = t1dVar.d();
-        dia diaVar2 = this.e;
-        boolean c2 = c | diaVar2.c(d);
-        BitmapShader bitmapShader = diaVar.d;
-        Matrix matrix = t1dVar.c;
+        boolean f = f(j3dVar.k, j3dVar);
+        Bitmap bitmap = j3dVar.h;
+        kja kjaVar = this.d;
+        boolean c = f | kjaVar.c(bitmap);
+        Bitmap d = j3dVar.d();
+        kja kjaVar2 = this.e;
+        boolean c2 = c | kjaVar2.c(d);
+        BitmapShader bitmapShader = kjaVar.d;
+        Matrix matrix = j3dVar.c;
         bitmapShader.setLocalMatrix(matrix);
-        diaVar2.d.setLocalMatrix(matrix);
+        kjaVar2.d.setLocalMatrix(matrix);
         if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(diaVar.d, new ComposeShader(diaVar2.d, ((dia) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+            paint.setShader(new ComposeShader(kjaVar.d, new ComposeShader(kjaVar2.d, ((kja) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
-        c(canvas, t1dVar);
+        c(canvas, j3dVar);
     }
 }

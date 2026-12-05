@@ -1,29 +1,39 @@
 package defpackage;
-public final class v1b implements Runnable {
-    public final byte a;
-    public final hg2 b;
 
-    public v1b(hg2 hg2Var, byte b) {
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.View;
+public final class v1b implements View.OnClickListener {
+    public final byte a;
+    public final z1b b;
+
+    public v1b(z1b z1bVar, byte b) {
         this.a = b;
-        this.b = hg2Var;
+        this.b = z1bVar;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
+        View.OnClickListener onClickListener;
         byte b = this.a;
-        hg2 hg2Var = this.b;
+        z1b z1bVar = this.b;
         switch (b) {
             case 0:
-                hg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 1:
-                hg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 2:
-                hg2Var.a(Boolean.FALSE, null);
+                CharSequence text = z1bVar.w.getText();
+                if (text instanceof Spanned) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > 0) {
+                        clickableSpanArr[0].onClick(view);
+                        return;
+                    }
+                    return;
+                }
                 return;
             default:
-                pl.e3(new v1b(hg2Var, (byte) 2));
+                if (z1bVar.P.getVisibility() == 0 && (onClickListener = z1bVar.a0) != null) {
+                    onClickListener.onClick(view);
+                    return;
+                }
                 return;
         }
     }

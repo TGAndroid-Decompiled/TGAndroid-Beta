@@ -1,47 +1,48 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class gkd implements q54 {
-    public final byte a;
-    public final HashMap b;
-    public final HashMap c;
+import java.util.Map;
+import java.util.Set;
+public abstract class gkd implements rrd {
+    public transient cid a;
+    public transient e3 b;
 
-    public gkd(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            case 2:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
-            default:
-                this.b = new HashMap();
-                this.c = new HashMap();
-                return;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var == null) {
+            jkd jkdVar = (jkd) this;
+            e3 e3Var2 = new e3(jkdVar, jkdVar.c, (byte) 2);
+            this.b = e3Var2;
+            return e3Var2;
         }
+        return e3Var;
     }
 
-    @Override
-    public final q54 a(Class cls, xv7 xv7Var) {
-        byte b = this.a;
-        HashMap hashMap = this.c;
-        HashMap hashMap2 = this.b;
-        switch (b) {
-            case 0:
-                hashMap2.put(cls, xv7Var);
-                hashMap.remove(cls);
-                return this;
-            case 1:
-                hashMap2.put(cls, xv7Var);
-                hashMap.remove(cls);
-                return this;
-            default:
-                hashMap2.put(cls, xv7Var);
-                hashMap.remove(cls);
-                return this;
+    public final Set b() {
+        cid cidVar = this.a;
+        if (cidVar == null) {
+            jkd jkdVar = (jkd) this;
+            cid cidVar2 = new cid(jkdVar, jkdVar.c);
+            this.a = cidVar2;
+            return cidVar2;
         }
+        return cidVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof rrd)) {
+            return false;
+        }
+        return a().equals(((gkd) ((rrd) obj)).a());
+    }
+
+    public final int hashCode() {
+        return ((cr2) ((e3) a()).d).hashCode();
+    }
+
+    public final String toString() {
+        return ((cr2) ((e3) a()).d).toString();
     }
 }

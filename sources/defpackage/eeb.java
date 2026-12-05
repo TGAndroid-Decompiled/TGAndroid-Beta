@@ -1,44 +1,38 @@
 package defpackage;
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
+import android.content.Context;
 import android.view.View;
-import android.view.WindowInsets;
-public final class eeb implements View.OnApplyWindowInsetsListener {
-    public final feb a;
+public final class eeb extends wc8 {
+    public final feb Z3;
 
-    public eeb(feb febVar) {
-        this.a = febVar;
+    public eeb(feb febVar, Context context, ujb ujbVar, uc8 uc8Var, w73 w73Var) {
+        super(context, ujbVar, uc8Var, w73Var);
+        this.Z3 = febVar;
     }
 
     @Override
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        feb febVar = this.a;
-        beb bebVar = febVar.b;
-        Rect rect = febVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
+    public final boolean E0() {
+        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.Z3.f.getCurrentItem()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void invalidate() {
+        if (vm5.c) {
+            vm5.b.add(this);
         } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+            super.invalidate();
         }
-        bebVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        bebVar.requestLayout();
-        if (i5 >= 30) {
-            windowInsets2 = WindowInsets.CONSUMED;
-            return windowInsets2;
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (vm5.c) {
+            vm5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
-        return windowInsets.consumeSystemWindowInsets();
     }
 }

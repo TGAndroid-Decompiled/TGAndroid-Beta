@@ -2,21 +2,21 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class aq2 extends bec {
+public final class aq2 extends qfc {
     public static final int b = 0;
 
     static {
-        bec.h(new bec());
+        qfc.h(new qfc());
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        long j = cecVar.C;
-        ((bq2) view).a((int) j, (int) (j >>> 32), cecVar.k, cecVar.m, cecVar.o, cecVar.r);
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        long j = rfcVar.C;
+        ((bq2) view).a((int) j, (int) (j >>> 32), rfcVar.k, rfcVar.m, rfcVar.o, rfcVar.r);
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new bq2(stbVar, context, false);
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new bq2(hvbVar, context, false);
     }
 }

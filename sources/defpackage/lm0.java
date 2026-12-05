@@ -1,4 +1,4 @@
 package defpackage;
 public interface lm0 {
-    int l(stb stbVar, boolean z);
+    int k(hvb hvbVar, boolean z);
 }

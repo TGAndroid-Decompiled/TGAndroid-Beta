@@ -1,11 +1,32 @@
 package defpackage;
-public final class xw9 extends kq6 {
+public final class xw9 implements Runnable {
+    public final byte a;
+    public final int[] b;
+    public final Runnable c;
+
+    public xw9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
+    }
+
     @Override
-    public final wb3 M(nq6 nq6Var, er4 er4Var, er4 er4Var2, boolean z) {
-        wb3 M = super.M(nq6Var, er4Var, er4Var2, z);
-        if (M.d == 1) {
-            return new wb3(nq6Var.a, er4Var, er4Var2, 3, 0);
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                pl.e3(new xw9(iArr, runnable, (byte) 1));
+                return;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        return M;
     }
 }

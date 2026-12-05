@@ -1,122 +1,196 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.ui.Components.r;
-public final class qcb extends tz7 {
-    public final Context c;
-    public final hib d;
-    public final x73 e;
-    public final xhb f;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class qcb implements RequestDelegate {
+    public final byte a;
+    public final mdb b;
 
-    public qcb(xhb xhbVar, Context context, hib hibVar, x73 x73Var) {
-        this.f = xhbVar;
-        this.c = context;
-        this.d = hibVar;
-        this.e = x73Var;
+    public qcb(mdb mdbVar, byte b) {
+        this.a = b;
+        this.b = mdbVar;
     }
 
     @Override
-    public final void a(goc gocVar, Object obj) {
-        FrameLayout frameLayout = (FrameLayout) obj;
-        gocVar.removeView(frameLayout);
-        ob8 ob8Var = (ob8) frameLayout.getChildAt(0);
-        pl.D2(ob8Var);
-        this.f.Q0.add(ob8Var);
-    }
-
-    @Override
-    public final int b() {
-        xhb xhbVar = this.f;
-        ArrayList arrayList = xhbVar.y0;
-        if (arrayList != null) {
-            return arrayList.size();
-        }
-        return xhbVar.B0.size();
-    }
-
-    @Override
-    public final Object e(goc gocVar, int i) {
-        ob8 pcbVar;
-        long B0;
-        Context context = this.c;
-        xhb xhbVar = this.f;
-        rcb rcbVar = new rcb(xhbVar, context);
-        ArrayList arrayList = xhbVar.Q0;
-        boolean isEmpty = arrayList.isEmpty();
-        hib hibVar = this.d;
-        if (!isEmpty) {
-            pcbVar = (ob8) arrayList.remove(0);
-            pcbVar.i1.a.getImageReceiver().v0(true, true);
-            if (pcbVar.Y1 != null) {
-                pcbVar.V1.y1();
-                pcbVar.V1.setAlpha(1.0f - pcbVar.X3);
-            }
-            s99 s99Var = pcbVar.Z1;
-            if (s99Var != null) {
-                s99Var.k();
-            }
-            s99 s99Var2 = pcbVar.l3;
-            if (s99Var2 != null) {
-                s99Var2.k();
-            }
-            r rVar = pcbVar.D2;
-            if (rVar != null) {
-                pl.D2(rVar);
-                pcbVar.D2.m();
-                pcbVar.D2 = null;
-            }
-            pcbVar.setActive(false);
-            pcbVar.setIsVisible(false);
-            pcbVar.F2 = false;
-            pcbVar.I2.e(false, 0.0f);
-            pcbVar.f1 = null;
-            pcbVar.c3 = false;
-            pcbVar.h0();
-        } else {
-            pcbVar = new pcb(this, this.c, hibVar, xhbVar.I0, this.e);
-        }
-        rcbVar.a = pcbVar;
-        pcbVar.setAccount(xhbVar.z0);
-        pcbVar.setDelegate(xhbVar.C0);
-        pcbVar.setLongpressed(hibVar.a1);
-        rcbVar.setTag(Integer.valueOf(i));
-        ArrayList arrayList2 = xhbVar.y0;
-        if (arrayList2 != null) {
-            if (hibVar.R0) {
-                i = (arrayList2.size() - 1) - i;
-            }
-            ArrayList arrayList3 = (ArrayList) arrayList2.get(i);
-            rcbVar.c = arrayList3;
-            qbb qbbVar = hibVar.O0;
-            if (!(qbbVar instanceof lbb) && !(qbbVar instanceof sbb)) {
-                rcbVar.b = xhbVar.x0;
-            } else {
-                u87 f = qbbVar.f(((Integer) arrayList3.get(0)).intValue());
-                if (f == null) {
-                    B0 = xhbVar.x0;
-                } else {
-                    B0 = u87.B0(f.k);
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final mdb mdbVar = this.b;
+        switch (b) {
+            case 0:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        boolean z = true;
+                        TLObject tLObject2 = tLObject;
+                        mdb mdbVar2 = mdbVar;
+                        switch (b2) {
+                            case 0:
+                                HashSet hashSet = mdbVar2.L;
+                                int i = mdbVar2.a;
+                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
+                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
+                                    kh7.s1(i).k4(tL_contacts_blocked.users, false);
+                                    kh7.s1(i).d4(tL_contacts_blocked.chats, false);
+                                    hashSet.clear();
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
+                                        i2++;
+                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked.peer_id)));
+                                    }
+                                    mdbVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
+                                    mdbVar2.O = true;
+                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
+                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
+                                    kh7.s1(i).k4(tL_contacts_blockedSlice.users, false);
+                                    kh7.s1(i).d4(tL_contacts_blockedSlice.chats, false);
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
+                                    int size2 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (i3 < size2) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
+                                        i3++;
+                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked2.peer_id)));
+                                    }
+                                    mdbVar2.N = tL_contacts_blockedSlice.count;
+                                    if (hashSet.size() < mdbVar2.N) {
+                                        z = false;
+                                    }
+                                    mdbVar2.O = z;
+                                } else {
+                                    return;
+                                }
+                                rt7.f(i).k(200, new Object[0]);
+                                mdbVar2.P = false;
+                                mdbVar2.Q = System.currentTimeMillis();
+                                return;
+                            default:
+                                int i4 = mdbVar2.a;
+                                ArrayList arrayList3 = mdbVar2.T;
+                                arrayList3.clear();
+                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
+                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
+                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
+                                    kh7.s1(i4).d4(arrayList4, false);
+                                    int size3 = arrayList4.size();
+                                    int i5 = 0;
+                                    while (i5 < size3) {
+                                        TLRPC.Chat chat = arrayList4.get(i5);
+                                        i5++;
+                                        arrayList3.add(kh7.l1(chat));
+                                    }
+                                }
+                                mdbVar2.U = false;
+                                mdbVar2.V = true;
+                                rt7.f(i4).k(202, new Object[0]);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 1:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        boolean z = true;
+                        TLObject tLObject2 = tLObject;
+                        mdb mdbVar2 = mdbVar;
+                        switch (b2) {
+                            case 0:
+                                HashSet hashSet = mdbVar2.L;
+                                int i = mdbVar2.a;
+                                if (tLObject2 instanceof TLRPC.TL_contacts_blocked) {
+                                    TLRPC.TL_contacts_blocked tL_contacts_blocked = (TLRPC.TL_contacts_blocked) tLObject2;
+                                    kh7.s1(i).k4(tL_contacts_blocked.users, false);
+                                    kh7.s1(i).d4(tL_contacts_blocked.chats, false);
+                                    hashSet.clear();
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList = tL_contacts_blocked.blocked;
+                                    int size = arrayList.size();
+                                    int i2 = 0;
+                                    while (i2 < size) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked = arrayList.get(i2);
+                                        i2++;
+                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked.peer_id)));
+                                    }
+                                    mdbVar2.N = Math.max(hashSet.size(), tL_contacts_blocked.count);
+                                    mdbVar2.O = true;
+                                } else if (tLObject2 instanceof TLRPC.TL_contacts_blockedSlice) {
+                                    TLRPC.TL_contacts_blockedSlice tL_contacts_blockedSlice = (TLRPC.TL_contacts_blockedSlice) tLObject2;
+                                    kh7.s1(i).k4(tL_contacts_blockedSlice.users, false);
+                                    kh7.s1(i).d4(tL_contacts_blockedSlice.chats, false);
+                                    ArrayList<TLRPC.TL_peerBlocked> arrayList2 = tL_contacts_blockedSlice.blocked;
+                                    int size2 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (i3 < size2) {
+                                        TLRPC.TL_peerBlocked tL_peerBlocked2 = arrayList2.get(i3);
+                                        i3++;
+                                        hashSet.add(Long.valueOf(uh3.n(tL_peerBlocked2.peer_id)));
+                                    }
+                                    mdbVar2.N = tL_contacts_blockedSlice.count;
+                                    if (hashSet.size() < mdbVar2.N) {
+                                        z = false;
+                                    }
+                                    mdbVar2.O = z;
+                                } else {
+                                    return;
+                                }
+                                rt7.f(i).k(200, new Object[0]);
+                                mdbVar2.P = false;
+                                mdbVar2.Q = System.currentTimeMillis();
+                                return;
+                            default:
+                                int i4 = mdbVar2.a;
+                                ArrayList arrayList3 = mdbVar2.T;
+                                arrayList3.clear();
+                                arrayList3.add(new TLRPC.TL_inputPeerSelf());
+                                if (tLObject2 instanceof TLRPC.TL_messages_chats) {
+                                    ArrayList<TLRPC.Chat> arrayList4 = ((TLRPC.TL_messages_chats) tLObject2).chats;
+                                    kh7.s1(i4).d4(arrayList4, false);
+                                    int size3 = arrayList4.size();
+                                    int i5 = 0;
+                                    while (i5 < size3) {
+                                        TLRPC.Chat chat = arrayList4.get(i5);
+                                        i5++;
+                                        arrayList3.add(kh7.l1(chat));
+                                    }
+                                }
+                                mdbVar2.U = false;
+                                mdbVar2.V = true;
+                                rt7.f(i4).k(202, new Object[0]);
+                                return;
+                        }
+                    }
+                });
+                return;
+            case 2:
+                mdbVar.getClass();
+                pl.e3(new pcb(mdbVar, (byte) 1));
+                return;
+            case 3:
+                mdbVar.getClass();
+                if (tL_error == null) {
+                    pl.e3(new pcb(mdbVar, (byte) 1));
+                    return;
                 }
-                rcbVar.b = B0;
-            }
-        } else {
-            rcbVar.c = null;
-            rcbVar.b = ((Long) xhbVar.B0.get(i)).longValue();
+                return;
+            case 4:
+                TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                if (updates != null) {
+                    kh7.s1(mdbVar.a).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
+                    pl.e3(new pcb(mdbVar, (byte) 0));
+                    return;
+                }
+                return;
+            default:
+                pl.e3(new mza(mdbVar, tLObject, tL_error, (byte) 16));
+                return;
         }
-        rcbVar.addView(pcbVar);
-        pcbVar.requestLayout();
-        gocVar.addView(rcbVar);
-        return rcbVar;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
     }
 }

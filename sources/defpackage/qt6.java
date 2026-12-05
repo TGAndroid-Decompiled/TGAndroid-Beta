@@ -1,73 +1,107 @@
 package defpackage;
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.content.SharedPreferences;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class qt6 implements Runnable {
+public final class qt6 implements RequestDelegate {
     public final byte a;
-    public final iw6 b;
-    public final String c;
-    public final boolean d;
+    public final sw6 b;
+    public final SharedPreferences c;
 
-    public qt6(iw6 iw6Var, String str, boolean z, byte b) {
+    public qt6(sw6 sw6Var, SharedPreferences sharedPreferences, byte b) {
         this.a = b;
-        this.b = iw6Var;
-        this.c = str;
-        this.d = z;
+        this.b = sw6Var;
+        this.c = sharedPreferences;
     }
 
     @Override
-    public final void run() {
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet;
-        SQLiteCursor queryFinalized;
-        int i = 0;
-        switch (this.a) {
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final SharedPreferences sharedPreferences = this.c;
+        final sw6 sw6Var = this.b;
+        switch (b) {
             case 0:
-                this.b.e1(this.c, this.d, false);
+                pl.e3(new ia5(this.b, tL_error, tLObject, this.c, (byte) 25));
+                return;
+            case 1:
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        sw6 sw6Var2 = sw6Var;
+                        switch (b2) {
+                            case 0:
+                                sw6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    sw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    sw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
+                        }
+                    }
+                });
                 return;
             default:
-                iw6 iw6Var = this.b;
-                String str = this.c;
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = null;
-                try {
-                    queryFinalized = iw6Var.getMessagesStorage().b.queryFinalized("SELECT data, date FROM stickers_dice WHERE emoji = ?", str);
-                } catch (Throwable th) {
-                    th = th;
-                    tL_messages_stickerSet = null;
-                }
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            tL_messages_stickerSet2 = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
+                sw6Var.getClass();
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r4;
+                        SharedPreferences sharedPreferences2 = sharedPreferences;
+                        TLObject tLObject2 = tLObject;
+                        sw6 sw6Var2 = sw6Var;
+                        switch (b2) {
+                            case 0:
+                                sw6Var2.getClass();
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData);
+                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
+                                    sw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
+                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
+                                    edit.apply();
+                                    return;
+                                }
+                                return;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
+                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
+                                    tLObject2.serializeToStream(serializedData2);
+                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
+                                    sw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
+                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
+                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
+                                    edit2.apply();
+                                    return;
+                                }
+                                return;
                         }
-                        i = queryFinalized.intValue(1);
                     }
-                    queryFinalized.dispose();
-                } catch (Throwable th2) {
-                    th = th2;
-                    tL_messages_stickerSet = tL_messages_stickerSet2;
-                    sQLiteCursor = queryFinalized;
-                    try {
-                        ve4.g(th, true);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        tL_messages_stickerSet2 = tL_messages_stickerSet;
-                        iw6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
-                        return;
-                    } catch (Throwable th3) {
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th3;
-                    }
-                }
-                iw6Var.u1(str, this.d, tL_messages_stickerSet2, true, i);
+                });
                 return;
         }
     }

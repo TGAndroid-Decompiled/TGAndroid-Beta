@@ -1,67 +1,25 @@
 package defpackage;
+public final class rd9 {
+    public static final rd9 a;
+    public static final rd9 b;
+    public static final rd9[] c;
+    rd9 EF0;
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import androidx.recyclerview.widget.RecyclerView;
-public final class rd9 extends r4 {
-    public final RecyclerView d;
-    public final qd9 e = new qd9(this);
-
-    public rd9(RecyclerView recyclerView) {
-        this.d = recyclerView;
+    static {
+        Enum r0 = new Enum("FULL_BACKGROUND", 0);
+        Enum r1 = new Enum("SECTION_COLOR_BACKGROUND", 1);
+        ?? r3 = new Enum("OPTIMIZED_BACKGROUND", 2);
+        a = r3;
+        ?? r5 = new Enum("DRAW_VERTICES", 3);
+        b = r5;
+        c = new rd9[]{r0, r1, r3, r5};
     }
 
-    @Override
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        super.b(view, accessibilityEvent);
-        if ((view instanceof RecyclerView) && !e()) {
-            RecyclerView recyclerView = (RecyclerView) view;
-            if (recyclerView.getLayoutManager() != null) {
-                w86 w86Var = (w86) recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = w86Var.b;
-                ej2 ej2Var = recyclerView2.b;
-                if (accessibilityEvent != null) {
-                    boolean z = true;
-                    if (!recyclerView2.canScrollVertically(1) && !w86Var.b.canScrollVertically(-1) && !w86Var.b.canScrollHorizontally(-1) && !w86Var.b.canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    accessibilityEvent.setScrollable(z);
-                    sc9 sc9Var = w86Var.b.x;
-                    if (sc9Var != null) {
-                        accessibilityEvent.setItemCount(sc9Var.b());
-                    }
-                }
-                if (w86Var.r() > 0) {
-                    accessibilityEvent.setFromIndex(w86Var.K0());
-                    accessibilityEvent.setToIndex(w86Var.M0());
-                }
-            }
-        }
+    public static rd9 valueOf(String str) {
+        return (rd9) Enum.valueOf(rd9.class, str);
     }
 
-    @Override
-    public final void c(View view, v4 v4Var) {
-        this.a.onInitializeAccessibilityNodeInfo(view, v4Var.a);
-        if (!e()) {
-            RecyclerView recyclerView = this.d;
-            if (recyclerView.getLayoutManager() != null) {
-                ad9 layoutManager = recyclerView.getLayoutManager();
-                RecyclerView recyclerView2 = layoutManager.b;
-                layoutManager.R(recyclerView2.b, recyclerView2.v0, v4Var);
-            }
-        }
-    }
-
-    @Override
-    public final boolean d(android.view.View r3, int r4, android.os.Bundle r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rd9.d(android.view.View, int, android.os.Bundle):boolean");
-    }
-
-    public final boolean e() {
-        RecyclerView recyclerView = this.d;
-        if (!recyclerView.b0() && !recyclerView.v0.g) {
-            return false;
-        }
-        return true;
+    public static rd9[] values() {
+        return (rd9[]) c.clone();
     }
 }

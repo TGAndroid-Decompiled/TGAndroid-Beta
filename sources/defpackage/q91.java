@@ -33,7 +33,7 @@ public final class q91 implements ValueAnimator.AnimatorUpdateListener {
         switch (b) {
             case 0:
                 FrameLayout frameLayout = (FrameLayout) view;
-                oa6 oa6Var = (oa6) obj2;
+                ya6 ya6Var = (ya6) obj2;
                 String str = (String) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
@@ -41,14 +41,14 @@ public final class q91 implements ValueAnimator.AnimatorUpdateListener {
                 frameLayout.setScaleY(abs);
                 if (floatValue >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
-                    oa6Var.setText(str);
+                    ya6Var.setText(str);
                     return;
                 }
                 return;
             default:
                 ImageView imageView = (ImageView) view;
                 boolean[] zArr = (boolean[]) obj2;
-                stb stbVar = (stb) obj;
+                hvb hvbVar = (hvb) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
                 imageView.setScaleX(abs2);
@@ -56,15 +56,15 @@ public final class q91 implements ValueAnimator.AnimatorUpdateListener {
                 if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
                     atomicBoolean.set(true);
                     if (zArr[0]) {
-                        i = wtb.Fi;
+                        i = lvb.Fi;
                     } else {
-                        i = wtb.z6;
+                        i = lvb.z6;
                     }
-                    uub.s(imageView, i, stbVar, PorterDuff.Mode.SRC_IN);
+                    jwb.s(imageView, i, hvbVar, PorterDuff.Mode.SRC_IN);
                     if (zArr[0]) {
-                        i2 = 2131232840;
+                        i2 = 2131232844;
                     } else {
-                        i2 = 2131232841;
+                        i2 = 2131232845;
                     }
                     imageView.setImageResource(i2);
                     return;

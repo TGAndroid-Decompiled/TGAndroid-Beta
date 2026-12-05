@@ -1,195 +1,49 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.Build;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import java.io.File;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 public final class rs7 {
-    public bi6 A;
-    public long B;
-    public boolean C;
-    public final boolean D;
-    public ps7 E;
-    public final Notification F;
-    public final ArrayList G;
-    public final Context a;
-    public final ArrayList b;
-    public final ArrayList c;
-    public final ArrayList d;
-    public CharSequence e;
-    public CharSequence f;
-    public PendingIntent g;
-    public IconCompat h;
-    public int i;
-    public int j;
-    public boolean k;
-    public at7 l;
-    public CharSequence m;
-    public byte n;
-    public int o;
-    public boolean p;
-    public String q;
-    public boolean r;
-    public String s;
-    public boolean t;
-    public String u;
-    public Bundle v;
-    public int w;
-    public int x;
-    public String y;
-    public String z;
+    public static final rs7[] g = new rs7[4];
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public qs7 f;
+    public final su4 b = new su4(64, 0.75f, true, (byte) 2);
+    public final ArrayList e = new ArrayList();
 
-    public rs7(Context context, String str) {
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.k = true;
-        this.t = false;
-        this.w = 0;
-        this.x = 0;
-        this.C = false;
-        Notification notification = new Notification();
-        this.F = notification;
-        this.a = context;
-        this.y = str;
-        notification.when = System.currentTimeMillis();
-        notification.audioStreamType = -1;
-        this.j = 0;
-        this.G = new ArrayList();
-        this.D = true;
+    public rs7(int i) {
+        this.a = i;
     }
 
-    public static CharSequence c(CharSequence charSequence) {
-        if (charSequence == null) {
-            return charSequence;
+    public static rs7 b(int i) {
+        rs7[] rs7VarArr = g;
+        if (rs7VarArr[i] == null) {
+            rs7VarArr[i] = new rs7(i);
         }
-        if (charSequence.length() > 5120) {
-            return charSequence.subSequence(0, 5120);
-        }
-        return charSequence;
+        return rs7VarArr[i];
     }
 
-    public final void a(int i, PendingIntent pendingIntent, String str) {
-        IconCompat iconCompat = null;
-        if (i != 0) {
-            iconCompat = IconCompat.e(null, "", i);
-        }
-        this.b.add(new gs7(iconCompat, str, pendingIntent, new Bundle(), null, true, 0, true));
+    public final File a() {
+        return new File(a.h(), io9.k(new StringBuilder("news_translations_"), this.a, ".dat"));
     }
 
-    public final Notification b() {
-        Notification build;
-        p41 p41Var = new p41(this);
-        rs7 rs7Var = (rs7) p41Var.d;
-        at7 at7Var = rs7Var.l;
-        if (at7Var != null) {
-            at7Var.b(p41Var);
-        }
-        Notification.Builder builder = (Notification.Builder) p41Var.c;
-        boolean z = p41Var.a;
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 26) {
-            build = builder.build();
-        } else if (i >= 24) {
-            build = builder.build();
-            if (z) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
-                    p41.b(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
-                    p41.b(build);
-                }
+    public final void c(Runnable runnable) {
+        if (this.c) {
+            if (runnable != null) {
+                runnable.run();
+                return;
             }
-        } else {
-            builder.setExtras((Bundle) p41Var.e);
-            build = builder.build();
-            if (z) {
-                if (build.getGroup() != null && (build.flags & 512) != 0 && z) {
-                    p41.b(build);
-                }
-                if (build.getGroup() != null && (build.flags & 512) == 0 && z) {
-                    p41.b(build);
-                }
-            }
+            return;
         }
-        if (at7Var != null) {
-            rs7Var.l.getClass();
-            Bundle bundle = build.extras;
-            if (bundle != null) {
-                at7Var.a(bundle);
-            }
+        if (runnable != null) {
+            this.e.add(runnable);
         }
-        return build;
-    }
-
-    public final void d(String str) {
-        this.f = c(str);
-    }
-
-    public final void e(CharSequence charSequence) {
-        this.e = c(charSequence);
-    }
-
-    public final void f(int i, boolean z) {
-        Notification notification = this.F;
-        if (z) {
-            notification.flags |= i;
-        } else {
-            notification.flags &= ~i;
+        if (this.d) {
+            return;
         }
-    }
-
-    public final void g(Bitmap bitmap) {
-        IconCompat c;
-        if (bitmap == null) {
-            c = null;
-        } else {
-            if (Build.VERSION.SDK_INT < 27) {
-                Resources resources = this.a.getResources();
-                int dimensionPixelSize = resources.getDimensionPixelSize(2131165308);
-                int dimensionPixelSize2 = resources.getDimensionPixelSize(2131165307);
-                if (bitmap.getWidth() > dimensionPixelSize || bitmap.getHeight() > dimensionPixelSize2) {
-                    double min = Math.min(dimensionPixelSize / Math.max(1, bitmap.getWidth()), dimensionPixelSize2 / Math.max(1, bitmap.getHeight()));
-                    bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
-                }
-            }
-            c = IconCompat.c(bitmap);
-        }
-        this.h = c;
-    }
-
-    public final void h(Uri uri) {
-        Notification notification = this.F;
-        notification.sound = uri;
-        notification.audioStreamType = 5;
-        notification.audioAttributes = qs7.a(qs7.d(qs7.c(qs7.b(), 4), 5));
-    }
-
-    public final void i(at7 at7Var) {
-        if (this.l != at7Var) {
-            this.l = at7Var;
-            if (at7Var.a != this) {
-                at7Var.a = this;
-                i(at7Var);
-            }
-        }
-    }
-
-    public final void j(String str) {
-        this.m = c(str);
-    }
-
-    public final void k(String str) {
-        this.F.tickerText = c(str);
-    }
-
-    public rs7(Context context) {
-        this(context, null);
+        this.d = true;
+        Utilities.e.b(new qs7(this, (byte) 1));
     }
 }

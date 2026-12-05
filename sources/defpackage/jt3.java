@@ -3,44 +3,32 @@ package defpackage;
 import android.os.Parcel;
 import android.os.Parcelable;
 import j$.util.Objects;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.UUID;
-public final class jt3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<jt3> CREATOR = new f41((byte) 15);
-    public final it3[] a;
-    public int b;
+public final class jt3 implements Parcelable {
+    public static final Parcelable.Creator<jt3> CREATOR = new f41((byte) 16);
+    public int a;
+    public final UUID b;
     public final String c;
-    public final int d;
+    public final String d;
+    public final byte[] e;
 
     public jt3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
         this.c = parcel.readString();
-        it3[] it3VarArr = (it3[]) parcel.createTypedArray(it3.CREATOR);
-        String str = hic.a;
-        this.a = it3VarArr;
-        this.d = it3VarArr.length;
+        String readString = parcel.readString();
+        String str = wjc.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
     }
 
-    public final jt3 a(String str) {
-        if (Objects.equals(this.c, str)) {
-            return this;
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = n61.b;
+        UUID uuid3 = this.b;
+        if (!uuid2.equals(uuid3) && !uuid.equals(uuid3)) {
+            return false;
         }
-        return new jt3(str, false, this.a);
-    }
-
-    @Override
-    public final int compare(Object obj, Object obj2) {
-        it3 it3Var = (it3) obj;
-        it3 it3Var2 = (it3) obj2;
-        UUID uuid = n61.b;
-        if (uuid.equals(it3Var.b)) {
-            if (uuid.equals(it3Var2.b)) {
-                return 0;
-            }
-            return 1;
-        }
-        return it3Var.b.compareTo(it3Var2.b);
+        return true;
     }
 
     @Override
@@ -48,52 +36,54 @@ public final class jt3 implements Comparator, Parcelable {
         return 0;
     }
 
-    @Override
     public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (!(obj instanceof jt3)) {
+            return false;
+        }
+        if (obj == this) {
             return true;
         }
-        if (obj != null && jt3.class == obj.getClass()) {
-            jt3 jt3Var = (jt3) obj;
-            if (Objects.equals(this.c, jt3Var.c) && Arrays.equals(this.a, jt3Var.a)) {
-                return true;
-            }
+        jt3 jt3Var = (jt3) obj;
+        if (!Objects.equals(this.c, jt3Var.c) || !Objects.equals(this.d, jt3Var.d) || !Objects.equals(this.b, jt3Var.b) || !Arrays.equals(this.e, jt3Var.e)) {
+            return false;
         }
-        return false;
+        return true;
     }
 
     public final int hashCode() {
         int hashCode;
-        int i = this.b;
+        int i = this.a;
         if (i == 0) {
+            int hashCode2 = this.b.hashCode() * 31;
             String str = this.c;
             if (str == null) {
                 hashCode = 0;
             } else {
                 hashCode = str.hashCode();
             }
-            int hashCode2 = (hashCode * 31) + Arrays.hashCode(this.a);
-            this.b = hashCode2;
-            return hashCode2;
+            int hashCode3 = Arrays.hashCode(this.e) + zt2.j((hashCode2 + hashCode) * 31, 31, this.d);
+            this.a = hashCode3;
+            return hashCode3;
         }
         return i;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
         parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
     }
 
-    public jt3(String str, boolean z, it3... it3VarArr) {
+    public jt3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
         this.c = str;
-        it3VarArr = z ? (it3[]) it3VarArr.clone() : it3VarArr;
-        this.a = it3VarArr;
-        this.d = it3VarArr.length;
-        Arrays.sort(it3VarArr, this);
-    }
-
-    public jt3(String str, ArrayList arrayList) {
-        this(str, false, (it3[]) arrayList.toArray(new it3[0]));
+        str2.getClass();
+        this.d = uk7.n(str2);
+        this.e = bArr;
     }
 }

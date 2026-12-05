@@ -1,45 +1,20 @@
 package defpackage;
+public final class oif {
+    public final xpf a;
+    public final mif b;
+    public final shf c;
+    public final unf d;
+    public final iof e;
+    public final fof f;
+    public final q5e g;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-public final class oif implements Iterator {
-    public Map.Entry a;
-    public final Iterator b;
-
-    public oif(fbf fbfVar, Iterator it) {
-        this.b = it;
-    }
-
-    @Override
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override
-    public final void remove() {
-        boolean z;
-        Map.Entry entry = this.a;
-        if (entry != null) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            Collection collection = (Collection) entry.getValue();
-            this.b.remove();
-            collection.size();
-            collection.clear();
-            this.a = null;
-            return;
-        }
-        knb.g("no calls to next() since the last call to remove()");
+    public oif(jg4 jg4Var) {
+        this.a = (xpf) jg4Var.a;
+        this.b = (mif) jg4Var.b;
+        this.c = (shf) jg4Var.c;
+        this.d = (unf) jg4Var.d;
+        this.e = (iof) jg4Var.e;
+        this.f = (fof) jg4Var.f;
+        this.g = (q5e) jg4Var.h;
     }
 }

@@ -1,5 +1,6 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class yg7 extends TLRPC.Updates {
+public interface yg7 {
+    void a(boolean z, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str);
 }

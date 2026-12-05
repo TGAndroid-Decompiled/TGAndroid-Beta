@@ -1,204 +1,116 @@
 package defpackage;
 
 import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
-public interface gd2 {
-    void A(md2 md2Var);
-
-    void A0(md2 md2Var, boolean z);
-
-    boolean A1(pm pmVar);
-
-    void C0(md2 md2Var);
-
-    boolean E(md2 md2Var, TLRPC.TodoItem todoItem);
-
-    void F(md2 md2Var, TLRPC.Document document, RectF rectF);
-
-    void F1(md2 md2Var, TLObject tLObject, boolean z);
-
-    void G(md2 md2Var);
-
-    boolean G0(md2 md2Var, TLRPC.TodoItem todoItem, boolean z);
-
-    void G1(md2 md2Var);
-
-    void H(md2 md2Var, int i, float f, float f2, boolean z);
-
-    void I0(md2 md2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    void I1(md2 md2Var);
-
-    void J0(md2 md2Var);
-
-    ij8 J1();
-
-    boolean K();
-
-    void K0(md2 md2Var, float f, float f2);
-
-    void K1(String str, String str2);
-
-    void L(md2 md2Var, CharacterStyle characterStyle, boolean z);
-
-    boolean L1(long j);
-
-    boolean M();
-
-    String M0(md2 md2Var);
-
-    void M1(md2 md2Var, r88 r88Var);
-
-    int N();
-
-    void N0(md2 md2Var);
-
-    void N1(md2 md2Var);
-
-    void O(md2 md2Var);
-
-    int P(md2 md2Var);
-
-    boolean P0(md2 md2Var, TL_iv.PageBlock pageBlock);
-
-    void Q(md2 md2Var);
-
-    void Q0();
-
-    boolean R1(u87 u87Var);
-
-    lw1 S();
-
-    void T(u87 u87Var);
-
-    void T0(md2 md2Var);
-
-    void T1(md2 md2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z);
-
-    void U(md2 md2Var, TLRPC.MessageExtendedMedia messageExtendedMedia);
-
-    void U0(md2 md2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void U1(md2 md2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton);
-
-    boolean V1(md2 md2Var, TLRPC.User user);
-
-    void W(md2 md2Var, TLRPC.User user, float f, float f2);
-
-    boolean W1(md2 md2Var);
-
-    void X0(md2 md2Var);
-
-    void Y(int i);
-
-    boolean Z();
-
-    void Z0(md2 md2Var);
-
-    CharacterStyle a0(md2 md2Var);
-
-    void a2(md2 md2Var, float f, float f2);
-
-    boolean b();
-
-    void b1(md2 md2Var, ArrayList arrayList, int i, int i2, int i3);
-
-    boolean c0();
-
-    void d();
-
-    void d0(u87 u87Var);
-
-    void d2();
-
-    void e2(md2 md2Var);
-
-    void f1(md2 md2Var, float f, float f2);
-
-    boolean g();
-
-    void g0(String str);
-
-    void h();
-
-    void h0(md2 md2Var, int i);
-
-    void h1(md2 md2Var);
-
-    void h2(md2 md2Var, boolean z, boolean z2);
-
-    boolean i1();
-
-    boolean i2(int i);
-
-    void j0(md2 md2Var);
-
-    boolean j1(u87 u87Var);
-
-    boolean j2(md2 md2Var, u87 u87Var);
-
-    boolean k0(md2 md2Var, boolean z);
-
-    boolean k1(md2 md2Var, int i);
-
-    void k2();
-
-    void l(md2 md2Var);
-
-    void l0(md2 md2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto);
-
-    void l1(md2 md2Var, boolean z);
-
-    asb l2();
-
-    void m2(md2 md2Var);
-
-    void n0(md2 md2Var, int i, int i2);
-
-    void n1(r87 r87Var);
-
-    boolean o0(md2 md2Var, TLRPC.Chat chat);
-
-    void p(md2 md2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i);
-
-    void q0(md2 md2Var, float f, float f2, boolean z);
-
-    void q1(md2 md2Var, int i);
-
-    void r();
-
-    void r0();
-
-    void r1(md2 md2Var, boolean z, boolean z2);
-
-    boolean s0(md2 md2Var, TLRPC.PollAnswer pollAnswer);
-
-    void t1(u87 u87Var, String str, String str2, String str3, String str4, int i, int i2);
-
-    String u(long j);
-
-    void u0(md2 md2Var, long j);
-
-    void u1(md2 md2Var, TLRPC.WebPage webPage, String str, boolean z);
-
-    void v(md2 md2Var, float f, float f2);
-
-    void v1(md2 md2Var);
-
-    boolean w0(md2 md2Var);
-
-    boolean w1();
-
-    boolean y0(long j);
-
-    void y1(md2 md2Var, gr0 gr0Var);
-
-    void z(md2 md2Var, TLRPC.User user, TLRPC.Document document, String str);
-
-    void z1();
+public final class gd2 {
+    public final boolean a;
+    public final ImageReceiver b;
+    public final pc0 c;
+    public final RectF d;
+    public final u51 e;
+    public StaticLayout f;
+    public StaticLayout g;
+    public StaticLayout h;
+    public boolean i;
+    public int j;
+    public fg0 k;
+    public int l;
+    public gf6 m;
+    public boolean n;
+    public final float[] o;
+
+    public gd2(ld2 ld2Var, boolean z) {
+        ImageReceiver imageReceiver = new ImageReceiver(ld2Var);
+        this.b = imageReceiver;
+        this.c = new pc0((hvb) null);
+        this.d = new RectF();
+        this.e = new u51(ld2Var);
+        this.o = new float[8];
+        this.a = z;
+        imageReceiver.q0(pl.M(16.0f) / 2);
+        if (ld2Var.O0) {
+            imageReceiver.I();
+        }
+    }
+
+    public final void a(String str, TLObject tLObject, CharSequence charSequence, TextPaint textPaint, CharSequence charSequence2, int i) {
+        boolean z;
+        int M;
+        int i2;
+        int i3;
+        TLRPC.ChatPhoto chatPhoto;
+        TLRPC.UserProfilePhoto userProfilePhoto;
+        int M2 = i - pl.M(22.0f);
+        this.j = pl.M(16.0f);
+        StaticLayout X2 = ld2.X2(M2, ld2.Nd, str);
+        this.f = X2;
+        if (X2 != null) {
+            int M3 = pl.M(4.0f) + ld2.N1(X2);
+            M2 -= M3;
+            this.j = io9.v(6.0f, M3, this.j);
+        }
+        int i4 = 0;
+        if (tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(!(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null) : !((userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.i = z;
+        StaticLayout staticLayout = null;
+        ImageReceiver imageReceiver = this.b;
+        if (z) {
+            pc0 pc0Var = this.c;
+            pc0Var.o(tLObject);
+            imageReceiver.U(tLObject, pc0Var, null);
+            M2 -= pl.M(21.0f);
+            int i5 = this.j;
+            if (this.f == null) {
+                i3 = pl.M(6.0f);
+            } else {
+                i3 = 0;
+            }
+            this.j = io9.v(21.0f, i3, i5);
+        } else {
+            imageReceiver.f();
+        }
+        SpannableStringBuilder P3 = ld2.P3(charSequence2);
+        int i6 = i / 2;
+        if (P3 == null) {
+            M = 0;
+        } else {
+            M = pl.M(4.0f) + Math.min(i6, (int) Math.ceil(ld2.Od.measureText(P3, 0, P3.length())));
+        }
+        StaticLayout X22 = ld2.X2(M2 - M, textPaint, charSequence);
+        this.g = X22;
+        if (X22 != null) {
+            int M4 = pl.M(4.0f) + ld2.N1(X22);
+            M2 -= M4;
+            int i7 = this.j;
+            if (this.f == null && !this.i) {
+                i2 = pl.M(6.0f);
+            } else {
+                i2 = 0;
+            }
+            this.j = i2 + M4 + i7;
+        }
+        if (M2 > pl.M(24.0f)) {
+            staticLayout = ld2.X2(Math.min(i6, M2), ld2.Od, P3);
+        }
+        this.h = staticLayout;
+        if (staticLayout != null) {
+            int i8 = this.j;
+            if (this.f == null && !this.i && this.g == null) {
+                i4 = pl.M(6.0f);
+            }
+            this.j = ld2.N1(this.h) + i4 + i8;
+        } else if (this.g == null && this.f == null) {
+        } else {
+            this.j -= pl.M(4.0f);
+        }
+    }
 }

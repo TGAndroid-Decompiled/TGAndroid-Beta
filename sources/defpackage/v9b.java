@@ -1,28 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
-public final class v9b implements oic, pic {
-    public final StickersActivity a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class v9b extends AnimatorListenerAdapter {
+    public final byte a;
+    public final w9b b;
 
-    @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (cecVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.r0((k9b) view);
-            z = true;
-        }
-        return Boolean.valueOf(z);
+    public v9b(w9b w9bVar, byte b) {
+        this.a = b;
+        this.b = w9bVar;
     }
 
     @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.l0((cec) obj, (View) obj2);
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        w9b w9bVar = this.b;
+        switch (b) {
+            case 0:
+                w9bVar.E = 1.0f;
+                w9bVar.invalidate();
+                w9bVar.H = null;
+                return;
+            case 1:
+                w9bVar.m(((Float) w9bVar.w.getAnimatedValue()).floatValue());
+                w9bVar.w = null;
+                return;
+            default:
+                super.onAnimationEnd(animator);
+                w9bVar.G = null;
+                return;
+        }
     }
 }

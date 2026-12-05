@@ -1,33 +1,37 @@
 package defpackage;
-public class tz9 extends c2 implements uz2 {
-    public final xy2 e;
+public final class tz9 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public tz9(xy2 xy2Var, kz2 kz2Var) {
-        super(kz2Var, true);
-        this.e = xy2Var;
+    public tz9(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override
-    public final boolean A() {
-        return true;
-    }
-
-    @Override
-    public void f(Object obj) {
-        rdc.c(qwe.a(this.e), l5e.a(obj));
-    }
-
-    @Override
-    public void g(Object obj) {
-        this.e.resumeWith(l5e.a(obj));
-    }
-
-    @Override
-    public final uz2 getCallerFrame() {
-        xy2 xy2Var = this.e;
-        if (xy2Var instanceof uz2) {
-            return (uz2) xy2Var;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return null;
+        if (obj == null || tz9.class != obj.getClass()) {
+            return false;
+        }
+        tz9 tz9Var = (tz9) obj;
+        if (this.a == tz9Var.a && this.c == tz9Var.c && this.b == tz9Var.b) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = this.c;
+        return (((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)));
+    }
+
+    public final String toString() {
+        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
     }
 }

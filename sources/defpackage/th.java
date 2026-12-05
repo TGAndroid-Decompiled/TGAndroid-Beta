@@ -12,10 +12,10 @@ public final class th implements RequestDelegate {
     public final Object d;
     public final Object e;
 
-    public th(int i, bx1 bx1Var, e eVar, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+    public th(int i, ax1 ax1Var, e eVar, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
         this.a = (byte) 7;
         this.b = i;
-        this.c = bx1Var;
+        this.c = ax1Var;
         this.e = eVar;
         this.d = tL_payments_assignPlayMarketTransaction;
     }

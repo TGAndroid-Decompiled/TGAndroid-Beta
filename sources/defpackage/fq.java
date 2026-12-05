@@ -7,7 +7,7 @@ import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
-public final class fq extends bj2 {
+public final class fq extends aj2 {
     public boolean E;
     public final eq r;
     public Drawable s;
@@ -25,42 +25,42 @@ public final class fq extends bj2 {
     }
 
     @Override
-    public final void D(AttributeSet attributeSet, int i) {
-        super.D(attributeSet, 2130968924);
+    public final void E(AttributeSet attributeSet, int i) {
+        super.E(attributeSet, 2130968924);
         eq eqVar = this.r;
         Context context = eqVar.getContext();
-        int[] iArr = g79.g;
-        ys9 v = ys9.v(context, attributeSet, iArr, 2130968924);
-        TypedArray typedArray = (TypedArray) v.c;
-        knc.k(eqVar, eqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, 2130968924);
-        Drawable p = v.p(0);
-        if (p != null) {
-            eqVar.setThumb(p);
+        int[] iArr = p89.g;
+        du9 u = du9.u(context, attributeSet, iArr, 2130968924);
+        TypedArray typedArray = (TypedArray) u.c;
+        zoc.k(eqVar, eqVar.getContext(), iArr, attributeSet, (TypedArray) u.c, 2130968924);
+        Drawable n = u.n(0);
+        if (n != null) {
+            eqVar.setThumb(n);
         }
-        Drawable o = v.o(1);
+        Drawable l = u.l(1);
         Drawable drawable = this.s;
         if (drawable != null) {
             drawable.setCallback(null);
         }
-        this.s = o;
-        if (o != null) {
-            o.setCallback(eqVar);
-            o.setLayoutDirection(eqVar.getLayoutDirection());
-            if (o.isStateful()) {
-                o.setState(eqVar.getDrawableState());
+        this.s = l;
+        if (l != null) {
+            l.setCallback(eqVar);
+            l.setLayoutDirection(eqVar.getLayoutDirection());
+            if (l.isStateful()) {
+                l.setState(eqVar.getDrawableState());
             }
             V();
         }
         eqVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = et3.b(typedArray.getInt(3, -1), this.x);
+            this.x = ft3.b(typedArray.getInt(3, -1), this.x);
             this.E = true;
         }
         if (typedArray.hasValue(2)) {
-            this.w = v.n(2);
+            this.w = u.j(2);
             this.y = true;
         }
-        v.y();
+        u.x();
         V();
     }
 

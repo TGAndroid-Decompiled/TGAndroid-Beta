@@ -1,80 +1,61 @@
 package defpackage;
-public final class gm7 implements ex3 {
-    public String e;
-    public v7c f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
-    public boolean u;
-    public byte d = 0;
-    public final d38 a = new d38(2, new byte[15]);
-    public final af1 b = new af1();
-    public final d38 c = new d38();
-    public final p01 p = new p01();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
 
-    @Override
-    public final void b(defpackage.d38 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm7.b(d38):void");
+import j$.util.Objects;
+public final class gm7 implements jk7 {
+    public final float a;
+    public final fm7 b;
+    public final fm7 c;
+
+    public gm7(float f, fm7 fm7Var, fm7 fm7Var2) {
+        this.a = f;
+        this.b = fm7Var;
+        this.c = fm7Var2;
     }
 
     @Override
-    public final void d() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
+    public final mr4 a() {
+        return null;
     }
 
     @Override
-    public final void g(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gm7)) {
+            return false;
         }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
-            }
+        gm7 gm7Var = (gm7) obj;
+        if (Float.compare(this.a, gm7Var.a) != 0 || !Objects.equals(this.b, gm7Var.b) || !Objects.equals(this.c, gm7Var.c)) {
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        int i2 = 0;
+        fm7 fm7Var = this.b;
+        if (fm7Var != null) {
+            i = fm7Var.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = (floatToIntBits + i) * 31;
+        fm7 fm7Var2 = this.c;
+        if (fm7Var2 != null) {
+            i2 = fm7Var2.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    public final String toString() {
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
     }
 
     @Override
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.e = jccVar.e;
-        jccVar.b();
-        this.f = ha4Var.e0(jccVar.d, 1);
-    }
-
-    @Override
-    public final void e() {
-    }
-
-    @Override
-    public final void f() {
+    public final void b(tx6 tx6Var) {
     }
 }

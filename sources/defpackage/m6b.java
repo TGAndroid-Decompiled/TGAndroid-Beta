@@ -1,83 +1,149 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.MotionEvent;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.text.TextUtils;
+import android.text.style.ImageSpan;
 import android.view.View;
-public final class m6b extends woc {
-    public boolean W;
-    public final p7b a0;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashMap;
+public final class m6b extends LinearLayout {
+    public static HashMap F;
+    public boolean E;
+    public final int a;
+    public final pc0 b;
+    public final bf0 c;
+    public final bf0 d;
+    public int e;
+    public final TextView f;
+    public final LinearLayout.LayoutParams h;
+    public final ya6 n;
+    public final TextView r;
+    public final TextView s;
+    public final SpannableString w;
+    public final SpannableString x;
+    public boolean y;
 
-    public m6b(p7b p7bVar, Activity activity) {
-        super(activity, null);
-        this.a0 = p7bVar;
+    public m6b(int i, hvb hvbVar, Context context) {
+        super(context);
+        this.e = 1;
+        this.a = i;
+        setOrientation(0);
+        b91 b91Var = new b91(this, context, hvbVar);
+        addView(b91Var, j0f.p(72, -1, 0.0f, 115));
+        bf0 bf0Var = new bf0(context);
+        this.d = bf0Var;
+        bf0Var.setRoundRadius(pl.M(46.0f));
+        b91Var.addView(bf0Var, j0f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
+        this.b = new pc0((hvb) null);
+        bf0 bf0Var2 = new bf0(context);
+        this.c = bf0Var2;
+        bf0Var2.setRoundRadius(pl.M(46.0f));
+        b91Var.addView(bf0Var2, j0f.d(46, 46.0f, 16, 13.0f, 0.0f, 13.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(19);
+        addView(linearLayout, j0f.p(-2, -1, 1.0f, 119));
+        TextView textView = new TextView(context);
+        this.f = textView;
+        textView.setTypeface(pl.o());
+        int i2 = lvb.G6;
+        jwb.X(textView, i2, hvbVar);
+        textView.setTextSize(1, 16.0f);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setSingleLine(true);
+        LinearLayout.LayoutParams k = j0f.k(0.0f, 0.0f, 0.0f, 4.33f, -1, -2);
+        this.h = k;
+        linearLayout.addView(textView, k);
+        ya6 ya6Var = new ya6(context, null);
+        this.n = ya6Var;
+        jwb.X(ya6Var, i2, hvbVar);
+        ya6Var.setTextSize(1, 13.0f);
+        ya6Var.setEllipsize(truncateAt);
+        ya6Var.setSingleLine(true);
+        linearLayout.addView(ya6Var, j0f.k(0.0f, 0.0f, 0.0f, 0.33f, -1, -2));
+        TextView textView2 = new TextView(context);
+        this.r = textView2;
+        jwb.X(textView2, lvb.z6, hvbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setEllipsize(truncateAt);
+        textView2.setSingleLine(true);
+        linearLayout.addView(textView2, j0f.o(-1, -2));
+        TextView textView3 = new TextView(context);
+        this.s = textView3;
+        textView3.setTypeface(pl.o());
+        textView3.setTextSize(1, 15.3f);
+        textView3.setGravity(5);
+        addView(textView3, j0f.q(-2, -2, 0.0f, 21, 8, 0, 20, 0));
+        SpannableString spannableString = new SpannableString("⭐️");
+        this.w = spannableString;
+        Drawable e = a10.e(context, 2131232783);
+        e.setBounds(0, 0, pl.M(21.0f), pl.M(21.0f));
+        spannableString.setSpan(new ImageSpan(e), 0, spannableString.length(), 33);
+        SpannableString spannableString2 = new SpannableString("TON");
+        this.x = spannableString2;
+        no2 no2Var = new no2(0, a10.e(context, 2131231964));
+        no2Var.d = false;
+        no2Var.c(pl.M(18.0f));
+        no2Var.s = pl.M(0.5f);
+        spannableString2.setSpan(no2Var, 0, spannableString2.length(), 33);
+    }
+
+    public static qo2 a(int i, String str) {
+        if (i != 44) {
+            return aga.a(i, str);
+        }
+        HashMap hashMap = F;
+        if (hashMap == null) {
+            hashMap = new HashMap();
+            F = hashMap;
+        }
+        qo2 qo2Var = (qo2) hashMap.get(str);
+        if (qo2Var == null) {
+            HashMap hashMap2 = F;
+            qo2 a = aga.a(44, str);
+            hashMap2.put(str, a);
+            return a;
+        }
+        return qo2Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            p7b p7bVar = this.a0;
-            if (p7bVar.k0 != null) {
-                View currentView = getCurrentView();
-                kk1 kk1Var = p7bVar.k0;
-                if (currentView == kk1Var) {
-                    boolean H = kk1Var.H(motionEvent.getX() - p7bVar.k0.getX(), motionEvent.getY() - p7bVar.k0.getY());
-                    kk1Var.Q0 = H;
-                    if (H && kk1Var.a1.b.canScrollHorizontally(-1)) {
-                        z = true;
-                        this.W = z;
-                    }
-                }
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        super.onDraw(canvas);
+        if (this.E) {
+            if (ag6.a0) {
+                M = 0.0f;
+            } else {
+                M = pl.M(72.0f);
             }
-            z = false;
-            this.W = z;
-        }
-        try {
-            boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
-            if (actionMasked != 1 && actionMasked != 3) {
-                return dispatchTouchEvent;
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ag6.a0) {
+                i = pl.M(72.0f);
+            } else {
+                i = 0;
             }
-            this.W = false;
-            return dispatchTouchEvent;
-        } catch (Throwable th) {
-            if (actionMasked == 1 || actionMasked == 3) {
-                this.W = false;
-            }
-            throw th;
+            canvas.drawRect(f, measuredHeight, measuredWidth - i, getMeasuredHeight(), lvb.j0);
         }
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!this.W && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
+    public final void onMeasure(int i, int i2) {
+        float f;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
+        if (this.y) {
+            f = 71.0f;
+        } else {
+            f = 58.0f;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!this.W && A(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void t() {
-        p7b p7bVar = this.a0;
-        p7bVar.p0(p7bVar.i0.getCurrentPosition(), true);
-        p7bVar.q0(false, 0.0f);
-    }
-
-    @Override
-    public final void v(boolean z) {
-        p7b p7bVar = this.a0;
-        float positionAnimated = p7bVar.i0.getPositionAnimated();
-        p7bVar.q0(!z, positionAnimated);
-        if (!z) {
-            p7bVar.p0(Math.round(positionAnimated), true);
-        }
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(pl.M(f), 1073741824));
     }
 }

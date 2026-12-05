@@ -16,9 +16,9 @@ public final class nt2 implements RequestDelegate {
     public final Object e;
     public final Object f;
 
-    public nt2(cw1 cw1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
+    public nt2(bw1 bw1Var, TLRPC.FileLocation[] fileLocationArr, String str, TLRPC.FileLocation[] fileLocationArr2, long j) {
         this.a = (byte) 2;
-        this.c = cw1Var;
+        this.c = bw1Var;
         this.d = fileLocationArr;
         this.e = str;
         this.f = fileLocationArr2;
@@ -37,15 +37,15 @@ public final class nt2 implements RequestDelegate {
                 ((ConferenceCall) obj4).lambda$poll$8((TL_phone.getGroupCallChainBlocks) obj3, this.b, (AtomicBoolean) obj2, (AtomicInteger) obj, tLObject, tL_error);
                 return;
             case 1:
-                ah7 ah7Var = (ah7) obj4;
+                kh7 kh7Var = (kh7) obj4;
                 TLRPC.TL_messages_setChatAvailableReactions tL_messages_setChatAvailableReactions = (TLRPC.TL_messages_setChatAvailableReactions) obj3;
-                aa2 aa2Var = (aa2) obj2;
-                ba2 ba2Var = (ba2) obj;
-                ah7Var.getClass();
+                z92 z92Var = (z92) obj2;
+                aa2 aa2Var = (aa2) obj;
+                kh7Var.getClass();
                 if (tLObject != null) {
-                    ah7Var.Z3((TLRPC.Updates) tLObject, false);
+                    kh7Var.Z3((TLRPC.Updates) tLObject, false);
                     long j = this.b;
-                    TLRPC.ChatFull N0 = ah7Var.N0(j);
+                    TLRPC.ChatFull N0 = kh7Var.N0(j);
                     if (N0 != null) {
                         if (N0 instanceof TLRPC.TL_chatFull) {
                             N0.flags |= 262144;
@@ -54,18 +54,18 @@ public final class nt2 implements RequestDelegate {
                             N0.flags |= 1073741824;
                         }
                         N0.available_reactions = tL_messages_setChatAvailableReactions.available_reactions;
-                        ah7Var.getMessagesStorage().Q1(N0, false);
+                        kh7Var.getMessagesStorage().Q1(N0, false);
                     }
-                    pl.e3(new au6(ah7Var, aa2Var, j, (byte) 6));
+                    pl.e3(new ku6(kh7Var, z92Var, j, (byte) 5));
                     return;
                 }
-                pl.e3(new hd7(ba2Var, tL_error, (byte) 8));
+                pl.e3(new fd7(aa2Var, tL_error, (byte) 9));
                 return;
             case 2:
-                pl.e3(new rt6(tL_error, (cw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
+                pl.e3(new bu6(tL_error, (bw1) obj4, tLObject, (TLRPC.FileLocation[]) obj3, (String) obj2, (TLRPC.FileLocation[]) obj, this.b));
                 return;
             default:
-                pl.e3(new pn1((ncb) obj4, tLObject, this.b, (View) obj3, (lcb) obj2, (ah7) obj, (byte) 6));
+                pl.e3(new on1((ceb) obj4, tLObject, this.b, (View) obj3, (aeb) obj2, (kh7) obj, (byte) 6));
                 return;
         }
     }

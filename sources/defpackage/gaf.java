@@ -1,47 +1,53 @@
 package defpackage;
+
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.util.AttributeSet;
+import android.util.Log;
+import android.util.TypedValue;
+import org.xmlpull.v1.XmlPullParser;
 public abstract class gaf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                pf6.i(ep9.j(i2, "negative size: "));
-                return;
+    public static xp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
+        xp xpVar;
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            int i2 = typedValue.type;
+            if (i2 >= 28 && i2 <= 31) {
+                return new xp((Object) null, (Object) null, typedValue.data, (byte) 3);
             }
-            a = haf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = haf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            try {
+                xpVar = xp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            } catch (Exception e) {
+                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
+                xpVar = null;
+            }
+            if (xpVar != null) {
+                return xpVar;
+            }
         }
-        throw new IndexOutOfBoundsException(a);
+        return new xp((Object) null, (Object) null, 0, (byte) 3);
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
+    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
+        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return typedArray.getString(i);
         }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = haf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return haf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return haf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        pf6.i(ep9.j(i2, "negative size: "));
         return null;
+    }
+
+    public static boolean c(XmlPullParser xmlPullParser, String str) {
+        if (xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
+        }
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

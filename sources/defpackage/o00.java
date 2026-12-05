@@ -22,7 +22,7 @@ public final class o00 {
     public AudioAttributes h;
 
     static {
-        String str = hic.a;
+        String str = wjc.a;
         j = "0";
         k = "1";
         l = "2";

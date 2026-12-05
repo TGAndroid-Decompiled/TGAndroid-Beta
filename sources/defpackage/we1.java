@@ -59,7 +59,7 @@ public final class we1 {
         }
     }
 
-    public final m63 c(int i) {
+    public final l63 c(int i) {
         float f;
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         int i2 = 0;
@@ -104,7 +104,7 @@ public final class we1 {
         } else if (this.g == 1) {
             i6 -= this.h - 1;
         }
-        return new m63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
+        return new l63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, Integer.MIN_VALUE, f, i5, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, Integer.MIN_VALUE, 0.0f, 0);
     }
 
     public final SpannableString d() {

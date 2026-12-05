@@ -1,36 +1,20 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class ib3 implements DialogInterface.OnClickListener {
-    public final byte a;
-    public final int b;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+public final class ib3 extends fla {
+    public final jb3 Q2;
 
-    public ib3(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public ib3(jb3 jb3Var, Activity activity, String str) {
+        super(activity, null, str, false, null, false, null);
+        this.Q2 = jb3Var;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = 2 - i;
-                if (i2 == this.b) {
-                    mka.v(-1);
-                    return;
-                } else {
-                    mka.v(i2);
-                    return;
-                }
-            default:
-                int i3 = 2 - i;
-                if (i3 == this.b) {
-                    mka.v(-1);
-                    return;
-                } else {
-                    mka.v(i3);
-                    return;
-                }
+    public final void G0(lm6 lm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
         }
+        pl.f3(new yw2(this, lm6Var, i), 250L);
     }
 }

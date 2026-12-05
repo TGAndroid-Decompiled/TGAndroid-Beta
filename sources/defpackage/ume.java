@@ -1,17 +1,21 @@
 package defpackage;
-public final class ume implements xv7 {
-    public static final ume a = new Object();
-
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class ume {
+    public static dke a(int i) {
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i != 3) {
+                        if (i != 4) {
+                            return null;
+                        }
+                        return dke.NEVER;
+                    }
+                    return dke.FAST_IF_RADIO_AWAKE;
+                }
+                return dke.UNMETERED_OR_DAILY;
+            }
+            return dke.UNMETERED_ONLY;
         }
-        throw new ClassCastException();
+        return dke.DEFAULT;
     }
 }

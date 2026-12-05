@@ -1,15 +1,22 @@
 package defpackage;
 
-import android.graphics.Path;
-public class csb extends Path {
-    private Path a;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class csb extends FrameLayout {
+    public TextView a;
 
-    public csb(Path path) {
-        this.a = path;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
     @Override
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        this.a.addRect(f, f2, f3, f4, direction);
+    public final void onDraw(Canvas canvas) {
     }
 }

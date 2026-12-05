@@ -1,18 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-public final class lc8 extends a {
-    public final rc8 I1;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class lc8 implements Runnable {
+    public final byte a;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout b;
+    public final int c;
 
-    public lc8(rc8 rc8Var, Activity activity) {
-        super(activity, null);
-        this.I1 = rc8Var;
+    public lc8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+        this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.c = i;
     }
 
     @Override
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        this.I1.b.invalidate();
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
+                }
+                return;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
+                    return;
+                }
+                return;
+        }
     }
 }

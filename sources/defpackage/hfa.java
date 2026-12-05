@@ -1,33 +1,62 @@
 package defpackage;
-public final class hfa {
-    public final nfa a;
-    public final fs b;
 
-    public hfa(nfa nfaVar, fs fsVar) {
-        this.a = nfaVar;
-        this.b = fsVar;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Logger;
+public final class hfa implements Executor {
+    public static final Logger f = Logger.getLogger(hfa.class.getName());
+    public final Executor a;
+    public final ArrayDeque b = new ArrayDeque();
+    public int c = 1;
+    public long d = 0;
+    public final yv4 e = new yv4(this);
+
+    public hfa(Executor executor) {
+        n4f.h(executor);
+        this.a = executor;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof hfa) {
-                hfa hfaVar = (hfa) obj;
-                if (!this.a.equals(hfaVar.a) || !this.b.equals(hfaVar.b)) {
-                    return false;
+    @Override
+    public final void execute(Runnable runnable) {
+        n4f.h(runnable);
+        synchronized (this.b) {
+            int i = this.c;
+            if (i != 4 && i != 3) {
+                long j = this.d;
+                boolean z = true;
+                gz9 gz9Var = new gz9(runnable, (byte) 1);
+                this.b.add(gz9Var);
+                this.c = 2;
+                try {
+                    this.a.execute(this.e);
+                    if (this.c == 2) {
+                        synchronized (this.b) {
+                            if (this.d == j && this.c == 2) {
+                                this.c = 3;
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                } catch (Error | RuntimeException e) {
+                    synchronized (this.b) {
+                        int i2 = this.c;
+                        if ((i2 != 1 && i2 != 2) || !this.b.removeLastOccurrence(gz9Var)) {
+                            z = false;
+                        }
+                        if (!(e instanceof RejectedExecutionException) || z) {
+                            throw e;
+                        }
+                    }
+                    return;
                 }
-                return true;
             }
-            return false;
+            this.b.add(runnable);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode();
-        return this.b.hashCode() + ((hashCode + (l74.SESSION_START.hashCode() * 31)) * 31);
     }
 
     public final String toString() {
-        return "SessionEvent(eventType=" + l74.SESSION_START + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+        return "SequentialExecutor@" + System.identityHashCode(this) + "{" + this.a + "}";
     }
 }

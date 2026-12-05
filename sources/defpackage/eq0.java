@@ -44,7 +44,7 @@ public final class eq0 extends AsyncTask {
             httpURLConnection.getInputStream().close();
             return null;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             return null;
         }
     }

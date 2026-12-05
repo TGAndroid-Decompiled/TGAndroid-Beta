@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class w2f {
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+public final class w2f implements gx7 {
+    public static final w2f a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        h7d.j(str);
+        throw new ClassCastException();
     }
 }

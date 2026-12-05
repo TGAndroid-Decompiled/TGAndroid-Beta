@@ -1,17 +1,14 @@
 package defpackage;
-public final class p2f implements xv7 {
-    public static final p2f a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, new krd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import java.math.RoundingMode;
+public abstract class p2f {
+    public static int a(long j, long j2) {
+        if (j > 0 && j2 > 0) {
+            long b0 = wjc.b0(j, 8000000L, j2, RoundingMode.HALF_UP);
+            if (b0 > 0 && b0 <= 2147483647L) {
+                return (int) b0;
+            }
         }
-        throw new ClassCastException();
+        return -2147483647;
     }
 }

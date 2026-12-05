@@ -33,8 +33,8 @@ public final class zs0 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.zs0.run():void");
     }
 
-    public zs0(nq5 nq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = nq5Var;
+    public zs0(uq5 uq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = uq5Var;
         this.d = i;
         this.e = str;
         this.f = inputFile;
@@ -44,13 +44,13 @@ public final class zs0 implements Runnable {
         this.c = j;
     }
 
-    public zs0(TLObject tLObject, int i, qd qdVar, Context context, long j, stb stbVar, av0 av0Var, p pVar) {
+    public zs0(TLObject tLObject, int i, qd qdVar, Context context, long j, hvb hvbVar, av0 av0Var, p pVar) {
         this.b = tLObject;
         this.d = i;
         this.e = qdVar;
         this.f = context;
         this.c = j;
-        this.h = stbVar;
+        this.h = hvbVar;
         this.n = av0Var;
         this.r = pVar;
     }

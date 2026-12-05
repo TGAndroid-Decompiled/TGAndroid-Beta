@@ -1,91 +1,65 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.media.MediaDescription;
 import android.net.Uri;
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.UUID;
-public final class vw6 {
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public final UUID a;
-    public final Uri b;
-    public final os5 c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final ks5 g;
-    public final byte[] h;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class vw6 implements Parcelable {
+    public static final Parcelable.Creator<vw6> CREATOR = new f41((byte) 26);
+    public final String a;
+    public final CharSequence b;
+    public final CharSequence c;
+    public final CharSequence d;
+    public final Bitmap e;
+    public byte[] f;
+    public final Uri h;
+    public final Bundle n;
+    public final Uri r;
+    public MediaDescription s;
 
-    static {
-        String str = hic.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
-        o = "6";
-        p = "7";
+    public vw6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
+        this.a = str;
+        this.b = charSequence;
+        this.c = charSequence2;
+        this.d = charSequence3;
+        this.e = bitmap;
+        this.h = uri;
+        this.n = bundle;
+        this.r = uri2;
     }
 
-    public vw6(uw6 uw6Var) {
-        boolean z;
-        byte[] bArr;
-        if (uw6Var.f && uw6Var.b == null) {
-            z = false;
-        } else {
-            z = true;
+    public final MediaDescription a() {
+        MediaDescription mediaDescription = this.s;
+        if (mediaDescription != null) {
+            return mediaDescription;
         }
-        v2f.p(z);
-        UUID uuid = uw6Var.a;
-        uuid.getClass();
-        this.a = uuid;
-        this.b = uw6Var.b;
-        this.c = uw6Var.c;
-        this.d = uw6Var.d;
-        this.f = uw6Var.f;
-        this.e = uw6Var.e;
-        this.g = uw6Var.g;
-        byte[] bArr2 = uw6Var.h;
-        if (bArr2 != null) {
-            bArr = Arrays.copyOf(bArr2, bArr2.length);
-        } else {
-            bArr = null;
-        }
-        this.h = bArr;
+        MediaDescription.Builder builder = new MediaDescription.Builder();
+        builder.setMediaId(this.a);
+        builder.setTitle(this.b);
+        builder.setSubtitle(this.c);
+        builder.setDescription(this.d);
+        builder.setIconBitmap(this.e);
+        builder.setIconUri(this.h);
+        builder.setExtras(this.n);
+        builder.setMediaUri(this.r);
+        MediaDescription build = builder.build();
+        this.s = build;
+        return build;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof vw6)) {
-            return false;
-        }
-        vw6 vw6Var = (vw6) obj;
-        if (this.a.equals(vw6Var.a) && Objects.equals(this.b, vw6Var.b) && Objects.equals(this.c, vw6Var.c) && this.d == vw6Var.d && this.f == vw6Var.f && this.e == vw6Var.e && this.g.equals(vw6Var.g) && Arrays.equals(this.h, vw6Var.h)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
-    public final int hashCode() {
-        int i2;
-        int hashCode = this.a.hashCode() * 31;
-        Uri uri = this.b;
-        if (uri != null) {
-            i2 = uri.hashCode();
-        } else {
-            i2 = 0;
-        }
-        int hashCode2 = this.c.hashCode();
-        int hashCode3 = this.g.hashCode();
-        return Arrays.hashCode(this.h) + ((hashCode3 + ((((((((hashCode2 + ((hashCode + i2) * 31)) * 31) + (this.d ? 1 : 0)) * 31) + (this.f ? 1 : 0)) * 31) + (this.e ? 1 : 0)) * 31)) * 31);
+    public final String toString() {
+        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        a().writeToParcel(parcel, i);
     }
 }

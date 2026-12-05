@@ -1,17 +1,20 @@
 package defpackage;
-public final class u9f implements xv7 {
-    public static final u9f a = new Object();
+public interface u9f {
+    boolean a(Object obj);
 
-    static {
-        zzb.y(zzb.p(ptd.class, new krd(1)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, hpe hpeVar);
+
+    void d(Object obj, byte[] bArr, int i, int i2, tnd tndVar);
+
+    void e(l0f l0fVar, l0f l0fVar2);
+
+    boolean f(l0f l0fVar, l0f l0fVar2);
+
+    int g(l0f l0fVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

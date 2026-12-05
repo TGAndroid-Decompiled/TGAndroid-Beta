@@ -1,14 +1,17 @@
 package defpackage;
+public final class awe implements gx7 {
+    public static final awe a = new Object();
 
-import java.io.Closeable;
-import java.io.IOException;
-public abstract class awe {
-    public static void a(Closeable closeable) {
-        if (closeable != null) {
-            try {
-                closeable.close();
-            } catch (IOException unused) {
-            }
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

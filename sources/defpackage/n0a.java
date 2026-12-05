@@ -1,154 +1,123 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.ViewConfiguration;
-import android.view.animation.AnimationUtils;
-import android.view.animation.DecelerateInterpolator;
-public final class n0a {
-    public static final float v = 0.6f;
-    public static final float[] w = new float[101];
-    public static final float x;
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public long l;
-    public int m;
-    public float n;
-    public float o;
-    public float p;
-    public final DecelerateInterpolator r;
-    public float t;
-    public final float u;
-    public boolean q = true;
-    public final boolean s = true;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+public final class n0a implements hpc {
+    public final Application a;
+    public final gpc b;
+    public final Bundle c;
+    public final h76 d;
+    public final bp e;
 
-    static {
-        float f;
-        float f2;
-        float f3 = 0.0f;
-        for (int i = 0; i <= 100; i++) {
-            float f4 = i / 100.0f;
-            float f5 = 1.0f;
-            while (true) {
-                float z = dq1.z(f5, f3, 2.0f, f3);
-                float f6 = 1.0f - z;
-                f = 3.0f * z * f6;
-                f2 = z * z * z;
-                float f7 = zzb.f(z, v, f6 * 0.4f, f) + f2;
-                if (Math.abs(f7 - f4) < 1.0E-5d) {
-                    break;
-                } else if (f7 > f4) {
-                    f5 = z;
-                } else {
-                    f3 = z;
-                }
+    public n0a(Application application, m0a m0aVar, Bundle bundle) {
+        gpc gpcVar;
+        this.e = m0aVar.g();
+        this.d = m0aVar.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            gpcVar = gpc.H;
+            if (gpcVar == null) {
+                gpcVar = new gpc(application);
+                gpc.H = gpcVar;
             }
-            w[i] = f + f2;
-        }
-        w[100] = 1.0f;
-        x = 1.0f;
-        x = 1.0f / e(1.0f);
-    }
-
-    public n0a(Context context, DecelerateInterpolator decelerateInterpolator) {
-        this.r = decelerateInterpolator;
-        this.u = context.getResources().getDisplayMetrics().density * 160.0f * 386.0878f * ViewConfiguration.getScrollFriction();
-    }
-
-    public static float e(float f) {
-        float z;
-        float f2 = f * 8.0f;
-        if (f2 < 1.0f) {
-            z = f2 - (1.0f - ((float) Math.exp(-f2)));
         } else {
-            z = en4.z(1.0f, (float) Math.exp(1.0f - f2), 0.63212055f, 0.36787945f);
+            gpcVar = new gpc(null);
         }
-        return z * x;
+        this.b = gpcVar;
     }
 
-    public final void a() {
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-    }
-
-    public final boolean b() {
-        float interpolation;
-        if (this.q) {
-            return false;
-        }
-        int currentAnimationTimeMillis = (int) (AnimationUtils.currentAnimationTimeMillis() - this.l);
-        int i = this.m;
-        if (currentAnimationTimeMillis < i) {
-            boolean z = this.a;
-            if (z) {
-                if (z) {
-                    float f = currentAnimationTimeMillis / i;
-                    int i2 = (int) (f * 100.0f);
-                    float f2 = i2 / 100.0f;
-                    int i3 = i2 + 1;
-                    float[] fArr = w;
-                    float f3 = fArr[i2];
-                    float z2 = en4.z(fArr[i3], f3, (f - f2) / ((i3 / 100.0f) - f2), f3);
-                    int i4 = this.b;
-                    int round = Math.round((this.d - i4) * z2) + i4;
-                    this.j = round;
-                    int min = Math.min(round, this.g);
-                    this.j = min;
-                    this.j = Math.max(min, this.f);
-                    int i5 = this.c;
-                    int round2 = Math.round(z2 * (this.e - i5)) + i5;
-                    this.k = round2;
-                    int min2 = Math.min(round2, this.i);
-                    this.k = min2;
-                    int max = Math.max(min2, this.h);
-                    this.k = max;
-                    if (this.j == this.d && max == this.e) {
-                        this.q = true;
-                    }
+    @Override
+    public final epc c(Class cls, b43 b43Var) {
+        Constructor a;
+        epc b;
+        AutoCloseable autoCloseable;
+        Application application;
+        Constructor a2;
+        b43Var.getClass();
+        String str = (String) b43Var.b(fcf.e);
+        if (str != null) {
+            if (b43Var.b(upd.a) != null && b43Var.b(upd.b) != null) {
+                Application application2 = (Application) b43Var.b(gpc.I);
+                boolean isAssignableFrom = ql.class.isAssignableFrom(cls);
+                if (isAssignableFrom && application2 != null) {
+                    a2 = o0a.a(cls, o0a.a);
+                } else {
+                    a2 = o0a.a(cls, o0a.b);
                 }
-                return true;
-            }
-            float f4 = currentAnimationTimeMillis * this.n;
-            DecelerateInterpolator decelerateInterpolator = this.r;
-            if (decelerateInterpolator == null) {
-                interpolation = e(f4);
+                if (a2 == null) {
+                    return this.b.c(cls, b43Var);
+                }
+                if (isAssignableFrom && application2 != null) {
+                    return o0a.b(cls, a2, application2, upd.a(b43Var));
+                }
+                return o0a.b(cls, a2, upd.a(b43Var));
+            } else if (this.d != null) {
+                h76 h76Var = this.d;
+                if (h76Var != null) {
+                    boolean isAssignableFrom2 = ql.class.isAssignableFrom(cls);
+                    if (isAssignableFrom2 && this.a != null) {
+                        a = o0a.a(cls, o0a.a);
+                    } else {
+                        a = o0a.a(cls, o0a.b);
+                    }
+                    if (a == null) {
+                        if (this.a != null) {
+                            return this.b.j(cls);
+                        }
+                        tj5 tj5Var = tj5.F;
+                        if (tj5Var == null) {
+                            tj5Var = new tj5((byte) 29);
+                            tj5.F = tj5Var;
+                        }
+                        return tj5Var.j(cls);
+                    }
+                    bp bpVar = this.e;
+                    bpVar.getClass();
+                    Bundle bundle = this.c;
+                    Bundle c = bpVar.c(str);
+                    Class[] clsArr = f0a.f;
+                    f0a a3 = v6f.a(c, bundle);
+                    g0a g0aVar = new g0a(str, a3);
+                    g0aVar.a(bpVar, h76Var);
+                    g76 g76Var = ((r76) h76Var).b;
+                    if (g76Var != g76.b && g76Var.compareTo(g76.d) < 0) {
+                        h76Var.a(new ae3(h76Var, bpVar, (byte) 1));
+                    } else {
+                        bpVar.g();
+                    }
+                    if (isAssignableFrom2 && (application = this.a) != null) {
+                        b = o0a.b(cls, a, application, a3);
+                    } else {
+                        b = o0a.b(cls, a, a3);
+                    }
+                    epc epcVar = b;
+                    epcVar.getClass();
+                    fpc fpcVar = epcVar.a;
+                    if (fpcVar.d) {
+                        fpc.a(g0aVar);
+                        return epcVar;
+                    }
+                    synchronized (fpcVar.a) {
+                        autoCloseable = (AutoCloseable) fpcVar.b.put("androidx.lifecycle.savedstate.vm.tag", g0aVar);
+                    }
+                    fpc.a(autoCloseable);
+                    return epcVar;
+                }
+                ucc.f("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+                return null;
             } else {
-                interpolation = decelerateInterpolator.getInterpolation(f4);
+                xob.c("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+                return null;
             }
-            this.j = Math.round(this.o * interpolation) + this.b;
-            this.k = Math.round(interpolation * this.p) + this.c;
-            return true;
         }
-        this.j = this.d;
-        this.k = this.e;
-        this.q = true;
-        return true;
+        xob.c("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
+        return null;
     }
 
-    public final void c(int r10, int r11, int r12, int r13, int r14, int r15, int r16, int r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.n0a.c(int, int, int, int, int, int, int, int):void");
-    }
-
-    public final void d(int i, int i2) {
-        this.a = false;
-        this.q = false;
-        this.m = i2;
-        this.l = AnimationUtils.currentAnimationTimeMillis();
-        this.b = 0;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-        this.o = 0.0f;
-        this.p = i;
-        this.n = 1.0f / this.m;
+    @Override
+    public final epc f(zj2 zj2Var, b43 b43Var) {
+        return wub.a(this, zj2Var, b43Var);
     }
 }

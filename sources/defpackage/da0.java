@@ -1,5 +1,5 @@
 package defpackage;
-public final class da0 extends q13 {
+public final class da0 extends p13 {
     public final Double a;
     public final int b;
     public final boolean c;
@@ -20,11 +20,11 @@ public final class da0 extends q13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof q13) {
-            q13 q13Var = (q13) obj;
+        if (obj instanceof p13) {
+            p13 p13Var = (p13) obj;
             Double d = this.a;
-            if (d != null ? d.equals(((da0) q13Var).a) : ((da0) q13Var).a == null) {
-                da0 da0Var = (da0) q13Var;
+            if (d != null ? d.equals(((da0) p13Var).a) : ((da0) p13Var).a == null) {
+                da0 da0Var = (da0) p13Var;
                 if (this.b == da0Var.b && this.c == da0Var.c && this.d == da0Var.d && this.e == da0Var.e && this.f == da0Var.f) {
                     return true;
                 }
@@ -65,6 +65,6 @@ public final class da0 extends q13 {
         sb.append(", ramUsed=");
         sb.append(this.e);
         sb.append(", diskUsed=");
-        return x07.p(sb, this.f, "}");
+        return wx6.q(sb, this.f, "}");
     }
 }

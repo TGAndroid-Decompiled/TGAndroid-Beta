@@ -1,35 +1,41 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class xq5 implements Runnable {
-    public final byte a;
-    public final yq5 b;
-    public final long c;
-    public final long d;
+import android.net.Uri;
+import android.os.AsyncTask;
+import java.net.HttpURLConnection;
+public final class xq5 extends AsyncTask {
+    public final yq5 a;
+    public boolean b = true;
+    public HttpURLConnection c;
+    public final boolean d;
+    public final kr5 e;
 
-    public xq5(yq5 yq5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = yq5Var;
-        this.c = j;
-        this.d = j2;
+    public xq5(kr5 kr5Var, yq5 yq5Var) {
+        this.e = kr5Var;
+        this.a = yq5Var;
+        this.d = Uri.parse(yq5Var.i.g).getQueryParameter("s") != null;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                yq5 yq5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = yq5Var.h.u;
-                String str = yq5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                pl.e3(new xq5(yq5Var, j, j2, (byte) 1));
-                return;
-            default:
-                rq5 rq5Var = this.b.a;
-                es7.f(rq5Var.o).k(142, rq5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
-                return;
+    public final java.lang.Object doInBackground(java.lang.Object[] r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xq5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        this.e.s.b(new wq5(this, (byte) 0));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        String str = (String) obj;
+        kr5 kr5Var = this.e;
+        vq3 vq3Var = kr5Var.s;
+        if (str != null) {
+            vq3Var.b(new oh5(this, str, (byte) 8));
+        } else if (this.b) {
+            vq3Var.b(new oq5(kr5Var, this.a.e, (byte) 1));
         }
+        vq3Var.b(new wq5(this, (byte) 1));
     }
 }

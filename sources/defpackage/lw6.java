@@ -1,65 +1,84 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lw6 implements Parcelable {
-    public static final Parcelable.Creator<lw6> CREATOR = new f41((byte) 26);
-    public final String a;
-    public final CharSequence b;
-    public final CharSequence c;
-    public final CharSequence d;
-    public final Bitmap e;
-    public byte[] f;
-    public final Uri h;
-    public final Bundle n;
-    public final Uri r;
-    public MediaDescription s;
+import android.media.AudioTrack;
+import android.os.Handler;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class lw6 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public lw6(String str, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, Bitmap bitmap, Uri uri, Bundle bundle, Uri uri2) {
-        this.a = str;
-        this.b = charSequence;
-        this.c = charSequence2;
-        this.d = charSequence3;
-        this.e = bitmap;
-        this.h = uri;
-        this.n = bundle;
-        this.r = uri2;
+    public lw6(TLObject tLObject, kh7 kh7Var, j9a j9aVar) {
+        this.a = (byte) 22;
+        this.d = tLObject;
+        this.c = kh7Var;
+        this.b = j9aVar;
     }
 
-    public final MediaDescription a() {
-        MediaDescription mediaDescription = this.s;
-        if (mediaDescription != null) {
-            return mediaDescription;
+    private final void a() {
+        AudioTrack audioTrack = (AudioTrack) this.c;
+        Handler handler = (Handler) this.b;
+        nc6 nc6Var = (nc6) this.d;
+        try {
+            audioTrack.flush();
+            audioTrack.release();
+            if (handler.getLooper().getThread().isAlive()) {
+                handler.post(new f00(nc6Var, (byte) 5));
+            }
+            synchronized (i50.s) {
+                int i = i50.u - 1;
+                i50.u = i;
+                if (i == 0) {
+                    ScheduledExecutorService scheduledExecutorService = i50.t;
+                    scheduledExecutorService.getClass();
+                    scheduledExecutorService.shutdown();
+                    i50.t = null;
+                }
+            }
+        } catch (Throwable th) {
+            if (handler.getLooper().getThread().isAlive()) {
+                handler.post(new f00(nc6Var, (byte) 5));
+            }
+            synchronized (i50.s) {
+                int i2 = i50.u - 1;
+                i50.u = i2;
+                if (i2 == 0) {
+                    ScheduledExecutorService scheduledExecutorService2 = i50.t;
+                    scheduledExecutorService2.getClass();
+                    scheduledExecutorService2.shutdown();
+                    i50.t = null;
+                }
+                throw th;
+            }
         }
-        MediaDescription.Builder builder = new MediaDescription.Builder();
-        builder.setMediaId(this.a);
-        builder.setTitle(this.b);
-        builder.setSubtitle(this.c);
-        builder.setDescription(this.d);
-        builder.setIconBitmap(this.e);
-        builder.setIconUri(this.h);
-        builder.setExtras(this.n);
-        builder.setMediaUri(this.r);
-        MediaDescription build = builder.build();
-        this.s = build;
-        return build;
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lw6.run():void");
     }
 
-    public final String toString() {
-        return ((Object) this.b) + ", " + ((Object) this.c) + ", " + ((Object) this.d);
+    public lw6(Object obj, TLObject tLObject, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = tLObject;
+        this.b = obj2;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        a().writeToParcel(parcel, i);
+    public lw6(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+        this.d = obj3;
+    }
+
+    public lw6(TLRPC.TL_error tL_error, fkc fkcVar, fkc fkcVar2) {
+        this.a = (byte) 20;
+        this.b = tL_error;
+        this.c = fkcVar;
+        this.d = fkcVar2;
     }
 }

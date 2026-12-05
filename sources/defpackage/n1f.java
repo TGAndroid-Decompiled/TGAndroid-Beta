@@ -1,12 +1,17 @@
 package defpackage;
-public abstract class n1f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            if (obj == null || !obj.equals(obj2)) {
-                return false;
-            }
-            return true;
+public final class n1f implements gx7 {
+    public static final n1f a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, new atd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return true;
+        throw new ClassCastException();
     }
 }

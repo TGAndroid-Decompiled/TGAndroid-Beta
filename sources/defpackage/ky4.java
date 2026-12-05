@@ -1,36 +1,49 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.List;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
 public final class ky4 {
-    public final List a;
-    public final boolean b;
+    public static final int w = ViewConfiguration.getTapTimeout();
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final ly4 f;
+    public final ly4 g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public MotionEvent m;
+    public MotionEvent n;
+    public boolean o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public boolean t;
+    public VelocityTracker v;
+    public long u = ViewConfiguration.getLongPressTimeout();
+    public final d1 e = new d1(this, (byte) 5);
 
-    public ky4(List list, boolean z) {
-        this.a = list;
-        this.b = z;
-        if (!list.isEmpty()) {
-            if (list.size() > 1) {
-                List<i43> list2 = list;
-                int i = 0;
-                if (!(list2 instanceof Collection) || !list2.isEmpty()) {
-                    for (i43 i43Var : list2) {
-                        if ((i43Var instanceof my4) && (i = i + 1) < 0) {
-                            throw new ArithmeticException("Count overflow has happened.");
-                        }
-                    }
-                }
-                if (i > 0 && i != this.a.size()) {
-                    pf6.i("Digital Credential Option cannot be used with other credential option.");
-                    throw null;
-                }
-                for (i43 i43Var2 : this.a) {
-                }
-                return;
-            }
+    public ky4(Context context, ly4 ly4Var) {
+        this.f = ly4Var;
+        this.g = ly4Var;
+        if (context != null) {
+            this.t = true;
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+            int scaledTouchSlop = viewConfiguration.getScaledTouchSlop();
+            int scaledDoubleTapSlop = viewConfiguration.getScaledDoubleTapSlop();
+            this.c = viewConfiguration.getScaledMinimumFlingVelocity();
+            this.d = viewConfiguration.getScaledMaximumFlingVelocity();
+            this.a = scaledTouchSlop * scaledTouchSlop;
+            this.b = scaledDoubleTapSlop * scaledDoubleTapSlop;
             return;
         }
-        pf6.i("credentialOptions should not be empty");
+        zf6.i("Context must not be null");
         throw null;
     }
 }

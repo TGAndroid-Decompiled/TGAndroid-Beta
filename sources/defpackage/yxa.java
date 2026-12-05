@@ -1,142 +1,115 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
-public final class yxa implements qic {
-    public final q0b a;
-    public final long b;
-    public final k11 c;
-    public final long d;
-    public final TL_stars.TL_starGiftUnique e;
-    public final TL_wallet.nftItem f;
-    public final l05 g;
-    public final boolean h;
-    public final String i;
+import android.content.Context;
+import android.view.MenuItem;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
+public final class yxa extends g9 implements m67 {
+    public Context c;
+    public ActionBarContextView d;
+    public aj2 e;
+    public WeakReference f;
+    public boolean h;
+    public o67 n;
 
-    public yxa(q0b q0bVar, long j, k11 k11Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, l05 l05Var, boolean z, String str) {
-        this.a = q0bVar;
-        this.b = j;
-        this.c = k11Var;
-        this.d = j2;
-        this.e = tL_starGiftUnique;
-        this.f = nftitem;
-        this.g = l05Var;
-        this.h = z;
-        this.i = str;
+    @Override
+    public final boolean B(o67 o67Var, MenuItem menuItem) {
+        return ((ofa) this.e.b).B(this, menuItem);
     }
 
     @Override
-    public final void a(Object obj) {
-        TLRPC.User user;
-        qic qicVar;
-        String message;
-        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
-        q0b q0bVar = this.a;
-        int i = (c.D(q0bVar.a).A() > max ? 1 : (c.D(q0bVar.a).A() == max ? 0 : -1));
-        k11 k11Var = this.c;
-        uy1 uy1Var = null;
-        if (i < 0) {
-            k11Var.b();
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, q0bVar.H0, q0bVar.getContext());
-            String M0 = qf6.M0(2131742699, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.S = M0;
-            qdVar.U = qf6.V(null, null, 2131742698, c.r(max, false));
-            alertDialog$Builder.g(qf6.M0(2131742697, null), null);
-            alertDialog$Builder.j(qf6.M0(2131742545, null), new qxa(q0bVar, (byte) 1));
-            alertDialog$Builder.o();
+    public final void R1(o67 o67Var) {
+        h();
+        c9 c9Var = this.d.d;
+        if (c9Var != null) {
+            c9Var.l();
+        }
+    }
+
+    @Override
+    public final void b() {
+        if (this.h) {
             return;
         }
-        final long j = this.d;
-        if (j > 0) {
-            user = ah7.s1(q0bVar.a).X1(Long.valueOf(j));
+        this.h = true;
+        this.e.F(this);
+    }
+
+    @Override
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
+        }
+        return null;
+    }
+
+    @Override
+    public final o67 d() {
+        return this.n;
+    }
+
+    @Override
+    public final cnb e() {
+        return new cnb(this.d.getContext());
+    }
+
+    @Override
+    public final CharSequence f() {
+        return this.d.getSubtitle();
+    }
+
+    @Override
+    public final CharSequence g() {
+        return this.d.getTitle();
+    }
+
+    @Override
+    public final void h() {
+        this.e.K(this, this.n);
+    }
+
+    @Override
+    public final boolean i() {
+        return this.d.J;
+    }
+
+    @Override
+    public final void l(View view) {
+        WeakReference weakReference;
+        this.d.setCustomView(view);
+        if (view != null) {
+            weakReference = new WeakReference(view);
         } else {
-            user = null;
+            weakReference = null;
         }
-        final long e = ygc.h(q0bVar.a).e();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
-        final TLRPC.Document document = tL_starGiftUnique.getDocument();
-        final int i2 = q0bVar.a;
-        c D = c.D(i2);
-        cr7 cr7Var = new cr7(q0bVar, k11Var, this.g, (byte) 10);
-        int i3 = (j > e ? 1 : (j == e ? 0 : -1));
-        final boolean z = this.h;
-        final String str = this.i;
-        if (i3 != 0) {
-            if (z) {
-                qicVar = null;
-            } else {
-                qicVar = new qic() {
-                    @Override
-                    public final void a(Object obj2) {
-                        Object a0;
-                        Boolean bool = (Boolean) obj2;
-                        if (bool.booleanValue()) {
-                            c3b.v(i2, false).M(e);
-                        }
-                        boolean booleanValue = bool.booleanValue();
-                        String str2 = str;
-                        if (booleanValue) {
-                            a0 = pl.U2(qf6.a0(null, null, 2131749836, str2, vh3.s(j)));
-                        } else {
-                            a0 = qf6.a0(null, null, 2131749573, str2);
-                        }
-                        pl.e3(new jya((Object) null, document, a0, (byte) 1));
-                    }
-                };
-            }
-        } else {
-            qicVar = new qic() {
-                @Override
-                public final void a(Object obj2) {
-                    boolean booleanValue = ((Boolean) obj2).booleanValue();
-                    TLRPC.Document document2 = document;
-                    if (!booleanValue) {
-                        if (!z) {
-                            pl.e3(new jya((Object) null, document2, qf6.a0(null, null, 2131749573, str), (byte) 1));
-                            return;
-                        }
-                        return;
-                    }
-                    int i4 = i2;
-                    c3b v = c3b.v(i4, false);
-                    long j2 = e;
-                    v.M(j2);
-                    String str2 = tL_starGiftUnique.slug;
-                    HashMap hashMap = gy7.a;
-                    if (!TextUtils.isEmpty(str2)) {
-                        pl.f3(new pp1(i4, 0, str2, false), gy7.c[0]);
-                    }
-                    pl.e3(new jya(new r37((byte) 4, j2), document2, qf6.M0(2131750053, null), (byte) 1));
-                }
-            };
-        }
-        try {
-            int indexOf = stargiftdepositpayload.nft_address.indexOf(58);
-            String str2 = stargiftdepositpayload.nft_address;
-            if (indexOf >= 0) {
-                str2 = c.i0(str2, true);
-            }
-            String str3 = str2;
-            s85 i4 = c.i(stargiftdepositpayload);
-            if (qicVar != null) {
-                uy1Var = new uy1(D, qicVar, (byte) 27);
-            }
-            D.r0(user, str3, 0L, null, null, this.f, null, cr7Var, uy1Var, i4, null, null);
-        } catch (Exception e2) {
-            c.n("depositNFT: invalid payload", e2);
-            if (e2.getMessage() == null) {
-                message = "NULL_ERROR";
-            } else {
-                message = e2.getMessage();
-            }
-            cr7Var.a(message);
-        }
+        this.f = weakReference;
+    }
+
+    @Override
+    public final void m(int i) {
+        n(this.c.getString(i));
+    }
+
+    @Override
+    public final void n(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override
+    public final void o(int i) {
+        p(this.c.getString(i));
+    }
+
+    @Override
+    public final void p(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override
+    public final void q(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
     }
 }

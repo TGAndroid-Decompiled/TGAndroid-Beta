@@ -1,3 +1,3 @@
 package defpackage;
-public interface t94 {
+public abstract class t94 extends rg0 {
 }

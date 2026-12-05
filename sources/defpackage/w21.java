@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.LinkedList;
-public final class w21 implements su3 {
+public final class w21 implements tu3 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -13,7 +13,7 @@ public final class w21 implements su3 {
     }
 
     @Override
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    public final void a(axa axaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -27,82 +27,82 @@ public final class w21 implements su3 {
                 }
                 return;
             case 1:
-                x22 x22Var = (x22) obj2;
+                w22 w22Var = (w22) obj2;
                 tr0 tr0Var = (tr0) obj;
-                if (x22Var.z2 == nvaVar) {
-                    x22Var.H1.C(1.0f);
-                    x22Var.I1.C(1.0f);
-                    x22Var.H1.t();
-                    x22Var.I1.t();
-                    x22Var.d.invalidate();
+                if (w22Var.z2 == axaVar) {
+                    w22Var.H1.D(1.0f);
+                    w22Var.I1.D(1.0f);
+                    w22Var.H1.t();
+                    w22Var.I1.t();
+                    w22Var.d.invalidate();
                     tr0Var.run();
                     return;
                 }
                 return;
             case 2:
-                r32 r32Var = (r32) obj2;
+                q32 q32Var = (q32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (nvaVar == r32Var.H) {
-                    r32Var.H = null;
+                if (axaVar == q32Var.H) {
+                    q32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
                     }
-                    Runnable runnable2 = r32Var.F;
+                    Runnable runnable2 = q32Var.F;
                     if (runnable2 != null) {
                         runnable2.run();
                     }
-                    float f3 = r32Var.h;
+                    float f3 = q32Var.h;
                     if (f3 != -1.0f) {
-                        boolean z2 = r32Var.s;
-                        r32Var.s = true;
-                        r32Var.setOffsetY(f3);
-                        r32Var.h = -1.0f;
-                        r32Var.s = z2;
+                        boolean z2 = q32Var.s;
+                        q32Var.s = true;
+                        q32Var.setOffsetY(f3);
+                        q32Var.h = -1.0f;
+                        q32Var.s = z2;
                     }
-                    r32Var.n = -2.1474836E9f;
+                    q32Var.n = -2.1474836E9f;
                     return;
                 }
                 return;
             case 3:
-                ((jz4) obj2).b(0.0f);
-                ((vl4) obj).run();
+                ((rz4) obj2).b(0.0f);
+                ((qk4) obj).run();
                 return;
             case 4:
-                e48 e48Var = (e48) obj2;
-                nl7 nl7Var = (nl7) obj;
-                LinkedList linkedList = e48Var.V;
-                e48Var.U = null;
-                nl7Var.A = null;
-                nl7Var.z();
+                n58 n58Var = (n58) obj2;
+                yl7 yl7Var = (yl7) obj;
+                LinkedList linkedList = n58Var.V;
+                n58Var.U = null;
+                yl7Var.A = null;
+                yl7Var.z();
                 if (!z) {
-                    nl7Var.f = 1.0f;
-                    nl7Var.z();
+                    yl7Var.f = 1.0f;
+                    yl7Var.z();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        e48Var.W.poll();
+                        n58Var.W.poll();
                         return;
                     }
                     return;
                 }
                 return;
             case 5:
-                nda ndaVar = (nda) obj2;
-                nva nvaVar2 = (nva) obj;
+                uea ueaVar = (uea) obj2;
+                axa axaVar2 = (axa) obj;
                 if (!z) {
-                    ndaVar.z.remove(nvaVar2);
-                    nvaVar.d();
+                    ueaVar.A.remove(axaVar2);
+                    axaVar.d();
                     return;
                 }
                 return;
             default:
-                ly1 ly1Var = (ly1) obj2;
-                nva nvaVar3 = (nva) obj;
+                ky1 ky1Var = (ky1) obj2;
+                axa axaVar3 = (axa) obj;
                 if (!z) {
-                    ly1Var.z.remove(nvaVar3);
-                    nvaVar.d();
+                    ky1Var.A.remove(axaVar3);
+                    axaVar.d();
                     return;
                 }
-                ly1Var.getClass();
+                ky1Var.getClass();
                 return;
         }
     }

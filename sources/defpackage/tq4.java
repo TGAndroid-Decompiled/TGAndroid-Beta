@@ -1,17 +1,9 @@
 package defpackage;
 
-import android.graphics.Typeface;
-public final class tq4 {
-    public final Typeface a;
-    public final int b;
+import android.database.Cursor;
+import android.net.Uri;
+public interface tq4 {
+    void close();
 
-    public tq4(int i) {
-        this.a = null;
-        this.b = i;
-    }
-
-    public tq4(Typeface typeface) {
-        this.a = typeface;
-        this.b = 0;
-    }
+    Cursor y(Uri uri, String[] strArr, String[] strArr2);
 }

@@ -1,105 +1,141 @@
 package defpackage;
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-public final class p25 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+public final class p25 extends ewe {
+    public final boolean a;
+    public final Paint b = new Paint();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public final t25 g;
 
-    public final RectF a(float f, float f2, float f3, float f4) {
-        RectF rectF;
-        int i = this.b;
-        ArrayList arrayList = this.a;
-        if (i < arrayList.size()) {
-            rectF = (RectF) arrayList.get(this.b);
-            rectF.set(f, f2, f3, f4);
+    public p25(t25 t25Var, boolean z) {
+        this.g = t25Var;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Paint(1);
+        this.e = -1;
+        this.f = -1;
+        this.a = z;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    }
+
+    @Override
+    public final void b() {
+        this.e = -1;
+    }
+
+    @Override
+    public final void c(Canvas canvas) {
+        boolean z;
+        Paint paint;
+        float f;
+        Paint paint2;
+        float f2;
+        Paint paint3;
+        t25 t25Var;
+        float f3;
+        float f4;
+        t25 t25Var2 = this.g;
+        Rect bounds = t25Var2.getBounds();
+        int width = bounds.width();
+        int height = bounds.height();
+        float f5 = width;
+        int ceil = (int) Math.ceil(f5 / 5.0f);
+        float f6 = height;
+        int ceil2 = (int) Math.ceil(f6 / 5.0f);
+        boolean z2 = this.a;
+        if (z2) {
+            z = t25Var2.w;
         } else {
-            rectF = new RectF(f, f2, f3, f4);
-            arrayList.add(rectF);
+            z = t25Var2.x;
         }
-        this.b++;
-        return rectF;
-    }
-
-    public final void b(float f, float f2, float f3) {
-        int i = 0;
-        while (i < this.b) {
-            RectF rectF = (RectF) this.a.get(i);
-            float f4 = rectF.right;
-            if (f4 > 0.0f) {
-                float f5 = rectF.bottom;
-                if (f5 > f) {
-                    float f6 = rectF.left;
-                    if (f6 < f2) {
-                        float f7 = rectF.top;
-                        if (f7 < f3) {
-                            if (f6 < 0.0f) {
-                                rectF.left = 0.0f;
-                            }
-                            if (f7 < f) {
-                                rectF.top = f;
-                            }
-                            if (f4 > f2) {
-                                rectF.right = f2;
-                            }
-                            if (f5 > f3) {
-                                rectF.bottom = f3;
-                            }
-                            i++;
-                        }
-                    }
-                }
+        Paint paint4 = this.c;
+        Paint paint5 = this.d;
+        if (!z && this.e == width && this.f == height) {
+            t25Var = t25Var2;
+            paint2 = paint4;
+            f2 = f5;
+            paint3 = paint5;
+        } else {
+            int i = t25Var2.y;
+            if (i != 1 && i != 4) {
+                paint = paint4;
+                f = f5;
+            } else {
+                paint = paint4;
+                f = f6;
             }
-            d(i);
-        }
-    }
-
-    public final RectF c(int i) {
-        if (i >= 0 && i < this.b) {
-            return (RectF) this.a.get(i);
-        }
-        pf6.g(this.b, ep9.l(i, "index=", ", size="));
-        return null;
-    }
-
-    public final void d(int i) {
-        int i2;
-        if (i >= 0 && i < (i2 = this.b)) {
-            int i3 = i2 - 1;
-            ArrayList arrayList = this.a;
-            RectF rectF = (RectF) arrayList.get(i);
-            if (i != i3) {
-                arrayList.set(i, (RectF) arrayList.get(i3));
-                arrayList.set(i3, rectF);
+            if (z2) {
+                u25 u25Var = t25Var2.E;
+                u25Var.getClass();
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                paint2.setShader(t25Var2.l(u25Var, f, 0.0f, -1, 5));
+                u25 u25Var2 = t25Var2.F;
+                u25Var2.getClass();
+                paint3.setShader(t25Var2.l(u25Var2, f, 0.0f, t25Var2.I, 5));
+                t25Var = t25Var2;
+            } else {
+                paint2 = paint;
+                f2 = f5;
+                paint3 = paint5;
+                u25 u25Var3 = t25Var2.G;
+                u25Var3.getClass();
+                t25Var = t25Var2;
+                paint3.setShader(t25Var2.l(u25Var3, f, 0.0f, t25Var2.K, 1));
             }
-            this.b = i3;
+            this.e = width;
+            this.f = height;
+            if (z2) {
+                t25Var.w = false;
+            } else {
+                t25Var.x = false;
+            }
+        }
+        Paint paint6 = this.b;
+        if (!z2) {
+            paint3.setAlpha(paint6.getAlpha());
+            canvas.drawRect(0.0f, 0.0f, f2, f6, paint3);
             return;
         }
-        pf6.g(this.b, ep9.l(i, "index=", ", size="));
+        Paint paint7 = paint3;
+        canvas.save();
+        canvas.scale(5.0f, 5.0f);
+        float f7 = ceil;
+        float f8 = ceil2;
+        int saveLayer = canvas.saveLayer(0.0f, 0.0f, f7, f8, paint6);
+        if (z2) {
+            canvas.drawColor((t25Var.I & 16777215) | (-16777216));
+            canvas.save();
+            canvas.scale(0.2f, 0.2f);
+            float f9 = t25Var.d;
+            float f10 = bounds.left + f9;
+            float f11 = t25Var.e;
+            float f12 = bounds.top + f11;
+            canvas.translate(-f10, -f12);
+            t25Var.f.e(f10, f12, bounds.right + f9, f11 + bounds.bottom, canvas);
+            canvas.restore();
+            f3 = f7;
+            f4 = f8;
+            canvas.drawRect(0.0f, 0.0f, f3, f4, paint2);
+        } else {
+            f3 = f7;
+            f4 = f8;
+        }
+        canvas.drawRect(0.0f, 0.0f, f3, f4, paint7);
+        canvas.restoreToCount(saveLayer);
+        canvas.restore();
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof p25) {
-                p25 p25Var = (p25) obj;
-                if (this.b == p25Var.b) {
-                    for (int i = 0; i < this.b; i++) {
-                        if (((RectF) this.a.get(i)).equals(p25Var.a.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
-        }
-        return i;
+    @Override
+    public final void e(float f) {
+        this.b.setAlpha(Math.round(f * 255.0f));
     }
 }

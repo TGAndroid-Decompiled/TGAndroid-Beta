@@ -1,35 +1,98 @@
 package defpackage;
-public final class oxa implements Runnable {
-    public final byte a;
-    public final q0b b;
-    public final rz4 c;
 
-    public oxa(q0b q0bVar, rz4 rz4Var, byte b) {
-        this.a = b;
-        this.b = q0bVar;
-        this.c = rz4Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
+public class oxa extends ng0 {
+    public final Matrix E1;
+    public final float[] F1;
+    Path G1;
+    public boolean[] H1;
+    public float[] I1;
+
+    public oxa(Context context) {
+        super(context, null);
+        this.E1 = new Matrix();
+        this.F1 = new float[2];
+        this.G1 = new Path();
+        this.x0 = true;
+        this.y0 = true;
+        this.e = false;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        rz4 rz4Var = this.c;
-        q0b q0bVar = this.b;
-        switch (b) {
-            case 0:
-                if (rz4Var != null) {
-                    rz4Var.dismiss();
-                    q0bVar.M0 = true;
-                }
-                q0bVar.dismiss();
-                return;
-            default:
-                if (rz4Var != null) {
-                    rz4Var.dismiss();
-                    q0bVar.M0 = true;
-                }
-                q0bVar.dismiss();
-                return;
+    public pxa h(ol1 ol1Var) {
+        return new pxa(ol1Var);
+    }
+
+    public final int M(float f, float f2) {
+        RectF rectF = this.I0;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY() + pl.M(16.0f);
+        if (f >= centerX) {
+            if (f2 <= centerY) {
+                return 0;
+            }
+            if (f2 >= centerY) {
+                return 1;
+            }
         }
+        if (f < centerX && f2 >= centerY) {
+            return 2;
+        }
+        return 3;
+    }
+
+    @Override
+    public float getMinDistance() {
+        return 0.1f;
+    }
+
+    @Override
+    public void k(android.graphics.Canvas r46) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oxa.k(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void n(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oxa.n(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public void onDraw(Canvas canvas) {
+        F();
+        k(canvas);
+        i(canvas);
+        ArrayList arrayList = this.b;
+        this.n0 = arrayList.size();
+        int i = 0;
+        while (true) {
+            this.o0 = i;
+            int i2 = this.o0;
+            if (i2 < this.n0) {
+                l(canvas, (sl1) arrayList.get(i2));
+                p(canvas, (sl1) arrayList.get(this.o0));
+                i = this.o0 + 1;
+            } else {
+                j(canvas);
+                m(canvas);
+                o(canvas);
+                super.onDraw(canvas);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public void q(defpackage.lac r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oxa.q(lac):void");
+    }
+
+    @Override
+    public final long r(int i, int i2) {
+        return 100L;
     }
 }

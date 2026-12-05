@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.os.Bundle;
-public interface ez9 {
-    Bundle c();
+public abstract class ez9 {
+    public abstract void a(cz9 cz9Var);
 }

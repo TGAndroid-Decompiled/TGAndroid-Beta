@@ -1,85 +1,32 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-public abstract class h87 {
-    public static final char[] a;
+import android.content.Context;
+import java.util.ArrayList;
+public final class h87 extends td9 {
+    public final ArrayList f3;
+    public final ArrayList g3;
+    public final ArrayList h3;
+    public final ArrayList i3;
+    public final ArrayList j3;
+    public final a38 k3;
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+    public h87(a38 a38Var, Context context, m87 m87Var) {
+        super(context, m87Var);
+        this.k3 = a38Var;
+        this.f3 = new ArrayList();
+        this.g3 = new ArrayList();
+        this.h3 = new ArrayList();
+        this.i3 = new ArrayList();
+        this.j3 = new ArrayList(10);
     }
 
-    public static void a(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
+    @Override
+    public final void dispatchDraw(android.graphics.Canvas r28) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h87.dispatchDraw(android.graphics.Canvas):void");
     }
 
-    public static void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            a(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                m61 m61Var = m61.c;
-                sb.append(s6f.a(new m61(((String) obj).getBytes(lv5.a))));
-                sb.append('\"');
-            } else if (obj instanceof m61) {
-                sb.append(": \"");
-                sb.append(s6f.a((m61) obj));
-                sb.append('\"');
-            } else if (obj instanceof tx4) {
-                sb.append(" {");
-                c((tx4) obj, sb, i + 2);
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i3 = i + 2;
-                b(sb, i3, "key", entry2.getKey());
-                b(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                a(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
-        }
-    }
-
-    public static void c(defpackage.tx4 r21, java.lang.StringBuilder r22, int r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.h87.c(tx4, java.lang.StringBuilder, int):void");
+    @Override
+    public final boolean drawChild(android.graphics.Canvas r19, android.view.View r20, long r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.h87.drawChild(android.graphics.Canvas, android.view.View, long):boolean");
     }
 }

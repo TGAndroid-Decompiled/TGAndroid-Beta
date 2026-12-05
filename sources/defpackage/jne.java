@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class jne extends lad implements wse {
-    public static final int b = 0;
+public final class jne implements gx7 {
+    public static final jne a = new Object();
+
+    static {
+        wub.z(wub.r(jxd.class, new bwd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

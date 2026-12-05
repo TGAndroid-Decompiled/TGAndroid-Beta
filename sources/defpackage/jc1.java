@@ -2,8 +2,8 @@ package defpackage;
 public final class jc1 extends am0 {
     public final byte s;
 
-    public jc1(int i, stb stbVar) {
-        super(i, stbVar);
+    public jc1(int i, hvb hvbVar) {
+        super(i, hvbVar);
         this.s = (byte) 2;
     }
 
@@ -32,20 +32,7 @@ public final class jc1 extends am0 {
     }
 
     @Override
-    public final int v0() {
-        switch (this.s) {
-            case 2:
-                if (c()) {
-                    return 301989887;
-                }
-                return 536870912;
-            default:
-                return super.v0();
-        }
-    }
-
-    @Override
-    public final int x1() {
+    public final int t1() {
         switch (this.s) {
             case 2:
                 if (c()) {
@@ -53,12 +40,25 @@ public final class jc1 extends am0 {
                 }
                 return 536870912;
             default:
-                return super.x1();
+                return super.t1();
         }
     }
 
-    public jc1(stb stbVar, int i, float f, byte b) {
-        super(stbVar, i, f);
+    @Override
+    public final int w0() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 301989887;
+                }
+                return 536870912;
+            default:
+                return super.w0();
+        }
+    }
+
+    public jc1(hvb hvbVar, int i, float f, byte b) {
+        super(hvbVar, i, f);
         this.s = b;
     }
 }

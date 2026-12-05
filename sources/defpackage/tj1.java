@@ -1,110 +1,82 @@
 package defpackage;
 
+import android.app.Activity;
+import android.view.KeyEvent;
+import java.util.HashSet;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.TwoStepVerificationActivity;
 public final class tj1 implements RequestDelegate {
     public final byte a;
-    public final kk1 b;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public tj1(kk1 kk1Var, byte b) {
-        this.a = b;
-        this.b = kk1Var;
+    public tj1(ly3 ly3Var, boolean z, TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults, String str) {
+        this.a = (byte) 4;
+        this.c = ly3Var;
+        this.b = z;
+        this.d = tL_messages_getInlineBotResults;
+        this.e = str;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        final kk1 kk1Var = this.b;
+        Object obj = this.d;
+        Object obj2 = this.e;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                if (tL_error != null) {
-                    pl.e3(new vj1(tL_error, (byte) 0));
-                    return;
-                } else if (tLObject instanceof TLRPC.Updates) {
-                    pl.e3(new pj1(kk1Var, (byte) 3));
-                    ah7.s1(kk1Var.o0).Z3((TLRPC.Updates) tLObject, false);
-                    return;
-                } else {
-                    return;
-                }
+                pl.e3(new rda((KeyEvent.Callback) ((jk1) obj3), tL_error, (Object) ((TwoStepVerificationActivity) obj), (Object) ((Activity) obj2), this.b, tLObject, (byte) 2));
+                return;
             case 1:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        kk1 kk1Var2 = kk1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    kk1Var2.l1 = p7b.g0(tL_payments_starsRevenueStats.top_hours_graph, qf6.M0(2131748145, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    kk1Var2.m1 = p7b.g0(statsGraph, qf6.M0(2131748144, null), 2, false);
-                                    b7b b7bVar = kk1Var2.l1;
-                                    if (b7bVar != null) {
-                                        b7bVar.n = true;
-                                    }
-                                    kk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    kk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    kk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(k63.h).withEndAction(new pj1(kk1Var2, (byte) 5)).start();
-                                    kk1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    kk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                pl.e3(new kf7((Object) ((bw1) obj3), (Object) ((dr1) obj), (Object) tLObject, (Object) ((qn1) obj2), this.b, (byte) 7));
+                return;
+            case 2:
+                pl.e3(new rda((gb2) obj3, (TLRPC.TL_channels_toggleUsername) obj, tLObject, (TLRPC.TL_username) obj2, this.b, tL_error));
+                return;
+            case 3:
+                pl.e3(new rda((g33) obj3, tLObject, (b61) obj, this.b, (HashSet) obj2, tL_error));
+                return;
+            case 4:
+                pl.e3(new kf7((ly3) obj3, tLObject, this.b, (TLRPC.TL_messages_getInlineBotResults) obj, (String) obj2, (byte) 11));
+                return;
+            case 5:
+                pl.e3(new kf7((a44) obj3, (String) obj, this.b, (String) obj2, tLObject, (byte) 12));
+                return;
+            case 6:
+                pl.e3(new kf7((qa4) obj3, tLObject, (TLRPC.TL_textWithEntities) obj, this.b, (qd) obj2, (byte) 13));
                 return;
             default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        kk1 kk1Var2 = kk1Var;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    kk1Var2.l1 = p7b.g0(tL_payments_starsRevenueStats.top_hours_graph, qf6.M0(2131748145, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    kk1Var2.m1 = p7b.g0(statsGraph, qf6.M0(2131748144, null), 2, false);
-                                    b7b b7bVar = kk1Var2.l1;
-                                    if (b7bVar != null) {
-                                        b7bVar.n = true;
-                                    }
-                                    kk1Var2.g1 = tL_payments_starsRevenueStats.usd_rate;
-                                    kk1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    kk1Var2.Y0.animate().alpha(0.0f).setDuration(380L).setInterpolator(k63.h).withEndAction(new pj1(kk1Var2, (byte) 5)).start();
-                                    kk1Var2.F();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    kk1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
+                pl.e3(new rda((KeyEvent.Callback) ((d2b) obj3), tL_error, (Object) ((t85) obj2), (Object) ((TwoStepVerificationActivity) obj), this.b, tLObject, (byte) 14));
                 return;
         }
+    }
+
+    public tj1(d2b d2bVar, t85 t85Var, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.a = (byte) 7;
+        this.c = d2bVar;
+        this.e = t85Var;
+        this.d = twoStepVerificationActivity;
+        this.b = z;
+    }
+
+    public tj1(Object obj, Object obj2, Object obj3, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
+    }
+
+    public tj1(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

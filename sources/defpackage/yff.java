@@ -1,31 +1,37 @@
 package defpackage;
+public final class yff extends rrf {
+    private static final yff zzb;
+    private int zzd;
+    private int zze;
+    private double zzf;
+    private double zzg;
+    private double zzh;
+    private double zzi;
 
-import android.content.Context;
-public final class yff implements fff {
-    public final g66 a;
-    public final pef b;
-
-    public yff(Context context, pef pefVar) {
-        this.b = pefVar;
-        p61 p61Var = p61.e;
-        gbc.b(context);
-        ebc c = gbc.a().c(p61Var);
-        if (p61.d.contains(new r54("json"))) {
-            new g66(new r9f(c, (byte) 4));
-        }
-        this.a = new g66(new r9f(c, (byte) 5));
+    static {
+        ?? rrfVar = new rrf();
+        zzb = rrfVar;
+        rrf.e(yff.class, rrfVar);
     }
 
     @Override
-    public final void a(ey eyVar) {
-        na0 na0Var;
-        this.b.getClass();
-        fbc fbcVar = (fbc) this.a.get();
-        if (eyVar.b) {
-            na0Var = na0.a(eyVar.k());
-        } else {
-            na0Var = new na0(null, eyVar.k(), wr8.b, null);
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new qrf(zzb);
+                }
+                return new rrf();
+            }
+            return new otf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဋ\u0000\u0002က\u0001\u0003က\u0002\u0004က\u0003\u0005က\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
         }
-        fbcVar.a(na0Var, new knb((byte) 20));
+        return (byte) 1;
     }
 }

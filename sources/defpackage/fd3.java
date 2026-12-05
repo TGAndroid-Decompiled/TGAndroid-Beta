@@ -1,29 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
-public final class fd3 implements ks2 {
+import android.util.Base64OutputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.concurrent.Callable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONArray;
+import org.json.JSONObject;
+public final class fd3 implements Callable {
     public final byte a;
-    public final t59 b;
+    public final gd3 b;
 
-    public fd3(t59 t59Var, byte b) {
+    public fd3(gd3 gd3Var, byte b) {
         this.a = b;
-        this.b = t59Var;
+        this.b = gd3Var;
+    }
+
+    private final Object a() {
+        String byteArrayOutputStream;
+        gd3 gd3Var = this.b;
+        synchronized (gd3Var) {
+            xj5 xj5Var = (xj5) gd3Var.a.get();
+            ArrayList b = xj5Var.b();
+            xj5Var.a();
+            JSONArray jSONArray = new JSONArray();
+            for (int i = 0; i < b.size(); i++) {
+                ua0 ua0Var = (ua0) b.get(i);
+                JSONObject jSONObject = new JSONObject();
+                jSONObject.put("agent", ua0Var.a);
+                jSONObject.put("dates", new JSONArray((Collection) ua0Var.b));
+                jSONArray.put(jSONObject);
+            }
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("heartbeats", jSONArray);
+            jSONObject2.put("version", "2");
+            ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+            Base64OutputStream base64OutputStream = new Base64OutputStream(byteArrayOutputStream2, 11);
+            GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(base64OutputStream);
+            try {
+                gZIPOutputStream.write(jSONObject2.toString().getBytes("UTF-8"));
+                gZIPOutputStream.close();
+                base64OutputStream.close();
+                byteArrayOutputStream = byteArrayOutputStream2.toString("UTF-8");
+            } catch (Throwable th) {
+                try {
+                    gZIPOutputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        }
+        return byteArrayOutputStream;
     }
 
     @Override
-    public final Object X(sn2 sn2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        t59 t59Var = this.b;
-        switch (b) {
+    public final Object call() {
+        switch (this.a) {
             case 0:
-                return new hd3((Context) sn2Var.b(Context.class), ((cl4) sn2Var.b(cl4.class)).d(), sn2Var.H(lj5.class), sn2Var.e(nf3.class), (Executor) sn2Var.j(t59Var));
+                return a();
             default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(t59Var, sn2Var);
-                return lambda$getComponents$0;
+                gd3 gd3Var = this.b;
+                synchronized (gd3Var) {
+                    ((xj5) gd3Var.a.get()).i(System.currentTimeMillis(), ((mf3) gd3Var.c.get()).a());
+                }
+                return null;
         }
     }
 }

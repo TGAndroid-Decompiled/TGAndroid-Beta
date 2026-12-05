@@ -1,40 +1,27 @@
 package defpackage;
-public final class wl7 implements yj7 {
-    public final int a;
+public final class wl7 implements Runnable {
+    public final byte a;
+    public final yl7 b;
 
-    public wl7(int i) {
-        this.a = i;
+    public wl7(yl7 yl7Var, byte b) {
+        this.a = b;
+        this.b = yl7Var;
     }
 
     @Override
-    public final er4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void run() {
+        byte b = this.a;
+        yl7 yl7Var = this.b;
+        switch (b) {
+            case 0:
+                yl7Var.z();
+                return;
+            case 1:
+                yl7Var.a();
+                return;
+            default:
+                yl7Var.o(true);
+                return;
         }
-        if ((obj instanceof wl7) && this.a == ((wl7) obj).a) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override
-    public final void b(jx6 jx6Var) {
     }
 }

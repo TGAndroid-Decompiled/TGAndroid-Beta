@@ -1,84 +1,96 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class hc5 extends LinearLayout {
-    public final byte a = 1;
-    public final LinearLayout b;
-    public final LinearLayout c;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+public final class hc5 implements nd, g06 {
+    public final oc5 a;
 
-    public hc5(Context context) {
-        super(context);
-        setOrientation(0);
-        setGravity(17);
-        setPadding(pl.M(3.0f), pl.M(3.0f), pl.M(3.0f), pl.M(3.0f));
-        LinearLayout a = a(2131232339, qf6.M0(2131745983, null));
-        this.c = a;
-        addView(a, sye.o(-2, -1));
-        LinearLayout a2 = a(2131231735, qf6.M0(2131751292, null));
-        this.b = a2;
-        addView(a2, sye.o(-2, -1));
-    }
-
-    public final LinearLayout a(int i, String str) {
-        Context context = getContext();
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setGravity(17);
-        linearLayout.setPadding(pl.M(25.0f), pl.M(7.0f), pl.M(25.0f), pl.M(7.0f));
-        linearLayout.addView(en4.k(context, i), sye.k(0.0f, 0.0f, 8.0f, 0.0f, 24, 24));
-        TextView textView = new TextView(context);
-        textView.setGravity(16);
-        textView.setText(str);
-        textView.setTextSize(2, 14.0f);
-        textView.setSingleLine(true);
-        textView.setTextColor(-1);
-        linearLayout.addView(textView, sye.o(-2, -2));
-        d5f.a(linearLayout);
-        return linearLayout;
+    public hc5(oc5 oc5Var) {
+        this.a = oc5Var;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.a;
-        LinearLayout linearLayout = this.c;
-        LinearLayout linearLayout2 = this.b;
-        switch (b) {
-            case 0:
-                linearLayout2.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), Integer.MIN_VALUE), 0);
-                if (linearLayout != null) {
-                    linearLayout.measure(View.MeasureSpec.makeMeasureSpec(linearLayout2.getMeasuredWidth(), 1073741824), 0);
-                    setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredHeight() + linearLayout2.getMeasuredHeight());
-                    return;
+    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
+        TLObject M0;
+        nd5 nd5Var = this.a.b;
+        le2 le2Var = nd5Var.P2;
+        k5 k5Var = nd5Var.j1;
+        if (le2Var != null) {
+            boolean z4 = inputPeer instanceof TLRPC.TL_inputPeerUser;
+            if (z4) {
+                M0 = kh7.s1(k5Var.a).X1(Long.valueOf(inputPeer.user_id));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                M0 = kh7.s1(k5Var.a).M0(Long.valueOf(inputPeer.chat_id));
+            } else {
+                M0 = kh7.s1(k5Var.a).M0(Long.valueOf(inputPeer.channel_id));
+            }
+            TLObject tLObject = M0;
+            if (nd5Var.P2.k()) {
+                nd5Var.X0().k(0L, 37, tLObject, nd5Var.O2, null, null);
+                if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                    TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
+                    nd5Var.q2 = tL_peerChannel;
+                    tL_peerChannel.channel_id = inputPeer.channel_id;
+                } else if (z4) {
+                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                    nd5Var.q2 = tL_peerUser;
+                    tL_peerUser.user_id = inputPeer.user_id;
+                } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
+                    nd5Var.q2 = tL_peerChat;
+                    tL_peerChat.chat_id = inputPeer.chat_id;
                 }
-                setMeasuredDimension(linearLayout2.getMeasuredWidth(), linearLayout2.getMeasuredHeight());
-                return;
-            default:
-                ViewGroup.LayoutParams layoutParams = linearLayout2.getLayoutParams();
-                ViewGroup.LayoutParams layoutParams2 = linearLayout2.getLayoutParams();
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                int paddingRight = getPaddingRight() + getPaddingLeft();
-                int paddingTop = getPaddingTop();
-                int max = Math.max(0, size - paddingRight);
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size2 - (getPaddingBottom() + paddingTop)), 1073741824);
-                int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE);
-                linearLayout2.measure(makeMeasureSpec2, makeMeasureSpec);
-                linearLayout.measure(makeMeasureSpec2, makeMeasureSpec);
-                int min = Math.min(Math.max(linearLayout2.getMeasuredWidth(), linearLayout.getMeasuredWidth()), max / 2);
-                layoutParams2.width = min;
-                layoutParams.width = min;
-                super.onMeasure(i, i2);
-                return;
+                nd5Var.N2 = inputPeer;
+                TLRPC.ChatFull N0 = kh7.s1(k5Var.a).N0(nd5Var.U0());
+                if (N0 != null) {
+                    N0.groupcall_default_join_as = nd5Var.q2;
+                    boolean z5 = N0 instanceof TLRPC.TL_chatFull;
+                    int i = N0.flags;
+                    if (z5) {
+                        N0.flags = i | 32768;
+                    } else {
+                        N0.flags = i | 67108864;
+                    }
+                }
+                TL_phone.saveDefaultGroupCallJoinAs savedefaultgroupcalljoinas = new TL_phone.saveDefaultGroupCallJoinAs();
+                savedefaultgroupcalljoinas.peer = kh7.l1(nd5Var.O2);
+                savedefaultgroupcalljoinas.join_as = inputPeer;
+                ConnectionsManager.getInstance(k5Var.a).sendRequest(savedefaultgroupcalljoinas, new ng2((byte) 0));
+                nd5Var.z1();
+            } else if (VoIPService.getSharedInstance() != null && z) {
+                TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) nd5Var.P2.d.f(e97.C1(nd5Var.q2));
+                VoIPService.getSharedInstance().setGroupCallPeer(inputPeer);
+                nd5Var.r2 = tLObject;
+            }
         }
     }
 
-    public hc5(Context context, LinearLayout linearLayout, LinearLayout linearLayout2) {
-        super(context);
-        this.b = linearLayout;
-        this.c = linearLayout2;
+    @Override
+    public final void n(qd qdVar, int i) {
+        oc5 oc5Var = this.a;
+        nd5 nd5Var = oc5Var.b;
+        le2 le2Var = nd5Var.P2;
+        k5 k5Var = nd5Var.j1;
+        if (le2Var.k()) {
+            int i2 = k5Var.a;
+            int i3 = k5Var.a;
+            TLRPC.ChatFull N0 = kh7.s1(i2).N0(nd5Var.U0());
+            if (N0 != null) {
+                N0.flags &= -2097153;
+                N0.call = null;
+                rt7.f(i3).k(rt7.x2, Long.valueOf(nd5Var.U0()), Long.valueOf(nd5Var.P2.b.id), Boolean.FALSE);
+            }
+            TL_phone.discardGroupCall discardgroupcall = new TL_phone.discardGroupCall();
+            le2 le2Var2 = nd5Var.P2;
+            discardgroupcall.call = le2Var2.h(le2Var2.a);
+            ConnectionsManager.getInstance(i3).sendRequest(discardgroupcall, new p55(oc5Var, (byte) 2));
+        } else if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        nd5Var.dismiss();
+        rt7.e().k(rt7.w2, new Object[0]);
     }
 }

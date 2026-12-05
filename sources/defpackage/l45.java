@@ -1,23 +1,27 @@
 package defpackage;
 
-import android.view.MotionEvent;
-public final class l45 {
-    public final byte a;
-    public final fu b;
+import android.os.Bundle;
+import org.telegram.messenger.a;
+public final class l45 implements d45 {
+    public final qn5 a;
 
-    public l45(fu fuVar, byte b) {
-        this.a = b;
-        this.b = fuVar;
+    public l45(qn5 qn5Var) {
+        this.a = qn5Var;
     }
 
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        fu fuVar = this.b;
-        switch (b) {
-            case 0:
-                return fuVar.c(motionEvent);
-            default:
-                return fuVar.d(motionEvent);
+    @Override
+    public final void onConnected(Bundle bundle) {
+        uh6 uh6Var = (uh6) this.a;
+        uh6Var.M = true;
+        try {
+            ((oo3) a.i()).checkLocationSettings(uh6Var.O, new nh6(uh6Var, (byte) 1));
+        } catch (Throwable th) {
+            ef4.g(th, true);
         }
+    }
+
+    @Override
+    public final void onConnectionSuspended(int i) {
+        this.a.getClass();
     }
 }

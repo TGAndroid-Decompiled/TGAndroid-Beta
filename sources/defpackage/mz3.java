@@ -1,32 +1,10 @@
 package defpackage;
 
-import java.util.concurrent.ThreadPoolExecutor;
-public final class mz3 extends vqe {
-    public final vqe a;
-    public final ThreadPoolExecutor b;
+import androidx.emoji2.text.EmojiCompatInitializer;
+public final class mz3 implements o76 {
+    public final h76 a;
 
-    public mz3(vqe vqeVar, ThreadPoolExecutor threadPoolExecutor) {
-        this.a = vqeVar;
-        this.b = threadPoolExecutor;
-    }
-
-    @Override
-    public final void a(Throwable th) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.a(th);
-        } finally {
-            threadPoolExecutor.shutdown();
-        }
-    }
-
-    @Override
-    public final void b(hea heaVar) {
-        ThreadPoolExecutor threadPoolExecutor = this.b;
-        try {
-            this.a.b(heaVar);
-        } finally {
-            threadPoolExecutor.shutdown();
-        }
+    public mz3(EmojiCompatInitializer emojiCompatInitializer, h76 h76Var) {
+        this.a = h76Var;
     }
 }

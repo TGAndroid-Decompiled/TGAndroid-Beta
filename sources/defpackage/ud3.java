@@ -5,65 +5,91 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 public final class ud3 extends AnimatorListenerAdapter {
-    public final byte a = 1;
-    public final pd9 b;
-    public final View c;
-    public final ViewPropertyAnimator d;
-    public final zd3 e;
+    public final byte a;
+    public final ue9 b;
+    public final int c;
+    public final View d;
+    public final int e;
+    public final ViewPropertyAnimator f;
+    public final eta h;
 
-    public ud3(zd3 zd3Var, pd9 pd9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = zd3Var;
-        this.b = pd9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public ud3(eta etaVar, ue9 ue9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
+        this.a = b;
+        this.h = etaVar;
+        this.b = ue9Var;
+        this.c = i;
+        this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
     }
 
     @Override
     public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (this.e.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
                     return;
                 }
                 return;
             default:
-                super.onAnimationCancel(animator);
-                return;
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (view2 instanceof mh3) {
+                    ((mh3) view2).setMoving(false);
+                    return;
+                } else if (view2 instanceof bm3) {
+                    ((bm3) view2).a = false;
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        pd9 pd9Var = this.b;
-        zd3 zd3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        ue9 ue9Var = this.b;
+        eta etaVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                View view = this.c;
-                view.setAlpha(1.0f);
-                if (zd3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                zd3Var.Q();
-                zd3Var.d(pd9Var);
-                zd3Var.A.remove(pd9Var);
-                zd3Var.G();
+                yd3 yd3Var = (yd3) etaVar;
+                yd3Var.P(ue9Var);
+                yd3Var.v(ue9Var);
+                yd3Var.z.remove(ue9Var);
+                yd3Var.G();
+                yd3Var.z(ue9Var);
                 return;
             default:
                 viewPropertyAnimator.setListener(null);
-                zd3Var.M();
-                zd3Var.u(pd9Var);
-                zd3Var.y.remove(pd9Var);
-                zd3Var.G();
+                qj3 qj3Var = (qj3) etaVar;
+                qj3Var.v(ue9Var);
+                qj3Var.w.remove(ue9Var);
+                qj3Var.A();
+                View view = ue9Var.a;
+                if (view instanceof mh3) {
+                    ((mh3) view).setMoving(false);
+                } else if (view instanceof bm3) {
+                    ((bm3) view).a = false;
+                }
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
                 return;
         }
     }
@@ -71,13 +97,6 @@ public final class ud3 extends AnimatorListenerAdapter {
     @Override
     public final void onAnimationStart(Animator animator) {
         byte b = this.a;
-    }
-
-    public ud3(zd3 zd3Var, pd9 pd9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = zd3Var;
-        this.b = pd9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
     }
 
     private final void a(Animator animator) {

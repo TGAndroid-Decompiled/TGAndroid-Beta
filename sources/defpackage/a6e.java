@@ -1,17 +1,16 @@
 package defpackage;
-public final class a6e implements xv7 {
-    public static final a6e a = new Object();
 
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
+import android.os.IBinder;
+import android.os.IInterface;
+public final class a6e implements IInterface {
+    public final IBinder a;
+
+    public a6e(IBinder iBinder) {
+        this.a = iBinder;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

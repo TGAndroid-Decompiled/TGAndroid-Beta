@@ -1,18 +1,15 @@
 package defpackage;
-public final class y93 extends yy2 {
-    public Object a;
-    public int b;
-    public final z93 c;
+public final class y93 implements pp4 {
+    public final byte a;
+    public final Object b;
 
-    public y93(z93 z93Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.c = z93Var;
+    public y93(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.c(null, this);
+    public final java.lang.Object c(java.lang.Object r9, defpackage.wy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y93.c(java.lang.Object, wy2):java.lang.Object");
     }
 }

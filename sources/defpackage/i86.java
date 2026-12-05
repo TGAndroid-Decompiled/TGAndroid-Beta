@@ -1,15 +1,19 @@
 package defpackage;
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class i86 extends LinearLayout {
-    public TextView a;
-    public TextView b;
-    public final kn0 c;
-    public LinearLayout d;
-    public final k86 e;
+import android.content.Context;
+public final class i86 extends dr8 {
+    public final u86 S;
 
-    public i86(defpackage.k86 r44, android.content.Context r45) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i86.<init>(k86, android.content.Context):void");
+    public i86(u86 u86Var, Context context, hvb hvbVar) {
+        super(hvbVar, context, true);
+        this.S = u86Var;
+    }
+
+    @Override
+    public final void invalidate() {
+        if (this.S.W1) {
+            return;
+        }
+        super.invalidate();
     }
 }

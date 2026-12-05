@@ -1,40 +1,75 @@
 package defpackage;
-public abstract class mm6 {
-    public final int a;
-    public final int b;
 
-    public mm6(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+import android.content.SharedPreferences;
+import java.util.function.LongSupplier;
+import org.telegram.tgnet.TLRPC;
+public abstract class mm6 extends ut2 {
+    public final LongSupplier d;
+    public final long e;
+    public final long f;
+    public final int g;
+    public volatile boolean h;
+    public volatile long i;
+
+    public mm6(String str, LongSupplier longSupplier, long j, long j2, int i) {
+        super(str);
+        this.d = longSupplier;
+        this.e = j;
+        this.f = j2;
+        this.g = i;
     }
 
-    public abstract byte[] a();
-
-    public abstract byte[] b(int i, byte[] bArr);
-
-    public final String toString() {
-        char c;
-        int i = this.a;
-        byte[] bArr = new byte[i];
-        int i2 = this.b;
-        StringBuilder sb = new StringBuilder((i + 1) * i2);
-        for (int i3 = 0; i3 < i2; i3++) {
-            bArr = b(i3, bArr);
-            for (int i4 = 0; i4 < i; i4++) {
-                int i5 = bArr[i4] & 255;
-                if (i5 < 64) {
-                    c = '#';
-                } else if (i5 < 128) {
-                    c = '+';
-                } else if (i5 < 192) {
-                    c = '.';
-                } else {
-                    c = ' ';
+    @Override
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+            if (d == Math.rint(d) && d >= -9.223372036854776E18d && d < 9.223372036854776E18d) {
+                long max = Math.max(this.e, Math.min(this.f, (long) d));
+                if (max != f()) {
+                    this.i = max;
+                    this.h = true;
+                    editor.putLong(e(), max);
+                    return true;
                 }
-                sb.append(c);
+                return false;
             }
-            sb.append('\n');
+            return false;
         }
-        return sb.toString();
+        return false;
+    }
+
+    @Override
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.g == 2 && this.h) {
+            long j = this.i;
+            this.h = false;
+            editor.remove(e());
+            if (j != f()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (sharedPreferences.contains(e())) {
+                this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getLong(e(), 0L)));
+                this.h = true;
+                return;
+            }
+            this.h = false;
+        } catch (ClassCastException e) {
+            ef4.g(e, true);
+            this.h = false;
+        }
+    }
+
+    public final long f() {
+        if (this.h) {
+            return this.i;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsLong()));
     }
 }

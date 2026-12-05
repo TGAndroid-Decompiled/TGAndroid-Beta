@@ -1,19 +1,40 @@
 package defpackage;
-public final class hm7 {
-    public byte a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public String l;
-    public String m;
-    public int n;
-    public boolean o;
-    public String p;
+public final class hm7 implements jk7 {
+    public final int a;
+
+    public hm7(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final mr4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof hm7) && this.a == ((hm7) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "Mp4AlternateGroup: " + this.a;
+    }
+
+    @Override
+    public final void b(tx6 tx6Var) {
+    }
 }

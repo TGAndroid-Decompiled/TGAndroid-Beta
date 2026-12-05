@@ -1,13 +1,11 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public final class t17 extends Handler {
-    public kl6 a;
-    public final w17 b;
-
-    public t17(w17 w17Var, Looper looper) {
-        super(looper);
-        this.b = w17Var;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+public final class t17 extends r17 {
+    @Override
+    public final MediaSession a(Context context, String str, Bundle bundle) {
+        return wl1.f(context, str, bundle);
     }
 }

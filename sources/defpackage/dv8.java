@@ -1,51 +1,43 @@
 package defpackage;
+public final class dv8 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-import android.graphics.RectF;
-import j$.util.function.Consumer$CC;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.function.Consumer;
-import org.telegram.ui.ProfileActivity;
-public final class dv8 implements Consumer {
-    public final byte a;
-    public final Object b;
-
-    public dv8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dv8(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override
-    public final void accept(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) obj2;
-                RectF rectF = ProfileActivity.a7;
-                HashSet hashSet = profileActivity.n5;
-                ArrayList arrayList = new ArrayList((HashSet) obj);
-                int i = 0;
-                while (i < arrayList.size()) {
-                    if (profileActivity.getMessagesController().j4.f(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof dv8) {
+                dv8 dv8Var = (dv8) obj;
+                if (!this.a.equals(dv8Var.a) || this.b != dv8Var.b || this.c != dv8Var.c || this.d != dv8Var.d) {
+                    return false;
                 }
-                hashSet.clear();
-                hashSet.addAll(arrayList);
-                profileActivity.b4(true);
-                return;
-            default:
-                pl.e3(new p2b((mbb) obj2, (List) obj, (byte) 11));
-                return;
+                return true;
+            }
+            return false;
         }
+        return true;
     }
 
-    public final Consumer andThen(Consumer consumer) {
-        byte b = this.a;
-        return Consumer$CC.$default$andThen(this, consumer);
+    public final int hashCode() {
+        int i;
+        int hashCode = ((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31;
+        if (this.d) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

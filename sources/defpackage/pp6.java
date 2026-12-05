@@ -1,25 +1,71 @@
 package defpackage;
-public final class pp6 {
-    public long a;
-    public int b;
-    public int c;
-    public Object d;
 
-    public final long a() {
-        int i;
-        long j = this.a;
-        if (j != -1 && j != 0) {
-            fm7 fm7Var = (fm7) this.d;
-            long j2 = j * fm7Var.g;
-            int i2 = this.b;
-            if (i2 != -1 && (i = this.c) != -1) {
-                j2 -= i2 + i;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+public final class pp6 {
+    public static final Set e = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("a", "abbr", "acronym", "b", "bdo", "big", "br", "button", "cite", "code", "dfn", "em", "i", "img", "input", "kbd", "label", "map", "object", "q", "samp", "script", "select", "small", "span", "strong", "sub", "sup", "textarea", "time", "tt", "var")));
+    public static final Set f = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("area", "base", "br", "col", "embed", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr")));
+    public static final Set g = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList("address", "article", "aside", "blockquote", "canvas", "dd", "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "header", "hgroup", "hr", "li", "main", "nav", "noscript", "ol", "output", "p", "pre", "section", "table", "tfoot", "ul", "video")));
+    public final ArrayList a = new ArrayList(0);
+    public km5 b = new km5("", 0, Collections.EMPTY_MAP, null);
+    public boolean c;
+    public boolean d;
+
+    public pp6(lif lifVar, gl2 gl2Var) {
+    }
+
+    public static Map a(j1c j1cVar) {
+        boolean z;
+        fz fzVar = j1cVar.m;
+        int i = fzVar.a;
+        if (i > 0) {
+            HashMap hashMap = new HashMap(i);
+            int i2 = 0;
+            while (true) {
+                if (i2 < fzVar.a) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    String str = fzVar.c[i2];
+                    String str2 = fzVar.b[i2];
+                    if (str == null) {
+                        str = "";
+                    }
+                    ?? obj = new Object();
+                    if (str2 != null) {
+                        obj.a = str2.trim();
+                        if (str2.length() != 0) {
+                            obj.b = str;
+                            obj.c = fzVar;
+                            i2++;
+                            hashMap.put(obj.a.toLowerCase(Locale.US), obj.b);
+                        } else {
+                            zf6.i("String must not be empty");
+                            return null;
+                        }
+                    } else {
+                        zf6.i("Object must not be null");
+                        return null;
+                    }
+                } else {
+                    return DesugarCollections.unmodifiableMap(hashMap);
+                }
             }
-            if (j2 > 0) {
-                return hic.Z(fm7Var.d, j2 - 1);
-            }
-            return -9223372036854775807L;
+        } else {
+            return Collections.EMPTY_MAP;
         }
-        return -9223372036854775807L;
+    }
+
+    public final void b(java.lang.Appendable r17, java.lang.String r18) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.pp6.b(java.lang.Appendable, java.lang.String):void");
     }
 }

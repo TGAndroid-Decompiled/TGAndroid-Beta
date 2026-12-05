@@ -1,64 +1,36 @@
 package defpackage;
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class yfa {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public final int a;
-    public final String b;
-    public final q37 c;
-    public final Bundle d;
-    public final MediaSession.Token e;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
+public final class yfa implements View.OnClickListener {
+    public final oha a;
+    public final TLRPC.TL_authorization b;
+    public final SessionsActivity c;
+    public final zfa d;
 
-    static {
-        String str = hic.a;
-        f = "0";
-        g = "1";
-        h = "2";
-        i = "3";
-        j = "4";
-        k = "5";
-        l = "6";
-        m = "7";
-        n = "8";
-        o = "9";
+    public yfa(zfa zfaVar, oha ohaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = zfaVar;
+        this.a = ohaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public yfa(int i2, String str, q37 q37Var, Bundle bundle, MediaSession.Token token) {
-        str.getClass();
-        this.a = i2;
-        this.b = str;
-        this.c = q37Var;
-        this.d = bundle;
-        this.e = token;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof yfa) {
-            yfa yfaVar = (yfa) obj;
-            if (this.a == yfaVar.a && TextUtils.equals(this.b, yfaVar.b) && this.c == yfaVar.c && Objects.equals(this.e, yfaVar.e)) {
-                return true;
-            }
+    @Override
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = ag6.M0(2131743798, null);
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.U = M0;
+        qdVar.S = ag6.M0(2131754058, null);
+        alertDialog$Builder.j(ag6.M0(2131743803, null), new wa8(this, this.a, this.b, (byte) 12));
+        alertDialog$Builder.g(ag6.M0(2131752562, null), null);
+        this.c.showDialog(qdVar);
+        TextView textView = (TextView) qdVar.c(-1);
+        if (textView != null) {
+            jwb.X(textView, lvb.q7, null);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
-    }
-
-    public final String toString() {
-        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

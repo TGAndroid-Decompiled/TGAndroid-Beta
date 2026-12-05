@@ -1,140 +1,81 @@
 package defpackage;
 
-import android.net.Uri;
-import android.os.Looper;
-import j$.util.Objects;
-public final class o19 extends qh0 {
-    public final f93 i;
-    public final i48 j;
-    public final rt3 k;
-    public final qdf l;
-    public final int m;
-    public final er4 n;
-    public boolean o = true;
-    public long p = -9223372036854775807L;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public t8c t;
-    public dx6 u;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class o19 extends d6 {
+    public final String a;
+    public final r19 b;
 
-    public o19(dx6 dx6Var, f93 f93Var, i48 i48Var, rt3 rt3Var, qdf qdfVar, int i, er4 er4Var) {
-        this.u = dx6Var;
-        this.i = f93Var;
-        this.j = i48Var;
-        this.k = rt3Var;
-        this.l = qdfVar;
-        this.m = i;
-        this.n = er4Var;
+    public o19(r19 r19Var, String str) {
+        this.b = r19Var;
+        this.a = str;
     }
 
     @Override
-    public final boolean a(dx6 dx6Var) {
-        yw6 yw6Var = i().b;
-        yw6Var.getClass();
-        yw6 yw6Var2 = dx6Var.b;
-        if (yw6Var2 != null && yw6Var2.a.equals(yw6Var.a) && yw6Var2.h == yw6Var.h && Objects.equals(yw6Var2.f, yw6Var.f)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final vx6 c(t37 t37Var, p17 p17Var, long j) {
-        h93 createDataSource = this.i.createDataSource();
-        t8c t8cVar = this.t;
-        if (t8cVar != null) {
-            createDataSource.addTransferListener(t8cVar);
-        }
-        yw6 yw6Var = i().b;
-        yw6Var.getClass();
-        Uri uri = yw6Var.a;
-        this.g.getClass();
-        return new m19(uri, createDataSource, new p17((ia4) this.j.b, (byte) 11), this.k, new ot3(this.d.c, 0, t37Var), this.l, b(t37Var), this, p17Var, yw6Var.f, this.m, this.n, hic.T(yw6Var.h), null);
-    }
-
-    @Override
-    public final synchronized dx6 i() {
-        return this.u;
-    }
-
-    @Override
-    public final void m(t8c t8cVar) {
-        this.t = t8cVar;
-        Looper myLooper = Looper.myLooper();
-        myLooper.getClass();
-        ol8 ol8Var = this.g;
-        ol8Var.getClass();
-        rt3 rt3Var = this.k;
-        rt3Var.s(myLooper, ol8Var);
-        rt3Var.a();
-        u();
-    }
-
-    @Override
-    public final void o(vx6 vx6Var) {
-        iy9[] iy9VarArr;
-        m19 m19Var = (m19) vx6Var;
-        if (m19Var.P) {
-            for (iy9 iy9Var : m19Var.M) {
-                iy9Var.l();
-                lt3 lt3Var = iy9Var.h;
-                if (lt3Var != null) {
-                    lt3Var.c(iy9Var.e);
-                    iy9Var.h = null;
-                    iy9Var.g = null;
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        r19 r19Var = this.b;
+        long j = r19Var.h;
+        long j2 = r19Var.f;
+        String str = this.a;
+        if (i == -1) {
+            if (!r19Var.n && r19Var.r) {
+                i8 = ((e) r19Var).currentAccount;
+                SharedPreferences.Editor edit = kh7.s1(i8).Z3.edit();
+                edit.putInt("notify2_" + str, 0).apply();
+            }
+        } else if (i == 1) {
+            i2 = ((e) r19Var).currentAccount;
+            SharedPreferences sharedPreferences = kh7.s1(i2).Z3;
+            SharedPreferences.Editor edit2 = sharedPreferences.edit();
+            edit2.putBoolean("custom_" + str, true);
+            i3 = ((e) r19Var).currentAccount;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) kh7.s1(i3).T.f(j2);
+            if (r19Var.r) {
+                edit2.putInt("notify2_" + str, 0);
+                if (j == 0) {
+                    i7 = ((e) r19Var).currentAccount;
+                    ak7.a0(i7).H1(j2, 0L);
+                    if (dialog != null) {
+                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+                    }
+                }
+            } else {
+                edit2.putInt("notify2_" + str, 2);
+                if (j == 0) {
+                    i4 = ((e) r19Var).currentAccount;
+                    qv7.n(i4).N(j2);
+                    i5 = ((e) r19Var).currentAccount;
+                    ak7.a0(i5).H1(j2, 1L);
+                    if (dialog != null) {
+                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
+                        dialog.notify_settings = tL_peerNotifySettings;
+                        tL_peerNotifySettings.mute_until = Integer.MAX_VALUE;
+                    }
                 }
             }
-        }
-        m19Var.y.h0(m19Var);
-        m19Var.I.removeCallbacksAndMessages(null);
-        m19Var.J = null;
-        m19Var.k0 = true;
-    }
-
-    @Override
-    public final void q() {
-        this.k.release();
-    }
-
-    @Override
-    public final synchronized void t(dx6 dx6Var) {
-        this.u = dx6Var;
-    }
-
-    public final void u() {
-        xw6 xw6Var;
-        long j = this.p;
-        boolean z = this.q;
-        boolean z2 = this.r;
-        dx6 i = i();
-        if (z2) {
-            xw6Var = i.c;
-        } else {
-            xw6Var = null;
-        }
-        wxb wraVar = new wra(-9223372036854775807L, -9223372036854775807L, j, j, 0L, 0L, z, false, false, null, i, xw6Var);
-        if (this.o) {
-            wraVar = new em6(wraVar, (byte) 1);
-        }
-        n(wraVar);
-    }
-
-    public final void v(long j, k4a k4aVar, boolean z) {
-        if (!this.s || !k4aVar.d()) {
-            this.s = !k4aVar.d();
-            if (j == -9223372036854775807L) {
-                j = this.p;
+            edit2.apply();
+            i6 = ((e) r19Var).currentAccount;
+            qv7.n(i6).c0(r19Var.f, r19Var.h, true);
+            if (r19Var.s != null) {
+                ?? obj = new Object();
+                obj.d = j2;
+                obj.b = true;
+                int g = wx6.g("notify2_", str, sharedPreferences, 0);
+                obj.c = g;
+                if (g != 0) {
+                    obj.a = wx6.g("notifyuntil_", str, sharedPreferences, 0);
+                }
+                r19Var.s.b(obj);
             }
-            boolean c = k4aVar.c();
-            if (!this.o && this.p == j && this.q == c && this.r == z) {
-                return;
-            }
-            this.p = j;
-            this.q = c;
-            this.r = z;
-            this.o = false;
-            u();
         }
+        r19Var.finishFragment();
     }
 }

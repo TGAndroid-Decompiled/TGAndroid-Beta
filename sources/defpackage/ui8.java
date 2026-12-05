@@ -1,76 +1,61 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-public final class ui8 implements yj7 {
-    public final int a;
-    public final String b;
-    public final String c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final byte[] h;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.PhotoViewer;
+public final class ui8 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final vi8 b;
 
-    public ui8(int i, String str, String str2, int i2, int i3, int i4, int i5, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
-        this.e = i3;
-        this.f = i4;
-        this.g = i5;
-        this.h = bArr;
-    }
-
-    public static ui8 d(d38 d38Var) {
-        int m = d38Var.m();
-        String n = jk7.n(d38Var.y(d38Var.m(), StandardCharsets.US_ASCII));
-        String y = d38Var.y(d38Var.m(), StandardCharsets.UTF_8);
-        int m2 = d38Var.m();
-        int m3 = d38Var.m();
-        int m4 = d38Var.m();
-        int m5 = d38Var.m();
-        int m6 = d38Var.m();
-        byte[] bArr = new byte[m6];
-        d38Var.k(0, m6, bArr);
-        return new ui8(m, n, y, m2, m3, m4, m5, bArr);
+    public ui8(vi8 vi8Var, byte b) {
+        this.a = b;
+        this.b = vi8Var;
     }
 
     @Override
-    public final er4 a() {
-        return null;
-    }
-
-    @Override
-    public final void b(jx6 jx6Var) {
-        jx6Var.a(this.a, this.h);
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ui8.class == obj.getClass()) {
-                ui8 ui8Var = (ui8) obj;
-                if (this.a == ui8Var.a && this.b.equals(ui8Var.b) && this.c.equals(ui8Var.c) && this.d == ui8Var.d && this.e == ui8Var.e && this.f == ui8Var.f && this.g == ui8Var.g && Arrays.equals(this.h, ui8Var.h)) {
-                    return true;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vi8 vi8Var = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) vi8Var.b;
+                photoViewer.R1.getNextView().setText((CharSequence) null);
+                si8 si8Var = photoViewer.U1;
+                si8Var.l0 = false;
+                if (si8Var.m0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) si8Var.o0.getLayoutParams()).topMargin = si8Var.m0;
+                    si8Var.m0 = -1;
+                    si8Var.requestLayout();
+                    return;
                 }
-                return false;
-            }
-            return false;
+                return;
+            default:
+                ((PhotoViewer) vi8Var.b).R1.setTranslationY(0.0f);
+                return;
         }
-        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.h) + ((((((((zt2.i(zt2.i((527 + this.a) * 31, 31, this.b), 31, this.c) + this.d) * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31);
-    }
-
-    public final String toString() {
-        return "Picture: mimeType=" + this.b + ", description=" + this.c;
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                si8 si8Var = ((PhotoViewer) this.b.b).U1;
+                Method method = si8Var.f0;
+                if (method != null) {
+                    try {
+                        method.invoke(si8Var, null);
+                        return;
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
+        }
     }
 }

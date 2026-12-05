@@ -1,47 +1,41 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-public final class hfc extends FrameLayout {
-    public int a;
-    public boolean b;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+public abstract class hfc {
+    public static final jaf a;
+    public static final vm6 b;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int i3 = this.a;
-        if (getParent() instanceof View) {
-            view = (View) getParent();
+    static {
+        x9f.a("TypefaceCompat static init");
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 29) {
+            a = new jaf();
+        } else if (i >= 28) {
+            a = new kfc();
+        } else if (i >= 26) {
+            a = new kfc();
         } else {
-            view = null;
-        }
-        if (this.b && view != null) {
-            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
-        }
-        if (view != null && view.getMeasuredHeight() > 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, 1073741824));
-        } else if (View.MeasureSpec.getMode(i2) != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, 1073741824));
-        } else {
-            int size = View.MeasureSpec.getSize(i2);
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824);
-            measureChildren(makeMeasureSpec, i2);
-            int i4 = 0;
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
+            if (i >= 24) {
+                if (jfc.c == null) {
+                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
+                } else {
+                    a = new jaf();
+                }
             }
-            if (size > 0) {
-                i4 = Math.min(i4, size - i3);
-            }
-            super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
+            a = new jaf();
         }
+        b = new vm6(16);
+        Trace.endSection();
     }
 
-    public void setMinusHeight(int i) {
-        this.a = i;
+    public static android.graphics.Typeface a(android.content.Context r12, defpackage.dr4 r13, android.content.res.Resources r14, int r15, java.lang.String r16, int r17, int r18, defpackage.vq r19) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.hfc.a(android.content.Context, dr4, android.content.res.Resources, int, java.lang.String, int, int, vq):android.graphics.Typeface");
     }
 
-    public void setMinusPadding(boolean z) {
-        this.b = z;
+    public static String b(Resources resources, int i, String str, int i2, int i3) {
+        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
     }
 }

@@ -1,195 +1,42 @@
 package defpackage;
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class m26 implements t34 {
-    public final u26 a;
+import android.content.DialogInterface;
+public final class m26 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final int b;
+    public final cua c;
+    public final Object d;
 
-    public m26(u26 u26Var) {
-        this.a = u26Var;
+    public m26(cua cuaVar, Object obj, int i, byte b) {
+        this.a = b;
+        this.c = cuaVar;
+        this.d = obj;
+        this.b = i;
     }
 
     @Override
-    public final boolean A() {
-        return false;
-    }
-
-    @Override
-    public final long a() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean b() {
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final boolean h() {
-        return false;
-    }
-
-    @Override
-    public final boolean k() {
-        return false;
-    }
-
-    @Override
-    public final boolean l() {
-        pw3 editText = ((qrb) this.a.M0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
-        }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override
-    public final void m(String str) {
-        qrb qrbVar;
-        pw3 editText;
-        qx3[] qx3VarArr;
-        k64 k64Var = this.a.M0;
-        if (!(k64Var instanceof qrb) || (editText = (qrbVar = (qrb) k64Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = tx3.m(str, qrbVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (qx3VarArr = (qx3[]) ((Spanned) m).getSpans(0, m.length(), qx3.class)) != null) {
-                for (qx3 qx3Var : qx3VarArr) {
-                    qx3Var.b = 0.85f;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.d;
+        cua cuaVar = this.c;
+        switch (b) {
+            case 0:
+                d36 d36Var = (d36) cuaVar;
+                if (d36Var.U1 == ((r26) obj)) {
+                    d36Var.U1 = null;
                 }
-            }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ve4.g(e, true);
+                d36Var.s0(false);
+                d36Var.G0(i);
+                return;
+            default:
+                j38 j38Var = (j38) cuaVar;
+                j38Var.i2 = null;
+                if (((boolean[]) obj)[0]) {
+                    j38Var.A0(false);
+                }
+                j38Var.S0(i);
+                return;
         }
-    }
-
-    @Override
-    public final void n() {
-        u26 u26Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, u26Var.K1, u26Var.getContext());
-        String M0 = qf6.M0(2131752025, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = qf6.M0(2131752026, null);
-        alertDialog$Builder.j(qf6.M0(2131752056, null), new p35(this, (byte) 19));
-        alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        pm pmVar;
-        pw3 editText = ((qrb) this.a.M0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                pmVar = new pm(document, editText.getPaint().getFontMetricsInt());
-            } else {
-                pmVar = new pm(j, editText.getPaint().getFontMetricsInt());
-            }
-            spannableString.setSpan(pmVar, 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final boolean z() {
-        return false;
-    }
-
-    @Override
-    public final void g(bcc bccVar) {
-    }
-
-    @Override
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void j(int i) {
-    }
-
-    @Override
-    public final void p() {
-    }
-
-    @Override
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override
-    public final void r(int i) {
-    }
-
-    @Override
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override
-    public final void t() {
-    }
-
-    @Override
-    public final void v() {
-    }
-
-    @Override
-    public final void y(long j) {
-    }
-
-    @Override
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override
-    public final void x(View view, TLRPC.Document document, String str, Object obj, q87 q87Var, boolean z, int i) {
     }
 }

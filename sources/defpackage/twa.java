@@ -1,27 +1,48 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class twa extends lfc {
-    public final ywa Q;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
+public final class twa implements Runnable {
+    public final byte a;
+    public final uwa b;
+    public final int c;
 
-    public twa(ywa ywaVar, mc9 mc9Var, Context context, int i, rn8 rn8Var, stb stbVar) {
-        super(mc9Var, context, i, 0, true, rn8Var, stbVar);
-        this.Q = ywaVar;
+    public twa(uwa uwaVar, int i, byte b) {
+        this.a = b;
+        this.b = uwaVar;
+        this.c = i;
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
-        super.t(pd9Var, i);
-        View view = pd9Var.a;
-        if (!(view instanceof wwa)) {
-            return;
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        uwa uwaVar = this.b;
+        switch (b) {
+            case 0:
+                int i2 = uwaVar.k;
+                nm4[] nm4VarArr = uwaVar.c;
+                if (nm4VarArr[i] == null) {
+                    nm4VarArr[i] = new nm4(i2);
+                }
+                Bitmap bitmap = uwaVar.e;
+                if (bitmap == null) {
+                    uwaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    uwaVar.f = new Canvas(uwaVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                uwaVar.a(uwaVar.f);
+                Utilities.copyBitmaps(uwaVar.e, (Bitmap) nm4VarArr[i].b);
+                pl.e3(new twa(uwaVar, i, (byte) 1));
+                return;
+            default:
+                uwaVar.d = i;
+                uwaVar.g.setShader((BitmapShader) uwaVar.c[i].c);
+                uwaVar.j = false;
+                return;
         }
-        wwa wwaVar = (wwa) view;
-        uwa uwaVar = wwaVar.w;
-        boolean V0 = this.Q.V0(uwaVar);
-        wwaVar.c.f(V0, false);
-        wwaVar.r.a(V0, false);
-        wwaVar.setOnClickListener(new w29(this, uwaVar, (byte) 17));
     }
 }

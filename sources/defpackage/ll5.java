@@ -1,35 +1,24 @@
 package defpackage;
 
-import j$.util.Objects;
+import android.net.Uri;
 public final class ll5 {
-    public final er4 a;
-    public final String b;
+    public final Uri a;
+    public final mr4 b;
     public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public ll5(er4 er4Var, String str, String str2) {
-        dr4 a = er4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new er4(a);
-        this.b = str;
-        this.c = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof ll5) {
-                ll5 ll5Var = (ll5) obj;
-                if (this.a.equals(ll5Var.a) && Objects.equals(this.b, ll5Var.b) && Objects.equals(this.c, ll5Var.c)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public ll5(Uri uri, mr4 mr4Var, String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = uri;
+        this.b = mr4Var;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
+        this.g = str5;
+        this.h = str6;
     }
 }

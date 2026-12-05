@@ -1,17 +1,31 @@
 package defpackage;
-public final class rje implements xv7 {
-    public static final rje a = new Object();
+public final class rje extends ike {
+    public final char[] e;
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
+    public rje(lje ljeVar) {
+        super(ljeVar, (Character) null);
+        this.e = new char[512];
+        if (ljeVar.b.length == 16) {
+            for (int i = 0; i < 256; i++) {
+                char[] cArr = this.e;
+                char[] cArr2 = ljeVar.b;
+                cArr[i] = cArr2[i >>> 4];
+                cArr[i | 256] = cArr2[i & 15];
+            }
+            return;
+        }
+        ab8.i();
+        throw null;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final void a(StringBuilder sb, byte[] bArr, int i) {
+        pdf.b(0, i, bArr.length);
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = bArr[i2] & 255;
+            char[] cArr = this.e;
+            sb.append(cArr[i3]);
+            sb.append(cArr[i3 | 256]);
         }
-        throw new ClassCastException();
     }
 }

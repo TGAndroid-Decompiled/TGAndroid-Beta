@@ -1,122 +1,177 @@
 package defpackage;
 
-import android.app.Dialog;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.PrivacySettingsActivity;
-public final class ys8 implements nd {
-    public final byte a;
-    public final PrivacySettingsActivity b;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class ys8 extends FrameLayout {
+    public View a;
+    public ArrayList b;
+    public xs8 c;
+    public String d;
+    public boolean e;
+    public fkc f;
+    public boolean h;
+    public float n;
+    public boolean r;
+    public ValueAnimator s;
 
-    public ys8(PrivacySettingsActivity privacySettingsActivity, byte b) {
-        this.a = b;
-        this.b = privacySettingsActivity;
+    public final void a(int i, int i2, String str) {
+        ws8 ws8Var = new ws8(this, getContext(), i, i2);
+        ws8Var.setContentDescription(str);
+        this.b.add(ws8Var);
+        addView(ws8Var);
     }
 
-    public final void a() {
-        int i;
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 2:
-                zs8 zs8Var = privacySettingsActivity.a;
-                if (zs8Var != null && (i = privacySettingsActivity.s) >= 0) {
-                    zs8Var.g(i);
-                    return;
+    public final void b(boolean z, boolean z2) {
+        if (this.r == z) {
+            return;
+        }
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.r = z;
+        float f = 0.0f;
+        if (z2) {
+            float f2 = this.n;
+            if (z) {
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            this.s = ofFloat;
+            ofFloat.addUpdateListener(new pd6(this, (byte) 20));
+            boolean z3 = this.r;
+            ValueAnimator valueAnimator2 = this.s;
+            if (z3) {
+                valueAnimator2.setDuration(450L);
+                this.s.setInterpolator(new LinearInterpolator());
+            } else {
+                valueAnimator2.setDuration(350L);
+                this.s.setInterpolator(j63.h);
+            }
+            this.s.start();
+            return;
+        }
+        if (z) {
+            f = 1.0f;
+        }
+        this.n = f;
+        e();
+    }
+
+    public final boolean c() {
+        ArrayList arrayList = this.b;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                break;
+            }
+            ws8 ws8Var = (ws8) arrayList.get(i);
+            if (ws8Var.a == 4) {
+                if (ws8Var.getVisibility() == 0) {
+                    return true;
                 }
-                return;
-            default:
-                privacySettingsActivity.D0();
-                return;
+            } else {
+                i++;
+            }
+        }
+        return false;
+    }
+
+    public final void d(int i, boolean z) {
+        int i2;
+        ArrayList arrayList = this.b;
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            ws8 ws8Var = (ws8) arrayList.get(i3);
+            if (ws8Var.a == i) {
+                if (z) {
+                    i2 = 0;
+                } else {
+                    i2 = 8;
+                }
+                ws8Var.setVisibility(i2);
+            }
+        }
+    }
+
+    public final void e() {
+        View view = this.a;
+        view.setAlpha(this.n);
+        view.setTranslationY((1.0f - this.n) * pl.M(16.0f));
+        for (int i = 1; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            float f = this.n;
+            if (this.r) {
+                f = j63.h.getInterpolation(pl.s(f, i - 1, getChildCount() - 1, 3.0f));
+            }
+            childAt.setAlpha(f);
+            childAt.setTranslationY((1.0f - f) * pl.M(24.0f));
         }
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        String M0;
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.getClass();
-                try {
-                    Dialog dialog = privacySettingsActivity.visibleDialog;
-                    if (dialog != null) {
-                        dialog.dismiss();
-                    }
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
-                String M02 = qf6.M0(2131746510, "PrivacyPaymentsClearAlertTitle");
-                qd qdVar2 = alertDialog$Builder.a;
-                qdVar2.S = M02;
-                qdVar2.U = qf6.M0(2131746512, "PrivacyPaymentsClearAlert");
-                alertDialog$Builder.j(qf6.M0(2131752056, "ClearButton"), new ys8(privacySettingsActivity, (byte) 1));
-                alertDialog$Builder.g(qf6.M0(2131752562, "Cancel"), null);
-                privacySettingsActivity.showDialog(qdVar2);
-                privacySettingsActivity.showDialog(qdVar2);
-                TextView textView = (TextView) qdVar2.c(-1);
-                if (textView != null) {
-                    uub.X(textView, wtb.q7, null);
-                    return;
-                }
-                return;
-            case 1:
-                privacySettingsActivity.getClass();
-                TLRPC.TL_payments_clearSavedInfo tL_payments_clearSavedInfo = new TLRPC.TL_payments_clearSavedInfo();
-                boolean[] zArr = privacySettingsActivity.a0;
-                tL_payments_clearSavedInfo.credentials = zArr[1];
-                tL_payments_clearSavedInfo.info = zArr[0];
-                privacySettingsActivity.getUserConfig().y = null;
-                privacySettingsActivity.getUserConfig().u(false);
-                privacySettingsActivity.getConnectionsManager().sendRequest(tL_payments_clearSavedInfo, new og2((byte) 0));
-                if (zArr[0]) {
-                    if (zArr[1]) {
-                        M0 = qf6.M0(2131746508, "PrivacyPaymentsPaymentShippingCleared");
-                    } else {
-                        M0 = qf6.M0(2131746507, "PrivacyPaymentsShippingInfoCleared");
-                    }
-                } else if (zArr[1]) {
-                    M0 = qf6.M0(2131746509, "PrivacyPaymentsPaymentInfoCleared");
-                } else {
-                    return;
-                }
-                c41.b0(privacySettingsActivity).Q(2131623982, 36, M0).j();
-                return;
-            case 2:
-            case 3:
-            default:
-                qd o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
-                privacySettingsActivity.c = o;
-                o.j0 = false;
-                if (privacySettingsActivity.T != privacySettingsActivity.U) {
-                    ygc userConfig = privacySettingsActivity.getUserConfig();
-                    boolean z = privacySettingsActivity.U;
-                    userConfig.V = z;
-                    privacySettingsActivity.T = z;
-                    privacySettingsActivity.getUserConfig().u(false);
-                }
-                jx2 contactsController = privacySettingsActivity.getContactsController();
-                ws8 ws8Var = new ws8(privacySettingsActivity, (byte) 1);
-                contactsController.K();
-                TLRPC.TL_contacts_deleteContacts tL_contacts_deleteContacts = new TLRPC.TL_contacts_deleteContacts();
-                int size = contactsController.f0.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    tL_contacts_deleteContacts.id.add(contactsController.getMessagesController().o1(((TLRPC.TL_contact) contactsController.f0.get(i2)).user_id));
-                }
-                contactsController.getConnectionsManager().sendRequest(tL_contacts_deleteContacts, new yl(contactsController, ws8Var, (byte) 26));
-                return;
-            case 4:
-                privacySettingsActivity.getClass();
-                tl6 tl6Var = new tl6();
-                ws8 ws8Var2 = new ws8(privacySettingsActivity, (byte) 2);
-                tl6Var.G = (byte) 3;
-                tl6Var.a = 12;
-                tl6Var.e0 = ws8Var2;
-                privacySettingsActivity.presentFragment(tl6Var);
-                return;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        float f;
+        int i5;
+        ArrayList arrayList = this.b;
+        int i6 = i3 - i;
+        int i7 = i4 - i2;
+        this.a.layout(0, 0, i6, i7);
+        xs8 xs8Var = this.c;
+        xs8Var.layout(i6 - xs8Var.getMeasuredWidth(), (i7 - this.c.getMeasuredHeight()) / 2, i6, (this.c.getMeasuredHeight() + i7) / 2);
+        int M2 = (i6 - pl.M(32.33f)) - this.c.getMeasuredWidth();
+        int i8 = 0;
+        for (int i9 = 0; i9 < arrayList.size(); i9++) {
+            if (((ws8) arrayList.get(i9)).getVisibility() == 0) {
+                i8++;
+            }
+        }
+        if (i8 < 2) {
+            M = 0;
+        } else {
+            M = (M2 - (pl.M(40.0f) * i8)) / (i8 - 1);
+        }
+        if (c()) {
+            f = 20.0f;
+        } else {
+            f = 30.0f;
+        }
+        int min = Math.min(pl.M(f), M);
+        int D = xq8.D(40.0f, i7, 2);
+        int M3 = (pl.M(40.0f) + i7) / 2;
+        int M4 = pl.M(12.33f);
+        if (!c()) {
+            i5 = ((M2 - (pl.M(40.0f) * i8)) - ((i8 - 1) * min)) / 2;
+        } else {
+            i5 = 0;
+        }
+        int i10 = M4 + i5;
+        for (int i11 = 0; i11 < arrayList.size(); i11++) {
+            if (((ws8) arrayList.get(i11)).getVisibility() == 0) {
+                ((ws8) arrayList.get(i11)).layout(i10, D, pl.M(40.0f) + i10, M3);
+                i10 = io9.v(40.0f, min, i10);
+            }
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(52.0f), 1073741824));
+    }
+
+    public void setOnClickListener(fkc fkcVar) {
+        this.f = fkcVar;
+    }
+
+    public void setShareEnabled(boolean z) {
+        if (this.h != z) {
+            this.h = z;
+            xs8 xs8Var = this.c;
+            xs8Var.s = z;
+            xs8Var.invalidate();
         }
     }
 }

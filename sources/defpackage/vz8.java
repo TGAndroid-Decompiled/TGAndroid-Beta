@@ -1,225 +1,135 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.util.DisplayMetrics;
-import android.widget.FrameLayout;
-public class vz8 extends FrameLayout {
-    public final Paint a;
-    private final Path b;
-    public final uz8 c;
-    public float d;
-    public float e;
-    public float f;
-    public boolean h;
-    public pr7 n;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+public final class vz8 extends vj2 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public final Context e;
+    public final Paint f;
+    public bf0 g;
+    public final wz8 h;
 
-    public vz8(Context context) {
-        super(context);
-        float f;
+    public vz8(wz8 wz8Var, Context context, yw8 yw8Var) {
+        this.h = wz8Var;
+        this.e = context;
+        this.g = yw8Var;
         Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
+        this.f = paint;
         paint.setColor(-16777216);
-        if (Build.VERSION.SDK_INT >= 31 && mka.o() >= 1) {
-            if (mka.o() == 2) {
-                f = 1.0f;
-            } else {
-                f = 1.5f;
-            }
-            this.c = new tz8(this, f);
-        } else {
-            this.c = new sz8(this);
-        }
-        setIntensity(15.0f);
-        setBlurIntensity(0.0f);
-        setWillNotDraw(false);
-    }
-
-    public final void b(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, pl.M(32.0f));
-        super.draw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (!this.h) {
-            super.draw(canvas);
+    public final void a(vpc vpcVar, Object obj) {
+        tz8 tz8Var = (tz8) obj;
+        View view = tz8Var.b;
+        if (view != null) {
+            vpcVar.removeView(view);
+        }
+        if (tz8Var.a) {
             return;
         }
-        this.c.b(new i48(this, (byte) 19), canvas);
-    }
-
-    public float getAvatarEndScale() {
-        float min;
-        int M;
-        pr7 pr7Var = this.n;
-        if (pr7Var == null) {
-            return 0.8f;
+        rz8 rz8Var = tz8Var.c;
+        if (rz8Var.getImageReceiver().n0 != null) {
+            Drawable t = rz8Var.getImageReceiver().t();
+            if (t instanceof tm) {
+                ((tm) t).w(rz8Var);
+            }
         }
-        boolean z = pr7Var.c;
-        RectF rectF = pr7Var.e;
-        if (z) {
-            min = rectF.width() - pl.M(2.0f);
-            M = pl.M(100.0f);
-        } else {
-            min = Math.min(rectF.width(), this.n.e.height());
-            M = pl.M(100.0f);
-        }
-        return Math.min(0.8f, min / M);
-    }
-
-    public float getHiddenAvatarSizeDp() {
-        pr7 pr7Var = this.n;
-        if (pr7Var != null && pr7Var.c) {
-            return (pr7Var.e.width() * 0.5f) / pl.p;
-        }
-        return 24.0f;
+        rz8Var.setRoundRadius(0);
+        vpcVar.removeView(rz8Var);
+        rz8Var.getImageReceiver().c();
     }
 
     @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        pr7 pr7Var;
-        float f;
-        byte b;
-        boolean z;
-        super.onSizeChanged(i, i2, i3, i4);
-        Context context = getContext();
-        if (Build.VERSION.SDK_INT >= 28) {
-            ?? obj = new Object();
-            int identifier = context.getResources().getIdentifier("config_mainBuiltInDisplayCutout", "string", "android");
-            if (identifier != 0) {
-                String string = context.getString(identifier);
-                if (!string.isEmpty()) {
-                    String trim = string.trim();
-                    DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-                    int i5 = displayMetrics.widthPixels;
-                    float f2 = displayMetrics.density;
-                    byte b2 = 3;
-                    byte b3 = 5;
-                    boolean z2 = false;
-                    if (trim.endsWith("@right")) {
-                        f = i5;
-                        trim = trim.substring(0, trim.length() - 6).trim();
-                        b = 5;
-                    } else if (trim.endsWith("@left")) {
-                        trim = trim.substring(0, trim.length() - 5).trim();
-                        f = 0.0f;
-                        b = 3;
-                    } else {
-                        f = i5 / 2.0f;
-                        b = 17;
-                    }
-                    boolean endsWith = trim.endsWith("@dp");
-                    if (endsWith) {
-                        trim = zt2.m(3, 0, trim);
-                    }
-                    if (trim.contains("@bottom")) {
-                        trim = trim.split("@bottom", 2)[0].trim();
-                    }
-                    try {
-                        q68[] c = d2f.c(trim);
-                        Path path = new Path();
-                        d2f.f(c, path);
-                        Matrix matrix = new Matrix();
-                        if (endsWith) {
-                            matrix.postScale(f2, f2);
-                        }
-                        matrix.postTranslate(f, 0.0f);
-                        path.transform(matrix);
-                        obj.d = path;
-                        RectF rectF = new RectF();
-                        path.computeBounds(rectF, true);
-                        obj.e = rectF;
-                        DisplayMetrics displayMetrics2 = context.getResources().getDisplayMetrics();
-                        if (b != 17 && Math.abs(rectF.centerX() - (displayMetrics2.widthPixels / 2.0f)) <= pl.M(2.0f)) {
-                            b = 17;
-                        }
-                        if (b != 17 || rectF.left >= displayMetrics2.widthPixels / 4.0f) {
-                            b2 = b;
-                        }
-                        if (b2 != 17 || rectF.right <= (displayMetrics2.widthPixels / 4.0f) * 3.0f) {
-                            b3 = b2;
-                        }
-                        obj.a = b3;
-                        if (!trim.contains("C") && !trim.contains("S") && !trim.contains("Q")) {
-                            z = false;
-                        } else {
-                            z = true;
-                        }
-                        obj.b = z;
-                        if (rectF.width() <= pl.M(32.0f) || rectF.width() <= rectF.height()) {
-                            z2 = true;
-                        }
-                        obj.c = z2;
-                        pr7Var = obj;
-                    } catch (Throwable th) {
-                        ve4.e("Failed to parse notch info", th);
-                    }
-                    this.n = pr7Var;
-                    if ((pr7Var != null && pr7Var.a != 17) || getWidth() > getHeight()) {
-                        this.n = null;
-                    }
-                    this.c.d(i, i2);
-                }
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final int c(Object obj) {
+        int indexOf = this.c.indexOf((tz8) obj);
+        if (indexOf == -1) {
+            return -2;
+        }
+        return indexOf;
+    }
+
+    @Override
+    public final CharSequence d(int i) {
+        return (k(i) + 1) + "/" + this.h.getRealCount();
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.vpc r46, int r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vz8.e(vpc, int):java.lang.Object");
+    }
+
+    @Override
+    public final boolean f(View view, Object obj) {
+        tz8 tz8Var = (tz8) obj;
+        if (tz8Var.a) {
+            if (view == tz8Var.b) {
+                return true;
             }
+            return false;
+        } else if (view == tz8Var.c) {
+            return true;
+        } else {
+            return false;
         }
-        pr7Var = null;
-        this.n = pr7Var;
-        if (pr7Var != null) {
-            this.n = null;
-            this.c.d(i, i2);
-        }
-        this.n = null;
-        this.c.d(i, i2);
     }
 
-    public void setBlurIntensity(float f) {
-        this.f = f;
-        this.c.c(f);
-        invalidate();
-    }
-
-    public void setGooeyEnabled(boolean z) {
-        if (this.h == z) {
-            return;
-        }
-        this.h = z;
-        invalidate();
-    }
-
-    public void setHideProgress(float f) {
-        boolean z;
-        setPullProgress(f);
-        setBlurIntensity(Math.min((yze.a(f, 0.2f, 0.7f) - 0.2f) / 0.5f, 0.75f));
+    @Override
+    public final void g() {
+        ArrayList arrayList;
+        int size;
         int i = 0;
-        if (f > 0.0f && f < 1.0f) {
-            z = true;
+        while (true) {
+            arrayList = this.d;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            if (arrayList.get(i) != null) {
+                ((bf0) arrayList.get(i)).getImageReceiver().c();
+            }
+            i++;
+        }
+        ArrayList arrayList2 = this.c;
+        arrayList2.clear();
+        arrayList.clear();
+        wz8 wz8Var = this.h;
+        int size2 = wz8Var.Y0.size();
+        if (wz8Var.j1) {
+            size2++;
+        }
+        tg7 tg7Var = wz8Var.T0;
+        if (tg7Var == null) {
+            size = 0;
         } else {
-            z = false;
+            size = tg7Var.b.size();
         }
-        setGooeyEnabled(z);
-        if (f >= 1.0f) {
-            i = 8;
+        int max = Math.max(size, size2) + (j() << 1);
+        for (int i2 = 0; i2 < max; i2++) {
+            arrayList2.add(new Object());
+            arrayList.add(null);
         }
-        setVisibility(i);
+        super.g();
     }
 
-    public void setIntensity(float f) {
-        this.d = f;
-        this.c.a(f);
-        invalidate();
-    }
-
-    public void setPullProgress(float f) {
-        this.e = f;
-        invalidate();
+    @Override
+    public final int j() {
+        wz8 wz8Var = this.h;
+        int size = wz8Var.Y0.size();
+        if (wz8Var.j1) {
+            size++;
+        }
+        if (size >= 2) {
+            return wz8Var.getOffscreenPageLimit();
+        }
+        return 0;
     }
 }

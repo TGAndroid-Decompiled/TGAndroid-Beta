@@ -1,56 +1,88 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 public final class vt6 implements Runnable {
-    public final byte a = 1;
-    public final iw6 b;
-    public final oj7 c;
-    public final TLRPC.Message d;
+    public final byte a;
+    public final sw6 b;
+    public final TLRPC.TL_messages_stickerSet c;
 
-    public vt6(iw6 iw6Var, oj7 oj7Var, TLRPC.Message message) {
-        this.b = iw6Var;
-        this.c = oj7Var;
-        this.d = message;
+    public vt6(sw6 sw6Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
+        this.a = b;
+        this.b = sw6Var;
+        this.c = tL_messages_stickerSet;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        TLRPC.Message message = this.d;
-        oj7 oj7Var = this.c;
-        iw6 iw6Var = this.b;
+        String str = "";
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.c;
+        sw6 sw6Var = this.b;
         switch (b) {
             case 0:
-                iw6Var.getNotificationCenter().k(70, message, oj7Var);
+                sw6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                sw6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
                 return;
-            default:
-                bm6 bm6Var = iw6Var.B1;
-                HashMap hashMap = iw6Var.A1;
-                TLRPC.Message message2 = (TLRPC.Message) hashMap.get(oj7Var);
-                hashMap.put(oj7Var, message);
-                bm6 bm6Var2 = iw6Var.z1;
-                ArrayList arrayList = (ArrayList) bm6Var2.f(oj7Var.a);
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
+            case 1:
+                lm6 lm6Var = sw6Var.I[4];
+                for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i);
+                    lm6Var.k(document.id, document);
                 }
-                arrayList.add(message);
-                bm6Var2.k(oj7Var.a, arrayList);
-                if (u87.v0(message) == 0) {
-                    if (message2 != null) {
-                        bm6Var.e(message2.id);
+                return;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = sw6Var.getMessagesStorage().b.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    executeFast.requery();
+                    executeFast.bindString(1, "s_" + tL_messages_stickerSet.set.id);
+                    executeFast.bindInteger(2, 6);
+                    executeFast.bindString(3, "");
+                    executeFast.bindString(4, "");
+                    executeFast.bindString(5, "");
+                    executeFast.bindInteger(6, 0);
+                    executeFast.bindInteger(7, 0);
+                    executeFast.bindInteger(8, 0);
+                    executeFast.bindInteger(9, 0);
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
+                    executeFast.bindByteBuffer(10, nativeByteBuffer);
+                    executeFast.step();
+                    nativeByteBuffer.reuse();
+                    executeFast.dispose();
+                    return;
+                } catch (Exception e) {
+                    ef4.g(e, true);
+                    return;
+                }
+            case 3:
+                try {
+                    SQLitePreparedStatement executeFast2 = sw6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.requery();
+                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer2);
+                    executeFast2.bindLong(1, tL_messages_stickerSet.set.id);
+                    executeFast2.bindByteBuffer(2, nativeByteBuffer2);
+                    executeFast2.bindInteger(3, tL_messages_stickerSet.set.hash);
+                    executeFast2.bindLong(4, System.currentTimeMillis());
+                    String str2 = tL_messages_stickerSet.set.short_name;
+                    if (str2 != null) {
+                        str = str2.toLowerCase();
                     }
-                    bm6Var.k(message.id, oj7Var);
+                    executeFast2.bindString(5, str);
+                    executeFast2.step();
+                    nativeByteBuffer2.reuse();
+                    executeFast2.dispose();
+                    return;
+                } catch (Exception e2) {
+                    ef4.g(e2, true);
+                    return;
                 }
-                iw6Var.getNotificationCenter().k(70, message, oj7Var);
+            default:
+                sw6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                sw6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
                 return;
         }
-    }
-
-    public vt6(iw6 iw6Var, TLRPC.Message message, oj7 oj7Var) {
-        this.b = iw6Var;
-        this.d = message;
-        this.c = oj7Var;
     }
 }

@@ -1,82 +1,72 @@
 package defpackage;
 
-import java.io.BufferedOutputStream;
-public final class n5d extends BufferedOutputStream {
-    public final void a(m5d m5dVar) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int length;
-        int i5;
-        int length2;
-        byte[] bArr;
-        if (m5dVar.a) {
-            i = 128;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+public final class n5d extends qfc {
+    public static final int b = 0;
+
+    static {
+        qfc.h(new qfc());
+    }
+
+    @Override
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        o5d o5dVar = (o5d) view;
+        CharSequence charSequence = rfcVar.o;
+        String str = (String) rfcVar.m;
+        long j = rfcVar.C;
+        ImageView imageView = o5dVar.a;
+        o5dVar.b.setText(charSequence);
+        dy0 dy0Var = o5dVar.c;
+        dy0Var.setText(str);
+        if (TextUtils.isEmpty(charSequence)) {
+            dy0Var.setTranslationY(-pl.M(14.0f));
+            dy0Var.setScaleX(1.3f);
+            dy0Var.setScaleY(1.3f);
         } else {
-            i = 0;
+            dy0Var.setTranslationY(0.0f);
+            dy0Var.setScaleX(1.0f);
+            dy0Var.setScaleY(1.0f);
         }
-        if (m5dVar.b) {
-            i2 = 64;
-        } else {
-            i2 = 0;
-        }
-        int i6 = i | i2;
-        if (m5dVar.c) {
-            i3 = 32;
-        } else {
-            i3 = 0;
-        }
-        int i7 = i6 | i3;
-        if (m5dVar.d) {
-            i4 = 16;
-        } else {
-            i4 = 0;
-        }
-        write(i7 | i4 | (m5dVar.e & 15));
-        byte[] bArr2 = m5dVar.g;
-        if (bArr2 == null) {
-            length = 0;
-        } else {
-            length = bArr2.length;
-        }
-        if (length <= 125) {
-            i5 = length | 128;
-        } else if (length <= 65535) {
-            i5 = 254;
-        } else {
-            i5 = 255;
-        }
-        write(i5);
-        byte[] bArr3 = m5dVar.g;
-        if (bArr3 == null) {
-            length2 = 0;
-        } else {
-            length2 = bArr3.length;
-        }
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & 255), (byte) (length2 & 255)};
+        o5dVar.e = str;
+        if (TextUtils.isEmpty(charSequence)) {
+            if (!str.isEmpty() && !TextUtils.isEmpty(str)) {
+                charSequence = str;
             } else {
-                bArr = new byte[8];
-                for (int i8 = 7; i8 >= 0; i8--) {
-                    bArr[i8] = (byte) (length2 & 255);
-                    length2 >>>= 8;
-                }
+                charSequence = "";
             }
-            write(bArr);
         }
-        byte[] bArr4 = new byte[4];
-        nk7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = m5dVar.g;
-        if (bArr5 == null) {
-            return;
+        String charSequence2 = charSequence.toString();
+        em emVar = o5dVar.d;
+        if (emVar != null) {
+            emVar.o(imageView);
+            o5dVar.d = null;
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i9 = 0; i9 < bArr5.length; i9++) {
-            bArr6[i9] = (byte) ((bArr5[i9] ^ bArr4[i9 % 4]) & 255);
+        o5dVar.h = null;
+        if (j != 0) {
+            em m = em.m(nic.t0, j, null, 1);
+            o5dVar.d = m;
+            m.b(imageView);
+            imageView.setImageDrawable(o5dVar.d);
+        } else {
+            ShapeDrawable b0 = lvb.b0(pl.M(6.0f), lvb.p1(0.1f, lvb.w0(null, lvb.G6, false)));
+            o5dVar.h = b0;
+            qo2 qo2Var = new qo2(b0, new nk5(charSequence2));
+            int M = pl.M(28.0f);
+            int M2 = pl.M(28.0f);
+            qo2Var.h = M;
+            qo2Var.n = M2;
+            imageView.setImageDrawable(qo2Var);
         }
-        write(bArr6);
+        o5dVar.f = z;
+        o5dVar.invalidate();
+    }
+
+    @Override
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new o5d(context);
     }
 }

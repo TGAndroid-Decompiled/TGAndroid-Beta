@@ -1,40 +1,59 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class fj5 extends AnimatorListenerAdapter {
-    public final float[] a;
-    public final float b;
-    public final float c;
-    public final boolean d;
-    public final gj5 e;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+public final class fj5 {
+    public final int c;
+    public yic e;
+    public boolean f;
+    public int g;
+    public int h;
+    public TLRPC.Peer i;
+    public String k;
+    public int l;
+    public int m;
+    public boolean n;
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public int d = -1;
+    public int j = Integer.MAX_VALUE;
 
-    public fj5(gj5 gj5Var, float[] fArr, float f, float f2, boolean z) {
-        this.e = gj5Var;
-        this.a = fArr;
-        this.b = f;
-        this.c = f2;
-        this.d = z;
+    public fj5(int i) {
+        this.c = i;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        float[] fArr = this.a;
-        fArr[0] = 1.0f;
-        this.e.a.b.l = pl.T1(this.b, this.c, 1.0f);
-        rv4 rv4Var = this.e.a.b;
-        float f = rv4Var.f;
-        float f2 = (1.0f - fArr[0]) * 360.0f;
-        if (this.d) {
-            i = 1;
-        } else {
-            i = -1;
+    public final void a() {
+        if (this.d >= 0) {
+            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
+            this.d = -1;
         }
-        rv4Var.f = (f2 * i) + f;
-        this.e.a.b.b();
-        gj5 gj5Var = this.e;
-        gj5Var.a(gj5Var.a.b.l);
-        this.e.a.j(750L);
+        yic yicVar = this.e;
+        if (yicVar != null) {
+            yicVar.run();
+            this.e = null;
+        }
+        this.a.clear();
+        this.b.clear();
+        this.g = 0;
+        this.h = 0;
+        this.i = null;
+        this.j = 2147483637;
+        this.k = null;
+        this.l = 0;
+        this.m = 0;
+        this.n = false;
+    }
+
+    public final int b() {
+        int i = 1;
+        if (this.l >= this.a.size() - 1) {
+            i = 0;
+        }
+        if (this.l > 0) {
+            return i | 2;
+        }
+        return i;
     }
 }

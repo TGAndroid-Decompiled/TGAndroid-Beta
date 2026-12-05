@@ -1,27 +1,17 @@
 package defpackage;
-public abstract class hdf {
-    public static faf b;
-    public final byte a = 1;
-
-    public static synchronized ncf a(sbf sbfVar) {
-        ncf ncfVar;
-        synchronized (hdf.class) {
-            faf fafVar = b;
-            if (fafVar == null) {
-                fafVar = new faf((byte) 1);
-                b = fafVar;
-            }
-            ncfVar = (ncf) fafVar.c(sbfVar);
+public final class hdf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof hdf)) {
+            return true;
         }
-        return ncfVar;
+        return false;
+    }
+
+    public final int hashCode() {
+        return 1269983555;
     }
 
     public final String toString() {
-        switch (this.a) {
-            case 1:
-                return ((wnf) this).c.toString();
-            default:
-                return super.toString();
-        }
+        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
     }
 }

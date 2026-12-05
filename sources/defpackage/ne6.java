@@ -1,18 +1,54 @@
 package defpackage;
-public final class ne6 {
-    public final byte a;
-    public final long b;
 
-    public ne6(int i, long j) {
-        this.a = i;
-        this.b = j;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+public final class ne6 implements Runnable {
+    public final byte a;
+    public final Surface b;
+    public final SurfaceTexture c;
+
+    public ne6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    public final boolean a() {
+    @Override
+    public final void run() {
         byte b = this.a;
-        if (b == 0 || b == 1) {
-            return true;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    return;
+                }
+                return;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
+            case 3:
+                pl.e3(new ne6(surface, surfaceTexture, (byte) 4));
+                return;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                return;
         }
-        return false;
     }
 }

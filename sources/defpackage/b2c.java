@@ -1,35 +1,16 @@
 package defpackage;
-public enum b2c extends q2c {
+public enum b2c extends f4c {
     public b2c() {
-        super("DoctypePublicIdentifier_singleQuoted", 57);
+        super("ScriptDataEscapeStart", 19);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        qzb qzbVar = a0cVar.m;
-        char d = kl1Var.d();
-        if (d != 0) {
-            if (d != '\'') {
-                l0c l0cVar = q2c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        qzbVar.f.append(d);
-                        return;
-                    }
-                    a0cVar.l(this);
-                    a0cVar.j();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.m(this);
-                a0cVar.j();
-                a0cVar.c = l0cVar;
-                return;
-            }
-            a0cVar.c = q2c.w0;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (jl1Var.m('-')) {
+            p1cVar.f('-');
+            p1cVar.a(f4c.K);
             return;
         }
-        a0cVar.m(this);
-        qzbVar.f.append((char) 65533);
+        p1cVar.c = f4c.f;
     }
 }

@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class owd {
-    public static final byte a(char c) {
-        if (c < '~') {
-            return zk1.b[c];
+public final class owd implements gx7 {
+    public static final owd a = new Object();
+
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return (byte) 0;
+        throw new ClassCastException();
     }
 }

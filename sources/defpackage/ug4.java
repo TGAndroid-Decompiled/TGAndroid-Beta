@@ -1,73 +1,65 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-public final class ug4 extends FrameLayout implements ptb {
-    public final Paint a;
-    public final float[] b;
-    private Path c;
-    public float d;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
+public final class ug4 extends Thread {
+    public final byte a = 1;
+    public final Object b;
 
-    public ug4(Activity activity) {
-        super(activity);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new float[8];
-        this.c = new Path();
-        setWillNotDraw(false);
-        paint.setColor(wtb.w0(null, wtb.Fi, false));
-    }
-
-    public final void a(float f, float f2) {
-        float[] fArr = this.b;
-        fArr[7] = f;
-        fArr[6] = f;
-        fArr[1] = f;
-        fArr[0] = f;
-        fArr[5] = f2;
-        fArr[4] = f2;
-        fArr[3] = f2;
-        fArr[2] = f2;
+    public ug4(ata ataVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = ataVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        this.c.rewind();
-        RectF rectF = pl.P;
-        rectF.set(0.0f, 0.0f, measuredWidth - pl.W1(this.d, 0, pl.M(4.0f)), getMeasuredHeight());
-        a(pl.M(8.0f), pl.W1(this.d, 0, pl.M(8.0f)));
-        Path path = this.c;
-        Path.Direction direction = Path.Direction.CW;
-        float[] fArr = this.b;
-        path.addRoundRect(rectF, fArr, direction);
-        Path path2 = this.c;
-        Paint paint = this.a;
-        canvas.drawPath(path2, paint);
-        this.c.rewind();
-        rectF.set(measuredWidth + pl.W1(this.d, 0, pl.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        a(pl.W1(this.d, 0, pl.M(8.0f)), pl.M(8.0f));
-        this.c.addRoundRect(rectF, fArr, direction);
-        canvas.drawPath(this.c, paint);
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            this.a.setColor(wtb.w0(null, wtb.Fi, false));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(tla.d0)) {
+                    ArrayList e1 = pl.e1();
+                    int size = e1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) e1.get(i);
+                            if (file.getAbsolutePath().startsWith(tla.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
+                }
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                ef4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                pl.e3(new zx3(this, (byte) 22));
+                return;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        rla.l(e);
+                        return;
+                    }
+                } while (((ata) this.b).j());
+                return;
         }
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
+    public ug4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

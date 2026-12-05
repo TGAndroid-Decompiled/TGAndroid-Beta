@@ -1,89 +1,140 @@
 package defpackage;
-public final class yea {
-    public static final xea Companion = new Object();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
 
-    public yea(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 == (i & 31)) {
-            this.a = bool;
-            this.b = d;
-            this.c = num;
-            this.d = num2;
-            this.e = l;
-            return;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+public final class yea extends j9b {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
+
+    public yea(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(pl.M(2.0f));
         }
-        o2f.a(i, 31, wea.a.d());
-        throw null;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        if (!(obj instanceof yea)) {
-            return false;
-        }
-        yea yeaVar = (yea) obj;
-        if (qv5.a(this.a, yeaVar.a) && qv5.a(this.b, yeaVar.b) && qv5.a(this.c, yeaVar.c) && qv5.a(this.d, yeaVar.d) && qv5.a(this.e, yeaVar.e)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int hashCode2;
-        int hashCode3;
-        int hashCode4;
+    @Override
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override
+    public final void draw(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = lvb.d2;
+        }
+        Paint paint2 = paint;
         int i = 0;
-        Boolean bool = this.a;
-        if (bool == null) {
-            hashCode = 0;
-        } else {
-            hashCode = bool.hashCode();
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(255);
+            }
+            float M = (pl.M(5.0f) * i) + (pl.M(5.0f) * this.d);
+            if (this.a) {
+                f = 3.0f;
+            } else {
+                f = 4.0f;
+            }
+            float M2 = pl.M(f);
+            float M3 = M + pl.M(4.0f);
+            float f4 = 8.0f;
+            if (this.a) {
+                f2 = 7.0f;
+            } else {
+                f2 = 8.0f;
+            }
+            float M4 = pl.M(f2);
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, M2, M3, M4, paint2);
+            if (this.a) {
+                f3 = 11.0f;
+            } else {
+                f3 = 12.0f;
+            }
+            float M5 = pl.M(f3);
+            float M6 = M + pl.M(4.0f);
+            if (this.a) {
+                f4 = 7.0f;
+            }
+            canvas2.drawLine(M, M5, M6, pl.M(f4), paint2);
+            i++;
+            canvas = canvas2;
         }
-        int i2 = hashCode * 31;
-        Double d = this.b;
-        if (d == null) {
-            hashCode2 = 0;
-        } else {
-            hashCode2 = d.hashCode();
+        if (this.c) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.b;
+            this.b = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            this.d = (((float) j) / 500.0f) + this.d;
+            while (true) {
+                float f5 = this.d;
+                if (f5 > 1.0f) {
+                    this.d = f5 - 1.0f;
+                } else {
+                    a();
+                    return;
+                }
+            }
         }
-        int i3 = (i2 + hashCode2) * 31;
-        Integer num = this.c;
-        if (num == null) {
-            hashCode3 = 0;
-        } else {
-            hashCode3 = num.hashCode();
-        }
-        int i4 = (i3 + hashCode3) * 31;
-        Integer num2 = this.d;
-        if (num2 == null) {
-            hashCode4 = 0;
-        } else {
-            hashCode4 = num2.hashCode();
-        }
-        int i5 = (i4 + hashCode4) * 31;
-        Long l = this.e;
-        if (l != null) {
-            i = l.hashCode();
-        }
-        return i5 + i;
     }
 
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    @Override
+    public final void e() {
+        this.c = false;
     }
 
-    public yea(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    @Override
+    public final int getIntrinsicHeight() {
+        return pl.M(14.0f);
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return pl.M(18.0f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public interface fqf extends kqf {
+public abstract class fqf {
+    protected int zza;
+
+    public abstract int a(ptf ptfVar);
 }

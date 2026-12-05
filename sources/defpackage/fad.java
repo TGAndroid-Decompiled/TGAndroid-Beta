@@ -1,121 +1,87 @@
 package defpackage;
-public final class fad implements p4a {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
 
-    public fad(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = y0f.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+import android.graphics.Rect;
+import android.util.Log;
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+public final class fad extends jad {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public nu5 d;
+
+    public fad() {
+        this.c = j();
     }
 
-    @Override
-    public final long a() {
-        return this.f;
-    }
-
-    @Override
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.g != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean d() {
-        return false;
-    }
-
-    @Override
-    public final j4a e(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            m4a m4aVar = new m4a(0L, j2 + i);
-            return new j4a(m4aVar, m4aVar);
-        }
-        long j3 = hic.j(j, 0L, this.c);
-        double d3 = (j3 * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
-        } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
+    private static WindowInsets j() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
             }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
+            f = true;
         }
-        long j4 = this.e;
-        m4a m4aVar2 = new m4a(j3, j2 + hic.j(Math.round((d4 / d) * j4), i, j4 - 1));
-        return new j4a(m4aVar2, m4aVar2);
-    }
-
-    @Override
-    public final long f(long j) {
-        long j2;
-        double d;
-        long j3 = j - this.a;
-        if (c() && j3 > this.b) {
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d2 = (j3 * 256.0d) / this.e;
-            int f = hic.f(jArr, (long) d2, true);
-            long j4 = this.c;
-            long j5 = (f * j4) / 100;
-            long j6 = jArr[f];
-            int i = f + 1;
-            long j7 = (j4 * i) / 100;
-            if (f == 99) {
-                j2 = 256;
-            } else {
-                j2 = jArr[i];
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
             }
-            if (j6 == j2) {
-                d = 0.0d;
-            } else {
-                d = (d2 - j6) / (j2 - j6);
-            }
-            return Math.round(d * (j7 - j5)) + j5;
         }
-        return 0L;
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
     }
 
     @Override
-    public final int g() {
-        return this.d;
+    public tad b() {
+        a();
+        tad h2 = tad.h(null, this.c);
+        nu5[] nu5VarArr = this.b;
+        qad qadVar = h2.a;
+        qadVar.q(nu5VarArr);
+        qadVar.s(this.d);
+        return h2;
     }
 
     @Override
-    public final long h() {
-        return this.c;
+    public void e(nu5 nu5Var) {
+        this.d = nu5Var;
+    }
+
+    @Override
+    public void g(nu5 nu5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(nu5Var.a, nu5Var.b, nu5Var.c, nu5Var.d);
+        }
+    }
+
+    public fad(tad tadVar) {
+        super(tadVar);
+        this.c = tadVar.g();
     }
 }

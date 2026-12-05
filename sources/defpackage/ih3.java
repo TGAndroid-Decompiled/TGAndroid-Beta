@@ -1,14 +1,14 @@
 package defpackage;
-public final class ih3 {
-    public String a;
-    public String b;
-    public byte c;
-    public byte d;
-    public boolean e;
-    public boolean f;
-    public byte g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public int k = -1;
+public interface ih3 {
+    void k(mh3 mh3Var);
+
+    boolean l();
+
+    void o(mh3 mh3Var);
+
+    void r();
+
+    void u(mh3 mh3Var);
+
+    void v(mh3 mh3Var);
 }

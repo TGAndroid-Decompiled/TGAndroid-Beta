@@ -1,27 +1,20 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-public final class xx5 extends m8 {
-    public final ViewGroup o;
-    public final dy5 p;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import java.util.ArrayList;
+public final class xx5 {
+    public final ArrayList a;
+    public final int b;
+    public final oy7 c;
+    public final ky7 d;
+    public final CarText e;
 
-    public xx5(dy5 dy5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.p = dy5Var;
-        this.o = viewGroup;
-    }
-
-    @Override
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.o;
-        dy5 dy5Var = this.p;
-        dy5Var.w(viewGroup);
-        Runnable runnable = dy5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            dy5Var.p = null;
-        }
+    public xx5(ItemList itemList) {
+        this.b = itemList.getSelectedIndex();
+        this.c = itemList.getOnSelectedDelegate();
+        this.d = itemList.getOnItemVisibilityChangedDelegate();
+        this.e = itemList.getNoItemsMessage();
+        this.a = new ArrayList(itemList.getItems());
     }
 }

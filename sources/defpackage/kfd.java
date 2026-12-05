@@ -1,83 +1,16 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class kfd extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final nfd d;
+import com.google.android.gms.common.api.Scope;
+public abstract class kfd {
+    public static final vv5 a;
+    public static final no b;
 
-    public kfd(nfd nfdVar, int i) {
-        super((byte) 2);
-        int size = nfdVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = nfdVar;
-            return;
-        }
-        yt3.g(maf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    static {
+        ?? obj = new Object();
+        vv5 vv5Var = new vv5((byte) 2);
+        a = vv5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new no("SignIn.API", vv5Var, obj);
     }
 }

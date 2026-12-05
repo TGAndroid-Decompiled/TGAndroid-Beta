@@ -1,14 +1,13 @@
 package defpackage;
+public final class vyb implements pp4 {
+    public final Throwable a;
 
-import android.content.Context;
-import android.content.ContextWrapper;
-public abstract class vyb extends ContextWrapper {
-    public static final Object a = null;
+    public vyb(Throwable th) {
+        this.a = th;
+    }
 
-    public static void a(Context context) {
-        if (!(context.getResources() instanceof wyb)) {
-            context.getResources();
-            int i = tjc.a;
-        }
+    @Override
+    public final Object c(Object obj, wy2 wy2Var) {
+        throw this.a;
     }
 }

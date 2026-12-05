@@ -1,173 +1,177 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
-import java.util.HashSet;
-public final class rz8 extends View implements as7 {
-    public final um E;
-    public float F;
-    public t2b G;
-    public final ArrayList H;
-    public final ArrayList I;
-    public final HashSet J;
-    public int K;
-    public final DecelerateInterpolator L;
-    public final LinearInterpolator M;
-    public qz8 N;
-    public final int a;
-    public final long b;
-    public final b66 c;
-    public boolean d;
-    public float e;
-    public float f;
-    public boolean h;
-    public float n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.RadialProgress2;
+public final class rz8 extends bf0 implements yta {
+    public final int H;
+    public RadialProgress2 I;
+    public ValueAnimator J;
+    public float K;
+    public long L;
+    public boolean M;
+    public final int N;
+    public final Paint O;
+    public Runnable P;
+    public final wz8 Q;
 
-    public rz8(Context context, int i, long j, b66 b66Var) {
+    public rz8(wz8 wz8Var, Context context, int i, Paint paint) {
         super(context);
-        this.d = true;
-        this.E = new um(this, 0L, 350L, k63.h);
-        this.F = 1.0f;
-        this.H = new ArrayList();
-        this.I = new ArrayList();
-        this.J = new HashSet();
-        this.L = new DecelerateInterpolator();
-        this.M = new LinearInterpolator();
-        this.a = i;
-        this.b = j;
-        this.c = b66Var;
-    }
-
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rz8.a():void");
+        this.Q = wz8Var;
+        this.H = pl.M(64.0f);
+        this.L = -1L;
+        this.N = i;
+        this.O = paint;
+        setLayerNum(wz8Var.m1);
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.H3 && ((Long) objArr[0]).longValue() == this.b) {
-            a();
+    public final void d(Runnable runnable) {
+        this.P = runnable;
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        wz8 wz8Var = this.Q;
+        if (wz8Var.h1) {
+            wz8Var.invalidate();
+        }
+        Runnable runnable = this.P;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 
     @Override
-    public final void dispatchDraw(android.graphics.Canvas r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rz8.dispatchDraw(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        es7.f(this.a).b(this, es7.H3);
-        ArrayList arrayList = this.I;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((qz8) obj).j.b(this);
-        }
-        a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        es7.f(this.a).n(this, es7.H3);
-        ArrayList arrayList = this.I;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((qz8) obj).j.o(this);
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qz8 qz8Var;
-        qz8 qz8Var2;
-        qz8 qz8Var3;
-        if (this.d) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            int i = 0;
-            while (true) {
-                ArrayList arrayList = this.I;
-                if (i < arrayList.size()) {
-                    if (((qz8) arrayList.get(i)).l.contains(x, y)) {
-                        qz8Var = (qz8) arrayList.get(i);
-                        break;
+    public final void onDraw(Canvas canvas) {
+        iq6 iq6Var;
+        long j;
+        wz8 wz8Var = this.Q;
+        float[] fArr = wz8Var.P0;
+        ArrayList arrayList = wz8Var.c1;
+        RectF rectF = wz8Var.O0;
+        qk8 qk8Var = wz8Var.i1;
+        if (qk8Var == null || !qk8Var.n) {
+            if (this.I != null) {
+                int k = wz8Var.E0.k(this.N);
+                if (wz8Var.j1) {
+                    k--;
+                }
+                Drawable t = getImageReceiver().t();
+                long j2 = 0;
+                if (k >= arrayList.size() || arrayList.get(k) == null ? !(t == null || (this.M && (!(t instanceof tm) || ((tm) t).d[4] <= 0))) : ((Float) arrayList.get(k)).floatValue() >= 1.0f) {
+                    if (this.J == null) {
+                        RadialProgress2 radialProgress2 = this.I;
+                        if (radialProgress2.c) {
+                            iq6Var = radialProgress2.j;
+                        } else {
+                            iq6Var = radialProgress2.i;
+                        }
+                        if (iq6Var.w < 1.0f) {
+                            radialProgress2.o(true, 1.0f);
+                            j2 = 100;
+                        }
+                        this.K = this.I.E;
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        this.J = ofFloat;
+                        ofFloat.setStartDelay(j2);
+                        this.J.setDuration(this.K * 250.0f);
+                        this.J.setInterpolator(j63.f);
+                        this.J.addUpdateListener(new pd6(this, (byte) 27));
+                        this.J.addListener(new qn(this, k, (byte) 7));
+                        this.J.start();
                     }
-                    i++;
                 } else {
-                    qz8Var = null;
-                    break;
+                    if (this.L < 0) {
+                        this.L = System.currentTimeMillis();
+                    } else {
+                        long currentTimeMillis = System.currentTimeMillis() - this.L;
+                        if (this.M) {
+                            j = 250;
+                        } else {
+                            j = 750;
+                        }
+                        if (currentTimeMillis <= 250 + j && currentTimeMillis > j) {
+                            this.I.E = j63.f.getInterpolation(((float) (currentTimeMillis - j)) / 250.0f);
+                        }
+                    }
+                    if (wz8Var.h1) {
+                        invalidate();
+                    } else {
+                        postInvalidateOnAnimation();
+                    }
+                    invalidate();
+                }
+                int i = wz8Var.n1;
+                Paint paint = this.O;
+                if (i == 0 && wz8Var.o1 == 0) {
+                    canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+                } else if (i == wz8Var.o1) {
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    float f = wz8Var.n1;
+                    canvas.drawRoundRect(rectF, f, f, paint);
+                } else {
+                    wz8Var.N0.reset();
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    for (int i2 = 0; i2 < 4; i2++) {
+                        fArr[i2] = wz8Var.n1;
+                        fArr[i2 + 4] = wz8Var.o1;
+                    }
+                    wz8Var.N0.addRoundRect(rectF, fArr, Path.Direction.CW);
+                    canvas.drawPath(wz8Var.N0, paint);
                 }
             }
-            if (motionEvent.getAction() == 0) {
-                this.N = qz8Var;
-                if (qz8Var != null) {
-                    qz8Var.m.c(true);
-                }
-            } else if (motionEvent.getAction() == 2) {
-                qz8 qz8Var4 = this.N;
-                if (qz8Var4 != qz8Var && qz8Var4 != null) {
-                    qz8Var4.m.c(false);
-                    this.N = null;
-                }
-            } else if (motionEvent.getAction() == 1) {
-                if (this.N != null) {
-                    l11.u(getContext(), "https://t.me/nft/" + qz8Var3.e);
-                    this.N.m.c(false);
-                    this.N = null;
-                }
-            } else if (motionEvent.getAction() == 3 && (qz8Var2 = this.N) != null) {
-                qz8Var2.m.c(false);
-                this.N = null;
+            super.onDraw(canvas);
+            RadialProgress2 radialProgress22 = this.I;
+            if (radialProgress22 != null && radialProgress22.E > 0.0f) {
+                radialProgress22.draw(canvas);
             }
-            if (this.N != null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public void setActionBarActionMode(float f) {
-        this.n = f;
-        invalidate();
-    }
-
-    public void setActive(boolean z) {
-        this.d = z;
-    }
-
-    public void setExpandCoords(float f) {
-        this.x = f;
-        invalidate();
-    }
-
-    public void setExpandProgress(float f) {
-        if (this.e != f) {
-            this.e = f;
-            invalidate();
         }
     }
 
-    public void setProgressToStoriesInsets(float f) {
-        if (this.F == f) {
-            return;
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        int i5;
+        super.onSizeChanged(i, i2, i3, i4);
+        if (this.I != null) {
+            if (this.Q.A0.getOccupyStatusBar()) {
+                i5 = pl.m;
+            } else {
+                i5 = 0;
+            }
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + i5;
+            int N = pl.N(80.0f);
+            RadialProgress2 radialProgress2 = this.I;
+            int i6 = this.H;
+            int i7 = (i2 - currentActionBarHeight) - N;
+            radialProgress2.p((i - i6) / 2, xq8.g(i7, i6, 2, currentActionBarHeight), (i + i6) / 2, ((i7 + i6) / 2) + currentActionBarHeight);
         }
-        this.F = f;
-        invalidate();
+    }
+
+    @Override
+    public final void invalidate(Rect rect) {
+        super.invalidate(rect);
+        Runnable runnable = this.P;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        Runnable runnable = this.P;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

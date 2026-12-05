@@ -11,13 +11,16 @@ public final class mo3 {
     public volatile String[] d;
     public volatile long e;
     public volatile long f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile float k;
-    public final ArrayList h = new ArrayList();
-    public final ArrayList l = new ArrayList();
-    public final HashSet m = new HashSet();
+    public long g;
+    public boolean h;
+    public int j;
+    public boolean l;
+    public boolean m;
+    public volatile float n;
+    public final Object i = new Object();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList o = new ArrayList();
+    public final HashSet p = new HashSet();
 
     public mo3(String str, String[] strArr, String[] strArr2, long j) {
         this.a = str;
@@ -33,7 +36,7 @@ public final class mo3 {
             if (sb.length() > 0) {
                 sb.append(',');
             }
-            sb.append(DictationAsr.r0(this, str2));
+            sb.append(DictationAsr.v0(this, str2));
         }
         return sb.toString();
     }
@@ -62,7 +65,7 @@ public final class mo3 {
             strArr = strArr2;
         }
         for (String str2 : strArr) {
-            if (DictationAsr.n(str2).equals(str)) {
+            if (DictationAsr.o(str2).equals(str)) {
                 arrayList.add(str2);
             }
         }
@@ -81,10 +84,10 @@ public final class mo3 {
                 }
             }
             if (arrayList2.isEmpty()) {
-                String q0 = DictationAsr.q0(arrayList);
-                if (q0 != null) {
-                    arrayList.remove(q0);
-                    arrayList.add(0, q0);
+                String u0 = DictationAsr.u0(arrayList);
+                if (u0 != null) {
+                    arrayList.remove(u0);
+                    arrayList.add(0, u0);
                 }
             } else {
                 int size2 = arrayList.size();
@@ -101,7 +104,7 @@ public final class mo3 {
             }
         }
         String[] strArr4 = DictationAsr.d[0];
-        if (DictationAsr.n(strArr4[0]).equals(str)) {
+        if (DictationAsr.o(strArr4[0]).equals(str)) {
             Collections.sort(arrayList, new i01(strArr4, (byte) 3));
         }
         return (String[]) arrayList.toArray(new String[0]);

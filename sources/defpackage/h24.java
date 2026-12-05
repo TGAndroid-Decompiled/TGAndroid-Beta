@@ -4,7 +4,7 @@ import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.view.MotionEvent;
 import android.view.ViewGroup;
-public final class h24 extends goc {
+public final class h24 extends vpc {
     public final s44 x0;
 
     public h24(s44 s44Var, Context context) {
@@ -43,7 +43,7 @@ public final class h24 extends goc {
                 s44Var.R0[1] = 0;
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x24Var, ViewGroup.TRANSLATION_Y, 0.0f);
                 ofFloat.setDuration(150L);
-                ofFloat.setInterpolator(k63.h);
+                ofFloat.setInterpolator(j63.h);
                 ofFloat.start();
                 s44Var.E(1, 0);
                 if (x24Var != null) {

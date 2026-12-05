@@ -12,15 +12,15 @@ public abstract class gp {
         }
     }
 
-    public static sf6 b(Configuration configuration) {
-        return sf6.b(configuration.getLocales().toLanguageTags());
+    public static cg6 b(Configuration configuration) {
+        return cg6.b(configuration.getLocales().toLanguageTags());
     }
 
-    public static void c(sf6 sf6Var) {
-        LocaleList.setDefault(LocaleList.forLanguageTags(sf6Var.a.a()));
+    public static void c(cg6 cg6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(cg6Var.a.a()));
     }
 
-    public static void d(Configuration configuration, sf6 sf6Var) {
-        configuration.setLocales(LocaleList.forLanguageTags(sf6Var.a.a()));
+    public static void d(Configuration configuration, cg6 cg6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(cg6Var.a.a()));
     }
 }

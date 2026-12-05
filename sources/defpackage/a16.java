@@ -1,23 +1,20 @@
 package defpackage;
 
-import java.util.List;
-import java.util.Map;
-public interface a16 extends z06 {
-    Object call(Object... objArr);
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+public final class a16 implements okc {
+    public static final SimpleDateFormat a;
 
-    Object callBy(Map map);
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+    }
 
-    List getParameters();
-
-    f16 getReturnType();
-
-    List getTypeParameters();
-
-    g16 getVisibility();
-
-    boolean isAbstract();
-
-    boolean isFinal();
-
-    boolean isOpen();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        ((pkc) obj2).b(a.format((Date) obj));
+    }
 }

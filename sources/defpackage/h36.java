@@ -1,29 +1,20 @@
 package defpackage;
 
-import org.telegram.ui.LanguageSelectActivity;
-public final class h36 implements Runnable {
+import java.io.Serializable;
+public abstract class h36 implements tv4, Serializable {
     public final byte a;
-    public final LanguageSelectActivity b;
 
-    public h36(LanguageSelectActivity languageSelectActivity, byte b) {
-        this.a = b;
-        this.b = languageSelectActivity;
+    public h36(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
-        switch (b) {
-            case 0:
-                languageSelectActivity.l0();
-                return;
-            case 1:
-                languageSelectActivity.a.f();
-                return;
-            default:
-                languageSelectActivity.h0();
-                return;
-        }
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        hf9.a.getClass();
+        return if9.a(this);
     }
 }

@@ -7,14 +7,14 @@ import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-public final class j00 extends c15 {
+public final class j00 extends k15 {
     public final m00 A0;
     public final RectF x0;
     public final RectF y0;
     Path z0;
 
-    public j00(m00 m00Var, Context context, int i, stb stbVar) {
-        super(i, stbVar, context);
+    public j00(m00 m00Var, Context context, int i, hvb hvbVar) {
+        super(i, hvbVar, context);
         this.A0 = m00Var;
         this.x0 = new RectF();
         this.y0 = new RectF();
@@ -36,9 +36,9 @@ public final class j00 extends c15 {
             FrameLayout frameLayout2 = h00Var.b;
             g00 g00Var = m00Var.P1;
             RectF rectF = this.x0;
-            if (zoc.c(frameLayout2, g00Var, rectF)) {
+            if (pqc.c(frameLayout2, g00Var, rectF)) {
                 RectF rectF2 = this.y0;
-                if (!zoc.c(frameLayout, this, rectF2)) {
+                if (!pqc.c(frameLayout, this, rectF2)) {
                     return true;
                 }
                 float centerX = rectF2.centerX() - pl.M(40.0f);
@@ -48,7 +48,7 @@ public final class j00 extends c15 {
                     canvas.clipPath(this.z0);
                     canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
                     float centerX2 = rectF2.centerX() - (h00Var.getWidth() / 2.0f);
-                    ep9.m(h00Var.getHeight(), 2.0f, rectF2.centerY(), centerX2, canvas);
+                    io9.m(h00Var.getHeight(), 2.0f, rectF2.centerY(), centerX2, canvas);
                     h00Var.b(h00Var.getWidth() / 2.0f, pl.M(104.0f), h00Var.getWidth(), h00Var.getHeight(), canvas);
                     h00Var.c(h00Var.getWidth() / 2.0f, pl.M(104.0f), h00Var.getWidth(), h00Var.getHeight(), canvas);
                     canvas.restore();

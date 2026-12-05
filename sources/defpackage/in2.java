@@ -2,36 +2,72 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class in2 extends bec {
-    public static final int b = 0;
+import android.view.ViewGroup;
+public final class in2 extends vn4 {
+    public static int W;
+    public final byte V;
 
-    static {
-        bec.h(new bec());
+    public in2(Context context, hvb hvbVar, byte b) {
+        super(context, hvbVar);
+        this.V = b;
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        view.requestLayout();
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        jn2 jn2Var = new jn2(context, stbVar, (byte) 0);
-        jn2Var.setIsSingleCell(true);
-        jn2Var.setViewType(35);
-        return jn2Var;
-    }
-
-    @Override
-    public final boolean e(cec cecVar, cec cecVar2) {
-        if (cecVar.d == cecVar2.d) {
-            return true;
+    public final int getColumnsCount() {
+        switch (this.V) {
+            case 1:
+            case 3:
+                return 3;
+            case 2:
+            default:
+                return super.getColumnsCount();
         }
-        return false;
     }
 
     @Override
-    public final boolean f() {
-        return false;
+    public final int getViewType() {
+        switch (this.V) {
+            case 3:
+                return 2;
+            default:
+                return super.getViewType();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.V) {
+            case 0:
+                int i3 = 0;
+                if (getParent() instanceof ViewGroup) {
+                    ViewGroup viewGroup = (ViewGroup) getParent();
+                    int i4 = 0;
+                    while (i3 < viewGroup.getChildCount()) {
+                        View childAt = viewGroup.getChildAt(i3);
+                        if ((childAt instanceof h0d) && childAt.getMeasuredHeight() > 0) {
+                            i4 = Math.max(i4, childAt.getMeasuredHeight());
+                        }
+                        i3++;
+                    }
+                    i3 = i4;
+                }
+                if (i3 <= 0) {
+                    i3 = W;
+                }
+                if (i3 <= 0) {
+                    super.onMeasure(i, i2);
+                    return;
+                } else {
+                    setMeasuredDimension(View.MeasureSpec.getSize(i), i3);
+                    return;
+                }
+            case 1:
+            default:
+                super.onMeasure(i, i2);
+                return;
+            case 2:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(104.0f));
+                return;
+        }
     }
 }

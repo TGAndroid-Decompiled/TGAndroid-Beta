@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class xw0 implements qic {
+public final class xw0 implements fkc {
     public final byte a;
     public final vx0 b;
 

@@ -1,58 +1,23 @@
 package defpackage;
+public final class wt9 {
+    public final byte a;
+    public final mc9 b;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class wt9 extends FrameLayout {
-    public final Paint a;
-    public final qv8 b;
-    public final RectF c;
-    public final float d;
-    public float e;
-
-    public wt9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        qv8 qv8Var = new qv8(this, (byte) 1);
-        this.b = qv8Var;
-        this.c = new RectF();
-        this.d = (pl.M(3.0f) * 0.5f) + pl.M(5.0f);
-        a(paint, 0.2f);
-        a(qv8Var, 1.0f);
-        setWillNotDraw(false);
+    public wt9(mc9 mc9Var, byte b) {
+        this.a = b;
+        this.b = mc9Var;
     }
 
-    public static void a(Paint paint, float f) {
-        paint.setColor(-1);
-        paint.setAlpha(Math.round(f * 255.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(3.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float f = this.d;
-        RectF rectF = this.c;
-        rectF.set(f, f, getWidth() - f, getHeight() - f);
-        canvas.drawOval(rectF, this.a);
-        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
-    }
-
-    public Paint getPaint() {
-        return this.b;
-    }
-
-    public void setProgress(float f) {
-        float max = Math.max(0.0f, Math.min(1.0f, f));
-        if (this.e == max) {
-            return;
+    public final void a(Exception exc) {
+        byte b = this.a;
+        mc9 mc9Var = this.b;
+        switch (b) {
+            case 0:
+                ((yv9) mc9Var.b).i.post(new ov9(mc9Var, exc, (byte) 0));
+                return;
+            default:
+                ((yv9) mc9Var.b).i.post(new ov9(mc9Var, exc, (byte) 1));
+                return;
         }
-        this.e = max;
-        invalidate();
     }
 }

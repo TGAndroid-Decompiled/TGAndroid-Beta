@@ -38,7 +38,7 @@ public class om extends TextView {
         } else {
             f = 0.0f;
         }
-        if (qf6.a0) {
+        if (ag6.a0) {
             paddingLeft = getPaddingRight();
         } else {
             paddingLeft = getPaddingLeft();

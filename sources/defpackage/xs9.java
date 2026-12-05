@@ -1,30 +1,28 @@
 package defpackage;
 
-import android.hardware.camera2.CameraCharacteristics;
-import android.util.Range;
-import android.util.Size;
-public final class xs9 {
-    public final String a;
-    public final mu9 b;
-    public final CameraCharacteristics c;
-    public final Size d;
-    public final int e;
-    public final nu9 f;
-    public final ou9 g;
-    public final Range h;
-    public final xp i;
-    public final float j;
+import android.content.Context;
+import android.view.View;
+public final class xs9 extends qfc {
+    public static final int b = 0;
 
-    public xs9(String str, mu9 mu9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, nu9 nu9Var, ou9 ou9Var, Range range, xp xpVar, float f) {
-        this.a = str;
-        this.b = mu9Var;
-        this.c = cameraCharacteristics;
-        this.d = size;
-        this.e = i;
-        this.f = nu9Var;
-        this.g = ou9Var;
-        this.h = range;
-        this.i = xpVar;
-        this.j = f;
+    static {
+        qfc.h(new qfc());
+    }
+
+    @Override
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        ((zs9) view).d((kl0) rfcVar.H, (ws9) rfcVar.I, rfcVar.s);
+    }
+
+    @Override
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        zs9 zs9Var = new zs9(context, hvbVar);
+        zs9Var.setBackground(new kn9(lvb.v0(lvb.d6, hvbVar)));
+        return zs9Var;
+    }
+
+    @Override
+    public final boolean f() {
+        return false;
     }
 }

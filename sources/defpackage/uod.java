@@ -1,31 +1,28 @@
 package defpackage;
 
-import android.util.Log;
-public final class uod implements Runnable {
-    public final byte a;
-    public final ipd b;
+import java.io.Serializable;
+public final class uod extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
 
-    public uod(ipd ipdVar, byte b) {
-        this.a = b;
-        this.b = ipdVar;
+    public uod(Object obj, m3 m3Var) {
+        super((byte) 1, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        ipd ipdVar = this.b;
-        switch (b) {
-            case 0:
-                ki6 ki6Var = ipd.i;
-                Log.i(ki6Var.a, ki6Var.d("transfer with type = %d has timed out", Integer.valueOf(ipdVar.e)));
-                ipdVar.b(101);
-                return;
-            default:
-                wed wedVar = new wed(ipdVar, (byte) 3);
-                ofa ofaVar = ipdVar.f;
-                u2f.h(ofaVar);
-                ofaVar.a(wedVar);
-                return;
-        }
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

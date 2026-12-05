@@ -30,7 +30,7 @@ public final class ok0 {
         Exception exc;
         nk0 nk0Var;
         this.a = i;
-        SharedPreferences sharedPreferences = ah7.s1(i).a4;
+        SharedPreferences sharedPreferences = kh7.s1(i).a4;
         this.b = sharedPreferences.getLong("bday_check", 0L);
         nk0 nk0Var2 = null;
         String string = sharedPreferences.getString("bday_contacts", null);
@@ -44,7 +44,7 @@ public final class ok0 {
                     } catch (Exception e) {
                         exc = e;
                         ok0Var = this;
-                        ve4.g(exc, true);
+                        ef4.g(exc, true);
                         ok0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 } else {
@@ -53,7 +53,7 @@ public final class ok0 {
                     } catch (Exception e2) {
                         ok0Var = this;
                         exc = e2;
-                        ve4.g(exc, true);
+                        ef4.g(exc, true);
                         ok0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                     }
                 }
@@ -69,11 +69,11 @@ public final class ok0 {
                 }
                 ok0Var = this;
                 try {
-                    pj7.a0(i).a.b(new ft6(ok0Var, i, arrayList, nk0Var, (byte) 6));
+                    ak7.a0(i).a.b(new pt6(ok0Var, i, arrayList, nk0Var, (byte) 6));
                 } catch (Exception e4) {
                     e = e4;
                     exc = e;
-                    ve4.g(exc, true);
+                    ef4.g(exc, true);
                     ok0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
                 }
                 ok0Var.d = sharedPreferences.getStringSet("bday_hidden", new HashSet());
@@ -102,7 +102,7 @@ public final class ok0 {
     }
 
     public static boolean d(TLRPC.UserFull userFull) {
-        if (userFull == null || !e(userFull.birthday) || mhc.c(userFull)) {
+        if (userFull == null || !e(userFull.birthday) || bjc.c(userFull)) {
             return false;
         }
         return true;
@@ -134,8 +134,8 @@ public final class ok0 {
         if (mk0Var != null && mk0Var.a(j)) {
             return true;
         }
-        TLRPC.UserFull Y1 = ah7.s1(this.a).Y1(j);
-        if (Y1 != null && e(Y1.birthday) && !mhc.c(Y1)) {
+        TLRPC.UserFull Y1 = kh7.s1(this.a).Y1(j);
+        if (Y1 != null && e(Y1.birthday) && !bjc.c(Y1)) {
             return true;
         }
         return false;

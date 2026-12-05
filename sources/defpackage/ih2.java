@@ -1,63 +1,27 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ih2 implements lh2 {
-    public final sh2 a;
+public final class ih2 implements og5 {
+    public final ug5 a;
+    public final rh2 b;
 
-    public ih2(sh2 sh2Var) {
-        this.a = sh2Var;
+    public ih2(rh2 rh2Var, ug5 ug5Var) {
+        this.b = rh2Var;
+        this.a = ug5Var;
     }
 
     @Override
-    public final void a(TLRPC.User user) {
-        this.a.w0(user);
+    public final void e(TLRPC.User user) {
+        this.b.x0(user.id, null, null, null, "", true, 0, false);
     }
 
     @Override
-    public final void b(long j) {
-        sh2 sh2Var = this.a;
-        ah7 messagesController = sh2Var.getMessagesController();
-        ArrayList arrayList = sh2Var.F;
-        bm6 bm6Var = sh2Var.K;
-        TLRPC.User X1 = messagesController.X1(Long.valueOf(j));
-        if (X1 != null) {
-            pl.f3(new yb2(this, X1, (byte) 15), 200L);
+    public final void f(int i, ArrayList arrayList) {
+        if (this.a.getParentActivity() == null) {
+            return;
         }
-        if (bm6Var.f(j) == null) {
-            mh2 A0 = sh2Var.A0();
-            TLRPC.TL_channelParticipantAdmin tL_channelParticipantAdmin = new TLRPC.TL_channelParticipantAdmin();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_channelParticipantAdmin.peer = tL_peerUser;
-            tL_peerUser.user_id = X1.id;
-            tL_channelParticipantAdmin.date = sh2Var.getConnectionsManager().getCurrentTime();
-            tL_channelParticipantAdmin.promoted_by = ygc.h(sh2Var.getAccountInstance().a).n;
-            arrayList.add(tL_channelParticipantAdmin);
-            bm6Var.k(X1.id, tL_channelParticipantAdmin);
-            Collections.sort(arrayList, new ta((byte) 26));
-            sh2Var.D0(A0);
-        }
-    }
-
-    @Override
-    public final void c(long j, TLObject tLObject) {
-        if (tLObject != null) {
-            sh2 sh2Var = this.a;
-            bm6 bm6Var = sh2Var.K;
-            ArrayList arrayList = sh2Var.F;
-            if (bm6Var.f(j) == null) {
-                mh2 A0 = sh2Var.A0();
-                arrayList.add(tLObject);
-                sh2Var.K.k(j, tLObject);
-                Collections.sort(arrayList, new ta((byte) 26));
-                sh2Var.D0(A0);
-            }
-        }
-    }
-
-    @Override
-    public final void d(long j) {
+        rh2 rh2Var = this.b;
+        rh2Var.getMessagesController().l(rh2Var.n, rh2Var, arrayList, i, new tw(this, (byte) 6), new d62((byte) 1), null);
     }
 }

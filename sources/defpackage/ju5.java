@@ -1,21 +1,46 @@
 package defpackage;
-public final class ju5 {
-    public final byte a = 0;
-    public String b;
 
-    public ju5(String str) {
-        this.b = str;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
+public final class ju5 implements ku5 {
+    public final InputContentInfo a;
+
+    public ju5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "<" + this.b + '>';
-            default:
-                return super.toString();
-        }
+    @Override
+    public final Uri e() {
+        return this.a.getContentUri();
     }
 
-    public ju5() {
+    @Override
+    public final void g() {
+        this.a.requestPermission();
+    }
+
+    @Override
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override
+    public final Uri h() {
+        return this.a.getLinkUri();
+    }
+
+    @Override
+    public final Object k() {
+        return this.a;
+    }
+
+    @Override
+    public final void m() {
+        this.a.releasePermission();
+    }
+
+    public ju5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

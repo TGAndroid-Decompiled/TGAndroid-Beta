@@ -1,4 +1,9 @@
 package defpackage;
-public abstract class njd extends lad implements ojd {
-    public static final int b = 0;
+public final class njd extends Exception {
+    public final su2 a;
+
+    public njd(su2 su2Var) {
+        n4f.a("ResolvableConnectionException can only be created with a connection result containing a resolution.", su2Var.b());
+        this.a = su2Var;
+    }
 }

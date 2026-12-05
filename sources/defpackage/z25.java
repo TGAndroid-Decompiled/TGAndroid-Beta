@@ -1,20 +1,16 @@
 package defpackage;
+public final class z25 {
+    public final y25 a;
+    public final y25 b;
+    public float c;
+    public float d;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class z25 implements x25 {
-    public final Paint a = new Paint(1);
-    public int b;
-
-    public final void a(int i) {
-        if (this.b != i) {
-            this.b = i;
-            this.a.setColor(i);
-        }
+    static {
+        y25 y25Var = y25.c;
     }
 
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.drawRect(f, f2, f3, f4, this.a);
+    public z25(y25 y25Var, y25 y25Var2) {
+        this.a = y25Var;
+        this.b = y25Var2;
     }
 }

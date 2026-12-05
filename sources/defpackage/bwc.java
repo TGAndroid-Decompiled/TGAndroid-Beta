@@ -1,9 +1,8 @@
 package defpackage;
 
-import android.widget.TextView;
-public final class bwc extends TextView {
-    @Override
-    public final boolean canScrollHorizontally(int i) {
-        return false;
+import android.media.VolumeProvider;
+public abstract class bwc {
+    public static void a(VolumeProvider volumeProvider, int i) {
+        volumeProvider.setCurrentVolume(i);
     }
 }

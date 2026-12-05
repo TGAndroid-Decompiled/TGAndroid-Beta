@@ -2,205 +2,93 @@ package defpackage;
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-public abstract class kr8 extends mc9 implements as7, uz7 {
-    public final ArrayList f3;
-    public final w86 g3;
-    public boolean h3;
-    public boolean i3;
-    public final int j3;
-    public boolean k3;
-    public boolean l3;
-    public final a97 m3;
-    public final k63 n3;
-    public final ArrayList o3;
-    public final pq7 p3;
-    public View q3;
-    public boolean r3;
-    public int s3;
-    public int t3;
-    public boolean u3;
-    public boolean v3;
+import android.widget.FrameLayout;
+import android.widget.ScrollView;
+public final class kr8 extends FrameLayout {
+    private final Path a;
+    public final ScrollView b;
+    public final Drawable c;
+    public final mr8 d;
 
-    public kr8(Context context, int i) {
-        super(context, null);
-        ArrayList arrayList = new ArrayList();
-        this.f3 = arrayList;
-        this.h3 = true;
-        this.i3 = true;
-        xp8 xp8Var = (xp8) this;
-        this.m3 = new a97(xp8Var, (byte) 11);
-        this.n3 = new k63(0.0f, 0.5f, 0.5f, 1.0f);
-        this.o3 = new ArrayList();
-        this.p3 = new pq7((byte) 8);
-        this.t3 = -1;
-        this.j3 = i;
-        w86 w86Var = new w86();
-        this.g3 = w86Var;
-        setLayoutManager(w86Var);
-        setAdapter(new hr8(xp8Var));
-        setClipChildren(false);
-        setOnScrollListener(new mu7(xp8Var, (byte) 5));
-        setOnItemClickListener(new vj4(xp8Var, (byte) 23));
-        iw6.d0(i).q1();
-        arrayList.clear();
-        arrayList.addAll(iw6.d0(i).C0);
-        getAdapter().f();
-        invalidate();
-    }
-
-    public final void G1(View view, boolean z) {
-        boolean z2;
-        if (view != null) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        this.k3 = z2;
-        for (int i = 0; i < getChildCount(); i++) {
-            jr8 jr8Var = (jr8) getChildAt(i);
-            if (jr8Var == view) {
-                jr8Var.a(true, true, z);
-            } else {
-                jr8Var.a(!this.k3, false, z);
-            }
-        }
-    }
-
-    public final void H1() {
-        if (!this.v3) {
-            return;
-        }
-        a97 a97Var = this.m3;
-        pl.r(a97Var);
-        pl.f3(a97Var, 2700L);
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.o5) {
-            ArrayList arrayList = this.f3;
-            arrayList.clear();
-            arrayList.addAll(iw6.d0(this.j3).C0);
-            getAdapter().f();
-            invalidate();
-        }
+    public kr8(mr8 mr8Var, Context context, ScrollView scrollView, Drawable drawable) {
+        super(context);
+        this.d = mr8Var;
+        this.b = scrollView;
+        this.c = drawable;
+        this.a = new Path();
     }
 
     @Override
     public final void dispatchDraw(Canvas canvas) {
-        if (this.u3) {
-            ArrayList arrayList = this.o3;
-            arrayList.clear();
-            for (int i = 0; i < getChildCount(); i++) {
-                jr8 jr8Var = (jr8) getChildAt(i);
-                float measuredHeight = ((jr8Var.getMeasuredHeight() + jr8Var.getTop()) + (jr8Var.getMeasuredHeight() >> 1)) / (jr8Var.getMeasuredHeight() + (getMeasuredHeight() >> 1));
-                if (measuredHeight > 1.0f) {
-                    measuredHeight = 2.0f - measuredHeight;
-                }
-                float i2 = Utilities.i(measuredHeight, 1.0f, 0.0f);
-                jr8Var.a = i2;
-                jr8Var.b.setTranslationX((1.0f - this.n3.getInterpolation(i2)) * (-getMeasuredWidth()) * 2.0f);
-                arrayList.add(jr8Var);
-            }
-            Collections.sort(arrayList, this.p3);
-            if ((this.i3 || this.r3) && arrayList.size() > 0 && !this.f3.isEmpty()) {
-                View view = (View) a10.g(1, arrayList);
-                this.q3 = view;
-                G1(view, !this.i3);
-                this.i3 = false;
-                this.r3 = false;
-            } else if (this.q3 != a10.g(1, arrayList)) {
-                this.q3 = (View) a10.g(1, arrayList);
-                if (this.l3) {
-                    try {
-                        performHapticFeedback(3);
-                    } catch (Exception unused) {
-                    }
-                }
-            }
-            for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                canvas.save();
-                canvas.translate(((jr8) arrayList.get(i3)).getX(), ((jr8) arrayList.get(i3)).getY());
-                ((jr8) arrayList.get(i3)).draw(canvas);
-                canvas.restore();
+        mr8 mr8Var = this.d;
+        mr8Var.q0.setBounds(0, a10.A(2.0f, mr8Var.C1 + mr8Var.r0, 1), getMeasuredWidth(), getMeasuredHeight());
+        mr8Var.q0.draw(canvas);
+        super.dispatchDraw(canvas);
+        v20 v20Var = mr8Var.D1;
+        if (v20Var != null && v20Var.getVisibility() == 0 && mr8Var.D1.getAlpha() != 0.0f) {
+            int bottom = mr8Var.D1.getBottom();
+            int measuredWidth = getMeasuredWidth();
+            int bottom2 = mr8Var.D1.getBottom();
+            Drawable drawable = this.c;
+            drawable.setBounds(0, bottom, measuredWidth, drawable.getIntrinsicHeight() + bottom2);
+            drawable.setAlpha((int) (mr8Var.D1.getAlpha() * 255.0f));
+            drawable.draw(canvas);
+        }
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            mr8 mr8Var = this.d;
+            if (y < pl.M(2.0f) + (mr8Var.C1 - mr8Var.r0)) {
+                mr8Var.dismiss();
             }
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
     @Override
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        return true;
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        es7.f(this.j3).b(this, es7.o5);
-        H1();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        es7.f(this.j3).n(this, es7.o5);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.h3 && !this.f3.isEmpty() && getChildCount() > 0) {
-            this.h3 = false;
-            pl.e3(new rj8(this, (byte) 7));
+        if (view == this.b) {
+            canvas.save();
+            this.a.rewind();
+            RectF rectF = pl.P;
+            rectF.set(getPaddingLeft(), pl.M(18.0f) + this.d.C1, getMeasuredWidth() - getPaddingRight(), getMeasuredHeight());
+            this.a.addRoundRect(rectF, pl.M(18.0f), pl.M(18.0f), Path.Direction.CW);
+            canvas.clipPath(this.a);
+            super.drawChild(canvas, view, j);
+            canvas.restore();
+            return true;
         }
-        int i5 = this.t3;
-        if (i5 > 0) {
-            pd9 L = L(i5);
-            if (L != null) {
-                G1(L.a, false);
-            }
-            this.t3 = -1;
-        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getSize(i2) > View.MeasureSpec.getSize(i)) {
-            this.s3 = View.MeasureSpec.getSize(i);
-        } else {
-            this.s3 = View.MeasureSpec.getSize(i2);
-        }
+        mr8 mr8Var = this.d;
+        mr8Var.B1 = 0;
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), Integer.MIN_VALUE);
+        ScrollView scrollView = this.b;
+        scrollView.measure(i, makeMeasureSpec);
+        mr8Var.B1 = (View.MeasureSpec.getSize(i2) - scrollView.getMeasuredHeight()) + mr8Var.r0;
         super.onMeasure(i, i2);
-    }
-
-    public void setAutoPlayEnabled(boolean z) {
-        if (this.v3 != z) {
-            this.v3 = z;
-            if (z) {
-                H1();
-                this.r3 = true;
-                invalidate();
-                return;
-            }
-            pl.r(this.m3);
-            G1(null, true);
-        }
+        mr8Var.y0();
     }
 
     @Override
-    public void setOffset(float f) {
-        boolean z;
-        if (Math.abs(f / getMeasuredWidth()) < 1.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (this.u3 != z) {
-            this.u3 = z;
-            invalidate();
-        }
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        this.d.a0(f);
     }
 }

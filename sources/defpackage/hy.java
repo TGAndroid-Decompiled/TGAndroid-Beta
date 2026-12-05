@@ -7,7 +7,7 @@ import android.os.HandlerThread;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
-public final class hy implements lq6 {
+public final class hy implements wq6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
@@ -43,7 +43,7 @@ public final class hy implements lq6 {
     }
 
     @Override
-    public final void a(int i, g63 g63Var, long j, int i2) {
+    public final void a(int i, f63 f63Var, long j, int i2) {
         c();
         gy d = d();
         d.a = i;
@@ -51,8 +51,8 @@ public final class hy implements lq6 {
         d.d = j;
         d.e = i2;
         MediaCodec.CryptoInfo cryptoInfo = d.c;
-        cryptoInfo.numSubSamples = g63Var.f;
-        int[] iArr = g63Var.d;
+        cryptoInfo.numSubSamples = f63Var.f;
+        int[] iArr = f63Var.d;
         int[] iArr2 = cryptoInfo.numBytesOfClearData;
         if (iArr != null) {
             if (iArr2 != null && iArr2.length >= iArr.length) {
@@ -62,7 +62,7 @@ public final class hy implements lq6 {
             }
         }
         cryptoInfo.numBytesOfClearData = iArr2;
-        int[] iArr3 = g63Var.e;
+        int[] iArr3 = f63Var.e;
         int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
         if (iArr3 != null) {
             if (iArr4 != null && iArr4.length >= iArr3.length) {
@@ -72,7 +72,7 @@ public final class hy implements lq6 {
             }
         }
         cryptoInfo.numBytesOfEncryptedData = iArr4;
-        byte[] bArr = g63Var.b;
+        byte[] bArr = f63Var.b;
         byte[] bArr2 = cryptoInfo.key;
         if (bArr != null) {
             if (bArr2 != null && bArr2.length >= bArr.length) {
@@ -83,7 +83,7 @@ public final class hy implements lq6 {
         }
         bArr2.getClass();
         cryptoInfo.key = bArr2;
-        byte[] bArr3 = g63Var.a;
+        byte[] bArr3 = f63Var.a;
         byte[] bArr4 = cryptoInfo.iv;
         if (bArr3 != null) {
             if (bArr4 != null && bArr4.length >= bArr3.length) {
@@ -94,12 +94,12 @@ public final class hy implements lq6 {
         }
         bArr4.getClass();
         cryptoInfo.iv = bArr4;
-        cryptoInfo.mode = g63Var.c;
+        cryptoInfo.mode = f63Var.c;
         if (Build.VERSION.SDK_INT >= 24) {
-            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(g63Var.g, g63Var.h));
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(f63Var.g, f63Var.h));
         }
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = wjc.a;
         d1Var.obtainMessage(2, d).sendToTarget();
     }
 
@@ -112,7 +112,7 @@ public final class hy implements lq6 {
         d.d = j;
         d.e = i3;
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = wjc.a;
         d1Var.obtainMessage(1, d).sendToTarget();
     }
 
@@ -142,7 +142,7 @@ public final class hy implements lq6 {
                 kt2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                cqa.k(e);
+                rla.l(e);
             }
         }
     }
@@ -151,7 +151,7 @@ public final class hy implements lq6 {
     public final void setParameters(Bundle bundle) {
         c();
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = wjc.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 

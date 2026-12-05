@@ -1,53 +1,26 @@
 package defpackage;
+public final class t6d implements Runnable {
+    public final byte a;
+    public final w6d b;
 
-import android.graphics.Canvas;
-import android.graphics.Picture;
-public final class t6d extends u6d {
-    public final Picture e;
-    public boolean f;
-
-    public t6d(int i, int i2, int i3, int i4) {
-        super(i, i2, i3, i4);
-        this.e = new Picture();
+    public t6d(w6d w6dVar, byte b) {
+        this.a = b;
+        this.b = w6dVar;
     }
 
-    @Override
-    public final Canvas a() {
-        this.f = true;
-        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
-    }
-
-    @Override
-    public final void b() {
-        if (this.f) {
-            d();
-        }
-    }
-
-    @Override
-    public final void c(Canvas canvas, float f) {
-        Canvas canvas2;
-        int save;
-        if (!this.f && f > 0.0f) {
-            int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
-            int i2 = this.b;
-            int i3 = this.a;
-            if (i < 0) {
-                canvas2 = canvas;
-                save = canvas2.saveLayerAlpha(i3, i2, this.c, this.d, Math.round(f * 255.0f));
-            } else {
-                canvas2 = canvas;
-                save = canvas2.save();
+    private final void a() {
+        w6d w6dVar = this.b;
+        w6dVar.g();
+        synchronized (w6dVar.a) {
+            if (w6dVar.u) {
+                return;
             }
-            canvas2.translate(i3, i2);
-            canvas2.drawPicture(this.e);
-            canvas2.restoreToCount(save);
+            pl.f3(new t6d(w6dVar, (byte) 2), 1000L);
         }
     }
 
     @Override
-    public final void d() {
-        this.e.endRecording();
-        this.f = false;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.t6d.run():void");
     }
 }

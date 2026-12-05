@@ -1,31 +1,32 @@
 package defpackage;
 
-import java.io.IOException;
-public final class r88 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.p;
+public final class r88 implements h98 {
+    public final p a;
 
-    public r88(v59 v59Var, IOException iOException, boolean z) {
-        this.a = (byte) 17;
-        this.c = v59Var;
-        this.b = z;
+    public r88(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.r88.run():void");
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        return false;
     }
 
-    public r88(t88 t88Var, int i) {
-        this.a = (byte) 0;
-        this.c = t88Var;
-        this.b = i;
+    @Override
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tL_payments_validateRequestedInfo;
+        pVar.H0(tL_payments_validateRequestedInfo.info);
     }
 
-    public r88(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    @Override
+    public final void a(TL_account.Password password) {
+    }
+
+    @Override
+    public final void b() {
     }
 }

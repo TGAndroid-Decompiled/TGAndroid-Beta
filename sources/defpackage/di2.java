@@ -1,98 +1,164 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.RemoteViews;
-import android.widget.RemoteViewsService;
-import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class di2 implements RemoteViewsService.RemoteViewsFactory {
-    public ArrayList a;
-    public Context b;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Components.CheckBoxBase;
+public class di2 extends View {
+    public final CheckBoxBase a;
+    public Drawable b;
     public int c;
-    public k5 d;
-    public Paint e;
-    public RectF f;
-    public bm6 g;
-    public bm6 h;
-    public boolean i;
+
+    public di2(int i, hvb hvbVar, Context context) {
+        super(context);
+        this.a = new CheckBoxBase(i, hvbVar, this);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a.f(-1, z, z2);
+    }
+
+    public final void b(int i, int i2, int i3) {
+        this.a.h(i, i2, i3);
+    }
+
+    public CheckBoxBase getCheckBoxBase() {
+        return this.a;
+    }
+
+    public boolean getDrawUnchecked() {
+        return this.a.z;
+    }
+
+    public float getProgress() {
+        return this.a.getProgress();
+    }
 
     @Override
-    public final int getCount() {
-        if (this.i) {
-            return 1;
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.l = true;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.l = false;
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        if (this.b != null) {
+            int measuredWidth = getMeasuredWidth() >> 1;
+            int measuredHeight = getMeasuredHeight() >> 1;
+            Drawable drawable = this.b;
+            drawable.setBounds(cq1.A(2, measuredWidth, drawable), cq1.z(2, measuredHeight, this.b), cq1.x(2, measuredWidth, this.b), cq1.j(2, measuredHeight, this.b));
+            this.b.draw(canvas);
+            Paint paint = new Paint();
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(pl.M(1.2f));
+            paint.setColor(lvb.w0(null, lvb.U6, false));
+            canvas.drawCircle(measuredWidth, measuredHeight, measuredWidth - pl.M(1.5f), paint);
+            return;
         }
-        return this.a.size() + 1;
+        this.a.a(canvas);
     }
 
     @Override
-    public final long getItemId(int i) {
-        return i;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Switch");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.a.q);
     }
 
     @Override
-    public final RemoteViews getLoadingView() {
-        return null;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.e(0, 0, i3 - i, i4 - i2);
+    }
+
+    public void setCirclePaintProvider(fy4 fy4Var) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.G == fy4Var) {
+            return;
+        }
+        checkBoxBase.G = fy4Var;
+        checkBoxBase.b();
+    }
+
+    public void setDrawBackgroundAsArc(int i) {
+        this.a.d(i);
+    }
+
+    public void setDrawUnchecked(boolean z) {
+        this.a.k(z);
+    }
+
+    public void setDuration(long j) {
+        this.a.H = j;
     }
 
     @Override
-    public final android.widget.RemoteViews getViewAt(int r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.di2.getViewAt(int):android.widget.RemoteViews");
+    public void setEnabled(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.k != z) {
+            checkBoxBase.k = z;
+            checkBoxBase.b();
+        }
+        super.setEnabled(z);
     }
 
-    @Override
-    public final int getViewTypeCount() {
-        return 2;
+    public void setForbidden(boolean z) {
+        CheckBoxBase checkBoxBase = this.a;
+        if (checkBoxBase.n == z) {
+            return;
+        }
+        checkBoxBase.n = z;
+        checkBoxBase.b();
     }
 
-    @Override
-    public final boolean hasStableIds() {
-        return true;
-    }
-
-    @Override
-    public final void onCreate() {
-        a.v();
-    }
-
-    @Override
-    public final void onDataSetChanged() {
-        ArrayList arrayList = this.a;
-        arrayList.clear();
-        bm6 bm6Var = this.h;
-        bm6Var.b();
-        k5 k5Var = this.d;
-        if (k5Var != null) {
-            int i = k5Var.a;
-            if (ygc.h(i).o()) {
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                bm6 bm6Var2 = new bm6();
-                pj7 a0 = pj7.a0(i);
-                int i2 = this.c;
-                bm6 bm6Var3 = this.g;
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.b(new yi7(a0, i2, arrayList, 0, bm6Var3, bm6Var2, arrayList3, arrayList2, countDownLatch));
-                try {
-                    countDownLatch.await();
-                } catch (Exception e) {
-                    a0.p(e, true);
-                }
-                ah7.s1(i).k4(arrayList2, true);
-                ah7.s1(i).d4(arrayList3, true);
-                bm6Var.b();
-                int m = bm6Var2.m();
-                for (int i3 = 0; i3 < m; i3++) {
-                    bm6Var.k(bm6Var2.j(i3), new u87(k5Var.a, (TLRPC.Message) bm6Var2.n(i3), (bm6) null, (bm6) null, false, true));
-                }
+    public void setIcon(int i) {
+        if (i != this.c) {
+            this.c = i;
+            if (i == 0) {
+                this.b = null;
+                return;
             }
+            Drawable mutate = getContext().getDrawable(i).mutate();
+            this.b = mutate;
+            jwb.x(this, mutate, lvb.U6, null, PorterDuff.Mode.MULTIPLY);
         }
     }
 
-    @Override
-    public final void onDestroy() {
+    public void setNum(int i) {
+        String str;
+        CheckBoxBase checkBoxBase = this.a;
+        if (i >= 0) {
+            checkBoxBase.getClass();
+            str = String.valueOf(i + 1);
+        } else if (checkBoxBase.p != null) {
+            str = checkBoxBase.C;
+        } else {
+            str = null;
+        }
+        String str2 = checkBoxBase.C;
+        if (str2 == null) {
+            if (str == null) {
+                return;
+            }
+        } else if (str2.equals(str)) {
+            return;
+        }
+        checkBoxBase.C = str;
+        checkBoxBase.b();
+    }
+
+    public void setProgressDelegate(fi2 fi2Var) {
+        this.a.D = fi2Var;
     }
 }

@@ -10,10 +10,10 @@ public class eq extends SeekBar {
 
     public eq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 2130968924);
-        ywb.a(getContext(), this);
+        pyb.a(getContext(), this);
         fq fqVar = new fq(this);
         this.a = fqVar;
-        fqVar.D(attributeSet, 2130968924);
+        fqVar.E(attributeSet, 2130968924);
     }
 
     @Override

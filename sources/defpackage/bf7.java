@@ -1,32 +1,38 @@
 package defpackage;
+public final class bf7 implements Runnable {
+    public final byte a;
+    public final kh7 b;
+    public final long c;
+    public final Runnable d;
 
-import org.telegram.tgnet.TLRPC;
-public final class bf7 implements ij7 {
-    public final ah7 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
-    public final TLRPC.InputPeer e;
-    public final long f;
-
-    public bf7(ah7 ah7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.a = ah7Var;
-        this.b = j;
-        this.c = i;
-        this.d = z;
-        this.e = inputPeer;
-        this.f = j2;
+    public bf7(kh7 kh7Var, long j, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = kh7Var;
+        this.c = j;
+        this.d = runnable;
     }
 
     @Override
-    public final void a(int i) {
-        ah7 ah7Var = this.a;
-        long e = ah7Var.getUserConfig().e();
-        long j = this.b;
-        if (j == e) {
-            ah7Var.F1().b();
+    public final void run() {
+        byte b = this.a;
+        Runnable runnable = this.d;
+        long j = this.c;
+        kh7 kh7Var = this.b;
+        switch (b) {
+            case 0:
+                kh7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            default:
+                kh7Var.e3(0, j, true);
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
         }
-        ah7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
-        ah7Var.H(1);
     }
 }

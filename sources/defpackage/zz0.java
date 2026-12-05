@@ -10,14 +10,14 @@ public final class zz0 {
     public final Object f;
     public final Object g;
 
-    public zz0(oqb oqbVar, int i, zz0 zz0Var, og3 og3Var, boolean z) {
+    public zz0(bsb bsbVar, int i, zz0 zz0Var, ng3 ng3Var, boolean z) {
         this.c = true;
         this.d = false;
-        this.e = oqbVar;
+        this.e = bsbVar;
         this.b = i;
         this.a = z;
         this.f = zz0Var;
-        this.g = og3Var;
+        this.g = ng3Var;
     }
 
     public zz0(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {

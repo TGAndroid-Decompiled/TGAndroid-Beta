@@ -1,94 +1,43 @@
 package defpackage;
 
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
-public final class ifd extends o35 {
-    public final GoogleSignInOptions F;
+import android.os.Message;
+import android.util.Log;
+public final class ifd extends qf9 {
+    public final Context a;
+    public final b45 b;
 
-    public ifd(Context context, Looper looper, ag4 ag4Var, GoogleSignInOptions googleSignInOptions, v35 v35Var, w35 w35Var) {
-        super(91, ag4Var, v35Var, w35Var, context, looper);
-        o45 o45Var;
-        Set<Scope> set = (Set) ag4Var.c;
-        if (googleSignInOptions != null) {
-            ?? obj = new Object();
-            obj.a = new HashSet();
-            obj.h = new HashMap();
-            obj.a = new HashSet(googleSignInOptions.b);
-            obj.b = googleSignInOptions.e;
-            obj.c = googleSignInOptions.f;
-            obj.d = googleSignInOptions.d;
-            obj.e = googleSignInOptions.h;
-            obj.f = googleSignInOptions.c;
-            obj.g = googleSignInOptions.n;
-            obj.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            obj.i = googleSignInOptions.s;
-            o45Var = obj;
+    public ifd(defpackage.b45 r2, android.content.Context r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ifd.<init>(b45, android.content.Context):void");
+    }
+
+    @Override
+    public final void handleMessage(Message message) {
+        PendingIntent activity;
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
+            sb.append("Don't know how to handle this message: ");
+            sb.append(i);
+            Log.w("GoogleApiAvailability", sb.toString());
+            return;
+        }
+        int i2 = c45.a;
+        b45 b45Var = this.b;
+        Context context = this.a;
+        int c = b45Var.c(context, i2);
+        int i3 = v45.e;
+        if (c != 1 && c != 2 && c != 3 && c != 9) {
+            return;
+        }
+        Intent a = b45Var.a(c, context, "n");
+        if (a == null) {
+            activity = null;
         } else {
-            ?? obj2 = new Object();
-            obj2.a = new HashSet();
-            obj2.h = new HashMap();
-            o45Var = obj2;
+            activity = PendingIntent.getActivity(context, 0, a, 201326592);
         }
-        o45Var.i = bfd.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = o45Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
-            }
-        }
-        HashSet hashSet2 = o45Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.F)) {
-            Scope scope2 = GoogleSignInOptions.E;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
-            }
-        }
-        if (o45Var.d && (o45Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
-        }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), o45Var.f, o45Var.d, o45Var.b, o45Var.c, o45Var.e, o45Var.g, o45Var.h, o45Var.i);
-    }
-
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        if (queryLocalInterface instanceof sfd) {
-            return (sfd) queryLocalInterface;
-        }
-        return new mad(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
-    }
-
-    @Override
-    public final Intent m() {
-        return qfd.a(this.h, this.F);
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
+        b45Var.g(context, c, activity);
     }
 }

@@ -1,3 +1,8 @@
 package defpackage;
-public final class z07 extends b17 {
+
+import android.media.MediaRouter;
+public abstract class z07 {
+    public static MediaRouter.VolumeCallback a(x07 x07Var) {
+        return new y07(x07Var);
+    }
 }

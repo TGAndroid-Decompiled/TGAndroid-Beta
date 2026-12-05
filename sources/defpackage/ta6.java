@@ -1,74 +1,77 @@
 package defpackage;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-public final class ta6 implements e16 {
-    public final e16 a;
-    public final sa6 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+public abstract class ta6 extends gta {
+    public final va6 O0;
+    public final Paint P0;
+    public za6 Q0;
 
-    public ta6(e16 e16Var) {
-        xib xibVar = xib.a;
-        this.a = e16Var;
-        this.b = new sa6(xib.b, e16Var.d());
+    public ta6(Context context) {
+        super(context);
+        this.O0 = new va6(this);
+        this.P0 = new Paint(1);
+    }
+
+    private int getLinkColor() {
+        return mo2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
     }
 
     @Override
-    public final void b(a40 a40Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        sa6 sa6Var = this.b;
-        a40 a = a40Var.a(sa6Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(sa6Var, i, xib.a, key);
-            i += 2;
-            a.i(sa6Var, i2, this.a, value);
+    public void onDraw(Canvas canvas) {
+        if (isClickable()) {
+            RectF rectF = pl.P;
+            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
+            int linkColor = getLinkColor();
+            Paint paint = this.P0;
+            paint.setColor(linkColor);
+            canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
         }
-        a.l(sa6Var);
+        super.onDraw(canvas);
+        if (isClickable() && this.O0.g(canvas)) {
+            invalidate();
+        }
     }
 
     @Override
-    public final Object c(prf prfVar) {
-        Object k;
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        prf a = prfVar.a(d());
-        while (true) {
-            int b = a.b(d());
-            if (b != -1) {
-                int i = b + size;
-                LinkedHashMap linkedHashMap2 = linkedHashMap;
-                xib xibVar = xib.a;
-                sa6 sa6Var = this.b;
-                Object k2 = a.k(sa6Var, i, xibVar, null);
-                int b2 = a.b(sa6Var);
-                if (b2 == i + 1) {
-                    boolean containsKey = linkedHashMap2.containsKey(k2);
-                    e16 e16Var = this.a;
-                    if (containsKey && !(e16Var.d().e() instanceof ur8)) {
-                        k = a.k(sa6Var, b2, e16Var, vo6.a(linkedHashMap2, k2));
-                    } else {
-                        k = a.k(sa6Var, b2, e16Var, null);
-                    }
-                    linkedHashMap2.put(k2, k);
-                } else {
-                    cqa.h(a10.h(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isClickable()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        va6 va6Var = this.O0;
+        if (va6Var != null) {
+            if (motionEvent.getAction() == 0) {
+                za6 za6Var = new za6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
+                za6Var.d(getLinkColor());
+                this.Q0 = za6Var;
+                va6Var.a(za6Var, null);
+                oa6 b = this.Q0.b();
+                b.e(null, 0, 0.0f, 0.0f);
+                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
+                pl.f3(new e86(this, za6Var, (byte) 4), ViewConfiguration.getLongPressTimeout());
+                return true;
+            } else if (motionEvent.getAction() == 1) {
+                va6Var.e(true);
+                if (this.Q0 != null) {
+                    performClick();
                 }
-            } else {
-                a.o(d());
-                return linkedHashMap;
+                this.Q0 = null;
+                return true;
+            } else if (motionEvent.getAction() == 3) {
+                va6Var.e(true);
+                this.Q0 = null;
+                return true;
             }
         }
-    }
-
-    @Override
-    public final bea d() {
-        return this.b;
+        if (this.Q0 == null && !super.onTouchEvent(motionEvent)) {
+            return false;
+        }
+        return true;
     }
 }

@@ -65,28 +65,28 @@ public final class fm {
                 this.c = width - 0.1f;
             }
         }
-        gad gadVar = Utilities.c;
-        this.b = a10.B(Math.abs(((int) gadVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
+        vbd vbdVar = Utilities.c;
+        this.b = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, rect.height() * 0.45f);
         if (z) {
-            float B = a10.B(Math.abs(((int) gadVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            float B = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
             this.f = B;
-            this.g = (((Math.abs(((int) gadVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
-            this.d = a10.B(Math.abs(((int) gadVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
+            this.g = (((Math.abs(((int) vbdVar.nextLong()) % 100) / 100.0f) * 1.5f) + 1.5f) * B;
+            this.d = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.height() * 0.1f, this.f / 2.0f);
             this.e = rect.height() + this.f;
-            j = Math.abs(((int) gadVar.nextLong()) % 600) + 1000;
+            j = Math.abs(((int) vbdVar.nextLong()) % 600) + 1000;
             this.i = j;
         } else {
-            float B2 = a10.B(Math.abs(((int) gadVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
+            float B2 = a10.B(Math.abs(((int) vbdVar.nextLong()) % 100), 100.0f, rect.width() * 0.1f, rect.width() * 0.05f);
             this.f = B2;
-            this.g = (((Math.abs(((int) gadVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
+            this.g = (((Math.abs(((int) vbdVar.nextLong()) % 100) / 100.0f) * 0.5f) + 1.5f) * B2;
             this.d = c;
             this.e = c + rect.height();
             j = 1800;
             this.i = 1800L;
         }
         this.i = ((float) j) / 1.75f;
-        this.j = gadVar.nextBoolean();
-        this.k = ((((int) gadVar.nextLong()) % 100) / 100.0f) * 20.0f;
+        this.j = vbdVar.nextBoolean();
+        this.k = ((((int) vbdVar.nextLong()) % 100) / 100.0f) * 20.0f;
     }
 
     public final float b() {

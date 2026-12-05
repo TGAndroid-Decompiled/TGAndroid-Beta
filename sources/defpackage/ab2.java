@@ -1,65 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextUtils;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class ab2 implements View.OnClickListener {
-    public final byte a;
-    public final kb2 b;
+public final class ab2 extends d6 {
+    public final Context a;
+    public final jb2 b;
 
-    public ab2(kb2 kb2Var, byte b) {
-        this.a = b;
-        this.b = kb2Var;
+    public ab2(jb2 jb2Var, Context context) {
+        this.b = jb2Var;
+        this.a = context;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        kb2 kb2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Chat currentChannel = ((kb) view.getParent()).getCurrentChannel();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kb2Var.getParentActivity());
-                String M0 = qf6.M0(2131689472, null);
-                qd qdVar = alertDialog$Builder.a;
-                qdVar.S = M0;
-                if (kb2Var.b0) {
-                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlertChannel", null, 2131745732, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
-                } else {
-                    qdVar.U = pl.U2(qf6.a0("RevokeLinkAlert", null, 2131745733, kb2Var.getMessagesController().P2 + "/" + oe2.K(currentChannel, false), currentChannel.title));
-                }
-                alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-                alertDialog$Builder.j(qf6.M0(2131745735, null), new f92(kb2Var, currentChannel, (byte) 2));
-                kb2Var.showDialog(qdVar);
-                return;
-            case 1:
-                if (!kb2Var.W) {
-                    kb2Var.W = true;
-                    kb2Var.h0();
-                    return;
-                }
-                return;
-            case 2:
-                if (kb2Var.W) {
-                    if (!kb2Var.d0) {
-                        kb2Var.f0();
-                        return;
+    public final void b(int i) {
+        int i2;
+        int i3;
+        jb2 jb2Var = this.b;
+        if (i == -1) {
+            jb2Var.finishFragment();
+        } else if (i == 1) {
+            qsa qsaVar = jb2Var.r;
+            if (qsaVar == null || !qsaVar.y.f) {
+                String K = ne2.K(jb2Var.Y, false);
+                if (jb2Var.W && !TextUtils.isEmpty(K)) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jb2Var.getResourceProvider(), this.a);
+                    if (jb2Var.b0) {
+                        i2 = 2131748445;
+                    } else {
+                        i2 = 2131748443;
                     }
-                    kb2Var.W = false;
-                    kb2Var.h0();
+                    String M0 = ag6.M0(i2, null);
+                    qd qdVar = alertDialog$Builder.a;
+                    qdVar.S = M0;
+                    if (jb2Var.b0) {
+                        i3 = 2131748446;
+                    } else {
+                        i3 = 2131748444;
+                    }
+                    qdVar.U = pl.U2(ag6.a0(null, null, i3, wx6.p(jb2Var.getMessagesController().P2, "/", K, new StringBuilder())));
+                    alertDialog$Builder.j(ag6.M0(2131751728, null), new se1(this, (byte) 22));
+                    alertDialog$Builder.g(ag6.M0(2131752562, null), null);
+                    jb2Var.showDialog(qdVar);
                     return;
                 }
-                return;
-            case 3:
-                do6 do6Var = new do6(kb2Var.a0, 0, 0L);
-                do6Var.m0(kb2Var.Z, kb2Var.m0);
-                kb2Var.presentFragment(do6Var);
-                return;
-            default:
-                boolean z = !kb2Var.c0;
-                kb2Var.c0 = z;
-                ((uqb) view).setChecked(z);
-                return;
+                jb2Var.e0();
+            }
         }
     }
 }

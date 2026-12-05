@@ -1,23 +1,16 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
 public final class sr5 {
-    public final TLObject a;
-    public TLRPC.User b;
-    public final byte c;
-    public final boolean d;
-    public boolean e;
-
-    public sr5(int i, TLObject tLObject) {
-        boolean z;
-        this.a = tLObject;
-        this.c = i;
-        if ((tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
-    }
+    public lr5 a;
+    public String b;
+    public lr5 c;
+    public String d;
+    public lr5 e;
+    public String f;
+    public Drawable g;
+    public long h;
+    public int i;
+    public Object j;
+    public String k;
 }

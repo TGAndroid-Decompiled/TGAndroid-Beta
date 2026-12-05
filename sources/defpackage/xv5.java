@@ -1,26 +1,22 @@
 package defpackage;
 
-import java.io.IOException;
-public class xv5 extends IOException {
-    public boolean a;
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+public final class xv5 extends AbstractOwnableSynchronizer implements Runnable {
+    public final udc a;
 
-    public static xv5 a() {
-        return new IOException("Protocol message had invalid UTF-8.");
+    public xv5(udc udcVar) {
+        this.a = udcVar;
     }
 
-    public static wv5 b() {
-        return new IOException("Protocol message tag had invalid wire type.");
+    public final void a(Thread thread) {
+        setExclusiveOwnerThread(thread);
     }
 
-    public static xv5 c() {
-        return new IOException("CodedInputStream encountered a malformed varint.");
+    public final String toString() {
+        return this.a.toString();
     }
 
-    public static xv5 d() {
-        return new IOException("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static xv5 e() {
-        return new IOException("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    @Override
+    public final void run() {
     }
 }

@@ -6,7 +6,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class e31 implements r99 {
+public final class e31 implements ya9 {
     public final f31 a;
 
     public e31(f31 f31Var) {
@@ -14,15 +14,15 @@ public final class e31 implements r99 {
     }
 
     @Override
-    public final void k(View view, ga9 ga9Var, boolean z, boolean z2) {
+    public final void j(View view, nb9 nb9Var, boolean z, boolean z2) {
         boolean z3;
         f31 f31Var = this.a;
         e eVar = f31Var.f;
         if (f31Var.e == null) {
             return;
         }
-        long e = ygc.h(eVar.getCurrentAccount()).e();
-        if ((eVar instanceof cw1) && ((cw1) eVar).a() == e) {
+        long e = nic.h(eVar.getCurrentAccount()).e();
+        if ((eVar instanceof bw1) && ((bw1) eVar).a() == e) {
             z3 = true;
         } else {
             z3 = false;
@@ -33,19 +33,19 @@ public final class e31 implements r99 {
             TLRPC.Message message = new TLRPC.Message();
             message.dialog_id = eVar.getUserConfig().e();
             message.id = keyAt;
-            u87 u87Var = new u87(eVar.getCurrentAccount(), message, false, false);
+            e97 e97Var = new e97(eVar.getCurrentAccount(), message, false, false);
             ArrayList arrayList = new ArrayList();
-            arrayList.add(ga9Var);
-            eVar.getSendMessagesHelper().r0(u87Var, arrayList, ga9Var, false, false, f31Var.f, null);
+            arrayList.add(nb9Var);
+            eVar.getSendMessagesHelper().r0(e97Var, arrayList, nb9Var, false, false, f31Var.f, null);
             i = message.id;
         }
         f31Var.j();
         u31.e();
-        pl.f3(new d31(this, ga9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+        pl.f3(new d31(this, nb9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
     @Override
-    public final boolean l() {
+    public final boolean k() {
         return true;
     }
 
@@ -60,10 +60,10 @@ public final class e31 implements r99 {
     }
 
     @Override
-    public final void r() {
+    public final void s() {
     }
 
     @Override
-    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

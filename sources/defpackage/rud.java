@@ -1,22 +1,17 @@
 package defpackage;
-public final class rud {
-    public static final rud c;
-    public static final rud d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class rud implements gx7 {
+    public static final rud a = new Object();
 
     static {
-        if (jvd.f) {
-            d = null;
-            c = null;
-            return;
-        }
-        d = new rud(false, null);
-        c = new rud(true, null);
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
     }
 
-    public rud(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,15 +1,22 @@
 package defpackage;
 
-import android.view.View;
-public final class xc8 extends View {
-    public int a;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class xc8 extends c4 {
+    public static final Parcelable.Creator<xc8> CREATOR = new u17((byte) 7);
+    public final PendingIntent a;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(op8.E(2.0f, this.a, 1073741824), op8.E(2.0f, this.a, 1073741824));
+    public xc8(PendingIntent pendingIntent) {
+        pendingIntent.getClass();
+        this.a = pendingIntent;
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = q6f.r(parcel, 20293);
+        q6f.k(parcel, 1, this.a, i);
+        q6f.s(parcel, r);
     }
 }

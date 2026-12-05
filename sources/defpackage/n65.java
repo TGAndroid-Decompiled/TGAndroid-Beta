@@ -1,107 +1,44 @@
 package defpackage;
 
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class n65 implements AutoCloseable {
-    public final byte[] a;
-    public boolean b;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
+public final class n65 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final String c;
+    public final TL_wallet.nftItem d;
+    public final String e;
+    public final yjc f;
+    public final c h;
 
-    public n65(byte[] bArr) {
-        if (bArr != null) {
-            this.a = (byte[]) bArr.clone();
-        } else {
-            pf6.i("Missing recovery phrase");
-            throw null;
-        }
-    }
-
-    public static boolean e(byte b) {
-        if (b != 32 && b != 9 && b != 10 && b != 13 && b != 12 && b != 11) {
-            return false;
-        }
-        return true;
-    }
-
-    public final void a() {
-        if (!this.b) {
-            return;
-        }
-        knb.g("Recovery phrase is closed");
-    }
-
-    public final synchronized n65 b() {
-        a();
-        return new n65(this.a);
-    }
-
-    public final synchronized byte[] c() {
-        a();
-        return (byte[]) this.a.clone();
+    public n65(c cVar, String str, TL_wallet.nftItem nftitem, String str2, yjc yjcVar) {
+        this.h = cVar;
+        this.c = str;
+        this.d = nftitem;
+        this.e = str2;
+        this.f = yjcVar;
     }
 
     @Override
-    public final synchronized void close() {
-        Arrays.fill(this.a, (byte) 0);
-        this.b = true;
-    }
-
-    public final synchronized boolean d() {
-        boolean z;
-        if (g() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        return z;
-    }
-
-    public final synchronized ArrayList f() {
-        ArrayList arrayList;
-        a();
-        arrayList = new ArrayList();
-        int i = 0;
-        while (i < this.a.length) {
-            while (true) {
-                byte[] bArr = this.a;
-                if (i >= bArr.length || !e(bArr[i])) {
-                    break;
+    public final synchronized void run() {
+        try {
+            try {
+                if (this.a) {
+                    return;
                 }
-                i++;
+                WalletEngine2 walletEngine2 = this.h.b;
+                String str = this.c;
+                TL_wallet.nftItem nftitem = this.d;
+                String str2 = nftitem.address;
+                String str3 = this.e;
+                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new mv0(this, nftitem, str3, this.f, (byte) 6));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
             }
-            int i2 = i;
-            while (true) {
-                byte[] bArr2 = this.a;
-                if (i2 >= bArr2.length || e(bArr2[i2])) {
-                    break;
-                }
-                i2++;
-            }
-            if (i2 > i) {
-                arrayList.add(new String(this.a, i, i2 - i, StandardCharsets.UTF_8));
-            }
-            i = i2;
+        } catch (Throwable th2) {
+            th = th2;
         }
-        return arrayList;
-    }
-
-    public final synchronized int g() {
-        int i;
-        a();
-        i = 0;
-        boolean z = false;
-        for (byte b : this.a) {
-            if (e(b)) {
-                z = false;
-            } else if (!z) {
-                i++;
-                z = true;
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return "SecretPhrase[redacted]";
     }
 }

@@ -1,137 +1,106 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import android.view.animation.LinearInterpolator;
-public final class aqc implements Runnable {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+public final class aqc extends AnimatorListenerAdapter {
     public final byte a;
-    public final qqc b;
+    public final mqc b;
 
-    public aqc(qqc qqcVar, byte b) {
+    public aqc(mqc mqcVar, byte b) {
         this.a = b;
-        this.b = qqcVar;
+        this.b = mqcVar;
     }
 
     @Override
-    public final void run() {
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        boolean z = true;
-        qqc qqcVar = this.b;
+        mqc mqcVar = this.b;
         switch (b) {
             case 0:
-                qqcVar.u0.b();
+                View[] viewArr = mqcVar.e;
+                View[] viewArr2 = mqcVar.e;
+                if (viewArr[1] != null) {
+                    mqcVar.F();
+                    mqcVar.h.put(mqcVar.f[1], viewArr2[1]);
+                    mqcVar.removeView(viewArr2[1]);
+                    mqcVar.E(viewArr2[0], 0.0f);
+                    viewArr2[1] = null;
+                }
+                mqcVar.T = null;
+                mqcVar.w(true);
+                bqc bqcVar = mqcVar.N;
+                if (bqcVar != null) {
+                    bqcVar.w.invalidate();
+                    mqcVar.N.w.l1();
+                    mqcVar.N.invalidate();
+                }
+                mqcVar.t();
+                mqcVar.K.e();
                 return;
             case 1:
-                qqcVar.u0.b();
+                mqcVar.x = null;
+                View[] viewArr3 = mqcVar.e;
+                if (viewArr3[1] != null) {
+                    if (!mqcVar.G) {
+                        mqcVar.F();
+                    }
+                    mqcVar.h.put(mqcVar.f[1], viewArr3[1]);
+                    mqcVar.removeView(viewArr3[1]);
+                    viewArr3[1].setVisibility(8);
+                    viewArr3[1] = null;
+                }
+                mqcVar.y = false;
+                mqcVar.J = false;
+                bqc bqcVar2 = mqcVar.N;
+                if (bqcVar2 != null) {
+                    bqcVar2.setEnabled(true);
+                }
+                mqcVar.w(false);
+                mqcVar.t();
+                mqcVar.K.e();
                 return;
             case 2:
-                qqcVar.u0.b();
-                return;
-            case 3:
-                xpc xpcVar = qqcVar.a0;
-                xpcVar.d0 = false;
-                xpcVar.invalidate();
-                return;
-            case 4:
-                qqcVar.u0.b();
-                return;
-            case 5:
-                qqcVar.q0 = qqcVar.p0;
-                qqcVar.y();
-                return;
-            case 6:
-                qqcVar.s();
-                return;
-            case 7:
-                int[] iArr = new int[2];
-                qqcVar.f0.getLocationOnScreen(iArr);
-                int i = iArr[0];
-                int i2 = iArr[1];
-                qqcVar.e.getLocationOnScreen(iArr);
-                qqcVar.e.setTranslationX(pl.M(42.0f) + (i - iArr[0]));
-                qqcVar.e.setTranslationY(pl.M(44.0f) + (i2 - iArr[1]));
-                qqcVar.h.getLocationOnScreen(iArr);
-                qqcVar.h.setTranslationX(pl.M(42.0f) + (i - iArr[0]));
-                qqcVar.h.setTranslationY(pl.M(44.0f) + (i2 - iArr[1]));
-                qqcVar.f.getLocationOnScreen(iArr);
-                qqcVar.f.setTranslationX(pl.M(42.0f) + (i - iArr[0]));
-                qqcVar.f.setTranslationY(pl.M(44.0f) + (i2 - iArr[1]));
-                qqcVar.n.getLocationOnScreen(iArr);
-                qqcVar.n.setTranslationX((((qqcVar.f0.getWidth() + i) - iArr[0]) - pl.M(49.0f)) - pl.M(60.0f));
-                qqcVar.n.setTranslationY(pl.M(44.0f) + (i2 - iArr[1]));
-                qqcVar.n.setAlpha(1.0f);
-                qqcVar.e.setAlpha(1.0f);
-                qqcVar.h.setAlpha(1.0f);
-                qqcVar.f.setAlpha(1.0f);
-                qqcVar.n.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                qqcVar.e.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                qqcVar.h.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                qqcVar.f.animate().setStartDelay(0L).translationY(0.0f).setInterpolator(new LinearInterpolator()).translationX(0.0f).setDuration(200L).start();
-                return;
-            case 8:
-                qqcVar.u0.b();
-                return;
-            case 9:
-                int i3 = mka.a1;
-                if (i3 < 2) {
-                    mka.a1 = i3 + 1;
-                    SharedPreferences.Editor edit = ah7.e1().edit();
-                    edit.putInt("callEncryptionHintDisplayedCount", mka.a1);
-                    edit.apply();
-                    qqcVar.O0.setTranslationY(qqcVar.O.getY() + pl.M(36.0f));
-                    qqcVar.O0.w();
-                    return;
+                mqcVar.x = null;
+                View[] viewArr4 = mqcVar.e;
+                View view = viewArr4[1];
+                if (view != null) {
+                    mqcVar.removeView(view);
+                    viewArr4[1] = null;
                 }
-                return;
-            case 10:
-                qqcVar.u0.b();
-                return;
-            case 11:
-                qqcVar.u0.setAlpha(1.0f);
-                qqcVar.u0.invalidate();
-                ValueAnimator a = qqcVar.a(true);
-                qqcVar.I.setAlpha(0.0f);
-                qqcVar.J.setAlpha(0.0f);
-                qqcVar.O.setAlpha(0.0f);
-                qqcVar.Y.setAlpha(0.0f);
-                qqcVar.j0.setAlpha(0.0f);
-                qqcVar.h0.setAlpha(0.0f);
-                qqcVar.i0.setAlpha(0.0f);
-                qqcVar.L.setAlpha(0.0f);
-                qqcVar.M0.setAlpha(0.0f);
-                qqcVar.Z.c0 = true;
-                pl.f3(new jmc(qqcVar, a, (byte) 5), 32L);
-                return;
-            case 12:
-                qqcVar.R0 = false;
-                atc atcVar = qqcVar.N0;
-                if (atcVar == null || !atcVar.W) {
-                    z = false;
-                }
-                if (qqcVar.z0 && qqcVar.x0 && !qqcVar.C0 && !z) {
-                    qqcVar.K0 = System.currentTimeMillis();
-                    qqcVar.r(false);
-                    qqcVar.q0 = qqcVar.p0;
-                    qqcVar.y();
-                    return;
-                }
-                return;
-            case 13:
-                if (qqcVar.p0 == 3) {
-                    qqcVar.E.b(true, false);
-                    zsc zscVar = qqcVar.w;
-                    if (!zscVar.S) {
-                        zscVar.S = true;
-                        return;
-                    }
+                mqcVar.y = false;
+                bqc bqcVar3 = mqcVar.N;
+                if (bqcVar3 != null) {
+                    bqcVar3.setEnabled(true);
+                    bqc bqcVar4 = mqcVar.N;
+                    bqcVar4.K = false;
+                    bqcVar4.a = 1.0f;
+                    bqcVar4.w.l1();
+                    mqcVar.N.invalidate();
                     return;
                 }
                 return;
             default:
-                if (!qqcVar.G0 && !qqcVar.E0) {
-                    qqcVar.g();
-                    return;
+                mqcVar.x = null;
+                View[] viewArr5 = mqcVar.e;
+                if (viewArr5[1] != null) {
+                    if (!mqcVar.G) {
+                        mqcVar.F();
+                    }
+                    mqcVar.h.put(mqcVar.f[1], viewArr5[1]);
+                    mqcVar.removeView(viewArr5[1]);
+                    viewArr5[1].setVisibility(8);
+                    viewArr5[1] = null;
                 }
+                mqcVar.y = false;
+                mqcVar.J = false;
+                bqc bqcVar5 = mqcVar.N;
+                if (bqcVar5 != null) {
+                    bqcVar5.setEnabled(true);
+                }
+                mqcVar.w(false);
+                mqcVar.t();
+                mqcVar.K.e();
                 return;
         }
     }

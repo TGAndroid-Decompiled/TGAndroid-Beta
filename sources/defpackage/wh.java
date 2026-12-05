@@ -14,7 +14,7 @@ public final class wh implements DialogInterface.OnClickListener {
     }
 
     @Override
-    public final void onClick(android.content.DialogInterface r19, int r20) {
+    public final void onClick(android.content.DialogInterface r23, int r24) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.wh.onClick(android.content.DialogInterface, int):void");
     }
 

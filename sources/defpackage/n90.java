@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class n90 extends f13 {
+public abstract class n90 extends e13 {
 }

@@ -60,7 +60,7 @@ public final class av0 implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                 }
                 pw0Var.u(nw0Var, "location_checked", jSONObject);
                 return;

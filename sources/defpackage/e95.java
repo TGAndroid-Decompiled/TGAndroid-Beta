@@ -1,52 +1,48 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class e95 implements f95 {
-    public final boolean[] a;
-    public final x6d b;
+import android.view.View;
+public final class e95 implements View.OnClickListener {
+    public final byte a;
+    public final o95 b;
 
-    public e95(boolean[] zArr, x6d x6dVar) {
-        this.a = zArr;
-        this.b = x6dVar;
+    public e95(o95 o95Var, byte b) {
+        this.a = b;
+        this.b = o95Var;
     }
 
     @Override
-    public final void a() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void onClick(View view) {
+        byte b = this.a;
+        o95 o95Var = this.b;
+        switch (b) {
+            case 0:
+                if (!o95Var.a() && !o95Var.d) {
+                    o95Var.d = false;
+                    if (!o95Var.f) {
+                        o95Var.f = true;
+                        o95Var.b.c();
+                    }
+                    if (!o95Var.e) {
+                        o95Var.a.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                if (!o95Var.a() && !o95Var.d) {
+                    o95Var.d = false;
+                    if (!o95Var.f) {
+                        o95Var.f = true;
+                        o95Var.b.c();
+                    }
+                    if (!o95Var.e) {
+                        o95Var.a.dismiss();
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
-        zArr[0] = true;
-        this.b.a();
-    }
-
-    @Override
-    public final void b() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.b();
-    }
-
-    public final void c() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        x6d x6dVar = this.b;
-        x6dVar.b.b(4, null, x6dVar.c);
-    }
-
-    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        x6d x6dVar = this.b;
-        c7d.x(x6dVar.a, x6dVar.b, x6dVar.c, widgetQueryType, x6dVar.d);
     }
 }

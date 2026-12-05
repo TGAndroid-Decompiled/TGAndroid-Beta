@@ -1,32 +1,66 @@
 package defpackage;
-public final class nz7 implements yj2 {
-    public final Class a;
 
-    public nz7(Class cls) {
-        cls.getClass();
-        this.a = cls;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
+public final class nz7 implements yjc {
+    public final bza a;
+    public final long b;
+    public final long c;
+    public final Context d;
+    public final int e;
+    public final hvb f;
+    public final TL_stars.TL_starGiftUnique g;
+    public final long h;
+    public final TLRPC.TL_textWithEntities i;
+    public final boolean j;
+    public final c41 k;
+    public final cza l;
+    public final dza m;
+
+    public nz7(bza bzaVar, long j, long j2, Context context, int i, hvb hvbVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j3, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, c41 c41Var, cza czaVar, dza dzaVar) {
+        this.a = bzaVar;
+        this.b = j;
+        this.c = j2;
+        this.d = context;
+        this.e = i;
+        this.f = hvbVar;
+        this.g = tL_starGiftUnique;
+        this.h = j3;
+        this.i = tL_textWithEntities;
+        this.j = z;
+        this.k = c41Var;
+        this.l = czaVar;
+        this.m = dzaVar;
     }
 
     @Override
-    public final Class a() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof nz7) {
-            if (qv5.a(this.a, ((nz7) obj).a)) {
-                return true;
-            }
-            return false;
+    public final void a(Object obj, Object obj2) {
+        Long l = (Long) obj;
+        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+        Boolean bool = Boolean.FALSE;
+        bza bzaVar = this.a;
+        bzaVar.a(bool);
+        int i = (l.longValue() > 0L ? 1 : (l.longValue() == 0L ? 0 : -1));
+        long j = this.c;
+        Context context = this.d;
+        int i2 = this.e;
+        hvb hvbVar = this.f;
+        if (i > 0 && l.longValue() + this.b >= 100000000 + j) {
+            long longValue = l.longValue();
+            c56 c56Var = new c56(context, i2, this.g, this.h, this.i, this.j, hvbVar, bzaVar, this.k, this.l, this.m);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hvbVar, context);
+            String M0 = ag6.M0(2131749269, null);
+            qd qdVar = alertDialog$Builder.a;
+            qdVar.S = M0;
+            qdVar.U = pl.U2(ag6.a0(null, null, 2131749270, ag6.a0(null, null, 2131749572, c.s(longValue, false))));
+            alertDialog$Builder.g(ag6.M0(2131752562, null), null);
+            alertDialog$Builder.j(ag6.M0(2131746419, null), new su0(longValue, bzaVar, i2, j, c56Var));
+            alertDialog$Builder.o();
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+        ty7.T0(context, i2, hvbVar, j, 2131749567);
     }
 }

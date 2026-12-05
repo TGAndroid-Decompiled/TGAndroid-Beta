@@ -1,9 +1,9 @@
 package defpackage;
-public final class mk extends d2 implements iz2 {
+public final class mk extends d2 implements hz2 {
     private volatile Object _preHandler;
 
     public mk() {
-        super(lj5.b);
+        super(tj5.b);
         this._preHandler = this;
     }
 

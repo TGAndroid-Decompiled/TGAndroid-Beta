@@ -1,22 +1,44 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class ax4 implements jic {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.view.View;
+public final class ax4 extends bf0 {
+    public final byte H;
 
-    public ax4(c cVar, p pVar) {
-        this.a = (byte) 5;
-        this.b = pVar;
+    public ax4(Context context, byte b) {
+        super(context);
+        this.H = b;
     }
 
     @Override
-    public final void a(java.lang.Object r23, java.lang.Object r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ax4.a(java.lang.Object, java.lang.Object):void");
+    public final void onMeasure(int i, int i2) {
+        switch (this.H) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
     }
 
-    public ax4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final void setAlpha(float f) {
+        int i;
+        switch (this.H) {
+            case 1:
+                super.setAlpha(f);
+                if (f > 0.0f) {
+                    i = 0;
+                } else {
+                    i = 4;
+                }
+                setVisibility(i);
+                return;
+            default:
+                super.setAlpha(f);
+                return;
+        }
     }
 }

@@ -6,7 +6,7 @@ import java.util.Iterator;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_keyboard;
-public final class kv0 implements qm7, ml3 {
+public final class kv0 implements bn7, ll3 {
     public final pw0 a;
     public final boolean[] b;
     public final String c;
@@ -32,8 +32,8 @@ public final class kv0 implements qm7, ml3 {
             this.b[0] = true;
             TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
             pw0 pw0Var = this.a;
-            ah7.s1(pw0Var.N);
-            tL_messages_sendBotRequestedPeer.peer = ah7.n1(pw0Var.V);
+            kh7.s1(pw0Var.N);
+            tL_messages_sendBotRequestedPeer.peer = kh7.n1(pw0Var.V);
             String str = this.c;
             tL_messages_sendBotRequestedPeer.webapp_req_id = str;
             tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
@@ -42,20 +42,20 @@ public final class kv0 implements qm7, ml3 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                tL_messages_sendBotRequestedPeer.requested_peers.add(ah7.s1(pw0Var.N).j1(((Long) obj).longValue()));
+                tL_messages_sendBotRequestedPeer.requested_peers.add(kh7.s1(pw0Var.N).j1(((Long) obj).longValue()));
             }
             ConnectionsManager.getInstance(pw0Var.N).sendRequestTyped(tL_messages_sendBotRequestedPeer, new qc((byte) 0), new cv0(pw0Var, this.e, str, (byte) 2));
         }
     }
 
     @Override
-    public final boolean r(sl3 sl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f7c f7cVar) {
         if (!arrayList.isEmpty()) {
             this.b[0] = true;
             TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
             pw0 pw0Var = this.a;
-            ah7.s1(pw0Var.N);
-            tL_messages_sendBotRequestedPeer.peer = ah7.n1(pw0Var.V);
+            kh7.s1(pw0Var.N);
+            tL_messages_sendBotRequestedPeer.peer = kh7.n1(pw0Var.V);
             String str = this.c;
             tL_messages_sendBotRequestedPeer.webapp_req_id = str;
             tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
@@ -65,20 +65,20 @@ public final class kv0 implements qm7, ml3 {
             while (i3 < size) {
                 Object obj = arrayList.get(i3);
                 i3++;
-                hashSet.add(Long.valueOf(((oj7) obj).a));
+                hashSet.add(Long.valueOf(((zj7) obj).a));
             }
             Iterator it = hashSet.iterator();
             while (it.hasNext()) {
-                tL_messages_sendBotRequestedPeer.requested_peers.add(ah7.s1(pw0Var.N).j1(((Long) it.next()).longValue()));
+                tL_messages_sendBotRequestedPeer.requested_peers.add(kh7.s1(pw0Var.N).j1(((Long) it.next()).longValue()));
             }
             ConnectionsManager.getInstance(pw0Var.N).sendRequestTyped(tL_messages_sendBotRequestedPeer, new qc((byte) 0), new cv0(pw0Var, this.e, str, (byte) 1));
         }
-        sl3Var.finishFragment();
+        rl3Var.finishFragment();
         return true;
     }
 
     @Override
-    public final boolean t(sl3 sl3Var) {
+    public final boolean t(rl3 rl3Var) {
         return false;
     }
 }

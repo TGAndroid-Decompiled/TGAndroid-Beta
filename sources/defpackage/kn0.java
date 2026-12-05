@@ -19,7 +19,7 @@ public final class kn0 extends View {
         this.b = 1.0f;
         un unVar = new un(false, false, true);
         this.a = unVar;
-        unVar.n(0.3f, 250L, k63.h);
+        unVar.n(0.3f, 250L, j63.h);
         unVar.setCallback(this);
         unVar.w(pl.M(11.5f));
         unVar.x(pl.o());

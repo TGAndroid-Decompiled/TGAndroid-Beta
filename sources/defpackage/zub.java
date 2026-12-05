@@ -1,83 +1,82 @@
 package defpackage;
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
-public final class zub {
-    public final String a;
-    public final String b;
+import android.util.SparseIntArray;
+public final class zub extends d87 {
+    public final byte U;
+    public final Object V;
 
-    public zub(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public zub(boolean z, SparseIntArray sparseIntArray, byte b) {
+        super(2, z, false, null);
+        this.U = b;
+        this.V = sparseIntArray;
     }
 
-    public static boolean a(zub zubVar, zub zubVar2) {
-        if (zubVar == zubVar2) {
-            return true;
+    @Override
+    public final int g(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) obj;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                if (indexOfKey > 0) {
+                    return sparseIntArray.valueAt(indexOfKey);
+                }
+                return lvb.hm[i];
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.g(i);
         }
-        if (zubVar != null && zubVar2 != null) {
-            return zubVar.equals(zubVar2);
-        }
-        return false;
     }
 
-    public static zub c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new zub(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
+    @Override
+    public final int i(int i) {
+        byte b = this.U;
+        Object obj = this.V;
+        switch (b) {
+            case 0:
+                return ((SparseIntArray) obj).get(i);
+            case 1:
+                return ((SparseIntArray) obj).get(i);
+            default:
+                return super.i(i);
         }
-        if (!(chatTheme instanceof TLRPC.TL_chatThemeUniqueGift)) {
-            return null;
-        }
-        return new zub(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
     }
 
-    public static zub d(String str) {
-        return new zub(str, null);
+    @Override
+    public final void o(int i, int i2, int i3) {
+        switch (this.U) {
+            case 2:
+                if (!((cyb) this.V).f2) {
+                    super.o(i, i2, i3);
+                    return;
+                }
+                return;
+            default:
+                super.o(i, i2, i3);
+                return;
+        }
     }
 
-    public final boolean b() {
-        if (TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b)) {
-            return true;
+    @Override
+    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
+        switch (this.U) {
+            case 2:
+                if (!((cyb) this.V).f2) {
+                    super.p(i, i2, i3, i4, i5, i6, z, z2);
+                    return;
+                }
+                return;
+            default:
+                super.p(i, i2, i3, i4, i5, i6, z, z2);
+                return;
         }
-        return false;
     }
 
-    public final boolean equals(Object obj) {
-        String replace;
-        if (obj instanceof zub) {
-            zub zubVar = (zub) obj;
-            String str = null;
-            String str2 = this.a;
-            if (str2 == null) {
-                replace = null;
-            } else {
-                replace = str2.replace("️", "");
-            }
-            String str3 = zubVar.a;
-            if (str3 != null) {
-                str = str3.replace("️", "");
-            }
-            if (TextUtils.equals(replace, str) && TextUtils.equals(this.b, zubVar.b)) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.replace("️", "").hashCode();
-        } else {
-            i = 0;
-        }
-        String str2 = this.b;
-        if (str2 != null) {
-            i2 = str2.hashCode();
-        }
-        return i ^ i2;
+    public zub(cyb cybVar, int i, boolean z) {
+        super(i, true, z, null);
+        this.U = (byte) 2;
+        this.V = cybVar;
     }
 }

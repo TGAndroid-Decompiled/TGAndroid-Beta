@@ -1,184 +1,40 @@
 package defpackage;
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
-public final class mq9 extends zp9 {
-    public final TL_iv.pageBlockVideo t0;
-    public final TLRPC.Document u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
-    public final boolean x0;
-    public final boolean y0;
+public final class mq9 extends qfc {
+    public static final int b = 0;
 
-    public mq9(rq9 rq9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
-        super(rq9Var, rect, i, z);
-        boolean z2;
-        int i2;
-        int i3;
-        int i4;
-        this.t0 = pageblockvideo;
-        TLRPC.Document s = rq9Var.s(pageblockvideo.video_id);
-        this.u0 = s;
-        boolean K4 = u87.K4(s);
-        this.y0 = K4;
-        int i5 = 0;
-        if (!K4 && !u87.t3(s, false)) {
-            z2 = false;
-        } else {
-            z2 = true;
-        }
-        this.x0 = z2;
-        int i6 = 100;
-        if (s != null) {
-            this.v0 = qe4.x(s.thumbs, 320, false, null, true);
-            this.w0 = qe4.S(s.thumbs);
-            while (true) {
-                if (i5 < this.u0.attributes.size()) {
-                    TLRPC.DocumentAttribute documentAttribute = this.u0.attributes.get(i5);
-                    if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                        i3 = documentAttribute.w;
-                        i2 = documentAttribute.h;
-                        break;
-                    }
-                    i5++;
-                } else {
-                    i2 = 100;
-                    i3 = 100;
-                    break;
-                }
-            }
-            if (i3 > 0 && i2 > 0) {
-                i6 = i3;
-            } else {
-                TLRPC.PhotoSize photoSize = this.v0;
-                if (photoSize != null) {
-                    int i7 = photoSize.w;
-                    i6 = photoSize.h;
-                    i4 = i7;
-                } else {
-                    i4 = 100;
-                }
-                int i8 = i6;
-                i6 = i4;
-                i2 = i8;
-            }
-        } else {
-            this.v0 = null;
-            this.w0 = null;
-            i2 = 100;
-        }
-        int i9 = this.c;
-        int max = (int) ((i9 / Math.max(1, i6)) * i2);
-        Point point = pl.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
-            max = max2;
-        }
-        this.e0 = i9;
-        this.f0 = max;
-        n0();
+    static {
+        qfc.h(new qfc());
     }
 
     @Override
-    public final boolean j0() {
-        if (this.y0) {
-            boolean z = mka.a;
-            return hc6.e(1024);
-        }
-        boolean z2 = mka.a;
-        return hc6.e(2048);
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        nq9 nq9Var = (nq9) view;
+        nq9Var.set((TL_iv.RichMessage) rfcVar.H);
+        nq9Var.setTranslationLoading(rfcVar.e);
     }
 
     @Override
-    public final void k0(boolean z) {
-        er5 er5Var;
-        TLRPC.Document document = this.u0;
-        if (document == null) {
-            return;
-        }
-        er5 er5Var2 = null;
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        if (tL_photoStrippedSize != null) {
-            er5Var = er5.c(tL_photoStrippedSize, document);
-        } else {
-            er5Var = null;
-        }
-        TLRPC.PhotoSize photoSize = this.v0;
-        if (photoSize != null) {
-            er5Var2 = er5.c(photoSize, document);
-        }
-        er5 er5Var3 = er5Var2;
-        ImageReceiver imageReceiver = this.a0;
-        rq9 rq9Var = this.a;
-        if (z && this.x0 && (j0() || this.o0)) {
-            imageReceiver.u0 = true;
-            imageReceiver.M(1);
-            imageReceiver.Y(er5.b(document), "g", er5Var3, null, er5Var, "b1", null, document.size, "mp4", rq9Var.b, 1);
-            return;
-        }
-        imageReceiver.Y(null, null, er5Var3, null, er5Var, "b1", null, document.size, "mp4", rq9Var.b, 1);
-    }
-
-    @Override
-    public final boolean l0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            if (this.x0) {
-                if (!j0() || !ns3.q(this.a.a).c(4, document.size)) {
-                    return false;
-                }
-                return true;
-            }
+    public final boolean c(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.d == rfcVar2.d && rfcVar.H == rfcVar2.H && rfcVar.e == rfcVar2.e) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final boolean m0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            rq9 rq9Var = this.a;
-            qe4.H(rq9Var.a);
-            File J = qe4.J(document);
-            qe4.H(rq9Var.a);
-            File L = qe4.L(document, null, true, true);
-            if ((J == null || !J.exists()) && (L == null || !L.exists())) {
-                return false;
-            }
-        }
-        return true;
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        nq9 nq9Var = new nq9(i, hvbVar, context);
+        nq9Var.setPadding(pl.M(20.0f), 0, pl.M(20.0f), pl.M(16.0f));
+        return nq9Var;
     }
 
     @Override
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
-    }
-
-    @Override
-    public final String p0() {
-        return qe4.s(null, this.u0);
-    }
-
-    @Override
-    public final boolean q0() {
-        return this.x0;
-    }
-
-    @Override
-    public final boolean r0() {
-        return this.y0;
-    }
-
-    @Override
-    public final boolean s0() {
-        TL_iv.pageBlockVideo pageblockvideo = this.t0;
-        if (pageblockvideo != null && pageblockvideo.spoiler) {
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.d == rfcVar2.d) {
             return true;
         }
         return false;

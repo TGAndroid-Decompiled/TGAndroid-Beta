@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 public final class sp {
     public static final PorterDuff.Mode b = PorterDuff.Mode.SRC_IN;
     public static sp c;
-    public gj9 a;
+    public mk9 a;
 
     public static synchronized sp a() {
         sp spVar;
@@ -24,7 +24,7 @@ public final class sp {
             if (c == null) {
                 ?? obj = new Object();
                 c = obj;
-                obj.a = gj9.d();
+                obj.a = mk9.d();
                 c.a.l(new rp((byte) 0));
             }
         }

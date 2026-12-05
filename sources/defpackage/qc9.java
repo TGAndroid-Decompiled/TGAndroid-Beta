@@ -1,164 +1,108 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public class qc9 extends woc {
-    public final nqa W;
-    public boolean a0;
-    public View b0;
-    public View c0;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+public final class qc9 implements m76 {
+    public final byte a;
+    public final Object b;
 
-    public qc9(Context context, stb stbVar, nqa nqaVar) {
-        super(context, stbVar);
-        this.W = nqaVar;
-        setClipChildren(false);
-        setClipToPadding(false);
+    public qc9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final boolean A(MotionEvent motionEvent) {
-        boolean z = this.I;
-        boolean A = super.A(motionEvent);
-        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
-            View[] viewPages = getViewPages();
-            View view = viewPages[0];
-            View view2 = viewPages[1];
-            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
-                this.b0 = view;
-                this.c0 = view2;
-                nqa nqaVar = this.W;
-                nqaVar.g("PAGER_DRAG_ABORTED");
-                nqaVar.s();
-            }
+    public final void b(p76 p76Var, f76 f76Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                m0a m0aVar = (m0a) obj;
+                if (f76Var == f76.ON_CREATE) {
+                    p76Var.m().b(this);
+                    Bundle c = m0aVar.g().c("androidx.savedstate.Restarter");
+                    if (c != null) {
+                        ArrayList<String> stringArrayList = c.getStringArrayList("classes_to_restore");
+                        if (stringArrayList != null) {
+                            int size = stringArrayList.size();
+                            int i = 0;
+                            while (i < size) {
+                                String str = stringArrayList.get(i);
+                                i++;
+                                String str2 = str;
+                                try {
+                                    Class<? extends U> asSubclass = Class.forName(str2, false, qc9.class.getClassLoader()).asSubclass(k0a.class);
+                                    asSubclass.getClass();
+                                    try {
+                                        Constructor declaredConstructor = asSubclass.getDeclaredConstructor(null);
+                                        declaredConstructor.setAccessible(true);
+                                        try {
+                                            Object newInstance = declaredConstructor.newInstance(null);
+                                            newInstance.getClass();
+                                            k0a k0aVar = (k0a) newInstance;
+                                            if (m0aVar instanceof jpc) {
+                                                ipc f = ((jpc) m0aVar).f();
+                                                bp g = m0aVar.g();
+                                                f.getClass();
+                                                LinkedHashMap linkedHashMap = f.a;
+                                                Iterator it = new HashSet(linkedHashMap.keySet()).iterator();
+                                                while (it.hasNext()) {
+                                                    String str3 = (String) it.next();
+                                                    str3.getClass();
+                                                    epc epcVar = (epc) linkedHashMap.get(str3);
+                                                    epcVar.getClass();
+                                                    q0f.a(epcVar, g, m0aVar.m());
+                                                }
+                                                if (!new HashSet(linkedHashMap.keySet()).isEmpty()) {
+                                                    g.g();
+                                                }
+                                            } else {
+                                                xob.c("Internal error: OnRecreation should be registered only on components that implement ViewModelStoreOwner");
+                                                return;
+                                            }
+                                        } catch (Exception e) {
+                                            ucc.g(a10.i("Failed to instantiate ", str2), e);
+                                            return;
+                                        }
+                                    } catch (NoSuchMethodException e2) {
+                                        throw new IllegalStateException("Class " + asSubclass.getSimpleName() + " must have default constructor in order to be automatically recreated", e2);
+                                    }
+                                } catch (ClassNotFoundException e3) {
+                                    ucc.g(wx6.o("Class ", str2, " wasn't found"), e3);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                        xob.c("Bundle with restored state for the component \"androidx.savedstate.Restarter\" must contain list of strings by the key \"classes_to_restore\"");
+                        return;
+                    }
+                    return;
+                }
+                m37.b("Next event must be ON_CREATE");
+                return;
+            case 1:
+                xx4[] xx4VarArr = (xx4[]) obj;
+                if (xx4VarArr.length <= 0) {
+                    if (xx4VarArr.length <= 0) {
+                        return;
+                    }
+                    xx4 xx4Var = xx4VarArr[0];
+                    throw null;
+                }
+                xx4 xx4Var2 = xx4VarArr[0];
+                throw null;
+            default:
+                if (f76Var == f76.ON_CREATE) {
+                    p76Var.m().b(this);
+                    ((h0a) obj).a();
+                    return;
+                }
+                throw new IllegalStateException(("Next event must be ON_CREATE, it was " + f76Var).toString());
         }
-        return A;
-    }
-
-    @Override
-    public final void E(View view, float f) {
-        if (view.getTranslationX() == f) {
-            return;
-        }
-        super.E(view, f);
-        invalidate();
-    }
-
-    public final void K(View view) {
-        this.b0 = null;
-        this.c0 = null;
-        nqa nqaVar = this.W;
-        nqaVar.f("PAGE_BOUND", view, 0, 0, true);
-        if (nqaVar.P == null) {
-            return;
-        }
-        if (nqaVar.e0) {
-            nqaVar.i("page_bound");
-        }
-        RecyclerView i = nqaVar.P.i(view);
-        nqaVar.b(i);
-        nqaVar.P.q(i);
-        nqaVar.s();
-    }
-
-    public final void L(MotionEvent motionEvent) {
-        String str;
-        if (motionEvent != null && motionEvent.getActionMasked() == 0) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            nqa nqaVar = this.W;
-            boolean o = nqaVar.o(x, y);
-            this.a0 = o;
-            if (o) {
-                str = "PAGER_DOWN_COMMON";
-            } else {
-                str = "PAGER_DOWN_PAGE";
-            }
-            nqaVar.g(str);
-        }
-    }
-
-    @Override
-    public final boolean c(MotionEvent motionEvent) {
-        if (!this.a0 && this.W.c()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        int save = canvas.save();
-        float x = view.getX();
-        nqa nqaVar = this.W;
-        canvas.clipRect(x, -nqaVar.getTopBleed(), view.getX() + view.getWidth(), nqaVar.getBottomBleed() + getHeight());
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restoreToCount(save);
-        return drawChild;
-    }
-
-    @Override
-    public float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth());
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        L(motionEvent);
-        if (!this.a0 && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        String str;
-        nqa nqaVar = this.W;
-        if (motionEvent == null) {
-            nqaVar.g("PAGER_CANCEL_NULL");
-            this.a0 = false;
-            return A(null);
-        }
-        L(motionEvent);
-        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-            if (motionEvent.getActionMasked() == 1) {
-                str = "PAGER_UP";
-            } else {
-                str = "PAGER_CANCEL";
-            }
-            nqaVar.g(str);
-        }
-        if (this.a0 || !A(motionEvent)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void t() {
-        nqa nqaVar = this.W;
-        nqaVar.g("PAGER_SCROLL_END");
-        nqaVar.s();
-    }
-
-    @Override
-    public final void u() {
-        this.b0 = null;
-        this.c0 = null;
-    }
-
-    @Override
-    public final void v(boolean z) {
-        this.W.s();
-    }
-
-    @Override
-    public final void z(int i) {
-        nqa nqaVar = this.W;
-        nqaVar.g("PAGER_TAB_END");
-        nqaVar.s();
     }
 }

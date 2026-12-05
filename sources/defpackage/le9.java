@@ -1,27 +1,9 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-public class le9 extends Handler {
-    public le9(Looper looper, byte b) {
-        super(looper);
-        switch (b) {
-            case 3:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            case 4:
-                super(looper);
-                Looper.getMainLooper();
-                return;
-            default:
-                Looper.getMainLooper();
-                return;
-        }
-    }
-
-    public le9(Looper looper, Handler.Callback callback) {
-        super(looper, callback);
-        Looper.getMainLooper();
-    }
+import java.util.ArrayList;
+public final class le9 {
+    public final ArrayList a = new ArrayList();
+    public byte b = 20;
+    public long c = 0;
+    public long d = 0;
 }

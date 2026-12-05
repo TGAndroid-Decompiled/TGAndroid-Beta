@@ -18,18 +18,18 @@ public final class vr2 {
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(t59.a(cls));
+        hashSet.add(c79.a(cls));
         for (Class cls2 : clsArr) {
-            w2f.a(cls2, "Null interface");
-            this.b.add(t59.a(cls2));
+            r4f.a(cls2, "Null interface");
+            this.b.add(c79.a(cls2));
         }
     }
 
-    public final void a(qg3 qg3Var) {
-        if (!this.b.contains(qg3Var.a)) {
-            this.c.add(qg3Var);
+    public final void a(pg3 pg3Var) {
+        if (!this.b.contains(pg3Var.a)) {
+            this.c.add(pg3Var);
         } else {
-            pf6.i("Components are not allowed to depend on interfaces they themselves provide.");
+            zf6.i("Components are not allowed to depend on interfaces they themselves provide.");
         }
     }
 
@@ -48,7 +48,7 @@ public final class vr2 {
             boolean z2 = this.e;
             return new wr2(str, hashSet, hashSet2, b, z2 ? 1 : 0, this.f, this.g);
         }
-        knb.g("Missing required property: factory.");
+        xob.c("Missing required property: factory.");
         return null;
     }
 
@@ -62,21 +62,21 @@ public final class vr2 {
         if (z) {
             this.d = i;
         } else {
-            knb.g("Instantiation type has already been set.");
+            xob.c("Instantiation type has already been set.");
         }
     }
 
-    public vr2(t59 t59Var, t59... t59VarArr) {
+    public vr2(c79 c79Var, c79... c79VarArr) {
         HashSet hashSet = new HashSet();
         this.b = hashSet;
         this.c = new HashSet();
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(t59Var);
-        for (t59 t59Var2 : t59VarArr) {
-            w2f.a(t59Var2, "Null interface");
+        hashSet.add(c79Var);
+        for (c79 c79Var2 : c79VarArr) {
+            r4f.a(c79Var2, "Null interface");
         }
-        Collections.addAll(this.b, t59VarArr);
+        Collections.addAll(this.b, c79VarArr);
     }
 }

@@ -1,39 +1,39 @@
 package defpackage;
+public final class w05 implements Runnable {
+    public final byte a;
+    public final q15 b;
+    public final fkc c;
 
-import android.content.Context;
-import android.view.View;
-public final class w05 extends q0b {
-    public final byte u3 = 0;
-    public final mz0 v3;
-
-    public w05(i15 i15Var, Context context, int i, long j, stb stbVar) {
-        super(context, i, j, stbVar, null);
-        this.v3 = i15Var;
+    public w05(q15 q15Var, fkc fkcVar, byte b) {
+        this.a = b;
+        this.b = q15Var;
+        this.c = fkcVar;
     }
 
     @Override
-    public final int K() {
-        switch (this.u3) {
-            case 1:
-                return ((q0b) this.v3).K();
-            default:
-                return super.K();
-        }
-    }
-
-    @Override
-    public final c41 j() {
-        switch (this.u3) {
+    public final void run() {
+        byte b = this.a;
+        fkc fkcVar = this.c;
+        q15 q15Var = this.b;
+        switch (b) {
             case 0:
-                i15 i15Var = (i15) this.v3;
-                return new c41(i15Var.c, i15Var.H0);
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.FALSE);
+                }
+                q15Var.dismiss();
+                return;
+            case 1:
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.FALSE);
+                }
+                q15Var.dismiss();
+                return;
             default:
-                return super.j();
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.FALSE);
+                }
+                q15Var.dismiss();
+                return;
         }
-    }
-
-    public w05(q0b q0bVar, Context context, int i, long j, stb stbVar, View view) {
-        super(context, i, j, stbVar, view);
-        this.v3 = q0bVar;
     }
 }

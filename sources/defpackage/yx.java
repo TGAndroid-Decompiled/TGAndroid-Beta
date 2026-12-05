@@ -1,5 +1,5 @@
 package defpackage;
-public final class yx implements pg3 {
+public final class yx implements og3 {
     public final char a;
 
     public yx(byte b) {
@@ -14,7 +14,7 @@ public final class yx implements pg3 {
     }
 
     @Override
-    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
+    public final void a(bsb bsbVar, bsb bsbVar2, int i) {
         t44 t44Var;
         String.valueOf(this.a);
         if (i == 1) {
@@ -22,21 +22,21 @@ public final class yx implements pg3 {
         } else {
             t44Var = new t44((byte) 3);
         }
-        for (zm6 zm6Var = (zm6) oqbVar.f; zm6Var != null && zm6Var != oqbVar2; zm6Var = (zm6) zm6Var.f) {
-            t44Var.b(zm6Var);
+        for (jn6 jn6Var = (jn6) bsbVar.f; jn6Var != null && jn6Var != bsbVar2; jn6Var = (jn6) jn6Var.f) {
+            t44Var.b(jn6Var);
         }
         t44Var.g();
-        zm6 zm6Var2 = (zm6) oqbVar.f;
-        t44Var.f = zm6Var2;
-        if (zm6Var2 != null) {
-            zm6Var2.e = t44Var;
+        jn6 jn6Var2 = (jn6) bsbVar.f;
+        t44Var.f = jn6Var2;
+        if (jn6Var2 != null) {
+            jn6Var2.e = t44Var;
         }
-        t44Var.e = oqbVar;
-        oqbVar.f = t44Var;
-        zm6 zm6Var3 = (zm6) oqbVar.b;
-        t44Var.b = zm6Var3;
-        if (((zm6) t44Var.f) == null) {
-            zm6Var3.d = t44Var;
+        t44Var.e = bsbVar;
+        bsbVar.f = t44Var;
+        jn6 jn6Var3 = (jn6) bsbVar.b;
+        t44Var.b = jn6Var3;
+        if (((jn6) t44Var.f) == null) {
+            jn6Var3.d = t44Var;
         }
     }
 
@@ -51,14 +51,14 @@ public final class yx implements pg3 {
     }
 
     @Override
-    public final int d(og3 og3Var, og3 og3Var2) {
-        if (og3Var.d || og3Var2.c) {
-            int i = og3Var2.h;
-            if (i % 3 != 0 && (og3Var.h + i) % 3 == 0) {
+    public final int d(ng3 ng3Var, ng3 ng3Var2) {
+        if (ng3Var.d || ng3Var2.c) {
+            int i = ng3Var2.h;
+            if (i % 3 != 0 && (ng3Var.h + i) % 3 == 0) {
                 return 0;
             }
         }
-        if (og3Var.g >= 2 && og3Var2.g >= 2) {
+        if (ng3Var.g >= 2 && ng3Var2.g >= 2) {
             return 2;
         }
         return 1;

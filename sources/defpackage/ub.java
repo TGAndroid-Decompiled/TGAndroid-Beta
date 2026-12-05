@@ -5,8 +5,8 @@ import android.view.MotionEvent;
 public final class ub extends b61 {
     public final byte m0;
 
-    public ub(Context context, boolean z, stb stbVar, byte b) {
-        super(stbVar, context, z);
+    public ub(Context context, boolean z, hvb hvbVar, byte b) {
+        super(hvbVar, context, z);
         this.m0 = b;
     }
 

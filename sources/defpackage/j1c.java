@@ -1,34 +1,24 @@
 package defpackage;
-public enum j1c extends q2c {
-    public j1c() {
-        super("AfterAttributeValue_quoted", 40);
+public final class j1c extends k1c {
+    @Override
+    public final k1c B() {
+        super.s();
+        this.m = new fz();
+        return this;
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char d = kl1Var.d();
-        b1c b1cVar = q2c.X;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '/') {
-                l0c l0cVar = q2c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        a0cVar.m(this);
-                        kl1Var.q();
-                        a0cVar.c = b1cVar;
-                        return;
-                    }
-                    a0cVar.l(this);
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.k();
-                a0cVar.c = l0cVar;
-                return;
-            }
-            a0cVar.c = q2c.f0;
-            return;
+    public final qy5 s() {
+        B();
+        return this;
+    }
+
+    @Override
+    public final String toString() {
+        fz fzVar = this.m;
+        if (fzVar != null && fzVar.a > 0) {
+            return "<" + z() + " " + this.m.toString() + ">";
         }
-        a0cVar.c = b1cVar;
+        return "<" + z() + ">";
     }
 }

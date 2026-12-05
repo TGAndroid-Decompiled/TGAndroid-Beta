@@ -1,36 +1,58 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class wad extends vad {
-    public static final wad s = new wad(new Object[0]);
-    public final transient Object[] r;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowInsetsController;
+public class wad extends rbf {
+    public final WindowInsetsController a;
+    public final Window b;
 
-    public wad(Object[] objArr) {
-        super((byte) 0);
-        this.r = objArr;
+    public wad(Window window, vp8 vp8Var) {
+        this.a = window.getInsetsController();
+        this.b = window;
     }
 
     @Override
-    public final Object get(int i) {
-        gaf.a(i, 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final void a() {
+        this.a.hide(519);
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    public final void b() {
+        g(16);
+        this.a.setSystemBarsAppearance(0, 16);
     }
 
     @Override
-    public final Object[] k() {
-        return this.r;
+    public final void c(boolean z) {
+        if (z) {
+            f(8192);
+            this.a.setSystemBarsAppearance(8, 8);
+            return;
+        }
+        g(8192);
+        this.a.setSystemBarsAppearance(0, 8);
     }
 
     @Override
-    public final int size() {
-        return 0;
+    public void d() {
+        this.b.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(4096);
+    }
+
+    @Override
+    public final void e() {
+        this.a.show(519);
+    }
+
+    public final void f(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
+    }
+
+    public final void g(int i) {
+        View decorView = this.b.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

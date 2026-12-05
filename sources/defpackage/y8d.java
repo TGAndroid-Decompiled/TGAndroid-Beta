@@ -1,36 +1,34 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public class y8d extends x8d {
-    public static final d9d r;
+import org.telegram.utils.twidget.z;
+public final class y8d implements Runnable {
+    public final byte a;
+    public final z8d b;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = d9d.h(null, windowInsets);
-    }
-
-    public y8d(d9d d9dVar, WindowInsets windowInsets) {
-        super(d9dVar, windowInsets);
+    public y8d(z8d z8dVar, byte b) {
+        this.a = b;
+        this.b = z8dVar;
     }
 
     @Override
-    public gu5 f(int i) {
-        return gu5.c(this.c.getInsets(b9d.a(i)));
-    }
-
-    @Override
-    public gu5 g(int i) {
-        return gu5.c(this.c.getInsetsIgnoringVisibility(b9d.a(i)));
-    }
-
-    @Override
-    public boolean p(int i) {
-        return this.c.isVisible(b9d.a(i));
-    }
-
-    @Override
-    public final void d(View view) {
+    public final void run() {
+        byte b = this.a;
+        z8d z8dVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = z8dVar.e;
+                if (zVar != null) {
+                    zVar.f(z8dVar.w);
+                    return;
+                }
+                return;
+            default:
+                z zVar2 = z8dVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(z8dVar.w);
+                    return;
+                }
+                return;
+        }
     }
 }

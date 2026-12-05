@@ -4,7 +4,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
-public final class yj implements fa4 {
+public final class yj implements ea4 {
     public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
     public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
     public static final byte[] u;
@@ -18,10 +18,10 @@ public final class yj implements fa4 {
     public long h;
     public int j;
     public long k;
-    public ha4 l;
-    public v7c m;
-    public v7c n;
-    public k4a o;
+    public ga4 l;
+    public j9c m;
+    public j9c n;
+    public s5a o;
     public boolean p;
     public long q;
     public boolean r;
@@ -29,7 +29,7 @@ public final class yj implements fa4 {
     public int i = -1;
 
     static {
-        String str = hic.a;
+        String str = wjc.a;
         Charset charset = StandardCharsets.UTF_8;
         u = "#!AMR\n".getBytes(charset);
         v = "#!AMR-WB\n".getBytes(charset);
@@ -43,13 +43,13 @@ public final class yj implements fa4 {
     }
 
     @Override
-    public final int b(defpackage.ga4 r28, defpackage.u21 r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj.b(ga4, u21):int");
+    public final int b(defpackage.fa4 r28, defpackage.u21 r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj.b(fa4, u21):int");
     }
 
     @Override
-    public final boolean c(ga4 ga4Var) {
-        return h((cd3) ga4Var);
+    public final boolean c(fa4 fa4Var) {
+        return h((bd3) fa4Var);
     }
 
     @Override
@@ -59,14 +59,14 @@ public final class yj implements fa4 {
         this.f = 0;
         this.g = 0;
         this.q = j2;
-        k4a k4aVar = this.o;
-        if (k4aVar instanceof gt5) {
-            gt5 gt5Var = (gt5) k4aVar;
-            md mdVar = gt5Var.b;
+        s5a s5aVar = this.o;
+        if (s5aVar instanceof nt5) {
+            nt5 nt5Var = (nt5) s5aVar;
+            md mdVar = nt5Var.b;
             if (mdVar.b == 0) {
                 i0 = -9223372036854775807L;
             } else {
-                i0 = mdVar.i0(hic.c(gt5Var.a, j));
+                i0 = mdVar.i0(wjc.c(nt5Var.a, j));
             }
             this.k = i0;
             if (Math.abs(this.q - i0) < 20000) {
@@ -74,9 +74,9 @@ public final class yj implements fa4 {
             }
             this.p = true;
             this.n = this.c;
-        } else if (j != 0 && (k4aVar instanceof gv2)) {
-            gv2 gv2Var = (gv2) k4aVar;
-            this.k = ((Math.max(0L, j - gv2Var.b) << 3) * 1000000) / gv2Var.e;
+        } else if (j != 0 && (s5aVar instanceof fv2)) {
+            fv2 fv2Var = (fv2) s5aVar;
+            this.k = ((Math.max(0L, j - fv2Var.b) << 3) * 1000000) / fv2Var.e;
         } else {
             this.k = 0L;
         }
@@ -84,25 +84,25 @@ public final class yj implements fa4 {
 
     @Override
     public final List e() {
-        is5 is5Var = ks5.b;
-        return te9.e;
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
     }
 
     @Override
-    public final void f(ha4 ha4Var) {
-        this.l = ha4Var;
-        v7c e0 = ha4Var.e0(0, 1);
+    public final void f(ga4 ga4Var) {
+        this.l = ga4Var;
+        j9c e0 = ga4Var.e0(0, 1);
         this.m = e0;
         this.n = e0;
-        ha4Var.B();
+        ga4Var.B();
     }
 
-    public final int g(cd3 cd3Var) {
+    public final int g(bd3 bd3Var) {
         String str;
         boolean z;
-        cd3Var.f = 0;
+        bd3Var.f = 0;
         byte[] bArr = this.a;
-        cd3Var.d(bArr, 0, 1, false);
+        bd3Var.d(bArr, 0, 1, false);
         byte b = bArr[0];
         if ((b & 131) <= 0) {
             int i = (b >> 3) & 15;
@@ -121,35 +121,35 @@ public final class yj implements fa4 {
             sb.append(str);
             sb.append(" frame type ");
             sb.append(i);
-            throw g38.a(sb.toString(), null);
+            throw o48.a(sb.toString(), null);
         }
-        throw g38.a("Invalid padding bits for frame header " + ((int) b), null);
+        throw o48.a("Invalid padding bits for frame header " + ((int) b), null);
     }
 
-    public final boolean h(cd3 cd3Var) {
-        cd3Var.f = 0;
+    public final boolean h(bd3 bd3Var) {
+        bd3Var.f = 0;
         byte[] bArr = u;
         byte[] bArr2 = new byte[bArr.length];
-        cd3Var.d(bArr2, 0, bArr.length, false);
+        bd3Var.d(bArr2, 0, bArr.length, false);
         if (Arrays.equals(bArr2, bArr)) {
             this.d = false;
-            cd3Var.l(bArr.length, false);
+            bd3Var.l(bArr.length, false);
             return true;
         }
-        cd3Var.f = 0;
+        bd3Var.f = 0;
         byte[] bArr3 = v;
         byte[] bArr4 = new byte[bArr3.length];
-        cd3Var.d(bArr4, 0, bArr3.length, false);
+        bd3Var.d(bArr4, 0, bArr3.length, false);
         if (!Arrays.equals(bArr4, bArr3)) {
             return false;
         }
         this.d = true;
-        cd3Var.l(bArr3.length, false);
+        bd3Var.l(bArr3.length, false);
         return true;
     }
 
     @Override
-    public final fa4 a() {
+    public final ea4 a() {
         return this;
     }
 

@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class xr extends zc9 {
+public final class xr extends ee9 {
     public final byte a;
     public final Object b;
 
@@ -14,7 +14,7 @@ public final class xr extends zc9 {
     }
 
     @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
+    public final void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -58,7 +58,7 @@ public final class xr extends zc9 {
                 }
                 return;
             case 3:
-                if (!((my3) obj).e.C1(RecyclerView.S(view))) {
+                if (!((ny3) obj).e.C1(RecyclerView.S(view))) {
                     i4 = pl.M(4.0f);
                 }
                 rect.right = i4;
@@ -81,15 +81,15 @@ public final class xr extends zc9 {
             case 5:
                 s44 s44Var = (s44) obj;
                 f34 f34Var = s44Var.Q;
-                if (view instanceof o9b) {
+                if (view instanceof bbb) {
                     rect.left = pl.M(5.0f);
                     rect.right = pl.M(5.0f);
-                    if (RecyclerView.S(view) + 1 > s44Var.S.F && !ygc.h(s44Var.d1).p() && !s44Var.V0) {
+                    if (RecyclerView.S(view) + 1 > s44Var.S.F && !nic.h(s44Var.d1).p() && !s44Var.V0) {
                         rect.top = pl.M(10.0f);
                         return;
                     }
                     return;
-                } else if (!(view instanceof mc9) && !(view instanceof k34)) {
+                } else if (!(view instanceof td9) && !(view instanceof k34)) {
                     if (view instanceof bf0) {
                         rect.bottom = pl.M(12.0f);
                         return;
@@ -105,25 +105,25 @@ public final class xr extends zc9 {
                     return;
                 }
             case 6:
-                if (RecyclerView.S(view) == ((ea7) obj).c.size() - 1) {
+                if (RecyclerView.S(view) == ((oa7) obj).c.size() - 1) {
                     rect.bottom = pl.M(4.0f);
                     return;
                 }
                 return;
             case 7:
-                super.d(rect, view, recyclerView, md9Var);
-                rm7 rm7Var = (rm7) obj;
-                if (RecyclerView.S(view) == rm7Var.T1.size()) {
-                    rect.bottom = rm7Var.c2;
+                super.d(rect, view, recyclerView, re9Var);
+                cn7 cn7Var = (cn7) obj;
+                if (RecyclerView.S(view) == cn7Var.T1.size()) {
+                    rect.bottom = cn7Var.c2;
                     return;
                 }
                 return;
             case 8:
                 int S = RecyclerView.S(view);
-                a98 a98Var = (a98) obj;
-                int i5 = a98Var.c0;
+                ia8 ia8Var = (ia8) obj;
+                int i5 = ia8Var.c0;
                 if (S >= i5) {
-                    int i6 = a98Var.g0;
+                    int i6 = ia8Var.g0;
                     if (S < i5 + i6) {
                         int i7 = S - i5;
                         int i8 = i7 / 3;
@@ -174,18 +174,18 @@ public final class xr extends zc9 {
                 }
                 return;
             case 9:
-                super.d(rect, view, recyclerView, md9Var);
-                e8a e8aVar = (e8a) obj;
-                if (RecyclerView.S(view) == e8aVar.U1.size()) {
-                    rect.bottom = e8aVar.g2;
+                super.d(rect, view, recyclerView, re9Var);
+                l9a l9aVar = (l9a) obj;
+                if (RecyclerView.S(view) == l9aVar.U1.size()) {
+                    rect.bottom = l9aVar.g2;
                     return;
                 }
                 return;
             default:
-                super.d(rect, view, recyclerView, md9Var);
-                thc thcVar = (thc) obj;
-                if (RecyclerView.S(view) == thcVar.W1.size()) {
-                    rect.bottom = thcVar.g2;
+                super.d(rect, view, recyclerView, re9Var);
+                ijc ijcVar = (ijc) obj;
+                if (RecyclerView.S(view) == ijcVar.W1.size()) {
+                    rect.bottom = ijcVar.g2;
                     return;
                 }
                 return;

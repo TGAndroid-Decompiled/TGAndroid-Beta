@@ -1,82 +1,89 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
 public final class crc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final mpc e;
-    public final RectF f;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public crc(Context context, mpc mpcVar, int i) {
+    public crc(Context context) {
         super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = mpcVar;
-        mpcVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, sye.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, sye.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+        this.d = 68;
+        this.e = true;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Paint b;
-        Paint b2;
-        Paint b3;
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        mpc mpcVar = this.e;
-        mpcVar.d(x, y);
-        Paint paint = mpcVar.l;
-        if (this.d) {
-            b = paint;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!isEnabled()) {
+            return false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        if (this.e) {
+            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
+            for (int i6 = 0; i6 < getChildCount(); i6++) {
+                View childAt = getChildAt(i6);
+                if (childAt.getVisibility() != 8) {
+                    int i7 = this.c;
+                    childAt.layout(childCount + i7, 0, childAt.getMeasuredWidth() + i7 + childCount, childAt.getMeasuredHeight());
+                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
+                }
+            }
+            return;
+        }
+        if (this.a > 0) {
+            i5 = (getMeasuredWidth() - this.b) / (this.a - 1);
         } else {
-            b = mpcVar.b();
+            i5 = 0;
         }
-        int alpha = b.getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        if (this.d) {
-            b2 = paint;
-        } else {
-            b2 = mpcVar.b();
+        int i8 = 0;
+        for (int i9 = 0; i9 < getChildCount(); i9++) {
+            View childAt2 = getChildAt(i9);
+            if (childAt2.getVisibility() != 8) {
+                int i10 = i8 * i5;
+                childAt2.layout(i10, 0, childAt2.getMeasuredWidth() + i10, childAt2.getMeasuredHeight());
+                i8++;
+            }
         }
-        b2.setAlpha(255);
-        float M = pl.M(16.0f);
-        float M2 = pl.M(16.0f);
-        if (this.d) {
-            b3 = paint;
-        } else {
-            b3 = mpcVar.b();
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = 0;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            if (getChildAt(i3).getVisibility() != 8) {
+                this.a++;
+            }
         }
-        canvas.drawRoundRect(rectF, M, M2, b3);
-        if (!this.d) {
-            paint = mpcVar.b();
+        this.b = pl.M(this.d);
+        this.c = ((size / getChildCount()) - this.b) / 2;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            if (getChildAt(i5).getVisibility() != 8) {
+                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, 1073741824), i2);
+                if (getChildAt(i5).getMeasuredHeight() > i4) {
+                    i4 = getChildAt(i5).getMeasuredHeight();
+                }
+            }
         }
-        paint.setAlpha(alpha);
-        if (mpcVar.e) {
-            int alpha2 = ((Paint) mpcVar.d.a).getAlpha();
-            ((Paint) mpcVar.d.a).setAlpha(255);
-            canvas.drawRoundRect(rectF, pl.M(16.0f), pl.M(16.0f), (Paint) mpcVar.d.a);
-            ((Paint) mpcVar.d.a).setAlpha(alpha2);
-        }
-        canvas.restore();
-        super.dispatchDraw(canvas);
+        setMeasuredDimension(size, Math.max(i4, pl.M(80.0f)));
+    }
+
+    public void setChildSize(int i) {
+        this.d = i;
+    }
+
+    public void setUseStartPadding(boolean z) {
+        this.e = z;
     }
 }

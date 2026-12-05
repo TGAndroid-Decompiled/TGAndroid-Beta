@@ -1,19 +1,17 @@
 package defpackage;
+public final class xse implements gx7 {
+    public static final xse a = new Object();
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class xse extends c4 {
-    public static final Parcelable.Creator<xse> CREATOR = new yse((byte) 6);
-    public final byte[] a;
-
-    public xse(byte[] bArr) {
-        this.a = bArr;
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.c(parcel, 2, this.a);
-        v4f.s(parcel, r);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

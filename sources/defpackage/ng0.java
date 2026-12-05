@@ -18,11 +18,11 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import java.util.ArrayList;
-public abstract class ng0 extends View implements vl1 {
+public abstract class ng0 extends View implements ul1 {
     public static final boolean B1;
     public static final boolean C1;
-    public static final ya4 D1;
-    public x8c A0;
+    public static final xa4 D1;
+    public lac A0;
     public final int B0;
     public final int C0;
     public float D0;
@@ -64,7 +64,7 @@ public abstract class ng0 extends View implements vl1 {
     public float V0;
     public final Rect W;
     public float W0;
-    public final stb X0;
+    public final hvb X0;
     public int Y0;
     public int Z0;
     public mg0 a;
@@ -88,14 +88,14 @@ public abstract class ng0 extends View implements vl1 {
     public boolean g0;
     public int g1;
     public float h;
-    public final wl1 h0;
+    public final vl1 h0;
     public long h1;
-    public ql1 i0;
+    public pl1 i0;
     public boolean i1;
-    public ol1 j0;
+    public nl1 j0;
     public boolean j1;
     public float k0;
-    public sl1 k1;
+    public rl1 k1;
     public float l0;
     public float m0;
     public int n;
@@ -108,7 +108,7 @@ public abstract class ng0 extends View implements vl1 {
     public int s;
     public boolean s0;
     public int t0;
-    public o66 u0;
+    public x66 u0;
     public boolean v0;
     public float w;
     public float w0;
@@ -143,10 +143,10 @@ public abstract class ng0 extends View implements vl1 {
         }
         B1 = z;
         C1 = true;
-        D1 = new ya4((byte) 1);
+        D1 = new xa4((byte) 1);
     }
 
-    public ng0(Context context, stb stbVar) {
+    public ng0(Context context, hvb hvbVar) {
         super(context);
         this.b = new ArrayList(10);
         this.c = new ArrayList(25);
@@ -181,7 +181,7 @@ public abstract class ng0 extends View implements vl1 {
         obj.k = 0.7f;
         obj.l = 1.0f;
         obj.m = 0.1f;
-        obj.n = new ul1[]{null, null};
+        obj.n = new tl1[]{null, null};
         obj.a = this;
         this.h0 = obj;
         this.s0 = false;
@@ -253,7 +253,7 @@ public abstract class ng0 extends View implements vl1 {
         arrayList.add(rect);
         this.c1 = 0L;
         this.j1 = false;
-        this.X0 = stbVar;
+        this.X0 = hvbVar;
         t();
         this.B0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
@@ -326,8 +326,8 @@ public abstract class ng0 extends View implements vl1 {
             return;
         }
         float f = this.G0;
-        wl1 wl1Var = this.h0;
-        this.H0 = f / (wl1Var.l - wl1Var.k);
+        vl1 vl1Var = this.h0;
+        this.H0 = f / (vl1Var.l - vl1Var.k);
         H();
         if (this.Q0) {
             j = s(this.G, this.H);
@@ -337,7 +337,7 @@ public abstract class ng0 extends View implements vl1 {
         E(r(this.G, this.H), j, z, z2, z3);
         if (this.v0 && !z2) {
             c(false);
-            x((this.H0 * wl1Var.k) - l1);
+            x((this.H0 * vl1Var.k) - l1);
         }
         invalidate();
     }
@@ -355,17 +355,17 @@ public abstract class ng0 extends View implements vl1 {
 
     public void C(int i, int i2) {
         int i3 = this.t0;
-        ql1 ql1Var = this.i0;
-        if (ql1Var != null) {
+        pl1 pl1Var = this.i0;
+        if (pl1Var != null) {
             float f = this.H0;
             float f2 = (this.h0.k * f) - l1;
             float f3 = (i + f2) / f;
             if (f3 < 0.0f) {
                 this.t0 = 0;
             } else if (f3 > 1.0f) {
-                this.t0 = ql1Var.a.length - 1;
+                this.t0 = pl1Var.a.length - 1;
             } else {
-                int b = ql1Var.b(f3, this.G, this.H);
+                int b = pl1Var.b(f3, this.G, this.H);
                 this.t0 = b;
                 int i4 = b + 1;
                 float[] fArr = this.i0.b;
@@ -393,9 +393,9 @@ public abstract class ng0 extends View implements vl1 {
                 lg0 lg0Var = this.R0;
                 if (lg0Var != null) {
                     getSelectedDate();
-                    z6b z6bVar = (z6b) ((xoa) lg0Var).b;
-                    z6bVar.f();
-                    z6bVar.b.u0.d(false, false);
+                    m8b m8bVar = (m8b) ((eqa) lg0Var).b;
+                    m8bVar.f();
+                    m8bVar.b.u0.d(false, false);
                 }
                 B();
                 invalidate();
@@ -403,36 +403,36 @@ public abstract class ng0 extends View implements vl1 {
         }
     }
 
-    public boolean D(ql1 ql1Var) {
+    public boolean D(pl1 pl1Var) {
         boolean z;
-        ql1 ql1Var2 = this.i0;
+        pl1 pl1Var2 = this.i0;
         long j = 0;
-        wl1 wl1Var = this.h0;
+        vl1 vl1Var = this.h0;
         ArrayList arrayList = this.d;
-        if (ql1Var2 != ql1Var) {
+        if (pl1Var2 != pl1Var) {
             invalidate();
             arrayList.clear();
-            if (ql1Var != null && ql1Var.d != null) {
-                for (int i = 0; i < ql1Var.d.size(); i++) {
-                    arrayList.add(h((pl1) ql1Var.d.get(i)));
+            if (pl1Var != null && pl1Var.d != null) {
+                for (int i = 0; i < pl1Var.d.size(); i++) {
+                    arrayList.add(h((ol1) pl1Var.d.get(i)));
                 }
             }
             d();
-            this.i0 = ql1Var;
-            if (ql1Var != null) {
-                if (ql1Var.a[0] == 0) {
-                    wl1Var.k = 0.0f;
-                    wl1Var.l = 1.0f;
+            this.i0 = pl1Var;
+            if (pl1Var != null) {
+                if (pl1Var.a[0] == 0) {
+                    vl1Var.k = 0.0f;
+                    vl1Var.l = 1.0f;
                 } else {
                     float minDistance = getMinDistance();
-                    wl1Var.m = minDistance;
-                    float f = wl1Var.l;
-                    if (f - wl1Var.k < minDistance) {
+                    vl1Var.m = minDistance;
+                    float f = vl1Var.l;
+                    if (f - vl1Var.k < minDistance) {
                         float f2 = f - minDistance;
-                        wl1Var.k = f2;
+                        vl1Var.k = f2;
                         if (f2 < 0.0f) {
-                            wl1Var.k = 0.0f;
-                            wl1Var.l = 1.0f;
+                            vl1Var.k = 0.0f;
+                            vl1Var.l = 1.0f;
                         }
                     }
                 }
@@ -442,7 +442,7 @@ public abstract class ng0 extends View implements vl1 {
             z = false;
         }
         w();
-        if (ql1Var != null) {
+        if (pl1Var != null) {
             H();
             if (this.Q0) {
                 j = s(this.G, this.H);
@@ -451,7 +451,7 @@ public abstract class ng0 extends View implements vl1 {
             this.k0 = 0.0f;
             this.l0 = 2.1474836E9f;
             u();
-            int i2 = ql1Var.j;
+            int i2 = pl1Var.j;
             if (i2 != 1 && i2 != 2) {
                 this.u0.setSize(arrayList.size());
             } else {
@@ -461,8 +461,8 @@ public abstract class ng0 extends View implements vl1 {
             I();
             return z;
         }
-        wl1Var.k = 0.7f;
-        wl1Var.l = 1.0f;
+        vl1Var.k = 0.7f;
+        vl1Var.l = 1.0f;
         this.l0 = 0.0f;
         this.k0 = 0.0f;
         this.b.clear();
@@ -488,7 +488,7 @@ public abstract class ng0 extends View implements vl1 {
             j3 = j;
         }
         if ((Math.abs(((float) (((long) Math.ceil(((float) j3) / 5.0f)) * 5)) - this.y) >= this.F && j != 0) || ((float) j) != this.E) {
-            tl1 f2 = f(j, this.i0.i, j2);
+            sl1 f2 = f(j, this.i0.i, j2);
             long[] jArr = f2.a;
             long j4 = jArr[jArr.length - 1];
             long j5 = jArr[0];
@@ -570,9 +570,9 @@ public abstract class ng0 extends View implements vl1 {
             }
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                tl1 tl1Var = (tl1) arrayList.get(i);
-                if (tl1Var != f2) {
-                    tl1Var.g = tl1Var.f;
+                sl1 sl1Var = (sl1) arrayList.get(i);
+                if (sl1Var != f2) {
+                    sl1Var.g = sl1Var.f;
                 }
             }
             ValueAnimator e = e(0.0f, 255.0f, new tk(this, f2, (byte) 2));
@@ -595,7 +595,7 @@ public abstract class ng0 extends View implements vl1 {
                     this.w = f3;
                 } else {
                     float f5 = this.U0;
-                    this.w = (k63.g.getInterpolation(f4) * (f3 - f5)) + f5;
+                    this.w = (j63.g.getInterpolation(f4) * (f3 - f5)) + f5;
                 }
                 invalidate();
             }
@@ -610,7 +610,7 @@ public abstract class ng0 extends View implements vl1 {
                         this.x = f7;
                     } else {
                         float f9 = this.V0;
-                        this.x = (k63.g.getInterpolation(f8) * (f7 - f9)) + f9;
+                        this.x = (j63.g.getInterpolation(f8) * (f7 - f9)) + f9;
                     }
                     invalidate();
                 }
@@ -622,33 +622,33 @@ public abstract class ng0 extends View implements vl1 {
         int i;
         int i2;
         if (this.y0) {
-            i = wtb.Qj;
+            i = lvb.Qj;
         } else {
-            i = wtb.Pj;
+            i = lvb.Pj;
         }
-        stb stbVar = this.X0;
-        int v0 = wtb.v0(i, stbVar);
+        hvb hvbVar = this.X0;
+        int v0 = lvb.v0(i, hvbVar);
         TextPaint textPaint = this.O;
         textPaint.setColor(v0);
         if (this.y0) {
-            i2 = wtb.Qj;
+            i2 = lvb.Qj;
         } else {
-            i2 = wtb.Pj;
+            i2 = lvb.Pj;
         }
-        this.P.setColor(wtb.v0(i2, stbVar));
-        int v02 = wtb.v0(wtb.Pj, stbVar);
+        this.P.setColor(lvb.v0(i2, hvbVar));
+        int v02 = lvb.v0(lvb.Pj, hvbVar);
         TextPaint textPaint2 = this.Q;
         textPaint2.setColor(v02);
-        int v03 = wtb.v0(wtb.Rj, stbVar);
+        int v03 = lvb.v0(lvb.Rj, hvbVar);
         Paint paint = this.M;
         paint.setColor(v03);
-        int v04 = wtb.v0(wtb.Sj, stbVar);
+        int v04 = lvb.v0(lvb.Sj, hvbVar);
         Paint paint2 = this.N;
         paint2.setColor(v04);
-        this.R.setColor(wtb.v0(wtb.Uj, stbVar));
-        this.S.setColor(wtb.v0(wtb.Tj, stbVar));
-        this.T.setColor(wtb.v0(wtb.d6, stbVar));
-        this.U.setColor(wtb.v0(wtb.Vj, stbVar));
+        this.R.setColor(lvb.v0(lvb.Uj, hvbVar));
+        this.S.setColor(lvb.v0(lvb.Tj, hvbVar));
+        this.T.setColor(lvb.v0(lvb.d6, hvbVar));
+        this.U.setColor(lvb.v0(lvb.Vj, hvbVar));
         this.u0.b();
         this.n = paint.getAlpha();
         this.r = paint2.getAlpha();
@@ -660,53 +660,53 @@ public abstract class ng0 extends View implements vl1 {
         while (i3 < size) {
             Object obj = arrayList.get(i3);
             i3++;
-            ((n86) obj).a();
+            ((x86) obj).a();
         }
         if (this.v0) {
             int i4 = this.t0;
-            ql1 ql1Var = this.i0;
-            long[] jArr = ql1Var.a;
+            pl1 pl1Var = this.i0;
+            long[] jArr = pl1Var.a;
             if (i4 < jArr.length) {
-                this.u0.c(i4, jArr[i4], arrayList, false, ql1Var.j, ql1Var.h);
+                this.u0.c(i4, jArr[i4], arrayList, false, pl1Var.j, pl1Var.h);
             }
         }
         this.I = true;
     }
 
     public final void H() {
-        ql1 ql1Var = this.i0;
-        if (ql1Var == null) {
+        pl1 pl1Var = this.i0;
+        if (pl1Var == null) {
             return;
         }
-        wl1 wl1Var = this.h0;
-        int c = ql1Var.c(Math.max(wl1Var.k, 0.0f));
+        vl1 vl1Var = this.h0;
+        int c = pl1Var.c(Math.max(vl1Var.k, 0.0f));
         this.G = c;
-        int a = this.i0.a(Math.min(wl1Var.l, 1.0f), c);
+        int a = this.i0.a(Math.min(vl1Var.l, 1.0f), c);
         this.H = a;
         int i = this.G;
         if (a < i) {
             this.H = i;
             a = i;
         }
-        sl1 sl1Var = this.k1;
-        if (sl1Var != null) {
+        rl1 rl1Var = this.k1;
+        if (rl1Var != null) {
             long[] jArr = this.i0.a;
-            sl1Var.b(jArr[i], jArr[a]);
+            rl1Var.b(jArr[i], jArr[a]);
         }
         I();
     }
 
     public final void I() {
-        ql1 ql1Var = this.i0;
-        if (ql1Var != null) {
+        pl1 pl1Var = this.i0;
+        if (pl1Var != null) {
             float f = this.G0;
             if (f != 0.0f) {
-                int i = (int) ((f / (this.H0 * ql1Var.g)) / 6.0f);
-                ol1 ol1Var = this.j0;
-                if (ol1Var == null || i >= ol1Var.b || i <= ol1Var.c) {
+                int i = (int) ((f / (this.H0 * pl1Var.g)) / 6.0f);
+                nl1 nl1Var = this.j0;
+                if (nl1Var == null || i >= nl1Var.b || i <= nl1Var.c) {
                     int highestOneBit = Integer.highestOneBit(i) << 1;
-                    ol1 ol1Var2 = this.j0;
-                    if (ol1Var2 == null || ol1Var2.a != highestOneBit) {
+                    nl1 nl1Var2 = this.j0;
+                    if (nl1Var2 == null || nl1Var2.a != highestOneBit) {
                         ValueAnimator valueAnimator = this.d0;
                         if (valueAnimator != null) {
                             valueAnimator.removeAllListeners();
@@ -714,29 +714,29 @@ public abstract class ng0 extends View implements vl1 {
                         }
                         double d = highestOneBit;
                         double d2 = 0.2d * d;
-                        ol1 ol1Var3 = new ol1(highestOneBit, (int) (d + d2), (int) (d - d2));
-                        ol1Var3.d = 255;
-                        ol1 ol1Var4 = this.j0;
+                        nl1 nl1Var3 = new nl1(highestOneBit, (int) (d + d2), (int) (d - d2));
+                        nl1Var3.d = 255;
+                        nl1 nl1Var4 = this.j0;
                         ArrayList arrayList = this.c;
-                        if (ol1Var4 == null) {
-                            this.j0 = ol1Var3;
-                            ol1Var3.d = 255;
-                            arrayList.add(ol1Var3);
+                        if (nl1Var4 == null) {
+                            this.j0 = nl1Var3;
+                            nl1Var3.d = 255;
+                            arrayList.add(nl1Var3);
                             return;
                         }
-                        this.j0 = ol1Var3;
+                        this.j0 = nl1Var3;
                         this.n0 = arrayList.size();
                         for (int i2 = 0; i2 < this.n0; i2++) {
-                            ol1 ol1Var5 = (ol1) arrayList.get(i2);
-                            ol1Var5.e = ol1Var5.d;
+                            nl1 nl1Var5 = (nl1) arrayList.get(i2);
+                            nl1Var5.e = nl1Var5.d;
                         }
-                        arrayList.add(ol1Var3);
+                        arrayList.add(nl1Var3);
                         if (arrayList.size() > 2) {
                             arrayList.remove(0);
                         }
-                        ValueAnimator duration = e(0.0f, 1.0f, new tk(this, ol1Var3, (byte) 3)).setDuration(200L);
+                        ValueAnimator duration = e(0.0f, 1.0f, new tk(this, nl1Var3, (byte) 3)).setDuration(200L);
                         this.d0 = duration;
-                        duration.addListener(new v5(this, ol1Var3, (byte) 4));
+                        duration.addListener(new v5(this, nl1Var3, (byte) 4));
                         this.d0.start();
                     }
                 }
@@ -744,14 +744,14 @@ public abstract class ng0 extends View implements vl1 {
         }
     }
 
-    public void J(ql1 ql1Var, long j) {
-        int length = ql1Var.a.length;
+    public void J(pl1 pl1Var, long j) {
+        int length = pl1Var.a.length;
         long j2 = j - (j % 86400000);
         long j3 = 86399999 + j2;
         int i = 0;
         int i2 = 0;
         for (int i3 = 0; i3 < length; i3++) {
-            long j4 = ql1Var.a[i3];
+            long j4 = pl1Var.a[i3];
             if (j2 > j4) {
                 i = i3;
             }
@@ -759,11 +759,11 @@ public abstract class ng0 extends View implements vl1 {
                 i2 = i3;
             }
         }
-        float[] fArr = ql1Var.b;
+        float[] fArr = pl1Var.b;
         float f = fArr[i];
-        wl1 wl1Var = this.h0;
-        wl1Var.k = f;
-        wl1Var.l = fArr[i2];
+        vl1 vl1Var = this.h0;
+        vl1Var.k = f;
+        vl1Var.l = fArr[i2];
     }
 
     public void K() {
@@ -776,17 +776,17 @@ public abstract class ng0 extends View implements vl1 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                n86 n86Var = (n86) obj;
-                boolean z = n86Var.n;
-                pl1 pl1Var = n86Var.a;
+                x86 x86Var = (x86) obj;
+                boolean z = x86Var.n;
+                ol1 ol1Var = x86Var.a;
                 if (z) {
-                    long j3 = pl1Var.e;
+                    long j3 = ol1Var.e;
                     if (j3 > j2) {
                         j2 = j3;
                     }
                 }
                 if (z) {
-                    long j4 = pl1Var.f;
+                    long j4 = ol1Var.f;
                     if (j4 < j) {
                         j = j4;
                     }
@@ -806,14 +806,13 @@ public abstract class ng0 extends View implements vl1 {
         }
     }
 
-    @Override
     public void a(float f, float f2, boolean z) {
-        ql1 ql1Var = this.i0;
-        if (ql1Var == null) {
+        pl1 pl1Var = this.i0;
+        if (pl1Var == null) {
             return;
         }
         if (z) {
-            int c = ql1Var.c(Math.max(f, 0.0f));
+            int c = pl1Var.c(Math.max(f, 0.0f));
             int a = this.i0.a(Math.min(f2, 1.0f), c);
             E(r(c, a), s(c, a), true, true, false);
             c(false);
@@ -855,12 +854,12 @@ public abstract class ng0 extends View implements vl1 {
         this.w0 = 0.0f;
     }
 
-    public tl1 f(long j, int i, long j2) {
-        return new tl1(j, j2, this.Q0, this.i0.h, i, this.O, this.P);
+    public sl1 f(long j, int i, long j2) {
+        return new sl1(j, j2, this.Q0, this.i0.h, i, this.O, this.P);
     }
 
-    public o66 g() {
-        return new o66(getContext(), this.X0);
+    public x66 g() {
+        return new x66(getContext(), this.X0);
     }
 
     public long getEndDate() {
@@ -868,11 +867,11 @@ public abstract class ng0 extends View implements vl1 {
     }
 
     public float getMinDistance() {
-        ql1 ql1Var = this.i0;
-        if (ql1Var == null) {
+        pl1 pl1Var = this.i0;
+        if (pl1Var == null) {
             return 0.1f;
         }
-        int length = ql1Var.a.length;
+        int length = pl1Var.a.length;
         if (length < 5) {
             return 1.0f;
         }
@@ -895,8 +894,8 @@ public abstract class ng0 extends View implements vl1 {
         return this.i0.a[this.G];
     }
 
-    public n86 h(pl1 pl1Var) {
-        return new kf0(pl1Var, this.X0);
+    public x86 h(ol1 ol1Var) {
+        return new kf0(ol1Var, this.X0);
     }
 
     public void i(Canvas canvas) {
@@ -951,8 +950,8 @@ public abstract class ng0 extends View implements vl1 {
             while (true) {
                 int i4 = this.o0;
                 if (i4 < this.n0) {
-                    int i5 = ((ol1) arrayList.get(i4)).d;
-                    int i6 = ((ol1) arrayList.get(this.o0)).a;
+                    int i5 = ((nl1) arrayList.get(i4)).d;
+                    int i6 = ((nl1) arrayList.get(this.o0)).a;
                     if (i6 == 0) {
                         i6 = i3;
                     }
@@ -996,22 +995,22 @@ public abstract class ng0 extends View implements vl1 {
                                         c = c2;
                                         TextPaint textPaint = this.Q;
                                         if (i13 < 0) {
-                                            textPaint.setAlpha((int) (i2 * en4.w(f9, f7, f9, f2) * this.h * f));
+                                            textPaint.setAlpha((int) (i2 * tg4.y(f9, f7, f9, f2) * this.h * f));
                                             i = i12;
                                         } else {
                                             int i14 = (f7 > f8 ? 1 : (f7 == f8 ? 0 : -1));
                                             i = i12;
                                             float f10 = this.h;
                                             if (i14 > 0) {
-                                                textPaint.setAlpha((int) zzb.B(i2, en4.w(f7, f8, f4, f2), f10, f));
+                                                textPaint.setAlpha((int) wub.C(i2, tg4.y(f7, f8, f4, f2), f10, f));
                                             } else {
                                                 textPaint.setAlpha((int) (i2 * f10 * f));
                                             }
                                         }
-                                        ql1 ql1Var = this.i0;
-                                        String[] strArr = ql1Var.c;
-                                        long[] jArr2 = ql1Var.a;
-                                        canvas.drawText(strArr[(int) ((jArr2[i10] - jArr2[c]) / ql1Var.k)], f6, pl.M(3.0f) + (getMeasuredHeight() - this.s) + p1, textPaint);
+                                        pl1 pl1Var = this.i0;
+                                        String[] strArr = pl1Var.c;
+                                        long[] jArr2 = pl1Var.a;
+                                        canvas.drawText(strArr[(int) ((jArr2[i10] - jArr2[c]) / pl1Var.k)], f6, pl.M(3.0f) + (getMeasuredHeight() - this.s) + p1, textPaint);
                                         i10 += i6;
                                         i5 = i2;
                                         i3 = i;
@@ -1061,9 +1060,9 @@ public abstract class ng0 extends View implements vl1 {
         float f8;
         if (this.i0 != null) {
             float f9 = this.G0;
-            wl1 wl1Var = this.h0;
-            float f10 = wl1Var.l;
-            float f11 = wl1Var.k;
+            vl1 vl1Var = this.h0;
+            float f10 = vl1Var.l;
+            float f11 = vl1Var.k;
             float f12 = f9 / (f10 - f11);
             float f13 = l1;
             float f14 = (f11 * f12) - f13;
@@ -1074,14 +1073,14 @@ public abstract class ng0 extends View implements vl1 {
             int i2 = 2;
             int i3 = 1;
             if (b == 2) {
-                x8c x8cVar = this.A0;
-                float f17 = x8cVar.f;
+                lac lacVar = this.A0;
+                float f17 = lacVar.f;
                 if (f17 > 0.5f) {
                     f = 0.0f;
                 } else {
                     f = 1.0f - (f17 * 2.0f);
                 }
-                canvas.scale((f17 * 2.0f) + 1.0f, 1.0f, x8cVar.d, x8cVar.e);
+                canvas.scale((f17 * 2.0f) + 1.0f, 1.0f, lacVar.d, lacVar.e);
             } else if (b == 1) {
                 float f18 = this.A0.f;
                 if (f18 < 0.3f) {
@@ -1090,9 +1089,9 @@ public abstract class ng0 extends View implements vl1 {
                     f = f18;
                 }
                 canvas.save();
-                x8c x8cVar2 = this.A0;
-                float f19 = x8cVar2.f;
-                canvas.scale(f19, f19, x8cVar2.d, x8cVar2.e);
+                lac lacVar2 = this.A0;
+                float f19 = lacVar2.f;
+                canvas.scale(f19, f19, lacVar2.d, lacVar2.e);
             } else if (b == 3) {
                 f = this.A0.f;
             } else {
@@ -1103,20 +1102,20 @@ public abstract class ng0 extends View implements vl1 {
             while (true) {
                 ArrayList arrayList = this.d;
                 if (i5 < arrayList.size()) {
-                    n86 n86Var = (n86) arrayList.get(i5);
-                    boolean z2 = n86Var.n;
-                    float[] fArr = n86Var.k;
+                    x86 x86Var = (x86) arrayList.get(i5);
+                    boolean z2 = x86Var.n;
+                    float[] fArr = x86Var.k;
                     float f20 = f15;
-                    Paint paint2 = n86Var.c;
-                    if (!z2 && n86Var.o == f16) {
+                    Paint paint2 = x86Var.c;
+                    if (!z2 && x86Var.o == f16) {
                         f3 = f12;
                         f4 = f14;
                         f5 = f13;
                         i = i4;
                     } else {
-                        long[] jArr = n86Var.a.a;
-                        n86Var.f.reset();
-                        float[] fArr2 = ((ur3) this.i0).b;
+                        long[] jArr = x86Var.a.a;
+                        x86Var.f.reset();
+                        float[] fArr2 = ((vr3) this.i0).b;
                         if (fArr2.length < i2) {
                             f2 = 1.0f;
                         } else {
@@ -1124,7 +1123,7 @@ public abstract class ng0 extends View implements vl1 {
                         }
                         int i6 = ((int) (f13 / f2)) + i3;
                         int max = Math.max(i4, this.G - i6);
-                        int min = Math.min(((ur3) this.i0).b.length - i3, this.H + i6);
+                        int min = Math.min(((vr3) this.i0).b.length - i3, this.H + i6);
                         int i7 = i4;
                         boolean z3 = true;
                         while (true) {
@@ -1140,35 +1139,35 @@ public abstract class ng0 extends View implements vl1 {
                                 f8 = f13;
                             } else {
                                 f6 = f12;
-                                ur3 ur3Var = (ur3) this.i0;
+                                vr3 vr3Var = (vr3) this.i0;
                                 f7 = f14;
-                                float f21 = (ur3Var.b[max] * f6) - f7;
-                                float f22 = ((float) j) * ur3Var.l[i5];
+                                float f21 = (vr3Var.b[max] * f6) - f7;
+                                float f22 = ((float) j) * vr3Var.l[i5];
                                 float f23 = this.x;
                                 float strokeWidth = paint3.getStrokeWidth() / f20;
                                 f8 = f13;
-                                float z4 = x07.z((getMeasuredHeight() - this.s) - o1, strokeWidth, (f22 - f23) / (this.w - f23), (getMeasuredHeight() - this.s) - strokeWidth);
+                                float B = wx6.B((getMeasuredHeight() - this.s) - o1, strokeWidth, (f22 - f23) / (this.w - f23), (getMeasuredHeight() - this.s) - strokeWidth);
                                 if (z) {
                                     int i8 = i7 + 1;
                                     if (i7 == 0) {
                                         fArr[i7] = f21;
                                         i7 += 2;
-                                        fArr[i8] = z4;
+                                        fArr[i8] = B;
                                     } else {
                                         fArr[i7] = f21;
-                                        fArr[i8] = z4;
+                                        fArr[i8] = B;
                                         int i9 = i7 + 3;
                                         fArr[i7 + 2] = f21;
                                         i7 += 4;
-                                        fArr[i9] = z4;
+                                        fArr[i9] = B;
                                     }
                                 } else {
-                                    Path path = n86Var.f;
+                                    Path path = x86Var.f;
                                     if (z3) {
-                                        path.moveTo(f21, z4);
+                                        path.moveTo(f21, B);
                                         z3 = false;
                                     } else {
-                                        path.lineTo(f21, z4);
+                                        path.lineTo(f21, B);
                                     }
                                 }
                             }
@@ -1189,9 +1188,9 @@ public abstract class ng0 extends View implements vl1 {
                             paint = paint4;
                             paint.setStrokeCap(Paint.Cap.ROUND);
                         }
-                        paint.setAlpha((int) (n86Var.o * 255.0f * f));
+                        paint.setAlpha((int) (x86Var.o * 255.0f * f));
                         if (!z) {
-                            canvas.drawPath(n86Var.f, paint);
+                            canvas.drawPath(x86Var.f, paint);
                             i = 0;
                         } else {
                             i = 0;
@@ -1215,8 +1214,8 @@ public abstract class ng0 extends View implements vl1 {
         }
     }
 
-    public void l(android.graphics.Canvas r12, defpackage.tl1 r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ng0.l(android.graphics.Canvas, tl1):void");
+    public void l(android.graphics.Canvas r12, defpackage.sl1 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ng0.l(android.graphics.Canvas, sl1):void");
     }
 
     public final void m(android.graphics.Canvas r38) {
@@ -1269,9 +1268,9 @@ public abstract class ng0 extends View implements vl1 {
                             i3 = i5;
                             arrayList2 = arrayList3;
                         } else {
-                            ql1 ql1Var = this.i0;
+                            pl1 pl1Var = this.i0;
                             i3 = i5;
-                            float f5 = this.D0 * ql1Var.b[i7];
+                            float f5 = this.D0 * pl1Var.b[i7];
                             if (C1) {
                                 f3 = this.k0;
                                 f2 = f5;
@@ -1279,11 +1278,11 @@ public abstract class ng0 extends View implements vl1 {
                             } else {
                                 f2 = f5;
                                 arrayList2 = arrayList3;
-                                f3 = (float) ql1Var.e;
+                                f3 = (float) pl1Var.e;
                             }
-                            float w = ep9.w((float) j, f3, f4, 1.0f) * (i3 - measuredHeight2);
+                            float x = io9.x((float) j, f3, f4, 1.0f) * (i3 - measuredHeight2);
                             fArr[i8] = f2;
-                            fArr[i8 + 1] = w;
+                            fArr[i8 + 1] = x;
                             int i10 = i8 + 3;
                             fArr[i8 + 2] = f2;
                             i8 += 4;
@@ -1308,17 +1307,17 @@ public abstract class ng0 extends View implements vl1 {
     }
 
     public void o(Canvas canvas) {
-        ql1 ql1Var;
+        pl1 pl1Var;
         int i = this.t0;
-        if (i >= 0 && this.v0 && (ql1Var = this.i0) != null) {
+        if (i >= 0 && this.v0 && (pl1Var = this.i0) != null) {
             int i2 = (int) (this.r * this.w0);
             float f = this.G0;
-            wl1 wl1Var = this.h0;
-            float f2 = wl1Var.l;
-            float f3 = wl1Var.k;
+            vl1 vl1Var = this.h0;
+            float f2 = vl1Var.l;
+            float f3 = vl1Var.k;
             float f4 = f / (f2 - f3);
             float f5 = (f3 * f4) - l1;
-            float[] fArr = ql1Var.b;
+            float[] fArr = pl1Var.b;
             if (i < fArr.length) {
                 float f6 = (fArr[i] * f4) - f5;
                 Paint paint = this.N;
@@ -1332,16 +1331,16 @@ public abstract class ng0 extends View implements vl1 {
                         this.o0 = i3;
                         int i4 = this.o0;
                         if (i4 < this.n0) {
-                            n86 n86Var = (n86) arrayList.get(i4);
-                            boolean z = n86Var.n;
-                            Paint paint2 = n86Var.d;
-                            if (z || n86Var.o != 0.0f) {
-                                float f7 = (float) n86Var.a.a[this.t0];
+                            x86 x86Var = (x86) arrayList.get(i4);
+                            boolean z = x86Var.n;
+                            Paint paint2 = x86Var.d;
+                            if (z || x86Var.o != 0.0f) {
+                                float f7 = (float) x86Var.a.a[this.t0];
                                 float f8 = this.x;
                                 float measuredHeight = (getMeasuredHeight() - this.s) - (((f7 - f8) / (this.w - f8)) * ((getMeasuredHeight() - this.s) - o1));
-                                paint2.setAlpha((int) (n86Var.o * 255.0f * this.w0));
+                                paint2.setAlpha((int) (x86Var.o * 255.0f * this.w0));
                                 Paint paint3 = this.T;
-                                paint3.setAlpha((int) (n86Var.o * 255.0f * this.w0));
+                                paint3.setAlpha((int) (x86Var.o * 255.0f * this.w0));
                                 canvas.drawPoint(f6, measuredHeight, paint2);
                                 canvas.drawPoint(f6, measuredHeight, paint3);
                             }
@@ -1375,7 +1374,7 @@ public abstract class ng0 extends View implements vl1 {
             if (i2 >= this.n0) {
                 break;
             }
-            l(canvas, (tl1) arrayList.get(i2));
+            l(canvas, (sl1) arrayList.get(i2));
             this.o0++;
         }
         k(canvas);
@@ -1383,7 +1382,7 @@ public abstract class ng0 extends View implements vl1 {
             this.o0 = i;
             int i3 = this.o0;
             if (i3 < this.n0) {
-                p(canvas, (tl1) arrayList.get(i3));
+                p(canvas, (sl1) arrayList.get(i3));
                 i = this.o0 + 1;
             } else {
                 canvas.restoreToCount(save);
@@ -1437,9 +1436,9 @@ public abstract class ng0 extends View implements vl1 {
         boolean z = false;
         if (this.i0 != null) {
             boolean z2 = this.K;
-            wl1 wl1Var = this.h0;
+            vl1 vl1Var = this.h0;
             if (!z2) {
-                wl1Var.c(motionEvent.getActionIndex(), motionEvent);
+                vl1Var.c(motionEvent.getActionIndex(), motionEvent);
                 getParent().requestDisallowInterceptTouchEvent(false);
                 this.s0 = false;
                 return false;
@@ -1454,17 +1453,17 @@ public abstract class ng0 extends View implements vl1 {
                         if (actionMasked != 3) {
                             if (actionMasked != 5) {
                                 if (actionMasked == 6) {
-                                    wl1Var.c(motionEvent.getActionIndex(), motionEvent);
+                                    vl1Var.c(motionEvent.getActionIndex(), motionEvent);
                                     return true;
                                 }
                             } else {
-                                return wl1Var.a(x, y, motionEvent.getActionIndex());
+                                return vl1Var.a(x, y, motionEvent.getActionIndex());
                             }
                         }
                     } else {
                         int i = x - this.d1;
                         int i2 = y - this.e1;
-                        if (wl1Var.n[0] == null && !wl1Var.c) {
+                        if (vl1Var.n[0] == null && !vl1Var.c) {
                             boolean z3 = this.s0;
                             int i3 = this.B0;
                             if (z3) {
@@ -1488,30 +1487,30 @@ public abstract class ng0 extends View implements vl1 {
                             }
                             return true;
                         }
-                        boolean b = wl1Var.b(x, motionEvent.getActionIndex());
+                        boolean b = vl1Var.b(x, motionEvent.getActionIndex());
                         if (motionEvent.getPointerCount() > 1) {
                             motionEvent.getY(1);
-                            wl1Var.b((int) motionEvent.getX(1), 1);
+                            vl1Var.b((int) motionEvent.getX(1), 1);
                         }
                         getParent().requestDisallowInterceptTouchEvent(b);
                         return true;
                     }
                 }
-                if (!wl1Var.c(motionEvent.getActionIndex(), motionEvent)) {
+                if (!vl1Var.c(motionEvent.getActionIndex(), motionEvent)) {
                     if (rectF.contains(this.f1, this.g1) && !this.s0) {
                         c(false);
                     }
-                    ul1[] ul1VarArr = wl1Var.n;
-                    ul1 ul1Var = ul1VarArr[0];
-                    if (ul1Var != null && (valueAnimator2 = ul1Var.e) != null) {
+                    tl1[] tl1VarArr = vl1Var.n;
+                    tl1 tl1Var = tl1VarArr[0];
+                    if (tl1Var != null && (valueAnimator2 = tl1Var.e) != null) {
                         valueAnimator2.cancel();
                     }
-                    ul1 ul1Var2 = ul1VarArr[1];
-                    if (ul1Var2 != null && (valueAnimator = ul1Var2.e) != null) {
+                    tl1 tl1Var2 = tl1VarArr[1];
+                    if (tl1Var2 != null && (valueAnimator = tl1Var2.e) != null) {
                         valueAnimator.cancel();
                     }
-                    ul1VarArr[0] = null;
-                    ul1VarArr[1] = null;
+                    tl1VarArr[0] = null;
+                    tl1VarArr[1] = null;
                     I();
                     getParent().requestDisallowInterceptTouchEvent(false);
                     this.s0 = false;
@@ -1529,7 +1528,7 @@ public abstract class ng0 extends View implements vl1 {
             }
             this.h1 = System.currentTimeMillis();
             getParent().requestDisallowInterceptTouchEvent(true);
-            if (!wl1Var.a(x, y, motionEvent.getActionIndex())) {
+            if (!vl1Var.a(x, y, motionEvent.getActionIndex())) {
                 this.d1 = x;
                 this.f1 = x;
                 this.e1 = y;
@@ -1547,8 +1546,8 @@ public abstract class ng0 extends View implements vl1 {
         return false;
     }
 
-    public void p(android.graphics.Canvas r14, defpackage.tl1 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ng0.p(android.graphics.Canvas, tl1):void");
+    public void p(android.graphics.Canvas r14, defpackage.sl1 r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ng0.p(android.graphics.Canvas, sl1):void");
     }
 
     public long r(int i, int i2) {
@@ -1556,8 +1555,8 @@ public abstract class ng0 extends View implements vl1 {
         int size = arrayList.size();
         long j = 0;
         for (int i3 = 0; i3 < size; i3++) {
-            if (((n86) arrayList.get(i3)).n) {
-                long u = ((n86) arrayList.get(i3)).a.b.u(i, i2);
+            if (((x86) arrayList.get(i3)).n) {
+                long u = ((x86) arrayList.get(i3)).a.b.u(i, i2);
                 if (u > j) {
                     j = u;
                 }
@@ -1571,8 +1570,8 @@ public abstract class ng0 extends View implements vl1 {
         int size = arrayList.size();
         long j = Long.MAX_VALUE;
         for (int i3 = 0; i3 < size; i3++) {
-            if (((n86) arrayList.get(i3)).n) {
-                long w = ((n86) arrayList.get(i3)).a.b.w(i, i2);
+            if (((x86) arrayList.get(i3)).n) {
+                long w = ((x86) arrayList.get(i3)).a.b.w(i, i2);
                 if (w < j) {
                     j = w;
                 }
@@ -1585,8 +1584,8 @@ public abstract class ng0 extends View implements vl1 {
         this.R0 = lg0Var;
     }
 
-    public void setHeader(sl1 sl1Var) {
-        this.k1 = sl1Var;
+    public void setHeader(rl1 rl1Var) {
+        this.k1 = rl1Var;
     }
 
     public void setLandscape(boolean z) {
@@ -1612,7 +1611,7 @@ public abstract class ng0 extends View implements vl1 {
         paint.setStrokeCap(cap);
         setLayerType(2, null);
         setWillNotDraw(false);
-        o66 g = g();
+        x66 g = g();
         this.u0 = g;
         g.setVisibility(8);
         Paint paint2 = this.V;
@@ -1629,17 +1628,17 @@ public abstract class ng0 extends View implements vl1 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            n86 n86Var = (n86) obj;
-            boolean z = n86Var.n;
-            pl1 pl1Var = n86Var.a;
+            x86 x86Var = (x86) obj;
+            boolean z = x86Var.n;
+            ol1 ol1Var = x86Var.a;
             if (z) {
-                long j = pl1Var.e;
+                long j = ol1Var.e;
                 if (((float) j) > this.k0) {
                     this.k0 = (float) j;
                 }
             }
             if (z) {
-                long j2 = pl1Var.f;
+                long j2 = ol1Var.f;
                 if (((float) j2) < this.l0) {
                     this.l0 = (float) j2;
                 }
@@ -1677,8 +1676,8 @@ public abstract class ng0 extends View implements vl1 {
             this.F0 = f3;
             float f4 = f3 - this.E0;
             this.G0 = f4;
-            wl1 wl1Var = this.h0;
-            this.H0 = f4 / (wl1Var.l - wl1Var.k);
+            vl1 vl1Var = this.h0;
+            this.H0 = f4 / (vl1Var.l - vl1Var.k);
             I();
             this.s = pl.M(100.0f);
             this.I0.set(this.E0 - f2, 0.0f, this.F0 + f2, getMeasuredHeight() - this.s);
@@ -1692,11 +1691,11 @@ public abstract class ng0 extends View implements vl1 {
     public final void x(float f) {
         int i;
         float f2;
-        ql1 ql1Var = this.i0;
-        if (ql1Var != null && (i = this.t0) >= 0) {
-            long[] jArr = ql1Var.a;
+        pl1 pl1Var = this.i0;
+        if (pl1Var != null && (i = this.t0) >= 0) {
+            long[] jArr = pl1Var.a;
             if (i < jArr.length && this.v0) {
-                this.u0.c(i, jArr[i], this.d, false, ql1Var.j, ql1Var.h);
+                this.u0.c(i, jArr[i], this.d, false, pl1Var.j, pl1Var.h);
                 this.u0.setVisibility(0);
                 this.u0.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Integer.MIN_VALUE));
                 float f3 = (this.i0.b[this.t0] * this.H0) - f;
@@ -1730,17 +1729,17 @@ public abstract class ng0 extends View implements vl1 {
             if (i >= this.n0) {
                 break;
             }
-            final n86 n86Var = (n86) arrayList.get(i);
-            if (n86Var.n && (valueAnimator3 = n86Var.i) != null) {
+            final x86 x86Var = (x86) arrayList.get(i);
+            if (x86Var.n && (valueAnimator3 = x86Var.i) != null) {
                 valueAnimator3.cancel();
             }
-            if (!n86Var.n && (valueAnimator2 = n86Var.h) != null) {
+            if (!x86Var.n && (valueAnimator2 = x86Var.h) != null) {
                 valueAnimator2.cancel();
             }
-            if (n86Var.n && n86Var.o != 1.0f) {
-                ValueAnimator valueAnimator4 = n86Var.h;
+            if (x86Var.n && x86Var.o != 1.0f) {
+                ValueAnimator valueAnimator4 = x86Var.h;
                 if (valueAnimator4 == null || !valueAnimator4.isRunning()) {
-                    ValueAnimator e = e(n86Var.o, 1.0f, new ValueAnimator.AnimatorUpdateListener(this) {
+                    ValueAnimator e = e(x86Var.o, 1.0f, new ValueAnimator.AnimatorUpdateListener(this) {
                         public final ng0 b;
 
                         {
@@ -1750,30 +1749,30 @@ public abstract class ng0 extends View implements vl1 {
                         @Override
                         public final void onAnimationUpdate(ValueAnimator valueAnimator5) {
                             byte b = r3;
-                            n86 n86Var2 = n86Var;
+                            x86 x86Var2 = x86Var;
                             ng0 ng0Var = this.b;
                             switch (b) {
                                 case 0:
-                                    n86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                    x86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                     ng0Var.I = true;
                                     ng0Var.invalidate();
                                     return;
                                 default:
-                                    n86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                    x86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                     ng0Var.I = true;
                                     ng0Var.invalidate();
                                     return;
                             }
                         }
                     });
-                    n86Var.h = e;
+                    x86Var.h = e;
                     e.start();
                 } else {
                     this.o0++;
                 }
             }
-            if (!n86Var.n && n86Var.o != 0.0f && ((valueAnimator = n86Var.i) == null || !valueAnimator.isRunning())) {
-                ValueAnimator e2 = e(n86Var.o, 0.0f, new ValueAnimator.AnimatorUpdateListener(this) {
+            if (!x86Var.n && x86Var.o != 0.0f && ((valueAnimator = x86Var.i) == null || !valueAnimator.isRunning())) {
+                ValueAnimator e2 = e(x86Var.o, 0.0f, new ValueAnimator.AnimatorUpdateListener(this) {
                     public final ng0 b;
 
                     {
@@ -1783,37 +1782,37 @@ public abstract class ng0 extends View implements vl1 {
                     @Override
                     public final void onAnimationUpdate(ValueAnimator valueAnimator5) {
                         byte b = r3;
-                        n86 n86Var2 = n86Var;
+                        x86 x86Var2 = x86Var;
                         ng0 ng0Var = this.b;
                         switch (b) {
                             case 0:
-                                n86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                x86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                 ng0Var.I = true;
                                 ng0Var.invalidate();
                                 return;
                             default:
-                                n86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                x86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                 ng0Var.I = true;
                                 ng0Var.invalidate();
                                 return;
                         }
                     }
                 });
-                n86Var.i = e2;
+                x86Var.i = e2;
                 e2.start();
             }
             this.o0++;
         }
         K();
         if (this.v0) {
-            o66 o66Var = this.u0;
+            x66 x66Var = this.u0;
             int i2 = this.t0;
-            ql1 ql1Var = this.i0;
-            o66Var.c(i2, ql1Var.a[i2], arrayList, true, ql1Var.j, ql1Var.h);
+            pl1 pl1Var = this.i0;
+            x66Var.c(i2, pl1Var.a[i2], arrayList, true, pl1Var.j, pl1Var.h);
         }
     }
 
-    public void q(x8c x8cVar) {
+    public void q(lac lacVar) {
     }
 
     public void y() {

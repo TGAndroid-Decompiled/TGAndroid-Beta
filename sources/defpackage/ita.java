@@ -1,97 +1,86 @@
 package defpackage;
 
-import java.util.Map;
-public final class ita implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final hta c;
+import android.net.Uri;
+public final class ita extends nzb {
+    public static final Object r = new Object();
+    public final long e;
+    public final long f;
+    public final long g = -9223372036854775807L;
+    public final long h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public final fff o;
+    public final nx6 p;
+    public final hx6 q;
 
-    public ita(hta htaVar, Comparable comparable, Object obj) {
-        this.c = htaVar;
-        this.a = comparable;
-        this.b = obj;
+    static {
+        ax6 ax6Var = new ax6();
+        ax6Var.a = "SinglePeriodTimeline";
+        ax6Var.b = Uri.EMPTY;
+        ax6Var.a();
+    }
+
+    public ita(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, fff fffVar, nx6 nx6Var, hx6 hx6Var) {
+        this.e = j;
+        this.f = j2;
+        this.h = j3;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = z;
+        this.m = z2;
+        this.n = z3;
+        this.o = fffVar;
+        nx6Var.getClass();
+        this.p = nx6Var;
+        this.q = hx6Var;
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((ita) obj).a);
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        boolean equals2;
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null) {
-                    if (key == null) {
-                        equals = true;
-                    } else {
-                        equals = false;
-                    }
-                } else {
-                    equals = comparable.equals(key);
-                }
-                if (equals) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null) {
-                        if (value == null) {
-                            equals2 = true;
-                        } else {
-                            equals2 = false;
-                        }
-                    } else {
-                        equals2 = obj2.equals(value);
-                    }
-                    if (equals2) {
-                    }
-                }
-            }
-            return false;
+    public final int b(Object obj) {
+        if (r != obj) {
+            return -1;
         }
-        return true;
+        return 0;
     }
 
     @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        Comparable comparable = this.a;
-        if (comparable == null) {
-            hashCode = 0;
+    public final kzb f(int i, kzb kzbVar, boolean z) {
+        Object obj;
+        q4f.j(i, 1);
+        if (z) {
+            obj = r;
         } else {
-            hashCode = comparable.hashCode();
+            obj = null;
         }
-        Object obj = this.b;
-        if (obj != null) {
-            i = obj.hashCode();
-        }
-        return hashCode ^ i;
+        Object obj2 = obj;
+        ea eaVar = ea.c;
+        kzbVar.h(null, obj2, 0, this.h, -this.j, false);
+        return kzbVar;
     }
 
     @Override
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
+    public final int h() {
+        return 1;
     }
 
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override
+    public final Object l(int i) {
+        q4f.j(i, 1);
+        return r;
+    }
+
+    @Override
+    public final defpackage.mzb m(int r25, defpackage.mzb r26, long r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ita.m(int, mzb, long):mzb");
+    }
+
+    @Override
+    public final int o() {
+        return 1;
     }
 }

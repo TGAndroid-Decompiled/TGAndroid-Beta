@@ -1,14 +1,24 @@
 package defpackage;
 public final class a94 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final gqa d;
+    public boolean a;
+    public am8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public a94(int i, int i2, int i3, gqa gqaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = gqaVar;
+    public a94(am8 am8Var) {
+        this.b = am8Var;
+    }
+
+    public final void a(int i) {
+        boolean z;
+        boolean z2 = this.a;
+        if (i > 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.a = z2 | z;
+        this.c += i;
     }
 }

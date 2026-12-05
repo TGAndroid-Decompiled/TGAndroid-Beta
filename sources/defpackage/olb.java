@@ -1,189 +1,161 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.os.Build;
-import android.util.Log;
-import android.view.InflateException;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Method;
-public final class olb {
-    public CharSequence A;
-    public CharSequence B;
-    public final plb E;
-    public final Menu a;
-    public boolean h;
-    public int i;
-    public int j;
-    public CharSequence k;
-    public CharSequence l;
-    public int m;
-    public char n;
-    public int o;
-    public char p;
-    public int q;
-    public int r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public String x;
-    public String y;
-    public j67 z;
-    public ColorStateList C = null;
-    public PorterDuff.Mode D = null;
-    public int b = 0;
-    public int c = 0;
-    public int d = 0;
-    public int e = 0;
-    public boolean f = true;
-    public boolean g = true;
+import android.text.Html;
+import android.text.Spanned;
+import android.text.TextUtils;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class olb implements bmb {
+    public static final Pattern d = Pattern.compile("\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*-->\\s*((?:(\\d+):)?(\\d+):(\\d+)(?:,(\\d{3}))?)\\s*");
+    public static final Pattern e = Pattern.compile("\\{\\\\.*?\\}");
+    public final StringBuilder a = new StringBuilder();
+    public final ArrayList b = new ArrayList();
+    public final l48 c = new l48();
 
-    public olb(plb plbVar, Menu menu) {
-        this.E = plbVar;
-        this.a = menu;
+    public static defpackage.l63 a(android.text.Spanned r21, java.lang.String r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.olb.a(android.text.Spanned, java.lang.String):l63");
     }
 
-    public final Object a(String str, Class[] clsArr, Object[] objArr) {
-        try {
-            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
-            constructor.setAccessible(true);
-            return constructor.newInstance(objArr);
-        } catch (Exception e) {
-            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
-            return null;
-        }
-    }
-
-    public final void b(MenuItem menuItem) {
-        boolean z;
-        plb plbVar = this.E;
-        Context context = plbVar.c;
-        MenuItem enabled = menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u);
-        boolean z2 = false;
-        if (this.r >= 1) {
-            z = true;
+    public static long b(Matcher matcher, int i) {
+        long j;
+        String group = matcher.group(i + 1);
+        if (group != null) {
+            j = Long.parseLong(group) * 3600000;
         } else {
-            z = false;
+            j = 0;
         }
-        enabled.setCheckable(z).setTitleCondensed(this.l).setIcon(this.m);
-        int i = this.v;
-        if (i >= 0) {
-            menuItem.setShowAsAction(i);
+        String group2 = matcher.group(i + 2);
+        group2.getClass();
+        long parseLong = (Long.parseLong(group2) * 60000) + j;
+        String group3 = matcher.group(i + 3);
+        group3.getClass();
+        long parseLong2 = (Long.parseLong(group3) * 1000) + parseLong;
+        String group4 = matcher.group(i + 4);
+        if (group4 != null) {
+            parseLong2 += Long.parseLong(group4);
         }
-        if (this.y != null) {
-            if (!context.isRestricted()) {
-                Object obj = plbVar.d;
-                if (obj == null) {
-                    obj = plb.a(context);
-                    plbVar.d = obj;
-                }
-                String str = this.y;
-                nlb nlbVar = new nlb();
-                nlbVar.b = obj;
-                Class<?> cls = obj.getClass();
+        return parseLong2 * 1000;
+    }
+
+    @Override
+    public final rlb l(int i, int i2, byte[] bArr) {
+        return io9.c(this, bArr, i2);
+    }
+
+    @Override
+    public final void m(byte[] bArr, int i, int i2, amb ambVar, kv2 kv2Var) {
+        ArrayList arrayList;
+        String n;
+        String str;
+        olb olbVar = this;
+        long j = ambVar.a;
+        l48 l48Var = olbVar.c;
+        l48Var.L(i + i2, bArr);
+        l48Var.N(i);
+        Charset J = l48Var.J();
+        if (J == null) {
+            J = StandardCharsets.UTF_8;
+        }
+        long j2 = -9223372036854775807L;
+        if (j != -9223372036854775807L && ambVar.b) {
+            arrayList = new ArrayList();
+        } else {
+            arrayList = null;
+        }
+        while (true) {
+            String n2 = l48Var.n(J);
+            if (n2 == null) {
+                break;
+            } else if (!n2.isEmpty()) {
                 try {
-                    nlbVar.c = cls.getMethod(str, nlb.d);
-                    menuItem.setOnMenuItemClickListener(nlbVar);
-                } catch (Exception e) {
-                    StringBuilder p = op8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
-                    p.append(cls.getName());
-                    InflateException inflateException = new InflateException(p.toString());
-                    inflateException.initCause(e);
-                    throw inflateException;
+                    Integer.parseInt(n2);
+                    n = l48Var.n(J);
+                } catch (NumberFormatException unused) {
+                    qnd.f("SubripParser", "Skipping invalid index: ".concat(n2));
                 }
-            } else {
-                knb.g("The android:onClick attribute cannot be used within a restricted context");
-                return;
-            }
-        }
-        if (this.r >= 2) {
-            if (menuItem instanceof i67) {
-                i67 i67Var = (i67) menuItem;
-                i67Var.x = (i67Var.x & (-5)) | 4;
-            } else if (menuItem instanceof m67) {
-                m67 m67Var = (m67) menuItem;
-                qlb qlbVar = m67Var.c;
-                try {
-                    Method method = m67Var.d;
-                    if (method == null) {
-                        method = qlbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
-                        m67Var.d = method;
+                if (n == null) {
+                    qnd.f("SubripParser", "Unexpected end");
+                    break;
+                }
+                Matcher matcher = d.matcher(n);
+                if (matcher.matches()) {
+                    long b = b(matcher, 1);
+                    long b2 = b(matcher, 6);
+                    StringBuilder sb = olbVar.a;
+                    sb.setLength(0);
+                    long j3 = j2;
+                    ArrayList arrayList2 = olbVar.b;
+                    arrayList2.clear();
+                    for (String n3 = l48Var.n(J); !TextUtils.isEmpty(n3); n3 = l48Var.n(J)) {
+                        if (sb.length() > 0) {
+                            sb.append("<br>");
+                        }
+                        String trim = n3.trim();
+                        StringBuilder sb2 = new StringBuilder(trim);
+                        Matcher matcher2 = e.matcher(trim);
+                        int i3 = 0;
+                        while (matcher2.find()) {
+                            String group = matcher2.group();
+                            arrayList2.add(group);
+                            int start = matcher2.start() - i3;
+                            int length = group.length();
+                            sb2.replace(start, start + length, "");
+                            i3 += length;
+                            j = j;
+                        }
+                        sb.append(sb2.toString());
                     }
-                    method.invoke(qlbVar, Boolean.TRUE);
-                } catch (Exception e2) {
-                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
+                    long j4 = j;
+                    Spanned fromHtml = Html.fromHtml(sb.toString());
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < arrayList2.size()) {
+                            str = (String) arrayList2.get(i4);
+                            if (str.matches("\\{\\\\an[1-9]\\}")) {
+                                break;
+                            }
+                            i4++;
+                        } else {
+                            str = null;
+                            break;
+                        }
+                    }
+                    if (j4 != j3 && b2 < j4) {
+                        if (arrayList != null) {
+                            arrayList.add(new o63(b, b2 - b, rs5.u(a(fromHtml, str))));
+                        }
+                    } else {
+                        kv2Var.accept(new o63(b, b2 - b, rs5.u(a(fromHtml, str))));
+                    }
+                    olbVar = this;
+                    j2 = j3;
+                    j = j4;
+                } else {
+                    qnd.f("SubripParser", "Skipping invalid timing: ".concat(n));
+                    olbVar = this;
                 }
             }
         }
-        String str2 = this.x;
-        if (str2 != null) {
-            menuItem.setActionView((View) a(str2, plb.e, plbVar.a));
-            z2 = true;
-        }
-        int i2 = this.w;
-        if (i2 > 0) {
-            if (!z2) {
-                menuItem.setActionView(i2);
-            } else {
-                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i5 = 0;
+            while (i5 < size) {
+                Object obj = arrayList.get(i5);
+                i5++;
+                kv2Var.accept((o63) obj);
             }
         }
-        j67 j67Var = this.z;
-        if (j67Var != null) {
-            if (menuItem instanceof qlb) {
-                ((qlb) menuItem).a(j67Var);
-            } else {
-                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
-            }
-        }
-        CharSequence charSequence = this.A;
-        boolean z3 = menuItem instanceof qlb;
-        if (z3) {
-            ((qlb) menuItem).setContentDescription(charSequence);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.l(menuItem, charSequence);
-        }
-        CharSequence charSequence2 = this.B;
-        if (z3) {
-            ((qlb) menuItem).setTooltipText(charSequence2);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.p(menuItem, charSequence2);
-        }
-        char c = this.n;
-        int i3 = this.o;
-        if (z3) {
-            ((qlb) menuItem).setAlphabeticShortcut(c, i3);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.k(menuItem, c, i3);
-        }
-        char c2 = this.p;
-        int i4 = this.q;
-        if (z3) {
-            ((qlb) menuItem).setNumericShortcut(c2, i4);
-        } else if (Build.VERSION.SDK_INT >= 26) {
-            h10.o(menuItem, c2, i4);
-        }
-        PorterDuff.Mode mode = this.D;
-        if (mode != null) {
-            if (z3) {
-                ((qlb) menuItem).setIconTintMode(mode);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                h10.n(menuItem, mode);
-            }
-        }
-        ColorStateList colorStateList = this.C;
-        if (colorStateList != null) {
-            if (z3) {
-                ((qlb) menuItem).setIconTintList(colorStateList);
-            } else if (Build.VERSION.SDK_INT >= 26) {
-                h10.m(menuItem, colorStateList);
-            }
-        }
+    }
+
+    @Override
+    public final int p() {
+        return 1;
+    }
+
+    @Override
+    public final void reset() {
     }
 }

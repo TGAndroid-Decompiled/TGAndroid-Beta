@@ -1,34 +1,36 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.view.View;
-public final class mta extends x86 {
-    public final uwc r;
+import java.util.concurrent.atomic.AtomicInteger;
+public final class mta implements rv5 {
+    public final ko7 a = new ko7();
+    public final ghd b = new ghd((byte) 7);
+    public final ct8 c = new ct8(new hnb(2, null), (byte) 10);
 
-    public mta(uwc uwcVar, Context context) {
-        super(context);
-        this.r = uwcVar;
+    public mta(String str) {
     }
 
     @Override
-    public final void g(View view, kd9 kd9Var) {
-        wa waVar = this.r.a;
-        if (waVar != null) {
-            ad9 layoutManager = waVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, ad9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                kd9Var.b(i, i2, m, this.j);
-            }
-        }
+    public final Object a(ma3 ma3Var) {
+        return new Integer(((AtomicInteger) this.b.a).incrementAndGet());
     }
 
     @Override
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
+    public final Object b(wy2 wy2Var) {
+        return new Integer(((AtomicInteger) this.b.a).get());
+    }
+
+    @Override
+    public final java.lang.Object c(defpackage.vu4 r7, defpackage.wy2 r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mta.c(vu4, wy2):java.lang.Object");
+    }
+
+    @Override
+    public final op4 d() {
+        return this.c;
+    }
+
+    @Override
+    public final java.lang.Object e(defpackage.jv4 r6, defpackage.wy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.mta.e(jv4, wy2):java.lang.Object");
     }
 }

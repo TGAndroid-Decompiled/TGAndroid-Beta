@@ -1,51 +1,25 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
-public abstract class vsa extends LinearLayout {
-    public boolean a() {
-        return this instanceof gj6;
-    }
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+public final class vsa {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final Drawable b;
+    public final Drawable c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public boolean b() {
-        return this instanceof gj6;
-    }
-
-    public boolean c(boolean z) {
-        return true;
-    }
-
-    public String getHeaderName() {
-        return "";
-    }
-
-    public void e() {
-    }
-
-    public void f() {
-    }
-
-    public void g() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void updateColors() {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    public vsa(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackground();
+        this.c = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundDrawable();
+        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout.getBackgroundColor();
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingLeft();
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingTop();
+        this.g = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingRight();
+        this.h = actionBarPopupWindow$ActionBarPopupWindowLayout.getPaddingBottom();
     }
 }

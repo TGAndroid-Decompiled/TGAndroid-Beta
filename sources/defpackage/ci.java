@@ -3,19 +3,19 @@ package defpackage;
 import android.app.Activity;
 import android.widget.FrameLayout;
 public final class ci extends FrameLayout {
-    public final ji2[] a;
+    public final ii2[] a;
 
-    public ci(Activity activity, ji2[] ji2VarArr) {
+    public ci(Activity activity, ii2[] ii2VarArr) {
         super(activity);
-        this.a = ji2VarArr;
+        this.a = ii2VarArr;
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
-        ji2[] ji2VarArr = this.a;
-        if (ji2VarArr[0] != null) {
-            setMeasuredDimension(getMeasuredWidth(), ji2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
+        ii2[] ii2VarArr = this.a;
+        if (ii2VarArr[0] != null) {
+            setMeasuredDimension(getMeasuredWidth(), ii2VarArr[0].getMeasuredHeight() + getMeasuredHeight());
         }
     }
 }

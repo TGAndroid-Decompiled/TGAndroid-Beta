@@ -1,32 +1,29 @@
 package defpackage;
+
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 public final class ctc implements Runnable {
     public final byte a;
-    public final htc b;
-    public final int c;
+    public final VoIPService b;
+    public final TLRPC.GroupCallParticipant c;
 
-    public ctc(htc htcVar, int i, byte b) {
+    public ctc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
         this.a = b;
-        this.b = htcVar;
-        this.c = i;
+        this.b = voIPService;
+        this.c = groupCallParticipant;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        htc htcVar = this.b;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                pl.e3(new ctc(htcVar, i, (byte) 2));
-                return;
-            case 1:
-                pl.e3(new ctc(htcVar, i, (byte) 3));
-                return;
-            case 2:
-                htcVar.c(i);
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
                 return;
             default:
-                htcVar.a(i);
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
                 return;
         }
     }

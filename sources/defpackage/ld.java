@@ -13,7 +13,7 @@ import android.view.MotionEvent;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import java.util.HashSet;
-public final class ld extends LinearLayout implements ptb {
+public final class ld extends LinearLayout implements evb {
     public boolean a;
     public final um b;
     public final Paint c;
@@ -25,7 +25,7 @@ public final class ld extends LinearLayout implements ptb {
         ?? obj = new Object();
         obj.f = (short) 0;
         obj.g = 200L;
-        obj.h = k63.f;
+        obj.h = j63.f;
         obj.a = this;
         obj.d = 0.0f;
         obj.c = 0.0f;
@@ -169,46 +169,46 @@ public final class ld extends LinearLayout implements ptb {
                 }
                 FrameLayout frameLayout = qdVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    wtb.A1(qdVar.V0, qdVar.r.getBackground());
+                    lvb.A1(qdVar.V0, qdVar.r.getBackground());
                 }
                 ld ldVar = qdVar.b1;
                 if (ldVar != null) {
                     ldVar.invalidate();
                 }
             }
-            m86 m86Var = qdVar.v0;
-            if (m86Var != null) {
-                m86Var.setProgressColor(qdVar.e(wtb.F5));
-                qdVar.v0.setBackColor(qdVar.e(wtb.G5));
+            w86 w86Var = qdVar.v0;
+            if (w86Var != null) {
+                w86Var.setProgressColor(qdVar.e(lvb.F5));
+                qdVar.v0.setBackColor(qdVar.e(lvb.G5));
                 qdVar.v0.invalidate();
             }
-            if (qdVar.w != null && (e = qdVar.e(wtb.A5)) != qdVar.e1) {
+            if (qdVar.w != null && (e = qdVar.e(lvb.A5)) != qdVar.e1) {
                 qdVar.e1 = e;
                 pl.w3(qdVar.w, e);
             }
             if (!qdVar.h1) {
-                lva lvaVar = qdVar.f;
-                if (lvaVar != null && lvaVar.getCurrentTextColor() == qdVar.f1) {
-                    lva lvaVar2 = qdVar.f;
-                    int e3 = qdVar.e(wtb.j5);
+                ywa ywaVar = qdVar.f;
+                if (ywaVar != null && ywaVar.getCurrentTextColor() == qdVar.f1) {
+                    ywa ywaVar2 = qdVar.f;
+                    int e3 = qdVar.e(lvb.j5);
                     qdVar.f1 = e3;
-                    lvaVar2.setTextColor(e3);
+                    ywaVar2.setTextColor(e3);
                 }
-                yw3 yw3Var = qdVar.n;
-                if (yw3Var != null && yw3Var.getCurrentTextColor() == qdVar.g1) {
-                    yw3 yw3Var2 = qdVar.n;
+                zw3 zw3Var = qdVar.n;
+                if (zw3Var != null && zw3Var.getCurrentTextColor() == qdVar.g1) {
+                    zw3 zw3Var2 = qdVar.n;
                     if (qdVar.X) {
-                        i = wtb.y6;
+                        i = lvb.y6;
                     } else {
-                        i = wtb.j5;
+                        i = lvb.j5;
                     }
                     int e4 = qdVar.e(i);
                     qdVar.g1 = e4;
-                    yw3Var2.setTextColor(e4);
+                    zw3Var2.setTextColor(e4);
                 }
             }
         } catch (Exception e5) {
-            ve4.g(e5, true);
+            ef4.g(e5, true);
         }
     }
 

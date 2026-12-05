@@ -1,29 +1,11 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class vaa implements Runnable {
-    public final byte a;
-    public final dda b;
-    public final TLRPC.Updates c;
+import android.content.Context;
+public final class vaa extends raa {
+    public final waa d0;
 
-    public vaa(dda ddaVar, TLRPC.Updates updates, byte b) {
-        this.a = b;
-        this.b = ddaVar;
-        this.c = updates;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        dda ddaVar = this.b;
-        switch (b) {
-            case 0:
-                ddaVar.getMessagesController().Z3(updates, false);
-                return;
-            default:
-                ddaVar.getMessagesController().Z3(updates, false);
-                return;
-        }
+    public vaa(waa waaVar, ujb ujbVar, Context context, faa faaVar, pw9 pw9Var) {
+        super(ujbVar, context, faaVar, pw9Var);
+        this.d0 = waaVar;
     }
 }

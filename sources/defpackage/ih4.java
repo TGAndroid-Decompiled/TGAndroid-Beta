@@ -1,23 +1,35 @@
 package defpackage;
-public final class ih4 implements Runnable {
-    public final byte a;
-    public final hi4 b;
 
-    public ih4(hi4 hi4Var, byte b) {
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ih4 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final EditTextBoldCursor b;
+
+    public ih4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = hi4Var;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void run() {
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        hi4 hi4Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                hi4Var.p0();
+                pl.e3(new l(editTextBoldCursor, (byte) 1));
+                return;
+            case 1:
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                return;
+            case 2:
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
                 return;
             default:
-                hi4Var.o0();
+                pl.e3(new l(editTextBoldCursor, (byte) 7));
                 return;
         }
     }

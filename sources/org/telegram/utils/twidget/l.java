@@ -1,5 +1,5 @@
 package org.telegram.utils.twidget;
-public final class l implements q6d, e7d {
+public final class l implements g8d, v8d {
     public final byte a;
     public final byte[] b;
     public final Object c;
@@ -11,13 +11,13 @@ public final class l implements q6d, e7d {
     }
 
     @Override
-    public final void mo24run() {
+    public final void mo22run() {
         byte b = this.a;
         byte[] bArr = this.b;
         Object obj = this.c;
         switch (b) {
             case 0:
-                ((r6d) obj).a(bArr);
+                ((h8d) obj).a(bArr);
                 return;
             default:
                 ((WidgetEngineBackend) obj).lambda$send$11(bArr);

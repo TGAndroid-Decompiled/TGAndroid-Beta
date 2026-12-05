@@ -1,31 +1,32 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class vm8 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final cn8 b;
+import android.media.metrics.LogSessionId;
+import android.os.Build;
+public final class vm8 {
+    public static final vm8 c;
+    public final String a;
+    public final um8 b;
 
-    public vm8(cn8 cn8Var, byte b) {
-        this.a = b;
-        this.b = cn8Var;
+    static {
+        new vm8("");
+        c = new vm8("preload");
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        cn8 cn8Var = this.b;
-        switch (b) {
-            case 0:
-                cn8Var.S.setTranslationY(0.0f);
-                return;
-            case 1:
-                cn8Var.S.setTranslationY(0.0f);
-                return;
-            default:
-                cn8Var.S.setTranslationY(0.0f);
-                cn8Var.n0();
-                return;
+    public vm8(String str) {
+        um8 um8Var;
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 31) {
+            um8Var = new um8();
+        } else {
+            um8Var = null;
         }
+        this.b = um8Var;
+    }
+
+    public final synchronized LogSessionId a() {
+        um8 um8Var;
+        um8Var = this.b;
+        um8Var.getClass();
+        return um8Var.a;
     }
 }

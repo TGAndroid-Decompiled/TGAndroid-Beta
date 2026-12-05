@@ -1,18 +1,18 @@
 package defpackage;
-public final class g4 implements ex3 {
+public final class g4 implements fx3 {
     public final byte a;
     public final af1 b;
-    public final d38 c;
+    public final l48 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public v7c h;
+    public j9c h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public er4 m;
+    public mr4 m;
     public int n;
     public long o;
 
@@ -22,7 +22,7 @@ public final class g4 implements ex3 {
             case 1:
                 af1 af1Var = new af1(16, new byte[16]);
                 this.b = af1Var;
-                this.c = new d38(af1Var.b);
+                this.c = new l48(af1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -34,7 +34,7 @@ public final class g4 implements ex3 {
             default:
                 af1 af1Var2 = new af1(128, new byte[128]);
                 this.b = af1Var2;
-                this.c = new d38(af1Var2.b);
+                this.c = new l48(af1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -45,8 +45,8 @@ public final class g4 implements ex3 {
     }
 
     @Override
-    public final void b(defpackage.d38 r34) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(d38):void");
+    public final void b(defpackage.l48 r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g4.b(l48):void");
     }
 
     @Override
@@ -90,21 +90,21 @@ public final class g4 implements ex3 {
     }
 
     @Override
-    public final void h(ha4 ha4Var, jcc jccVar) {
+    public final void h(ga4 ga4Var, ydc ydcVar) {
         switch (this.a) {
             case 0:
-                jccVar.a();
-                jccVar.b();
-                this.g = jccVar.e;
-                jccVar.b();
-                this.h = ha4Var.e0(jccVar.d, 1);
+                ydcVar.a();
+                ydcVar.b();
+                this.g = ydcVar.e;
+                ydcVar.b();
+                this.h = ga4Var.e0(ydcVar.d, 1);
                 return;
             default:
-                jccVar.a();
-                jccVar.b();
-                this.g = jccVar.e;
-                jccVar.b();
-                this.h = ha4Var.e0(jccVar.d, 1);
+                ydcVar.a();
+                ydcVar.b();
+                this.g = ydcVar.e;
+                ydcVar.b();
+                this.h = ga4Var.e0(ydcVar.d, 1);
                 return;
         }
     }

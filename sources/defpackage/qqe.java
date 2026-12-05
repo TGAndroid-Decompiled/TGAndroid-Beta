@@ -1,12 +1,17 @@
 package defpackage;
-public final class qqe {
-    public final Long a;
-    public final ise b;
-    public final Boolean c;
+public final class qqe implements gx7 {
+    public static final qqe a = new Object();
 
-    public qqe(myd mydVar) {
-        this.a = (Long) mydVar.b;
-        this.b = (ise) mydVar.c;
-        this.c = (Boolean) mydVar.d;
+    static {
+        wub.z(wub.r(jxd.class, new bwd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

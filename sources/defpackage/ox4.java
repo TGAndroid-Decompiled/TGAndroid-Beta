@@ -1,97 +1,22 @@
 package defpackage;
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
-public final class ox4 extends g10 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+import java.lang.ref.WeakReference;
+public final class ox4 implements qx4 {
+    public final WeakReference a;
+    public final px4 b;
 
-    public ox4(String str) {
-        this.b = new AudioDecoder(str);
+    public ox4(WeakReference weakReference, px4 px4Var) {
+        this.a = weakReference;
+        this.b = px4Var;
     }
 
     @Override
-    public final short a() {
-        short s;
-        if (this.j) {
-            int i = this.f;
-            if (i < this.e) {
-                this.f = i + 1;
-                return (short) 0;
-            }
-            f();
-            ShortBuffer shortBuffer = this.i;
-            if (shortBuffer != null && shortBuffer.remaining() > 0) {
-                s = this.i.get();
-            } else {
-                s = 0;
-            }
-            f();
-            ShortBuffer shortBuffer2 = this.i;
-            if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-                return s;
-            }
-            this.j = false;
-            return s;
+    public final void a(nx4 nx4Var, int[] iArr) {
+        Object obj = this.a.get();
+        if (obj == null) {
+            rx4.a().c(this);
+        } else {
+            this.b.b(obj, nx4Var, iArr);
         }
-        el4.i("Audio input has no remaining value.");
-        return (short) 0;
-    }
-
-    @Override
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer != null && shortBuffer.remaining() > 0) {
-            return;
-        }
-        AudioDecoder audioDecoder = this.b;
-        AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-        if (decode.index >= 0) {
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
-            return;
-        }
-        this.i = null;
-    }
-
-    public ox4(String str, int i) {
-        this.b = new AudioDecoder(str, i);
     }
 }

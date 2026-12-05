@@ -1,100 +1,96 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-public class b8d {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public d9d a;
-    public final FrameLayout b;
-    public int c;
-    public final be9 d = new be9(0, false);
-
-    public b8d(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = knc.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            m8d.g(frameLayout, this);
-            return;
-        }
-        PathInterpolator pathInterpolator = k8d.e;
-        View.OnApplyWindowInsetsListener j8dVar = new j8d(frameLayout, this);
-        frameLayout.setTag(2131296700, j8dVar);
-        if (frameLayout.getTag(2131296688) == null && frameLayout.getTag(2131296689) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(j8dVar);
-        }
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
+import java.io.IOException;
+public final class b8d implements Continuation {
+    public static void b() {
+        throw new UnsupportedOperationException();
     }
 
-    public static d9d a(d9d d9dVar, View view, View view2) {
-        if (view != null && view2 != null && d9dVar != null) {
-            RectF rectF = e;
-            if (zoc.c(view, view2, rectF)) {
-                Rect rect = f;
-                rectF.round(rect);
-                int i = rect.left;
-                int i2 = rect.top;
-                int width = view2.getWidth() - rect.right;
-                int height = view2.getHeight() - rect.bottom;
-                if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-                    return d9dVar;
-                }
-                return d9dVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+    public static void c(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void e(int i, int i2, Throwable th) {
+        throw new zzdm(i, i2, th);
+    }
+
+    public static void f(int i, Object obj) {
+        String obj2 = obj.toString();
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj2));
+    }
+
+    public static void g(int i, String str) {
+        throw new IllegalStateException(str + i);
+    }
+
+    public static void h(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static void i(String str) {
+        throw new NullPointerException(str);
+    }
+
+    public static void j(Throwable th) {
+        throw new RuntimeException(th);
+    }
+
+    public static void k() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
+    }
+
+    public static void l(String str) {
+        throw new IOException(str);
+    }
+
+    public static void m(String str) {
+        throw new zzsx(str);
+    }
+
+    @Override
+    public final Object then(Task task) {
+        int i;
+        Task forException;
+        String message;
+        task.getClass();
+        cg4 cg4Var = cg4.e;
+        boolean isSuccessful = task.isSuccessful();
+        ki0 ki0Var = edd.b;
+        if (isSuccessful) {
+            ki0Var.a("Successfully completed the operation", new Object[0]);
+            Task forResult = Tasks.forResult(cg4Var.invoke(task.getResult()));
+            forResult.getClass();
+            return forResult;
+        }
+        Log.e(ki0Var.b, ki0Var.b("Failed to fetch the Verification Support Info: " + task.getException(), new Object[0]));
+        Exception exception = task.getException();
+        if (exception != null && (message = exception.getMessage()) != null && nkb.f(0, 2, message, "test_number_token is invalid") >= 0) {
+            ki0Var.a("Backend rejected the test number token.", new Object[0]);
+            forException = Tasks.forException(new il4(55507, "Invalid test number ID(s) - might be empty, expired or duplicated."));
+        } else {
+            if (exception instanceof oo) {
+                i = ((oo) exception).getStatus().a;
+            } else {
+                i = 55501;
             }
-            return null;
+            forException = Tasks.forException(new il4(i, "Failed to fetch the Verification Support Info"));
         }
-        return null;
-    }
-
-    public void b(o8d o8dVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((a8d) it.next()).Q();
-                }
-            }
-        }
-    }
-
-    public final void d(d9d d9dVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((o8d) it.next()).a.c();
-        }
-        if (a0e.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                a8d a8dVar = (a8d) it2.next();
-                d9d a = a(d9dVar, a8dVar.S(), this.b);
-                if (a != null) {
-                    a8dVar.p(a);
-                }
-            }
-        }
-    }
-
-    public jpb e(o8d o8dVar, jpb jpbVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((a8d) it.next()).w();
-            }
-        }
-        this.c++;
-        return jpbVar;
-    }
-
-    public void c(o8d o8dVar) {
+        forException.getClass();
+        return forException;
     }
 }

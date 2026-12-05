@@ -1,357 +1,111 @@
 package defpackage;
 
-import android.content.Context;
-import android.media.AudioManager;
-import android.os.Handler;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.messenger.voip.GroupCallEngine;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.webrtc.VideoSink;
-public final class nv9 extends yd6 implements AudioManager.OnAudioFocusChangeListener {
-    public boolean O;
-    public NativeInstance P;
-    public final kv9 Q;
-    public boolean R;
-    public long S;
-    public boolean T;
-    public final HashSet U;
-    public bx9 V;
-    public cx9 W;
-    public boolean X;
-    public f11 Y;
-    public volatile boolean Z;
-    public String a0;
-    public VideoSink b0;
+import java.io.File;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.Components.r;
+public final class nv9 implements Runnable {
+    public final byte a = 1;
+    public final yv9 b;
+    public final uv9 c;
+    public final long d;
+    public final File e;
+    public final boolean f;
 
-    public nv9(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2, boolean z3) {
-        super(context, i, storyItem, j, i2, z, inputGroupCall, z2);
-        this.O = false;
-        this.U = new HashSet();
-        this.R = z3;
-        kv9 kv9Var = new kv9(this);
-        this.Q = kv9Var;
-        if (z2) {
-            this.S = NativeInstance.createVideoCapturer(kv9Var, z3 ? 1 : 0);
-        }
-        I();
+    public nv9(yv9 yv9Var, uv9 uv9Var, long j, File file, boolean z) {
+        this.b = yv9Var;
+        this.c = uv9Var;
+        this.d = j;
+        this.e = file;
+        this.f = z;
     }
 
-    public static NativeInstance.SsrcGroup[] J(TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo) {
-        if (tL_groupCallParticipantVideo.source_groups.isEmpty()) {
-            return null;
-        }
-        int size = tL_groupCallParticipantVideo.source_groups.size();
-        NativeInstance.SsrcGroup[] ssrcGroupArr = new NativeInstance.SsrcGroup[size];
-        for (int i = 0; i < size; i++) {
-            ssrcGroupArr[i] = new NativeInstance.SsrcGroup();
-            TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup = tL_groupCallParticipantVideo.source_groups.get(i);
-            NativeInstance.SsrcGroup ssrcGroup = ssrcGroupArr[i];
-            ssrcGroup.semantics = tL_groupCallParticipantVideoSourceGroup.semantics;
-            ssrcGroup.ssrcs = new int[tL_groupCallParticipantVideoSourceGroup.sources.size()];
-            int i2 = 0;
-            while (true) {
-                int[] iArr = ssrcGroupArr[i].ssrcs;
-                if (i2 < iArr.length) {
-                    iArr[i2] = tL_groupCallParticipantVideoSourceGroup.sources.get(i2).intValue();
-                    i2++;
-                }
-            }
-        }
-        return ssrcGroupArr;
-    }
-
-    @Override
-    public final void D(boolean z) {
-        if (this.n && this.O != z) {
-            this.O = z;
-            NativeInstance nativeInstance = this.P;
-            if (nativeInstance != null) {
-                nativeInstance.setMuteMicrophone(z);
+    private final void a() {
+        yv9 yv9Var = this.b;
+        uv9 uv9Var = this.c;
+        File file = this.e;
+        long j = this.d;
+        boolean z = this.f;
+        synchronized (yv9Var.g) {
+            if (!yv9Var.I && !uv9Var.d && !uv9Var.e) {
+                uv9Var.e = true;
+                ((srb) yv9Var.e).b(uv9Var.a, file.length(), file);
+                yv9Var.i.post(new nv9(yv9Var, uv9Var, j, file, z));
             }
         }
     }
 
     @Override
-    public final void H() {
-        if (!this.n) {
-            return;
-        }
-        long j = this.S;
-        boolean z = !this.R;
-        this.R = z;
-        NativeInstance.switchCameraCapturer(j, z);
-    }
-
-    public final void I() {
-        boolean z;
-        CallAudioDevice.setPlayoutUsage(1);
-        AudioManager audioManager = (AudioManager) this.d.getSystemService("audio");
-        if (this.h) {
-            audioManager.setMode(0);
-            audioManager.setBluetoothScoOn(false);
-        } else if (this.n) {
-            audioManager.setMode(3);
-            if (audioManager.requestAudioFocus(this, 0, 2) == 1) {
-                z = true;
-            } else {
-                z = false;
-            }
-            this.T = z;
-            VoipAudioManager voipAudioManager = VoipAudioManager.get();
-            audioManager.setBluetoothScoOn(false);
-            voipAudioManager.setSpeakerphoneOn(true);
-        }
-    }
-
-    public final void K(NativeInstance.SsrcGroup[] ssrcGroupArr) {
-        int length;
-        int i = 0;
-        while (true) {
-            if (ssrcGroupArr == null) {
-                length = 0;
-            } else {
-                length = ssrcGroupArr.length;
-            }
-            if (i >= length) {
-                break;
-            }
-            int i2 = 0;
-            while (true) {
-                int[] iArr = ssrcGroupArr[i].ssrcs;
-                if (i2 < iArr.length) {
-                    this.U.add(Integer.valueOf(iArr[i2]));
-                    i2++;
-                }
-            }
-            i++;
-        }
-        if (!this.w) {
-            a();
-        }
-    }
-
-    public final void L(VideoSink videoSink) {
-        if (this.b0 == videoSink) {
-            return;
-        }
-        this.b0 = videoSink;
-        this.Q.setTarget(videoSink);
-    }
-
-    public final void M() {
-        hqc hqcVar;
-        f11 f11Var = this.Y;
-        if (f11Var != null) {
-            f11Var.k();
-            this.Y = null;
-        }
-        this.Z = false;
-        if (this.P != null) {
-            vq3 vq3Var = Utilities.e;
-            NativeInstance nativeInstance = this.P;
-            Objects.requireNonNull(nativeInstance);
-            vq3Var.b(new fv9(nativeInstance, (byte) 0));
-            this.U.clear();
-            this.P = null;
-        }
-        bx9 bx9Var = this.V;
-        if (bx9Var != null) {
-            cx9 cx9Var = this.W;
-            if (cx9Var != null) {
-                hqcVar = new hqc(cx9Var, (byte) 6);
-            } else {
-                hqcVar = null;
-            }
-            if (!bx9Var.b.post(new uw9(bx9Var, hqcVar, (byte) 1)) && hqcVar != null) {
-                hqcVar.run();
-            }
-            this.V = null;
-            this.W = null;
-        }
-        this.X = false;
-    }
-
-    public final void N() {
-        if (this.Y == null) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        String str = this.a0;
-        if (str != null) {
-            arrayList.add(new t01(str, 2));
-        }
-        f11 f11Var = this.Y;
-        f11Var.getClass();
-        f11Var.b.post(new x30(f11Var, new ArrayList(arrayList), (byte) 25));
-    }
-
-    @Override
-    public final void a() {
-        bx9 bx9Var = this.V;
-        if (bx9Var != null) {
-            bx9Var.b.post(new vt(bx9Var, this.H, (byte) 5));
-        }
-        if (this.P != null) {
-            Iterator it = this.U.iterator();
-            while (it.hasNext()) {
-                this.P.setVolume(((Integer) it.next()).intValue(), this.H);
-            }
-        }
-    }
-
-    @Override
-    public final boolean b() {
-        TLRPC.GroupCall groupCall;
-        if (!this.w && !this.n && this.r && yd6.N == null && (groupCall = this.s) != null && !groupCall.rtmp_stream && groupCall.creator) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean c() {
-        if (this.P != null) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void d() {
-        L(null);
-    }
-
-    @Override
-    public final void f() {
-        if (this.n) {
-            return;
-        }
-        String[] strArr = {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-        h2f.b(strArr, strArr, new bn9(this, (byte) 1));
-    }
-
-    @Override
-    public final void n() {
-        if (this.w) {
-            return;
-        }
-        NativeInstance makeGroup = NativeInstance.makeGroup(brc.d("live_" + this.f.id), 0L, false, mka.D0, new jv9(this), new zf8((byte) 28), new jv9(this), false, CallAudioDevice.getMediaMode(), GroupCallEngine.isReference(this.e), OpusDred.GroupSettings.NONE);
-        this.P = makeGroup;
-        makeGroup.setBroadcastStateCallback(new gv9(this, makeGroup));
-        this.P.setOnStateUpdatedListener(new lv9(this));
-        this.P.resetGroupInstance(false, false);
-    }
-
-    @Override
-    public final boolean r() {
-        if (this.n && this.O) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void t() {
-        if (this.n) {
-            this.Q.setTarget(null);
-            NativeInstance.destroyVideoCapturer(this.S);
-        }
-        M();
-        if (this.T) {
-            ((AudioManager) this.d.getSystemService("audio")).abandonAudioFocus(this);
-            this.T = false;
-        }
-        if (this.n) {
-            VoipAudioManager.get().setSpeakerphoneOn(false);
-        }
-    }
-
-    @Override
-    public final void u() {
-        if (this.Z) {
-            this.Z = false;
-            f11 f11Var = this.Y;
-            if (f11Var != null) {
-                Handler handler = f11Var.b;
-                w01 w01Var = f11Var.d;
-                Objects.requireNonNull(w01Var);
-                handler.post(new f01(w01Var, (byte) 7));
-            }
-        }
-    }
-
-    @Override
-    public final void x() {
-        M();
-        n();
-    }
-
-    @Override
-    public final void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z) {
-        if (tL_dataJSON != null && !tL_dataJSON.data.startsWith("{\"stream\":true")) {
-            NativeInstance nativeInstance = this.P;
-            if (nativeInstance != null) {
-                nativeInstance.setJoinResponsePayload(tL_dataJSON.data);
-            }
-        } else {
-            NativeInstance nativeInstance2 = this.P;
-            if (nativeInstance2 != null) {
-                nativeInstance2.prepareForStream(z);
-            }
-        }
-        if (this.n) {
-            this.P.setMuteMicrophone(this.O);
-            this.P.activateVideoCapturer(this.S);
-            this.P.setupOutgoingVideoCreated(this.S);
-        } else if (z) {
-            pl.e3(new hv9(this, (byte) 0));
-        } else if (!this.Z) {
-            TLRPC.GroupCallParticipant groupCallParticipant = this.y;
-            if (groupCallParticipant == null) {
-                TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
-                getgroupcall.call = this.f;
-                getgroupcall.limit = 10;
-                ConnectionsManager.getInstance(this.e).sendRequest(getgroupcall, new iv9(this, (byte) 0));
+    public final void run() {
+        rrb rrbVar;
+        rrb rrbVar2;
+        switch (this.a) {
+            case 0:
+                a();
                 return;
-            }
-            TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo = groupCallParticipant.video;
-            if (tL_groupCallParticipantVideo != null) {
-                NativeInstance nativeInstance3 = this.P;
-                String str = tL_groupCallParticipantVideo.endpoint;
-                NativeInstance.SsrcGroup[] J = J(tL_groupCallParticipantVideo);
-                K(J);
-                nativeInstance3.addIncomingVideoOutput(2, str, J, this.Q, vh3.n(this.y.peer));
-                pl.e3(new zo9(this, this.y.video.endpoint, (byte) 12));
+            default:
+                yv9 yv9Var = this.b;
+                uv9 uv9Var = this.c;
+                long j = this.d;
+                File file = this.e;
+                boolean z = this.f;
+                int i = yv9Var.b0;
+                if (i != 10 && i != 9) {
+                    yv9Var.x(8);
+                    yv9Var.m.b("output completed: generation=" + uv9Var.a + ", durationMs=" + j + ", size=" + file.length() + ", hasAudio=" + z);
+                    yv9Var.m("completed");
+                    yi4 yi4Var = yv9Var.d;
+                    long j2 = uv9Var.a;
+                    r rVar = (r) yi4Var.b;
+                    av5 av5Var = rVar.W;
+                    if (av5Var != null) {
+                        rVar.W = null;
+                        rVar.m0 = true;
+                        srb srbVar = rVar.U;
+                        if (srbVar == null) {
+                            rrbVar2 = null;
+                        } else {
+                            synchronized (srbVar) {
+                                qrb qrbVar = (qrb) srbVar.c.get(Long.valueOf(j2));
+                                if (qrbVar != null && !qrbVar.e) {
+                                    rrbVar = new rrb(Math.max(qrbVar.c, file.length()), qrbVar.f, qrbVar.g, qrbVar.h, qrbVar.i);
+                                } else {
+                                    rrbVar = new rrb(file.length(), null, null, null, null);
+                                }
+                            }
+                            rrbVar2 = rrbVar;
+                        }
+                        emc i2 = rVar.i(file, j, rrbVar2);
+                        i2.t = !z;
+                        ws6 ws6Var = new ws6(0, file.getAbsolutePath(), 0, true, 0, 0);
+                        ws6Var.x = av5Var.c;
+                        ws6Var.y = av5Var.d;
+                        rVar.f.H(ws6Var, i2, av5Var.a, av5Var.b, false, av5Var.e);
+                        srb srbVar2 = rVar.U;
+                        if (srbVar2 != null) {
+                            srbVar2.d(false);
+                        }
+                        rVar.U = null;
+                        MediaController.z().b0(false);
+                        if (rVar.b0) {
+                            rVar.b0 = false;
+                            rVar.Q = null;
+                        }
+                    }
+                    if (yv9Var.H) {
+                        yv9Var.s();
+                        return;
+                    }
+                    return;
+                }
                 return;
-            }
-            pl.e3(new hv9(this, (byte) 1));
         }
     }
 
-    @Override
-    public final void z(boolean z) {
-        bx9 bx9Var = this.V;
-        if (bx9Var != null) {
-            bx9Var.k(z);
-        }
-        f11 f11Var = this.Y;
-        if (f11Var != null) {
-            f11Var.b.post(new xgc((byte) 6, f11Var, z));
-        }
-    }
-
-    @Override
-    public final void onAudioFocusChange(int i) {
+    public nv9(yv9 yv9Var, uv9 uv9Var, File file, long j, boolean z) {
+        this.b = yv9Var;
+        this.c = uv9Var;
+        this.e = file;
+        this.d = j;
+        this.f = z;
     }
 }

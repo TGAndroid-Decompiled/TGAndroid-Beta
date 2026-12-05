@@ -1,47 +1,45 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-public final class lb5 implements TextWatcher {
-    public final fd5 a;
+import android.content.SharedPreferences;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.voip.VoIPService;
+public final class lb5 implements gy0 {
+    public final nd5 a;
 
-    public lb5(fd5 fd5Var) {
-        this.a = fd5Var;
+    public lb5(nd5 nd5Var) {
+        this.a = nd5Var;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        String str;
-        int i;
-        fd5 fd5Var = this.a;
-        vn vnVar = fd5Var.B1;
-        fd5Var.l5.a(TextUtils.isEmpty(editable), true);
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        int i2 = fd5Var.S1;
-        if (codePointCount + 25 > i2) {
-            str = String.valueOf(i2 - codePointCount);
-        } else {
-            str = null;
+    public final void a() {
+        CountDownLatch groupCallBottomSheetLatch;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
+            groupCallBottomSheetLatch.countDown();
         }
-        vnVar.a();
-        vnVar.setText(str);
-        if (codePointCount >= i2) {
-            i = -1280137;
-        } else {
-            i = -1;
-        }
-        vnVar.setTextColor(i);
-        if (codePointCount > i2) {
-            wx0.APP_ERROR.a();
+        nd5 nd5Var = this.a;
+        if (nd5Var.v3 == 6) {
+            SharedPreferences e1 = kh7.e1();
+            if (!e1.getBoolean("reminderhint", false)) {
+                e1.edit().putBoolean("reminderhint", true).commit();
+                if (nd5Var.c2 == null) {
+                    pk5 pk5Var = new pk5(nd5Var.getContext(), 8);
+                    nd5Var.c2 = pk5Var;
+                    pk5Var.setAlpha(0.0f);
+                    nd5Var.c2.setVisibility(4);
+                    nd5Var.c2.setShowingDuration(4000L);
+                    nd5Var.b.addView(nd5Var.c2, j0f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+                    nd5Var.c2.setText(ag6.M0(2131743031, null));
+                    nd5Var.c2.b();
+                }
+                nd5Var.c2.setExtraTranslationY(-pl.m);
+                nd5Var.c2.c(nd5Var.r1);
+            }
         }
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean b() {
+        return true;
     }
 }

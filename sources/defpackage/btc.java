@@ -1,21 +1,41 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-public final class btc extends View {
-    public pta a;
-    public boolean b;
+import org.telegram.messenger.voip.VoIPService;
+public final class btc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final int c;
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        pta ptaVar;
-        if (!this.b && (ptaVar = this.a) != null) {
-            ptaVar.b(canvas, this);
-        }
+    public btc(VoIPService voIPService, int i, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = i;
     }
 
-    public void setState(boolean z) {
-        this.b = z;
-        invalidate();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                VoIPService.Z0(voIPService, i);
+                return;
+            case 1:
+                VoIPService.a0(voIPService, i);
+                return;
+            case 2:
+                VoIPService.V0(voIPService, i);
+                return;
+            case 3:
+                VoIPService.y(voIPService, i);
+                return;
+            case 4:
+                VoIPService.d(voIPService, i);
+                return;
+            default:
+                VoIPService.v1(voIPService, i);
+                return;
+        }
     }
 }

@@ -1,86 +1,124 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class z6c extends qfc {
-    public final oo3 n3;
-    public final um o3;
-    public Drawable p3;
-    public int q3;
-    public final Paint r3;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class z6c extends sd9 {
+    public final b7c c;
 
-    public z6c(Activity activity, int i, w6c w6cVar, r6c r6cVar, r6c r6cVar2, stb stbVar) {
-        super(activity, i, 0, false, w6cVar, r6cVar, r6cVar2, stbVar);
-        this.n3 = new oo3((byte) 8);
-        this.o3 = new um(320L, this, k63.h);
-        this.r3 = new Paint(1);
+    public z6c(b7c b7cVar) {
+        this.c = b7cVar;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.o3.d(canScrollVertically(-1));
-        int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        if (i > 0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-        } else {
-            canvas2 = canvas;
+    public final boolean D(ue9 ue9Var) {
+        int i = ue9Var.f;
+        if (i != 3 && i != 2) {
+            return false;
         }
-        float height = getHeight();
-        float f = 0.0f;
-        for (int i2 = 0; i2 < getChildCount(); i2++) {
-            View childAt = getChildAt(i2);
-            if (childAt instanceof i7c) {
-                i7c i7cVar = (i7c) childAt;
-                if (i7cVar.F) {
-                    if (height > i7cVar.getY()) {
-                        height = i7cVar.getY();
-                        RecyclerView.S(i7cVar);
-                    }
-                    if (f < i7cVar.getY() + i7cVar.getHeight()) {
-                        f = i7cVar.getY() + i7cVar.getHeight();
-                        RecyclerView.S(i7cVar);
-                    }
+        return true;
+    }
+
+    @Override
+    public final int b() {
+        b7c b7cVar = this.c;
+        if (b7cVar.o0) {
+            return 0;
+        }
+        return b7cVar.n0;
+    }
+
+    @Override
+    public final int d(int i) {
+        b7c b7cVar = this.c;
+        if (i != b7cVar.k0 && i != b7cVar.h0) {
+            if (i >= b7cVar.i0 && i < b7cVar.j0) {
+                return 2;
+            }
+            if (i >= b7cVar.l0 && i < b7cVar.m0) {
+                return 3;
+            }
+            return 0;
+        }
+        return 1;
+    }
+
+    @Override
+    public final void t(ue9 ue9Var, int i) {
+        boolean z;
+        int i2;
+        boolean z2;
+        View view = ue9Var.a;
+        b7c b7cVar = this.c;
+        f7c f7cVar = b7cVar.w0;
+        if (d(i) == 1) {
+            q95 q95Var = (q95) view;
+            if (i == b7cVar.h0) {
+                q95Var.setText(ag6.M0(2131743592, null));
+            }
+            if (i == b7cVar.k0) {
+                q95Var.setText(ag6.M0(2131745428, null));
+            }
+        }
+        if (d(i) == 2) {
+            n5c n5cVar = (n5c) view;
+            n5cVar.setTopic((TLRPC.TL_forumTopic) b7cVar.f0.get(i - b7cVar.i0));
+            if (i != b7cVar.j0 - 1) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            n5cVar.d = z2;
+        }
+        if (d(i) == 3) {
+            e97 e97Var = (e97) b7cVar.g0.get(i - b7cVar.l0);
+            c7c c7cVar = (c7c) view;
+            if (i != b7cVar.m0 - 1) {
+                z = true;
+            } else {
+                z = false;
+            }
+            c7cVar.b5 = z;
+            i2 = ((e) f7cVar).currentAccount;
+            long c2 = e97.c2(i2, e97Var.k, true, false);
+            if (c2 == 0) {
+                c2 = 1;
+            }
+            TLRPC.TL_forumTopic f = f7cVar.s.f(f7cVar.a, c2);
+            if (f == null) {
+                ef4.b("cant find topic " + c2);
+                return;
+            }
+            c7cVar.g0(f, e97.B0(e97Var.k), e97Var, false, false);
+            c7cVar.setTopicIcon(f);
+        }
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        boolean z;
+        f7c f7cVar = this.c.w0;
+        if (i != 1) {
+            if (i != 2) {
+                if (i == 3) {
+                    ?? c7cVar = new c7c(f7cVar, viewGroup.getContext(), true);
+                    z = ((e) f7cVar).inPreviewMode;
+                    c7cVar.l0 = z;
+                    frameLayout = c7cVar;
+                } else {
+                    ol4.i("unsupported view type");
+                    return null;
                 }
+            } else {
+                frameLayout = new n5c(viewGroup.getContext());
             }
+        } else {
+            frameLayout = new q95(viewGroup.getContext(), null);
         }
-        if (f > height) {
-            int i3 = wtb.s9;
-            stb stbVar = this.o2;
-            int v0 = wtb.v0(i3, stbVar);
-            Paint paint = this.r3;
-            paint.setColor(v0);
-            RectF rectF = pl.P;
-            rectF.set((getWidth() - pl.M(56.0f)) / 2.0f, height, (pl.M(56.0f) + getWidth()) / 2.0f, f);
-            canvas2.drawRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), paint);
-            if (this.p3 == null) {
-                this.p3 = getContext().getResources().getDrawable(2131232209).mutate();
-            }
-            int v02 = wtb.v0(wtb.b9, stbVar);
-            if (this.q3 != v02) {
-                Drawable drawable = this.p3;
-                this.q3 = v02;
-                drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
-            }
-            this.p3.setBounds((int) (rectF.left + pl.M(4.0f)), (int) (rectF.top + pl.M(2.66f)), (int) (rectF.left + pl.M(13.66f)), (int) (rectF.top + pl.M(12.32f)));
-            this.p3.draw(canvas2);
-        }
-        super.dispatchDraw(canvas2);
-        if (i > 0) {
-            canvas2.save();
-            RectF rectF2 = pl.P;
-            rectF2.set(0.0f, 0.0f, getWidth(), pl.M(12.0f));
-            this.n3.r(canvas2, rectF2, 1, d);
-            canvas2.restore();
-            canvas2.restore();
-        }
+        frameLayout.setLayoutParams(new ge9(-1, -2));
+        return new ue9(frameLayout);
     }
 }

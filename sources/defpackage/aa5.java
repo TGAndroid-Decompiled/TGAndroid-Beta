@@ -1,65 +1,90 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Typeface;
+import android.provider.Settings;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
 public final class aa5 implements Runnable {
     public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+    public final nd5 b;
 
-    public aa5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public aa5(nd5 nd5Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-    }
-
-    private final void a() {
-        ArrayList arrayList = (ArrayList) this.c;
-        ArrayList arrayList2 = (ArrayList) this.d;
-        i5a i5aVar = (i5a) this.e;
-        ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        String lowerCase = ((String) this.b).toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
-                ArrayList<TLRPC.TL_stickerKeyword> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
-                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
-                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
-                        String str = arrayList5.get(i2).keyword.get(i3);
-                        if (lowerCase.equals(str)) {
-                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        } else if (lowerCase.contains(str) || str.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
-                        }
-                    }
-                }
-            }
-        }
-        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
-                ArrayList<TLRPC.TL_stickerKeyword> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
-                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
-                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
-                        String str2 = arrayList6.get(i5).keyword.get(i6);
-                        if (lowerCase.equals(str2)) {
-                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
-                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
-                        }
-                    }
-                }
-            }
-        }
-        arrayList3.addAll(arrayList4);
-        i5aVar.a(arrayList3);
+        this.b = nd5Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.aa5.run():void");
+        byte b = this.a;
+        nd5 nd5Var = this.b;
+        switch (b) {
+            case 0:
+                if (!nd5Var.d1()) {
+                    LaunchActivity launchActivity = nd5Var.X1;
+                    Typeface typeface = pl.a;
+                    if (Settings.canDrawOverlays(launchActivity)) {
+                        ue5.g0 = false;
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                nd5Var.J0();
+                return;
+            case 2:
+                if (nd5Var.P2 != null && nd5Var.G3 && VoIPService.getSharedInstance() != null) {
+                    try {
+                        nd5Var.r1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                    nd5Var.C1(1, true);
+                    pl.f3(nd5Var.l4, 80L);
+                    nd5Var.G3 = false;
+                    nd5Var.H3 = true;
+                    return;
+                }
+                return;
+            case 3:
+                int i = nd5Var.I3;
+                if (i == 1 || i == 2 || i == 6 || i == 5) {
+                    nd5Var.G1(true, false);
+                    return;
+                }
+                return;
+            case 4:
+                nd5Var.J0();
+                nd5Var.G0();
+                nd5Var.F0();
+                nd5Var.u1.setTranslationY((-nd5Var.s3.d()) + nd5Var.b.getPaddingBottom());
+                nd5Var.v1.invalidate();
+                nd5Var.K0();
+                nd5Var.b.invalidate();
+                return;
+            case 5:
+                nd5Var.dismiss();
+                return;
+            case 6:
+                nd5Var.D1();
+                pl.f3(nd5Var.t3, 1000L);
+                return;
+            case 7:
+                nc5 nc5Var = nd5Var.g2;
+                if (nc5Var != null) {
+                    nc5Var.show();
+                    return;
+                }
+                return;
+            case 8:
+                nd5Var.i5 = null;
+                nd5Var.y1(true);
+                return;
+            case 9:
+                nd5Var.k1();
+                return;
+            default:
+                kh7.s1(nd5Var.j1.a).j0(null);
+                return;
+        }
     }
 }

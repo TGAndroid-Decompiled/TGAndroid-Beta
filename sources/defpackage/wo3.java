@@ -21,15 +21,15 @@ public final class wo3 implements Runnable {
         switch (b) {
             case 0:
                 byte b2 = dp3Var.r;
-                if ((b2 == 3 || b2 == 4) && !vh3.B(dp3Var.f.a.F3)) {
+                if ((b2 == 3 || b2 == 4) && !uh3.B(dp3Var.f.a.F3)) {
                     dp3Var.w.setIsland(true);
                     return;
                 }
                 return;
             case 1:
-                wy1 wy1Var = dp3Var.f.a.F0;
-                if (wy1Var != null) {
-                    wy1Var.requestFocus();
+                vy1 vy1Var = dp3Var.f.a.F0;
+                if (vy1Var != null) {
+                    vy1Var.requestFocus();
                     return;
                 }
                 return;
@@ -41,15 +41,15 @@ public final class wo3 implements Runnable {
             case 3:
                 d dVar = dp3Var.f;
                 String B = dp3Var.B();
-                xl3 xl3Var = new xl3(dp3Var, (byte) 3);
+                wl3 wl3Var = new wl3(dp3Var, (byte) 3);
                 ChatActivityEnterView chatActivityEnterView2 = dVar.a;
                 int i = ChatActivityEnterView.Y7;
-                chatActivityEnterView2.m1(B, xl3Var);
+                chatActivityEnterView2.m1(B, wl3Var);
                 return;
             case 4:
-                wy1 wy1Var2 = dp3Var.f.a.F0;
-                if (wy1Var2 != null) {
-                    wy1Var2.requestFocus();
+                vy1 vy1Var2 = dp3Var.f.a.F0;
+                if (vy1Var2 != null) {
+                    vy1Var2.requestFocus();
                     return;
                 }
                 return;
@@ -72,13 +72,13 @@ public final class wo3 implements Runnable {
                 }
                 return;
             case 8:
-                dp3Var.b(0.0f, 320L, k63.h);
+                dp3Var.b(0.0f, 320L, j63.h);
                 pl.f3(new wo3(dp3Var, (byte) 11), 360L);
                 return;
             case 9:
                 if (!dp3Var.s()) {
                     dp3Var.f.d(null);
-                    dp3Var.b(0.0f, 240L, k63.g);
+                    dp3Var.b(0.0f, 240L, j63.g);
                     return;
                 }
                 return;

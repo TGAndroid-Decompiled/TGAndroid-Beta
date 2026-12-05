@@ -21,7 +21,7 @@ public final class bw extends View {
             return;
         }
         int b = cwVar.c.b();
-        int M2 = pl.M(4.0f) + ep9.x(6.0f, b - 1, pl.M(7.0f) * b);
+        int M2 = pl.M(4.0f) + io9.y(6.0f, b - 1, pl.M(7.0f) * b);
         float f = cwVar.x + cwVar.w;
         if (M2 < getMeasuredWidth()) {
             M = (getMeasuredWidth() - M2) / 2.0f;

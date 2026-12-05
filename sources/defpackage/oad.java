@@ -1,42 +1,36 @@
 package defpackage;
-public final class oad extends acd {
-    public final byte h;
-    public final Object n;
 
-    public oad(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
+import android.view.View;
+import android.view.WindowInsets;
+public class oad extends nad {
+    public static final tad r;
+
+    static {
+        WindowInsets windowInsets;
+        windowInsets = WindowInsets.CONSUMED;
+        r = tad.h(null, windowInsets);
+    }
+
+    public oad(tad tadVar, WindowInsets windowInsets) {
+        super(tadVar, windowInsets);
     }
 
     @Override
-    public final void b() {
-        switch (this.h) {
-            case 0:
-                pad padVar = (pad) ((gea) this.n).b;
-                padVar.b.b("unlinkToDeath", new Object[0]);
-                padVar.n.asBinder().unlinkToDeath(padVar.k, 0);
-                padVar.n = null;
-                padVar.g = false;
-                return;
-            default:
-                synchronized (((pad) this.n).f) {
-                    if (((pad) this.n).l.get() > 0 && ((pad) this.n).l.decrementAndGet() > 0) {
-                        ((pad) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    pad padVar2 = (pad) this.n;
-                    if (padVar2.n != null) {
-                        padVar2.b.b("Unbind from service.", new Object[0]);
-                        pad padVar3 = (pad) this.n;
-                        padVar3.a.unbindService(padVar3.m);
-                        padVar2 = (pad) this.n;
-                        padVar2.g = false;
-                        padVar2.n = null;
-                        padVar2.m = null;
-                    }
-                    padVar2.e();
-                    return;
-                }
-        }
+    public nu5 f(int i) {
+        return nu5.c(this.c.getInsets(rad.a(i)));
+    }
+
+    @Override
+    public nu5 g(int i) {
+        return nu5.c(this.c.getInsetsIgnoringVisibility(rad.a(i)));
+    }
+
+    @Override
+    public boolean p(int i) {
+        return this.c.isVisible(rad.a(i));
+    }
+
+    @Override
+    public final void d(View view) {
     }
 }

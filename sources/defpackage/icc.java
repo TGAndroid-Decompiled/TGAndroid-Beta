@@ -1,10 +1,11 @@
 package defpackage;
-public final class icc {
-    public final String a;
-    public final byte[] b;
 
-    public icc(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-    }
+import java.util.ArrayList;
+public final class icc {
+    public tcb a;
+    public String d;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public int e = 80;
+    public int f = -1;
 }

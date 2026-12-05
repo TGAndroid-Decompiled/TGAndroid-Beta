@@ -1,104 +1,60 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-public final class lk9 implements jsb {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.Log;
+public final class lk9 {
+    public final byte a;
 
-    public lk9(StaticLayout staticLayout, Rect rect) {
-        this.b = staticLayout;
-        this.c = rect;
+    public lk9(byte b) {
+        this.a = b;
     }
 
-    @Override
-    public final Layout a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return (StaticLayout) obj;
-            default:
-                x7d x7dVar = (x7d) obj;
-                y7d y7dVar = x7dVar.h;
-                if (y7dVar == null) {
-                    y7d y7dVar2 = new y7d(x7dVar);
-                    x7dVar.h = y7dVar2;
-                    return y7dVar2;
-                }
-                return y7dVar;
-        }
-    }
-
-    @Override
-    public final Rect c() {
+    public final Drawable a(Context context, XmlResourceParser xmlResourceParser, AttributeSet attributeSet, Resources.Theme theme) {
         switch (this.a) {
             case 0:
-                return (Rect) this.c;
-            default:
-                return null;
-        }
-    }
-
-    @Override
-    public final CharSequence getPrefix() {
-        byte b = this.a;
-        return null;
-    }
-
-    @Override
-    public final int getRow() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((xr9) this.c).X;
-        }
-    }
-
-    @Override
-    public final CharSequence getText() {
-        switch (this.a) {
-            case 0:
-                StaticLayout staticLayout = (StaticLayout) this.b;
-                if (staticLayout == null) {
+                String classAttribute = attributeSet.getClassAttribute();
+                if (classAttribute == null) {
                     return null;
                 }
-                return staticLayout.getText();
-            default:
-                Layout a = a();
-                if (a == null) {
+                try {
+                    Drawable drawable = (Drawable) lk9.class.getClassLoader().loadClass(classAttribute).asSubclass(Drawable.class).getDeclaredConstructor(null).newInstance(null);
+                    kr2.c(drawable, context.getResources(), xmlResourceParser, attributeSet, theme);
+                    return drawable;
+                } catch (Exception e) {
+                    Log.e("DrawableDelegate", "Exception while inflating <drawable>", e);
                     return null;
                 }
-                return a.getText();
-        }
-    }
-
-    @Override
-    public final int getX() {
-        switch (this.a) {
-            case 0:
-                return 0;
+            case 1:
+                try {
+                    return ln.c(context, context.getResources(), xmlResourceParser, attributeSet, theme);
+                } catch (Exception e2) {
+                    Log.e("AsldcInflateDelegate", "Exception while inflating <animated-selector>", e2);
+                    return null;
+                }
+            case 2:
+                try {
+                    Resources resources = context.getResources();
+                    zn znVar = new zn(context);
+                    znVar.inflate(resources, xmlResourceParser, attributeSet, theme);
+                    return znVar;
+                } catch (Exception e3) {
+                    Log.e("AvdcInflateDelegate", "Exception while inflating <animated-vector>", e3);
+                    return null;
+                }
             default:
-                xr9 xr9Var = (xr9) this.c;
-                return (xr9Var.V - xr9Var.m0) + ((x7d) this.b).b;
+                try {
+                    Resources resources2 = context.getResources();
+                    hlc hlcVar = new hlc();
+                    hlcVar.inflate(resources2, xmlResourceParser, attributeSet, theme);
+                    return hlcVar;
+                } catch (Exception e4) {
+                    Log.e("VdcInflateDelegate", "Exception while inflating <vector>", e4);
+                    return null;
+                }
         }
-    }
-
-    @Override
-    public final int getY() {
-        switch (this.a) {
-            case 0:
-                return 0;
-            default:
-                return ((xr9) this.c).W + ((x7d) this.b).c;
-        }
-    }
-
-    public lk9(xr9 xr9Var, x7d x7dVar) {
-        this.c = xr9Var;
-        this.b = x7dVar;
     }
 }

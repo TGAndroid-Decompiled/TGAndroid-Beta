@@ -1,43 +1,42 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class wbc implements lab {
-    public final TLRPC.InputStickerSet a;
-    public final bcc b;
+public final class wbc implements Runnable {
+    public final byte a;
+    public final ncc b;
+    public final long c;
 
-    public wbc(bcc bccVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = bccVar;
-        this.a = inputStickerSet;
+    public wbc(ncc nccVar, long j, byte b) {
+        this.a = b;
+        this.b = nccVar;
+        this.c = j;
     }
 
     @Override
-    public final void a() {
-        bcc bccVar = this.b;
-        sc9 adapter = bccVar.n.getAdapter();
-        acc accVar = bccVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == accVar) {
-            while (i < accVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) accVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    accVar.F(stickerSetCovered, null);
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        ncc nccVar = this.b;
+        switch (b) {
+            case 0:
+                rt7.f(nccVar.currentAccount).k(133, Long.valueOf(j));
+                return;
+            default:
+                ArrayList arrayList = (ArrayList) nccVar.n.U.f(j);
+                if (arrayList != null) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        e97 e97Var = (e97) arrayList.get(i);
+                        if (e97Var != null && e97Var.k != null) {
+                            arrayList2.add(nccVar.getMessagesStorage().e0(e97Var.f1(), e97.B0(e97Var.k)));
+                        } else {
+                            arrayList2.add(null);
+                        }
+                    }
+                    pl.e3(new lw6(nccVar, arrayList2, arrayList, (byte) 5));
                     return;
                 }
-                i++;
-            }
-            return;
-        }
-        uab uabVar = bccVar.w;
-        ArrayList arrayList = uabVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                uabVar.F(stickerSetCovered2, null);
                 return;
-            }
-            i++;
         }
     }
 }

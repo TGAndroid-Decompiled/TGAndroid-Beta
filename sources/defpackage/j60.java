@@ -1,10 +1,10 @@
 package defpackage;
-public final class j60 implements xv7 {
+public final class j60 implements gx7 {
     public static final j60 a = new Object();
-    public static final ld4 b = ld4.c("originAssociatedProductId");
+    public static final ud4 b = ud4.c("originAssociatedProductId");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ((yv7) obj2).a(b, ((sa0) ((da4) obj)).a);
+        ((hx7) obj2).a(b, ((sa0) ((ca4) obj)).a);
     }
 }

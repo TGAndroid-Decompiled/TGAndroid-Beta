@@ -1,6 +1,4 @@
 package defpackage;
-public interface zz9 {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
-
-    void onScrollProgress(int i, int i2, int i3, int i4);
+public final class zz9 extends a0a {
+    public long d;
 }

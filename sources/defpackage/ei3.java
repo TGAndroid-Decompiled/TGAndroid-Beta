@@ -1,40 +1,51 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class ei3 implements qic {
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
+public final class ei3 implements Runnable {
     public final byte a;
-    public final int b;
+    public final gk3 b;
 
-    public ei3(int i, byte b) {
+    public ei3(gk3 gk3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = gk3Var;
     }
 
     @Override
-    public final void a(Object obj) {
-        ArrayList<TLRPC.EmojiGroup> arrayList;
+    public final void run() {
+        int i;
+        int i2;
         byte b = this.a;
-        int i = this.b;
+        gk3 gk3Var = this.b;
         switch (b) {
             case 0:
-                ni3 ni3Var = (ni3) ((View) obj);
-                ni3Var.invalidate();
-                ni3Var.E.setTextColor(i);
-                return;
-            default:
-                TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
-                if (tL_messages_emojiGroups != null && (arrayList = tL_messages_emojiGroups.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.EmojiGroup emojiGroup = arrayList.get(i2);
-                        i2++;
-                        em.g(i).b(emojiGroup.icon_emoji_id, null);
-                    }
+                rl3 rl3Var = gk3Var.P0;
+                if (rl3Var.M && rl3Var.v3().H()) {
+                    rl3Var.F0.h();
+                    return;
+                } else {
+                    rl3Var.R4(true, true);
                     return;
                 }
+            case 1:
+                gk3Var.P0.F0.j(0L);
+                return;
+            case 2:
+                Bundle bundle = new Bundle();
+                rl3 rl3Var2 = gk3Var.P0;
+                i = ((e) rl3Var2).currentAccount;
+                bundle.putLong("dialog_id", nic.h(i).e());
+                bundle.putInt("type", 1);
+                bundle.putInt("start_from", 9);
+                rl3Var2.presentFragment(new pq6(bundle, null));
+                return;
+            default:
+                Bundle bundle2 = new Bundle();
+                rl3 rl3Var3 = gk3Var.P0;
+                i2 = ((e) rl3Var3).currentAccount;
+                bundle2.putLong("dialog_id", nic.h(i2).e());
+                bundle2.putInt("type", 1);
+                rl3Var3.presentFragment(new pq6(bundle2, null));
                 return;
         }
     }

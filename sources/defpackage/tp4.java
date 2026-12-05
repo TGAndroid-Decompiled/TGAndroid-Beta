@@ -1,19 +1,15 @@
 package defpackage;
-public final class tp4 extends yy2 {
-    public Object a;
-    public int b;
-    public final up4 c;
-    public qp4 d;
+public final class tp4 implements op4 {
+    public final ghd a;
+    public final w93 b;
 
-    public tp4(up4 up4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.c = up4Var;
+    public tp4(ghd ghdVar, w93 w93Var) {
+        this.a = ghdVar;
+        this.b = w93Var;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= Integer.MIN_VALUE;
-        return this.c.k(null, this);
+    public final java.lang.Object k(defpackage.pp4 r9, defpackage.wy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tp4.k(pp4, wy2):java.lang.Object");
     }
 }

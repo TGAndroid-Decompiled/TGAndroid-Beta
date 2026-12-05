@@ -1,38 +1,21 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class t0a implements b1a {
-    public final fw2 a;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
+public abstract class t0a {
+    public final String a;
 
-    public t0a(fw2 fw2Var) {
-        this.a = fw2Var;
+    public t0a(String str) {
+        this.a = str;
     }
 
-    @Override
-    public final boolean C1(int i) {
-        return true;
+    public String a() {
+        return ag6.M0(2131743139, null);
     }
 
-    @Override
-    public final bm6 D0() {
-        return null;
-    }
+    public abstract String b();
 
-    @Override
-    public final bm6 a1() {
-        return null;
-    }
+    public abstract void c(e eVar);
 
-    @Override
-    public final void o(int i) {
-        fw2 fw2Var = this.a;
-        fw2Var.f();
-        if (i != 0) {
-            fw2Var.F();
-        }
-    }
-
-    @Override
-    public final void X1(ArrayList arrayList) {
-    }
+    public abstract void d(ImageReceiver imageReceiver);
 }

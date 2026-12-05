@@ -51,7 +51,7 @@ public final class lv0 implements DialogInterface.OnDismissListener {
                     ly0Var.dismiss();
                     ly0VarArr[0] = null;
                 }
-                sv7.a = null;
+                bx7.a = null;
                 ly0 ly0Var2 = ly0VarArr2[0];
                 if (ly0Var2 != null) {
                     ly0Var2.dismiss();
@@ -60,13 +60,13 @@ public final class lv0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 2:
-                qic qicVar = (qic) obj3;
+                fkc fkcVar = (fkc) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
-                jic jicVar = (jic) obj;
-                if (qicVar != null && !zArr[0]) {
-                    qicVar.a(Boolean.FALSE);
+                yjc yjcVar = (yjc) obj;
+                if (fkcVar != null && !zArr[0]) {
+                    fkcVar.a(Boolean.FALSE);
                     if (!zArr2[0]) {
-                        jicVar.a("cancelled", 0L);
+                        yjcVar.a("cancelled", 0L);
                         zArr2[0] = true;
                         return;
                     }
@@ -74,13 +74,13 @@ public final class lv0 implements DialogInterface.OnDismissListener {
                 }
                 return;
             default:
-                qic qicVar2 = (qic) obj3;
+                fkc fkcVar2 = (fkc) obj3;
                 boolean[] zArr3 = (boolean[]) obj2;
-                qic qicVar3 = (qic) obj;
-                if (qicVar2 != null && !zArr[0]) {
-                    qicVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && qicVar3 != null) {
-                        qicVar3.a("cancelled");
+                fkc fkcVar3 = (fkc) obj;
+                if (fkcVar2 != null && !zArr[0]) {
+                    fkcVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && fkcVar3 != null) {
+                        fkcVar3.a("cancelled");
                         zArr3[0] = true;
                         return;
                     }
@@ -90,9 +90,9 @@ public final class lv0 implements DialogInterface.OnDismissListener {
         }
     }
 
-    public lv0(c3b c3bVar, qic qicVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public lv0(o4b o4bVar, fkc fkcVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
         this.a = b;
-        this.c = qicVar;
+        this.c = fkcVar;
         this.b = zArr;
         this.d = zArr2;
         this.e = obj;

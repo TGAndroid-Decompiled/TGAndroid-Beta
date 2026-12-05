@@ -1,109 +1,87 @@
 package defpackage;
 
-import android.net.Uri;
-import android.system.ErrnoException;
-import android.system.OsConstants;
-import android.text.TextUtils;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-public final class pd4 extends qg0 {
-    public RandomAccessFile a;
-    public Uri b;
+import android.os.SystemClock;
+import org.telegram.ui.ActionBar.e;
+public final class pd4 {
+    public final ad4 a;
+    public jd4 b;
     public long c;
     public boolean d;
+    public boolean e;
+    public boolean f;
+    public e g;
 
-    @Override
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                RandomAccessFile randomAccessFile = this.a;
-                if (randomAccessFile != null) {
-                    randomAccessFile.close();
-                }
-            } catch (IOException e) {
-                throw new k93(e, 2000);
+    public pd4(zt3 zt3Var, ad4 ad4Var) {
+        this.a = ad4Var;
+    }
+
+    public final void a(jd4 jd4Var, boolean z, boolean z2) {
+        boolean z3;
+        b();
+        this.b = jd4Var;
+        this.c = SystemClock.uptimeMillis();
+        this.d = z;
+        if (z && z2) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        this.e = z3;
+        this.g = null;
+        this.f = true;
+    }
+
+    public final void b() {
+        Integer num;
+        jd4 jd4Var = this.b;
+        if (jd4Var != null) {
+            this.b = null;
+            if (this.e) {
+                num = Integer.valueOf((int) (SystemClock.uptimeMillis() - this.c));
+            } else {
+                num = null;
             }
-        } finally {
-            this.a = null;
-            if (this.d) {
-                this.d = false;
-                transferEnded();
+            String str = this.a.b;
+            if (jd4Var == gd4.h) {
+                gd4.h = null;
+            }
+            jd4Var.i = num;
+            if (str != null) {
+                gd4.e.postRunnable(new zc4(str, jd4Var, (byte) 0));
             }
         }
     }
 
-    @Override
-    public final Uri getUri() {
-        return this.b;
+    public final void c(boolean z, boolean z2, boolean z3, e eVar) {
+        boolean z4;
+        boolean z5 = false;
+        if (this.b != null && SystemClock.uptimeMillis() - this.c >= 3600000) {
+            z4 = true;
+        } else {
+            z4 = false;
+        }
+        jd4 jd4Var = this.b;
+        if (jd4Var != null && (!z || z4)) {
+            this.e = true;
+        }
+        if (jd4Var != null && !z && this.g == null) {
+            this.g = eVar;
+        }
+        e eVar2 = this.g;
+        if (eVar2 != null && eVar != eVar2) {
+            z5 = true;
+        }
+        if (jd4Var != null && this.e && (z4 || (!this.d ? !((!z2 || this.f) && !z5) : !z3))) {
+            b();
+        }
+        this.f = z2;
     }
 
-    @Override
-    public final long open(n93 n93Var) {
-        Uri uri = n93Var.a;
-        long j = n93Var.e;
-        this.b = uri;
-        transferInitializing(n93Var);
-        int i = 2006;
-        try {
-            String path = uri.getPath();
-            path.getClass();
-            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
-            this.a = randomAccessFile;
-            try {
-                randomAccessFile.seek(j);
-                long j2 = n93Var.f;
-                if (j2 == -1) {
-                    j2 = this.a.length() - j;
-                }
-                this.c = j2;
-                if (j2 >= 0) {
-                    this.d = true;
-                    transferStarted(n93Var);
-                    return this.c;
-                }
-                throw new k93(null, null, 2008);
-            } catch (IOException e) {
-                throw new k93(e, 2000);
+    public final void d(long j) {
+        if (this.b != null) {
+            if ((!this.d || !this.e) && j >= this.c + 1000) {
+                b();
             }
-        } catch (FileNotFoundException e2) {
-            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
-                throw new k93(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2005 : 2005);
-            }
-            String path2 = uri.getPath();
-            String query = uri.getQuery();
-            String fragment = uri.getFragment();
-            StringBuilder l = zzb.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
-            l.append(fragment);
-            throw new k93(l.toString(), e2, 1004);
-        } catch (SecurityException e3) {
-            throw new k93(e3, 2006);
-        } catch (RuntimeException e4) {
-            throw new k93(e4, 2000);
-        }
-    }
-
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.c;
-        if (j == 0) {
-            return -1;
-        }
-        try {
-            RandomAccessFile randomAccessFile = this.a;
-            String str = hic.a;
-            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
-            if (read > 0) {
-                this.c -= read;
-                bytesTransferred(read);
-            }
-            return read;
-        } catch (IOException e) {
-            throw new k93(e, 2000);
         }
     }
 }

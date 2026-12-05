@@ -46,70 +46,70 @@ public final class r91 implements RequestDelegate {
                 }
                 return;
             case 1:
-                pl.e3(new ie7((mv1) obj, tLObject, z, (byte) 10));
+                pl.e3(new re7((lv1) obj, tLObject, z, (byte) 10));
                 return;
             case 2:
-                va2 va2Var = (va2) obj;
+                ua2 ua2Var = (ua2) obj;
                 if (tLObject instanceof TLRPC.Updates) {
-                    va2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
-                    pl.e3(new xgc((byte) 11, va2Var, z));
+                    ua2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    pl.e3(new mic((byte) 11, ua2Var, z));
                     return;
                 }
-                pl.e3(new qa2(va2Var, (byte) 3));
+                pl.e3(new pa2(ua2Var, (byte) 3));
                 return;
             case 3:
-                pl.e3(new tg((kb2) obj, tL_error, tLObject, this.b, (byte) 9));
+                pl.e3(new tg((jb2) obj, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 4:
-                pl.e3(new ie7((sw4) obj, tLObject, z, (byte) 21));
+                pl.e3(new re7((bx4) obj, tLObject, z, (byte) 21));
                 return;
             case 5:
-                pl.e3(new tg((yg5) obj, tL_error, tLObject, this.b, (byte) 21));
+                pl.e3(new tg((fh5) obj, tL_error, tLObject, this.b, (byte) 21));
                 return;
             case 6:
-                ah7 ah7Var = (ah7) obj;
+                kh7 kh7Var = (kh7) obj;
                 if (tL_error == null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     if (z) {
                         for (int i = 0; i < updates.updates.size(); i++) {
                             TLRPC.Update update = updates.updates.get(i);
                             if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                ah7Var.F0 = System.currentTimeMillis() - 4000;
+                                kh7Var.F0 = System.currentTimeMillis() - 4000;
                             }
                         }
                     }
-                    ah7Var.Z3(updates, false);
+                    kh7Var.Z3(updates, false);
                     return;
                 }
                 return;
             case 7:
-                pl.e3(new rf7((q58) obj, tL_error, tLObject, this.b, (byte) 7));
+                pl.e3(new ag7((a78) obj, tL_error, tLObject, this.b, (byte) 9));
                 return;
             case 8:
                 p pVar = (p) obj;
                 pVar.getClass();
-                pl.e3(new rf7(pVar, tL_error, tLObject, this.b, (byte) 9));
+                pl.e3(new ag7(pVar, tL_error, tLObject, this.b, (byte) 11));
                 return;
             case 9:
-                pl.e3(new bb8((wb8) obj, tL_error, tLObject, z));
+                pl.e3(new bc8((ed8) obj, tL_error, tLObject, z));
                 return;
             case 10:
-                ke8 ke8Var = (ke8) obj;
+                sf8 sf8Var = (sf8) obj;
                 if (tLObject != null) {
-                    pl.e3(new tv6(ke8Var, tLObject, z, (byte) 11));
+                    pl.e3(new dw6(sf8Var, tLObject, z, (byte) 11));
                     return;
                 }
                 return;
             case 11:
-                pdc pdcVar = (pdc) obj;
-                pdcVar.getClass();
-                pl.e3(new rf7(pdcVar, tL_error, tLObject, this.b, (byte) 19));
+                efc efcVar = (efc) obj;
+                efcVar.getClass();
+                pl.e3(new ag7(efcVar, tL_error, tLObject, this.b, (byte) 21));
                 return;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 return;
             default:
-                pl.e3(new i2d((WallpapersListActivity) obj, tLObject, z, (byte) 0));
+                pl.e3(new htc((WallpapersListActivity) obj, tLObject, z, (byte) 1));
                 return;
         }
     }

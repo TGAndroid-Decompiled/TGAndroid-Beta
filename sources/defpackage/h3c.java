@@ -1,28 +1,17 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h3c extends x1 {
-    public static final Parcelable.Creator<h3c> CREATOR = new w1((byte) 3);
-    public int c;
-    public boolean d;
-
-    public h3c(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        boolean z;
-        this.c = parcel.readInt();
-        if (parcel.readInt() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.d = z;
+public enum h3c extends f4c {
+    public h3c() {
+        super("CharacterReferenceInRcdata", 3);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        int[] c = p1cVar.c(null, false);
+        if (c == null) {
+            p1cVar.f('&');
+        } else {
+            p1cVar.h(new String(c, 0, c.length));
+        }
+        p1cVar.c = f4c.c;
     }
 }

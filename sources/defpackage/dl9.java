@@ -1,43 +1,29 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
-public final class dl9 extends View implements ptb {
-    public final stb a;
-    public final Paint b;
-    public kl0 c;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public class dl9 implements Parcelable {
+    public static final Parcelable.Creator<dl9> CREATOR = new u17((byte) 18);
+    public fp5 a;
 
-    public dl9(Context context, stb stbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = stbVar;
-        updateColors();
+    @Override
+    public final int describeContents() {
+        return 0;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.wl));
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            fp5 fp5Var = this.a;
+            if (fp5Var == null) {
+                fp5Var = new cl9(this);
+                this.a = fp5Var;
+            }
+            parcel.writeStrongBinder(fp5Var.asBinder());
+        }
     }
 
-    public kl0 getRow() {
-        return this.c;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, pl.M(6.0f), getMeasuredWidth(), pl.M(6.0f) + 1, this.b);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(6.0f) + 1);
-    }
-
-    @Override
-    public final void updateColors() {
-        this.b.setColor(wtb.v0(wtb.wl, this.a));
+    public void a(int i, Bundle bundle) {
     }
 }

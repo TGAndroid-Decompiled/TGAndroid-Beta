@@ -5,12 +5,12 @@ import android.animation.AnimatorListenerAdapter;
 import java.util.concurrent.atomic.AtomicBoolean;
 public final class ba1 extends AnimatorListenerAdapter {
     public final AtomicBoolean a;
-    public final oa6 b;
+    public final ya6 b;
     public final String c;
 
-    public ba1(AtomicBoolean atomicBoolean, oa6 oa6Var, String str) {
+    public ba1(AtomicBoolean atomicBoolean, ya6 ya6Var, String str) {
         this.a = atomicBoolean;
-        this.b = oa6Var;
+        this.b = ya6Var;
         this.c = str;
     }
 

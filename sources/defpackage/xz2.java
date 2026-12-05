@@ -1,5 +1,4 @@
 package defpackage;
-
-import java.io.IOException;
-public final class xz2 extends IOException {
+public interface xz2 {
+    void k(long j);
 }

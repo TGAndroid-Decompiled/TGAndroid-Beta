@@ -1,44 +1,17 @@
 package defpackage;
+public final class f65 implements ckc {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
-public final class f65 implements Runnable {
-    public volatile boolean a;
-    public Runnable b;
-    public final String c;
-    public final TL_wallet.nftItem d;
-    public final String e;
-    public final jic f;
-    public final c h;
-
-    public f65(c cVar, String str, TL_wallet.nftItem nftitem, String str2, jic jicVar) {
-        this.h = cVar;
-        this.c = str;
-        this.d = nftitem;
-        this.e = str2;
-        this.f = jicVar;
+    public f65(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
     @Override
-    public final synchronized void run() {
-        try {
-            try {
-                if (this.a) {
-                    return;
-                }
-                WalletEngine2 walletEngine2 = this.h.b;
-                String str = this.c;
-                TL_wallet.nftItem nftitem = this.d;
-                String str2 = nftitem.address;
-                String str3 = this.e;
-                this.b = walletEngine2.emulateSendNFT(str, str2, str3, new mv0(this, nftitem, str3, this.f, (byte) 6));
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
-        }
+    public final void a(java.lang.Object r19, java.lang.Object r20, java.lang.Object r21, java.lang.Object r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f65.a(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

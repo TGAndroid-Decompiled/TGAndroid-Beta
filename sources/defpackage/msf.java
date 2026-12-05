@@ -1,121 +1,170 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public final class msf extends cgc {
-    public final byte b;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+public final class msf extends hqf implements RandomAccess, osf {
+    public final List b;
 
-    public msf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        new msf();
+    }
+
+    public msf(int i) {
+        super(true);
+        ArrayList arrayList = new ArrayList(i);
+        this.b = arrayList;
     }
 
     @Override
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-            default:
-                return Double.longBitsToDouble(unsafe.getLong(obj, j));
-        }
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
     }
 
     @Override
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
-            default:
-                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof osf) {
+            collection = ((osf) collection).zzh();
         }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
     }
 
     @Override
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (nsf.g) {
-                    nsf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    nsf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-            default:
-                if (nsf.g) {
-                    nsf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                } else {
-                    nsf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    return;
-                }
-        }
+    public final Object b(int i) {
+        return this.b.get(i);
     }
 
     @Override
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (nsf.g) {
-                    nsf.c(obj, j, b);
-                    return;
-                } else {
-                    nsf.d(obj, j, b);
-                    return;
-                }
-            default:
-                if (nsf.g) {
-                    nsf.c(obj, j, b);
-                    return;
-                } else {
-                    nsf.d(obj, j, b);
-                    return;
-                }
-        }
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
     }
 
     @Override
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                return;
+    public final String get(int i) {
+        String str;
+        List list = this.b;
+        Object obj = list.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
         }
+        if (obj instanceof tqf) {
+            tqf tqfVar = (tqf) obj;
+            Charset charset = asf.a;
+            if (tqfVar.j() == 0) {
+                str = "";
+            } else {
+                str = new String(tqfVar.b, 0, tqfVar.j(), charset);
+            }
+            int j = tqfVar.j();
+            byte[] bArr = tqfVar.b;
+            fuf.a.getClass();
+            if (mod.b(j, bArr)) {
+                list.set(i, str);
+            }
+            return str;
+        }
+        byte[] bArr2 = (byte[]) obj;
+        String str2 = new String(bArr2, asf.a);
+        mod modVar = fuf.a;
+        int length = bArr2.length;
+        modVar.getClass();
+        if (mod.b(length, bArr2)) {
+            list.set(i, str2);
+        }
+        return str2;
     }
 
     @Override
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                return;
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
         }
+        if (remove instanceof tqf) {
+            tqf tqfVar = (tqf) remove;
+            Charset charset = asf.a;
+            if (tqfVar.j() == 0) {
+                return "";
+            }
+            return new String(tqfVar.b, 0, tqfVar.j(), charset);
+        }
+        return new String((byte[]) remove, asf.a);
     }
 
     @Override
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (nsf.g) {
-                    return nsf.j(obj, j);
-                }
-                return nsf.k(obj, j);
-            default:
-                if (nsf.g) {
-                    return nsf.j(obj, j);
-                }
-                return nsf.k(obj, j);
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
         }
+        if (obj2 instanceof tqf) {
+            tqf tqfVar = (tqf) obj2;
+            Charset charset = asf.a;
+            if (tqfVar.j() == 0) {
+                return "";
+            }
+            return new String(tqfVar.b, 0, tqfVar.j(), charset);
+        }
+        return new String((byte[]) obj2, asf.a);
+    }
+
+    @Override
+    public final int size() {
+        return this.b.size();
+    }
+
+    @Override
+    public final osf zzd() {
+        if (this.a) {
+            return new auf(this);
+        }
+        return this;
+    }
+
+    @Override
+    public final zrf zzg(int i) {
+        List list = this.b;
+        if (i >= list.size()) {
+            ArrayList arrayList = new ArrayList(i);
+            arrayList.addAll(list);
+            return new msf(arrayList);
+        }
+        ab8.i();
+        return null;
+    }
+
+    @Override
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    public msf(ArrayList arrayList) {
+        super(true);
+        this.b = arrayList;
+    }
+
+    public msf() {
+        super(false);
+        this.b = Collections.EMPTY_LIST;
+    }
+
+    @Override
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

@@ -1,17 +1,55 @@
 package defpackage;
-public final class rre implements xv7 {
-    public static final rre a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)));
+import java.util.Arrays;
+public final class rre extends pse {
+    public final long a;
+
+    public rre(long j) {
+        this.a = j;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final int compareTo(Object obj) {
+        pse pseVar = (pse) obj;
+        if (zza() != pseVar.zza()) {
+            return zza() - pseVar.zza();
         }
-        throw new ClassCastException();
+        int i = (Math.abs(this.a) > Math.abs(((rre) pseVar).a) ? 1 : (Math.abs(this.a) == Math.abs(((rre) pseVar).a) ? 0 : -1));
+        if (i < 0) {
+            return -1;
+        }
+        if (i > 0) {
+            return 1;
+        }
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && rre.class == obj.getClass() && this.a == ((rre) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override
+    public final int zza() {
+        byte b;
+        if (this.a >= 0) {
+            b = 0;
+        } else {
+            b = 32;
+        }
+        return pse.c(b);
     }
 }

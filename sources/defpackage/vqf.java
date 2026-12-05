@@ -1,7 +1,17 @@
 package defpackage;
+public abstract class vqf {
+    public static ubf a;
 
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class vqf extends Binder implements wqf, IInterface {
-    public static final int a = 0;
+    public static synchronized dqf a(gpf gpfVar) {
+        dqf dqfVar;
+        synchronized (vqf.class) {
+            ubf ubfVar = a;
+            if (ubfVar == null) {
+                ubfVar = new ubf((byte) 3);
+                a = ubfVar;
+            }
+            dqfVar = (dqf) ubfVar.c(gpfVar);
+        }
+        return dqfVar;
+    }
 }

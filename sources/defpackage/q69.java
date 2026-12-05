@@ -1,29 +1,74 @@
 package defpackage;
 
-import android.view.animation.Interpolator;
-public final class q69 implements Interpolator {
-    public final boolean a;
-    public final float b;
-    public final float c;
-    public final Interpolator d;
+import android.graphics.Bitmap;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import java.nio.ByteBuffer;
+public final class q69 implements Runnable {
+    public final byte a;
+    public final z69 b;
+    public final int c;
 
-    public q69(boolean z, float f, float f2, Interpolator interpolator) {
-        this.a = z;
-        this.b = f;
-        this.c = f2;
-        this.d = interpolator;
+    public q69(z69 z69Var, int i, byte b) {
+        this.a = b;
+        this.b = z69Var;
+        this.c = i;
     }
 
     @Override
-    public final float getInterpolation(float f) {
-        boolean z = this.a;
-        float f2 = this.b;
-        float f3 = this.c;
-        Interpolator interpolator = this.d;
-        float f4 = (f - f2) / (f3 - f2);
-        if (z) {
-            return 1.0f - interpolator.getInterpolation(1.0f - yze.a(f4, 0.0f, 1.0f));
+    public final void run() {
+        float M;
+        byte[] bArr;
+        switch (this.a) {
+            case 0:
+                z69 z69Var = this.b;
+                int i = this.c;
+                synchronized (z69.class) {
+                    if (z69.N9 != null) {
+                        bArr = z69.N9;
+                    } else {
+                        float M2 = pl.M(30.0f) / 4.0f;
+                        int ceil = (int) Math.ceil(3.0f * M);
+                        int ceil2 = ((int) Math.ceil(M2)) + ceil + 1;
+                        int i2 = (ceil2 << 1) + 2;
+                        Bitmap createBitmap = Bitmap.createBitmap(i2, i2, Bitmap.Config.ARGB_8888);
+                        Paint paint = new Paint(1);
+                        paint.setMaskFilter(new BlurMaskFilter(zt2.B(((pl.M(24.0f) * 0.57735f) + 0.5f) / 4.0f, 0.5f, 0.57735f, 0.1f), BlurMaskFilter.Blur.NORMAL));
+                        float f = ceil;
+                        float f2 = i2 - ceil;
+                        new Canvas(createBitmap).drawRoundRect(f, f, f2, f2, M2, M2, paint);
+                        Bitmap extractAlpha = createBitmap.extractAlpha();
+                        createBitmap.recycle();
+                        int rowBytes = extractAlpha.getRowBytes();
+                        byte[] bArr2 = new byte[rowBytes * i2];
+                        byte[] bArr3 = new byte[i2 * i2];
+                        extractAlpha.copyPixelsToBuffer(ByteBuffer.wrap(bArr2));
+                        extractAlpha.recycle();
+                        for (int i3 = 0; i3 < i2; i3++) {
+                            System.arraycopy(bArr2, i3 * rowBytes, bArr3, i3 * i2, i2);
+                        }
+                        z69.O9 = i2;
+                        z69.P9 = ceil;
+                        z69.Q9 = ceil2;
+                        z69.N9 = bArr3;
+                        bArr = bArr3;
+                    }
+                }
+                int i4 = z69.O9;
+                Bitmap createBitmap2 = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
+                int[] iArr = new int[i4 * i4];
+                z69.s(iArr, bArr, i);
+                createBitmap2.setPixels(iArr, 0, i4, 0, 0, i4, i4);
+                createBitmap2.prepareToDraw();
+                pl.e3(new g86(z69Var, createBitmap2, iArr, i, (byte) 23));
+                return;
+            case 1:
+                this.b.F0(this.c);
+                return;
+            default:
+                this.b.F0(this.c);
+                return;
         }
-        return interpolator.getInterpolation(yze.a(f4, 0.0f, 1.0f));
     }
 }

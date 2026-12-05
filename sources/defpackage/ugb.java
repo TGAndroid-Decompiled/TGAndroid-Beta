@@ -1,76 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
-import android.app.Dialog;
-import org.telegram.ui.ActionBar.e;
-public final class ugb extends e {
-    public final byte a;
-    public final ohb b;
+import android.content.Context;
+import android.widget.FrameLayout;
+public final class ugb extends chb {
+    public final ahb N;
 
-    public ugb(ohb ohbVar, byte b) {
-        super(null);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = ohbVar;
-                super(null);
-                this.currentAccount = ohbVar.c;
-                return;
-            default:
-                this.b = ohbVar;
-                return;
+    public ugb(ahb ahbVar, Context context, hvb hvbVar, rgb rgbVar) {
+        super(context, hvbVar, rgbVar);
+        this.N = ahbVar;
+    }
+
+    @Override
+    public final void setContainerHeight(float f) {
+        int paddingTop;
+        super.setContainerHeight(f);
+        ahb ahbVar = this.N;
+        q95 q95Var = ahbVar.E;
+        float y = getY();
+        FrameLayout frameLayout = ahbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
+        }
+        q95Var.setTranslationY((Math.min(pl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 
     @Override
-    public final Activity getParentActivity() {
-        byte b = this.a;
-        ohb ohbVar = this.b;
-        switch (b) {
-            case 0:
-                return ohbVar.b;
-            default:
-                return ohbVar.b;
+    public final void setTranslationY(float f) {
+        int paddingTop;
+        super.setTranslationY(f);
+        ahb ahbVar = this.N;
+        q95 q95Var = ahbVar.E;
+        float y = getY();
+        FrameLayout frameLayout = ahbVar.e;
+        if (frameLayout == null) {
+            paddingTop = 0;
+        } else {
+            paddingTop = frameLayout.getPaddingTop();
         }
-    }
-
-    @Override
-    public final stb getResourceProvider() {
-        byte b = this.a;
-        ohb ohbVar = this.b;
-        switch (b) {
-            case 0:
-                return new ov0(ohbVar.a, (byte) 8);
-            default:
-                return new ov0(ohbVar.a, (byte) 9);
-        }
-    }
-
-    @Override
-    public final boolean isLightStatusBar() {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 0:
-                this.b.T();
-                return false;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 1:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
+        q95Var.setTranslationY((Math.min(pl.M(150.0f), this.K) + (y - paddingTop)) - 1.0f);
+        if (frameLayout != null) {
+            frameLayout.invalidate();
         }
     }
 }

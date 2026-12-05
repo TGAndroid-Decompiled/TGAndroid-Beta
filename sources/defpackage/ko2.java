@@ -13,20 +13,20 @@ import android.widget.LinearLayout;
 import org.telegram.ui.Components.EditTextBoldCursor;
 public final class ko2 extends ly0 {
     public static final int p1 = 0;
-    public final ii2 h1;
+    public final hi2 h1;
     public final ImageView i1;
-    public final co2 j1;
+    public final bo2 j1;
     private Path k1;
     public int l1;
-    public mv2 m1;
+    public lv2 m1;
     public ey n1;
     public boolean o1;
 
-    public ko2(Context context, stb stbVar) {
-        super(1, stbVar, context, true);
+    public ko2(Context context, hvb hvbVar) {
+        super(1, hvbVar, context, true);
         this.k1 = new Path();
-        H(-14342875);
-        Drawable mutate = context.getResources().getDrawable(2131232748).mutate();
+        G(-14342875);
+        Drawable mutate = context.getResources().getDrawable(2131232752).mutate();
         this.q0 = mutate;
         mutate.setColorFilter(new PorterDuffColorFilter(-14342875, PorterDuff.Mode.MULTIPLY));
         LinearLayout linearLayout = new LinearLayout(context);
@@ -34,52 +34,52 @@ public final class ko2 extends ly0 {
         linearLayout.setPadding(0, pl.M(16.0f), 0, 0);
         ImageView imageView = new ImageView(context);
         this.i1 = imageView;
-        imageView.setImageResource(2131232558);
+        imageView.setImageResource(2131232562);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView.setBackground(wtb.f0(1090519039, 1, -1));
+        imageView.setBackground(lvb.f0(1090519039, 1, -1));
         imageView.setOnClickListener(new sc1(this, context, (byte) 22));
         ImageView imageView2 = new ImageView(context);
         imageView2.setImageResource(2131231248);
         imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(wtb.f0(1090519039, 1, -1));
+        imageView2.setBackground(lvb.f0(1090519039, 1, -1));
         imageView2.setOnClickListener(new s91(this, (byte) 16));
-        co2 co2Var = new co2(this, context);
-        this.j1 = co2Var;
-        co2Var.c = 1.0f;
-        co2Var.a();
-        co2Var.invalidate();
-        ii2 ii2Var = new ii2(context, (byte) 2);
-        ii2Var.setOrientation(1);
-        ho2 ho2Var = new ho2(this, context);
-        ii2Var.b = ho2Var;
-        ho2Var.a(this.l1);
-        ii2Var.c = new go2(this, context);
-        ii2Var.d = new jo2(this, context);
-        woc wocVar = new woc(context, this.H0);
-        wocVar.setAdapter(new eo2(ii2Var, (byte) 0));
-        ii2Var.addView(wocVar, sye.l(1.0f, -1, 0));
-        ii2Var.addView(co2Var, sye.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
+        bo2 bo2Var = new bo2(this, context);
+        this.j1 = bo2Var;
+        bo2Var.c = 1.0f;
+        bo2Var.a();
+        bo2Var.invalidate();
+        hi2 hi2Var = new hi2(context, (byte) 2);
+        hi2Var.setOrientation(1);
+        go2 go2Var = new go2(this, context);
+        hi2Var.b = go2Var;
+        go2Var.a(this.l1);
+        hi2Var.c = new fo2(this, context);
+        hi2Var.d = new jo2(this, context);
+        mqc mqcVar = new mqc(context, this.H0);
+        mqcVar.setAdapter(new do2(hi2Var, (byte) 0));
+        hi2Var.addView(mqcVar, j0f.l(1.0f, -1, 0));
+        hi2Var.addView(bo2Var, j0f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(16);
-        linearLayout2.addView(imageView, sye.o(28, 28));
-        linearLayout2.addView(wocVar.k(8, false), sye.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
-        linearLayout2.addView(imageView2, sye.o(28, 28));
-        ii2Var.addView(linearLayout2, sye.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
-        this.h1 = ii2Var;
-        linearLayout.addView(ii2Var, sye.o(-1, 0));
-        bo2 bo2Var = new bo2(this, context, linearLayout);
-        bo2Var.addView(linearLayout);
-        this.N = bo2Var;
+        linearLayout2.addView(imageView, j0f.o(28, 28));
+        linearLayout2.addView(mqcVar.k(8, false), j0f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
+        linearLayout2.addView(imageView2, j0f.o(28, 28));
+        hi2Var.addView(linearLayout2, j0f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
+        this.h1 = hi2Var;
+        linearLayout.addView(hi2Var, j0f.o(-1, 0));
+        ao2 ao2Var = new ao2(this, context, linearLayout);
+        ao2Var.addView(linearLayout);
+        this.N = ao2Var;
     }
 
     @Override
     public final void dismiss() {
         super.dismiss();
-        mv2 mv2Var = this.m1;
-        if (mv2Var != null) {
-            mv2Var.accept(Integer.valueOf(this.l1));
+        lv2 lv2Var = this.m1;
+        if (lv2Var != null) {
+            lv2Var.accept(Integer.valueOf(this.l1));
         }
     }
 
@@ -103,7 +103,7 @@ public final class ko2 extends ly0 {
 
     public final void z0(int i, int i2) {
         boolean z;
-        float z2;
+        float B;
         View findFocus;
         if (!this.o1) {
             if (i2 != 2) {
@@ -111,44 +111,44 @@ public final class ko2 extends ly0 {
             }
             this.o1 = true;
         }
-        ii2 ii2Var = this.h1;
-        if (i2 != 5 && (findFocus = ii2Var.findFocus()) != null) {
+        hi2 hi2Var = this.h1;
+        if (i2 != 5 && (findFocus = hi2Var.findFocus()) != null) {
             findFocus.clearFocus();
             pl.v1(findFocus);
         }
         if (i2 != 3) {
-            ((ho2) ii2Var.b).a(i);
+            ((go2) hi2Var.b).a(i);
         }
         if (i2 != 0) {
-            go2 go2Var = (go2) ii2Var.c;
+            fo2 fo2Var = (fo2) hi2Var.c;
             if (i2 != 1) {
                 z = true;
             } else {
                 z = false;
             }
-            go2Var.n.l1 = i;
-            float[] fArr = go2Var.h;
+            fo2Var.n.l1 = i;
+            float[] fArr = fo2Var.h;
             Color.colorToHSV(i, fArr);
             if (z) {
                 float f = (fArr[1] * 0.5f) + 1.0f;
                 float f2 = fArr[2];
                 if (f2 <= 0.5f) {
-                    z2 = 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f);
+                    B = 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f);
                 } else {
-                    z2 = x07.z(1.0f, f2, 0.22f, 1.0f);
+                    B = wx6.B(1.0f, f2, 0.22f, 1.0f);
                 }
-                go2Var.d = f - z2;
-                go2Var.e = fArr[0] / 360.0f;
+                fo2Var.d = f - B;
+                fo2Var.e = fArr[0] / 360.0f;
             }
-            go2Var.invalidate();
+            fo2Var.invalidate();
         }
         if (i2 != 1) {
-            co2 co2Var = this.j1;
-            co2Var.c = Color.alpha(i) / 255.0f;
-            co2Var.a();
-            co2Var.invalidate();
+            bo2 bo2Var = this.j1;
+            bo2Var.c = Color.alpha(i) / 255.0f;
+            bo2Var.a();
+            bo2Var.invalidate();
         }
-        jo2 jo2Var = (jo2) ii2Var.d;
+        jo2 jo2Var = (jo2) hi2Var.d;
         jo2Var.e = true;
         jo2Var.a.b();
         jo2Var.b.b();

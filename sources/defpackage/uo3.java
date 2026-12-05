@@ -22,7 +22,7 @@ public final class uo3 implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 ChatActivityEnterView chatActivityEnterView = dVar.a;
                 chatActivityEnterView.A1 = floatValue;
-                chatActivityEnterView.w2();
+                chatActivityEnterView.v2();
                 return;
             case 1:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
@@ -31,8 +31,8 @@ public final class uo3 implements ValueAnimator.AnimatorUpdateListener {
                 return;
             default:
                 dp3Var.G0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uu1 uu1Var = dp3Var.F0;
-                if (uu1Var != null && !uu1Var.e0()) {
+                tu1 tu1Var = dp3Var.F0;
+                if (tu1Var != null && !tu1Var.e0()) {
                     dp3Var.F0.c0();
                     return;
                 }

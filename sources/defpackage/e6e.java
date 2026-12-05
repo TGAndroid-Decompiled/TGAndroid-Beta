@@ -1,17 +1,29 @@
 package defpackage;
-public final class e6e implements xv7 {
-    public static final e6e a = new Object();
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class e6e extends bcd implements wie {
+    public final b0e Z(ix7 ix7Var, oze ozeVar) {
+        b0e bcdVar;
+        Parcel R = R();
+        int i = utd.a;
+        R.writeStrongBinder(ix7Var);
+        R.writeInt(1);
+        ozeVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            bcdVar = 0;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            if (queryLocalInterface instanceof b0e) {
+                bcdVar = (b0e) queryLocalInterface;
+            } else {
+                bcdVar = new bcd(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
+            }
         }
-        throw new ClassCastException();
+        T.recycle();
+        return bcdVar;
     }
 }

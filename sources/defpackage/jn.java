@@ -2,7 +2,7 @@ package defpackage;
 
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
-public final class jn extends kxd {
+public final class jn extends azd {
     public final ObjectAnimator a;
     public final boolean b;
 

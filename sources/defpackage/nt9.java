@@ -1,486 +1,186 @@
 package defpackage;
 
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import java.io.File;
-import java.io.IOException;
-import java.nio.ByteBuffer;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.video.MP4Builder;
-import org.telegram.messenger.video.Mp4Movie;
+import java.util.Arrays;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 public final class nt9 {
-    public final File a;
-    public final short b;
-    public final boolean c;
-    public final boolean d;
-    public final et9 e;
-    public final md8 f;
-    public MP4Builder j;
-    public MediaFormat k;
-    public MediaFormat l;
-    public long o;
-    public long p;
-    public long q;
-    public long s;
-    public int t;
-    public ByteBuffer u;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-    public final ArrayList g = new ArrayList();
-    public final mt9 h = new mt9(33333);
-    public final mt9 i = new mt9(21333);
-    public int m = -1;
-    public int n = -1;
-    public long r = Long.MIN_VALUE;
-    public final MediaCodec.BufferInfo v = new MediaCodec.BufferInfo();
+    public static volatile long g;
+    public static volatile long h;
+    public static final HashSet i = new HashSet(Arrays.asList("audio/mpeg3", "audio/mpeg", "audio/ogg", "audio/m4a"));
+    public final long a;
+    public final int c;
+    public int d;
+    public boolean f;
+    public String b = null;
+    public final ArrayList e = new ArrayList();
 
-    public nt9(File file, int i, boolean z, boolean z2, et9 et9Var, md8 md8Var) {
-        this.a = file;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = et9Var;
-        this.f = md8Var;
-    }
-
-    public static int a(ByteBuffer byteBuffer) {
-        if (byteBuffer.limit() >= 4 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 0 && byteBuffer.get(3) == 1) {
-            return 4;
+    public nt9(int i2) {
+        this.c = i2;
+        this.a = nic.h(i2).n;
+        SharedPreferences d = d();
+        try {
+            g = d.getLong("hash", 0L);
+            h = d.getLong("lastReload", 0L);
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
-        if (byteBuffer.limit() >= 3 && byteBuffer.get(0) == 0 && byteBuffer.get(1) == 0 && byteBuffer.get(2) == 1) {
-            return 3;
+        pl.e3(new kt9(this, (byte) 0));
+    }
+
+    public final void a(TLRPC.Document document) {
+        if (document == null || c(document.id) != null) {
+            return;
         }
-        return 0;
+        ?? obj = new Object();
+        obj.a = document;
+        int i2 = this.d;
+        this.d = i2 + 1;
+        obj.c = i2;
+        obj.d = false;
+        this.e.add(obj);
+        h();
     }
 
-    public static String d(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        return "offset=" + bufferInfo.offset + ", size=" + bufferInfo.size + ", ptsUs=" + bufferInfo.presentationTimeUs + ", flags=" + bufferInfo.flags + ", position=" + byteBuffer.position() + ", limit=" + byteBuffer.limit() + ", capacity=" + byteBuffer.capacity();
+    public final void b() {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        Utilities.e.b(new hi9(this, new ArrayList(this.e), (byte) 13));
     }
 
-    public static String e(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i;
-        int i2;
-        String str;
-        p(byteBuffer, bufferInfo);
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size + i3;
-        int f = f(byteBuffer, i3, i4);
-        if (f == bufferInfo.offset) {
-            i = o(byteBuffer, f, i4);
-            i2 = 0;
-            while (f >= 0) {
-                i2++;
-                f = f(byteBuffer, o(byteBuffer, f, i4) + f, i4);
+    public final TLRPC.Document c(long j) {
+        ArrayList arrayList = this.e;
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            try {
+                if (arrayList.get(i2) != null && ((mt9) arrayList.get(i2)).a != null && ((mt9) arrayList.get(i2)).a.id == j) {
+                    return ((mt9) arrayList.get(i2)).a;
+                }
+            } catch (Exception e) {
+                ef4.g(e, true);
+                return null;
             }
-        } else {
-            i = 0;
-            i2 = 0;
         }
-        StringBuilder sb = new StringBuilder(d(byteBuffer, bufferInfo));
-        sb.append(", format=");
-        if (i2 > 0) {
-            str = "annex-b";
-        } else {
-            str = "avcc";
-        }
-        sb.append(str);
-        sb.append(", nalCount=");
-        sb.append(i2);
-        sb.append(", firstPrefix=");
-        sb.append(i);
-        sb.append(", head=");
-        int i5 = bufferInfo.offset;
-        StringBuilder sb2 = new StringBuilder();
-        int min = Math.min(16, i4 - i5);
-        for (int i6 = 0; i6 < min; i6++) {
-            if (i6 > 0) {
-                sb2.append(' ');
-            }
-            int i7 = byteBuffer.get(i5 + i6) & 255;
-            if (i7 < 16) {
-                sb2.append('0');
-            }
-            sb2.append(Integer.toHexString(i7));
-        }
-        sb.append(sb2.toString());
-        return sb.toString();
+        return null;
     }
 
-    public static int f(ByteBuffer byteBuffer, int i, int i2) {
-        int i3;
+    public final SharedPreferences d() {
+        if (this.b == null) {
+            this.b = "ringtones_pref_" + this.a;
+        }
+        return a.b.getSharedPreferences(this.b, 0);
+    }
+
+    public final String e(long j) {
+        if (!this.f) {
+            f(true);
+            this.f = true;
+        }
+        int i2 = 0;
         while (true) {
-            int i4 = i + 2;
-            if (i4 < i2) {
-                if (byteBuffer.get(i) != 0 || byteBuffer.get(i + 1) != 0 || (byteBuffer.get(i4) != 1 && ((i3 = i + 3) >= i2 || byteBuffer.get(i4) != 0 || byteBuffer.get(i3) != 1))) {
-                    i++;
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (((mt9) arrayList.get(i2)).a != null && ((mt9) arrayList.get(i2)).a.id == j) {
+                    if (!TextUtils.isEmpty(((mt9) arrayList.get(i2)).b)) {
+                        return ((mt9) arrayList.get(i2)).b;
+                    }
+                    ze4.H(this.c);
+                    return ze4.K(((mt9) arrayList.get(i2)).a).toString();
                 }
+                i2++;
             } else {
-                return -1;
+                return "NoSound";
             }
         }
-        return i;
     }
 
-    public static boolean m(MediaFormat mediaFormat, MediaFormat mediaFormat2, String... strArr) {
-        if (mediaFormat != null) {
-            for (String str : strArr) {
-                ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
-                ByteBuffer byteBuffer2 = mediaFormat2.getByteBuffer(str);
-                if (byteBuffer != null && byteBuffer2 != null) {
-                    int a = a(byteBuffer);
-                    int a2 = a(byteBuffer2);
-                    int limit = byteBuffer.limit() - a;
-                    if (limit == byteBuffer2.limit() - a2) {
-                        for (int i = 0; i < limit; i++) {
-                            if (byteBuffer.get(a + i) == byteBuffer2.get(a2 + i)) {
-                            }
-                        }
-                        continue;
-                    }
-                } else if (byteBuffer == byteBuffer2) {
-                }
+    public final void f(boolean z) {
+        SharedPreferences d = d();
+        int i2 = d.getInt("count", 0);
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        for (int i3 = 0; i3 < i2; i3++) {
+            String string = d.getString("tone_document" + i3, "");
+            String string2 = d.getString("tone_local_path" + i3, "");
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            try {
+                TLRPC.Document TLdeserialize = TLRPC.Document.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                ?? obj = new Object();
+                obj.a = TLdeserialize;
+                obj.b = string2;
+                int i4 = this.d;
+                this.d = i4 + 1;
+                obj.c = i4;
+                arrayList.add(obj);
+            } catch (Throwable th) {
+                boolean z2 = e21.a;
+                ef4.g(th, true);
             }
-            return true;
         }
-        return false;
-    }
-
-    public static int o(ByteBuffer byteBuffer, int i, int i2) {
-        if (i + 3 < i2 && byteBuffer.get(i + 2) == 0) {
-            return 4;
-        }
-        return 3;
-    }
-
-    public static void p(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int i = bufferInfo.offset;
-        int i2 = bufferInfo.size;
-        long j = i + i2;
-        if (i >= 0 && i2 >= 0 && j <= byteBuffer.limit()) {
-            return;
-        }
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size;
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        int capacity = byteBuffer.capacity();
-        throw new IOException("Invalid codec buffer range: offset=" + i3 + ", size=" + i4 + ", position=" + position + ", limit=" + limit + ", capacity=" + capacity);
-    }
-
-    public final MediaCodec.BufferInfo b(boolean z, MediaCodec.BufferInfo bufferInfo, long j) {
-        mt9 mt9Var;
-        long max;
-        mt9 mt9Var2 = this.i;
-        mt9 mt9Var3 = this.h;
         if (z) {
-            mt9Var = mt9Var3;
-        } else {
-            mt9Var = mt9Var2;
-        }
-        if (j < 0) {
-            max = Math.max(0L, j + bufferInfo.presentationTimeUs);
-        } else {
-            if (this.r != j) {
-                this.r = j;
-                this.s = Math.max(j, Math.max(mt9Var3.a(), mt9Var2.a()));
-                mt9Var3.a = Long.MIN_VALUE;
-                mt9Var3.b = Long.MIN_VALUE;
-                mt9Var2.a = Long.MIN_VALUE;
-                mt9Var2.b = Long.MIN_VALUE;
-            }
-            long j2 = mt9Var.a;
-            if (j2 == Long.MIN_VALUE) {
-                j2 = bufferInfo.presentationTimeUs;
-                mt9Var.a = j2;
-            }
-            max = Math.max(0L, bufferInfo.presentationTimeUs - j2) + this.s;
-        }
-        long j3 = bufferInfo.presentationTimeUs;
-        long j4 = mt9Var.b;
-        if (j4 != Long.MIN_VALUE) {
-            long j5 = j3 - j4;
-            if (j5 > 0 && j5 < 1000000) {
-                mt9Var.d = j5;
-            }
-        }
-        mt9Var.b = j3;
-        mt9Var.c = Math.max(mt9Var.c, max);
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        bufferInfo2.set(bufferInfo.offset, bufferInfo.size, max, bufferInfo.flags);
-        return bufferInfo2;
-    }
-
-    public final synchronized void c(File file) {
-        if (this.j != null) {
-            long nanoTime = System.nanoTime();
-            try {
-                this.j.finishMovie(file);
-                et9 et9Var = this.e;
-                et9Var.b("MP4 preview written: file=" + file.getName() + ", size=" + file.length() + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-            } catch (Exception e) {
-                throw new IOException("Unable to create preview MP4", e);
-            }
-        } else {
-            throw new IOException("MP4 tracks are not initialized");
+            pl.e3(new kt9(this, (byte) 1));
         }
     }
 
-    public final synchronized void g() {
-        if (this.y) {
+    public final void g(boolean z) {
+        boolean z2;
+        if (!z && System.currentTimeMillis() - h <= 86400000) {
+            z2 = false;
+        } else {
+            z2 = true;
+        }
+        TL_account.getSavedRingtones getsavedringtones = new TL_account.getSavedRingtones();
+        getsavedringtones.hash = g;
+        if (z2) {
+            ConnectionsManager.getInstance(this.c).sendRequest(getsavedringtones, new lt9(this, (byte) 0));
             return;
         }
-        if (this.j != null) {
-            long nanoTime = System.nanoTime();
-            try {
-                this.j.finishMovie();
-                this.y = true;
-                l(this.a.length());
-                et9 et9Var = this.e;
-                et9Var.b("MP4 finalized: file=" + this.a.getName() + ", size=" + this.a.length() + ", videoSamples=" + this.p + ", audioSamples=" + this.q + ", elapsedMs=" + ((System.nanoTime() - nanoTime) / 1000000));
-                return;
-            } catch (Exception e) {
-                throw new IOException("Unable to finish MP4", e);
-            }
+        if (!this.f) {
+            f(true);
+            this.f = true;
         }
-        throw new IOException("MP4 tracks are not initialized");
+        b();
     }
 
-    public final synchronized long h() {
-        long a;
-        a = this.h.a();
-        if (this.c) {
-            a = Math.max(a, this.i.a());
-        }
-        return a / 1000;
-    }
-
-    public final synchronized int i() {
-        return this.t;
-    }
-
-    public final void j() {
-        boolean z = this.d;
-        ArrayList arrayList = this.g;
-        if (this.k != null) {
-            boolean z2 = this.c;
-            if (!z2 || this.l != null) {
-                Mp4Movie mp4Movie = new Mp4Movie();
-                File file = this.a;
-                mp4Movie.setCacheFile(file);
-                short s = this.b;
-                mp4Movie.setSize(s, s);
-                try {
-                    MP4Builder createMovie = new MP4Builder().createMovie(mp4Movie, z, false);
-                    this.j = createMovie;
-                    this.m = createMovie.addTrack(this.k, false);
-                    if (z2) {
-                        this.n = this.j.addTrack(this.l, true);
+    public final void h() {
+        SharedPreferences d = d();
+        d.edit().clear().apply();
+        SharedPreferences.Editor edit = d.edit();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.e;
+            if (i2 < arrayList.size()) {
+                if (!((mt9) arrayList.get(i2)).d) {
+                    i3++;
+                    TLRPC.Document document = ((mt9) arrayList.get(i2)).a;
+                    String str = ((mt9) arrayList.get(i2)).b;
+                    SerializedData serializedData = new SerializedData(document.getObjectSize());
+                    document.serializeToStream(serializedData);
+                    edit.putString("tone_document" + i2, Utilities.f(serializedData.toByteArray()));
+                    if (str != null) {
+                        edit.putString("tone_local_path" + i2, str);
                     }
-                    et9 et9Var = this.e;
-                    et9Var.b("MP4 initialized: file=" + file.getName() + ", output=" + ((int) s) + "x" + ((int) s) + ", includeAudio=" + z2 + ", splitMdat=" + z + ", pendingSamples=" + arrayList.size());
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        lt9 lt9Var = (lt9) arrayList.get(i);
-                        r(lt9Var.a, lt9Var.b, lt9Var.c);
-                    }
-                    arrayList.clear();
-                } catch (Exception e) {
-                    throw new IOException("Unable to initialize MP4", e);
                 }
-            }
-        }
-    }
-
-    public final void k(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        int position;
-        int limit;
-        int i;
-        int i2;
-        p(byteBuffer, bufferInfo);
-        int i3 = bufferInfo.offset;
-        int i4 = bufferInfo.size + i3;
-        int f = f(byteBuffer, i3, i4);
-        int i5 = bufferInfo.offset;
-        MediaCodec.BufferInfo bufferInfo2 = this.v;
-        if (f != i5) {
-            int i6 = bufferInfo.size;
-            ByteBuffer byteBuffer2 = this.u;
-            if (byteBuffer2 == null || byteBuffer2.capacity() < i6) {
-                this.u = ByteBuffer.allocateDirect(i6);
-            }
-            this.u.clear();
-            position = byteBuffer.position();
-            limit = byteBuffer.limit();
-            try {
-                byteBuffer.position(bufferInfo.offset);
-                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                this.u.put(byteBuffer);
-                byteBuffer.limit(limit);
-                byteBuffer.position(position);
-                this.u.flip();
-                bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
-                return;
-            } finally {
-            }
-        }
-        int i7 = 0;
-        int i8 = f;
-        int i9 = 0;
-        while (i8 >= 0) {
-            int o = o(byteBuffer, i8, i4) + i8;
-            i8 = f(byteBuffer, o, i4);
-            if (i8 < 0) {
-                i2 = i4;
+                i2++;
             } else {
-                i2 = i8;
-            }
-            if (i2 > o) {
-                i7++;
-                i9 = ((i2 + 4) - o) + i9;
-            }
-        }
-        if (i7 != 0) {
-            ByteBuffer byteBuffer3 = this.u;
-            if (byteBuffer3 == null || byteBuffer3.capacity() < i9) {
-                this.u = ByteBuffer.allocateDirect(i9);
-            }
-            this.u.clear();
-            position = byteBuffer.position();
-            limit = byteBuffer.limit();
-            while (f >= 0) {
-                try {
-                    int o2 = f + o(byteBuffer, f, i4);
-                    int f2 = f(byteBuffer, o2, i4);
-                    if (f2 < 0) {
-                        i = i4;
-                    } else {
-                        i = f2;
-                    }
-                    if (i > o2) {
-                        this.u.putInt(i - o2);
-                        byteBuffer.position(o2);
-                        byteBuffer.limit(i);
-                        this.u.put(byteBuffer);
-                        byteBuffer.limit(limit);
-                    }
-                    f = f2;
-                } finally {
-                }
-            }
-            byteBuffer.limit(limit);
-            byteBuffer.position(position);
-            this.u.flip();
-            bufferInfo2.set(0, this.u.remaining(), bufferInfo.presentationTimeUs, bufferInfo.flags);
-            return;
-        }
-        yt3.e("Annex-B video sample contains no NAL units");
-    }
-
-    public final void l(long j) {
-        if (j > this.o) {
-            this.o = j;
-            if (this.x) {
+                edit.putInt("count", i3);
+                edit.apply();
+                rt7.f(this.c).k(rt7.j5, new Object[0]);
                 return;
             }
-            md8 md8Var = this.f;
-            tu9 tu9Var = (tu9) md8Var.b;
-            pu9 pu9Var = (pu9) md8Var.c;
-            synchronized (tu9Var.g) {
-                long j2 = pu9Var.c;
-                long j3 = j - j2;
-                if (j3 > 0 && !pu9Var.d) {
-                    pu9Var.c = j;
-                    tu9Var.k.execute(new l40(tu9Var, pu9Var, j2, j3, (byte) 13));
-                }
-            }
-        }
-    }
-
-    public final synchronized void n(android.media.MediaFormat r5, boolean r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.nt9.n(android.media.MediaFormat, boolean):void");
-    }
-
-    public final synchronized void q(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo, long j) {
-        if (!this.y && ((z || this.c) && bufferInfo.size > 0)) {
-            MediaCodec.BufferInfo b = b(z, bufferInfo, j);
-            if (this.j == null) {
-                ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
-                byteBuffer.position(bufferInfo.offset);
-                byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-                allocateDirect.put(byteBuffer).flip();
-                b.offset = 0;
-                this.g.add(new lt9(z, allocateDirect, b));
-                return;
-            }
-            r(z, byteBuffer, b);
-        }
-    }
-
-    public final void r(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        ByteBuffer byteBuffer2;
-        MediaCodec.BufferInfo bufferInfo2;
-        String str;
-        String d;
-        int i;
-        et9 et9Var = this.e;
-        String str2 = null;
-        if (z) {
-            try {
-                if (!this.w) {
-                    str2 = e(byteBuffer, bufferInfo);
-                }
-                k(byteBuffer, bufferInfo);
-                byteBuffer2 = this.u;
-                bufferInfo2 = this.v;
-                if (!this.w) {
-                    this.w = true;
-                    et9Var.b("first video sample prepared: " + str2 + ", outputSize=" + bufferInfo2.size);
-                }
-            } catch (Exception e) {
-                if (z) {
-                    if (str2 == null) {
-                        try {
-                            d = e(byteBuffer, bufferInfo);
-                        } catch (Exception unused) {
-                            d = d(byteBuffer, bufferInfo);
-                        }
-                        str2 = d;
-                    }
-                } else {
-                    str2 = d(byteBuffer, bufferInfo);
-                }
-                StringBuilder sb = new StringBuilder("MP4 sample write failed: track=");
-                String str3 = "audio";
-                if (!z) {
-                    str = "audio";
-                } else {
-                    str = "video";
-                }
-                et9Var.a(x07.o(str, ", ", str2, sb), e);
-                StringBuilder sb2 = new StringBuilder("Unable to write ");
-                if (z) {
-                    str3 = "video";
-                }
-                throw new IOException(x07.o(str3, " MP4 sample: ", str2, sb2), e);
-            }
-        } else {
-            byteBuffer2 = byteBuffer;
-            bufferInfo2 = bufferInfo;
-        }
-        MP4Builder mP4Builder = this.j;
-        if (z) {
-            i = this.m;
-        } else {
-            i = this.n;
-        }
-        long writeSampleData = mP4Builder.writeSampleData(i, byteBuffer2, bufferInfo2, false);
-        if (z) {
-            this.p++;
-        } else {
-            this.q++;
-        }
-        if (writeSampleData > 0) {
-            l(writeSampleData);
         }
     }
 }

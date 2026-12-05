@@ -40,7 +40,7 @@ public final class zq2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = cr2Var.f(entry.getKey());
-                    if (f != -1 && n1f.a(cr2Var.l(f), entry.getValue())) {
+                    if (f != -1 && j3f.a(cr2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }
@@ -98,7 +98,7 @@ public final class zq2 extends AbstractSet {
                 Objects.requireNonNull(objArr);
                 Object[] objArr2 = cr2Var.e;
                 Objects.requireNonNull(objArr2);
-                int c = z4e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                int c = p6e.c(key, value, e, obj2, iArr, objArr, objArr2);
                 if (c == -1) {
                     return false;
                 }

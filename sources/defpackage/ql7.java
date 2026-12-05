@@ -1,54 +1,86 @@
 package defpackage;
-public final class ql7 implements yj7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
 
-    public ql7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
+public class ql7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
+
+    public ql7(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
+    }
+
+    public final gc6 a(Callable callable) {
+        return (gc6) super.submit(callable);
     }
 
     @Override
-    public final er4 a() {
-        return null;
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
     @Override
-    public final byte[] c() {
-        return null;
+    public void close() {
+        a3.f(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ql7.class == obj.getClass()) {
-            ql7 ql7Var = (ql7) obj;
-            if (this.a == ql7Var.a && this.b == ql7Var.b && this.c == ql7Var.c && this.d == ql7Var.d && this.e == ql7Var.e) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
-    public final int hashCode() {
-        int b = qze.b(this.b);
-        int b2 = qze.b(this.c);
-        int b3 = qze.b(this.d);
-        return qze.b(this.e) + ((b3 + ((b2 + ((b + ((qze.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
+    @Override
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new vdc(Executors.callable(runnable, obj));
+    }
+
+    @Override
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override
+    public final Future submit(Runnable runnable) {
+        return (gc6) super.submit(runnable);
     }
 
     public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
+        return super.toString() + "[" + this.a + "]";
     }
 
     @Override
-    public final void b(jx6 jx6Var) {
+    public final Future submit(Runnable runnable, Object obj) {
+        return (gc6) super.submit(runnable, obj);
+    }
+
+    @Override
+    public final Future submit(Callable callable) {
+        return (gc6) super.submit(callable);
+    }
+
+    @Override
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new vdc(callable);
     }
 }

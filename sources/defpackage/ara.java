@@ -4,312 +4,226 @@ import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-public final class ara extends FrameLayout {
-    public final ura[] a;
-    public ura b;
-    public ura c;
-    public CharSequence d;
-    public int e;
-    public Runnable f;
-    public byte h;
-    public final int[] n;
-    public boolean r;
-    public final bra s;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public final class ara extends ly0 implements nt7 {
+    public final y2a h1;
+    public final q30 i1;
+    public final Drawable j1;
+    public TextView k1;
+    public int l1;
+    public boolean m1;
+    public final zqa n1;
+    public int o1;
 
-    public ara(bra braVar, Context context) {
-        super(context);
-        this.s = braVar;
-        this.a = new ura[2];
-        this.n = new int[2];
-        setClipChildren(false);
+    public ara(Context context, zqa zqaVar, hvb hvbVar) {
+        super(1, hvbVar, context, false);
+        rt7.e().b(this, rt7.I4);
+        this.n1 = zqaVar;
+        F();
+        Drawable mutate = context.getResources().getDrawable(2131232752).mutate();
+        this.j1 = mutate;
+        int i = lvb.h5;
+        mutate.setColorFilter(new PorterDuffColorFilter(lvb.v0(i, this.H0), PorterDuff.Mode.MULTIPLY));
+        k66 k66Var = new k66((byte) 24, context, this);
+        this.b = k66Var;
+        k66Var.setWillNotDraw(false);
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.setPadding(i2, 0, i2, 0);
+        y2a y2aVar = new y2a((byte) 3, context, this);
+        this.h1 = y2aVar;
+        getContext();
+        y2aVar.setLayoutManager(new g96(1, false));
+        q30 q30Var = new q30(this, context, (byte) 15);
+        this.i1 = q30Var;
+        y2aVar.setAdapter(q30Var);
+        y2aVar.setVerticalScrollBarEnabled(false);
+        y2aVar.setClipToPadding(false);
+        y2aVar.setEnabled(true);
+        jwb.l(y2aVar, 21, lvb.A5, hvbVar);
+        y2aVar.setOnScrollListener(new qr7(this, (byte) 24));
+        y2aVar.setOnItemClickListener(new la9(this, (byte) 9));
+        this.b.addView(y2aVar, j0f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 48.0f));
+        View view = new View(context);
+        view.setBackgroundResource(2131231244);
+        this.b.addView(view, j0f.d(-1, 3.0f, 83, 0.0f, 0.0f, 0.0f, 48.0f));
+        b6 b6Var = new b6(context, (byte) 26);
+        jwb.h(lvb.d6, null, b6Var);
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 14.0f);
+        int i3 = lvb.Zi;
+        jwb.X(textView, i3, null);
+        textView.setGravity(17);
+        fg0 f0 = lvb.f0(lvb.w0(null, i3, false) & 268435455, 0, -1);
+        fwb g = jwb.g(i3, 15);
+        textView.setBackground(f0);
+        jwb.j(textView, f0, null, g, null);
+        textView.setPadding(pl.M(33.0f), 0, pl.M(33.0f), 0);
+        textView.setText(ag6.M0(2131752562, null).toUpperCase());
+        textView.setTypeface(pl.o());
+        b6Var.addView(textView, j0f.e(-2, -1, 51));
+        LinearLayout i4 = io9.i(context, 0);
+        fg0 f02 = lvb.f0(lvb.w0(null, i3, false) & 268435455, 0, -1);
+        fwb g2 = jwb.g(i3, 15);
+        i4.setBackground(f02);
+        jwb.j(i4, f02, null, g2, null);
+        i4.setPadding(pl.M(33.0f), 0, pl.M(33.0f), 0);
+        b6Var.addView(i4, j0f.e(-2, -1, 53));
+        TextView textView2 = new TextView(context);
+        xq8.v(textView2, 1, 13.0f);
+        jwb.X(textView2, lvb.cj, null);
+        textView2.setGravity(17);
+        int M = pl.M(11.0f);
+        int i5 = lvb.bj;
+        ShapeDrawable b0 = lvb.b0(M, lvb.w0(null, i5, false));
+        fwb M2 = jwb.M(i5);
+        textView2.setBackground(b0);
+        jwb.j(textView2, b0, M2, null, null);
+        textView2.setMinWidth(pl.M(23.0f));
+        textView2.setPadding(pl.M(8.0f), 0, pl.M(8.0f), pl.M(1.0f));
+        TextView m = xq8.m(i4, textView2, j0f.t(-2, 23, 16, 0, 0, 10, 0), context);
+        m.setTextSize(1, 14.0f);
+        jwb.X(m, i3, null);
+        m.setGravity(17);
+        m.setCompoundDrawablePadding(pl.M(8.0f));
+        m.setText(ag6.M0(2131745312, null).toUpperCase());
+        m.setTypeface(pl.o());
+        i4.addView(m, j0f.r(-2, -2, 16));
+        jwb.h(i, hvbVar, b6Var);
+        this.b.addView(b6Var, j0f.e(-1, 48, 83));
+        textView.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+        jwb.X(textView, lvb.q7, hvbVar);
+        textView.setText(ag6.M0(2131744438, null));
+        textView.setOnClickListener(new View.OnClickListener(this) {
+            public final ara b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                ara araVar = this.b;
+                switch (b) {
+                    case 0:
+                        for (int i6 = 0; i6 < 4; i6++) {
+                            Utilities.d.b(new lh6(uh6.f(i6), (byte) 5));
+                        }
+                        araVar.dismiss();
+                        return;
+                    default:
+                        araVar.dismiss();
+                        return;
+                }
+            }
+        });
+        jwb.X(m, lvb.n5, hvbVar);
+        m.setText(ag6.M0(2131751998, null).toUpperCase());
+        i4.setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
+        i4.setOnClickListener(new View.OnClickListener(this) {
+            public final ara b;
+
+            {
+                this.b = this;
+            }
+
+            @Override
+            public final void onClick(View view2) {
+                byte b = r2;
+                ara araVar = this.b;
+                switch (b) {
+                    case 0:
+                        for (int i6 = 0; i6 < 4; i6++) {
+                            Utilities.d.b(new lh6(uh6.f(i6), (byte) 5));
+                        }
+                        araVar.dismiss();
+                        return;
+                    default:
+                        araVar.dismiss();
+                        return;
+                }
+            }
+        });
+        textView2.setVisibility(8);
+        q30Var.f();
     }
 
-    public final void a(int i) {
-        int i2;
-        ura uraVar = this.a[i];
-        if (uraVar != null) {
-            this.n[i] = this.h;
-            uraVar.i(null);
-            uraVar.setLeftDrawable((Drawable) null);
-            uraVar.setDrawablePadding(pl.M(4.0f));
-            byte b = this.h;
-            bra braVar = this.s;
-            if (b == 1) {
-                Drawable mutate = getContext().getDrawable(2131231259).mutate();
-                mutate.setColorFilter(new PorterDuffColorFilter(braVar.p0, PorterDuff.Mode.SRC_IN));
-                uraVar.i(new InsetDrawable(mutate, -pl.M(7.0f), 0, -pl.M(7.0f), 0));
-                uraVar.setRightDrawableTopPadding(-pl.M(1.0f));
-                uraVar.setDrawablePadding(pl.M(6.0f));
-            } else if (b != 2 && b != 3) {
+    public static th6 y0(int i) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            ArrayList arrayList = uh6.f(i2).J;
+            if (i >= arrayList.size()) {
+                i -= arrayList.size();
             } else {
-                Context context = getContext();
-                if (this.h == 2) {
-                    i2 = 2131230878;
-                } else {
-                    i2 = 2131230877;
-                }
-                Drawable mutate2 = context.getDrawable(i2).mutate();
-                mutate2.setColorFilter(new PorterDuffColorFilter(braVar.p0, PorterDuff.Mode.SRC_IN));
-                if (this.h == 2) {
-                    uraVar.i(mutate2);
-                    uraVar.setRightDrawableTopPadding(pl.M(1.0f));
-                    return;
-                }
-                uraVar.setLeftDrawable(mutate2);
-                uraVar.setLeftDrawableTopPadding(pl.M(1.0f));
+                return (th6) arrayList.get(i);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == rt7.I4) {
+            if (uh6.g() == 0) {
+                dismiss();
+            } else {
+                this.i1.f();
             }
         }
     }
 
-    public final ura b() {
-        ura uraVar = new ura(getContext());
-        uraVar.setGravity(17);
-        uraVar.setTextSize(14);
-        uraVar.setTextColor(this.s.q0);
-        addView(uraVar, sye.e(-2, -2, 51));
-        return uraVar;
+    @Override
+    public final void dismiss() {
+        super.dismiss();
+        rt7.e().n(this, rt7.I4);
     }
 
-    public final void c(int i) {
-        ura[] uraVarArr = this.a;
-        if (uraVarArr[i] != null) {
+    @Override
+    public final void l0() {
+        try {
+            super.l0();
+            int v0 = lvb.v0(lvb.h5, this.H0);
+            Drawable drawable = this.j1;
+            if (drawable != null && v0 != this.o1) {
+                this.o1 = v0;
+                drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return false;
+    }
+
+    public final void z0() {
+        y2a y2aVar = this.h1;
+        if (y2aVar.getChildCount() <= 0) {
+            int paddingTop = y2aVar.getPaddingTop();
+            this.l1 = paddingTop;
+            y2aVar.setTopGlowOffset(paddingTop);
+            this.b.invalidate();
             return;
         }
-        ura uraVar = new ura(getContext());
-        uraVar.setGravity(17);
-        uraVar.setTypeface(pl.o());
-        uraVar.setTextSize(17);
-        bra braVar = this.s;
-        uraVar.setTextColor(braVar.p0);
-        uraVar.setEmojiColor(braVar.p0);
-        uraVar.setDrawablePadding(pl.M(4.0f));
-        uraVar.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
-        uraVar.setRightDrawableTopPadding(-pl.M(1.0f));
-        uraVarArr[i] = uraVar;
-        if (this.h != 0) {
-            a(i);
-        }
-        addView(uraVar, 0, sye.e(-2, -2, 51));
-    }
-
-    public final void d(CharSequence charSequence) {
-        this.d = charSequence;
-        ura uraVar = this.c;
-        int i = 8;
-        if (uraVar != null) {
-            uraVar.animate().cancel();
-            this.c.setVisibility(8);
-        }
-        ura uraVar2 = this.b;
-        if (uraVar2 == null) {
-            if (TextUtils.isEmpty(charSequence)) {
-                return;
-            }
-            uraVar2 = b();
-            this.b = uraVar2;
-        }
-        uraVar2.animate().cancel();
-        this.b.setAlpha(1.0f);
-        this.b.setTranslationY(0.0f);
-        this.b.k(charSequence);
-        ura uraVar3 = this.b;
-        if (!TextUtils.isEmpty(charSequence)) {
-            i = 0;
-        }
-        uraVar3.setVisibility(i);
-        requestLayout();
-    }
-
-    public final void e(CharSequence charSequence, boolean z, long j, k63 k63Var) {
-        int M;
-        c(0);
-        c(1);
-        ura[] uraVarArr = this.a;
-        ura uraVar = uraVarArr[0];
-        ura uraVar2 = uraVarArr[1];
-        uraVarArr[0] = uraVar2;
-        uraVarArr[1] = uraVar;
-        int[] iArr = this.n;
-        int i = iArr[0];
-        iArr[0] = iArr[1];
-        iArr[1] = i;
-        uraVar2.animate().cancel();
-        uraVar2.k(charSequence);
-        uraVar2.setVisibility(0);
-        uraVar2.setAlpha(0.0f);
-        int M2 = pl.M(16.0f);
-        if (!z) {
-            M2 = -M2;
-        }
-        uraVar2.setTranslationY(M2);
-        uraVar2.animate().alpha(1.0f).translationY(0.0f).setDuration(j).setInterpolator(k63Var).start();
-        uraVar.animate().cancel();
-        ViewPropertyAnimator alpha = uraVar.animate().alpha(0.0f);
-        if (z) {
-            M = -pl.M(16.0f);
-        } else {
-            M = pl.M(16.0f);
-        }
-        alpha.translationY(M).setDuration(j).setInterpolator(k63Var).withEndAction(new zqa(uraVar, (byte) 1)).start();
-        requestLayout();
-    }
-
-    public final void f() {
-        bra braVar;
-        Drawable rightDrawable;
         int i = 0;
-        while (true) {
-            ura[] uraVarArr = this.a;
-            int length = uraVarArr.length;
-            braVar = this.s;
-            if (i >= length) {
-                break;
-            }
-            ura uraVar = uraVarArr[i];
-            if (uraVar != null) {
-                uraVar.setTextColor(braVar.p0);
-                uraVar.setEmojiColor(braVar.p0);
-                int i2 = this.n[i];
-                if (i2 != 0) {
-                    if (i2 == 3) {
-                        rightDrawable = uraVar.getLeftDrawable();
-                    } else {
-                        rightDrawable = uraVar.getRightDrawable();
-                    }
-                    if (rightDrawable != null) {
-                        rightDrawable.setColorFilter(new PorterDuffColorFilter(braVar.p0, PorterDuff.Mode.SRC_IN));
-                    }
-                }
-            }
-            i++;
+        View childAt = y2aVar.getChildAt(0);
+        dd9 dd9Var = (dd9) y2aVar.H(childAt);
+        int top = childAt.getTop() - pl.M(8.0f);
+        if (top > 0 && dd9Var != null && dd9Var.b() == 0) {
+            i = top;
         }
-        ura uraVar2 = this.b;
-        if (uraVar2 != null) {
-            uraVar2.setTextColor(braVar.q0);
+        if (this.l1 != i) {
+            this.l1 = i;
+            y2aVar.setTopGlowOffset(i);
+            this.b.invalidate();
         }
-        ura uraVar3 = this.c;
-        if (uraVar3 != null) {
-            uraVar3.setTextColor(braVar.q0);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        boolean z2;
-        int textHeight;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        ura uraVar = this.b;
-        if (uraVar != null && uraVar.getVisibility() != 8) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        ura[] uraVarArr = this.a;
-        for (ura uraVar2 : uraVarArr) {
-            if (uraVar2 != null && uraVar2.getVisibility() != 8) {
-                if (z2) {
-                    textHeight = pl.M(5.0f) + (((i6 / 2) - uraVar2.getTextHeight()) / 2);
-                } else {
-                    textHeight = (i6 - uraVar2.getTextHeight()) / 2;
-                }
-                int measuredWidth = (i5 - uraVar2.getMeasuredWidth()) / 2;
-                int paddingTop = textHeight - uraVar2.getPaddingTop();
-                uraVar2.layout(measuredWidth, paddingTop, uraVar2.getMeasuredWidth() + measuredWidth, uraVar2.getMeasuredHeight() + paddingTop);
-            }
-        }
-        if (z2) {
-            ura[] uraVarArr2 = {this.b, this.c};
-            for (int i7 = 0; i7 < 2; i7++) {
-                ura uraVar3 = uraVarArr2[i7];
-                if (uraVar3 != null && uraVar3.getVisibility() != 8) {
-                    int i8 = i6 / 2;
-                    int textHeight2 = (((i8 - uraVar3.getTextHeight()) / 2) + i8) - pl.M(2.0f);
-                    int measuredWidth2 = (i5 - uraVar3.getMeasuredWidth()) / 2;
-                    uraVar3.layout(measuredWidth2, textHeight2, uraVar3.getMeasuredWidth() + measuredWidth2, uraVar3.getTextHeight() + textHeight2);
-                }
-            }
-        }
-        int childCount = getChildCount();
-        for (int i9 = 0; i9 < childCount; i9++) {
-            View childAt = getChildAt(i9);
-            if (childAt != uraVarArr[0] && childAt != uraVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                int i10 = layoutParams.leftMargin;
-                int measuredHeight = (((i6 - childAt.getMeasuredHeight()) / 2) + layoutParams.topMargin) - layoutParams.bottomMargin;
-                childAt.layout(i10, measuredHeight, childAt.getMeasuredWidth() + i10, childAt.getMeasuredHeight() + measuredHeight);
-            }
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int max = Math.max(0, size - (this.e << 1));
-        ura[] uraVarArr = this.a;
-        for (ura uraVar : uraVarArr) {
-            if (uraVar != null && uraVar.getVisibility() != 8) {
-                uraVar.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(uraVar.getPaddingBottom() + uraVar.getPaddingTop() + pl.M(24.0f), Integer.MIN_VALUE));
-            }
-        }
-        ura uraVar2 = this.b;
-        if (uraVar2 != null && uraVar2.getVisibility() != 8) {
-            this.b.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), Integer.MIN_VALUE));
-        }
-        ura uraVar3 = this.c;
-        if (uraVar3 != null && uraVar3.getVisibility() != 8) {
-            this.c.measure(View.MeasureSpec.makeMeasureSpec(max, Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(20.0f), Integer.MIN_VALUE));
-        }
-        int childCount = getChildCount();
-        for (int i3 = 0; i3 < childCount; i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt != uraVarArr[0] && childAt != uraVarArr[1] && childAt != this.b && childAt != this.c && childAt.getVisibility() != 8) {
-                measureChildWithMargins(childAt, i, 0, i2, 0);
-            }
-        }
-        setMeasuredDimension(size, size2);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        ura uraVar = this.a[0];
-        if (this.f != null && uraVar != null && uraVar.getVisibility() == 0) {
-            float x = getX() + motionEvent.getX();
-            float y = motionEvent.getY();
-            bra braVar = this.s;
-            if (x >= bra.n(braVar) && x <= bra.o(braVar) && y >= 0.0f && y <= getHeight()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int actionMasked = motionEvent.getActionMasked();
-            if (actionMasked != 0) {
-                if (actionMasked != 1) {
-                    if (actionMasked != 3) {
-                        return this.r;
-                    }
-                    this.r = false;
-                    return true;
-                }
-                if (this.r && z) {
-                    playSoundEffect(0);
-                    this.f.run();
-                }
-                this.r = false;
-                return true;
-            }
-            this.r = z;
-            return z;
-        }
-        this.r = false;
-        return false;
     }
 }

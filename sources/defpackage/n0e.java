@@ -1,17 +1,16 @@
 package defpackage;
-public final class n0e implements xv7 {
-    public static final n0e a = new Object();
+public final class n0e extends acd {
+    public gh0 b;
+    public final int c;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)));
+    public n0e(gh0 gh0Var, int i) {
+        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
+        this.b = gh0Var;
+        this.c = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean d(int r8, android.os.Parcel r9, android.os.Parcel r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.n0e.d(int, android.os.Parcel, android.os.Parcel):boolean");
     }
 }

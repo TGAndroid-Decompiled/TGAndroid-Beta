@@ -39,27 +39,27 @@ public final class ik extends BroadcastReceiver {
                 }
                 return;
             case 3:
-                cp1 cp1Var = new cp1(this, (byte) 23);
+                bp1 bp1Var = new bp1(this, (byte) 23);
                 if ("android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    ((d52) this.b).K.postDelayed(cp1Var, 1000L);
+                    ((c52) this.b).K.postDelayed(bp1Var, 1000L);
                     return;
                 } else {
-                    cp1Var.run();
+                    bp1Var.run();
                     return;
                 }
             case 4:
-                ((ns3) this.b).g();
+                ((os3) this.b).g();
                 return;
             case 5:
                 if (e21.a) {
-                    ve4.b("file system changed");
+                    ef4.b("file system changed");
                 }
-                sc5 sc5Var = new sc5(this, (byte) 14);
+                xc5 xc5Var = new xc5(this, (byte) 15);
                 if ("android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    pl.f3(sc5Var, 1000L);
+                    pl.f3(xc5Var, 1000L);
                     return;
                 } else {
-                    sc5Var.run();
+                    xc5Var.run();
                     return;
                 }
             case 6:
@@ -73,28 +73,28 @@ public final class ik extends BroadcastReceiver {
                 } else {
                     str2 = "reveal";
                 }
-                pl.e3(new qw5(this, str, str2, (byte) 10));
+                pl.e3(new yw5(this, str, str2, (byte) 11));
                 return;
             case 7:
-                a.d.post(new rc6(this, (byte) 5));
+                a.d.post(new ka6(this, (byte) 6));
                 return;
             case 8:
                 if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
-                    ((my6) this.b).dismiss();
+                    ((xy6) this.b).dismiss();
                     return;
                 }
                 return;
             case 9:
-                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = toe.a(intent)) != null) {
-                    ((ws6) ((do4) ((o27) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
+                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = jqe.a(intent)) != null) {
+                    ((gt6) ((yi4) ((y27) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
                     return;
                 }
                 return;
             case 10:
-                ((Executor) ((wx2) this.b).b).execute(new hd7(this, context, (byte) 29));
+                ((Executor) ((vx2) this.b).b).execute(new mj7(this, context, (byte) 2));
                 return;
             case 11:
-                ((xg3) this.b).c();
+                ((wg3) this.b).c();
                 return;
             case 12:
                 try {
@@ -105,13 +105,13 @@ public final class ik extends BroadcastReceiver {
                 }
             default:
                 if ("org.telegram.utils.pip.ACTION".equals(intent.getAction())) {
-                    umb umbVar = (umb) this.b;
-                    sj8 sj8Var = umbVar.f;
-                    if (sj8Var == null) {
-                        sj8Var = umbVar.e;
+                    hob hobVar = (hob) this.b;
+                    zk8 zk8Var = hobVar.f;
+                    if (zk8Var == null) {
+                        zk8Var = hobVar.e;
                     }
-                    if (sj8Var != null) {
-                        sj8Var.a.C0(intent.getIntExtra("action_id", -1));
+                    if (zk8Var != null) {
+                        zk8Var.a.D0(intent.getIntExtra("action_id", -1));
                         return;
                     }
                     return;

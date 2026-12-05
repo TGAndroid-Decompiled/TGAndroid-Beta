@@ -1,22 +1,26 @@
 package defpackage;
-public final class c49 implements Runnable {
-    public final byte a = 0;
-    public final m49 b;
 
-    public c49(m49 m49Var) {
-        this.b = m49Var;
+import android.content.ClipboardManager;
+import org.telegram.ui.ActionBar.e;
+public final class c49 implements ClipboardManager.OnPrimaryClipChangedListener {
+    public final byte a;
+    public final e b;
+
+    public c49(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final void run() {
+    public final void onPrimaryClipChanged() {
         byte b = this.a;
-        m49 m49Var = this.b;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                m49Var.e();
+                ((h49) eVar).c0();
                 return;
             default:
-                m49Var.e();
+                ((f2d) eVar).k0(true);
                 return;
         }
     }

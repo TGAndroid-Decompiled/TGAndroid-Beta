@@ -1,9 +1,6 @@
 package defpackage;
-public abstract class wdf {
-    public static boolean a(byte b) {
-        if (b > -65) {
-            return true;
-        }
-        return false;
+public final class wdf extends IllegalArgumentException {
+    public wdf(int r3, int r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wdf.<init>(int, int):void");
     }
 }

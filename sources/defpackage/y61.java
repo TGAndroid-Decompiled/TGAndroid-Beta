@@ -17,7 +17,7 @@ import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
-public abstract class y61 extends View implements ptb {
+public abstract class y61 extends View implements evb {
     public static final int[] a0;
     public static final int[] b0;
     public static long c0;
@@ -36,7 +36,7 @@ public abstract class y61 extends View implements ptb {
     public final un O;
     public final un P;
     public final un Q;
-    public w0b R;
+    public j2b R;
     public boolean S;
     public boolean T;
     public int U;
@@ -57,15 +57,15 @@ public abstract class y61 extends View implements ptb {
     public final RectF y;
 
     static {
-        int i = wtb.ck;
-        int i2 = wtb.Yj;
-        int i3 = wtb.Zj;
-        int i4 = wtb.gk;
-        int i5 = wtb.dk;
-        int i6 = wtb.ak;
-        int i7 = wtb.ek;
-        int i8 = wtb.hk;
-        int i9 = wtb.bk;
+        int i = lvb.ck;
+        int i2 = lvb.Yj;
+        int i3 = lvb.Zj;
+        int i4 = lvb.gk;
+        int i5 = lvb.dk;
+        int i6 = lvb.ak;
+        int i7 = lvb.ek;
+        int i8 = lvb.hk;
+        int i9 = lvb.bk;
         a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
         b0 = new int[]{2131623951, 2131623954, 2131623948, 2131623949, 2131623954, 2131623949, 2131623953, 2131623952, 2131623950, 2131623950, 2131623948};
         c0 = -1L;
@@ -77,10 +77,10 @@ public abstract class y61 extends View implements ptb {
         this.b = new RectF();
         this.c = new RectF();
         this.h = true;
-        k63 k63Var = k63.h;
-        this.n = new um(750L, this, k63Var);
+        j63 j63Var = j63.h;
+        this.n = new um(750L, this, j63Var);
         this.r = false;
-        this.s = new um(650L, this, k63Var);
+        this.s = new um(650L, this, j63Var);
         this.x = new float[2];
         this.y = new RectF();
         Paint paint = new Paint(1);
@@ -107,7 +107,7 @@ public abstract class y61 extends View implements ptb {
         this.w = new w61[i];
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setColor(wtb.w0(null, wtb.i6, false));
+        paint.setColor(lvb.w0(null, lvb.i6, false));
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, pl.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
@@ -121,24 +121,24 @@ public abstract class y61 extends View implements ptb {
         paint2.setStyle(style);
         paint2.setStrokeCap(Paint.Cap.ROUND);
         paint2.setStrokeJoin(Paint.Join.ROUND);
-        unVar.n(0.2f, 450L, k63Var);
+        unVar.n(0.2f, 450L, j63Var);
         unVar.B = 0.6f;
-        unVar.u(wtb.w0(null, wtb.G6, false));
+        unVar.u(lvb.w0(null, lvb.G6, false));
         unVar.x(pl.o());
         unVar.w(pl.M(32.0f));
         unVar.b = 17;
-        unVar2.n(0.6f, 450L, k63Var);
+        unVar2.n(0.6f, 450L, j63Var);
         unVar2.B = 0.6f;
-        unVar2.u(wtb.w0(null, wtb.y6, false));
+        unVar2.u(lvb.w0(null, lvb.y6, false));
         unVar2.w(pl.M(12.0f));
         unVar2.b = 17;
-        unVar3.n(0.2f, 450L, k63Var);
+        unVar3.n(0.2f, 450L, j63Var);
         unVar3.B = 0.6f;
         unVar3.a.setShader(linearGradient2);
         unVar3.x(pl.o());
         unVar3.w(pl.M(32.0f));
         unVar3.b = 17;
-        unVar4.n(0.6f, 450L, k63Var);
+        unVar4.n(0.6f, 450L, j63Var);
         unVar4.B = 0.6f;
         unVar4.a.setShader(linearGradient2);
         unVar4.x(pl.o());
@@ -150,8 +150,8 @@ public abstract class y61 extends View implements ptb {
             if (i3 < w61VarArr.length) {
                 w61 w61Var = new w61(this);
                 w61VarArr[i3] = w61Var;
-                int v = wtb.v(wtb.w0(null, iArr[i3], false), 50331648);
-                int v2 = wtb.v(wtb.w0(null, iArr[i3], false), 822083583);
+                int v = lvb.v(lvb.w0(null, iArr[i3], false), 50331648);
+                int v2 = lvb.v(lvb.w0(null, iArr[i3], false), 822083583);
                 Typeface typeface = pl.a;
                 RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, pl.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
                 w61Var.v = radialGradient;
@@ -221,7 +221,7 @@ public abstract class y61 extends View implements ptb {
                     boolean z = this.e;
                     int[] iArr = this.f;
                     if (z) {
-                        w61Var.b = dmb.d(iArr[i], pl.M(16.0f), pl.M(16.0f), -1);
+                        w61Var.b = qnb.d(iArr[i], pl.M(16.0f), pl.M(16.0f), -1);
                     } else {
                         w61Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
                     }
@@ -274,9 +274,9 @@ public abstract class y61 extends View implements ptb {
         matrix2.reset();
         matrix2.setTranslate(rectF.left, -rectF.centerY());
         this.K.setLocalMatrix(matrix2);
-        w0b w0bVar = this.R;
-        if (w0bVar != null) {
-            w0bVar.a.set(0.0f, 0.0f, pl.M(140.0f), pl.M(140.0f));
+        j2b j2bVar = this.R;
+        if (j2bVar != null) {
+            j2bVar.a.set(0.0f, 0.0f, pl.M(140.0f), pl.M(140.0f));
             this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
             this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             this.R.f();
@@ -319,22 +319,22 @@ public abstract class y61 extends View implements ptb {
     @Override
     public final void updateColors() {
         try {
-            this.E.setColor(wtb.w0(null, wtb.i6, false));
+            this.E.setColor(lvb.w0(null, lvb.i6, false));
             try {
                 un unVar = this.N;
                 if (unVar != null) {
-                    unVar.u(wtb.w0(null, wtb.G6, false));
+                    unVar.u(lvb.w0(null, lvb.G6, false));
                 }
                 un unVar2 = this.O;
                 if (unVar2 != null) {
-                    unVar2.u(wtb.w0(null, wtb.y6, false));
+                    unVar2.u(lvb.w0(null, lvb.y6, false));
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
             invalidate();
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ef4.g(e2, true);
         }
     }
 

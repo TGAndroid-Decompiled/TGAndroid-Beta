@@ -164,7 +164,7 @@ public final class mr {
                 }
             }
         } else {
-            knb.g("No available text sizes to choose from.");
+            xob.c("No available text sizes to choose from.");
             return 0;
         }
     }

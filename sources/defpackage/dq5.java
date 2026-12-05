@@ -1,61 +1,82 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class dq5 {
-    public final String a;
-    public final float b;
-    public final int c;
-    public final String d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class dq5 extends Drawable {
+    public byte[] a;
+    public final Paint b = new Paint();
+    public final int[] c = {-1, -2758925, -13805707, -13657655};
 
-    public dq5(float f, int i, String str, String str2) {
-        int i2 = lne.a;
-        this.a = str == null ? "" : str;
-        this.b = f;
-        this.c = i;
-        this.d = str2;
+    @Override
+    public final void draw(Canvas canvas) {
+        byte[] bArr = this.a;
+        if (bArr != null) {
+            int length = bArr.length;
+            int[] iArr = this.c;
+            Paint paint = this.b;
+            if (length == 16) {
+                float floor = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 8.0f);
+                float f = 8.0f * floor;
+                float B = zt2.B(getBounds().width(), f, 2.0f, 0.0f);
+                float B2 = zt2.B(getBounds().height(), f, 2.0f, 0.0f);
+                int i = 0;
+                for (int i2 = 0; i2 < 8; i2++) {
+                    int i3 = 0;
+                    while (i3 < 8) {
+                        int i4 = i + 2;
+                        paint.setColor(iArr[Math.abs((this.a[i / 8] >> (i % 8)) & 3) % 4]);
+                        float f2 = (i3 * floor) + B;
+                        float f3 = i2 * floor;
+                        canvas.drawRect(f2, f3 + B2, f2 + floor, f3 + floor + B2, paint);
+                        i3++;
+                        i = i4;
+                    }
+                }
+                return;
+            }
+            float floor2 = (float) Math.floor(Math.min(getBounds().width(), getBounds().height()) / 12.0f);
+            float f4 = 12.0f * floor2;
+            float B3 = zt2.B(getBounds().width(), f4, 2.0f, 0.0f);
+            float B4 = zt2.B(getBounds().height(), f4, 2.0f, 0.0f);
+            int i5 = 0;
+            int i6 = 0;
+            while (i6 < 12) {
+                int i7 = i5;
+                for (int i8 = 0; i8 < 12; i8++) {
+                    paint.setColor(iArr[Math.abs((this.a[i7 / 8] >> (i7 % 8)) & 3) % 4]);
+                    float f5 = (i8 * floor2) + B3;
+                    float f6 = i6 * floor2;
+                    canvas.drawRect(f5, f6 + B4, f5 + floor2, f6 + floor2 + B4, paint);
+                    i7 += 2;
+                }
+                i6++;
+                i5 = i7;
+            }
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof dq5)) {
-            return false;
-        }
-        dq5 dq5Var = (dq5) obj;
-        if (p1f.a(this.a, dq5Var.a) && Float.compare(this.b, dq5Var.b) == 0 && this.c == dq5Var.c && p1f.a(this.d, dq5Var.d)) {
-            return true;
-        }
-        return false;
+    @Override
+    public final int getIntrinsicHeight() {
+        return pl.M(32.0f);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
+    @Override
+    public final int getIntrinsicWidth() {
+        return pl.M(32.0f);
     }
 
-    public final String toString() {
-        myd mydVar = new myd(dq5.class.getSimpleName(), (byte) 0);
-        ys9 ys9Var = new ys9((byte) 27, false);
-        ((ys9) mydVar.d).d = ys9Var;
-        mydVar.d = ys9Var;
-        ys9Var.c = this.a;
-        ys9Var.b = "text";
-        String valueOf = String.valueOf(this.b);
-        ys9 ys9Var2 = new ys9((byte) 27, false);
-        ((ys9) mydVar.d).d = ys9Var2;
-        mydVar.d = ys9Var2;
-        ys9Var2.c = valueOf;
-        ys9Var2.b = "confidence";
-        String valueOf2 = String.valueOf(this.c);
-        ys9 ys9Var3 = new ys9((byte) 27, false);
-        ((ys9) mydVar.d).d = ys9Var3;
-        ys9Var3.c = valueOf2;
-        ys9Var3.b = "index";
-        ys9 ys9Var4 = new ys9((byte) 27, false);
-        ys9Var3.d = ys9Var4;
-        mydVar.d = ys9Var4;
-        ys9Var4.c = this.d;
-        ys9Var4.b = "mid";
-        return mydVar.toString();
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

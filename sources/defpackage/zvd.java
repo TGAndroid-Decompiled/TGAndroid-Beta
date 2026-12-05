@@ -1,74 +1,17 @@
 package defpackage;
+public final class zvd implements gx7 {
+    public static final zvd a = new Object();
 
-import java.util.List;
-import java.util.Map;
-public abstract class zvd {
-    public static final String a(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
-        }
-        return sb.toString();
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static final void b(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                b(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                b(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                zte zteVar = zte.c;
-                sb.append(zef.a(new zte(((String) obj).getBytes(nze.a))));
-                sb.append('\"');
-            } else if (obj instanceof zte) {
-                sb.append(": \"");
-                sb.append(zef.a((zte) obj));
-                sb.append('\"');
-            } else if (obj instanceof uye) {
-                sb.append(" {");
-                c((uye) obj, sb, i + 2);
-                sb.append("\n");
-                while (i2 < i) {
-                    sb.append(' ');
-                    i2++;
-                }
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                int i4 = i + 2;
-                b(sb, i4, "key", entry2.getKey());
-                b(sb, i4, "value", entry2.getValue());
-                sb.append("\n");
-                while (i2 < i) {
-                    sb.append(' ');
-                    i2++;
-                }
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj.toString());
-            }
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-    }
-
-    public static void c(defpackage.uye r13, java.lang.StringBuilder r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zvd.c(uye, java.lang.StringBuilder, int):void");
+        throw new ClassCastException();
     }
 }

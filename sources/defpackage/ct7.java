@@ -1,10 +1,11 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-import android.graphics.drawable.Icon;
-public abstract class ct7 {
-    public static Notification.Action.Builder a(Icon icon, CharSequence charSequence, PendingIntent pendingIntent) {
-        return new Notification.Action.Builder(icon, charSequence, pendingIntent);
-    }
+import android.graphics.Path;
+import android.graphics.RectF;
+public final class ct7 {
+    public byte a;
+    public boolean b;
+    public boolean c;
+    public Path d;
+    public RectF e;
 }

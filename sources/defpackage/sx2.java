@@ -1,3 +1,9 @@
 package defpackage;
-public interface sx2 {
+
+import android.content.ClipData;
+import android.view.ContentInfo;
+public abstract class sx2 {
+    public static ContentInfo.Builder a(ClipData clipData, int i) {
+        return new ContentInfo.Builder(clipData, i);
+    }
 }

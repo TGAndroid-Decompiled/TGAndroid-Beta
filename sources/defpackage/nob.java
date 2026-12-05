@@ -1,36 +1,29 @@
 package defpackage;
-public class nob {
-    public int a;
-    public int b;
-    public int c;
 
-    public nob() {
-        c();
-    }
-
-    public int a(wob wobVar, pob pobVar, iob iobVar, int i, boolean z) {
-        return this.a - iobVar.a(pobVar, i);
-    }
-
-    public void b(int i, int i2) {
-        this.a = Math.max(this.a, i);
-        this.b = Math.max(this.b, i2);
-    }
-
-    public void c() {
-        this.a = Integer.MIN_VALUE;
-        this.b = Integer.MIN_VALUE;
-        this.c = 2;
-    }
-
-    public int d(boolean z) {
-        if (!z) {
-            int i = this.c;
-            iob iobVar = wob.U;
-            if ((i & 2) != 0) {
-                return 100000;
+import org.telegram.tgnet.tl.TL_keyboard;
+public abstract class nob {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto != null) {
+            TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+            if (cls.isInstance(type)) {
+                return (TL_keyboard.ButtonTypeProto) cls.cast(type);
             }
+            return null;
         }
-        return this.a + this.b;
+        return null;
+    }
+
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        if (!c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) && !c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class)) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (a(keyboardButtonProto, cls) != null) {
+            return true;
+        }
+        return false;
     }
 }

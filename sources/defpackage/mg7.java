@@ -1,6 +1,8 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public interface mg7 {
-    boolean b(TLRPC.TL_error tL_error);
+import java.util.ArrayList;
+public final class mg7 {
+    public boolean a;
+    public final ArrayList b = new ArrayList();
+    public int c;
 }

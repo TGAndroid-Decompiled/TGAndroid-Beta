@@ -1,11 +1,7 @@
 package defpackage;
-public enum b0c extends q2c {
-    public b0c() {
-        super("TagName", 9);
-    }
-
+public final class b0c extends c0c {
     @Override
-    public final void c(defpackage.a0c r13, defpackage.kl1 r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.b0c.c(a0c, kl1):void");
+    public final String toString() {
+        return this.c;
     }
 }

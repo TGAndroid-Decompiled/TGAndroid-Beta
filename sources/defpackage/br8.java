@@ -1,30 +1,71 @@
 package defpackage;
-public final class br8 implements Runnable {
-    public final byte a;
-    public final dr8 b;
 
-    public br8(dr8 dr8Var, byte b) {
-        this.a = b;
-        this.b = dr8Var;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class br8 extends vn {
+    public final byte s;
+    public final dr8 w;
+
+    public br8(dr8 dr8Var, Context context, byte b) {
+        super(context, true, true, true);
+        this.s = b;
+        this.w = dr8Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        dr8 dr8Var = this.b;
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        dr8 dr8Var = this.w;
         switch (b) {
             case 0:
-                sl3 sl3Var = new sl3(en4.j(3, "onlySelect", "dialogsType", true));
-                sl3Var.E2 = new md8(dr8Var, "https://t.me/giftcode/" + dr8Var.I2, (byte) 9);
-                dr8Var.n1.presentFragment(sl3Var);
-                dr8Var.dismiss();
+                if (dr8Var.P > 0.0f) {
+                    if (dr8Var.O == null) {
+                        dr8Var.O = new sj2(dr8Var.f.getTextColor());
+                    }
+                    int M = (int) ((1.0f - dr8Var.P) * pl.M(24.0f));
+                    dr8Var.O.setBounds(0, M, getWidth(), getHeight() + M);
+                    dr8Var.O.setAlpha((int) (dr8Var.P * 255.0f));
+                    dr8Var.O.draw(canvas);
+                    invalidate();
+                }
+                float f = dr8Var.P;
+                if (f < 1.0f) {
+                    if (f != 0.0f) {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (dr8Var.P * pl.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (dr8Var.P * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        return;
+                    }
+                    super.onDraw(canvas);
+                    return;
+                }
                 return;
             default:
-                qq8 qq8Var = new qq8(dr8Var.n1, ygc.t0, null, null, null, dr8Var.H0);
-                qq8Var.A2 = true;
-                qq8Var.B2 = true;
-                qq8Var.T1 = true;
-                dr8Var.n1.showDialog(qq8Var);
+                if (dr8Var.P > 0.0f) {
+                    if (dr8Var.O == null) {
+                        dr8Var.O = new sj2(dr8Var.f.getTextColor());
+                    }
+                    int M2 = (int) ((1.0f - dr8Var.P) * pl.M(24.0f));
+                    dr8Var.O.setBounds(0, M2, getWidth(), getHeight() + M2);
+                    dr8Var.O.setAlpha((int) (dr8Var.P * 255.0f));
+                    dr8Var.O.draw(canvas);
+                    invalidate();
+                }
+                float f2 = dr8Var.P;
+                if (f2 < 1.0f) {
+                    if (f2 != 0.0f) {
+                        canvas.save();
+                        canvas.translate(0.0f, (int) (dr8Var.P * pl.M(-24.0f)));
+                        canvas.scale(1.0f, 1.0f - (dr8Var.P * 0.4f));
+                        super.onDraw(canvas);
+                        canvas.restore();
+                        return;
+                    }
+                    super.onDraw(canvas);
+                    return;
+                }
                 return;
         }
     }

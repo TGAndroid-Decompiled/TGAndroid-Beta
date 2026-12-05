@@ -1,34 +1,23 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class tm4 extends View {
-    public final byte a;
-    public final byte b;
+import java.io.Serializable;
+public final class tm4 {
+    public long a;
+    public Object b;
+    public Serializable c;
+    public Object d;
 
-    public tm4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                return;
-            default:
-                this.b = i;
-                return;
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), 1073741824));
-                return;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(this.b), 1073741824));
-                return;
+    public final void a(y16 y16Var, boolean z) {
+        xc5 xc5Var = (xc5) this.d;
+        if (((y16) this.c) != y16Var) {
+            pl.r(xc5Var);
+            this.c = y16Var;
+            if (z) {
+                ((pw9) this.b).a(y16Var);
+            }
+            if (y16Var == y16.b || y16Var == y16.c) {
+                pl.f3(xc5Var, this.a);
+            }
         }
     }
 }

@@ -1,3 +1,6 @@
 package defpackage;
-public final class sib extends g73 {
+public interface sib {
+    wib a(long j);
+
+    void b(long j, uxa uxaVar);
 }

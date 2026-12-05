@@ -1,218 +1,164 @@
 package defpackage;
 
-import android.location.Location;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.SessionsActivity;
-public final class d1a implements Runnable {
-    public final byte a;
-    public final Object b;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import java.util.WeakHashMap;
+public final class d1a extends Dialog {
+    public static final int P = 0;
+    public ViewGroup E;
+    public Drawable F;
+    public hm0 G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public boolean M;
+    public boolean N;
+    public ValueAnimator O;
+    public final Context a;
+    public final hvb b;
+    public Bitmap c;
+    public BitmapShader d;
+    public Paint e;
+    public Matrix f;
+    public final g35 h;
+    public final jm0 n;
+    public float r;
+    public final k66 s;
+    public final bua w;
+    public ny5 x;
+    public FrameLayout y;
 
-    public d1a(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public d1a(Context context, hvb hvbVar) {
+        super(context, 2131755352);
+        this.K = 1.0f;
+        this.L = 1.0f;
+        this.N = false;
+        this.a = context;
+        this.b = hvbVar;
+        k66 k66Var = new k66((byte) 18, context, this);
+        this.s = k66Var;
+        k66Var.setOnClickListener(new au8(this, (byte) 13));
+        bua buaVar = new bua(context, null);
+        this.w = buaVar;
+        buaVar.setClipToPadding(false);
+        k66Var.addView(buaVar, j0f.e(-1, -1, 119));
+        g35 g35Var = new g35();
+        this.h = g35Var;
+        jm0 jm0Var = new jm0(g35Var, g35Var, g35Var);
+        this.n = jm0Var;
+        jm0Var.h = new pqc(k66Var);
+        jm0Var.i = k66Var;
+        vp8 vp8Var = new vp8(this, (byte) 13);
+        WeakHashMap weakHashMap = zoc.a;
+        roc.i(k66Var, vp8Var);
+    }
+
+    public static void d(yjc yjcVar) {
+        pl.l2(new pw9(yjcVar, (byte) 1), 15.0f);
+    }
+
+    public final void a(Runnable runnable, boolean z) {
+        float f;
+        ValueAnimator valueAnimator = this.O;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        float f2 = this.r;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+        this.O = ofFloat;
+        ofFloat.addUpdateListener(new e49(this, (byte) 16));
+        this.O.addListener(new dx(this, z, runnable, (byte) 11));
+        this.O.setInterpolator(j63.h);
+        this.O.setDuration(350L);
+        this.O.start();
+    }
+
+    public final void b() {
+        super.dismiss();
+    }
+
+    public final void c() {
+        super.dismiss();
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                sh5 sh5Var = (sh5) obj;
-                sh5Var.dismiss();
-                l11.u(sh5Var.getContext(), qf6.M0(2131746332, null));
-                return;
-            case 1:
-                l1a l1aVar = (l1a) obj;
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                int i = l1aVar.d;
-                qe4.H(i).z(arrayList);
-                qe4.H(i).R(arrayList2);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    qe4.H(i);
-                    if (qe4.O(((u87) arrayList.get(i2)).k, false, true).exists()) {
-                        arrayList3.add((u87) arrayList.get(i2));
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    qe4.H(i);
-                    if (!qe4.O(((u87) arrayList2.get(i3)).k, false, true).exists()) {
-                        arrayList4.add((u87) arrayList2.get(i3));
-                    }
-                }
-                pl.e3(new is9(l1aVar, arrayList3, arrayList4, (byte) 9));
-                return;
-            case 2:
-                ((o1a) obj).invalidateSelf();
-                return;
-            case 3:
-                ((a2a) obj).f.setVisibility(8);
-                return;
-            case 4:
-                ((zk3) obj).p();
-                return;
-            case 5:
-                h3a h3aVar = (h3a) obj;
-                ArrayList arrayList5 = h3aVar.f;
-                if (!arrayList5.isEmpty()) {
-                    h3aVar.getMessagesController().Y3(arrayList5, null, null, false, 0);
-                    arrayList5.clear();
-                    return;
-                }
-                return;
-            case 6:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) ((aj8) obj).c;
-                Runnable runnable = secretMediaViewer.n0;
-                if (runnable != null) {
-                    runnable.run();
-                    secretMediaViewer.n0 = null;
-                    return;
-                }
-                return;
-            case 7:
-                v3a v3aVar = (v3a) ((yt8) obj).b;
-                v3aVar.R = true;
-                v3aVar.O.invalidate();
-                v3aVar.c.invalidate();
-                return;
-            case 8:
-                ((y3a) obj).k();
-                return;
-            case 9:
-                md2 md2Var = ((i4a) obj).n;
-                if (md2Var != null) {
-                    md2Var.invalidate();
-                    return;
-                }
-                return;
-            case 10:
-                n4a n4aVar = (n4a) obj;
-                n4aVar.q = false;
-                n4aVar.b.run();
-                return;
-            case 11:
-                pl.R3(((p5a) obj).c, true, true);
-                return;
-            case 12:
-                lfc lfcVar = ((n7a) obj).Z1;
-                if (lfcVar != null) {
-                    lfcVar.O(true);
-                    return;
-                }
-                return;
-            case 13:
-                ((g7a) obj).a();
-                return;
-            case 14:
-                ((g8a) obj).f();
-                return;
-            case 15:
-                new dq8(((g9a) obj).d.L.f, 14, false).show();
-                return;
-            case 16:
-                int i4 = k9a.c0;
-                new dq8(((k9a) obj).L.f, 14, false).show();
-                return;
-            case 17:
-                pl.G3(((s9a) obj).i1);
-                return;
-            case 18:
-                pl.e3((bba) obj);
-                return;
-            case 19:
-                ((y9b) obj).a(null);
-                return;
-            case 20:
-                dda ddaVar = (dda) obj;
-                ddaVar.getNotificationCenter().a(ddaVar, 139);
-                ddaVar.getNotificationCenter().a(ddaVar, 141);
-                ddaVar.getNotificationCenter().a(ddaVar, 140);
-                ddaVar.getNotificationCenter().a(ddaVar, 145);
-                ddaVar.getNotificationCenter().a(ddaVar, 146);
-                ddaVar.getNotificationCenter().a(ddaVar, 147);
-                ddaVar.getNotificationCenter().a(ddaVar, 137);
-                ddaVar.getNotificationCenter().a(ddaVar, 136);
-                ddaVar.getNotificationCenter().a(ddaVar, 143);
-                ddaVar.getNotificationCenter().a(ddaVar, 144);
-                return;
-            case 21:
-                rp rpVar = (rp) obj;
-                zca zcaVar = (zca) rpVar.a;
-                Location location = (Location) rpVar.f;
-                if (location != null) {
-                    zcaVar.N(location);
-                } else {
-                    zcaVar.E();
-                }
-                rpVar.c();
-                return;
-            case 22:
-                ((SessionsActivity) obj).m0();
-                return;
-            case 23:
-                ((fja) obj).b.R0(1);
-                return;
-            case 24:
-                ((dy3) obj).setVisibility(8);
-                return;
-            case 25:
-                hka hkaVar = (hka) obj;
-                dy3[] dy3VarArr = hkaVar.a;
-                if (hkaVar.b != 1) {
-                    for (dy3 dy3Var : dy3VarArr) {
-                        ura uraVar = (ura) dy3Var.e;
-                        uraVar.setAlpha(1.0f);
-                        uraVar.setScaleX(1.0f);
-                        uraVar.setScaleY(1.0f);
-                        ((ura) dy3Var.f).setAlpha(0.0f);
-                    }
-                    hkaVar.F = false;
-                    pl.f3(hkaVar.H, 4000L);
-                    return;
-                }
-                hkaVar.F = !hkaVar.F;
-                for (dy3 dy3Var2 : dy3VarArr) {
-                    ura uraVar2 = (ura) dy3Var2.f;
-                    ((ura) dy3Var2.e).setPivotX(0.0f);
-                    uraVar2.setPivotX(0.0f);
-                    boolean z = hkaVar.F;
-                    ura uraVar3 = (ura) dy3Var2.e;
-                    if (z) {
-                        uraVar3.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                        uraVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                    } else {
-                        uraVar3.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(150L).start();
-                        uraVar2.animate().alpha(0.0f).scaleX(0.98f).scaleY(0.98f).setDuration(150L).start();
-                    }
-                }
-                pl.f3(hkaVar.H, 4000L);
-                return;
-            case 26:
-                uoa uoaVar = ((rla) obj).H;
-                if (uoaVar.F1) {
-                    uoaVar.p1(false);
-                    return;
-                }
-                return;
-            case 27:
-                ((zma) obj).a.E1(false);
-                return;
-            case 28:
-                e eVar = ((gna) obj).f.y1;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                    return;
-                }
-                return;
-            default:
-                ((d1a) obj).run();
-                return;
+    public final void dismiss() {
+        if (this.N) {
+            return;
         }
+        this.N = true;
+        a(new en1(this, (byte) 3), false);
+        this.s.invalidate();
+    }
+
+    public final void e(ny5 ny5Var) {
+        int i = lvb.E8;
+        hvb hvbVar = this.b;
+        ny5Var.W(lvb.p1(0.06f, lvb.v0(i, hvbVar)));
+        ny5Var.T(this.n, x1e.k(hvbVar), false);
+        this.x = ny5Var;
+        this.E = ny5Var.G;
+        FrameLayout frameLayout = new FrameLayout(this.a);
+        this.y = frameLayout;
+        frameLayout.addView(this.E, j0f.c(-2.0f, -2));
+        this.w.addView(this.y, j0f.c(-2.0f, -2));
+    }
+
+    public final void f(defpackage.ld2 r29, android.text.style.CharacterStyle r30, android.text.SpannableString r31, boolean r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d1a.f(ld2, android.text.style.CharacterStyle, android.text.SpannableString, boolean):void");
+    }
+
+    @Override
+    public final boolean isShowing() {
+        return !this.N;
+    }
+
+    @Override
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(2131755178);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        k66 k66Var = this.s;
+        setContentView(k66Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = 119;
+        attributes.dimAmount = 0.0f;
+        attributes.softInputMode = 16;
+        attributes.flags = (attributes.flags & (-3)) | (-1945959040);
+        pl.m(attributes);
+        window.setAttributes(attributes);
+        k66Var.setSystemUiVisibility(256);
+        pl.l3(k66Var, !lvb.I.o());
+    }
+
+    @Override
+    public final void show() {
+        if (!pl.M1(getContext())) {
+            return;
+        }
+        super.show();
+        d(new zo8(this, (byte) 16));
+        a(null, true);
     }
 }

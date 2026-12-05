@@ -1,39 +1,65 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ia5 extends zc9 {
-    public final fd5 a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ia5 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public ia5(fd5 fd5Var) {
-        this.a = fd5Var;
+    public ia5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
-        int i;
-        int S = RecyclerView.S(view);
-        if (S >= 0) {
-            rect.setEmpty();
-            ad5 ad5Var = this.a.E1;
-            int i2 = ad5Var.H;
-            if (S >= i2 && S < ad5Var.I) {
-                int i3 = S - i2;
-                if (fd5.q5) {
-                    i = 6;
-                } else {
-                    i = 2;
-                }
-                int i4 = i3 % i;
-                if (i4 == 0) {
-                    rect.right = pl.M(2.0f);
-                } else if (i4 == i - 1) {
-                    rect.left = pl.M(2.0f);
-                } else {
-                    rect.left = pl.M(1.0f);
+    private final void a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.d;
+        q6a q6aVar = (q6a) this.e;
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        String lowerCase = ((String) this.b).toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
+                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
+                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
+                        String str = arrayList5.get(i2).keyword.get(i3);
+                        if (lowerCase.equals(str)) {
+                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        } else if (lowerCase.contains(str) || str.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        }
+                    }
                 }
             }
         }
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
+                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
+                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
+                        String str2 = arrayList6.get(i5).keyword.get(i6);
+                        if (lowerCase.equals(str2)) {
+                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        }
+                    }
+                }
+            }
+        }
+        arrayList3.addAll(arrayList4);
+        q6aVar.a(arrayList3);
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ia5.run():void");
     }
 }

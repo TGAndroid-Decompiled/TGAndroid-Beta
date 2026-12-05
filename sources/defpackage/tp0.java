@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.WeakHashMap;
 import org.telegram.ui.ActionBar.e;
 public final class tp0 extends e {
-    public qfc a;
+    public fhc a;
     public final ArrayList b;
     public final HashMap c;
 
@@ -35,27 +35,27 @@ public final class tp0 extends e {
                     ed0 ed0Var = new ed0(24.0f, this.currentAccount, null);
                     ed0Var.e(rp0Var.a);
                     spannableStringBuilder.setSpan(ed0Var, 0, 1, 33);
-                    spannableStringBuilder.append((CharSequence) mhc.r(rp0Var.a));
+                    spannableStringBuilder.append((CharSequence) bjc.r(rp0Var.a));
                     hashMap.put(rp0Var, spannableStringBuilder);
                 }
-                cec i2 = cec.i(i, spannableStringBuilder);
+                rfc i2 = rfc.i(i, spannableStringBuilder);
                 i2.M(!rp0Var.b);
                 arrayList.add(i2);
                 i++;
             } else {
-                arrayList.add(cec.D(qf6.M0(2131746577, null)));
+                arrayList.add(rfc.D(ag6.M0(2131746537, null)));
                 return;
             }
         }
     }
 
-    public final void a0(cec cecVar) {
+    public final void a0(rfc rfcVar) {
         int i;
-        lfc lfcVar;
-        if (cecVar.a == 4 && (i = cecVar.d) >= 0) {
+        ahc ahcVar;
+        if (rfcVar.a == 4 && (i = rfcVar.d) >= 0) {
             ArrayList arrayList = this.b;
             if (i < arrayList.size()) {
-                rp0 rp0Var = (rp0) arrayList.get(cecVar.d);
+                rp0 rp0Var = (rp0) arrayList.get(rfcVar.d);
                 rp0Var.b = !rp0Var.b;
                 Activity parentActivity = getParentActivity();
                 int i2 = this.currentAccount;
@@ -69,9 +69,9 @@ public final class tp0 extends e {
                     edit.putString(String.valueOf(j), "");
                 }
                 edit.apply();
-                qfc qfcVar = this.a;
-                if (qfcVar != null && (lfcVar = qfcVar.g3) != null) {
-                    lfcVar.O(true);
+                fhc fhcVar = this.a;
+                if (fhcVar != null && (ahcVar = fhcVar.g3) != null) {
+                    ahcVar.O(true);
                 }
             }
         }
@@ -81,14 +81,14 @@ public final class tp0 extends e {
     public final View createView(Context context) {
         this.actionBar.setBackButtonDrawable(new ee0(false));
         this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setTitle(qf6.M0(2131746579, null));
-        this.actionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 8));
+        this.actionBar.setTitle(ag6.M0(2131746539, null));
+        this.actionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 8));
         FrameLayout frameLayout = new FrameLayout(context);
-        uub.h(wtb.a7, this.resourceProvider, frameLayout);
-        qfc qfcVar = new qfc(this, new c(this, (byte) 15), new bh0(this, (byte) 9), new pn0(this, (byte) 3));
-        this.a = qfcVar;
-        frameLayout.addView(qfcVar, sye.e(-1, -1, 119));
-        sp0.c(getParentActivity(), this.currentAccount, new kg2(this, (byte) 7));
+        jwb.h(lvb.a7, this.resourceProvider, frameLayout);
+        fhc fhcVar = new fhc(this, new c(this, (byte) 15), new bh0(this, (byte) 9), new pn0(this, (byte) 3));
+        this.a = fhcVar;
+        frameLayout.addView(fhcVar, j0f.e(-1, -1, 119));
+        sp0.c(getParentActivity(), this.currentAccount, new jg2(this, (byte) 7));
         this.fragmentView = frameLayout;
         return frameLayout;
     }

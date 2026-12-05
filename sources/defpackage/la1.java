@@ -10,7 +10,7 @@ public abstract class la1 {
 
     public static void a(int i, ArrayList arrayList, boolean z) {
         boolean z2;
-        me2 me2Var;
+        le2 le2Var;
         int i2;
         TLRPC.GroupCallParticipant groupCallParticipant;
         boolean z3;
@@ -20,9 +20,9 @@ public abstract class la1 {
             ArrayList arrayList2 = new ArrayList(3);
             int i4 = 0;
             if (z && sharedInstance.mutedByAdmin()) {
-                me2 me2Var2 = sharedInstance.groupCall;
-                if (me2Var2 != null) {
-                    groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var2.d.f(sharedInstance.getSelfId());
+                le2 le2Var2 = sharedInstance.groupCall;
+                if (le2Var2 != null) {
+                    groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var2.d.f(sharedInstance.getSelfId());
                 } else {
                     groupCallParticipant = null;
                 }
@@ -32,37 +32,37 @@ public abstract class la1 {
                     z3 = false;
                 }
                 if (z3) {
-                    i3 = 2131743029;
+                    i3 = 2131742987;
                 } else {
-                    i3 = 2131742925;
+                    i3 = 2131742883;
                 }
-                arrayList2.add(new ka1(new nj8(1, 2131232435, qf6.M0(i3, null), !z3), 100, 0));
+                arrayList2.add(new ka1(new vk8(1, 2131232435, ag6.M0(i3, null), !z3), 100, 0));
             } else if (sharedInstance.isMicMute()) {
-                arrayList2.add(new ka1(new nj8(1, 2131232435, qf6.M0(2131742865, null), true), 100, 0));
+                arrayList2.add(new ka1(new vk8(1, 2131232435, ag6.M0(2131742823, null), true), 100, 0));
             } else {
-                arrayList2.add(new ka1(new nj8(1, 2131232439, qf6.M0(2131742928, null), true), 100, 0));
+                arrayList2.add(new ka1(new vk8(1, 2131232439, ag6.M0(2131742886, null), true), 100, 0));
             }
             int videoState = sharedInstance.getVideoState(false);
             if (videoState == 2) {
-                arrayList2.add(new ka1(new nj8(2, 2131232561, qf6.M0(2131742872, null), true), 90, 1));
+                arrayList2.add(new ka1(new vk8(2, 2131232565, ag6.M0(2131742830, null), true), 90, 1));
             } else if (a || videoState == 1) {
-                String M0 = qf6.M0(2131742873, null);
-                if (a.b.checkSelfPermission("android.permission.CAMERA") != 0 || (z && ((me2Var = sharedInstance.groupCall) == null || !me2Var.c()))) {
+                String M0 = ag6.M0(2131742831, null);
+                if (a.b.checkSelfPermission("android.permission.CAMERA") != 0 || (z && ((le2Var = sharedInstance.groupCall) == null || !le2Var.c()))) {
                     z2 = false;
                 } else {
                     z2 = true;
                 }
-                arrayList2.add(new ka1(new nj8(2, 2131232560, M0, z2), 60, 1));
+                arrayList2.add(new ka1(new vk8(2, 2131232564, M0, z2), 60, 1));
             }
             if (z) {
-                i2 = 2131742999;
+                i2 = 2131742957;
             } else {
-                i2 = 2131743047;
+                i2 = 2131743005;
             }
-            arrayList2.add(new ka1(new nj8(3, 2131232137, qf6.M0(i2, null), true), 80, 2));
+            arrayList2.add(new ka1(new vk8(3, 2131232137, ag6.M0(i2, null), true), 80, 2));
             Collections.sort(arrayList2, new ta((byte) 15));
             while (arrayList2.size() > i) {
-                en4.v(1, arrayList2);
+                tg4.w(1, arrayList2);
             }
             Collections.sort(arrayList2, new ta((byte) 16));
             int size = arrayList2.size();
@@ -75,19 +75,19 @@ public abstract class la1 {
     }
 
     public static void b(int i, boolean z) {
-        me2 me2Var;
+        le2 le2Var;
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
             if (e21.a) {
-                StringBuilder l = ep9.l(i, "call pip: action ", ", camera ");
+                StringBuilder l = io9.l(i, "call pip: action ", ", camera ");
                 l.append(sharedInstance.getVideoState(false));
                 l.append(", mic muted ");
                 l.append(sharedInstance.isMicMute());
-                ve4.b(l.toString());
+                ef4.b(l.toString());
             }
             if (i == 1) {
                 if (z && sharedInstance.mutedByAdmin()) {
-                    sharedInstance.editCallMember(ygc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
+                    sharedInstance.editCallMember(nic.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
                 } else {
                     sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);
                 }
@@ -96,7 +96,7 @@ public abstract class la1 {
                 if (videoState == 2) {
                     sharedInstance.setVideoState(false, 0);
                 } else if (a.b.checkSelfPermission("android.permission.CAMERA") == 0) {
-                    if (!z || ((me2Var = sharedInstance.groupCall) != null && me2Var.c())) {
+                    if (!z || ((le2Var = sharedInstance.groupCall) != null && le2Var.c())) {
                         if (videoState == 0) {
                             sharedInstance.createCaptureDevice(false);
                             sharedInstance.requestVideoCall(false);
@@ -106,7 +106,7 @@ public abstract class la1 {
                 }
             } else if (i == 3) {
                 if (z) {
-                    fd5.g1(a.b, null, false, true);
+                    nd5.g1(a.b, null, false, true);
                 } else {
                     sharedInstance.hangUp();
                 }

@@ -10,16 +10,16 @@ public class AlertDialog$Builder {
     public final qd a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, stb stbVar, Context context) {
+    public AlertDialog$Builder(int i, hvb hvbVar, Context context) {
         this.b = new boolean[3];
         if (context == null && (context = pl.X(LaunchActivity.H1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, stbVar, context);
+        this.a = a(i, hvbVar, context);
     }
 
-    public qd a(int i, stb stbVar, Context context) {
-        return new qd(i, stbVar, context);
+    public qd a(int i, hvb hvbVar, Context context) {
+        return new qd(i, hvbVar, context);
     }
 
     public final void b() {
@@ -87,11 +87,11 @@ public class AlertDialog$Builder {
         qdVar.a0 = hashMap;
     }
 
-    public final void m(int i, stb stbVar) {
+    public final void m(int i, hvb hvbVar) {
         qd qdVar = this.a;
         qdVar.e0 = i;
-        qdVar.f0 = stbVar;
-        qdVar.d0 = wtb.v0(i, stbVar);
+        qdVar.f0 = hvbVar;
+        qdVar.d0 = lvb.v0(i, hvbVar);
     }
 
     public final void n(View view) {
@@ -109,7 +109,7 @@ public class AlertDialog$Builder {
             boolean[] zArr = this.b;
             if (i < zArr.length) {
                 if (zArr[i] && (textView = (TextView) qdVar.c(-(i + 1))) != null) {
-                    uub.X(textView, wtb.q7, qdVar.j1);
+                    jwb.X(textView, lvb.q7, qdVar.j1);
                 }
                 i++;
             } else {
@@ -126,8 +126,8 @@ public class AlertDialog$Builder {
         return this;
     }
 
-    public AlertDialog$Builder(Context context, stb stbVar) {
-        this(0, stbVar, context);
+    public AlertDialog$Builder(Context context, hvb hvbVar) {
+        this(0, hvbVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

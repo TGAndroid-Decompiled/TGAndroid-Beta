@@ -1,96 +1,173 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public class y86 extends ld9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
-
-    public y86(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
+public final class y86 extends ng0 {
+    @Override
+    public final x86 h(ol1 ol1Var) {
+        return new x86(ol1Var, true, null);
     }
 
     @Override
-    public final PointF a(int i) {
-        ad9 ad9Var = this.c;
-        if (ad9Var instanceof w86) {
-            return ((w86) ad9Var).D0(i);
-        }
-        return null;
+    public final void k(android.graphics.Canvas r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.y86.k(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void d(int i, int i2, kd9 kd9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                ld9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                kd9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-                return;
+    public final void n(Canvas canvas) {
+        float f;
+        boolean z;
+        ArrayList arrayList;
+        int i;
+        int i2;
+        float f2;
+        ArrayList arrayList2;
+        int i3;
+        float f3;
+        float f4;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        pl1 pl1Var = this.i0;
+        if (pl1Var != null) {
+            float[] fArr = pl1Var.b;
+            if (fArr.length < 2) {
+                f = 1.0f;
+            } else {
+                f = fArr[1] * this.D0;
             }
-            kd9Var.d = this.a;
-            h();
+            int i4 = 0;
+            while (i4 < size) {
+                x86 x86Var = (x86) arrayList3.get(i4);
+                boolean z2 = x86Var.n;
+                Paint paint = x86Var.b;
+                float[] fArr2 = x86Var.l;
+                float f5 = 0.0f;
+                if (!z2 && x86Var.o == 0.0f) {
+                    arrayList = arrayList3;
+                    i = size;
+                    i2 = i4;
+                } else {
+                    x86Var.e.reset();
+                    int length = this.i0.b.length;
+                    long[] jArr = x86Var.a.a;
+                    x86Var.f.reset();
+                    int i5 = 0;
+                    int i6 = 0;
+                    while (true) {
+                        z = ng0.B1;
+                        if (i5 >= length) {
+                            break;
+                        }
+                        int i7 = i4;
+                        long j = jArr[i5];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i3 = size;
+                            f2 = f5;
+                        } else {
+                            f2 = f5;
+                            pl1 pl1Var2 = this.i0;
+                            arrayList2 = arrayList3;
+                            float f6 = pl1Var2.b[i5] * this.D0;
+                            if (ng0.C1) {
+                                f4 = this.k0;
+                                f3 = this.l0;
+                                i3 = size;
+                            } else {
+                                i3 = size;
+                                float f7 = (float) pl1Var2.e;
+                                f3 = (float) pl1Var2.f;
+                                f4 = f7;
+                            }
+                            float f8 = (1.0f - ((((float) j) - f3) / (f4 - f3))) * this.C0;
+                            if (z) {
+                                if (i6 == 0) {
+                                    float f9 = f / 2.0f;
+                                    fArr2[i6] = f6 - f9;
+                                    fArr2[i6 + 1] = f8;
+                                    float f10 = f6 + f9;
+                                    fArr2[i6 + 2] = f10;
+                                    fArr2[i6 + 3] = f8;
+                                    int i8 = i6 + 5;
+                                    fArr2[i6 + 4] = f10;
+                                    i6 += 6;
+                                    fArr2[i8] = f8;
+                                } else if (i5 == length - 1) {
+                                    float f11 = f / 2.0f;
+                                    float f12 = f6 - f11;
+                                    fArr2[i6] = f12;
+                                    fArr2[i6 + 1] = f8;
+                                    fArr2[i6 + 2] = f12;
+                                    fArr2[i6 + 3] = f8;
+                                    float f13 = f6 + f11;
+                                    fArr2[i6 + 4] = f13;
+                                    fArr2[i6 + 5] = f8;
+                                    fArr2[i6 + 6] = f13;
+                                    fArr2[i6 + 7] = f8;
+                                    int i9 = i6 + 9;
+                                    fArr2[i6 + 8] = f13;
+                                    i6 += 10;
+                                    fArr2[i9] = f2;
+                                } else {
+                                    float f14 = f / 2.0f;
+                                    float f15 = f6 - f14;
+                                    fArr2[i6] = f15;
+                                    fArr2[i6 + 1] = f8;
+                                    fArr2[i6 + 2] = f15;
+                                    fArr2[i6 + 3] = f8;
+                                    float f16 = f6 + f14;
+                                    fArr2[i6 + 4] = f16;
+                                    fArr2[i6 + 5] = f8;
+                                    int i10 = i6 + 7;
+                                    fArr2[i6 + 6] = f16;
+                                    i6 += 8;
+                                    fArr2[i10] = f8;
+                                }
+                            } else {
+                                Path path = x86Var.e;
+                                float f17 = f6 - (f / 2.0f);
+                                if (i5 == 0) {
+                                    path.moveTo(f17, f8);
+                                } else {
+                                    path.lineTo(f17, f8);
+                                }
+                                x86Var.e.lineTo((f / 2.0f) + f6, f8);
+                            }
+                        }
+                        i5++;
+                        i4 = i7;
+                        f5 = f2;
+                        arrayList3 = arrayList2;
+                        size = i3;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    i2 = i4;
+                    float f18 = f5;
+                    x86Var.j = i6;
+                    if (x86Var.n || x86Var.o != f18) {
+                        paint.setAlpha((int) (x86Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr2, 0, x86Var.j, paint);
+                        } else {
+                            canvas.drawPath(x86Var.e, paint);
+                        }
+                    }
+                }
+                i4 = i2 + 1;
+                arrayList3 = arrayList;
+                size = i;
+            }
         }
     }
 
     @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    @Override
-    public final void g(android.view.View r8, defpackage.kd9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y86.g(android.view.View, kd9):void");
-    }
-
-    @Override
-    public void e() {
-    }
-
-    public void i() {
-    }
-
-    public y86(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

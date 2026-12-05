@@ -1,50 +1,23 @@
 package defpackage;
-public final class ref extends cqf {
-    private static final ref zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        ref refVar = new ref();
-        zzb = refVar;
-        cqf.e(ref.class, refVar);
-    }
-
-    public static oef l() {
-        return (oef) zzb.j();
-    }
-
-    public static void m(ref refVar, String str) {
-        str.getClass();
-        refVar.zzd |= 1;
-        refVar.zze = str;
-    }
-
-    public static void n(ref refVar, String str) {
-        str.getClass();
-        refVar.zzd |= 2;
-        refVar.zzf = str;
-    }
-
-    @Override
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
+public abstract class ref {
+    public static String a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
                     }
-                    return new bqf(zzb);
+                    i++;
                 }
-                return new ref();
+                return String.valueOf(charArray);
             }
-            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            i++;
         }
-        return (byte) 1;
+        return str;
     }
 }

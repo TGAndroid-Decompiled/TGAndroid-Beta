@@ -2,7 +2,7 @@ package defpackage;
 
 import android.os.Bundle;
 import org.json.JSONObject;
-public final class rv0 extends sl3 {
+public final class rv0 extends rl3 {
     public final boolean[] J4;
     public final nw0 K4;
     public final pw0 L4;

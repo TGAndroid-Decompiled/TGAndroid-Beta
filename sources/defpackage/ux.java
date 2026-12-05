@@ -22,14 +22,14 @@ public final class ux implements Runnable {
             case 1:
                 if (!this.b) {
                     this.b = true;
-                    ((cw1) obj).presentFragment(new NotificationsSettingsActivity());
+                    ((bw1) obj).presentFragment(new NotificationsSettingsActivity());
                     return;
                 }
                 return;
             default:
-                fv7 fv7Var = (fv7) obj;
-                fv7Var.a(this.b);
-                fv7Var.postDelayed(this, fv7Var.N);
+                pw7 pw7Var = (pw7) obj;
+                pw7Var.a(this.b);
+                pw7Var.postDelayed(this, pw7Var.N);
                 return;
         }
     }

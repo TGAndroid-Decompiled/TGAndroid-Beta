@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
-public final class ou extends View implements ls3, yrb {
+public final class ou extends View implements ms3, ltb {
     public int E;
     public int F;
     public int G;
@@ -25,13 +25,13 @@ public final class ou extends View implements ls3, yrb {
     public final int K;
     public TL_iv.pageBlockAudio L;
     public TLRPC.Document M;
-    public u87 N;
-    public final tm5 a;
+    public e97 N;
+    public final an5 a;
     public final qx b;
     public ow c;
     public ow d;
     public final RadialProgress2 e;
-    public final c4a f;
+    public final k5a f;
     public boolean h;
     public int n;
     public final int r;
@@ -40,18 +40,18 @@ public final class ou extends View implements ls3, yrb {
     public ow x;
     public StaticLayout y;
 
-    public ou(Activity activity, tm5 tm5Var, qx qxVar) {
+    public ou(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
         this.r = pl.M(58.0f);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
         RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
         this.e = radialProgress2;
         radialProgress2.setCircleRadius(pl.M(24.0f));
-        this.K = ns3.q(((o) tm5Var).Y).k();
-        c4a c4aVar = new c4a(this);
-        this.f = c4aVar;
-        c4aVar.h = new m0(this, (byte) 19);
+        this.K = os3.q(((o) an5Var).Y).k();
+        k5a k5aVar = new k5a(this);
+        this.f = k5aVar;
+        k5aVar.h = new m0(this, (byte) 19);
     }
 
     private int getIconForCurrentState() {
@@ -69,7 +69,7 @@ public final class ou extends View implements ls3, yrb {
     }
 
     @Override
-    public final void B(boolean z) {
+    public final void C(boolean z) {
         a(true);
     }
 
@@ -81,9 +81,9 @@ public final class ou extends View implements ls3, yrb {
 
     public final void a(boolean z) {
         int i = ((o) this.a).Y;
-        String s = qe4.s(null, this.M);
-        qe4.H(i);
-        boolean exists = qe4.L(this.M, null, true, true).exists();
+        String s = ze4.s(null, this.M);
+        ze4.H(i);
+        boolean exists = ze4.L(this.M, null, true, true).exists();
         boolean isEmpty = TextUtils.isEmpty(s);
         RadialProgress2 radialProgress2 = this.e;
         if (isEmpty) {
@@ -91,7 +91,7 @@ public final class ou extends View implements ls3, yrb {
             return;
         }
         if (exists) {
-            ns3.q(i).v(this);
+            os3.q(i).v(this);
             boolean H = MediaController.z().H(this.N);
             if (H && (!H || !MediaController.z().G())) {
                 this.I = (byte) 1;
@@ -100,14 +100,14 @@ public final class ou extends View implements ls3, yrb {
             }
             radialProgress2.setIcon(getIconForCurrentState(), false, z);
         } else {
-            ns3.q(i).a(s, null, this);
-            if (!qe4.H(i).U(s)) {
+            os3.q(i).a(s, null, this);
+            if (!ze4.H(i).U(s)) {
                 this.I = (byte) 2;
                 radialProgress2.o(z, 0.0f);
                 radialProgress2.setIcon(getIconForCurrentState(), false, z);
             } else {
                 this.I = (byte) 3;
-                Float s2 = dr5.z().s(s);
+                Float s2 = kr5.z().s(s);
                 if (s2 != null) {
                     radialProgress2.o(z, s2.floatValue());
                 } else {
@@ -120,12 +120,12 @@ public final class ou extends View implements ls3, yrb {
     }
 
     public final void b() {
-        u87 u87Var;
+        e97 e97Var;
         int i;
-        if (this.M != null && (u87Var = this.N) != null) {
-            c4a c4aVar = this.f;
-            if (!c4aVar.e) {
-                c4aVar.g(u87Var.b0);
+        if (this.M != null && (e97Var = this.N) != null) {
+            k5a k5aVar = this.f;
+            if (!k5aVar.e) {
+                k5aVar.g(e97Var.b0);
             }
             if (MediaController.z().H(this.N)) {
                 i = this.N.i0;
@@ -155,12 +155,12 @@ public final class ou extends View implements ls3, yrb {
             }
             TextPaint textPaint2 = o.g1;
             ((o) this.a).getClass();
-            textPaint2.setColor(wtb.w0(null, wtb.G6, false));
+            textPaint2.setColor(lvb.w0(null, lvb.G6, false));
             invalidate();
         }
     }
 
-    public u87 getMessageObject() {
+    public e97 getMessageObject() {
         return this.N;
     }
 
@@ -170,7 +170,7 @@ public final class ou extends View implements ls3, yrb {
     }
 
     @Override
-    public final void h(long j, long j2) {
+    public final void i(long j, long j2) {
         this.e.o(true, Math.min(1.0f, ((float) j) / ((float) j2)));
         if (this.I != 3) {
             a(true);
@@ -214,7 +214,7 @@ public final class ou extends View implements ls3, yrb {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        ns3.q(((o) this.a).Y).v(this);
+        os3.q(((o) this.a).Y).v(this);
         ow owVar = this.x;
         if (owVar != null) {
             owVar.h(this);
@@ -234,36 +234,36 @@ public final class ou extends View implements ls3, yrb {
         if (this.L == null) {
             return;
         }
-        int i = wtb.Ze;
-        int i2 = wtb.af;
-        int i3 = wtb.ld;
-        int i4 = wtb.md;
+        int i = lvb.Ze;
+        int i2 = lvb.af;
+        int i3 = lvb.ld;
+        int i4 = lvb.md;
         RadialProgress2 radialProgress2 = this.e;
         radialProgress2.g(i, i2, i3, i4);
-        int i5 = wtb.se;
-        tm5 tm5Var = this.a;
-        ((o) tm5Var).getClass();
-        radialProgress2.d = wtb.u0(i5);
+        int i5 = lvb.se;
+        an5 an5Var = this.a;
+        ((o) an5Var).getClass();
+        radialProgress2.d = lvb.u0(i5);
         radialProgress2.draw(canvas);
         canvas.save();
         canvas.translate(this.E, this.F);
-        int i6 = wtb.le;
-        ((o) tm5Var).getClass();
-        int u0 = wtb.u0(i6);
-        int i7 = wtb.me;
-        ((o) tm5Var).getClass();
-        int u02 = wtb.u0(i7);
-        int i8 = wtb.oe;
-        ((o) tm5Var).getClass();
-        int u03 = wtb.u0(i8);
-        ((o) tm5Var).getClass();
-        int u04 = wtb.u0(i8);
-        int i9 = wtb.ne;
-        ((o) tm5Var).getClass();
-        int u05 = wtb.u0(i9);
-        c4a c4aVar = this.f;
-        c4aVar.f(u0, u02, u03, u04, u05);
-        c4aVar.b(canvas);
+        int i6 = lvb.le;
+        ((o) an5Var).getClass();
+        int u0 = lvb.u0(i6);
+        int i7 = lvb.me;
+        ((o) an5Var).getClass();
+        int u02 = lvb.u0(i7);
+        int i8 = lvb.oe;
+        ((o) an5Var).getClass();
+        int u03 = lvb.u0(i8);
+        ((o) an5Var).getClass();
+        int u04 = lvb.u0(i8);
+        int i9 = lvb.ne;
+        ((o) an5Var).getClass();
+        int u05 = lvb.u0(i9);
+        k5a k5aVar = this.f;
+        k5aVar.f(u0, u02, u03, u04, u05);
+        k5aVar.b(canvas);
         canvas.restore();
         if (this.y != null) {
             canvas.save();
@@ -278,7 +278,7 @@ public final class ou extends View implements ls3, yrb {
             this.x.w = this.F - pl.M(16.0f);
             ow owVar = this.x;
             canvas.translate(owVar.s, owVar.w);
-            o.s(tm5Var, canvas, this, 0);
+            o.s(an5Var, canvas, this, 0);
             this.x.d(canvas, this);
             canvas.restore();
             i10 = 1;
@@ -292,7 +292,7 @@ public final class ou extends View implements ls3, yrb {
             owVar3.s = i12;
             owVar3.w = i11;
             canvas.translate(i12, i11);
-            o.s(tm5Var, canvas, this, i10);
+            o.s(an5Var, canvas, this, i10);
             this.c.d(canvas, this);
             canvas.restore();
             i10++;
@@ -305,18 +305,18 @@ public final class ou extends View implements ls3, yrb {
             int i14 = this.s;
             owVar4.w = i11 + i14;
             canvas.translate(i13, i11 + i14);
-            o.s(tm5Var, canvas, this, i10);
+            o.s(an5Var, canvas, this, i10);
             this.d.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, tm5Var, this.L, getMeasuredHeight());
+        o.r(canvas, an5Var, this.L, getMeasuredHeight());
     }
 
     @Override
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qf6.M0(2131754869, null));
+        StringBuilder sb = new StringBuilder(ag6.M0(2131754869, null));
         if (this.x != null) {
             sb.append(", ");
             sb.append(this.x.d.getText());
@@ -363,14 +363,14 @@ public final class ou extends View implements ls3, yrb {
             if (m != null) {
                 int height = this.c.d.getHeight() + pl.M(8.0f);
                 this.s = height;
-                M2 = ep9.v(8.0f, height, M2);
+                M2 = io9.v(8.0f, height, M2);
             }
             i3 = M2;
             TL_iv.pageBlockAudio pageblockaudio3 = this.L;
             TL_iv.RichText richText = pageblockaudio3.caption.credit;
             int i6 = this.r + this.s;
             if (this.b.H) {
-                alignment = g6b.a();
+                alignment = u7b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
@@ -385,7 +385,7 @@ public final class ou extends View implements ls3, yrb {
             }
             String x1 = this.N.x1(false);
             String z1 = this.N.z1(false);
-            int v = ep9.v(50.0f, this.G, M4);
+            int v = io9.v(50.0f, this.G, M4);
             this.E = v;
             int M6 = (size - v) - pl.M(18.0f);
             if (TextUtils.isEmpty(z1) && TextUtils.isEmpty(x1)) {
@@ -393,16 +393,16 @@ public final class ou extends View implements ls3, yrb {
                 this.F = ((M4 - pl.M(30.0f)) / 2) + this.H;
             } else {
                 if (!TextUtils.isEmpty(z1) && !TextUtils.isEmpty(x1)) {
-                    spannableStringBuilder = new SpannableStringBuilder(en4.p(x1, " - ", z1));
+                    spannableStringBuilder = new SpannableStringBuilder(tg4.q(x1, " - ", z1));
                 } else if (!TextUtils.isEmpty(z1)) {
                     spannableStringBuilder = new SpannableStringBuilder(z1);
                 } else {
                     spannableStringBuilder = new SpannableStringBuilder(x1);
                 }
                 if (!TextUtils.isEmpty(x1)) {
-                    spannableStringBuilder.setSpan(new zdc(pl.o()), 0, x1.length(), 18);
+                    spannableStringBuilder.setSpan(new ofc(pl.o()), 0, x1.length(), 18);
                 }
-                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, wtb.O2, M6, TextUtils.TruncateAt.END);
+                CharSequence ellipsize = TextUtils.ellipsize(spannableStringBuilder, lvb.O2, M6, TextUtils.TruncateAt.END);
                 ow owVar = new ow(this.a);
                 this.x = owVar;
                 owVar.d = new StaticLayout(ellipsize, o.g1, M6, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);

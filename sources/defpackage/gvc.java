@@ -1,123 +1,103 @@
 package defpackage;
-public final class gvc implements Runnable {
-    public final byte a;
-    public final ywc b;
 
-    public gvc(ywc ywcVar, byte b) {
+import org.telegram.ui.Dictation.DictationAsr;
+public final class gvc implements fkc {
+    public final byte a;
+    public final lvc b;
+    public final String[] c;
+
+    public gvc(lvc lvcVar, String[] strArr, byte b) {
         this.a = b;
-        this.b = ywcVar;
+        this.b = lvcVar;
+        this.c = strArr;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
+        eq3 eq3Var;
         boolean z;
-        i65 i65Var;
-        i65 i65Var2;
+        eq3 eq3Var2;
+        ovc ovcVar;
         byte b = this.a;
-        ywc ywcVar = this.b;
+        boolean z2 = true;
+        String[] strArr = this.c;
+        lvc lvcVar = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                ywcVar.presentFragment(new nzc());
-                return;
-            case 1:
-                ywcVar.presentFragment(new pnb());
-                return;
-            case 2:
-                ywcVar.A0();
-                return;
-            case 3:
-                ywcVar.B0();
-                return;
-            case 4:
-                ywcVar.K0(false);
-                return;
-            case 5:
-                ywcVar.l1();
-                return;
-            case 6:
-                ezc ezcVar = ywcVar.p0;
-                if (ezcVar != null && (i65Var = ywcVar.M0) != null) {
-                    ezcVar.a0(i65Var);
+                if (num.intValue() == 0) {
+                    DictationAsr.n0(true);
+                    return;
                 }
-                i65 i65Var3 = ywcVar.M0;
-                if (i65Var3 != null && !i65Var3.a.isEmpty()) {
+                String str = strArr[num.intValue() - 1];
+                mo3 V = DictationAsr.V(str);
+                if (V == null || DictationAsr.B(V)) {
+                    z2 = false;
+                }
+                DictationAsr.m0(str);
+                DictationAsr.u(V, str);
+                if (z2 && lvcVar.c == 2 && lvcVar.Y == null && lvcVar.g0 == null) {
+                    lvcVar.N.clear();
+                    lvcVar.p();
+                }
+                String L = dp3.L(str);
+                lvcVar.n0 = L;
+                dvc dvcVar = lvcVar.L;
+                if (dvcVar != null) {
+                    dvcVar.setLanguage(L);
+                }
+                if (lvcVar.c == 2 && (eq3Var = lvcVar.f) != null) {
+                    eq3Var.l(str);
+                }
+                lvcVar.u();
+                return;
+            default:
+                lvcVar.getClass();
+                if (num.intValue() == 0) {
+                    DictationAsr.n0(true);
+                    return;
+                }
+                String str2 = strArr[num.intValue() - 1];
+                mo3 V2 = DictationAsr.V(str2);
+                if (V2 != null && !DictationAsr.B(V2)) {
                     z = true;
                 } else {
                     z = false;
                 }
-                if (ywcVar.l0 != z) {
-                    ywcVar.R0(z);
-                }
-                if (z && ywcVar.N0) {
-                    tzc tzcVar = ywcVar.o0;
-                    if (tzcVar != null) {
-                        tzcVar.b(false);
+                DictationAsr.m0(str2);
+                DictationAsr.u(V2, str2);
+                if (z && lvcVar.c == 2 && (ovcVar = lvcVar.h) != null) {
+                    lvcVar.n = "";
+                    if (ovcVar.S1) {
+                        ovcVar.A1 = null;
                     }
-                    if (!ywcVar.l0) {
-                        ywcVar.N0 = true;
-                    } else {
-                        ywcVar.N0 = false;
-                        ywcVar.k0 = 1;
-                        js1 js1Var = ywcVar.x0;
-                        if (js1Var != null) {
-                            js1Var.setPosition(1);
-                        }
-                    }
+                    ovcVar.n0 = "";
+                    ovcVar.B1 = -1;
+                    ovcVar.o0 = null;
+                    ovcVar.r0.clear();
+                    ovcVar.X0 = true;
+                    ovcVar.G0 = 0.0f;
+                    ovcVar.F0 = 0.0f;
+                    ovcVar.H0 = 0.0f;
+                    ovcVar.I0 = 0.0f;
+                    ovcVar.K0 = -1.0f;
+                    ovcVar.J0 = -1.0f;
+                    ovcVar.M0 = -1.0f;
+                    ovcVar.O0 = false;
+                    ovcVar.V0 = 0L;
+                    ovcVar.W0 = 0.0f;
+                    ovcVar.D0 = true;
+                    ovcVar.c1 = true;
+                    ovcVar.invalidate();
                 }
-                wa waVar = ywcVar.a;
-                if (waVar != null && waVar.g3 != null) {
-                    ywcVar.f1(true);
-                    return;
+                ovc ovcVar2 = lvcVar.h;
+                if (ovcVar2 != null) {
+                    ovcVar2.setLanguage(dp3.L(str2));
                 }
-                return;
-            case 7:
-                ywcVar.i0(false);
-                return;
-            case 8:
-                ywcVar.I0();
-                return;
-            case 9:
-                qfc qfcVar = ywcVar.z0[1];
-                if (ywcVar.k0 == 1 && qfcVar != null && qfcVar.H && (i65Var2 = ywcVar.M0) != null && !i65Var2.i && !i65Var2.g && i65Var2.m == null && qfcVar.f3.M0() >= qfcVar.g3.E.size() - 3) {
-                    ywcVar.M0.e();
-                    return;
+                if (lvcVar.c == 2 && (eq3Var2 = lvcVar.f) != null) {
+                    eq3Var2.l(str2);
                 }
-                return;
-            case 10:
-                ywcVar.K0(true);
-                return;
-            case 11:
-                ywcVar.K0(false);
-                return;
-            case 12:
-                ywcVar.K0(false);
-                return;
-            case 13:
-                if (ywcVar.S.isAttachedToWindow()) {
-                    if (!ywcVar.a.canScrollVertically(-1)) {
-                        ywcVar.a.f3.g1(0, 0);
-                    }
-                    ywcVar.S.requestLayout();
-                    return;
-                }
-                return;
-            case 14:
-                ywcVar.V0 = null;
-                return;
-            case 15:
-                ywcVar.j0();
-                return;
-            case 16:
-                ywcVar.b1();
-                return;
-            case 17:
-                c41.b0(ywcVar).N(qf6.M0(2131745573, null), qf6.M0(2131751062, null)).j();
-                return;
-            case 18:
-                ywcVar.S.post(new gvc(ywcVar, (byte) 13));
-                return;
-            default:
-                ywcVar.z0();
+                lvcVar.u();
                 return;
         }
     }

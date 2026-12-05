@@ -1,82 +1,28 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
 public abstract class s9f {
-    public static volatile File a;
-
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
+    public static void a(View view, CharSequence charSequence) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            z4c.a(view, charSequence);
+            return;
         }
-        if (!file.exists()) {
-            file.mkdirs();
+        b5c b5cVar = b5c.w;
+        if (b5cVar != null && b5cVar.a == view) {
+            b5c.b(null);
         }
-        return new File(file, str);
-    }
-
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
-        }
-        try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
-        } catch (Throwable th) {
-            ve4.g(th, true);
-        }
-        if (bitmap == null) {
-            a2.delete();
-        }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = op8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = a2d.a;
-        Point point = pl.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        boolean compress;
-        if (bitmap != null && !bitmap.isRecycled()) {
-            File a2 = a(str);
-            File parentFile = a2.getParentFile();
-            StringBuilder l = a10.l(str, ".");
-            l.append(Thread.currentThread().getId());
-            l.append(".tmp");
-            File file = new File(parentFile, l.toString());
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file);
-                if (bitmap.hasAlpha()) {
-                    compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream);
-                } else {
-                    compress = bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream);
-                }
-                if (!compress) {
-                    fileOutputStream.close();
-                } else {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
-                    }
-                }
-            } finally {
-                try {
-                } finally {
-                }
+        if (TextUtils.isEmpty(charSequence)) {
+            b5c b5cVar2 = b5c.x;
+            if (b5cVar2 != null && b5cVar2.a == view) {
+                b5cVar2.a();
             }
+            view.setOnLongClickListener(null);
+            view.setLongClickable(false);
+            view.setOnHoverListener(null);
+            return;
         }
+        new b5c(view, charSequence);
     }
 }

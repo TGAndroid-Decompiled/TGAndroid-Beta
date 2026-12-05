@@ -21,14 +21,14 @@ public final class qj0 implements Runnable {
         switch (b) {
             case 0:
                 lk0 lk0Var = ak0Var.m0;
-                vzd vzdVar = lk0Var.c;
-                vzd vzdVar2 = vzdVar;
-                if (vzdVar == null) {
+                l1e l1eVar = lk0Var.c;
+                l1e l1eVar2 = l1eVar;
+                if (l1eVar == null) {
                     ?? obj = new Object();
                     lk0Var.c = obj;
-                    vzdVar2 = obj;
+                    l1eVar2 = obj;
                 }
-                vzdVar2.a(i, charSequence);
+                l1eVar2.a(i, charSequence);
                 return;
             default:
                 ak0Var.U(i, charSequence);

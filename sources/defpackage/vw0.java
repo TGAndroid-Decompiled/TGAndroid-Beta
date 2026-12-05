@@ -1,5 +1,5 @@
 package defpackage;
-public final class vw0 implements q32, xx4, nd {
+public final class vw0 implements p32, fy4, nd {
     public final vx0 a;
 
     public vw0(vx0 vx0Var) {
@@ -16,7 +16,7 @@ public final class vw0 implements q32, xx4, nd {
     }
 
     @Override
-    public final Object j(Object obj) {
+    public final Object m(Object obj) {
         boolean z;
         Void r1 = (Void) obj;
         if (this.a.f.getKeyboardHeight() >= pl.M(20.0f)) {

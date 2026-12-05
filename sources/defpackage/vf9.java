@@ -1,63 +1,34 @@
 package defpackage;
+public final class vf9 {
+    public hg9 a;
+    public hg9 b;
+    public jc6 c;
+    public ab4[] d;
+    public boolean e;
+    public short f;
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
-public final class vf9 implements TextureView.SurfaceTextureListener {
-    public final rm0 a;
-    public final zf9 b;
-
-    public vf9(zf9 zf9Var, rm0 rm0Var) {
-        this.b = zf9Var;
-        this.a = rm0Var;
-    }
-
-    @Override
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            zf9 zf9Var = this.b;
-            if (zf9Var.d == null) {
-                xf9 xf9Var = new xf9(zf9Var, surfaceTexture, this.a);
-                zf9Var.d = xf9Var;
-                xf9Var.n = i;
-                xf9Var.r = i2;
-                zf9Var.i();
-                zf9Var.post(new uf9(this, (byte) 1));
-                m28 m28Var = zf9Var.c;
-                if (m28Var.v) {
-                    m28Var.f.f(new k28(m28Var, m28Var.w, (byte) 0));
-                    m28Var.w = null;
-                    m28Var.v = false;
-                }
-            }
+    public final cq4 a() {
+        boolean z;
+        boolean z2;
+        boolean z3 = false;
+        if (this.a != null) {
+            z = true;
+        } else {
+            z = false;
         }
-    }
-
-    @Override
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        zf9 zf9Var = this.b;
-        if (zf9Var.d != null && !zf9Var.E) {
-            m28 m28Var = zf9Var.c;
-            m28Var.f.f(new sp7(m28Var, new uf9(this, (byte) 2), (byte) 20));
+        n4f.a("Must set register function", z);
+        if (this.b != null) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return true;
-    }
-
-    @Override
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        zf9 zf9Var = this.b;
-        xf9 xf9Var = zf9Var.d;
-        if (xf9Var == null) {
-            return;
+        n4f.a("Must set unregister function", z2);
+        if (this.c != null) {
+            z3 = true;
         }
-        xf9Var.n = i;
-        xf9Var.r = i2;
-        zf9Var.i();
-        xf9 xf9Var2 = zf9Var.d;
-        xf9Var2.postRunnable(xf9Var2.x);
-        zf9Var.d.postRunnable(new uf9(this, (byte) 0));
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        n4f.a("Must set holder", z3);
+        hc6 hc6Var = this.c.b;
+        n4f.i(hc6Var, "Key must not be null");
+        return new cq4(new efd(this, this.c, this.d, this.e, this.f), new wqb(this, hc6Var, (byte) 7), (byte) 22);
     }
 }

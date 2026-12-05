@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class fze {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
+public final class fze implements gx7 {
+    public static final fze a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        cqa.h(ep9.j(i, "Expected positive parallelism level, but got "));
+        throw new ClassCastException();
     }
 }

@@ -1,4 +1,17 @@
 package defpackage;
-public abstract class s3f {
-    public static final int a = 56;
+public final class s3f implements gx7 {
+    public static final s3f a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

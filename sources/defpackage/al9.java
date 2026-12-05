@@ -1,67 +1,43 @@
 package defpackage;
-
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.AnimatedArrowDrawable;
-public final class al9 extends bec {
-    public static final int b = 0;
+public final class al9 {
+    public static final al9 a;
+    public static final al9 b;
+    public static final al9 c;
+    public static final al9 d;
+    public static final al9 e;
+    public static final al9 f;
+    public static final al9[] h;
+    al9 EF0;
 
     static {
-        bec.h(new bec());
+        Enum r0 = new Enum("OTHER", 0);
+        Enum r1 = new Enum("ORIENTATION", 1);
+        ?? r3 = new Enum("BYTE_SEGMENTS", 2);
+        a = r3;
+        ?? r5 = new Enum("ERROR_CORRECTION_LEVEL", 3);
+        b = r5;
+        ?? r7 = new Enum("ERRORS_CORRECTED", 4);
+        c = r7;
+        Enum r9 = new Enum("ERASURES_CORRECTED", 5);
+        Enum r11 = new Enum("ISSUE_NUMBER", 6);
+        Enum r13 = new Enum("SUGGESTED_PRICE", 7);
+        Enum r15 = new Enum("POSSIBLE_COUNTRY", 8);
+        Enum r2 = new Enum("UPC_EAN_EXTENSION", 9);
+        Enum r4 = new Enum("PDF417_EXTRA_METADATA", 10);
+        ?? r6 = new Enum("STRUCTURED_APPEND_SEQUENCE", 11);
+        d = r6;
+        ?? r8 = new Enum("STRUCTURED_APPEND_PARITY", 12);
+        e = r8;
+        ?? r10 = new Enum("SYMBOLOGY_IDENTIFIER", 13);
+        f = r10;
+        h = new al9[]{r0, r1, r3, r5, r7, r9, r11, r13, r15, r2, r4, r6, r8, r10};
     }
 
-    @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        boolean z2;
-        float f;
-        bl9 bl9Var = (bl9) view;
-        kl0 kl0Var = (kl0) cecVar.H;
-        gn9 gn9Var = (gn9) cecVar.I;
-        nl9 nl9Var = bl9Var.d;
-        boolean z3 = false;
-        if (bl9Var.f != kl0Var) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        bl9Var.f = kl0Var;
-        bl9Var.h = gn9Var;
-        TL_iv.PageBlock pageBlock = kl0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockDetails) {
-            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-            AnimatedArrowDrawable animatedArrowDrawable = bl9Var.c;
-            if (pageblockdetails.open) {
-                f = 0.0f;
-            } else {
-                f = 1.0f;
-            }
-            animatedArrowDrawable.a(f);
-            SpannableStringBuilder r = wr9.r(pageblockdetails.title, null, true);
-            if (!kl0Var.s) {
-                kl0Var.s = true;
-                if (r.length() == 0 || (wr9.q(0, r.length(), r) & 1) != 0) {
-                    z3 = true;
-                }
-                kl0Var.r = z3;
-            }
-            nl9Var.setAutoBold(kl0Var.r);
-            if (!z2 && String.valueOf(nl9Var.getText()).equals(wr9.l(pageblockdetails.title))) {
-                return;
-            }
-            nl9Var.setTextSilently(r);
-            nl9Var.f();
-        }
+    public static al9 valueOf(String str) {
+        return (al9) Enum.valueOf(al9.class, str);
     }
 
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new bl9(context, stbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public static al9[] values() {
+        return (al9[]) h.clone();
     }
 }

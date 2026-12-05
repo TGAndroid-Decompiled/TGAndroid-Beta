@@ -1,24 +1,24 @@
 package defpackage;
-public final class db0 extends jp7 {
-    public final ip7 a;
-    public final hp7 b;
+public final class db0 extends up7 {
+    public final tp7 a;
+    public final sp7 b;
 
-    public db0(ip7 ip7Var, hp7 hp7Var) {
-        this.a = ip7Var;
-        this.b = hp7Var;
+    public db0(tp7 tp7Var, sp7 sp7Var) {
+        this.a = tp7Var;
+        this.b = sp7Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof jp7) {
-            jp7 jp7Var = (jp7) obj;
-            ip7 ip7Var = this.a;
-            if (ip7Var != null ? ip7Var.equals(((db0) jp7Var).a) : ((db0) jp7Var).a == null) {
-                hp7 hp7Var = this.b;
-                db0 db0Var = (db0) jp7Var;
-                if (hp7Var != null ? hp7Var.equals(db0Var.b) : db0Var.b == null) {
+        if (obj instanceof up7) {
+            up7 up7Var = (up7) obj;
+            tp7 tp7Var = this.a;
+            if (tp7Var != null ? tp7Var.equals(((db0) up7Var).a) : ((db0) up7Var).a == null) {
+                sp7 sp7Var = this.b;
+                db0 db0Var = (db0) up7Var;
+                if (sp7Var != null ? sp7Var.equals(db0Var.b) : db0Var.b == null) {
                     return true;
                 }
             }
@@ -29,16 +29,16 @@ public final class db0 extends jp7 {
     public final int hashCode() {
         int hashCode;
         int i = 0;
-        ip7 ip7Var = this.a;
-        if (ip7Var == null) {
+        tp7 tp7Var = this.a;
+        if (tp7Var == null) {
             hashCode = 0;
         } else {
-            hashCode = ip7Var.hashCode();
+            hashCode = tp7Var.hashCode();
         }
         int i2 = (hashCode ^ 1000003) * 1000003;
-        hp7 hp7Var = this.b;
-        if (hp7Var != null) {
-            i = hp7Var.hashCode();
+        sp7 sp7Var = this.b;
+        if (sp7Var != null) {
+            i = sp7Var.hashCode();
         }
         return i2 ^ i;
     }

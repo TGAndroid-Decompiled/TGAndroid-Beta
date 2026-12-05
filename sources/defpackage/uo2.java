@@ -1,7 +1,7 @@
 package defpackage;
 
 import j$.util.Objects;
-public final class uo2 extends sp5 {
+public final class uo2 extends zp5 {
     public final String b;
     public final String c;
     public final String d;
@@ -29,14 +29,14 @@ public final class uo2 extends sp5 {
 
     public final int hashCode() {
         int i;
-        int i2 = zt2.i(zt2.i(527, 31, this.b), 31, this.c);
+        int j = zt2.j(zt2.j(527, 31, this.b), 31, this.c);
         String str = this.d;
         if (str != null) {
             i = str.hashCode();
         } else {
             i = 0;
         }
-        return i2 + i;
+        return j + i;
     }
 
     @Override

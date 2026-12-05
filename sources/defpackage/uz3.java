@@ -4,16 +4,16 @@ import java.nio.ByteBuffer;
 public final class uz3 {
     public static final ThreadLocal d = new ThreadLocal();
     public final int a;
-    public final hea b;
+    public final ofa b;
     public volatile byte c = 0;
 
-    public uz3(hea heaVar, int i) {
-        this.b = heaVar;
+    public uz3(ofa ofaVar, int i) {
+        this.b = ofaVar;
         this.a = i;
     }
 
     public final int a(int i) {
-        dk7 b = b();
+        ok7 b = b();
         int a = b.a(16);
         if (a != 0) {
             ByteBuffer byteBuffer = b.b;
@@ -23,35 +23,35 @@ public final class uz3 {
         return 0;
     }
 
-    public final dk7 b() {
+    public final ok7 b() {
         ThreadLocal threadLocal = d;
-        dk7 dk7Var = (dk7) threadLocal.get();
-        dk7 dk7Var2 = dk7Var;
-        if (dk7Var == null) {
-            ?? vnbVar = new vnb();
-            threadLocal.set(vnbVar);
-            dk7Var2 = vnbVar;
+        ok7 ok7Var = (ok7) threadLocal.get();
+        ok7 ok7Var2 = ok7Var;
+        if (ok7Var == null) {
+            ?? ipbVar = new ipb();
+            threadLocal.set(ipbVar);
+            ok7Var2 = ipbVar;
         }
-        ek7 ek7Var = (ek7) this.b.a;
-        int a = ek7Var.a(6);
+        pk7 pk7Var = (pk7) this.b.a;
+        int a = pk7Var.a(6);
         if (a != 0) {
-            int i = a + ek7Var.a;
-            int i2 = ek7Var.b.getInt(i) + i + 4 + (this.a << 2);
-            int i3 = ek7Var.b.getInt(i2) + i2;
-            ByteBuffer byteBuffer = ek7Var.b;
-            dk7Var2.b = byteBuffer;
+            int i = a + pk7Var.a;
+            int i2 = pk7Var.b.getInt(i) + i + 4 + (this.a << 2);
+            int i3 = pk7Var.b.getInt(i2) + i2;
+            ByteBuffer byteBuffer = pk7Var.b;
+            ok7Var2.b = byteBuffer;
             if (byteBuffer != null) {
-                dk7Var2.a = i3;
+                ok7Var2.a = i3;
                 int i4 = i3 - byteBuffer.getInt(i3);
-                dk7Var2.c = i4;
-                dk7Var2.d = dk7Var2.b.getShort(i4);
-                return dk7Var2;
+                ok7Var2.c = i4;
+                ok7Var2.d = ok7Var2.b.getShort(i4);
+                return ok7Var2;
             }
-            dk7Var2.a = 0;
-            dk7Var2.c = 0;
-            dk7Var2.d = 0;
+            ok7Var2.a = 0;
+            ok7Var2.c = 0;
+            ok7Var2.d = 0;
         }
-        return dk7Var2;
+        return ok7Var2;
     }
 
     public final String toString() {
@@ -60,7 +60,7 @@ public final class uz3 {
         StringBuilder sb = new StringBuilder();
         sb.append(super.toString());
         sb.append(", id:");
-        dk7 b = b();
+        ok7 b = b();
         int a = b.a(4);
         if (a != 0) {
             i = b.b.getInt(a + b.a);
@@ -69,7 +69,7 @@ public final class uz3 {
         }
         sb.append(Integer.toHexString(i));
         sb.append(", codepoints:");
-        dk7 b2 = b();
+        ok7 b2 = b();
         int a2 = b2.a(16);
         if (a2 != 0) {
             int i3 = a2 + b2.a;

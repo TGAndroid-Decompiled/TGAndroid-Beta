@@ -1,6 +1,12 @@
 package defpackage;
 public interface qt3 {
-    public static final dc3 t = new dc3((byte) 26);
+    void I(int i, d47 d47Var);
 
-    void release();
+    void N(int i, d47 d47Var, gl2 gl2Var);
+
+    void a(int i, d47 d47Var, Exception exc);
+
+    void n(int i, d47 d47Var, int i2);
+
+    void y(int i, d47 d47Var);
 }

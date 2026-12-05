@@ -1,45 +1,128 @@
 package defpackage;
 
-import android.graphics.PointF;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import j$.util.Objects;
+import java.util.List;
 public final class sva {
-    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
-    public static final Pattern b;
-    public static final Pattern c;
-    public static final Pattern d;
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final rva d;
 
-    static {
-        String str = hic.a;
-        Locale locale = Locale.US;
-        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
-        d = Pattern.compile("\\\\an(\\d+)");
+    public sva(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e;
+        boolean z;
+        if (context == null) {
+            e = null;
+        } else {
+            e = h10.e(context);
+        }
+        if (e != null && (bool == null || !bool.booleanValue())) {
+            Spatializer spatializer = e.getSpatializer();
+            this.a = spatializer;
+            if (spatializer.getImmersiveAudioLevel() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.b = z;
+            Looper myLooper = Looper.myLooper();
+            myLooper.getClass();
+            Handler handler = new Handler(myLooper);
+            this.c = handler;
+            rva rvaVar = new rva(runnable);
+            this.d = rvaVar;
+            spatializer.addOnSpatializerStateChangedListener(new f50(handler, (byte) 0), rvaVar);
+            return;
+        }
+        this.a = null;
+        this.b = false;
+        this.c = null;
+        this.d = null;
     }
 
-    public static PointF a(String str) {
-        String group;
-        String group2;
-        Matcher matcher = b.matcher(str);
-        Matcher matcher2 = c.matcher(str);
-        boolean find = matcher.find();
-        boolean find2 = matcher2.find();
-        if (find) {
-            if (find2) {
-                amd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
-            }
-            group = matcher.group(1);
-            group2 = matcher.group(2);
-        } else if (find2) {
-            group = matcher2.group(1);
-            group2 = matcher2.group(2);
-        } else {
-            return null;
+    public final boolean a(o00 o00Var, mr4 mr4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
+            return false;
         }
-        group.getClass();
-        float parseFloat = Float.parseFloat(group.trim());
-        group2.getClass();
-        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
+        String str = mr4Var.t;
+        int i2 = mr4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
+            }
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
+            }
+            i = i2;
+        } else {
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
+            }
+            i = i2;
+        }
+        int i3 = mr4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = wjc.t(i);
+        }
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = mr4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(o00Var.b(), channelMask.build());
+    }
+
+    public final List b() {
+        if (this.a != null && this.b && c() && d()) {
+            if (Build.VERSION.SDK_INT >= 36) {
+                Spatializer spatializer = this.a;
+                spatializer.getClass();
+                return spatializer.getSpatializedChannelMasks();
+            }
+            return rs5.u(252);
+        }
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
+    }
+
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        if (spatializer != null && spatializer.isAvailable()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        if (spatializer != null && spatializer.isEnabled()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void e() {
+        rva rvaVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer != null && (rvaVar = this.d) != null && (handler = this.c) != null) {
+            spatializer.removeOnSpatializerStateChangedListener(rvaVar);
+            handler.removeCallbacksAndMessages(null);
+        }
     }
 }

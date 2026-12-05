@@ -15,7 +15,7 @@ public final class ru2 {
     public final Bundle e;
 
     static {
-        String str = hic.a;
+        String str = wjc.a;
         f = "0";
         g = "1";
         h = "2";
@@ -38,7 +38,7 @@ public final class ru2 {
         String string = bundle.getString(g);
         string.getClass();
         String str = h;
-        v2f.f(bundle.containsKey(str));
+        q4f.f(bundle.containsKey(str));
         int i4 = bundle.getInt(str);
         Bundle bundle2 = bundle.getBundle(i);
         int i5 = bundle.getInt(k, 0);

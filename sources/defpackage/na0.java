@@ -2,23 +2,23 @@ package defpackage;
 public final class na0 {
     public final Integer a;
     public final Object b;
-    public final wr8 c;
+    public final gt8 c;
     public final hb0 d;
 
-    public na0(Integer num, Object obj, wr8 wr8Var, hb0 hb0Var) {
+    public na0(Integer num, Object obj, gt8 gt8Var, hb0 hb0Var) {
         this.a = num;
         if (obj != null) {
             this.b = obj;
-            this.c = wr8Var;
+            this.c = gt8Var;
             this.d = hb0Var;
             return;
         }
-        h7d.j("Null payload");
+        b8d.i("Null payload");
         throw null;
     }
 
     public static na0 a(Object obj) {
-        return new na0(null, obj, wr8.a, null);
+        return new na0(null, obj, gt8.a, null);
     }
 
     public final boolean equals(Object obj) {

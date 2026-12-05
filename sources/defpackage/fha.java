@@ -1,49 +1,64 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
-public final class fha extends LinearLayout implements ptb {
-    public final stb a;
-    public final oa6 b;
-    public final oa6 c;
-    public final b61 d;
-    public final b61 e;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
+public final class fha {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final a47 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
 
-    public fha(Context context, stb stbVar) {
-        super(context);
-        this.a = stbVar;
-        setOrientation(1);
-        int i = wtb.G6;
-        oa6 a = t6f.a(context, 15.0f, i, true, stbVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, sye.t(-1, -2, 55, 32, 20, 32, 0));
-        oa6 a2 = t6f.a(context, 13.0f, i, false, stbVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, sye.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        b61 i2 = zzb.i(24, stbVar, context, true);
-        this.d = i2;
-        b61 i3 = zzb.i(24, stbVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, sye.q(0, 42, 1.0f, 112, 0, 0, 12, 0));
-        linearLayout.addView(i3, sye.q(0, 42, 1.0f, 112, 0, 0, 0, 0));
-        addView(linearLayout, sye.t(-1, -2, 55, 24, 18, 24, 16));
+    static {
+        String str = wjc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.G6));
+    public fha(int i2, String str, a47 a47Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = a47Var;
+        this.d = bundle;
+        this.e = token;
     }
 
-    @Override
-    public final void updateColors() {
-        int i = wtb.G6;
-        stb stbVar = this.a;
-        this.b.setTextColor(wtb.v0(i, stbVar));
-        this.c.setTextColor(wtb.v0(i, stbVar));
+    public final boolean equals(Object obj) {
+        if (obj instanceof fha) {
+            fha fhaVar = (fha) obj;
+            if (this.a == fhaVar.a && TextUtils.equals(this.b, fhaVar.b) && this.c == fhaVar.c && Objects.equals(this.e, fhaVar.e)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
+    }
+
+    public final String toString() {
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

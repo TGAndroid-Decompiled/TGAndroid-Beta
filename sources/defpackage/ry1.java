@@ -1,30 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ry1 extends ua7 {
-    public final byte E0;
-    public final Object F0;
+import android.util.Property;
+import android.view.View;
+public final class ry1 extends Property {
+    public final byte a;
 
-    public ry1(Object obj, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
-        this.E0 = b;
-        this.F0 = obj;
+    public ry1(Class cls, String str, byte b) {
+        super(cls, str);
+        this.a = b;
     }
 
     @Override
-    public final void m(long j) {
-        byte b = this.E0;
-        Object obj = this.F0;
-        switch (b) {
+    public final Object get(Object obj) {
+        switch (this.a) {
             case 0:
-                ((ChatActivityEnterView) obj).setEffectId(j);
+                return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
+            case 1:
+                return Float.valueOf(((ld2) obj).Ad);
+            case 2:
+                return Float.valueOf(((uj8) obj).a);
+            case 3:
+                return Float.valueOf(((za9) obj).w);
+            default:
+                return Float.valueOf(((gyb) obj).h);
+        }
+    }
+
+    @Override
+    public final void set(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                ((View) obj).setTranslationY(((Integer) obj2).intValue());
+                return;
+            case 1:
+                ((ld2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                return;
+            case 2:
+                ((uj8) obj).b(((Float) obj2).floatValue());
+                return;
+            case 3:
+                ((za9) obj).setTransitionProgress(((Float) obj2).floatValue());
                 return;
             default:
-                x22 x22Var = (x22) obj;
-                z12 z12Var = x22Var.R1;
-                x22Var.W1 = j;
-                z12Var.setEffect(j);
+                gyb gybVar = (gyb) obj;
+                gybVar.h = ((Float) obj2).floatValue();
+                gybVar.invalidate();
                 return;
         }
     }

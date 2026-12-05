@@ -1,68 +1,14 @@
 package defpackage;
+public final class tb2 implements zg5 {
+    public final cc2 a;
 
-import org.telegram.ui.ActionBar.e;
-public final class tb2 implements vub {
-    public final byte a;
-
-    public tb2(e eVar, byte b) {
-        this.a = b;
+    public tb2(cc2 cc2Var) {
+        this.a = cc2Var;
     }
 
     @Override
-    public final void a(float f) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void b() {
-        byte b = this.a;
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
+    public final void a(ah5 ah5Var, long j) {
+        cc2 cc2Var = this.a;
+        cc2Var.d0(cc2Var.getMessagesController().M0(Long.valueOf(j)), ah5Var);
     }
 }

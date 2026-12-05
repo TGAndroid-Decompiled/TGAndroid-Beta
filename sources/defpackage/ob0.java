@@ -24,13 +24,13 @@ public final class ob0 {
                 if (str3 != null) {
                     return;
                 }
-                h7d.j("Null modelClass");
+                b8d.i("Null modelClass");
                 throw null;
             }
-            h7d.j("Null manufacturer");
+            b8d.i("Null manufacturer");
             throw null;
         }
-        h7d.j("Null model");
+        b8d.i("Null model");
         throw null;
     }
 

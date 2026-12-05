@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class vb extends x0b {
+public final class vb extends k2b {
     public final byte r;
 
     public vb(Context context, byte b) {
@@ -14,77 +14,77 @@ public final class vb extends x0b {
         switch (this.r) {
             case 0:
                 super.a();
-                w0b w0bVar = this.a;
-                w0bVar.q = true;
-                w0bVar.J = false;
-                w0bVar.K = true;
-                w0bVar.H = true;
-                w0bVar.c();
+                j2b j2bVar = this.a;
+                j2bVar.q = true;
+                j2bVar.J = false;
+                j2bVar.K = true;
+                j2bVar.H = true;
+                j2bVar.c();
                 return;
             case 1:
                 super.a();
-                w0b w0bVar2 = this.a;
-                w0bVar2.q = true;
-                w0bVar2.J = false;
-                w0bVar2.K = true;
-                w0bVar2.H = true;
-                w0bVar2.c();
+                j2b j2bVar2 = this.a;
+                j2bVar2.q = true;
+                j2bVar2.J = false;
+                j2bVar2.K = true;
+                j2bVar2.H = true;
+                j2bVar2.c();
                 return;
             case 2:
-                w0b w0bVar3 = this.a;
-                w0bVar3.q = true;
-                w0bVar3.J = false;
-                w0bVar3.H = true;
-                w0bVar3.I = true;
-                w0bVar3.k = pl.M(-14.0f);
-                w0b w0bVar4 = this.a;
-                w0bVar4.x = (short) 2000;
-                w0bVar4.y = (short) 3000;
-                w0bVar4.r = (byte) 16;
-                w0bVar4.G = false;
-                w0bVar4.N = 28;
-                w0bVar4.P = wtb.Dk;
-                w0bVar4.c();
+                j2b j2bVar3 = this.a;
+                j2bVar3.q = true;
+                j2bVar3.J = false;
+                j2bVar3.H = true;
+                j2bVar3.I = true;
+                j2bVar3.k = pl.M(-14.0f);
+                j2b j2bVar4 = this.a;
+                j2bVar4.x = (short) 2000;
+                j2bVar4.y = (short) 3000;
+                j2bVar4.r = (byte) 16;
+                j2bVar4.G = false;
+                j2bVar4.N = 28;
+                j2bVar4.P = lvb.Dk;
+                j2bVar4.c();
                 return;
             case 3:
-                w0b w0bVar5 = new w0b(50);
-                this.a = w0bVar5;
-                w0bVar5.N = 100;
-                w0bVar5.L = false;
-                w0bVar5.G = false;
-                w0bVar5.J = true;
-                w0bVar5.H = true;
-                w0bVar5.I = false;
-                w0bVar5.r = (byte) 4;
-                w0bVar5.w = 0.98f;
-                w0bVar5.v = 0.98f;
-                w0bVar5.u = 0.98f;
-                w0bVar5.c();
+                j2b j2bVar5 = new j2b(50);
+                this.a = j2bVar5;
+                j2bVar5.N = 100;
+                j2bVar5.L = false;
+                j2bVar5.G = false;
+                j2bVar5.J = true;
+                j2bVar5.H = true;
+                j2bVar5.I = false;
+                j2bVar5.r = (byte) 4;
+                j2bVar5.w = 0.98f;
+                j2bVar5.v = 0.98f;
+                j2bVar5.u = 0.98f;
+                j2bVar5.c();
                 return;
             case 4:
-                w0b w0bVar6 = this.a;
-                w0bVar6.q = true;
-                w0bVar6.J = false;
-                w0bVar6.H = true;
-                w0bVar6.I = true;
-                w0bVar6.k = pl.M(-14.0f);
-                w0b w0bVar7 = this.a;
-                w0bVar7.x = (short) 2000;
-                w0bVar7.y = (short) 3000;
-                w0bVar7.r = (byte) 16;
-                w0bVar7.G = false;
-                w0bVar7.N = 28;
-                w0bVar7.P = wtb.Dk;
-                w0bVar7.c();
+                j2b j2bVar6 = this.a;
+                j2bVar6.q = true;
+                j2bVar6.J = false;
+                j2bVar6.H = true;
+                j2bVar6.I = true;
+                j2bVar6.k = pl.M(-14.0f);
+                j2b j2bVar7 = this.a;
+                j2bVar7.x = (short) 2000;
+                j2bVar7.y = (short) 3000;
+                j2bVar7.r = (byte) 16;
+                j2bVar7.G = false;
+                j2bVar7.N = 28;
+                j2bVar7.P = lvb.Dk;
+                j2bVar7.c();
                 return;
             default:
                 super.a();
-                w0b w0bVar8 = this.a;
-                w0bVar8.q = true;
-                w0bVar8.J = false;
-                w0bVar8.K = true;
-                w0bVar8.H = true;
-                w0bVar8.c();
+                j2b j2bVar8 = this.a;
+                j2bVar8.q = true;
+                j2bVar8.J = false;
+                j2bVar8.K = true;
+                j2bVar8.H = true;
+                j2bVar8.c();
                 return;
         }
     }

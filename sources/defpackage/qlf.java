@@ -1,20 +1,19 @@
 package defpackage;
-public final class qlf extends cqf {
+public final class qlf extends rrf {
     private static final qlf zzb;
     private int zzd;
-    private long zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
     static {
-        ?? cqfVar = new cqf();
-        zzb = cqfVar;
-        cqf.e(qlf.class, cqfVar);
+        ?? rrfVar = new rrf();
+        zzb = rrfVar;
+        rrf.e(qlf.class, rrfVar);
     }
 
     @Override
-    public final Object h(int i, cqf cqfVar) {
+    public final Object h(int i, rrf rrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -25,11 +24,11 @@ public final class qlf extends cqf {
                         }
                         return zzb;
                     }
-                    return new bqf(zzb);
+                    return new qrf(zzb);
                 }
-                return new cqf();
+                return new rrf();
             }
-            return new zrf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+            return new otf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
         }
         return (byte) 1;
     }

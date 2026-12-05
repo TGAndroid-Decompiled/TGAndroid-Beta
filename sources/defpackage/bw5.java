@@ -1,138 +1,223 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Timer;
-public final class bw5 extends lc9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public Timer f;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.SurfaceTexture;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.opengl.GLES20;
+import android.opengl.GLUtils;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.Intro;
+public final class bw5 extends wq3 {
+    public static final int E = 0;
+    public final SurfaceTexture a;
+    public EGL10 b;
+    public EGLDisplay c;
+    public EGLConfig d;
+    public EGLContext e;
+    public EGLSurface f;
     public boolean h;
-    public final ew5 n;
+    public final int[] n;
+    public float r;
+    public long s;
+    public final ea5 w;
+    public final hw3 x;
+    public final cw5 y;
 
-    public bw5(ew5 ew5Var, Context context) {
-        this.n = ew5Var;
-        this.c = context;
+    public bw5(cw5 cw5Var, SurfaceTexture surfaceTexture) {
+        super("EGLThread", true);
+        this.y = cw5Var;
+        this.n = new int[24];
+        this.w = new ea5((byte) 13);
+        this.x = new hw3(this, (byte) 17);
+        this.a = surfaceTexture;
     }
 
-    @Override
-    public final void A(pd9 pd9Var) {
-        View view = pd9Var.a;
-        if (view instanceof jx5) {
-            ((jx5) view).a.getImageReceiver().c();
-        }
-    }
-
-    @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f != 2) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void E(String str) {
-        try {
-            Timer timer = this.f;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-        if (str == null) {
-            this.d.clear();
-            this.e.clear();
-            f();
-            return;
-        }
-        Timer timer2 = new Timer();
-        this.f = timer2;
-        timer2.schedule(new g03(this, str, (byte) 1), 200L, 300L);
-    }
-
-    @Override
-    public final int b() {
-        if (this.h) {
-            return this.d.size();
-        }
-        return this.n.w.size() + 2;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (!this.h) {
-            if (i == 0) {
-                return 1;
-            }
-            if (i == 1) {
-                return 2;
-            }
-            return 0;
-        }
-        return 0;
-    }
-
-    @Override
-    public final void f() {
-        int i;
-        super.f();
-        ew5 ew5Var = this.n;
-        bw5 bw5Var = ew5Var.s;
-        if (bw5Var != null && !ew5Var.y) {
-            int b = bw5Var.b();
-            t8b t8bVar = ew5Var.r;
-            if (b == 2) {
-                i = 0;
-            } else {
-                i = 4;
-            }
-            t8bVar.setVisibility(i);
-        }
-    }
-
-    @Override
-    public final void t(pd9 pd9Var, int i) {
-        gx2 gx2Var;
-        CharSequence charSequence;
-        if (pd9Var.f == 0) {
-            jx5 jx5Var = (jx5) pd9Var.a;
-            boolean z = this.h;
-            ew5 ew5Var = this.n;
+    public final void a(int i, int i2, int i3, boolean z) {
+        Drawable drawable = this.y.getParentActivity().getResources().getDrawable(i);
+        if (drawable instanceof BitmapDrawable) {
+            int[] iArr = this.n;
             if (z) {
-                gx2Var = (gx2) this.d.get(i);
-                charSequence = (CharSequence) this.e.get(i);
-            } else {
-                gx2Var = (gx2) ew5Var.w.get(i - 2);
-                charSequence = null;
+                GLES20.glDeleteTextures(1, iArr, i2);
+                GLES20.glGenTextures(1, iArr, i2);
             }
-            jx5Var.a(gx2Var, charSequence);
-            boolean containsKey = ew5Var.E.containsKey(gx2Var.b);
-            ei2 ei2Var = jx5Var.e;
-            if (ei2Var != null) {
-                ei2Var.a(containsKey, false);
+            Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
+            GLES20.glBindTexture(3553, iArr[i2]);
+            GLES20.glTexParameteri(3553, 10241, 9729);
+            GLES20.glTexParameteri(3553, 10240, 9729);
+            GLES20.glTexParameteri(3553, 10242, 33071);
+            GLES20.glTexParameteri(3553, 10243, 33071);
+            if (i3 != 0) {
+                Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                Paint paint = new Paint(5);
+                paint.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
+                GLUtils.texImage2D(3553, 0, createBitmap, 0);
+                createBitmap.recycle();
+                return;
             }
+            GLUtils.texImage2D(3553, 0, bitmap, 0);
+        }
+    }
+
+    public final void b(fy4 fy4Var, int i, boolean z) {
+        int[] iArr = this.n;
+        if (z) {
+            GLES20.glDeleteTextures(1, iArr, i);
+            GLES20.glGenTextures(1, iArr, i);
+        }
+        Bitmap bitmap = (Bitmap) fy4Var.m(null);
+        GLES20.glBindTexture(3553, iArr[i]);
+        GLES20.glTexParameteri(3553, 10241, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
+        GLES20.glTexParameteri(3553, 10242, 33071);
+        GLES20.glTexParameteri(3553, 10243, 33071);
+        GLUtils.texImage2D(3553, 0, bitmap, 0);
+        bitmap.recycle();
+    }
+
+    public final void c() {
+        int[] iArr = this.n;
+        Intro.setPowerfulTextures(iArr[17], iArr[18], iArr[16], iArr[15]);
+    }
+
+    public final void d() {
+        int[] iArr = this.n;
+        Intro.setTelegramTextures(iArr[22], iArr[21], iArr[23]);
+    }
+
+    public final void finish() {
+        if (this.f != null) {
+            EGL10 egl10 = this.b;
+            EGLDisplay eGLDisplay = this.c;
+            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
+            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
+            this.b.eglDestroySurface(this.c, this.f);
+            this.f = null;
+        }
+        EGLContext eGLContext = this.e;
+        if (eGLContext != null) {
+            this.b.eglDestroyContext(this.c, eGLContext);
+            this.e = null;
+        }
+        EGLDisplay eGLDisplay2 = this.c;
+        if (eGLDisplay2 != null) {
+            this.b.eglTerminate(eGLDisplay2);
+            this.c = null;
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        qqb qqbVar;
-        Context context = this.c;
-        if (i == 1) {
-            qqb qqbVar2 = new qqb(context);
-            int i2 = wtb.G6;
-            qqbVar2.g(i2, i2);
-            qqbVar2.u(qf6.M0(2131745139, null), "", false, 2131232373, false);
-            qqbVar = qqbVar2;
-        } else if (i == 2) {
-            qqbVar = new fia(context, (ep9) null);
+    public final void run() {
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.b = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
+        this.c = eglGetDisplay;
+        boolean z = false;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            if (e21.a) {
+                a10.w(this.b, new StringBuilder("eglGetDisplay failed "));
+            }
+            finish();
+        } else if (!this.b.eglInitialize(eglGetDisplay, new int[2])) {
+            if (e21.a) {
+                a10.w(this.b, new StringBuilder("eglInitialize failed "));
+            }
+            finish();
         } else {
-            qqbVar = new jx5(context, true);
+            int[] iArr = new int[1];
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            cw5 cw5Var = this.y;
+            if (!this.b.eglChooseConfig(this.c, g54.l(cw5Var.getParentActivity()).h() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12326, 0, 12338, 1, 12337, 2, 12344}, eGLConfigArr, 1, iArr)) {
+                if (e21.a) {
+                    a10.w(this.b, new StringBuilder("eglChooseConfig failed "));
+                }
+                finish();
+            } else if (iArr[0] > 0) {
+                EGLConfig eGLConfig = eGLConfigArr[0];
+                this.d = eGLConfig;
+                EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 2, 12344});
+                this.e = eglCreateContext;
+                if (eglCreateContext == null) {
+                    if (e21.a) {
+                        a10.w(this.b, new StringBuilder("eglCreateContext failed "));
+                    }
+                    finish();
+                } else {
+                    SurfaceTexture surfaceTexture = this.a;
+                    if (surfaceTexture != null) {
+                        EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, this.d, surfaceTexture, null);
+                        this.f = eglCreateWindowSurface;
+                        if (eglCreateWindowSurface != null && eglCreateWindowSurface != EGL10.EGL_NO_SURFACE) {
+                            if (!this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.e)) {
+                                if (e21.a) {
+                                    a10.w(this.b, new StringBuilder("eglMakeCurrent failed "));
+                                }
+                                finish();
+                            } else {
+                                int[] iArr2 = this.n;
+                                GLES20.glGenTextures(23, iArr2, 0);
+                                a(2131231526, 0, 0, false);
+                                a(2131231525, 1, 0, false);
+                                a(2131231527, 2, 0, false);
+                                a(2131231528, 3, 0, false);
+                                a(2131231530, 4, 0, false);
+                                a(2131231529, 5, 0, false);
+                                a(2131231532, 6, 0, false);
+                                a(2131231531, 7, 0, false);
+                                a(2131231533, 8, 0, false);
+                                a(2131231534, 9, 0, false);
+                                a(2131231536, 10, 0, false);
+                                a(2131231535, 11, 0, false);
+                                a(2131231537, 12, 0, false);
+                                a(2131231538, 13, 0, false);
+                                a(2131231539, 14, 0, false);
+                                a(2131231541, 15, 0, false);
+                                a(2131231540, 16, 0, false);
+                                a(2131231542, 17, lvb.w0(null, lvb.d6, false), false);
+                                a(2131231543, 18, 0, false);
+                                a(2131231544, 19, 0, false);
+                                a(2131231545, 20, 0, false);
+                                a(2131231546, 21, 0, false);
+                                b(new ea5((byte) 14), 22, false);
+                                b(this.w, 23, false);
+                                d();
+                                c();
+                                Intro.setPrivateTextures(iArr2[19], iArr2[20]);
+                                Intro.setFreeTextures(iArr2[14], iArr2[13]);
+                                Intro.setFastTextures(iArr2[2], iArr2[3], iArr2[1], iArr2[0]);
+                                Intro.setIcTextures(iArr2[4], iArr2[5], iArr2[6], iArr2[7], iArr2[8], iArr2[9], iArr2[10], iArr2[11], iArr2[12]);
+                                Intro.onSurfaceCreated();
+                                cw5Var.K = System.currentTimeMillis() - 1000;
+                                z = true;
+                            }
+                        } else {
+                            if (e21.a) {
+                                a10.w(this.b, new StringBuilder("createWindowSurface failed "));
+                            }
+                            finish();
+                        }
+                    } else {
+                        finish();
+                    }
+                }
+            } else {
+                if (e21.a) {
+                    ef4.d("eglConfig not initialized");
+                }
+                finish();
+            }
         }
-        return new pd9(qqbVar);
+        this.h = z;
+        super.run();
     }
 }

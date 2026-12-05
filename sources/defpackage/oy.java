@@ -18,9 +18,9 @@ public final class oy implements Runnable {
         switch (b) {
             case 0:
                 xyVar.b.invalidate();
-                g22 g22Var = xyVar.d;
-                if (g22Var != null) {
-                    g22Var.invalidate();
+                f22 f22Var = xyVar.d;
+                if (f22Var != null) {
+                    f22Var.invalidate();
                     return;
                 }
                 return;
@@ -59,7 +59,7 @@ public final class oy implements Runnable {
                         }
                         return;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ef4.g(e, true);
                         return;
                     }
                 }

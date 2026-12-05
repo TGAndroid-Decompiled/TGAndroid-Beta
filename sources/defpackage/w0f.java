@@ -1,21 +1,9 @@
 package defpackage;
-
-import java.io.Serializable;
-public enum w0f {
-    VOID(Void.class, null),
-    INT(Integer.class, 0),
-    LONG(Long.class, 0L),
-    FLOAT(Float.class, Float.valueOf(0.0f)),
-    DOUBLE(Double.class, Double.valueOf(0.0d)),
-    BOOLEAN(Boolean.class, Boolean.FALSE),
-    STRING(String.class, ""),
-    BYTE_STRING(zte.class, zte.c),
-    ENUM(Integer.class, null),
-    MESSAGE(Object.class, null);
-    
-    public final Class a;
-
-    w0f(Class cls, Serializable serializable) {
-        this.a = cls;
+public abstract class w0f {
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
+        }
+        rla.j(io9.j(i, "Expected positive parallelism level, but got "));
     }
 }

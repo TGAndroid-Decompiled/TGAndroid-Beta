@@ -6,9 +6,9 @@ import org.telegram.ui.ActionBar.e;
 public final class hs0 extends mz0 {
     public final int O1;
     public final String P1;
-    public lfc Q1;
+    public ahc Q1;
 
-    public hs0(e eVar, String str, kg2 kg2Var) {
+    public hs0(e eVar, String str, jg2 jg2Var) {
         super(eVar, true, false, eVar.getResourceProvider());
         new FrameLayout(getContext());
         new ImageView(getContext());
@@ -20,18 +20,18 @@ public final class hs0 extends mz0 {
         this.u1 = true;
         F();
         O0();
-        mc9 mc9Var = this.j1;
+        td9 td9Var = this.j1;
         int i = this.s0;
-        mc9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new l0(this, kg2Var, (byte) 3));
+        td9Var.setPadding(i, 0, i, 0);
+        this.j1.setOnItemClickListener(new l0(this, jg2Var, (byte) 3));
     }
 
     @Override
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(mc9Var, getContext(), this.O1, 0, false, new nq0(this, (byte) 1), this.H0);
-        this.Q1 = lfcVar;
-        lfcVar.r = false;
-        return lfcVar;
+    public final sd9 B0(td9 td9Var) {
+        ahc ahcVar = new ahc(td9Var, getContext(), this.O1, 0, false, new nq0(this, (byte) 1), this.H0);
+        this.Q1 = ahcVar;
+        ahcVar.r = false;
+        return ahcVar;
     }
 
     @Override

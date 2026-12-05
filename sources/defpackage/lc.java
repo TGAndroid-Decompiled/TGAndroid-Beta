@@ -20,7 +20,7 @@ public final class lc {
     public float[] F;
     public int G;
     public long I;
-    public final ey1 a;
+    public final dy1 a;
     public boolean b;
     public boolean c;
     public boolean d;
@@ -59,19 +59,19 @@ public final class lc {
     public final float[] P = new float[5];
     public final ArrayList Q = new ArrayList();
 
-    public lc(ey1 ey1Var) {
-        this.a = ey1Var;
+    public lc(dy1 dy1Var) {
+        this.a = dy1Var;
         Random random = new Random(31249L);
         float[] fArr = {-1.0f, 1.0f, -0.6f, 0.7f, -0.85f};
         for (int i = 0; i < 5; i++) {
             this.L[i] = random.nextFloat() * 2.0f;
-            this.M[i] = op8.e(random, 0.55f, 0.75f);
+            this.M[i] = xq8.e(random, 0.55f, 0.75f);
             this.N[i] = fArr[i] * pl.M(random.nextInt(5) + 9);
             this.O[i] = pl.M((random.nextFloat() * 1.4f) + 1.6f);
             this.P[i] = pl.M(random.nextInt(6) + 6);
         }
-        this.e = new um(ey1Var, 0L, 420L, k63.h);
-        this.f = new um(ey1Var, 0L, 360L, k63.g);
+        this.e = new um(dy1Var, 0L, 420L, j63.h);
+        this.f = new um(dy1Var, 0L, 360L, j63.g);
         this.i.moveTo(0.0f, -1.0f);
         this.i.quadTo(0.2f, -0.2f, 1.0f, 0.0f);
         this.i.quadTo(0.2f, 0.2f, 0.0f, 1.0f);
@@ -151,44 +151,44 @@ public final class lc {
                 f2 = f6;
                 f3 = f7;
             } else {
-                float f13 = zzb.f(f10, 0.3f, f6, this.O[i2]);
-                float f14 = this.P[i2];
+                float A = wub.A(f10, 0.3f, f6, this.O[i2]);
+                float f13 = this.P[i2];
                 int i3 = 0;
                 while (i3 < 4) {
-                    float f15 = i3 / 4.0f;
+                    float f14 = i3 / 4.0f;
                     int i4 = i3 + 1;
-                    float f16 = i4 / 4.0f;
-                    float f17 = f6;
-                    float f18 = f17 - f15;
-                    float f19 = f7;
-                    float max = Math.max(pl.M(0.5f), f13 * 0.55f * f18);
+                    float f15 = i4 / 4.0f;
+                    float f16 = f6;
+                    float f17 = f16 - f14;
+                    float f18 = f7;
+                    float max = Math.max(pl.M(0.5f), A * 0.55f * f17);
                     Paint paint2 = this.m;
                     paint2.setStrokeWidth(max);
-                    paint2.setColor(Color.argb((int) (sin * f19 * 0.55f * f18 * f18), 255, 255, 255));
-                    float f20 = f14 * (-0.848f);
-                    float f21 = f14 * 0.53f;
-                    float f22 = f12 - (f21 * f16);
-                    canvas.drawLine(f11 - (f20 * f15), f12 - (f15 * f21), f11 - (f20 * f16), f22, paint2);
-                    f13 = f13;
+                    paint2.setColor(Color.argb((int) (sin * f18 * 0.55f * f17 * f17), 255, 255, 255));
+                    float f19 = f13 * (-0.848f);
+                    float f20 = f13 * 0.53f;
+                    float f21 = f12 - (f20 * f15);
+                    canvas.drawLine(f11 - (f19 * f14), f12 - (f14 * f20), f11 - (f19 * f15), f21, paint2);
+                    A = A;
                     i3 = i4;
                     f11 = f11;
                     f12 = f12;
                     d = d;
-                    f6 = f17;
-                    f7 = f19;
+                    f6 = f16;
+                    f7 = f18;
                 }
-                float f23 = f12;
+                float f22 = f12;
                 f = d;
                 f2 = f6;
                 f3 = f7;
-                float f24 = f13;
+                float f23 = A;
                 Paint paint3 = this.h;
                 paint3.setColor(-1);
                 paint3.setAlpha((int) (sin * f3));
                 canvas.save();
-                canvas.translate(f11, f23);
+                canvas.translate(f11, f22);
                 canvas.rotate(f9 * 30.0f);
-                canvas.scale(f24, f24);
+                canvas.scale(f23, f23);
                 canvas.drawPath(this.i, paint3);
                 canvas.restore();
             }

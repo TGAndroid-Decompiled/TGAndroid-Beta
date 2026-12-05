@@ -1,64 +1,88 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-public final class be8 extends mc9 {
-    public final Paint f3;
-    public final Paint g3;
-    public boolean h3;
-    public boolean i3;
-    public final um j3;
-    public final um k3;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class be8 implements qf8 {
+    public final byte a;
+    public final HashMap b;
+    public final ArrayList c;
+    public final ee8 d;
 
-    public be8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        Paint paint2 = new Paint(1);
-        this.g3 = paint2;
-        this.j3 = new um(this);
-        this.k3 = new um(this);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pl.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
-        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, pl.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
+    public be8(ee8 ee8Var, HashMap hashMap, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.d = ee8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        float f2 = 1.0f;
-        if (this.h3) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        Paint paint = this.f3;
-        paint.setAlpha((int) (this.j3.e(false, f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), pl.M(8.0f), paint);
-        if (!this.i3) {
-            f2 = 0.0f;
-        }
-        Paint paint2 = this.g3;
-        paint2.setAlpha((int) (this.k3.e(false, f2) * 255.0f));
-        canvas.save();
-        canvas.translate(0.0f, getHeight() - pl.M(8.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), pl.M(8.0f), paint2);
-        canvas.restore();
+    public final boolean d() {
+        byte b = this.a;
+        return true;
     }
 
     @Override
-    public final void o0(int i) {
-        boolean canScrollVertically = canScrollVertically(-1);
-        boolean canScrollVertically2 = canScrollVertically(1);
-        if (canScrollVertically == this.h3 && canScrollVertically2 == this.i3) {
-            return;
+    public final void h() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void l(Editable editable) {
+        byte b = this.a;
+        ee8 ee8Var = this.d;
+        switch (b) {
+            case 0:
+                pw3 pw3Var = ee8Var.P;
+                ee8Var.a = editable;
+                pw3Var.setText(editable);
+                return;
+            default:
+                pw3 pw3Var2 = ee8Var.P;
+                ee8Var.a = editable;
+                pw3Var2.setText(editable);
+                return;
         }
-        this.h3 = canScrollVertically;
-        this.i3 = canScrollVertically2;
-        invalidate();
+    }
+
+    @Override
+    public final void p() {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void r(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        ee8 ee8Var = this.d;
+        switch (b) {
+            case 0:
+                ee8Var.removeSelfFromStack();
+                if (!z) {
+                    ee8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
+            default:
+                ee8Var.removeSelfFromStack();
+                if (!z) {
+                    ee8Var.a0(hashMap, arrayList, z2, i);
+                    return;
+                }
+                return;
+        }
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
     }
 }

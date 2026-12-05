@@ -1,52 +1,32 @@
 package defpackage;
+public enum pv8 {
+    d(2131231159, 2131232518, "MESSAGE"),
+    e(2131231160, 2131232519, "NOTIFICATION_MUTE"),
+    f(2131231166, 2131232524, "NOTIFICATION_UNMUTE"),
+    h(2131231159, 2131232518, "DISCUSS"),
+    n(2131231222, 2131231510, "GIFT"),
+    r(2131230863, 2131232371, "SHARE"),
+    s(2131231156, 2131232515, "CALL"),
+    w(2131231167, 2131232525, "VIDEO"),
+    x(2131231158, 2131232517, "JOIN"),
+    y(2131232699, 2131232341, "REPORT"),
+    E(2131231627, 2131231627, "LEAVE"),
+    F(2131231640, 2131231640, "VOICE_CHAT"),
+    G(2131231640, 2131231640, "STREAM"),
+    H(2131231165, 2131232523, "STORY"),
+    I(2131231164, 2131232522, "STOP"),
+    J(2131231161, 2131232520, "SET_PHOTO"),
+    EF16(2131231157, 2131232516, "EDIT_USERNAME"),
+    K(2131231157, 2131232516, "EDIT_INFO"),
+    L(2131231163, 2131232521, "SETTINGS");
+    
+    public final int a;
+    public final int b;
+    public final int c;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
-public final class pv8 implements ef2 {
-    public final TLRPC.Chat a;
-    public final hf2 b;
-    public final ProfileActivity c;
-
-    public pv8(ProfileActivity profileActivity, TLRPC.Chat chat, hf2 hf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = hf2Var;
-    }
-
-    @Override
-    public final void a(TLRPC.User user) {
-        int i;
-        ProfileActivity profileActivity = this.c;
-        UndoView undoView = profileActivity.M;
-        long j = -profileActivity.f1;
-        if (profileActivity.F2.megagroup) {
-            i = 10;
-        } else {
-            i = 9;
-        }
-        undoView.m(j, user, i);
-    }
-
-    @Override
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 != null && (chat = this.a) != null && profileActivity.e1 != 0) {
-            hf2 hf2Var = this.b;
-            if (hf2Var.R && hf2Var.getParentLayout() != null) {
-                for (e eVar : hf2Var.getParentLayout().getFragmentStack()) {
-                    if (eVar instanceof yg1) {
-                        yg1 yg1Var = (yg1) eVar;
-                        yg1Var.Z0();
-                        pl.e3(new bb8(yg1Var, X1, chat, (byte) 14));
-                        return;
-                    }
-                }
-            }
-        }
+    pv8(int i, int i2, String str) {
+        this.a = r2;
+        this.b = i;
+        this.c = i2;
     }
 }

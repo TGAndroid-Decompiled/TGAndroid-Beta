@@ -1,4 +1,8 @@
 package defpackage;
-public interface zae {
-    Object zza();
+public abstract class zae {
+    public static final hpd a = new Object();
+
+    static {
+        fne fneVar = fne.c;
+    }
 }

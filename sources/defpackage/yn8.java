@@ -1,4 +1,46 @@
 package defpackage;
-public final class yn8 {
-    public float a;
+
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public abstract class yn8 extends Drawable {
+    public final fg0 a;
+    public int b;
+    public int c = 255;
+
+    public yn8(hvb hvbVar) {
+        int v0 = lvb.v0(lvb.i6, hvbVar);
+        this.b = v0;
+        this.a = lvb.Y(v0, 0, 0);
+    }
+
+    public abstract void a(int i);
+
+    @Override
+    public final int getAlpha() {
+        return this.c;
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.a.setBounds(rect);
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        if (this.c != i) {
+            this.c = i;
+            a(i);
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

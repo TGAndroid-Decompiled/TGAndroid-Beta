@@ -1,3 +1,3 @@
 package defpackage;
-public interface zad extends cbd {
+public interface zad {
 }

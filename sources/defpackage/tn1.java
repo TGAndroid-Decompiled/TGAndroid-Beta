@@ -1,51 +1,56 @@
 package defpackage;
+public final class tn1 implements lv2 {
+    public final byte a;
+    public final bw1 b;
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
-public final class tn1 implements Runnable {
-    public final byte a = 0;
-    public final int b;
-    public final byte c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
-
-    public tn1(cw1 cw1Var, int i, int i2, CharacterStyle characterStyle, md2 md2Var) {
-        this.d = cw1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = md2Var;
+    public tn1(bw1 bw1Var, byte b) {
+        this.a = b;
+        this.b = bw1Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
+    public final void accept(Object obj) {
+        switch (this.a) {
             case 0:
-                cw1 cw1Var = (cw1) obj3;
-                cw1Var.pc = i;
-                cw1Var.qc = b2;
-                cw1Var.rc = (CharacterStyle) obj2;
-                ((md2) obj).invalidate();
+                Integer num = (Integer) obj;
+                int intValue = num.intValue();
+                bw1 bw1Var = this.b;
+                if (intValue == 0) {
+                    bw1Var.A1 = 0;
+                    bw1Var.kd(true);
+                    bw1Var.getMessagesController().B3(bw1Var.l6, bw1Var.c());
+                    return;
+                }
+                bw1Var.kd(true);
+                bw1Var.k(num.intValue(), 0, false, 0, true, 0);
+                return;
+            case 1:
+                Integer num2 = (Integer) obj;
+                int intValue2 = num2.intValue();
+                bw1 bw1Var2 = this.b;
+                if (intValue2 == 0) {
+                    bw1Var2.B1 = 0;
+                    bw1Var2.jd(true);
+                    bw1Var2.getMessagesController().A3(bw1Var2.l6, bw1Var2.c());
+                    return;
+                }
+                int i = bw1Var2.B1 - 1;
+                bw1Var2.B1 = i;
+                if (i <= 0) {
+                    bw1Var2.getMessagesController().A3(bw1Var2.l6, bw1Var2.c());
+                }
+                bw1Var2.jd(true);
+                bw1Var2.k(num2.intValue(), 0, false, 0, true, 0);
                 return;
             default:
-                cxc cxcVar = (cxc) obj;
-                pl.e3(new tyb((fxc) obj3, new bxc(((Context) obj2).getApplicationContext(), i, b2, cxcVar), cxcVar, (byte) 28));
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                bw1 bw1Var3 = this.b;
+                bw1Var3.x7 = booleanValue;
+                if (!booleanValue) {
+                    bw1Var3.N6();
+                    return;
+                }
                 return;
         }
-    }
-
-    public tn1(fxc fxcVar, Context context, int i, int i2, cxc cxcVar) {
-        this.d = fxcVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = cxcVar;
     }
 }

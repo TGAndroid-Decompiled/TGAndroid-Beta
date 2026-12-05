@@ -45,26 +45,26 @@ public class DtmfSender {
     }
 
     public boolean canInsertDtmf() {
-        return ((Boolean) this.lifecycleLock.call(new dc3((byte) 27))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call(new cc3((byte) 27))).booleanValue();
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new yt3((byte) 0));
+        this.lifecycleLock.dispose(new zt3((byte) 0));
     }
 
     public int duration() {
-        return ((Integer) this.lifecycleLock.call(new dc3((byte) 29))).intValue();
+        return ((Integer) this.lifecycleLock.call(new cc3((byte) 29))).intValue();
     }
 
     public boolean insertDtmf(String str, int i, int i2) {
-        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new zt3(i, i2, str))).booleanValue();
+        return ((Boolean) this.lifecycleLock.call((NativeLifecycleLock.NativePointerCallable<Object>) new au3(i, i2, str))).booleanValue();
     }
 
     public int interToneGap() {
-        return ((Integer) this.lifecycleLock.call(new yt3((byte) 1))).intValue();
+        return ((Integer) this.lifecycleLock.call(new zt3((byte) 1))).intValue();
     }
 
     public String tones() {
-        return (String) this.lifecycleLock.call(new dc3((byte) 28));
+        return (String) this.lifecycleLock.call(new cc3((byte) 28));
     }
 }

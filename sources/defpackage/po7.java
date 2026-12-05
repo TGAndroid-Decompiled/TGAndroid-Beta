@@ -1,16 +1,16 @@
 package defpackage;
-
-import java.io.IOException;
-public final class po7 extends Exception {
+public final class po7 {
     public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
 
-    public po7(String str) {
-        super(str);
-        this.a = 13;
-    }
-
-    public po7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
+    public po7(int i, int i2, int i3, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
     }
 }

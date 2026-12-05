@@ -1,11 +1,4 @@
 package defpackage;
-
-import dalvik.system.DelegateLastClassLoader;
-public abstract class uu3 {
-    public static DelegateLastClassLoader a(ClassLoader classLoader, String str) {
-        return new DelegateLastClassLoader(str, classLoader);
-    }
-
-    public static void b() {
-    }
+public interface uu3 {
+    void a(axa axaVar, float f, float f2);
 }

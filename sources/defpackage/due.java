@@ -1,43 +1,47 @@
 package defpackage;
 
-import java.util.concurrent.Future;
+import java.util.Arrays;
 public abstract class due {
-    public static Object a(Future future) {
-        Object obj;
-        boolean z = false;
-        if (future.isDone()) {
-            while (true) {
-                try {
-                    obj = future.get();
-                    break;
-                } catch (InterruptedException unused) {
-                    z = true;
-                } catch (Throwable th) {
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
-                }
-            }
-            if (z) {
-                Thread.currentThread().interrupt();
-            }
-            return obj;
+    public static lk7 a(bd3 bd3Var, boolean z, boolean z2) {
+        ea5 ea5Var;
+        if (!z) {
+            ea5Var = yp5.b;
+        } else if (z2) {
+            ea5Var = yp5.c;
+        } else {
+            ea5Var = null;
         }
-        knb.g(a6f.a("Future was expected to be done: %s", future));
-        return null;
+        lk7 S = new ap3((byte) 12).S(bd3Var, ea5Var, 0);
+        if (S == null || S.a.length == 0) {
+            return null;
+        }
+        return S;
     }
 
-    public static xr5 b(RuntimeException runtimeException) {
-        ?? obj = new Object();
-        obj.m(runtimeException);
-        return obj;
-    }
-
-    public static yr5 c(Object obj) {
-        if (obj == null) {
-            return yr5.b;
+    public static y17 b(l48 l48Var) {
+        l48Var.O(1);
+        int D = l48Var.D();
+        long j = l48Var.b + D;
+        int i = D / 18;
+        long[] jArr = new long[i];
+        long[] jArr2 = new long[i];
+        int i2 = 0;
+        while (true) {
+            if (i2 >= i) {
+                break;
+            }
+            long u = l48Var.u();
+            if (u == -1) {
+                jArr = Arrays.copyOf(jArr, i2);
+                jArr2 = Arrays.copyOf(jArr2, i2);
+                break;
+            }
+            jArr[i2] = u;
+            jArr2[i2] = l48Var.u();
+            l48Var.O(2);
+            i2++;
         }
-        return new yr5(obj);
+        l48Var.O((int) (j - l48Var.b));
+        return new y17(jArr, jArr2, false, (byte) 28);
     }
 }

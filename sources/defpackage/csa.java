@@ -1,61 +1,65 @@
 package defpackage;
-public final class csa extends oh0 {
-    public final int F;
-    public final er4 G;
-    public long H;
-    public boolean I;
 
-    public csa(h93 h93Var, n93 n93Var, er4 er4Var, int i, Object obj, long j, long j2, long j3, int i2, er4 er4Var2) {
-        super(h93Var, n93Var, er4Var, i, obj, j, j2, -9223372036854775807L, -9223372036854775807L, j3);
-        this.F = i2;
-        this.G = er4Var2;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_account;
+public final class csa implements Runnable {
+    public final byte a;
+    public final esa b;
+
+    public csa(esa esaVar, byte b) {
+        this.a = b;
+        this.b = esaVar;
     }
 
     @Override
-    public final void a() {
-        iy9[] iy9VarArr;
-        u7b u7bVar = this.r;
-        bj2 bj2Var = this.y;
-        bj2Var.getClass();
-        int i = 0;
-        for (iy9 iy9Var : (iy9[]) bj2Var.c) {
-            if (iy9Var.I != 0) {
-                iy9Var.I = 0L;
-                iy9Var.C = true;
-            }
-        }
-        v7c R = bj2Var.R(this.F);
-        R.g(this.G);
-        try {
-            long open = u7bVar.open(this.b.b(this.H));
-            if (open != -1) {
-                open += this.H;
-            }
-            cd3 cd3Var = new cd3(u7bVar, this.H, open);
-            while (true) {
-                long j = this.H;
-                if (i != -1) {
-                    this.H = j + i;
-                    i = R.f(cd3Var, Integer.MAX_VALUE, true);
-                } else {
-                    R.a(this.h, 1, (int) j, 0, null);
-                    boe.a(u7bVar);
-                    this.I = true;
+    public final void run() {
+        byte b = this.a;
+        esa esaVar = this.b;
+        switch (b) {
+            case 0:
+                gsa gsaVar = esaVar.a;
+                if (gsaVar.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a = esaVar.a("background");
+                    if (!gsaVar.g && gsaVar.e()) {
+                        gsaVar.c(a);
+                        gsaVar.j();
+                        return;
+                    }
                     return;
                 }
-            }
-        } catch (Throwable th) {
-            boe.a(u7bVar);
-            throw th;
+                return;
+            case 1:
+                esaVar.b = null;
+                esaVar.c = 0;
+                if (esaVar.d != null) {
+                    Utilities.d.a(esaVar.d);
+                    esaVar.d = null;
+                }
+                gsa gsaVar2 = esaVar.a;
+                gsaVar2.i = null;
+                gsaVar2.f = 0;
+                gsaVar2.e = 0;
+                if (!gsaVar2.g) {
+                    gsaVar2.a();
+                    return;
+                }
+                return;
+            case 2:
+                esaVar.d = null;
+                gsa gsaVar3 = esaVar.a;
+                if (gsaVar3.e()) {
+                    TL_account.inputSimBindDiagnosticEvent a2 = esaVar.a("subscription_changed");
+                    if (!gsaVar3.g && gsaVar3.e()) {
+                        gsaVar3.c(a2);
+                        gsaVar3.j();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                esaVar.a.i = esaVar.a("login");
+                return;
         }
-    }
-
-    @Override
-    public final boolean c() {
-        return this.I;
-    }
-
-    @Override
-    public final void e() {
     }
 }

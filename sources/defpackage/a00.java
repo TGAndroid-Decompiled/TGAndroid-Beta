@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.MotionEvent;
-public final class a00 extends c15 {
+public final class a00 extends k15 {
     @Override
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;

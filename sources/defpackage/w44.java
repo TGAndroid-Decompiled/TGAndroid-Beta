@@ -6,8 +6,8 @@ import org.telegram.ui.ActionBar.e;
 public abstract class w44 extends e {
     @Override
     public final View createView(Context context) {
-        psa psaVar = new psa(context, null);
-        this.fragmentView = psaVar;
-        return psaVar;
+        bua buaVar = new bua(context, null);
+        this.fragmentView = buaVar;
+        return buaVar;
     }
 }

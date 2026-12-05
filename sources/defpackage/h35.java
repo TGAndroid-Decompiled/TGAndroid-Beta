@@ -1,34 +1,20 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Set;
-public final class h35 {
-    public static volatile h35 b;
-    public final HashSet a;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class h35 implements f35 {
+    public final Paint a = new Paint(1);
+    public int b;
 
-    public h35(byte b2) {
-        switch (b2) {
-            case 1:
-                this.a = new HashSet();
-                return;
-            default:
-                this.a = new HashSet();
-                return;
+    public final void a(int i) {
+        if (this.b != i) {
+            this.b = i;
+            this.a.setColor(i);
         }
     }
 
-    public final void a(te9 te9Var) {
-        for (int i = 0; i < te9Var.d; i++) {
-            this.a.add(new uea(((Integer) te9Var.get(i)).intValue()));
-        }
-    }
-
-    public final Set b() {
-        Set unmodifiableSet;
-        synchronized (this.a) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet(this.a);
-        }
-        return unmodifiableSet;
+    @Override
+    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.drawRect(f, f2, f3, f4, this.a);
     }
 }

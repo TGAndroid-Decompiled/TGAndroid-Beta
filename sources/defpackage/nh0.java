@@ -36,7 +36,7 @@ public abstract class nh0 extends la {
         }
         this.w = true;
         vq3 vq3Var = Utilities.g;
-        lh0 lh0Var = new lh0((yg6) this, str, (byte) 0);
+        lh0 lh0Var = new lh0((ih6) this, str, (byte) 0);
         this.r = lh0Var;
         vq3Var.c(lh0Var, 400L);
     }

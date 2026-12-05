@@ -1,35 +1,78 @@
 package defpackage;
-public final class na3 extends ulb implements bv4 {
-    public xd9 a;
-    public byte b;
-    public Object c;
-    public final xd9 d;
-    public final oa3 e;
-    public final Object f;
-    public final boolean h;
 
-    public na3(xd9 xd9Var, oa3 oa3Var, Object obj, boolean z, xy2 xy2Var) {
-        super(2, xy2Var);
-        this.d = xd9Var;
-        this.e = oa3Var;
-        this.f = obj;
-        this.h = z;
+import java.util.List;
+public final class na3 implements n93 {
+    public final eg4 a;
+    public final e59 b;
+    public final rz2 c;
+    public int f;
+    public zxa g;
+    public final ofa i;
+    public final cob j;
+    public final cob k;
+    public final s6d l;
+    public final ct8 d = new ct8(new z93(this, null, (byte) 0), (byte) 10);
+    public final ko7 e = new ko7();
+    public final qt9 h = new qt9((byte) 27);
+
+    public na3(eg4 eg4Var, List list, e59 e59Var, rz2 rz2Var) {
+        this.a = eg4Var;
+        this.b = e59Var;
+        this.c = rz2Var;
+        ?? obj = new Object();
+        obj.d = this;
+        obj.a = new ko7();
+        obj.b = v6e.a();
+        obj.c = jn2.k(list);
+        this.i = obj;
+        this.j = new cob(new s93(this, (byte) 1));
+        this.k = new cob(new s93(this, (byte) 0));
+        this.l = new s6d(rz2Var, new ka3(this, (byte) 0), new jj1(this, null, (byte) 5));
     }
 
     @Override
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        na3 na3Var = new na3(this.d, this.e, this.f, this.h, xy2Var);
-        na3Var.c = obj;
-        return na3Var;
+    public final Object a(jv4 jv4Var, xy2 xy2Var) {
+        cic cicVar = (cic) xy2Var.getContext().get(il7.d);
+        if (cicVar != null) {
+            cicVar.a(this);
+        }
+        return z2e.c(new cic(cicVar, this), new ij1(this, jv4Var, null, (byte) 1), xy2Var);
+    }
+
+    public final java.lang.Object b(defpackage.xy2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.b(xy2):java.lang.Object");
+    }
+
+    public final rv5 c() {
+        return (rv5) this.k.getValue();
+    }
+
+    public final java.lang.Object d(defpackage.t77 r10, defpackage.xy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.d(t77, xy2):java.lang.Object");
+    }
+
+    public final java.lang.Object e(defpackage.xy2 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.e(xy2):java.lang.Object");
+    }
+
+    public final java.lang.Object f(defpackage.xy2 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.f(xy2):java.lang.Object");
+    }
+
+    public final java.lang.Object g(boolean r10, defpackage.wy2 r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.g(boolean, wy2):java.lang.Object");
     }
 
     @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((na3) create((jg4) obj, (xy2) obj2)).invokeSuspend(gfc.a);
+    public final op4 getData() {
+        return this.d;
     }
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.invokeSuspend(java.lang.Object):java.lang.Object");
+    public final java.lang.Object h(boolean r11, defpackage.xy2 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.h(boolean, xy2):java.lang.Object");
+    }
+
+    public final java.lang.Object i(java.lang.Object r10, boolean r11, defpackage.xy2 r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.na3.i(java.lang.Object, boolean, xy2):java.lang.Object");
     }
 }

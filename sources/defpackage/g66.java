@@ -1,29 +1,23 @@
 package defpackage;
-public final class g66 implements f29 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile f29 b;
 
-    public g66(f29 f29Var) {
-        this.b = f29Var;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+public final class g66 implements View.OnAttachStateChangeListener {
+    public final LaunchActivity a;
+
+    public g66(LaunchActivity launchActivity) {
+        this.a = launchActivity;
     }
 
     @Override
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 == obj3) {
-            synchronized (this) {
-                obj = this.a;
-                if (obj == obj3) {
-                    obj = this.b.get();
-                    this.a = obj;
-                    this.b = null;
-                }
-            }
-            return obj;
-        }
-        return obj2;
+    public final void onViewAttachedToWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().addCrossWindowBlurEnabledListener(launchActivity.d1);
+    }
+
+    @Override
+    public final void onViewDetachedFromWindow(View view) {
+        LaunchActivity launchActivity = this.a;
+        launchActivity.getWindowManager().removeCrossWindowBlurEnabledListener(launchActivity.d1);
     }
 }

@@ -1,7 +1,43 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-public interface wb6 extends Future {
-    void b(Runnable runnable, Executor executor);
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
+public final class wb6 implements AdapterView.OnItemSelectedListener {
+    public final byte a;
+    public final Object b;
+
+    public wb6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        yt3 yt3Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1 && (yt3Var = ((bc6) obj).c) != null) {
+                    yt3Var.setListSelectionHidden(false);
+                    return;
+                }
+                return;
+            default:
+                ((SearchView) obj).n(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void onNothingSelected(AdapterView adapterView) {
+        byte b = this.a;
+    }
+
+    private final void a(AdapterView adapterView) {
+    }
+
+    private final void b(AdapterView adapterView) {
+    }
 }

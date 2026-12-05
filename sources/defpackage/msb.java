@@ -1,45 +1,37 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class msb implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final nsb b;
+import android.content.Context;
+public final class msb extends ya6 {
+    public final byte M;
+    public final nsb N;
 
-    public msb(nsb nsbVar, byte b) {
-        this.a = b;
-        this.b = nsbVar;
+    public msb(nsb nsbVar, Context context, hvb hvbVar, byte b) {
+        super(context, hvbVar);
+        this.M = b;
+        this.N = nsbVar;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nsb nsbVar = this.b;
+    public final int c() {
+        byte b = this.M;
+        nsb nsbVar = this.N;
         switch (b) {
             case 0:
-                nsbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.invalidate();
-                return;
-            case 1:
-                nsbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.invalidate();
-                return;
-            case 2:
-                nsbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.invalidate();
-                return;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.s = floatValue;
-                nsbVar.x = (int) ((nsbVar.h * floatValue) + 0.0f);
-                nsbVar.invalidate();
-                return;
+                return nsbVar.a(super.c());
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nsbVar.w = floatValue2;
-                int i = nsbVar.r;
-                nsbVar.y = i + ((int) Math.ceil((nsbVar.n - i) * floatValue2));
-                nsbVar.invalidate();
-                return;
+                return nsbVar.a(super.c());
+        }
+    }
+
+    @Override
+    public final int d(int i) {
+        byte b = this.M;
+        nsb nsbVar = this.N;
+        switch (b) {
+            case 0:
+                return nsbVar.a(i);
+            default:
+                return nsbVar.a(i);
         }
     }
 }

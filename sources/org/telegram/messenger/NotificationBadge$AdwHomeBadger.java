@@ -3,14 +3,14 @@ package org.telegram.messenger;
 import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
-public class NotificationBadge$AdwHomeBadger implements sr7 {
+public class NotificationBadge$AdwHomeBadger implements ft7 {
     @Override
     public final void a(int i) {
         Intent intent = new Intent("org.adw.launcher.counter.SEND");
-        intent.putExtra("PNAME", ur7.d.getPackageName());
-        intent.putExtra("CNAME", ur7.d.getClassName());
+        intent.putExtra("PNAME", ht7.d.getPackageName());
+        intent.putExtra("CNAME", ht7.d.getClassName());
         intent.putExtra("COUNT", i);
-        if (ur7.a(intent)) {
+        if (ht7.a(intent)) {
             pl.e3(new pk(intent, (byte) 1));
         }
     }

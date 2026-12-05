@@ -19,7 +19,7 @@ public final class rb1 implements sb1 {
                 ((ScheduledFuture) obj).cancel(false);
                 return;
             case 1:
-                ((nu4) obj).invoke(th);
+                ((vu4) obj).invoke(th);
                 return;
             default:
                 ((gr3) obj).dispose();
@@ -34,7 +34,7 @@ public final class rb1 implements sb1 {
             case 0:
                 return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
             case 1:
-                return "CancelHandler.UserSupplied[" + ((nu4) obj).getClass().getSimpleName() + '@' + lb3.a(this) + ']';
+                return "CancelHandler.UserSupplied[" + ((vu4) obj).getClass().getSimpleName() + '@' + kb3.a(this) + ']';
             default:
                 return "DisposeOnCancel[" + ((gr3) obj) + ']';
         }

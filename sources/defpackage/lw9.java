@@ -1,62 +1,131 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-public final class lw9 implements x25, im0 {
-    public final RenderNode a;
-    public final jk9 b;
-    public boolean c;
+import android.app.BroadcastOptions;
+import android.app.PendingIntent;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
+public final class lw9 {
+    public static int h;
+    public static PendingIntent i;
+    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
+    public final Context b;
+    public final vtf c;
+    public final ScheduledThreadPoolExecutor d;
+    public Messenger f;
+    public h0e g;
+    public final xsa a = new xsa(0);
+    public final Messenger e = new Messenger(new muf(this, Looper.getMainLooper()));
 
-    public lw9(jk9 jk9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = jk9Var;
-        float max = Math.max(0.0f, ((((pl.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public lw9(Context context) {
+        this.b = context;
+        this.c = new vtf(context);
+        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new sw7("fcm-rpc-timeout-executor"));
+        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
+        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
+        this.d = scheduledThreadPoolExecutor;
     }
 
-    public final void a(int i, int i2) {
-        if (!this.c && i > 0 && i2 > 0 && f25.f().a) {
-            int i3 = (i + 4) / 5;
-            int i4 = (i2 + 4) / 5;
-            this.a.setPosition(0, 0, i3, i4);
-            this.c = true;
-            RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-            try {
-                beginRecording.scale(0.2f, 0.2f);
-                this.b.k(beginRecording);
-            } finally {
-                this.a.endRecording();
-                this.c = false;
+    public static synchronized void a(Context context, Intent intent) {
+        synchronized (lw9.class) {
+            PendingIntent pendingIntent = i;
+            if (pendingIntent == null) {
+                Intent intent2 = new Intent();
+                intent2.setPackage("com.google.example.invalidpackage");
+                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, cof.a);
+                i = pendingIntent;
             }
+            intent.putExtra("app", pendingIntent);
         }
     }
 
-    @Override
-    public final hm0 b() {
-        return new kw9(this);
+    public static synchronized String c() {
+        String num;
+        synchronized (lw9.class) {
+            int i2 = h;
+            h = i2 + 1;
+            num = Integer.toString(i2);
+        }
+        return num;
     }
 
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (f25.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
+    public final void b(String str, Bundle bundle) {
+        xsa xsaVar = this.a;
+        synchronized (xsaVar) {
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) xsaVar.remove(str);
+            if (taskCompletionSource == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
+                sb.append("Missing callback for ");
+                sb.append(str);
+                Log.w("Rpc", sb.toString());
+                return;
+            }
+            taskCompletionSource.setResult(bundle);
+        }
+    }
+
+    public final Task d(Bundle bundle) {
+        String c = c();
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        xsa xsaVar = this.a;
+        synchronized (xsaVar) {
+            xsaVar.put(c, taskCompletionSource);
+        }
+        Intent intent = new Intent();
+        intent.setPackage("com.google.android.gms");
+        if (this.c.a() == 2) {
+            intent.setAction("com.google.iid.TOKEN_REQUEST");
         } else {
-            canvas.drawColor(-14933463);
+            intent.setAction("com.google.android.c2dm.intent.REGISTER");
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final void c(hm0 hm0Var) {
+        intent.putExtras(bundle);
+        a(this.b, intent);
+        intent.putExtra("kid", wx6.p("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
+        }
+        intent.putExtra("google.messenger", this.e);
+        if (this.f != null || this.g != null) {
+            Message obtain = Message.obtain();
+            obtain.obj = intent;
+            try {
+                Messenger messenger = this.f;
+                if (messenger != null) {
+                    messenger.send(obtain);
+                } else {
+                    this.g.a.send(obtain);
+                }
+            } catch (RemoteException unused) {
+                if (Log.isLoggable("Rpc", 3)) {
+                    Log.d("Rpc", "Messenger failed, fallback to startService");
+                }
+            }
+            taskCompletionSource.getTask().addOnCompleteListener(pq3.d, new du9(this, c, this.d.schedule(new wqa(taskCompletionSource, (byte) 28), 30L, TimeUnit.SECONDS), (byte) 19));
+            return taskCompletionSource.getTask();
+        }
+        int a = this.c.a();
+        Context context = this.b;
+        if (a == 2) {
+            if (Build.VERSION.SDK_INT < 34) {
+                context.sendBroadcast(intent);
+            } else {
+                context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
+            }
+        } else {
+            context.startService(intent);
+        }
+        taskCompletionSource.getTask().addOnCompleteListener(pq3.d, new du9(this, c, this.d.schedule(new wqa(taskCompletionSource, (byte) 28), 30L, TimeUnit.SECONDS), (byte) 19));
+        return taskCompletionSource.getTask();
     }
 }

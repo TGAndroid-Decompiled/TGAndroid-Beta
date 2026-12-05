@@ -1,132 +1,75 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import java.util.ArrayList;
-public final class p86 extends ng0 {
-    @Override
-    public final n86 h(pl1 pl1Var) {
-        return new n86(pl1Var, false, null);
-    }
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+public final class p86 extends FrameLayout {
+    public final ImageView a;
+    public final gta b;
+    public final hp0 c;
+    public final gta d;
+    public o86 e;
+    public n86 f;
 
-    @Override
-    public final void k(android.graphics.Canvas r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p86.k(android.graphics.Canvas):void");
-    }
-
-    @Override
-    public final void n(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList;
+    public p86(u86 u86Var, Context context, hvb hvbVar) {
+        super(context);
         int i;
         float f;
-        ArrayList arrayList2;
-        int i2;
         float f2;
-        float f3;
-        getMeasuredHeight();
-        getMeasuredHeight();
-        ArrayList arrayList3 = this.d;
-        int size = arrayList3.size();
-        if (this.i0 != null) {
-            int i3 = 0;
-            while (i3 < size) {
-                n86 n86Var = (n86) arrayList3.get(i3);
-                boolean z2 = n86Var.n;
-                float[] fArr = n86Var.l;
-                Paint paint = n86Var.b;
-                float f4 = 0.0f;
-                if (!z2 && n86Var.o == 0.0f) {
-                    arrayList = arrayList3;
-                    i = size;
-                } else {
-                    n86Var.e.reset();
-                    int length = this.i0.b.length;
-                    long[] jArr = n86Var.a.a;
-                    n86Var.f.reset();
-                    int i4 = 0;
-                    int i5 = 0;
-                    while (true) {
-                        z = ng0.B1;
-                        if (i4 >= length) {
-                            break;
-                        }
-                        float f5 = f4;
-                        long[] jArr2 = jArr;
-                        long j = jArr2[i4];
-                        if (j < 0) {
-                            arrayList2 = arrayList3;
-                            i2 = size;
-                            f = f5;
-                        } else {
-                            f = f5;
-                            ql1 ql1Var = this.i0;
-                            arrayList2 = arrayList3;
-                            float f6 = ql1Var.b[i4] * this.D0;
-                            if (ng0.C1) {
-                                f3 = this.k0;
-                                f2 = this.l0;
-                                i2 = size;
-                            } else {
-                                i2 = size;
-                                float f7 = (float) ql1Var.e;
-                                f2 = (float) ql1Var.f;
-                                f3 = f7;
-                            }
-                            float f8 = (1.0f - ((((float) j) - f2) / (f3 - f2))) * this.C0;
-                            if (z) {
-                                int i6 = i5 + 1;
-                                if (i5 == 0) {
-                                    fArr[i5] = f6;
-                                    i5 += 2;
-                                    fArr[i6] = f8;
-                                } else {
-                                    fArr[i5] = f6;
-                                    fArr[i6] = f8;
-                                    int i7 = i5 + 3;
-                                    fArr[i5 + 2] = f6;
-                                    i5 += 4;
-                                    fArr[i7] = f8;
-                                }
-                            } else {
-                                Path path = n86Var.e;
-                                if (i4 == 0) {
-                                    path.moveTo(f6, f8);
-                                } else {
-                                    path.lineTo(f6, f8);
-                                }
-                            }
-                        }
-                        i4++;
-                        jArr = jArr2;
-                        f4 = f;
-                        arrayList3 = arrayList2;
-                        size = i2;
-                    }
-                    arrayList = arrayList3;
-                    i = size;
-                    float f9 = f4;
-                    n86Var.j = i5;
-                    if (n86Var.n || n86Var.o != f9) {
-                        paint.setAlpha((int) (n86Var.o * 255.0f));
-                        if (z) {
-                            canvas.drawLines(fArr, 0, n86Var.j, paint);
-                        } else {
-                            canvas.drawPath(n86Var.e, paint);
-                        }
-                    }
-                }
-                i3++;
-                arrayList3 = arrayList;
-                size = i;
-            }
+        int i2 = u86.N2;
+        int i3 = u86Var.s0;
+        setPadding(i3, 0, i3, 0);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        jwb.s(imageView, lvb.Ck, hvbVar, PorterDuff.Mode.SRC_IN);
+        if (ag6.a0) {
+            i = 5;
+        } else {
+            i = 3;
         }
+        addView(imageView, j0f.d(24, 24.0f, i | 16, 24.0f, 0.0f, 24.0f, 0.0f));
+        gta gtaVar = new gta(context);
+        this.b = gtaVar;
+        gtaVar.setWidthWrapContent(true);
+        jwb.W(gtaVar, lvb.j5, hvbVar);
+        gtaVar.setTextSize(14);
+        boolean z = ag6.a0;
+        int i4 = (z ? 5 : 3) | 16;
+        if (z) {
+            f = 30.0f;
+        } else {
+            f = 60.0f;
+        }
+        if (z) {
+            f2 = 60.0f;
+        } else {
+            f2 = 30.0f;
+        }
+        addView(gtaVar, j0f.d(-2, -2.0f, i4, f, 0.0f, f2, 0.0f));
+        gta gtaVar2 = new gta(context);
+        this.d = gtaVar2;
+        gtaVar2.setTextColor(-1);
+        gtaVar2.setWidthWrapContent(true);
+        gtaVar2.setTypeface(pl.o());
+        gtaVar2.setTextSize(14);
+        hp0 hp0Var = new hp0(this, context, hvbVar);
+        this.c = hp0Var;
+        hp0Var.setWillNotDraw(false);
+        hp0Var.addView(gtaVar2, j0f.e(-2, -2, 17));
+        addView(hp0Var, j0f.c(-1.0f, -1));
     }
 
     @Override
-    public final void t() {
-        this.Q0 = true;
-        super.t();
+    public final void onMeasure(int i, int i2) {
+        float f;
+        if (this.f != null) {
+            f = 49.0f;
+        } else {
+            f = 36.0f;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(f), 1073741824));
     }
 }

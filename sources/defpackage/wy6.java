@@ -1,33 +1,21 @@
 package defpackage;
 
-import android.widget.SeekBar;
-public final class wy6 implements SeekBar.OnSeekBarChangeListener {
-    public final gw3 a = new gw3(this, (byte) 29);
-    public final yy6 b;
+import java.util.Comparator;
+public final class wy6 implements Comparator {
+    public static final wy6 b = new wy6((byte) 0);
+    public static final wy6 c = new wy6((byte) 1);
+    public static final wy6 d = new wy6((byte) 2);
+    public static final wy6 e = new wy6((byte) 3);
+    public static final wy6 f = new wy6((byte) 12);
+    public static final wy6 h = new wy6((byte) 13);
+    public final byte a;
 
-    public wy6(yy6 yy6Var) {
-        this.b = yy6Var;
+    public wy6(byte b2) {
+        this.a = b2;
     }
 
     @Override
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            short s = yy6.G0;
-            ((g07) seekBar.getTag()).j(i);
-        }
-    }
-
-    @Override
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        yy6 yy6Var = this.b;
-        if (yy6Var.d0 != null) {
-            yy6Var.b0.removeCallbacks(this.a);
-        }
-        yy6Var.d0 = (g07) seekBar.getTag();
-    }
-
-    @Override
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.b0.postDelayed(this.a, 500L);
+    public final int compare(java.lang.Object r6, java.lang.Object r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy6.compare(java.lang.Object, java.lang.Object):int");
     }
 }

@@ -2,17 +2,17 @@ package defpackage;
 
 import android.content.Context;
 import android.text.Editable;
-public final class d51 extends cw3 {
+public final class d51 extends dw3 {
     public final byte F;
     public final f51 G;
 
-    public d51(f51 f51Var, Context context, String str, int i, stb stbVar, byte b) {
-        super(context, str, false, false, i, stbVar);
+    public d51(f51 f51Var, Context context, String str, int i, hvb hvbVar, byte b) {
+        super(context, str, false, false, i, hvbVar);
         this.F = b;
         switch (b) {
             case 1:
                 this.G = f51Var;
-                super(context, str, true, false, i, stbVar);
+                super(context, str, true, false, i, hvbVar);
                 return;
             default:
                 this.G = f51Var;

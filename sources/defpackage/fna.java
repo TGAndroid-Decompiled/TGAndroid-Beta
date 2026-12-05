@@ -1,167 +1,95 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class fna extends gy5 {
-    public zla e;
-    public final uoa f;
+import org.telegram.tgnet.TLRPC;
+public final class fna extends r94 {
+    public final sta X;
+    public final ena Y;
+    public final bqa Z;
 
-    public fna(uoa uoaVar) {
-        this.f = uoaVar;
+    public fna(bqa bqaVar, ena enaVar) {
+        super(100, false);
+        this.Z = bqaVar;
+        this.Y = enaVar;
+        this.X = new Object();
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, pd9 pd9Var) {
-        super.a(recyclerView, pd9Var);
-        pd9Var.a.setPressed(false);
-    }
-
-    @Override
-    public final int f(RecyclerView recyclerView, pd9 pd9Var) {
-        roa roaVar;
-        sc9 adapter = recyclerView.getAdapter();
-        zla zlaVar = null;
-        if (adapter instanceof roa) {
-            roaVar = (roa) adapter;
+    public final sta B1(int i) {
+        TLRPC.Document document;
+        int i2;
+        int i3;
+        yd9 adapter = this.Y.h.getAdapter();
+        bqa bqaVar = this.Z;
+        qpa[] qpaVarArr = bqaVar.w1;
+        if (adapter == bqaVar.R && !qpaVarArr[5].a.isEmpty()) {
+            document = ((e97) qpaVarArr[5].a.get(i)).F0();
         } else {
-            roaVar = null;
+            document = null;
         }
-        if (l() && roaVar != null && roaVar.M(pd9Var.b())) {
-            pna pnaVar = this.f.n0[0];
-            if (pnaVar != null) {
-                zlaVar = pnaVar.h;
+        sta staVar = this.X;
+        staVar.b = 100.0f;
+        staVar.a = 100.0f;
+        if (document != null) {
+            TLRPC.PhotoSize x = ze4.x(document.thumbs, 90, false, null, false);
+            if (x != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+                staVar.a = i2;
+                staVar.b = i3;
             }
-            this.e = zlaVar;
-            if (zlaVar != null) {
-                zlaVar.setItemAnimator(pnaVar.d);
-            }
-            return gy5.m(15, 0);
-        }
-        return gy5.m(0, 0);
-    }
-
-    @Override
-    public final boolean l() {
-        uoa uoaVar = this.f;
-        if (!uoaVar.F1) {
-            vla vlaVar = uoaVar.c0;
-            if (vlaVar == null || !vlaVar.f) {
-                return false;
-            }
-            return true;
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean o(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2) {
-        roa roaVar;
-        qbb qbbVar;
-        ArrayList arrayList;
-        sc9 adapter = recyclerView.getAdapter();
-        if (adapter instanceof roa) {
-            roaVar = (roa) adapter;
-        } else {
-            roaVar = null;
-        }
-        if (roaVar == null || !roaVar.M(pd9Var.b()) || !roaVar.M(pd9Var2.b())) {
-            return false;
-        }
-        int b = pd9Var.b();
-        int b2 = pd9Var2.b();
-        ArrayList arrayList2 = roaVar.E;
-        if (!roaVar.h && (qbbVar = roaVar.s) != null && b >= 0 && b < qbbVar.i.size() && b2 >= 0 && b2 < roaVar.s.i.size()) {
-            if (!(roaVar.s instanceof kbb) && roaVar.n <= 0) {
-                arrayList = new ArrayList(roaVar.s.g);
-            } else {
-                arrayList = new ArrayList();
-                for (int i = 0; i < roaVar.s.i.size(); i++) {
-                    arrayList.add(Integer.valueOf(((u87) roaVar.s.i.get(i)).f1()));
+            ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    staVar.a = documentAttribute.w;
+                    staVar.b = documentAttribute.h;
+                    break;
                 }
             }
-            if (!roaVar.F) {
-                arrayList2.clear();
-                arrayList2.addAll(arrayList);
-                roaVar.F = true;
-            }
-            u87 u87Var = (u87) roaVar.s.i.get(b);
-            u87 u87Var2 = (u87) roaVar.s.i.get(b2);
-            arrayList.remove(Integer.valueOf(u87Var.f1()));
-            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(u87Var.f1()));
-            roaVar.s.C(arrayList, false);
-            roaVar.j(b, b2);
         }
-        return true;
+        return staVar;
     }
 
     @Override
-    public final void q(pd9 pd9Var, int i) {
-        qbb qbbVar;
-        ArrayList arrayList;
-        boolean z;
-        zla zlaVar = this.e;
-        if (zlaVar != null && pd9Var != null) {
-            zlaVar.i1(false);
+    public final void S(dj2 dj2Var, re9 re9Var, View view, v4 v4Var) {
+        p35 p35Var;
+        super.S(dj2Var, re9Var, view, v4Var);
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+        if (collectionItemInfo != null) {
+            p35Var = new p35(collectionItemInfo);
+        } else {
+            p35Var = null;
         }
-        zla zlaVar2 = this.e;
-        if (i == 0) {
-            if (zlaVar2 != null && (zlaVar2.getAdapter() instanceof roa)) {
-                roa roaVar = (roa) this.e.getAdapter();
-                ArrayList arrayList2 = roaVar.E;
-                if (!roaVar.h && (qbbVar = roaVar.s) != null && roaVar.F) {
-                    if (roaVar.y) {
-                        roaVar.F = false;
-                    } else {
-                        if (!(qbbVar instanceof kbb) && roaVar.n <= 0) {
-                            arrayList = qbbVar.g;
-                        } else {
-                            arrayList = new ArrayList();
-                            for (int i2 = 0; i2 < roaVar.s.i.size(); i2++) {
-                                arrayList.add(Integer.valueOf(((u87) roaVar.s.i.get(i2)).f1()));
-                            }
-                        }
-                        if (arrayList2.size() != arrayList.size()) {
-                            z = true;
-                        } else {
-                            z = false;
-                        }
-                        if (!z) {
-                            int i3 = 0;
-                            while (true) {
-                                if (i3 >= arrayList2.size()) {
-                                    break;
-                                } else if (arrayList2.get(i3) != arrayList.get(i3)) {
-                                    z = true;
-                                    break;
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        if (z) {
-                            roaVar.s.C(arrayList, true);
-                        }
-                        roaVar.F = false;
-                    }
-                }
+        if (p35Var != null) {
+            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) p35Var.a;
+            if (collectionItemInfo2.isHeading()) {
+                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
             }
-            zla zlaVar3 = this.e;
-            if (zlaVar3 != null) {
-                zlaVar3.setItemAnimator(null);
+        }
+    }
+
+    @Override
+    public final void y0(re9 re9Var, int[] iArr) {
+        super.y0(re9Var, iArr);
+        ena enaVar = this.Y;
+        int i = enaVar.F;
+        if (i != 0 && !bqa.m0(i)) {
+            if (enaVar.F == 1) {
+                iArr[1] = Math.max(iArr[1], pl.M(56.0f) << 1);
                 return;
             }
             return;
         }
-        if (zlaVar2 != null) {
-            zlaVar2.M0(false);
-        }
-        if (pd9Var != null) {
-            pd9Var.a.setPressed(true);
-        }
+        iArr[1] = Math.max(iArr[1], gqa.a(1) << 1);
     }
 
     @Override
-    public final void r(pd9 pd9Var) {
+    public final int z() {
+        if (this.Y.h.getAdapter() != this.Z.R) {
+            return 0;
+        }
+        return A();
     }
 }

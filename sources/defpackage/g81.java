@@ -4,70 +4,70 @@ import android.content.Context;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
-public final class g81 extends ooc {
-    public m8 a;
+public final class g81 extends dqc {
+    public n8 a;
     public final Context b;
-    public final f25 c;
+    public final n25 c;
     public final e d;
-    public final nqa e;
+    public final tra e;
     public final v81 f;
 
-    public g81(v81 v81Var, Context context, f25 f25Var, e eVar, nqa nqaVar) {
+    public g81(v81 v81Var, Context context, n25 n25Var, e eVar, tra traVar) {
         this.f = v81Var;
         this.b = context;
-        this.c = f25Var;
+        this.c = n25Var;
         this.d = eVar;
-        this.e = nqaVar;
+        this.e = traVar;
     }
 
     @Override
     public final void b(View view, int i, int i2) {
         v81 v81Var = this.f;
-        mc9 a = v81Var.a(view);
+        td9 a = v81Var.a(view);
         ArrayList arrayList = v81Var.f;
         a.setAdapter(((t81) arrayList.get(i)).c);
         if (((t81) arrayList.get(i)).b != 1 && ((t81) arrayList.get(i)).b != 4) {
             view.getContext();
-            a.setLayoutManager(new w86());
+            a.setLayoutManager(new g96());
         } else {
             view.getContext();
-            a.setLayoutManager(new n95(3));
+            a.setLayoutManager(new v95(3));
         }
         a.setTag(Integer.valueOf(((t81) arrayList.get(i)).b));
         view.setTag(Integer.valueOf(((t81) arrayList.get(i)).b));
         if (this.e != null) {
-            ((qc9) v81Var.n).K(view);
+            ((wd9) v81Var.n).K(view);
         }
     }
 
     @Override
     public final View d(int i) {
         Context context = this.b;
-        mc9 mc9Var = new mc9(context, null);
-        f25 f25Var = this.c;
-        if (f25Var != null) {
-            f25Var.b(mc9Var);
+        td9 td9Var = new td9(context, null);
+        n25 n25Var = this.c;
+        if (n25Var != null) {
+            n25Var.b(td9Var);
         }
-        zd3 zd3Var = (zd3) mc9Var.getItemAnimator();
-        zd3Var.C = false;
-        zd3Var.m = false;
-        mc9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && f25Var != null) {
-            mc9Var.setSections(false);
+        yd3 yd3Var = (yd3) td9Var.getItemAnimator();
+        yd3Var.C = false;
+        yd3Var.m = false;
+        td9Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && n25Var != null) {
+            td9Var.setSections(false);
         }
-        mc9Var.setCaptureSectionsDecoratorAllowed(true);
+        td9Var.setCaptureSectionsDecoratorAllowed(true);
         v81 v81Var = this.f;
         if (i == 1) {
-            mc9Var.setPadding(pl.M(2.0f), 0, 0, v81Var.w);
+            td9Var.setPadding(pl.M(2.0f), 0, 0, v81Var.w);
         } else {
-            mc9Var.setPadding(0, 0, 0, v81Var.w);
+            td9Var.setPadding(0, 0, 0, v81Var.w);
         }
-        mc9Var.setOnItemClickListener(new f81(this, mc9Var));
-        mc9Var.setOnItemLongClickListener(new qe(this, mc9Var, this.d, (byte) 9));
+        td9Var.setOnItemClickListener(new f81(this, td9Var));
+        td9Var.setOnItemLongClickListener(new qe(this, td9Var, this.d, (byte) 9));
         if (this.e == null) {
-            return mc9Var;
+            return td9Var;
         }
-        return new u81(mc9Var, context);
+        return new u81(td9Var, context);
     }
 
     @Override

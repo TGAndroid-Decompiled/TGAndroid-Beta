@@ -1,29 +1,29 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-public final class st9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final Object f;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class st9 extends ViewOutlineProvider {
+    public final byte a = 1;
+    public float b;
 
-    public st9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = i5;
-        this.f = bArr;
-        this.e = i6;
+    public st9(int i) {
+        this.b = i;
     }
 
-    public st9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = byteBuffer;
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        switch (this.a) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), pl.O(this.b));
+                return;
+            default:
+                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
+                return;
+        }
+    }
+
+    public st9(float f) {
+        this.b = f;
     }
 }

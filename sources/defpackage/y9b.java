@@ -1,74 +1,39 @@
 package defpackage;
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class y9b implements m7, nj7 {
-    public final nab a;
-
-    public y9b(nab nabVar) {
-        this.a = nabVar;
+public final class y9b extends a81 {
+    @Override
+    public final void e(int i, Object obj, yjc yjcVar) {
+        ak7.a0(i).a.b(new a69(i, (Integer) obj, (f) yjcVar, (byte) 17));
     }
 
     @Override
-    public final void a(String str) {
-        nab nabVar = this.a;
-        new zs5(nabVar.getContext(), nabVar.e2, null, nabVar.H0).show();
-    }
-
-    @Override
-    public final void k(int i) {
-        String str;
-        nab nabVar = this.a;
-        e eVar = nabVar.B1;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = nabVar.I1;
-        if (tL_messages_stickerSet != null) {
-            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-            if (stickerSet != null && stickerSet.emojis) {
-                str = "https://" + ah7.s1(nabVar.a).P2 + "/addemoji/" + nabVar.I1.set.short_name;
-            } else {
-                str = "https://" + ah7.s1(nabVar.a).P2 + "/addstickers/" + nabVar.I1.set.short_name;
-            }
-            String str2 = str;
-            if (i == 1) {
-                Context context = nabVar.D1;
-                if (context == null && eVar != null) {
-                    context = eVar.getParentActivity();
-                }
-                if (context == null) {
-                    context = nabVar.getContext();
-                }
-                bab babVar = new bab(nabVar, context, str2, str2, nabVar.H0);
-                if (eVar != null) {
-                    eVar.showDialog(babVar);
-                    if (eVar instanceof cw1) {
-                        boolean X7 = ((cw1) eVar).X7();
-                        babVar.g0 = X7;
-                        babVar.h = X7;
-                        return;
-                    }
-                    return;
-                }
-                babVar.show();
-            } else if (i == 2) {
-                try {
-                    pl.g(str2);
-                    new c41((FrameLayout) nabVar.b, nabVar.H0).k(false).j();
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-            } else if (i == 3) {
-                if (nabVar.H1) {
-                    nabVar.A0();
-                } else {
-                    nabVar.C0();
-                }
-            } else if (i == 4) {
-                sab.c(nabVar.I1.set, nabVar.H0, nabVar.getContext(), new aab(nabVar, (byte) 0));
-            } else if (i == 5) {
-                sab.b(nabVar.I1.set, nabVar.H0, nabVar.getContext(), new z9b(nabVar, (byte) 2));
-            }
+    public final void f(int i, Object obj, long j, z71 z71Var) {
+        TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups;
+        Integer num = (Integer) obj;
+        if (num.intValue() == 1) {
+            TLRPC.TL_messages_getEmojiStatusGroups tL_messages_getEmojiStatusGroups = new TLRPC.TL_messages_getEmojiStatusGroups();
+            tL_messages_getEmojiStatusGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStatusGroups;
+        } else if (num.intValue() == 2) {
+            TLRPC.TL_messages_getEmojiProfilePhotoGroups tL_messages_getEmojiProfilePhotoGroups = new TLRPC.TL_messages_getEmojiProfilePhotoGroups();
+            tL_messages_getEmojiProfilePhotoGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiProfilePhotoGroups;
+        } else if (num.intValue() == 3) {
+            TLRPC.TL_messages_getEmojiStickerGroups tL_messages_getEmojiStickerGroups = new TLRPC.TL_messages_getEmojiStickerGroups();
+            tL_messages_getEmojiStickerGroups.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiStickerGroups;
+        } else {
+            TLRPC.TL_messages_getEmojiGroups tL_messages_getEmojiGroups2 = new TLRPC.TL_messages_getEmojiGroups();
+            tL_messages_getEmojiGroups2.hash = (int) j;
+            tL_messages_getEmojiGroups = tL_messages_getEmojiGroups2;
         }
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getEmojiGroups, new hg7(z71Var, (byte) 2));
+    }
+
+    @Override
+    public final void g(int i, Object obj, Object obj2) {
+        ak7.a0(i).a.b(new a69(i, (TLRPC.TL_messages_emojiGroups) obj2, (Integer) obj, (byte) 18));
     }
 }

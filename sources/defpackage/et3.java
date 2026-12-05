@@ -1,45 +1,99 @@
 package defpackage;
 
-import android.graphics.PorterDuff;
+import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.graphics.drawable.NinePatchDrawable;
+import org.telegram.messenger.ImageReceiver;
 public abstract class et3 {
-    public static final int[] a = {16842912};
-    public static final int[] b = new int[0];
+    public static final Rect a = new Rect();
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29 && i < 31 && "android.graphics.drawable.ColorStateListDrawable".equals(name)) {
-            int[] state = drawable.getState();
-            if (state != null && state.length != 0) {
-                drawable.setState(b);
-            } else {
-                drawable.setState(a);
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3) {
+        float O = f3 / pl.O(72.0f);
+        d(drawable, pl.O(9.66f) + (f - pl.O(36.0f)), pl.O(4.66f) + (f2 - pl.O(36.0f)), 53);
+        canvas.save();
+        canvas.scale(O, O, f, f2);
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    public static void b(Canvas canvas, Drawable drawable, float f) {
+        if (drawable != null && f != 0.0f) {
+            if (f == 1.0f) {
+                drawable.draw(canvas);
+                return;
             }
-            drawable.setState(state);
+            canvas.save();
+            canvas.scale(f, f, drawable.getBounds().exactCenterX(), drawable.getBounds().exactCenterY());
+            drawable.draw(canvas);
+            canvas.restore();
         }
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i != 3) {
-            if (i != 5) {
-                if (i != 9) {
-                    switch (i) {
-                        case 14:
-                            return PorterDuff.Mode.MULTIPLY;
-                        case 15:
-                            return PorterDuff.Mode.SCREEN;
-                        case 16:
-                            return PorterDuff.Mode.ADD;
-                        default:
-                            return mode;
-                    }
-                }
-                return PorterDuff.Mode.SRC_ATOP;
+    public static void c(Rect rect, float f, float f2, int i, int i2, int i3) {
+        int round;
+        int round2;
+        int i4 = i3 & 7;
+        if (i4 != 3) {
+            if (i4 != 5) {
+                round = Math.round(f - (i / 2.0f));
+            } else {
+                round = Math.round(f - i);
             }
-            return PorterDuff.Mode.SRC_IN;
+        } else {
+            round = Math.round(f);
         }
-        return PorterDuff.Mode.SRC_OVER;
+        int i5 = i3 & 112;
+        if (i5 != 48) {
+            if (i5 != 80) {
+                round2 = Math.round(f2 - (i2 / 2.0f));
+            } else {
+                round2 = Math.round(f2 - i2);
+            }
+        } else {
+            round2 = Math.round(f2);
+        }
+        rect.set(round, round2, i + round, i2 + round2);
+    }
+
+    public static void d(Drawable drawable, float f, float f2, int i) {
+        if (drawable == null) {
+            return;
+        }
+        e(drawable, f, f2, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), i);
+    }
+
+    public static void e(Drawable drawable, float f, float f2, int i, int i2, int i3) {
+        if (drawable != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, i3);
+            drawable.setBounds(rect);
+        }
+    }
+
+    public static void f(ImageReceiver imageReceiver, float f, float f2, int i, int i2) {
+        if (imageReceiver != null) {
+            Rect rect = a;
+            c(rect, f, f2, i, i2, 17);
+            imageReceiver.j0(rect);
+        }
+    }
+
+    public static void g(Drawable drawable, int i, int i2, int i3, int i4) {
+        Rect rect = a;
+        if (drawable.getPadding(rect)) {
+            drawable.setBounds(i - rect.left, i2 - rect.top, i3 + rect.right, i4 + rect.bottom);
+        } else {
+            drawable.setBounds(i, i2, i3, i4);
+        }
+    }
+
+    public static void h(NinePatchDrawable ninePatchDrawable, Rect rect) {
+        Rect rect2 = a;
+        if (ninePatchDrawable.getPadding(rect2)) {
+            ninePatchDrawable.setBounds(rect.left - rect2.left, rect.top - rect2.top, rect.right + rect2.right, rect.bottom + rect2.bottom);
+        } else {
+            ninePatchDrawable.setBounds(rect);
+        }
     }
 }

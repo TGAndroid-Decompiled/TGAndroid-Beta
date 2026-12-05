@@ -1,42 +1,28 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-public final class n64 {
-    public final String a;
-    public final Enum b;
-    public volatile boolean c;
-    public volatile Enum d;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public class n64 {
+    public final ArrayList a = new ArrayList();
+    public final lm6 b = new lm6();
+    public final lm6 c = new lm6();
 
-    public n64(String str, Enum r2) {
-        this.a = str;
-        this.b = r2;
-    }
-
-    public final Enum a() {
-        if (!this.c) {
-            synchronized (this) {
-                if (!this.c) {
-                    SharedPreferences sharedPreferences = mha.a;
-                    String str = this.a;
-                    Enum r2 = this.b;
-                    String string = sharedPreferences.getString(str, r2.name());
-                    if (string != null) {
-                        try {
-                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
-                        } catch (IllegalArgumentException unused) {
-                        }
-                    }
-                    this.d = r2;
-                    this.c = true;
-                }
-            }
+    public final void a(TL_ephemeral.EphemeralMessage ephemeralMessage, TLRPC.TL_message tL_message, e97 e97Var) {
+        long B0 = e97.B0(tL_message);
+        this.a.add(ephemeralMessage);
+        lm6 lm6Var = this.b;
+        TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) lm6Var.f(B0);
+        if (tL_messages_messages == null) {
+            tL_messages_messages = new TLRPC.TL_messages_messages();
+            lm6Var.k(B0, tL_messages_messages);
         }
-        return this.d;
-    }
-
-    public final synchronized void b(Enum r3) {
-        this.d = r3;
-        this.c = true;
-        mha.a.edit().putString(this.a, r3.name()).apply();
+        tL_messages_messages.messages.add(tL_message);
+        lm6 lm6Var2 = this.c;
+        ArrayList arrayList = (ArrayList) lm6Var2.f(B0);
+        if (arrayList == null) {
+            arrayList = tg4.t(lm6Var2, B0);
+        }
+        arrayList.add(e97Var);
     }
 }

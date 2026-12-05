@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class wyb extends lj9 {
+public interface wyb {
+    void run();
 }

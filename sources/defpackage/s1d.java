@@ -1,113 +1,69 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-public abstract class s1d {
-    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
-    public static final Object b = new Object();
-    public static volatile File c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class s1d extends EditTextBoldCursor {
+    public final um N1;
+    public final um O1;
+    public float P1;
+    public float Q1;
+    public final w1d R1;
 
-    public static boolean a(File file, File file2) {
-        boolean renameTo;
-        if (file == null) {
-            return false;
-        }
-        if (file.equals(file2)) {
-            return true;
-        }
-        synchronized (b) {
-            File parentFile = file2.getParentFile();
-            File file3 = new File(parentFile, file2.getName() + ".tmp");
-            FileInputStream fileInputStream = new FileInputStream(file);
-            FileOutputStream fileOutputStream = new FileOutputStream(file3);
-            try {
-                fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
-                fileOutputStream.getFD().sync();
-                fileOutputStream.close();
-                fileInputStream.close();
-                renameTo = file3.renameTo(file2);
-                if (!renameTo) {
-                    file3.delete();
-                }
-            } catch (Throwable th) {
-                try {
-                    fileOutputStream.close();
-                } catch (Throwable th2) {
-                    th.addSuppressed(th2);
-                }
-                throw th;
-            }
-        }
-        return renameTo;
+    public s1d(w1d w1dVar, Context context) {
+        super(context);
+        this.R1 = w1dVar;
+        this.N1 = new um(180L, this, j63.h);
+        this.O1 = new um(320L, this, w1d.T);
+        this.P1 = 1.0f;
     }
 
-    public static File b(String str) {
-        File file = c;
-        if (file == null) {
-            file = new File(a.h(), "wallpaper");
-            file.mkdirs();
-            c = file;
+    @Override
+    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
+        gradientDrawable.setCornerRadius(pl.O(1.5f));
+        int lineBaseline = getLayout().getLineBaseline(0);
+        Rect bounds = gradientDrawable.getBounds();
+        float f = lineBaseline;
+        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
+        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
+        int i = bounds.left;
+        int width = bounds.width();
+        if (this.Q1 > 0.0f) {
+            float f2 = i;
+            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
         }
-        if (str == null) {
-            return new File(file, ".none");
-        }
-        File file2 = new File(file, str);
-        if (!file2.exists()) {
-            synchronized (b) {
-                File file3 = new File(a.h(), str);
-                if (file3.isFile() && !file2.exists() && !file3.renameTo(file2)) {
-                    return file3;
-                }
-                return file2;
-            }
-        }
-        return file2;
+        gradientDrawable.setBounds(i, round, width + i, round2);
+        gradientDrawable.draw(canvas);
     }
 
-    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
-        if (bitmap == null) {
-            return false;
-        }
-        synchronized (b) {
-            File parentFile = file.getParentFile();
-            File file2 = new File(parentFile, file.getName() + ".tmp");
-            FileOutputStream fileOutputStream = new FileOutputStream(file2);
-            if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
-                fileOutputStream.close();
-                file2.delete();
-                return false;
-            }
-            fileOutputStream.flush();
-            fileOutputStream.getFD().sync();
-            fileOutputStream.close();
-            boolean renameTo = file2.renameTo(file);
-            if (!renameTo) {
-                file2.delete();
-            }
-            return renameTo;
+    @Override
+    public final void onDraw(android.graphics.Canvas r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s1d.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        if (i != i2) {
+            this.R1.b();
         }
     }
 
-    public static File d(String str) {
-        String str2;
-        if (TextUtils.isEmpty(str)) {
-            str2 = null;
-        } else {
-            str2 = Utilities.a(str) + ".wp";
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        if (motionEvent.getActionMasked() == 0) {
+            this.R1.b();
+            if (length() == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            this.O1.a(z);
         }
-        return b(str2);
-    }
-
-    public static File e(String str) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        return b(str);
+        return super.onTouchEvent(motionEvent);
     }
 }

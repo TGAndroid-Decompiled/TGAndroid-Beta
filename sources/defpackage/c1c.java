@@ -1,59 +1,108 @@
 package defpackage;
-public enum c1c extends q2c {
-    public c1c() {
-        super("AttributeName", 34);
+
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+public final class c1c extends View implements sn4 {
+    public final Drawable a;
+    public final int b;
+    public Bitmap c;
+    public final Paint d;
+    public final Paint e;
+    public float f;
+    public final um h;
+    private final Path n;
+
+    public c1c(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Paint paint2 = new Paint(3);
+        this.e = paint2;
+        this.h = new um(this, 0L, 350L, j63.h);
+        this.n = new Path();
+        this.a = activity.getResources().getDrawable(2131231748).mutate();
+        this.b = 2131231747;
+        paint.setColor(-1);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        String h = kl1Var.h(q2c.H0);
-        uzb uzbVar = a0cVar.i;
-        String str = uzbVar.g;
-        if (str != null) {
-            h = str.concat(h);
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.c == null) {
+            this.c = BitmapFactory.decodeResource(getResources(), this.b);
         }
-        uzbVar.g = h;
-        char d = kl1Var.d();
-        if (d != 0) {
-            if (d != ' ') {
-                if (d != '\"' && d != '\'') {
-                    if (d != '/') {
-                        l0c l0cVar = q2c.a;
-                        if (d != 65535) {
-                            if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                                switch (d) {
-                                    case '<':
-                                        break;
-                                    case '=':
-                                        a0cVar.c = q2c.a0;
-                                        return;
-                                    case '>':
-                                        a0cVar.k();
-                                        a0cVar.c = l0cVar;
-                                        return;
-                                    default:
-                                        a0cVar.i.u(d);
-                                        return;
-                                }
-                            }
-                        } else {
-                            a0cVar.l(this);
-                            a0cVar.c = l0cVar;
-                            return;
-                        }
-                    } else {
-                        a0cVar.c = q2c.f0;
-                        return;
-                    }
-                }
-                a0cVar.m(this);
-                a0cVar.i.u(d);
-                return;
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.c;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.c = null;
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.h.e(false, this.f);
+        Drawable drawable = this.a;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        Rect rect = pl.Q;
+        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
+        if (e <= 0.0f) {
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+        } else if (e < 1.0f) {
+            canvas.save();
+            this.n.rewind();
+            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, Path.Direction.CW);
+            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
+            drawable.setBounds(rect);
+            drawable.draw(canvas);
+            canvas.restore();
+        }
+        if (e > 0.0f) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
+            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, this.d);
+            canvas.save();
+            Bitmap bitmap = this.c;
+            if (bitmap != null) {
+                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
             }
-            a0cVar.c = q2c.Z;
-            return;
+            canvas.restore();
+            canvas.restore();
         }
-        a0cVar.m(this);
-        a0cVar.i.u((char) 65533);
+    }
+
+    @Override
+    public void setInvert(float f) {
+        this.a.setColorFilter(new PorterDuffColorFilter(mo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
+        this.d.setColor(mo2.f(f, -1, -16777216));
+    }
+
+    public void setValue(boolean z) {
+        float f;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        this.f = f;
+        invalidate();
     }
 }

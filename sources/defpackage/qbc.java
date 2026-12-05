@@ -1,40 +1,44 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
-public final class qbc extends n1a {
-    public final bcc f;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+public final class qbc extends ScrollView {
+    public Drawable a;
+    public um b;
+    public boolean c;
 
-    public qbc(bcc bccVar, Context context, stb stbVar) {
-        super(context, 14.0f, stbVar);
-        this.f = bccVar;
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        super.dispatchDraw(canvas);
+        um umVar = this.b;
+        if (canScrollVertically(-1)) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        float e = umVar.e(false, f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(2131231243);
+                this.a = drawable;
+            }
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
     }
 
     @Override
-    public final void a(String str) {
-        uab uabVar = this.f.w;
-        tab tabVar = uabVar.T;
-        int i = uabVar.c;
-        if (uabVar.O != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(uabVar.O, true);
-            uabVar.O = 0;
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
-        if (uabVar.P != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(uabVar.P, true);
-            uabVar.P = 0;
-        }
-        if (TextUtils.isEmpty(str)) {
-            uabVar.S = null;
-            uabVar.G.clear();
-            uabVar.J.clear();
-            uabVar.F.clear();
-            uabVar.e.b(false);
-            uabVar.f();
-        } else {
-            uabVar.S = str.toLowerCase();
-        }
-        pl.r(tabVar);
-        pl.f3(tabVar, 300L);
     }
 }

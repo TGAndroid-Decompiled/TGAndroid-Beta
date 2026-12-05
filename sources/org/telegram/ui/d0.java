@@ -10,7 +10,7 @@ public final class d0 extends View {
     public ImageReceiver a;
     public ImageReceiver b;
     public View c;
-    public kd8 d;
+    public se8 d;
     Path e;
     public Drawable f;
 
@@ -23,7 +23,7 @@ public final class d0 extends View {
         imageReceiver.i0((measuredWidth - pl.M(46.0f)) - pl.M(30.0f), measuredHeight - pl.M(30.0f), pl.M(60.0f), pl.M(60.0f));
         this.b.i0(M - pl.M(30.0f), measuredHeight - pl.M(30.0f), pl.M(60.0f), pl.M(60.0f));
         Drawable drawable = this.f;
-        drawable.setBounds(dq1.A(2, measuredWidth, drawable), dq1.y(2, measuredHeight, drawable), dq1.w(2, measuredWidth, drawable), dq1.j(2, measuredHeight, drawable));
+        drawable.setBounds(cq1.A(2, measuredWidth, drawable), cq1.z(2, measuredHeight, drawable), cq1.x(2, measuredWidth, drawable), cq1.j(2, measuredHeight, drawable));
         drawable.draw(canvas);
         this.e.reset();
         this.e.addCircle(M, measuredHeight, pl.M(30.0f), Path.Direction.CW);

@@ -22,7 +22,7 @@ public final class hp implements OnBackInvokedCallback {
                 ((op) obj).r();
                 return;
             case 1:
-                ((lu4) obj).invoke();
+                ((tu4) obj).invoke();
                 return;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
@@ -32,29 +32,29 @@ public final class hp implements OnBackInvokedCallback {
                     ((LaunchActivity) activity).onBackPressed();
                     return;
                 } else if (photoViewer.V0()) {
-                    photoViewer.z(true, false);
+                    photoViewer.B(true, false);
                     return;
                 } else {
                     return;
                 }
             case 3:
-                ((ohb) obj).L();
+                ((bjb) obj).L();
                 return;
             case 4:
-                hib hibVar = (hib) obj;
+                ujb ujbVar = (ujb) obj;
                 LaunchActivity launchActivity = LaunchActivity.H1;
                 if (launchActivity != null) {
                     launchActivity.onBackPressed();
                     return;
                 } else {
-                    hibVar.p();
+                    ujbVar.p();
                     return;
                 }
             case 5:
                 ((Runnable) obj).run();
                 return;
             default:
-                ((aqc) obj).run();
+                ((prc) obj).run();
                 return;
         }
     }

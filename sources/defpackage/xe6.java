@@ -1,6 +1,18 @@
 package defpackage;
 public final class xe6 {
-    public long a = -9223372036854775807L;
-    public float b = -3.4028235E38f;
-    public long c = -9223372036854775807L;
+    public final byte a;
+    public final long b;
+
+    public xe6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
+
+    public final boolean a() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            return true;
+        }
+        return false;
+    }
 }

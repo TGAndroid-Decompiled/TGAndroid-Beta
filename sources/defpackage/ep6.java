@@ -1,70 +1,67 @@
 package defpackage;
 
-import android.os.IBinder;
+import android.content.Context;
 import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.maps.model.LatLng;
-public final class ep6 extends c4 {
-    public static final Parcelable.Creator<ep6> CREATOR = new yse((byte) 0);
-    public float E;
-    public LatLng a;
-    public String b;
-    public String c;
-    public ls9 d;
-    public float e;
-    public float f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+import android.os.RemoteException;
+import android.util.Log;
+public abstract class ep6 {
+    public static boolean a = false;
+    public static int b = 1;
+    public static final yrf c = new yrf((byte) 16);
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        IBinder asBinder;
-        int r = v4f.r(parcel, 20293);
-        v4f.k(parcel, 2, this.a, i);
-        v4f.l(parcel, 3, this.b);
-        v4f.l(parcel, 4, this.c);
-        ls9 ls9Var = this.d;
-        if (ls9Var == null) {
-            asBinder = null;
-        } else {
-            asBinder = ((wo5) ls9Var.b).asBinder();
+    public static synchronized int a(Context context) {
+        String str;
+        synchronized (ep6.class) {
+            n4f.i(context, "Context is null");
+            Log.d("ep6", "preferredRenderer: null");
+            if (a) {
+                return 0;
+            }
+            try {
+                g6e a2 = bef.a(context);
+                try {
+                    iod Z = a2.Z();
+                    n4f.h(Z);
+                    k3e.a = Z;
+                    mue b0 = a2.b0();
+                    if (m1e.a == null) {
+                        n4f.i(b0, "delegate must not be null");
+                        m1e.a = b0;
+                    }
+                    a = true;
+                    try {
+                        Parcel Q = a2.Q(a2.R(), 9);
+                        int readInt = Q.readInt();
+                        Q.recycle();
+                        if (readInt == 2) {
+                            b = 2;
+                        }
+                        ix7 ix7Var = new ix7(context);
+                        Parcel R = a2.R();
+                        rtd.c(R, ix7Var);
+                        R.writeInt(0);
+                        a2.V(R, 10);
+                    } catch (RemoteException e) {
+                        Log.e("ep6", "Failed to retrieve renderer type or log initialization.", e);
+                    }
+                    int i = b;
+                    if (i != 1) {
+                        if (i != 2) {
+                            str = "null";
+                        } else {
+                            str = "LATEST";
+                        }
+                    } else {
+                        str = "LEGACY";
+                    }
+                    Log.d("ep6", "loadedRenderer: ".concat(str));
+                    return 0;
+                } catch (RemoteException e2) {
+                    throw new RuntimeException(e2);
+                }
+            } catch (u45 e3) {
+                return e3.a;
+            }
         }
-        v4f.f(parcel, 5, asBinder);
-        float f = this.e;
-        v4f.q(parcel, 6, 4);
-        parcel.writeFloat(f);
-        float f2 = this.f;
-        v4f.q(parcel, 7, 4);
-        parcel.writeFloat(f2);
-        boolean z = this.h;
-        v4f.q(parcel, 8, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.n;
-        v4f.q(parcel, 9, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        boolean z3 = this.r;
-        v4f.q(parcel, 10, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        float f3 = this.s;
-        v4f.q(parcel, 11, 4);
-        parcel.writeFloat(f3);
-        float f4 = this.w;
-        v4f.q(parcel, 12, 4);
-        parcel.writeFloat(f4);
-        float f5 = this.x;
-        v4f.q(parcel, 13, 4);
-        parcel.writeFloat(f5);
-        float f6 = this.y;
-        v4f.q(parcel, 14, 4);
-        parcel.writeFloat(f6);
-        float f7 = this.E;
-        v4f.q(parcel, 15, 4);
-        parcel.writeFloat(f7);
-        v4f.s(parcel, r);
     }
 }

@@ -1,17 +1,50 @@
 package defpackage;
-public final class ube implements xv7 {
-    public static final ube a = new Object();
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)));
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class ube extends c4 {
+    public static final Parcelable.Creator<ube> CREATOR = new obe((byte) 12);
+    public final mne a;
+    public final mne b;
+
+    public ube(mne mneVar, mne mneVar2) {
+        this.a = mneVar;
+        this.b = mneVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof ube) {
+            ube ubeVar = (ube) obj;
+            if (k3f.a(this.a, ubeVar.a) && k3f.a(this.b, ubeVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final void writeToParcel(Parcel parcel, int i) {
+        byte[] p;
+        int r = q6f.r(parcel, 20293);
+        byte[] bArr = null;
+        mne mneVar = this.a;
+        if (mneVar == null) {
+            p = null;
+        } else {
+            p = mneVar.p();
         }
-        throw new ClassCastException();
+        q6f.c(parcel, 1, p);
+        mne mneVar2 = this.b;
+        if (mneVar2 != null) {
+            bArr = mneVar2.p();
+        }
+        q6f.c(parcel, 2, bArr);
+        q6f.s(parcel, r);
     }
 }

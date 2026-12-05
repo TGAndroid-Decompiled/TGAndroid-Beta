@@ -1,14 +1,54 @@
 package defpackage;
-public interface yf9 {
-    void B();
 
-    void E();
+import j$.util.Objects;
+public final class yf9 extends rs5 {
+    public static final yf9 e = new yf9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    void g();
+    public yf9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+    }
 
-    void n();
+    @Override
+    public final Object get(int i) {
+        q4f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
 
-    void v();
+    @Override
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
 
-    boolean x();
+    @Override
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override
+    public final int k() {
+        return this.d;
+    }
+
+    @Override
+    public final int l() {
+        return 0;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final int size() {
+        return this.d;
+    }
 }

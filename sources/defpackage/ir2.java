@@ -18,7 +18,7 @@ public abstract class ir2 extends Drawable {
         if (view != null) {
             view.addOnAttachStateChangeListener(new fd(this, (byte) 7));
             if (view.isAttachedToWindow()) {
-                view.post(new ce2(this, (byte) 10));
+                view.post(new be2(this, (byte) 10));
             }
         }
     }

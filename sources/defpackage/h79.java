@@ -1,61 +1,120 @@
 package defpackage;
-public final class h79 extends mm6 {
-    public final byte[] c;
-    public final int d;
-    public final int e;
 
-    public h79(int i, int i2, int[] iArr) {
-        super(i, i2);
-        int i3 = i * i2;
-        if (iArr.length >= i3) {
-            byte[] bArr = new byte[i3];
-            for (int i4 = 0; i4 < i3; i4++) {
-                int i5 = iArr[i4];
-                bArr[i4] = (byte) (((((i5 >> 16) & 255) + ((i5 >> 7) & 510)) + (i5 & 255)) / 4);
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public final class h79 implements Closeable {
+    public static final Logger h = Logger.getLogger(h79.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final e79 d;
+    public final e79 e;
+    public final byte[] f = new byte[16];
+
+    public h79(File file) {
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {4096, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
+                }
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    zt3.d("Rename failed!");
+                    throw null;
+                }
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
             }
-            this.c = bArr;
-            this.d = i;
-            this.e = i2;
+        }
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int c = c(0, bArr2);
+        this.b = c;
+        if (c <= randomAccessFile2.length()) {
+            this.c = c(4, bArr2);
+            int c2 = c(8, bArr2);
+            int c3 = c(12, bArr2);
+            this.d = b(c2);
+            this.e = b(c3);
             return;
         }
-        pf6.i("Pixel array length is less than width * height");
-        throw null;
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
+    }
+
+    public static int c(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
+    }
+
+    public final synchronized void a(g79 g79Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            e79 b = b(i);
+            g79Var.a(new f79(this, b), b.c);
+            i = d(b.b + 4 + b.c);
+        }
+    }
+
+    public final e79 b(int i) {
+        if (i == 0) {
+            return e79.d;
+        }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new e79(i, randomAccessFile.readInt(), (byte) 0);
     }
 
     @Override
-    public final byte[] a() {
-        byte[] bArr = this.c;
-        int i = this.a;
+    public final synchronized void close() {
+        this.a.close();
+    }
+
+    public final int d(int i) {
         int i2 = this.b;
-        int i3 = this.d;
-        if (i == i3 && i2 == this.e) {
-            return bArr;
+        if (i < i2) {
+            return i;
         }
-        int i4 = i * i2;
-        byte[] bArr2 = new byte[i4];
-        if (i == i3) {
-            System.arraycopy(bArr, 0, bArr2, 0, i4);
-            return bArr2;
-        }
-        int i5 = 0;
-        for (int i6 = 0; i6 < i2; i6++) {
-            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
-            i5 += i3;
-        }
-        return bArr2;
+        return (i + 16) - i2;
     }
 
-    @Override
-    public final byte[] b(int i, byte[] bArr) {
-        if (i >= 0 && i < this.b) {
-            int i2 = this.a;
-            if (bArr == null || bArr.length < i2) {
-                bArr = new byte[i2];
-            }
-            System.arraycopy(this.c, i * this.d, bArr, 0, i2);
-            return bArr;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(h79.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new m41(sb, (byte) 10));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
         }
-        pf6.i(ep9.j(i, "Requested row is outside the image: "));
-        return null;
+        sb.append("]]");
+        return sb.toString();
     }
 }

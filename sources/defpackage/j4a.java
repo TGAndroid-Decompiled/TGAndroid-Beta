@@ -1,42 +1,32 @@
 package defpackage;
-public final class j4a {
-    public final m4a a;
-    public final m4a b;
 
-    public j4a(m4a m4aVar, m4a m4aVar2) {
-        this.a = m4aVar;
-        this.b = m4aVar2;
+import org.telegram.tgnet.TLRPC;
+public final class j4a implements Runnable {
+    public final byte a;
+    public final p4a b;
+    public final TLRPC.TL_encryptedChatDiscarded c;
+
+    public j4a(p4a p4aVar, TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded, byte b) {
+        this.a = b;
+        this.b = p4aVar;
+        this.c = tL_encryptedChatDiscarded;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && j4a.class == obj.getClass()) {
-                j4a j4aVar = (j4a) obj;
-                if (this.a.equals(j4aVar.a) && this.b.equals(j4aVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_encryptedChatDiscarded tL_encryptedChatDiscarded = this.c;
+        p4a p4aVar = this.b;
+        switch (b) {
+            case 0:
+                p4aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                p4aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                return;
+            default:
+                p4aVar.getMessagesController().g4(tL_encryptedChatDiscarded, false);
+                p4aVar.getMessagesStorage().Y1(tL_encryptedChatDiscarded);
+                p4aVar.getNotificationCenter().k(38, tL_encryptedChatDiscarded);
+                return;
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("[");
-        m4a m4aVar = this.a;
-        sb.append(m4aVar);
-        m4a m4aVar2 = this.b;
-        if (m4aVar.equals(m4aVar2)) {
-            str = "";
-        } else {
-            str = ", " + m4aVar2;
-        }
-        return a10.k(sb, str, "]");
     }
 }

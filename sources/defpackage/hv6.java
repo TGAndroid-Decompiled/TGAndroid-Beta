@@ -1,65 +1,46 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class hv6 implements RequestDelegate {
+public final class hv6 implements Runnable {
     public final byte a;
-    public final iw6 b;
-    public final byte c;
+    public final sw6 b;
+    public final ArrayList c;
 
-    public hv6(iw6 iw6Var, int i, byte b) {
+    public hv6(sw6 sw6Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = iw6Var;
-        this.c = i;
+        this.b = sw6Var;
+        this.c = arrayList;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ArrayList<TLRPC.Document> arrayList = null;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        sw6 sw6Var = this.b;
+        switch (b) {
             case 0:
-                iw6 iw6Var = this.b;
-                Long[] lArr = iw6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b = this.c;
-                lArr[b] = valueOf;
-                if (tLObject instanceof TL_account.TL_emojiStatusesNotModified) {
-                    iw6Var.I0[b] = false;
-                    return;
-                } else if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                    TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                    iw6Var.E0[b] = tL_emojiStatuses.hash;
-                    iw6Var.F0[b] = tL_emojiStatuses.statuses;
-                    iw6Var.getMessagesStorage().a.b(new le4(iw6Var, b, tL_emojiStatuses, (byte) 7));
-                    pl.e3(new ht6(iw6Var, (byte) 2));
-                    return;
-                } else {
-                    return;
-                }
-            case 1:
-                if (tLObject instanceof TLRPC.TL_messages_savedGifs) {
-                    arrayList = ((TLRPC.TL_messages_savedGifs) tLObject).gifs;
-                }
-                this.b.A1(this.c, arrayList, true, 0, true);
+                sw6Var.getNotificationCenter().k(59, Long.valueOf(e97.B0(((e97) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
                 return;
             default:
-                byte b2 = this.c;
-                if (b2 != 3 && b2 != 7) {
-                    if (b2 == 2) {
-                        if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                            arrayList = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
+                try {
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    lm6 lm6Var = new lm6();
+                    lm6 lm6Var2 = new lm6();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        try {
+                            ak7.c((TLRPC.Message) arrayList.get(i), lm6Var, lm6Var2);
+                        } catch (Exception e) {
+                            sw6Var.getMessagesStorage().p(e, true);
                         }
-                    } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                        arrayList = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
                     }
-                } else if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                    arrayList = ((TLRPC.TL_messages_stickers) tLObject).stickers;
+                    sw6Var.getMessagesStorage().L0(lm6Var, lm6Var2, arrayList2, arrayList3, 0);
+                    return;
+                } catch (Exception e2) {
+                    ef4.g(e2, true);
+                    return;
                 }
-                this.b.A1(b2, arrayList, false, 0, true);
-                return;
         }
     }
 }

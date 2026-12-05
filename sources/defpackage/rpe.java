@@ -1,12 +1,13 @@
 package defpackage;
+
+import java.io.IOException;
 public abstract class rpe {
-    public boolean a(int i, int i2) {
-        return true;
+    public static void a(g93 g93Var) {
+        if (g93Var != null) {
+            try {
+                g93Var.close();
+            } catch (IOException unused) {
+            }
+        }
     }
-
-    public abstract boolean b(int i, int i2);
-
-    public abstract int c();
-
-    public abstract int d();
 }

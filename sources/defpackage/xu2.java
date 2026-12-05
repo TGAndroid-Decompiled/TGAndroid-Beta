@@ -3,39 +3,36 @@ package defpackage;
 import org.telegram.tgnet.ConnectionsManager;
 public final class xu2 implements Runnable {
     public final byte a;
-    public final ConnectionsManager b;
+    public final boolean b;
     public final int c;
+    public final int d;
 
-    public xu2(ConnectionsManager connectionsManager, int i, byte b) {
-        this.a = b;
-        this.b = connectionsManager;
+    public xu2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
         this.c = i;
+        this.d = i2;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ConnectionsManager.u(connectionsManager, i);
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
                 return;
             case 1:
-                ConnectionsManager.A(connectionsManager, i);
-                return;
-            case 2:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            case 3:
-                connectionsManager.cancelRequest(i, true);
-                return;
-            case 4:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
                 return;
             default:
-                connectionsManager.cancelRequest(i, true);
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
                 return;
         }
+    }
+
+    public xu2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

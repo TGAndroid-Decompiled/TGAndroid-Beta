@@ -1,30 +1,124 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-public final class dce extends gdf {
-    public final jpb a = new jpb((byte) 14);
+import java.util.ListIterator;
+public final class dce implements ListIterator {
+    public final byte a;
+    public ListIterator b;
+
+    public dce(auf aufVar, int i) {
+        this.a = (byte) 2;
+        this.b = aufVar.a.listIterator(i);
+    }
 
     @Override
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        jpb jpbVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) jpbVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) jpbVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    public final void add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                String str = (String) obj;
+                throw new UnsupportedOperationException();
+            default:
+                String str2 = (String) obj;
+                throw new UnsupportedOperationException();
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new sbe(exc));
-        if (list == null) {
-            return;
+    }
+
+    @Override
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasNext();
+            case 1:
+                return this.b.hasNext();
+            default:
+                return this.b.hasNext();
         }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        switch (this.a) {
+            case 0:
+                return this.b.hasPrevious();
+            case 1:
+                return this.b.hasPrevious();
+            default:
+                return this.b.hasPrevious();
+        }
+    }
+
+    @Override
+    public final Object next() {
+        switch (this.a) {
+            case 0:
+                return (String) this.b.next();
+            case 1:
+                return (String) this.b.next();
+            default:
+                return (String) this.b.next();
+        }
+    }
+
+    @Override
+    public final int nextIndex() {
+        switch (this.a) {
+            case 0:
+                return this.b.nextIndex();
+            case 1:
+                return this.b.nextIndex();
+            default:
+                return this.b.nextIndex();
+        }
+    }
+
+    @Override
+    public final Object previous() {
+        switch (this.a) {
+            case 0:
+                return (String) this.b.previous();
+            case 1:
+                return (String) this.b.previous();
+            default:
+                return (String) this.b.previous();
+        }
+    }
+
+    @Override
+    public final int previousIndex() {
+        switch (this.a) {
+            case 0:
+                return this.b.previousIndex();
+            case 1:
+                return this.b.previousIndex();
+            default:
+                return this.b.previousIndex();
+        }
+    }
+
+    @Override
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override
+    public final void set(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                String str = (String) obj;
+                throw new UnsupportedOperationException();
+            default:
+                String str2 = (String) obj;
+                throw new UnsupportedOperationException();
         }
     }
 }

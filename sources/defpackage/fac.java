@@ -1,24 +1,54 @@
 package defpackage;
-public final class fac implements c36, b36 {
-    public final zac a;
-    public final u87 b;
-    public final u21 c;
-    public final qq2 d;
 
-    public fac(zac zacVar, u87 u87Var, u21 u21Var, qq2 qq2Var) {
-        this.a = zacVar;
-        this.b = u87Var;
-        this.c = u21Var;
-        this.d = qq2Var;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+public final class fac extends Drawable {
+    public final u89 a;
+    public int b;
+    public final TextPaint c;
+
+    public fac(TextPaint textPaint) {
+        wn wnVar = new wn(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        u89 u89Var = new u89(2131624001, (int) textSize, (int) (textSize * 1.25f));
+        this.a = u89Var;
+        u89Var.setCallback(wnVar);
+        u89Var.G(1);
+        u89Var.I((int) ((((float) SystemClock.elapsedRealtime()) / 16.0f) % 60.0f));
+        u89Var.F(true);
+        u89Var.start();
     }
 
     @Override
-    public final void a(String str) {
-        pl.e3(new m2b(this.a, this.b, str, this.c, this.d, (byte) 8));
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        u89 u89Var = this.a;
+        if (color != i) {
+            u89Var.a0 = true;
+            u89Var.M(color, "Comp 1");
+            u89Var.j();
+            u89Var.F(true);
+            u89Var.R(0L);
+            this.b = color;
+        }
+        u89Var.draw(canvas);
     }
 
     @Override
-    public final void l(Exception exc) {
-        pl.e3(new aya(this.a, this.b, this.c, this.d, (byte) 17));
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -4,11 +4,11 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.View;
 import android.widget.TextView;
-public final class a31 extends oa6 {
+public final class a31 extends ya6 {
     public final byte M;
 
-    public a31(Context context, stb stbVar, byte b) {
-        super(context, stbVar);
+    public a31(Context context, hvb hvbVar, byte b) {
+        super(context, hvbVar);
         this.M = b;
     }
 
@@ -62,13 +62,13 @@ public final class a31 extends oa6 {
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.M) {
             case 0:
-                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 1:
-                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             case 2:
-                super.setText(tx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(ux3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 return;
             default:
                 super.setText(charSequence, bufferType);

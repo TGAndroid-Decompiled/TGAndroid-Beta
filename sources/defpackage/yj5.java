@@ -1,16 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-public final class yj5 extends t5b {
-    public final qic[] n0;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class yj5 extends l99 {
+    public static final String d;
+    public static final String e;
+    public final boolean b;
+    public final boolean c;
 
-    public yj5(Context context, x73 x73Var, qic[] qicVarArr) {
-        super(context, x73Var);
-        this.n0 = qicVarArr;
+    static {
+        String str = wjc.a;
+        d = "1";
+        e = "2";
+    }
+
+    public yj5() {
+        this.b = false;
+        this.c = false;
     }
 
     @Override
-    public final void e(int i) {
-        this.n0[0].a(Integer.valueOf(i));
+    public final boolean b() {
+        return this.b;
+    }
+
+    @Override
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(l99.a, 0);
+        bundle.putBoolean(d, this.b);
+        bundle.putBoolean(e, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof yj5) {
+            yj5 yj5Var = (yj5) obj;
+            if (this.c == yj5Var.c && this.b == yj5Var.b) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+    }
+
+    public yj5(boolean z) {
+        this.b = true;
+        this.c = z;
     }
 }

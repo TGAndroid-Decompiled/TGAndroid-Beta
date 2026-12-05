@@ -1,17 +1,9 @@
 package defpackage;
-public final class lzd implements xv7 {
-    public static final lzd a = new Object();
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+public abstract class lzd {
+    public static Drawable a(Context context, int i) {
+        return mk9.d().g(context, i);
     }
 }

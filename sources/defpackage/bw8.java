@@ -1,26 +1,56 @@
 package defpackage;
 
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class bw8 extends hf2 {
-    public final boolean[] d1;
-    public final TLRPC.User e1;
-    public final ProfileActivity f1;
+public final class bw8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public bw8(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.f1 = profileActivity;
-        this.d1 = zArr;
-        this.e1 = user;
+    public bw8(eea eeaVar, TLRPC.TL_error tL_error, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet, TLObject tLObject) {
+        this.a = (byte) 19;
+        this.b = eeaVar;
+        this.d = tL_error;
+        this.e = tL_stickers_createStickerSet;
+        this.c = tLObject;
     }
 
     @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.d1[0]) {
-            ProfileActivity profileActivity = this.f1;
-            if (c41.a(profileActivity)) {
-                c41.C(this.e1.first_name, profileActivity).j();
-            }
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bw8.run():void");
+    }
+
+    public bw8(nia niaVar, TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+        this.a = (byte) 23;
+        this.b = niaVar;
+        this.d = tL_error;
+        this.c = tLObject;
+        this.e = str;
+    }
+
+    public bw8(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.e = obj3;
+        this.d = obj4;
+    }
+
+    public bw8(Object obj, Object obj2, TLRPC.TL_error tL_error, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = tL_error;
+        this.e = obj3;
+    }
+
+    public bw8(TLObject tLObject, boolean[] zArr, xu0 xu0Var, TLRPC.UserFull userFull) {
+        this.a = (byte) 24;
+        this.c = tLObject;
+        this.b = zArr;
+        this.e = xu0Var;
+        this.d = userFull;
     }
 }

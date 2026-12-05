@@ -1,17 +1,11 @@
 package defpackage;
-public final class exd implements xv7 {
-    public static final exd a = new Object();
+public abstract class exd {
+    public static final ab4 a;
+    public static final ab4[] b;
 
     static {
-        zzb.y(zzb.o(sjd.class, new lid(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        ab4 ab4Var = new ab4("register", -1, 1L, true);
+        a = ab4Var;
+        b = new ab4[]{ab4Var, new ab4("unregister", -1, 1L, true)};
     }
 }

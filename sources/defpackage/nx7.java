@@ -1,35 +1,33 @@
 package defpackage;
 
-import android.content.DialogInterface;
-public final class nx7 implements DialogInterface.OnDismissListener {
-    public final byte a;
-    public final boolean[] b;
-    public final long c;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wallet.wobs.CommonWalletObject;
+public final class nx7 extends c4 {
+    public static final Parcelable.Creator<nx7> CREATOR = new tsf((byte) 3);
+    public final int a;
+    public final String b;
+    public final CommonWalletObject c;
 
-    public nx7(boolean[] zArr, long j, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = j;
+    public nx7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+        this.a = i;
+        this.b = str2;
+        if (i < 3) {
+            CommonWalletObject commonWalletObject2 = new CommonWalletObject();
+            commonWalletObject2.a = str;
+            this.c = commonWalletObject2;
+            return;
+        }
+        this.c = commonWalletObject;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        long j = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    tx7.g(j);
-                    return;
-                }
-                return;
-            default:
-                if (!zArr[0]) {
-                    tx7.g(j);
-                    return;
-                }
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.k(parcel, 4, this.c, i);
+        q6f.s(parcel, r);
     }
 }

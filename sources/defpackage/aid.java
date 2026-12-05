@@ -1,58 +1,56 @@
 package defpackage;
-public final class aid extends kid {
-    public final transient kid r;
 
-    public aid(kid kidVar) {
-        super((byte) 3);
-        this.r = kidVar;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class aid {
+    public static final ui6 a = new ui6("MetadataUtils", null);
+    public static final String[] b;
+    public static final String c;
+
+    static {
+        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
+        b = strArr;
+        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
+    public static java.util.Calendar a(java.lang.String r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aid.a(java.lang.String):java.util.Calendar");
     }
 
-    @Override
-    public final Object get(int i) {
-        kid kidVar = this.r;
-        qff.a(i, kidVar.size());
-        return kidVar.get((kidVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        kid kidVar = this.r;
-        int lastIndexOf = kidVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public static JSONArray b(ArrayList arrayList) {
+        arrayList.getClass();
+        JSONArray jSONArray = new JSONArray();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            r5d r5dVar = (r5d) obj;
+            r5dVar.getClass();
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("url", r5dVar.b.toString());
+                jSONObject.put("width", r5dVar.c);
+                jSONObject.put("height", r5dVar.d);
+            } catch (JSONException unused) {
+            }
+            jSONArray.put(jSONObject);
         }
-        return (kidVar.size() - 1) - lastIndexOf;
+        return jSONArray;
     }
 
-    @Override
-    public final int lastIndexOf(Object obj) {
-        kid kidVar = this.r;
-        int indexOf = kidVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
+    public static void c(ArrayList arrayList, JSONArray jSONArray) {
+        try {
+            arrayList.clear();
+            for (int i = 0; i < jSONArray.length(); i++) {
+                try {
+                    arrayList.add(new r5d(jSONArray.getJSONObject(i)));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused2) {
         }
-        return (kidVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final kid y() {
-        return this.r;
-    }
-
-    @Override
-    public final kid subList(int i, int i2) {
-        kid kidVar = this.r;
-        qff.b(i, i2, kidVar.size());
-        return kidVar.subList(kidVar.size() - i2, kidVar.size() - i).y();
     }
 }

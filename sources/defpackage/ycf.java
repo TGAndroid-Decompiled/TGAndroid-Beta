@@ -1,12 +1,14 @@
 package defpackage;
-public abstract class ycf {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
-        }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
-        }
-        return false;
+
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+public final class ycf implements ServiceConnection {
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+    }
+
+    @Override
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
     }
 }

@@ -1,14 +1,24 @@
 package defpackage;
 
-import android.os.IInterface;
-public interface j4e extends IInterface {
-    boolean getBooleanFlagValue(String str, boolean z, int i);
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+public final class j4e extends c4 {
+    public static final Parcelable.Creator<j4e> CREATOR = new p2e((byte) 5);
+    public final int a;
+    public final ParcelFileDescriptor b;
 
-    int getIntFlagValue(String str, int i, int i2);
+    public j4e(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
+    }
 
-    long getLongFlagValue(String str, long j, int i);
-
-    String getStringFlagValue(String str, String str2, int i);
-
-    void init(wo5 wo5Var);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.k(parcel, 3, this.b, i);
+        q6f.s(parcel, r);
+    }
 }

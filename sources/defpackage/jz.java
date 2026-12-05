@@ -8,14 +8,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class jz implements jic {
+public final class jz implements yjc {
     public final byte a;
     public final long b;
     public final Object c;
 
-    public jz(ah7 ah7Var, long j, nq0 nq0Var) {
+    public jz(kh7 kh7Var, long j, nq0 nq0Var) {
         this.a = (byte) 4;
-        this.c = ah7Var;
+        this.c = kh7Var;
         this.b = j;
     }
 
@@ -47,25 +47,25 @@ public final class jz implements jic {
                     } else {
                         i = 2131750259;
                     }
-                    String M0 = qf6.M0(i, null);
+                    String M0 = ag6.M0(i, null);
                     TextView textView = q31Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(pl.o());
-                    String a0 = qf6.a0(null, null, 2131750295, Integer.valueOf(tzVar.c2.d.gifts_per_round));
+                    String a0 = ag6.a0(null, null, 2131750295, Integer.valueOf(tzVar.c2.d.gifts_per_round));
                     TextView textView2 = q31Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     tzVar.X0();
                     u31.f(frameLayout, q31Var, 2750).j();
-                    c3b.v(tzVar.a, false).n(null, false, true);
+                    o4b.v(tzVar.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     tzVar.X0();
-                    new c41(frameLayout, tzVar.H0).Q(2131624012, 36, qf6.a0(null, null, 2131743516, str)).j();
+                    new c41(frameLayout, tzVar.H0).Q(2131624012, 36, ag6.a0(null, null, 2131743474, str)).j();
                     return;
                 }
                 return;
@@ -85,21 +85,21 @@ public final class jz implements jic {
                 xq2.d(1, -j, eVar);
                 return;
             case 2:
-                yy4 yy4Var = (yy4) obj3;
+                gz4 gz4Var = (gz4) obj3;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = yy4Var.e;
+                LongSparseArray longSparseArray = gz4Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    yy4Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
-                    yy4Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
+                    gz4Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
+                    gz4Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
                     Boolean bool3 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool3)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        yy4Var.j(j2, new oac(yy4Var, j2, tL_StarGiftAuctionState, (byte) 3));
+                        gz4Var.j(j2, new bcc(gz4Var, j2, tL_StarGiftAuctionState, (byte) 3));
                         return;
                     }
-                    yy4Var.f(j2, tL_StarGiftAuctionState);
+                    gz4Var.f(j2, tL_StarGiftAuctionState);
                     return;
                 }
                 return;
@@ -108,15 +108,15 @@ public final class jz implements jic {
                 Long l = (Long) obj2;
                 String str2 = LaunchActivity.C1;
                 if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    pl.e3(new lg2(launchActivity, l, this.b, (byte) 26));
+                    pl.e3(new kg2(launchActivity, l, this.b, (byte) 26));
                     return;
                 }
                 return;
             default:
-                ah7 ah7Var = (ah7) obj3;
+                kh7 kh7Var = (kh7) obj3;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (((TLRPC.Bool) obj) != null) {
-                    ah7Var.e3(0, j, true);
+                    kh7Var.e3(0, j, true);
                     return;
                 }
                 return;

@@ -1,42 +1,72 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class fl4 {
-    public final ae1 a;
+import android.hardware.fingerprint.FingerprintManager;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
+public final class fl4 extends FingerprintManager.AuthenticationCallback {
+    public final ghd a;
 
-    public fl4(ae1 ae1Var) {
-        this.a = ae1Var;
+    public fl4(ghd ghdVar) {
+        this.a = ghdVar;
     }
 
-    public final void a() {
-        ae1 ae1Var = this.a;
-        Boolean bool = Boolean.TRUE;
-        p83 p83Var = (p83) ae1Var.b;
-        synchronized (p83Var) {
-            p83Var.f = false;
-            p83Var.g = bool;
-            SharedPreferences.Editor edit = p83Var.a.edit();
-            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
-            edit.apply();
-            synchronized (p83Var.c) {
-                boolean a = p83Var.a();
-                boolean z = p83Var.e;
-                if (a) {
-                    if (!z) {
-                        p83Var.d.trySetResult(null);
-                        p83Var.e = true;
-                    }
-                } else if (z) {
-                    p83Var.d = new TaskCompletionSource();
-                    p83Var.e = false;
-                }
+    @Override
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        ((t50) this.a.a).c.a(i, charSequence);
+    }
+
+    @Override
+    public final void onAuthenticationFailed() {
+        WeakReference weakReference = ((t50) this.a.a).c.a;
+        if (weakReference.get() != null && ((lk0) weakReference.get()).l) {
+            lk0 lk0Var = (lk0) weakReference.get();
+            do7 do7Var = lk0Var.s;
+            if (do7Var == null) {
+                do7Var = new do7();
+                lk0Var.s = do7Var;
             }
+            lk0.f(do7Var, Boolean.TRUE);
         }
     }
 
-    public final void b(String str, String str2) {
-        ae1 ae1Var = this.a;
-        ((f23) ((p17) ae1Var.n).b).a(new ex2(ae1Var, str, str2, (byte) 1));
+    @Override
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        WeakReference weakReference = ((t50) this.a.a).c.a;
+        if (weakReference.get() != null) {
+            lk0 lk0Var = (lk0) weakReference.get();
+            do7 do7Var = lk0Var.r;
+            if (do7Var == null) {
+                do7Var = new do7();
+                lk0Var.r = do7Var;
+            }
+            lk0.f(do7Var, charSequence);
+        }
+    }
+
+    @Override
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        ghd ghdVar = this.a;
+        oo3 f = gl4.f(gl4.b(authenticationResult));
+        ghdVar.getClass();
+        gk0 gk0Var = null;
+        if (f != null) {
+            Cipher cipher = (Cipher) f.c;
+            if (cipher != null) {
+                gk0Var = new gk0(cipher);
+            } else {
+                Signature signature = (Signature) f.b;
+                if (signature != null) {
+                    gk0Var = new gk0(signature);
+                } else {
+                    Mac mac = (Mac) f.d;
+                    if (mac != null) {
+                        gk0Var = new gk0(mac);
+                    }
+                }
+            }
+        }
+        ((t50) ghdVar.a).c.b(new fk0(gk0Var, 2));
     }
 }

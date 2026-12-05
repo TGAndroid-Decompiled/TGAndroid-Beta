@@ -9,7 +9,7 @@ public final class pq0 {
     public boolean e;
     public Runnable f;
     public TLRPC.TL_textWithEntities g;
-    public u87 h;
+    public e97 h;
 
     public pq0(long j, int i) {
         this.a = j;

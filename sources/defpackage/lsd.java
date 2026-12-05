@@ -1,18 +1,17 @@
 package defpackage;
+public final class lsd implements gx7 {
+    public static final lsd a = new Object();
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
-public final class lsd extends ClassLoader {
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)));
+    }
+
     @Override
-    public final Class loadClass(String str, boolean z) {
-        if (Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            if (Log.isLoggable("CloudMessengerCompat", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("CloudMessengerCompat", 3))) {
-                Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-                return ryd.class;
-            }
-            return ryd.class;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return super.loadClass(str, z);
+        throw new ClassCastException();
     }
 }

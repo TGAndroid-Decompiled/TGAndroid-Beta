@@ -1,156 +1,87 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public abstract class v2e extends i2e implements List, RandomAccess {
-    public static final n2e b = new n2e(b3e.e, 0);
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+public final class v2e extends afe {
+    private static final v2e zzb;
+    private yfe zzd = lne.e;
 
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    static {
+        v2e v2eVar = new v2e();
+        zzb = v2eVar;
+        afe.k(v2e.class, v2eVar);
     }
 
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public static o2e n() {
+        return (o2e) zzb.f();
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
+    public static void o(v2e v2eVar, ArrayList arrayList) {
+        yfe yfeVar = v2eVar.zzd;
+        if (!((a5e) yfeVar).a) {
+            yfeVar = yfeVar.zzd(yfeVar.size() << 1);
+            v2eVar.zzd = yfeVar;
         }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            if (ucf.a(get(i), list.get(i))) {
-                            }
-                        }
-                        return true;
+        Charset charset = fge.a;
+        int size = arrayList.size();
+        if (yfeVar instanceof ArrayList) {
+            ((ArrayList) yfeVar).ensureCapacity(yfeVar.size() + size);
+        } else if (yfeVar instanceof lne) {
+            lne lneVar = (lne) yfeVar;
+            int i = lneVar.c + size;
+            int length = lneVar.b.length;
+            if (i > length) {
+                if (length != 0) {
+                    while (length < i) {
+                        length = Math.max(((length * 3) / 2) + 1, 10);
                     }
-                    n2e listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (it.hasNext()) {
-                                if (!ucf.a(listIterator.next(), it.next())) {
-                                    break;
-                                }
-                            } else {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+                    lneVar.b = Arrays.copyOf(lneVar.b, length);
+                } else {
+                    lneVar.b = new Object[Math.max(i, 10)];
                 }
             }
-            return false;
         }
-        return true;
-    }
-
-    @Override
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+        int size2 = yfeVar.size();
+        int size3 = arrayList.size();
+        for (int i2 = 0; i2 < size3; i2++) {
+            Object obj = arrayList.get(i2);
+            if (obj == null) {
+                String o = tg4.o(yfeVar.size() - size2, "Element at index ", " is null.");
+                int size4 = yfeVar.size();
+                while (true) {
+                    size4--;
+                    if (size4 >= size2) {
+                        yfeVar.remove(size4);
+                    } else {
+                        b8d.i(o);
+                        return;
+                    }
+                }
+            } else {
+                yfeVar.add(obj);
             }
         }
-        return -1;
     }
 
     @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new cde(zzb);
+                }
+                return new v2e();
             }
+            return new rne(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", h2e.class});
         }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public v2e subList(int i, int i2) {
-        vcf.b(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return b3e.e;
-        }
-        return new o2e(this, i, i3);
-    }
-
-    @Override
-    public final n2e listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            if (isEmpty()) {
-                return b;
-            }
-            return new n2e(this, i);
-        }
-        yt3.g(vcf.c(i, size, "index"));
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+        return (byte) 1;
     }
 }

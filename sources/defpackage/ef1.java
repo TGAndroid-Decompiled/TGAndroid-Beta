@@ -1,7 +1,7 @@
 package defpackage;
 
 import java.util.ArrayDeque;
-public abstract class ef1 implements fkb {
+public abstract class ef1 implements slb {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -12,7 +12,7 @@ public abstract class ef1 implements fkb {
 
     public ef1() {
         for (int i = 0; i < 10; i++) {
-            this.a.add(new kkb());
+            this.a.add(new xlb());
         }
         this.b = new ArrayDeque();
         for (int i2 = 0; i2 < 2; i2++) {
@@ -44,7 +44,7 @@ public abstract class ef1 implements fkb {
         } else {
             z = false;
         }
-        v2f.p(z);
+        q4f.p(z);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -57,14 +57,14 @@ public abstract class ef1 implements fkb {
     @Override
     public final void e(Object obj) {
         boolean z;
-        kkb kkbVar = (kkb) obj;
-        if (kkbVar == this.d) {
+        xlb xlbVar = (xlb) obj;
+        if (xlbVar == this.d) {
             z = true;
         } else {
             z = false;
         }
-        v2f.f(z);
-        cf1 cf1Var = (cf1) kkbVar;
+        q4f.f(z);
+        cf1 cf1Var = (cf1) xlbVar;
         if (!cf1Var.isEndOfStream()) {
             long j = cf1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -83,7 +83,7 @@ public abstract class ef1 implements fkb {
         this.d = null;
     }
 
-    public abstract ff1 f();
+    public abstract p35 f();
 
     @Override
     public void flush() {
@@ -98,7 +98,7 @@ public abstract class ef1 implements fkb {
                 break;
             }
             cf1 cf1Var = (cf1) arrayDeque2.poll();
-            String str = hic.a;
+            String str = wjc.a;
             cf1Var.clear();
             arrayDeque.add(cf1Var);
         }
@@ -113,7 +113,7 @@ public abstract class ef1 implements fkb {
     public abstract void g(cf1 cf1Var);
 
     @Override
-    public lkb c() {
+    public ylb c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -121,29 +121,29 @@ public abstract class ef1 implements fkb {
         while (true) {
             ArrayDeque arrayDeque2 = this.c;
             if (!arrayDeque2.isEmpty()) {
-                String str = hic.a;
+                String str = wjc.a;
                 if (((cf1) arrayDeque2.peek()).e <= this.e) {
                     cf1 cf1Var = (cf1) arrayDeque2.poll();
                     boolean isEndOfStream = cf1Var.isEndOfStream();
                     ArrayDeque arrayDeque3 = this.a;
                     if (isEndOfStream) {
-                        lkb lkbVar = (lkb) arrayDeque.pollFirst();
-                        lkbVar.addFlag(4);
+                        ylb ylbVar = (ylb) arrayDeque.pollFirst();
+                        ylbVar.addFlag(4);
                         cf1Var.clear();
                         arrayDeque3.add(cf1Var);
-                        return lkbVar;
+                        return ylbVar;
                     }
                     g(cf1Var);
                     if (i()) {
-                        ff1 f = f();
-                        lkb lkbVar2 = (lkb) arrayDeque.pollFirst();
+                        p35 f = f();
+                        ylb ylbVar2 = (ylb) arrayDeque.pollFirst();
                         long j = cf1Var.e;
-                        lkbVar2.timeUs = j;
-                        lkbVar2.a = f;
-                        lkbVar2.b = j;
+                        ylbVar2.timeUs = j;
+                        ylbVar2.a = f;
+                        ylbVar2.b = j;
                         cf1Var.clear();
                         arrayDeque3.add(cf1Var);
-                        return lkbVar2;
+                        return ylbVar2;
                     }
                     cf1Var.clear();
                     arrayDeque3.add(cf1Var);

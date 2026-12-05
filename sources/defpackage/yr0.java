@@ -4,21 +4,21 @@ import android.view.KeyEvent;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class yr0 extends n95 {
+public final class yr0 extends v95 {
     public final byte Q;
     public final KeyEvent.Callback R;
 
-    public yr0(nab nabVar) {
+    public yr0(zbb zbbVar) {
         super(5);
         this.Q = (byte) 4;
-        this.R = nabVar;
+        this.R = zbbVar;
     }
 
     @Override
     public final boolean X0() {
         switch (this.Q) {
             case 4:
-                if (((nab) this.R).M1 != null && qf6.a0) {
+                if (((zbb) this.R).M1 != null && ag6.a0) {
                     return true;
                 }
                 return false;
@@ -28,19 +28,19 @@ public final class yr0 extends n95 {
     }
 
     @Override
-    public final void a0(ej2 ej2Var, md9 md9Var) {
+    public final void a0(dj2 dj2Var, re9 re9Var) {
         switch (this.Q) {
             case 3:
-                super.a0(ej2Var, md9Var);
-                tw4 tw4Var = (tw4) this.R;
-                if (tw4Var.V) {
-                    tw4Var.V = false;
-                    tw4Var.a();
+                super.a0(dj2Var, re9Var);
+                cx4 cx4Var = (cx4) this.R;
+                if (cx4Var.V) {
+                    cx4Var.V = false;
+                    cx4Var.a();
                     return;
                 }
                 return;
             default:
-                super.a0(ej2Var, md9Var);
+                super.a0(dj2Var, re9Var);
                 return;
         }
     }
@@ -59,33 +59,33 @@ public final class yr0 extends n95 {
     }
 
     @Override
-    public final int n0(int i, ej2 ej2Var, md9 md9Var) {
+    public final int n0(int i, dj2 dj2Var, re9 re9Var) {
         switch (this.Q) {
             case 0:
                 if (((es0) this.R).b) {
                     i = 0;
                 }
-                return super.n0(i, ej2Var, md9Var);
+                return super.n0(i, dj2Var, re9Var);
             default:
-                return super.n0(i, ej2Var, md9Var);
+                return super.n0(i, dj2Var, re9Var);
         }
     }
 
     @Override
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+    public final void u0(RecyclerView recyclerView, re9 re9Var, int i) {
         switch (this.Q) {
             case 1:
-                t32 t32Var = new t32(this, recyclerView.getContext());
-                t32Var.a = i;
-                v0(t32Var);
+                s32 s32Var = new s32(this, recyclerView.getContext());
+                s32Var.a = i;
+                v0(s32Var);
                 return;
             case 2:
-                a72 a72Var = new a72(this, recyclerView.getContext());
-                a72Var.a = i;
-                v0(a72Var);
+                z62 z62Var = new z62(this, recyclerView.getContext());
+                z62Var.a = i;
+                v0(z62Var);
                 return;
             default:
-                super.u0(recyclerView, md9Var, i);
+                super.u0(recyclerView, re9Var, i);
                 return;
         }
     }
@@ -108,9 +108,9 @@ public final class yr0 extends n95 {
         this.R = frameLayout;
     }
 
-    public yr0(l22 l22Var, int i, byte b) {
+    public yr0(k22 k22Var, int i, byte b) {
         super(i);
         this.Q = b;
-        this.R = l22Var;
+        this.R = k22Var;
     }
 }

@@ -1,274 +1,185 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Shader;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import org.telegram.ui.ActionBar.e;
-public class pwb extends LinearLayout {
-    public final jcb E;
-    public Drawable F;
-    public boolean G;
-    public final um H;
-    public ve0 a;
-    public ve0 b;
-    public Drawable c;
-    public Drawable d;
-    public ColorDrawable e;
-    public boolean f;
-    public boolean h;
-    public final md2[] n;
-    public final Drawable r;
-    public final so5 s;
-    public final int w;
-    public e x;
-    public int y;
+import android.animation.ValueAnimator;
+import android.content.SharedPreferences;
+public final class pwb implements Runnable {
+    public final byte a;
+    public final cyb b;
 
-    public pwb(android.content.Context r25, defpackage.so5 r26, int r27, long r28, defpackage.stb r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pwb.<init>(android.content.Context, so5, int, long, stb):void");
-    }
-
-    private Drawable getCompactBackground() {
-        int w0 = wtb.w0(null, wtb.ua, false);
-        ColorDrawable colorDrawable = this.e;
-        if (colorDrawable == null || colorDrawable.getColor() != w0) {
-            this.e = new ColorDrawable(w0);
-        }
-        return this.e;
-    }
-
-    public final boolean a() {
-        int i = this.w;
-        if (i != 3 && i != 0) {
-            return false;
-        }
-        return true;
+    public pwb(cyb cybVar, byte b) {
+        this.a = b;
+        this.b = cybVar;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.w != 2 && !a()) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    public md2[] getCells() {
-        return this.n;
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        int i = 0;
-        while (true) {
-            md2[] md2VarArr = this.n;
-            if (i < md2VarArr.length) {
-                md2VarArr[i].invalidate();
-                i++;
-            } else {
-                return;
-            }
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        Drawable drawable = this.F;
-        if (drawable instanceof v92) {
-            ((v92) drawable).f(this);
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ve0 ve0Var = this.a;
-        if (ve0Var != null) {
-            ve0Var.dispose();
-            this.a = null;
-        }
-        ve0 ve0Var2 = this.b;
-        if (ve0Var2 != null) {
-            ve0Var2.dispose();
-            this.b = null;
-        }
-        Drawable drawable = this.F;
-        if (drawable instanceof v92) {
-            ((v92) drawable).g(this);
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        float e;
-        Drawable drawable;
+    public final void run() {
         int i;
-        boolean z2;
-        Drawable drawable2 = this.F;
-        if (drawable2 == null) {
-            drawable2 = wtb.s0();
-        }
-        if (wtb.d != null) {
-            invalidate();
-        }
-        if (this.F == null && mka.C0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if (z) {
-            drawable2 = getCompactBackground();
-        }
-        if (this.f != z) {
-            this.f = z;
-            if (this.c != null) {
-                z2 = true;
-            } else {
-                z2 = false;
-            }
-            this.h = z2;
-        }
-        Drawable drawable3 = this.c;
-        um umVar = this.H;
-        if (drawable2 != drawable3 && drawable2 != null) {
-            if (!wtb.f1() && !this.G && !this.h) {
-                ve0 ve0Var = this.a;
-                if (ve0Var != null) {
-                    ve0Var.dispose();
-                    this.a = null;
-                }
-            } else {
-                this.d = this.c;
-                this.b = this.a;
-            }
-            this.c = drawable2;
-            umVar.e(true, 0.0f);
-        }
-        boolean z3 = this.G;
-        so5 so5Var = this.s;
-        if (!z3 && !this.h) {
-            e = so5Var.getThemeAnimationValue();
-        } else {
-            e = umVar.e(false, 1.0f);
-        }
-        for (int i2 = 0; i2 < 2; i2++) {
-            if (i2 == 0) {
-                drawable = this.d;
-            } else {
-                drawable = this.c;
-            }
-            if (drawable != null) {
-                if (i2 == 1 && this.d != null && (so5Var != null || this.G)) {
-                    i = (int) (255.0f * e);
-                } else {
-                    i = 255;
-                }
-                if (i > 0) {
-                    drawable.setAlpha(i);
-                    if (!(drawable instanceof ColorDrawable) && !(drawable instanceof GradientDrawable) && !(drawable instanceof nl7)) {
-                        if (drawable instanceof BitmapDrawable) {
-                            BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
-                            bitmapDrawable.setFilterBitmap(true);
-                            if (bitmapDrawable.getTileModeX() == Shader.TileMode.REPEAT) {
-                                canvas.save();
-                                float f = 2.0f / pl.p;
-                                canvas.scale(f, f);
-                                drawable.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
-                            } else {
-                                int measuredHeight = getMeasuredHeight();
-                                float max = Math.max(getMeasuredWidth() / drawable.getIntrinsicWidth(), measuredHeight / drawable.getIntrinsicHeight());
-                                int ceil = (int) Math.ceil(drawable.getIntrinsicWidth() * max);
-                                int ceil2 = (int) Math.ceil(drawable.getIntrinsicHeight() * max);
-                                int measuredWidth = (getMeasuredWidth() - ceil) / 2;
-                                int i3 = (measuredHeight - ceil2) / 2;
-                                canvas.save();
-                                canvas.clipRect(0, 0, ceil, getMeasuredHeight());
-                                drawable.setBounds(measuredWidth, i3, ceil + measuredWidth, ceil2 + i3);
-                            }
-                            drawable.draw(canvas);
-                            canvas.restore();
+        byte b = this.a;
+        float f = 0.0f;
+        cyb cybVar = this.b;
+        switch (b) {
+            case 0:
+                cybVar.b0 = false;
+                int i2 = cybVar.Y;
+                int i3 = cybVar.Z;
+                jvb jvbVar = cybVar.w;
+                int i4 = cybVar.n;
+                if (i4 == 1) {
+                    if (i3 == 0) {
+                        jvbVar.c = i2;
+                        lvb.r1(false, false);
+                    } else if (i3 == 1) {
+                        jvbVar.d = i2;
+                        lvb.r1(true, true);
+                        cybVar.w0.l1();
+                        cybVar.X.setHasChanges(cybVar.V0(cybVar.n));
+                        cybVar.r1(true);
+                    }
+                } else if (i4 == 2) {
+                    if (i3 == 0) {
+                        jvbVar.j = i2;
+                    } else if (i3 == 1) {
+                        int C0 = lvb.C0(lvb.Fe);
+                        if (i2 == 0 && C0 != 0) {
+                            jvbVar.k = 4294967296L;
                         } else {
-                            wdb.j(canvas, drawable, getWidth(), getHeight());
+                            jvbVar.k = i2;
+                        }
+                    } else if (i3 == 2) {
+                        int C02 = lvb.C0(lvb.Ge);
+                        if (i2 == 0 && C02 != 0) {
+                            jvbVar.l = 4294967296L;
+                        } else {
+                            jvbVar.l = i2;
+                        }
+                    } else if (i3 == 3) {
+                        int C03 = lvb.C0(lvb.He);
+                        if (i2 == 0 && C03 != 0) {
+                            jvbVar.m = 4294967296L;
+                        } else {
+                            jvbVar.m = i2;
+                        }
+                    }
+                    lvb.r1(true, false);
+                    cybVar.X.setHasChanges(cybVar.V0(cybVar.n));
+                    cybVar.r1(true);
+                } else if (i4 == 3) {
+                    if (i3 == 0) {
+                        jvbVar.e = i2;
+                    } else if (i3 == 1) {
+                        jvbVar.f = i2;
+                    } else if (i3 == 2) {
+                        int i5 = jvbVar.g;
+                        jvbVar.g = i2;
+                        if (i5 != 0) {
+                            if (i2 == 0) {
+                                cybVar.x0.s(0);
+                            }
+                        } else if (i2 != 0) {
+                            cybVar.x0.i(0);
+                            cybVar.j1();
                         }
                     } else {
-                        drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-                        if (drawable instanceof we0) {
-                            this.a = ((we0) drawable).b(canvas, this);
-                        } else {
-                            drawable.draw(canvas);
-                        }
+                        jvbVar.h = i2;
                     }
-                    if (i2 == 0 && this.d != null && e >= 1.0f) {
-                        ve0 ve0Var2 = this.b;
-                        if (ve0Var2 != null) {
-                            ve0Var2.dispose();
-                            this.b = null;
-                        }
-                        this.d = null;
-                        this.h = false;
-                        invalidate();
+                    int i6 = cybVar.Z;
+                    if (i6 >= 0) {
+                        cybVar.M0[1].b(i6, i2);
+                    }
+                    lvb.r1(true, true);
+                    cybVar.w0.l1();
+                    cybVar.X.setHasChanges(cybVar.V0(cybVar.n));
+                    cybVar.r1(true);
+                }
+                int size = cybVar.k0.size();
+                for (int i7 = 0; i7 < size; i7++) {
+                    lwb lwbVar = (lwb) cybVar.k0.get(i7);
+                    lwbVar.e(cybVar.getThemedColor(lwbVar.e), false, false);
+                }
+                cybVar.p0.l1();
+                cybVar.w0.l1();
+                z81 z81Var = cybVar.c0;
+                if (z81Var != null) {
+                    z81Var.invalidate();
+                }
+                cybVar.Z = -1;
+                return;
+            case 1:
+                cybVar.presentFragment(c9b.e0(cybVar.getMessagesController().M0(Long.valueOf(-cybVar.L1)), true));
+                return;
+            case 2:
+                cybVar.r1.K(false);
+                boolean b2 = cybVar.a.b();
+                u89 u89Var = cybVar.P1;
+                if (b2) {
+                    i = u89Var.e[0];
+                } else {
+                    i = 0;
+                }
+                u89Var.L(i);
+                u89 u89Var2 = cybVar.P1;
+                if (u89Var2 != null) {
+                    u89Var2.start();
+                }
+                cybVar.g1(false);
+                cybVar.X0();
+                cybVar.n1();
+                if (cybVar.k0 != null) {
+                    for (int i8 = 0; i8 < cybVar.k0.size(); i8++) {
+                        ((lwb) cybVar.k0.get(i8)).e(cybVar.getThemedColor(((lwb) cybVar.k0.get(i8)).e), false, false);
                     }
                 }
-            }
+                if (cybVar.O1) {
+                    uxb uxbVar = cybVar.r1;
+                    if (uxbVar != null && uxbVar.b()) {
+                        cybVar.T1.setVisibility(0);
+                        cybVar.T1.a(cybVar.p1);
+                    } else {
+                        cybVar.T1.a(0.0f);
+                    }
+                    ValueAnimator valueAnimator = cybVar.R1;
+                    if (valueAnimator != null) {
+                        valueAnimator.removeAllListeners();
+                        cybVar.R1.cancel();
+                    }
+                    float f2 = cybVar.q1;
+                    if (cybVar.r1.b()) {
+                        f = 1.0f;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+                    cybVar.R1 = ofFloat;
+                    ofFloat.addUpdateListener(new wwb(cybVar, (byte) 0));
+                    cybVar.R1.addListener(new hxb(cybVar, (byte) 5));
+                    cybVar.R1.setDuration(250L);
+                    cybVar.R1.setInterpolator(j63.f);
+                    cybVar.R1.start();
+                    return;
+                }
+                return;
+            default:
+                if (cybVar.getParentActivity() != null && cybVar.getParentActivity() != null) {
+                    boolean z = tla.a;
+                    SharedPreferences.Editor edit = kh7.e1().edit();
+                    int i9 = tla.Q + 1;
+                    tla.Q = i9;
+                    edit.putInt("dayNightWallpaperSwitchHint", i9);
+                    edit.apply();
+                    pk5 pk5Var = new pk5(7, null, cybVar.getParentActivity(), true);
+                    pk5Var.setAlpha(0.0f);
+                    pk5Var.setVisibility(4);
+                    pk5Var.setShowingDuration(4000L);
+                    cybVar.m0.addView(pk5Var, j0f.d(-2, -2.0f, 51, 4.0f, 0.0f, 4.0f, 0.0f));
+                    if (cybVar.r1.b()) {
+                        pk5Var.setText(ag6.M0(2131746554, null));
+                    } else {
+                        pk5Var.setText(ag6.M0(2131746553, null));
+                    }
+                    pk5Var.b();
+                    pk5Var.c(cybVar.Q1);
+                    pk5Var.setExtraTranslationY(-pl.M(14.0f));
+                    return;
+                }
+                return;
         }
-        if ((getParent() instanceof mc9) && ((mc9) getParent()).g1()) {
-            return;
-        }
-        int measuredWidth2 = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        Drawable drawable4 = this.r;
-        drawable4.setBounds(0, 0, measuredWidth2, measuredHeight2);
-        drawable4.draw(canvas);
-    }
-
-    @Override
-    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.w != 2 && !a()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.w != 2 && !a()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setOverrideBackground(Drawable drawable) {
-        this.F = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-        }
-        if ((this.F instanceof v92) && isAttachedToWindow()) {
-            ((v92) this.F).f(this);
-        }
-        invalidate();
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        if (drawable != this.F && drawable != this.d && !super.verifyDrawable(drawable)) {
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final void dispatchSetPressed(boolean z) {
-    }
-
-    public pwb(Context context, so5 so5Var, int i) {
-        this(context, so5Var, i, 0L, null);
     }
 }

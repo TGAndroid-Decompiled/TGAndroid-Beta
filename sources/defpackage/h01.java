@@ -62,7 +62,7 @@ public final class h01 implements Runnable {
                                 if (b2 != 1) {
                                     if (b2 != 2) {
                                         if (b2 == 3) {
-                                            l01Var.c("rejoin needed at video " + j);
+                                            l01Var.a("rejoin needed at video " + j);
                                             w01Var.e(false);
                                             w01Var.c = (byte) 3;
                                             w01Var.o = h;
@@ -71,9 +71,9 @@ public final class h01 implements Runnable {
                                         }
                                         return;
                                     }
-                                    StringBuilder o = op8.o(j, "resync at video ", " ch ");
+                                    StringBuilder o = xq8.o(j, "resync at video ", " ch ");
                                     o.append(u01Var.b);
-                                    l01Var.c(o.toString());
+                                    l01Var.a(o.toString());
                                     w01Var.z(n01Var.d);
                                     return;
                                 }
@@ -96,17 +96,17 @@ public final class h01 implements Runnable {
                 }
                 return;
             case 1:
-                g42 g42Var = (g42) obj4;
+                f42 f42Var = (f42) obj4;
                 ArrayList arrayList = (ArrayList) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                g42Var.getClass();
+                f42Var.getClass();
                 String lowerCase = ((String) obj3).trim().toLowerCase();
                 if (lowerCase.length() == 0) {
-                    g42Var.h = -1;
-                    pl.e3(new ft6(g42Var, g42Var.h, new ArrayList(), new ArrayList(), (byte) 14));
+                    f42Var.h = -1;
+                    pl.e3(new pt6(f42Var, f42Var.h, new ArrayList(), new ArrayList(), (byte) 14));
                     return;
                 }
-                String S0 = qf6.D0().S0(lowerCase, true, false);
+                String S0 = ag6.D0().S0(lowerCase, true, false);
                 S0 = (lowerCase.equals(S0) || S0.length() == 0) ? null : null;
                 if (S0 != null) {
                     i = 1;
@@ -124,16 +124,16 @@ public final class h01 implements Runnable {
                 LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
                 int i8 = 0;
                 while (i8 < arrayList.size()) {
-                    gx2 gx2Var = (gx2) arrayList.get(i8);
-                    g42 g42Var2 = g42Var;
-                    String lowerCase2 = jx2.m(r7, gx2Var.i, gx2Var.j).toLowerCase();
+                    fx2 fx2Var = (fx2) arrayList.get(i8);
+                    f42 f42Var2 = f42Var;
+                    String lowerCase2 = ix2.m(r7, fx2Var.i, fx2Var.j).toLowerCase();
                     ArrayList arrayList5 = arrayList;
-                    String S02 = qf6.D0().S0(lowerCase2, true, r7);
-                    TLRPC.User user = gx2Var.m;
+                    String S02 = ag6.D0().S0(lowerCase2, true, r7);
+                    TLRPC.User user = fx2Var.m;
                     String[] strArr2 = strArr;
                     if (user != null) {
-                        String lowerCase3 = jx2.m(r7, user.first_name, user.last_name).toLowerCase();
-                        str2 = qf6.D0().S0(lowerCase2, true, r7);
+                        String lowerCase3 = ix2.m(r7, user.first_name, user.last_name).toLowerCase();
+                        str2 = ag6.D0().S0(lowerCase2, true, r7);
                         str = lowerCase3;
                     } else {
                         str = null;
@@ -147,39 +147,39 @@ public final class h01 implements Runnable {
                     while (i9 < i7) {
                         int i10 = i9;
                         String str5 = strArr2[i10];
-                        if ((str != null && (str.startsWith(str5) || ep9.s(" ", str5, str))) || (str2 != null && (str2.startsWith(str5) || ep9.s(" ", str5, str2)))) {
+                        if ((str != null && (str.startsWith(str5) || io9.s(" ", str5, str))) || (str2 != null && (str2.startsWith(str5) || io9.s(" ", str5, str2)))) {
                             str3 = str;
                             c = 1;
                         } else {
                             str3 = str;
-                            TLRPC.User user2 = gx2Var.m;
-                            if (user2 != null && (p = mhc.p(user2)) != null && p.startsWith(str5)) {
+                            TLRPC.User user2 = fx2Var.m;
+                            if (user2 != null && (p = bjc.p(user2)) != null && p.startsWith(str5)) {
                                 c = 2;
-                            } else if (!lowerCase2.startsWith(str5) && !ep9.s(" ", str5, lowerCase2) && (S02 == null || (!S02.startsWith(str5) && !ep9.s(" ", str5, S02)))) {
+                            } else if (!lowerCase2.startsWith(str5) && !io9.s(" ", str5, lowerCase2) && (S02 == null || (!S02.startsWith(str5) && !io9.s(" ", str5, S02)))) {
                                 c = c2;
                             } else {
                                 c = 3;
                             }
                         }
                         String str6 = lowerCase2;
-                        if (c != 0 && (!gx2Var.e.isEmpty() || !gx2Var.g.isEmpty())) {
+                        if (c != 0 && (!fx2Var.e.isEmpty() || !fx2Var.g.isEmpty())) {
                             if (c == 3) {
-                                arrayList4.add(pl.s0(gx2Var.i, gx2Var.j, str5));
+                                arrayList4.add(pl.s0(fx2Var.i, fx2Var.j, str5));
                             } else {
-                                TLRPC.User user3 = gx2Var.m;
+                                TLRPC.User user3 = fx2Var.m;
                                 if (c == 1) {
                                     arrayList4.add(pl.s0(user3.first_name, user3.last_name, str5));
                                 } else {
-                                    arrayList4.add(pl.s0("@" + mhc.p(user3), null, "@" + str5));
+                                    arrayList4.add(pl.s0("@" + bjc.p(user3), null, "@" + str5));
                                 }
                             }
-                            TLRPC.User user4 = gx2Var.m;
+                            TLRPC.User user4 = fx2Var.m;
                             if (user4 != null) {
                                 longSparseIntArray.put(user4.id, 1);
                             }
-                            arrayList3.add(gx2Var);
+                            arrayList3.add(fx2Var);
                             i8++;
-                            g42Var = g42Var2;
+                            f42Var = f42Var2;
                             arrayList = arrayList5;
                             strArr = strArr2;
                             r7 = 0;
@@ -191,20 +191,20 @@ public final class h01 implements Runnable {
                         }
                     }
                     i8++;
-                    g42Var = g42Var2;
+                    f42Var = f42Var2;
                     arrayList = arrayList5;
                     strArr = strArr2;
                     r7 = 0;
                 }
-                g42 g42Var3 = g42Var;
+                f42 f42Var3 = f42Var;
                 String[] strArr3 = strArr;
                 int i11 = 0;
                 while (i11 < arrayList2.size()) {
                     TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList2.get(i11);
                     if (longSparseIntArray.indexOfKey(tL_contact.user_id) < 0) {
-                        TLRPC.User X1 = ah7.s1(i4).X1(Long.valueOf(tL_contact.user_id));
-                        String lowerCase4 = jx2.m(0, X1.first_name, X1.last_name).toLowerCase();
-                        String S03 = qf6.D0().S0(lowerCase4, true, false);
+                        TLRPC.User X1 = kh7.s1(i4).X1(Long.valueOf(tL_contact.user_id));
+                        String lowerCase4 = ix2.m(0, X1.first_name, X1.last_name).toLowerCase();
+                        String S03 = ag6.D0().S0(lowerCase4, true, false);
                         if (lowerCase4.equals(S03)) {
                             S03 = null;
                         }
@@ -212,9 +212,9 @@ public final class h01 implements Runnable {
                         char c3 = 0;
                         while (i12 < i7) {
                             String str7 = strArr3[i12];
-                            if (!lowerCase4.startsWith(str7) && !ep9.s(" ", str7, lowerCase4) && (S03 == null || (!S03.startsWith(str7) && !ep9.s(" ", str7, S03)))) {
+                            if (!lowerCase4.startsWith(str7) && !io9.s(" ", str7, lowerCase4) && (S03 == null || (!S03.startsWith(str7) && !io9.s(" ", str7, S03)))) {
                                 i2 = i11;
-                                String p2 = mhc.p(X1);
+                                String p2 = bjc.p(X1);
                                 if (p2 != null && p2.startsWith(str7)) {
                                     c3 = 2;
                                 }
@@ -226,7 +226,7 @@ public final class h01 implements Runnable {
                                 if (c3 == 1) {
                                     arrayList4.add(pl.s0(X1.first_name, X1.last_name, str7));
                                 } else {
-                                    arrayList4.add(pl.s0("@" + mhc.p(X1), null, "@" + str7));
+                                    arrayList4.add(pl.s0("@" + bjc.p(X1), null, "@" + str7));
                                 }
                                 arrayList3.add(X1);
                                 i11 = i2 + 1;
@@ -239,29 +239,29 @@ public final class h01 implements Runnable {
                     i2 = i11;
                     i11 = i2 + 1;
                 }
-                pl.e3(new ft6(g42Var3, this.c, arrayList3, arrayList4, (byte) 14));
+                pl.e3(new pt6(f42Var3, this.c, arrayList3, arrayList4, (byte) 14));
                 return;
             case 2:
-                kx7 kx7Var = (kx7) obj;
-                tx7.e(this.b, this.c, kx7Var.j(), new gx7(kx7Var, (byte) 3), (stb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
+                ty7 ty7Var = (ty7) obj;
+                cz7.e(this.b, this.c, ty7Var.j(), new py7(ty7Var, (byte) 3), (hvb) obj2, (Context) obj4, (TLRPC.TL_messageActionStarGiftOnchainOffer) obj3);
                 return;
             default:
-                nl9 nl9Var = (nl9) obj3;
-                zrb zrbVar = (zrb) obj2;
-                sk9 sk9Var = (sk9) obj;
-                tk9 tk9Var = (tk9) ((up4) obj4).c;
-                if (nl9Var.length() >= i4 && nl9Var.getSelectionStart() != nl9Var.getSelectionEnd() && zrbVar.i0(sk9Var.S0(), 0, i3, i4)) {
-                    tk9Var.d = true;
-                    nl9Var.setSelection(i4);
-                    tk9Var.d = false;
+                tm9 tm9Var = (tm9) obj3;
+                mtb mtbVar = (mtb) obj2;
+                yl9 yl9Var = (yl9) obj;
+                zl9 zl9Var = (zl9) ((cq4) obj4).c;
+                if (tm9Var.length() >= i4 && tm9Var.getSelectionStart() != tm9Var.getSelectionEnd() && mtbVar.i0(yl9Var.V0(), 0, i3, i4)) {
+                    zl9Var.d = true;
+                    tm9Var.setSelection(i4);
+                    zl9Var.d = false;
                     return;
                 }
                 return;
         }
     }
 
-    public h01(g42 g42Var, String str, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
-        this.d = g42Var;
+    public h01(f42 f42Var, String str, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
+        this.d = f42Var;
         this.e = str;
         this.f = arrayList;
         this.h = arrayList2;
@@ -269,21 +269,21 @@ public final class h01 implements Runnable {
         this.c = i2;
     }
 
-    public h01(up4 up4Var, nl9 nl9Var, int i, zrb zrbVar, sk9 sk9Var, int i2) {
-        this.d = up4Var;
-        this.e = nl9Var;
+    public h01(cq4 cq4Var, tm9 tm9Var, int i, mtb mtbVar, yl9 yl9Var, int i2) {
+        this.d = cq4Var;
+        this.e = tm9Var;
         this.b = i;
-        this.f = zrbVar;
-        this.h = sk9Var;
+        this.f = mtbVar;
+        this.h = yl9Var;
         this.c = i2;
     }
 
-    public h01(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, stb stbVar, kx7 kx7Var) {
+    public h01(Context context, int i, int i2, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer, hvb hvbVar, ty7 ty7Var) {
         this.d = context;
         this.b = i;
         this.c = i2;
         this.e = tL_messageActionStarGiftOnchainOffer;
-        this.f = stbVar;
-        this.h = kx7Var;
+        this.f = hvbVar;
+        this.h = ty7Var;
     }
 }

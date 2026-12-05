@@ -1,45 +1,71 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.Button;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.LaunchActivity;
-public final class wa5 extends mc9 {
-    public final fd5 f3;
+public final class wa5 extends x89 {
+    public final nd5 r;
 
-    public wa5(fd5 fd5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.f3 = fd5Var;
+    public wa5(nd5 nd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.r = nd5Var;
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        kd5 kd5Var = (kd5) view;
-        fd5 fd5Var = this.f3;
-        nc5 nc5Var = fd5Var.F1;
-        ab5 ab5Var = fd5Var.P3;
-        if (ab5Var.r == null && !fd5Var.z4.k()) {
-            kd5Var.setAlpha(1.0f);
-            kd5Var.setTranslationX(0.0f);
-            kd5Var.setTranslationY(0.0f);
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName(Button.class.getName());
+        nd5 nd5Var = this.r;
+        byte b = nd5Var.v3;
+        if (b != 0 && b != 1) {
+            z = false;
+        } else {
+            z = true;
         }
-        wa5 wa5Var = fd5Var.a4;
-        kd5Var.getClass();
-        wa5Var.getClass();
-        if (RecyclerView.S(kd5Var) == -1 && kd5Var.getRenderer() != null) {
-            return true;
+        accessibilityNodeInfo.setEnabled(z);
+        if (nd5Var.v3 == 1) {
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ag6.M0(2131742886, null)));
         }
-        if (kd5Var.getTranslationY() != 0.0f && kd5Var.getRenderer() != null && kd5Var.getRenderer().c != null) {
-            float top = nc5Var.getTop() - getTop();
-            float measuredHeight = nc5Var.getMeasuredHeight() + top;
-            float f = ab5Var.c;
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
-            boolean drawChild = super.drawChild(canvas, view, j);
-            canvas.restore();
-            return drawChild;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        nd5 nd5Var = this.r;
+        aa5 aa5Var = nd5Var.m4;
+        ArrayList arrayList = nd5Var.O3;
+        if (motionEvent.getAction() == 0 && nd5Var.v3 == 0 && nd5Var.P2 != null) {
+            pl.f3(aa5Var, 300L);
+            nd5Var.G3 = true;
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (nd5Var.G3) {
+                pl.r(aa5Var);
+                nd5Var.G3 = false;
+            } else if (nd5Var.H3) {
+                pl.r(nd5Var.l4);
+                nd5Var.C1(0, true);
+                if (VoIPService.getSharedInstance() != null) {
+                    VoIPService.getSharedInstance().setMicMute(true, true, false);
+                    try {
+                        nd5Var.r1.performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                arrayList.clear();
+                arrayList.addAll(nd5Var.N3);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((ne5) arrayList.get(i)).j(true);
+                }
+                nd5Var.H3 = false;
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                super.onTouchEvent(obtain);
+                obtain.recycle();
+                return true;
+            }
         }
-        return super.drawChild(canvas, view, j);
+        return super.onTouchEvent(motionEvent);
     }
 }

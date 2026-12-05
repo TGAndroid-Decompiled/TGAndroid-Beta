@@ -1,28 +1,36 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Bundle;
+import java.util.ArrayList;
 public abstract class bcf {
-    public static boolean a(sga sgaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof xod) {
-            collection = ((xod) collection).zza();
+    public static ubf a;
+
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            wcd wcdVar = (wcd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", wcdVar.a);
+            bundle.putLong("event_timestamp", wcdVar.b);
+            arrayList2.add(bundle);
         }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > sgaVar.size()) {
-            Iterator<E> it = sgaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
+        return arrayList2;
+    }
+
+    public static synchronized qaf b(e9f e9fVar) {
+        qaf qafVar;
+        synchronized (bcf.class) {
+            ubf ubfVar = a;
+            if (ubfVar == null) {
+                ubfVar = new ubf((byte) 0);
+                a = ubfVar;
             }
-            return z;
+            qafVar = (qaf) ubfVar.c(e9fVar);
         }
-        for (Object obj : collection) {
-            z |= sgaVar.remove(obj);
-        }
-        return z;
+        return qafVar;
     }
 }

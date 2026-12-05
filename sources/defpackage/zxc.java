@@ -1,25 +1,12 @@
 package defpackage;
-public final class zxc implements tu3 {
-    public final byte a;
-    public final fyc b;
 
-    public zxc(fyc fycVar, byte b) {
-        this.a = b;
-        this.b = fycVar;
-    }
+import org.telegram.tgnet.tl.TL_wallet;
+public final class zxc {
+    public final TL_wallet.nftItem a;
+    public final pyc b;
 
-    @Override
-    public final void a(nva nvaVar, float f, float f2) {
-        byte b = this.a;
-        fyc fycVar = this.b;
-        switch (b) {
-            case 0:
-                fycVar.c.setScaleX(f);
-                fycVar.c.setScaleY(f);
-                return;
-            default:
-                fycVar.Q = f2;
-                return;
-        }
+    public zxc(pyc pycVar, TL_wallet.nftItem nftitem) {
+        this.b = pycVar;
+        this.a = nftitem;
     }
 }

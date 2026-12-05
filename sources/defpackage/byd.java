@@ -1,31 +1,51 @@
 package defpackage;
-public abstract class byd {
-    public static final int a(et etVar, Object obj, int i) {
-        int i2 = etVar.c;
-        if (i2 == 0) {
-            return -1;
+
+import java.io.Serializable;
+public final class byd extends jyd implements Serializable {
+    public static final byd b = new byd((byte) 0);
+    public static final byd c = new byd((byte) 1);
+    public final byte a;
+
+    public byd(byte b2) {
+        this.a = b2;
+    }
+
+    @Override
+    public final jyd a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
         }
-        try {
-            int a = rs3.a(i2, i, etVar.a);
-            if (a < 0 || qv5.a(obj, etVar.b[a])) {
-                return a;
-            }
-            int i3 = a + 1;
-            while (i3 < i2 && etVar.a[i3] == i) {
-                if (qv5.a(obj, etVar.b[i3])) {
-                    return i3;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
                 }
-                i3++;
-            }
-            for (int i4 = a - 1; i4 >= 0 && etVar.a[i4] == i; i4--) {
-                if (qv5.a(obj, etVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            jg.b();
-            return 0;
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
         }
     }
 }

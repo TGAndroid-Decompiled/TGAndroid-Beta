@@ -1,192 +1,54 @@
 package defpackage;
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
-public abstract class oqd extends xpd implements List, RandomAccess, j$.util.List {
-    public static final cqd b = new cqd(wsd.e, 0);
+public abstract class oqd extends BasePendingResult {
+    public hkd o;
+    public final boolean p;
+    public final kg9 q;
 
-    public static wsd o(int i, Object[] objArr) {
-        if (i == 0) {
-            return wsd.e;
+    public oqd(kg9 kg9Var, boolean z) {
+        super(null);
+        this.q = kg9Var;
+        this.p = z;
+    }
+
+    @Override
+    public final zk9 d(Status status) {
+        return new xpd(status, (byte) 1);
+    }
+
+    public abstract void n();
+
+    public final gmd o() {
+        hkd hkdVar = this.o;
+        if (hkdVar == null) {
+            hkd hkdVar2 = new hkd(this, (byte) 1);
+            this.o = hkdVar2;
+            return hkdVar2;
         }
-        return new wsd(i, objArr);
+        return hkdVar;
     }
 
-    public static oqd p(List list) {
-        if (list instanceof xpd) {
-            oqd k = ((xpd) list).k();
-            if (k.l()) {
-                Object[] array = k.toArray(xpd.a);
-                return o(array.length, array);
-            }
-            return k;
-        }
-        Object[] array2 = list.toArray();
-        int length = array2.length;
-        fcf.a(length, array2);
-        return o(length, array2);
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean contains(Object obj) {
-        if (indexOf(obj) >= 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        if (obj != this) {
-            if (obj instanceof List) {
-                List list = (List) obj;
-                int size = size();
-                if (size == list.size()) {
-                    if (list instanceof RandomAccess) {
-                        for (int i = 0; i < size; i++) {
-                            Object obj2 = get(i);
-                            Object obj3 = list.get(i);
-                            if (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) {
-                            }
-                        }
-                        return true;
-                    }
-                    cqd listIterator = listIterator(0);
-                    Iterator it = list.iterator();
-                    while (true) {
-                        if (listIterator.hasNext()) {
-                            if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                                break;
-                            }
-                        } else if (!it.hasNext()) {
-                            return true;
-                        }
-                    }
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (!it.hasNext()) {
+                Iterator it2 = this.q.i.iterator();
+                while (it2.hasNext()) {
+                    ((jg9) it2.next()).f();
                 }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+            } else {
+                throw wx6.l(it);
             }
         }
-        return -1;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
+        try {
+            synchronized (this.q.a) {
+                n();
             }
+        } catch (mld unused) {
+            a(new xpd(new Status(2100, null, null, null), (byte) 1));
         }
-        return -1;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public oqd subList(int i, int i2) {
-        qbf.c(i, i2, size());
-        int i3 = i2 - i;
-        if (i3 == size()) {
-            return this;
-        }
-        if (i3 == 0) {
-            return wsd.e;
-        }
-        return new jqd(this, i, i3);
-    }
-
-    @Override
-    public final cqd listIterator(int i) {
-        qbf.b(i, size());
-        if (isEmpty()) {
-            return b;
-        }
-        return new cqd(this, i);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void replaceAll(UnaryOperator unaryOperator) {
-        List.CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final void sort(Comparator comparator) {
-        List.CC.$default$sort(this, comparator);
-    }
-
-    @Override
-    public final oqd k() {
-        return this;
     }
 }

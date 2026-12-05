@@ -12,7 +12,7 @@ public final class c24 extends lp {
     public final int i(int i) {
         s44 s44Var = this.c;
         n44 n44Var = s44Var.A0;
-        sc9 adapter = s44Var.E0.getAdapter();
+        yd9 adapter = s44Var.E0.getAdapter();
         k44 k44Var = s44Var.z0;
         if (adapter == k44Var) {
             if (i == 0) {

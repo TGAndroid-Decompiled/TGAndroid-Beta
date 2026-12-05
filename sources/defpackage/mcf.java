@@ -1,13 +1,13 @@
 package defpackage;
-
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class mcf {
-    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, jvd jvdVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(jvdVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(jvdVar) != obj && atomicReferenceFieldUpdater.get(jvdVar) != obj) {
-                return false;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 9);
+                sb.append("at index ");
+                sb.append(i2);
+                throw new NullPointerException(sb.toString());
             }
         }
-        return true;
     }
 }

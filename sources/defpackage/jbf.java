@@ -1,14 +1,17 @@
 package defpackage;
+public final class jbf implements gx7 {
+    public static final jbf a = new Object();
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-public final class jbf implements ServiceConnection {
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
+    static {
+        wub.z(wub.q(fvd.class, new atd(1)));
     }
 
     @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

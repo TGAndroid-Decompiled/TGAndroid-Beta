@@ -47,19 +47,19 @@ public abstract class jp3 {
             }
             a(linkedHashMap, Locale.getDefault());
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ef4.g(e2, true);
         }
         try {
-            nf6 nf6Var = qf6.D0().B;
-            if (nf6Var != null && !TextUtils.isEmpty(nf6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(nf6Var.c.replace('_', '-')));
+            xf6 xf6Var = ag6.D0().B;
+            if (xf6Var != null && !TextUtils.isEmpty(xf6Var.c)) {
+                a(linkedHashMap, Locale.forLanguageTag(xf6Var.c.replace('_', '-')));
             }
-            a(linkedHashMap, qf6.D0().y);
+            a(linkedHashMap, ag6.D0().y);
         } catch (Exception e3) {
-            ve4.g(e3, true);
+            ef4.g(e3, true);
         }
         try {
-            if (ygc.q(i) && (f = ygc.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = fc8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
+            if (nic.q(i) && (f = nic.h(i).f()) != null && !TextUtils.isEmpty(f.phone) && (e = nd8.g().e(f.phone)) != null && (arrayList = e.a) != null) {
                 int size = arrayList.size();
                 int i3 = 0;
                 while (i3 < size) {
@@ -91,7 +91,7 @@ public abstract class jp3 {
                 }
             }
         } catch (Exception e4) {
-            ve4.g(e4, true);
+            ef4.g(e4, true);
         }
     }
 
@@ -110,7 +110,7 @@ public abstract class jp3 {
                 }
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
@@ -139,7 +139,7 @@ public abstract class jp3 {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         c(linkedHashMap, context);
         if (linkedHashMap.isEmpty()) {
-            b(linkedHashMap, ygc.t0);
+            b(linkedHashMap, nic.t0);
         }
         return new ArrayList(linkedHashMap.values());
     }

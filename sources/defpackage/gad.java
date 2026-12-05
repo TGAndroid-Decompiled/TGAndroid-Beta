@@ -1,73 +1,55 @@
 package defpackage;
 
-import java.util.Random;
-public final class gad extends Random {
-    public long a;
-    public long b;
+import android.view.WindowInsets;
+public class gad extends jad {
+    public final WindowInsets.Builder c;
 
-    @Override
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
-    }
-
-    @Override
-    public final boolean nextBoolean() {
-        if (nextLong() >= 0) {
-            return true;
+    public gad(tad tadVar) {
+        super(tadVar);
+        WindowInsets.Builder h;
+        WindowInsets g = tadVar.g();
+        if (g != null) {
+            h = wl1.i(g);
+        } else {
+            h = wl1.h();
         }
-        return false;
+        this.c = h;
     }
 
     @Override
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
-                }
-            }
-        }
+    public tad b() {
+        a();
+        tad h = tad.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
     }
 
     @Override
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    public void d(nu5 nu5Var) {
+        this.c.setMandatorySystemGestureInsets(nu5Var.d());
     }
 
     @Override
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    public void e(nu5 nu5Var) {
+        this.c.setStableInsets(nu5Var.d());
     }
 
     @Override
-    public final int nextInt() {
-        return (int) nextLong();
+    public void f(nu5 nu5Var) {
+        this.c.setSystemGestureInsets(nu5Var.d());
     }
 
     @Override
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
+    public void g(nu5 nu5Var) {
+        this.c.setSystemWindowInsets(nu5Var.d());
     }
 
     @Override
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
-        }
-        el4.i("No seed set");
+    public void h(nu5 nu5Var) {
+        this.c.setTappableElementInsets(nu5Var.d());
+    }
+
+    public gad() {
+        this.c = wl1.h();
     }
 }

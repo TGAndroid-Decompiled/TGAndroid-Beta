@@ -8,8 +8,8 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 public class hd0 extends View {
     public final gd0 a;
-    public gq8 b;
-    public nqb c;
+    public pr8 b;
+    public asb c;
     public Paint d;
 
     public hd0(Context context, boolean z) {

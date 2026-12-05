@@ -1,16 +1,10 @@
 package defpackage;
-public final class yq4 implements vq4 {
-    public final oq4 a;
-    public final oq4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+public final class yq4 {
+    public final kz3 a;
+    public boolean b = false;
+    public final dd3 c = new dd3();
 
-    public yq4(oq4 oq4Var, oq4 oq4Var2, int i, int i2, String str) {
-        this.a = oq4Var;
-        this.b = oq4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
+    public yq4(kz3 kz3Var) {
+        this.a = kz3Var;
     }
 }

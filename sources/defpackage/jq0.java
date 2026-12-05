@@ -25,19 +25,19 @@ public final class jq0 {
     public final kq0 n;
 
     public jq0(kq0 kq0Var, String str, String str2) {
-        String x;
+        String o;
         this.n = kq0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = ah7.s1(kq0Var.b).X1(Long.valueOf(kq0Var.c));
+        TLRPC.User X1 = kh7.s1(kq0Var.b).X1(Long.valueOf(kq0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(mhc.r(X1));
+        request.setTitle(bjc.r(X1));
         if (TextUtils.isEmpty(str2)) {
-            x = "Downloading file...";
+            o = "Downloading file...";
         } else {
-            x = en4.x("Downloading ", str2, "...");
+            o = wx6.o("Downloading ", str2, "...");
         }
-        request.setDescription(x);
+        request.setDescription(o);
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(kq0Var.d.enqueue(request));

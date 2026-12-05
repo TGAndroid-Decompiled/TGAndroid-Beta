@@ -1,45 +1,32 @@
 package defpackage;
+public final class xl7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public boolean f;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class xl7 extends gy5 {
-    public final long e;
-    public final ArrayList f;
-    public final ArrayList g;
-
-    public xl7(int i, long j) {
-        super(i, (byte) 1);
-        this.e = j;
-        this.f = new ArrayList();
-        this.g = new ArrayList();
-    }
-
-    @Override
-    public final String toString() {
-        return gy5.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
-    }
-
-    public final xl7 u(int i) {
-        ArrayList arrayList = this.g;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            xl7 xl7Var = (xl7) arrayList.get(i2);
-            if (xl7Var.b == i) {
-                return xl7Var;
-            }
+    public final void a(float f, float f2, float f3, float f4) {
+        boolean z;
+        this.a = f;
+        this.d = f3;
+        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
+        this.c = Math.max(f, f3);
+        if (this.b <= f4 + 0.5f) {
+            z = true;
+        } else {
+            z = false;
         }
-        return null;
+        this.f = z;
+        this.e = 0.0f;
     }
 
-    public final yl7 v(int i) {
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            yl7 yl7Var = (yl7) arrayList.get(i2);
-            if (yl7Var.b == i) {
-                return yl7Var;
-            }
+    public final float b() {
+        if (this.f) {
+            return this.c;
         }
-        return null;
+        float f = this.b;
+        return ((this.c - f) * this.e) + f;
     }
 }

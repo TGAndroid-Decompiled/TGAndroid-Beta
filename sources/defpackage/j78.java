@@ -1,32 +1,68 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
-public final class j78 implements z78 {
-    public final p a;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class j78 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
+    public boolean d;
 
-    public j78(p pVar) {
-        this.a = pVar;
+    public final void a(String str, boolean z) {
+        this.a.setText(str);
+        this.b.setText("");
+        this.d = z;
+        setWillNotDraw(!z);
     }
 
     @Override
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
+    public final void onDraw(Canvas canvas) {
+        float M;
+        int i;
+        if (this.d) {
+            if (ag6.a0) {
+                M = 0.0f;
+            } else {
+                M = pl.M(20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ag6.a0) {
+                i = pl.M(20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, lvb.j0);
+        }
     }
 
     @Override
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.H0(tL_payments_validateRequestedInfo.info);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(64.0f) + (this.d ? 1 : 0), 1073741824));
     }
 
-    @Override
-    public final void a(TL_account.Password password) {
+    public void setChecked(boolean z) {
+        int i;
+        ImageView imageView = this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 4;
+        }
+        imageView.setVisibility(i);
     }
 
-    @Override
-    public final void b() {
+    public void setNeedDivider(boolean z) {
+        this.d = z;
+        setWillNotDraw(!z);
+        invalidate();
+    }
+
+    public void setValue(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

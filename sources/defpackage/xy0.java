@@ -53,19 +53,19 @@ public final class xy0 extends FrameLayout {
         this.a = new Paint(1);
         this.b = true;
         this.c = false;
-        k63 k63Var = k63.h;
-        this.h = new tl(this, 200L, k63Var, 0);
-        this.r = new tl(this, 200L, k63Var, 0);
-        this.w = new um(this, 0L, 200L, k63Var);
-        this.x = ygc.t0;
+        j63 j63Var = j63.h;
+        this.h = new tl(this, 200L, j63Var, 0);
+        this.r = new tl(this, 200L, j63Var, 0);
+        this.w = new um(this, 0L, 200L, j63Var);
+        this.x = nic.t0;
         this.F = new RectF();
         this.J = new HashSet();
         this.K = new HashSet();
         this.d = actionBarLayout;
-        setNavigationBarColor(wtb.w0(null, wtb.a7, false));
+        setNavigationBarColor(lvb.w0(null, lvb.a7, false));
         vy0 vy0Var = new vy0(this, this);
         this.e = vy0Var;
-        knc.l(this, vy0Var);
+        zoc.l(this, vy0Var);
         n();
         o(false);
     }
@@ -193,14 +193,14 @@ public final class xy0 extends FrameLayout {
     }
 
     public final void e(wy0 wy0Var) {
-        cw1 cw1Var;
-        os1 os1Var;
+        bw1 bw1Var;
+        ns1 ns1Var;
         e Q = LaunchActivity.Q();
         if (Q != null && Q.getParentActivity() != null) {
-            boolean z = Q instanceof cw1;
-            if (z && (os1Var = (cw1Var = (cw1) Q).a0) != null) {
-                os1Var.V();
-                cw1Var.a0.N0(true, false, true);
+            boolean z = Q instanceof bw1;
+            if (z && (ns1Var = (bw1Var = (bw1) Q).a0) != null) {
+                ns1Var.V();
+                bw1Var.a0.N0(true, false, true);
             }
             if (wy0Var.J != null) {
                 w44 sheetFragment = this.d.getSheetFragment();
@@ -233,9 +233,9 @@ public final class xy0 extends FrameLayout {
             }
             new y0(this, wy0Var, (byte) 8).a(Q);
             if (wy0Var.C) {
-                if (!z || ((cw1) Q).a() != wy0Var.a.c) {
+                if (!z || ((bw1) Q).a() != wy0Var.a.c) {
                     this.c = true;
-                    pl.f3(new sv0(this, Q, cw1.ga(wy0Var.a.c), (byte) 3), 220L);
+                    pl.f3(new sv0(this, Q, bw1.ga(wy0Var.a.c), (byte) 3), 220L);
                 }
             }
         }
@@ -257,21 +257,21 @@ public final class xy0 extends FrameLayout {
         tabs.isEmpty();
     }
 
-    public final void g(wy0 wy0Var, qic qicVar) {
+    public final void g(wy0 wy0Var, fkc fkcVar) {
         String str;
         if (wy0Var == null) {
-            qicVar.a(Boolean.TRUE);
+            fkcVar.a(Boolean.TRUE);
         } else if (!wy0Var.y) {
             h(this.x, wy0Var, true);
-            qicVar.a(Boolean.TRUE);
+            fkcVar.a(Boolean.TRUE);
         } else {
-            TLRPC.User X1 = ah7.s1(wy0Var.a.a).X1(Long.valueOf(wy0Var.a.c));
+            TLRPC.User X1 = kh7.s1(wy0Var.a.a).X1(Long.valueOf(wy0Var.a.c));
             if (X1 != null) {
-                str = jx2.m(0, X1.first_name, X1.last_name);
+                str = ix2.m(0, X1.first_name, X1.last_name);
             } else {
-                x5d x5dVar = wy0Var.a;
-                if (x5dVar.g == 6) {
-                    str = x5dVar.e;
+                m7d m7dVar = wy0Var.a;
+                if (m7dVar.g == 6) {
+                    str = m7dVar.e;
                 } else {
                     str = null;
                 }
@@ -280,13 +280,13 @@ public final class xy0 extends FrameLayout {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
             qd qdVar = alertDialog$Builder.a;
             qdVar.S = str;
-            qdVar.U = qf6.M0(2131752890, null);
-            alertDialog$Builder.j(qf6.M0(2131752889, null), new fh(this, zArr, wy0Var, qicVar, r9));
-            alertDialog$Builder.g(qf6.M0(2131752562, null), new qe(zArr, (Object) qicVar, (Object) r9, (byte) 8));
+            qdVar.U = ag6.M0(2131752890, null);
+            alertDialog$Builder.j(ag6.M0(2131752889, null), new fh(this, zArr, wy0Var, fkcVar, r9));
+            alertDialog$Builder.g(ag6.M0(2131752562, null), new qe(zArr, (Object) fkcVar, (Object) r9, (byte) 8));
             qd[] qdVarArr = {qdVar};
-            qdVar.setOnDismissListener(new sy0(zArr, qicVar));
+            qdVar.setOnDismissListener(new sy0(zArr, fkcVar));
             qdVarArr[0].show();
-            uub.X((TextView) qdVarArr[0].c(-1), wtb.q7, null);
+            jwb.X((TextView) qdVarArr[0].c(-1), lvb.q7, null);
         }
     }
 
@@ -394,7 +394,7 @@ public final class xy0 extends FrameLayout {
             } else {
                 f = 0.75f;
             }
-            int v = wtb.v(i, wtb.p1(f, -1));
+            int v = lvb.v(i, lvb.p1(f, -1));
             this.n = v;
             if (pl.B(v) < 0.721f) {
                 z3 = true;
@@ -467,17 +467,17 @@ public final class xy0 extends FrameLayout {
         return false;
     }
 
-    public final wy0 k(u87 u87Var) {
+    public final wy0 k(e97 e97Var) {
         TLRPC.Message message;
         TLRPC.MessageMedia messageMedia;
         TLRPC.WebPage webPage;
-        if (u87Var == null || (message = u87Var.k) == null || (messageMedia = message.media) == null || (webPage = messageMedia.webpage) == null) {
+        if (e97Var == null || (message = e97Var.k) == null || (messageMedia = message.media) == null || (webPage = messageMedia.webpage) == null) {
             return null;
         }
         return m(webPage);
     }
 
-    public final wy0 l(x5d x5dVar) {
+    public final wy0 l(m7d m7dVar) {
         Integer valueOf = Integer.valueOf(this.x);
         HashMap hashMap = L;
         ArrayList arrayList = (ArrayList) hashMap.get(valueOf);
@@ -489,7 +489,7 @@ public final class xy0 extends FrameLayout {
         }
         for (int i = 0; i < arrayList.size(); i++) {
             wy0 wy0Var = (wy0) arrayList.get(i);
-            if (x5dVar.equals(wy0Var.a)) {
+            if (m7dVar.equals(wy0Var.a)) {
                 e(wy0Var);
                 return wy0Var;
             }
@@ -524,28 +524,28 @@ public final class xy0 extends FrameLayout {
         for (int i = 0; i < tabDrawables.size(); i++) {
             uy0 uy0Var = tabDrawables.get(i);
             if (tabs.size() > 1 && uy0Var.c == 0) {
-                m = tx3.m(qf6.G(tabs.size() - 1, "BotMoreTabs", uy0Var.a.b()), getTextPaint().getFontMetricsInt(), false, null, 0);
+                m = ux3.m(ag6.G(tabs.size() - 1, "BotMoreTabs", uy0Var.a.b()), getTextPaint().getFontMetricsInt(), false, null, 0);
                 if (m == null) {
                     uy0Var.v = null;
                 } else {
-                    uy0Var.v = new nqb(m, 17.0f, pl.o());
+                    uy0Var.v = new asb(m, 17.0f, pl.o());
                 }
             } else {
-                m = tx3.m(uy0Var.a.b(), getTextPaint().getFontMetricsInt(), false, null, 0);
+                m = ux3.m(uy0Var.a.b(), getTextPaint().getFontMetricsInt(), false, null, 0);
                 uy0Var.v = null;
             }
             charSequence = m;
         }
         if (tabs.isEmpty()) {
             setImportantForAccessibility(2);
-            setContentDescription(qf6.a0(null, null, 2131754744, ""));
+            setContentDescription(ag6.a0(null, null, 2131754744, ""));
             return;
         }
         setImportantForAccessibility(1);
         if (charSequence == null) {
             charSequence = "";
         }
-        setContentDescription(qf6.a0(null, null, 2131754744, charSequence));
+        setContentDescription(ag6.a0(null, null, 2131754744, charSequence));
     }
 
     public final void o(boolean z) {
@@ -574,8 +574,8 @@ public final class xy0 extends FrameLayout {
             }
             ViewParent parent = getParent();
             if (parent instanceof View) {
-                WeakHashMap weakHashMap = knc.a;
-                anc.c((View) parent);
+                WeakHashMap weakHashMap = zoc.a;
+                poc.c((View) parent);
             }
         }
     }

@@ -35,7 +35,7 @@ public final class es2 implements ViewTreeObserver.OnDrawListener, Runnable, Exe
                 return;
             }
         }
-        decorView.postOnAnimation(new ce2(this, (byte) 12));
+        decorView.postOnAnimation(new be2(this, (byte) 12));
     }
 
     @Override

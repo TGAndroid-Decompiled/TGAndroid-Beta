@@ -1,10 +1,18 @@
 package defpackage;
-
-import java.util.ArrayList;
 public final class w7d {
-    public float c;
-    public float a = Float.MAX_VALUE;
-    public float b = -3.4028235E38f;
-    public final StringBuilder d = new StringBuilder();
-    public final ArrayList e = new ArrayList();
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = Integer.MIN_VALUE;
+    public float j = 1.0f;
+    public int k = Integer.MIN_VALUE;
+
+    public final defpackage.k63 a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w7d.a():k63");
+    }
 }

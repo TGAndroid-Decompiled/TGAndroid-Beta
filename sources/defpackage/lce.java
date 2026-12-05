@@ -1,18 +1,17 @@
 package defpackage;
-public enum lce implements ize {
-    REASON_UNKNOWN(0),
-    REASON_MISSING(1),
-    REASON_UPGRADE(2),
-    REASON_INVALID(3);
-    
-    public final byte a;
+public final class lce implements gx7 {
+    public static final lce a = new Object();
 
-    lce(int i) {
-        this.a = i;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)));
     }
 
     @Override
-    public final String toString() {
-        return "<" + lce.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,17 +1,17 @@
 package defpackage;
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-public abstract class ks7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigPicture(icon);
+import android.app.Activity;
+public final class ks7 extends ibc {
+    public final ls7 x;
+
+    public ks7(ls7 ls7Var, Activity activity, hvb hvbVar) {
+        super(activity, hvbVar);
+        this.x = ls7Var;
     }
 
-    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
-        bigPictureStyle.setContentDescription(charSequence);
-    }
-
-    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
-        bigPictureStyle.showBigPictureWhenCollapsed(z);
+    @Override
+    public final void updateColors() {
+        super.updateColors();
+        this.c.setTextColor(lvb.v0(lvb.L6, this.x.getResourceProvider()));
     }
 }

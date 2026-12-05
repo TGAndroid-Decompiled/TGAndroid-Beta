@@ -1,20 +1,10 @@
 package defpackage;
 
-import android.media.MediaRouter;
-public final class nk8 extends xz6 {
-    public final MediaRouter.RouteInfo a;
+import android.view.TextureView;
+public interface nk8 {
+    void J(e97 e97Var);
 
-    public nk8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
-    }
+    void q(e97 e97Var);
 
-    @Override
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
-    }
-
-    @Override
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
-    }
+    TextureView w();
 }

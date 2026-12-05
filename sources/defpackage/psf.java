@@ -1,94 +1,44 @@
 package defpackage;
-public abstract class psf {
-    public static final wmd a;
 
-    static {
-        if (nsf.e && nsf.d) {
-            int i = uof.a;
-        }
-        a = new wmd((byte) 4);
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class psf extends c4 {
+    public static final Parcelable.Creator<psf> CREATOR = new zcf((byte) 29);
+    public final ArrayList a;
+    public final float[] b;
+    public final Bitmap c;
+    public final ArrayList d;
+
+    public psf(ArrayList arrayList, float[] fArr, Bitmap bitmap, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = fArr;
+        this.c = bitmap;
+        this.d = arrayList2;
     }
 
-    public static int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 != 0) {
-            if (i4 != 1) {
-                if (i4 == 2) {
-                    int i6 = bArr[i];
-                    int i7 = bArr[i + 1];
-                    if (i5 <= -12 && i6 <= -65 && i7 <= -65) {
-                        i3 = i7 << 16;
-                        i5 ^= i6 << 8;
-                    } else {
-                        return -1;
-                    }
-                } else {
-                    w95.h();
-                    return 0;
-                }
-            } else {
-                int i8 = bArr[i];
-                if (i5 <= -12 && i8 <= -65) {
-                    i3 = i8 << 8;
-                } else {
-                    return -1;
-                }
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.p(parcel, 1, this.a);
+        float[] fArr = this.b;
+        if (fArr != null) {
+            int r2 = q6f.r(parcel, 2);
+            parcel.writeFloatArray(fArr);
+            q6f.s(parcel, r2);
+        }
+        q6f.k(parcel, 3, this.c, i);
+        ArrayList arrayList = this.d;
+        if (arrayList != null) {
+            int r3 = q6f.r(parcel, 4);
+            int size = arrayList.size();
+            parcel.writeInt(size);
+            for (int i2 = 0; i2 < size; i2++) {
+                parcel.writeFloat(((Float) arrayList.get(i2)).floatValue());
             }
-            return i5 ^ i3;
-        } else if (i5 <= -12) {
-            return i5;
-        } else {
-            return -1;
+            q6f.s(parcel, r3);
         }
-    }
-
-    public static int b(java.lang.String r9, byte[] r10, int r11, int r12) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.psf.b(java.lang.String, byte[], int, int):int");
-    }
-
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) >= 65536) {
-                                i++;
-                            } else {
-                                throw new osf(i, length2);
-                            }
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
-        }
-        if (i2 >= length) {
-            return i2;
-        }
-        h7d.i(i2 + 4294967296L);
-        return 0;
+        q6f.s(parcel, r);
     }
 }

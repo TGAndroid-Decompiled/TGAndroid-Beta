@@ -1,27 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
-public final class r7d implements cr4 {
-    public final Context a;
+import java.util.Set;
+public final class r7d {
+    public String a;
+    public String b;
+    public Set c;
+    public String d;
+    public String e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public float o;
+    public int p;
+    public boolean q;
 
-    public r7d(Context context) {
-        this.a = context;
-    }
-
-    @Override
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
+    public static int a(int i, int i2, String str, String str2) {
+        if (!str.isEmpty() && i != -1) {
+            if (!str.equals(str2)) {
+                return -1;
+            }
+            return i + i2;
         }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
-    }
-
-    @Override
-    public final void b() {
-        Utilities.e.b(new zg1(this.a, (byte) 29));
+        return i;
     }
 }

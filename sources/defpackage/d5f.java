@@ -1,34 +1,32 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.StateListAnimator;
-import android.util.Property;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
-public abstract class d5f {
-    public static void a(View view) {
-        b(view, 0.1f, 1.5f);
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class d5f extends c4 {
+    public static final Parcelable.Creator<d5f> CREATOR = new oue((byte) 26);
+    public final String a;
+    public final npf b;
+    public final int c;
+    public final byte[] d;
+
+    static {
+        ArrayList arrayList = new ArrayList();
+        tcf[] tcfVarArr = (tcf[]) arrayList.toArray(new tcf[arrayList.size()]);
     }
 
-    public static void b(View view, float f, float f2) {
-        if (view == null) {
-            return;
-        }
-        AnimatorSet animatorSet = new AnimatorSet();
-        Property property = View.SCALE_X;
-        float f3 = 1.0f - f;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, property, f3);
-        Property property2 = View.SCALE_Y;
-        animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(view, property2, f3));
-        animatorSet.setDuration(80L);
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, property, 1.0f), ObjectAnimator.ofFloat(view, property2, 1.0f));
-        animatorSet2.setInterpolator(new OvershootInterpolator(f2));
-        animatorSet2.setDuration(350L);
-        StateListAnimator stateListAnimator = new StateListAnimator();
-        stateListAnimator.addState(new int[]{16842919}, animatorSet);
-        stateListAnimator.addState(new int[0], animatorSet2);
-        view.setStateListAnimator(stateListAnimator);
+    public d5f(java.lang.String r8, defpackage.npf r9, int r10, byte[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d5f.<init>(java.lang.String, npf, int, byte[]):void");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 1, this.a);
+        q6f.k(parcel, 3, this.b, i);
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        q6f.c(parcel, 5, this.d);
+        q6f.s(parcel, r);
     }
 }

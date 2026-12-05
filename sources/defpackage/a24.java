@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.MotionEvent;
 import j$.util.Objects;
-public final class a24 extends pc9 {
+public final class a24 extends vd9 {
     public boolean g3;
     public final s44 h3;
 
@@ -49,7 +49,7 @@ public final class a24 extends pc9 {
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         s44 s44Var = this.h3;
         if (!s44Var.f) {
-            py2 e = py2.e();
+            oy2 e = oy2.e();
             a24 a24Var = s44Var.E0;
             s44Var.getMeasuredHeight();
             boolean h = e.h(motionEvent, a24Var, s44Var.h2, this.o2);

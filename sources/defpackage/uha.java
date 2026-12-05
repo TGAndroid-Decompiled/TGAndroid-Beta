@@ -1,30 +1,18 @@
 package defpackage;
+public final class uha extends xy2 {
+    public Object a;
+    public final vha b;
+    public int c;
 
-import org.telegram.tgnet.TLRPC;
-public final class uha implements qic {
-    public final byte a;
-    public final xu0 b;
-    public final TLRPC.Document c;
-
-    public uha(xu0 xu0Var, TLRPC.Document document, byte b) {
-        this.a = b;
-        this.b = xu0Var;
-        this.c = document;
+    public uha(vha vhaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.b = vhaVar;
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.Document document = this.c;
-        xu0 xu0Var = this.b;
-        String str = (String) obj;
-        switch (b) {
-            case 0:
-                xu0Var.a(str, document);
-                return;
-            default:
-                xu0Var.a(str, document);
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= Integer.MIN_VALUE;
+        return this.b.b(this);
     }
 }

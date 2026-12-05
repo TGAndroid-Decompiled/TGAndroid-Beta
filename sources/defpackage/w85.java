@@ -1,48 +1,19 @@
 package defpackage;
 
-import android.view.View;
-public final class w85 implements View.OnClickListener {
-    public final byte a;
-    public final g95 b;
+import org.telegram.tgnet.tl.TL_wallet;
+public final class w85 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public TL_wallet.tonConnectSession e;
+    public boolean f;
 
-    public w85(g95 g95Var, byte b) {
-        this.a = b;
-        this.b = g95Var;
-    }
-
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        g95 g95Var = this.b;
-        switch (b) {
-            case 0:
-                if (!g95Var.a() && !g95Var.d) {
-                    g95Var.d = false;
-                    if (!g95Var.f) {
-                        g95Var.f = true;
-                        g95Var.b.c();
-                    }
-                    if (!g95Var.e) {
-                        g95Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (!g95Var.a() && !g95Var.d) {
-                    g95Var.d = false;
-                    if (!g95Var.f) {
-                        g95Var.f = true;
-                        g95Var.b.c();
-                    }
-                    if (!g95Var.e) {
-                        g95Var.a.dismiss();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public w85(TL_wallet.tonConnectSession tonconnectsession, String str, String str2, String str3, String str4) {
+        this.e = tonconnectsession;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
     }
 }

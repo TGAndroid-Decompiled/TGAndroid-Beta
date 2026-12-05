@@ -1,16 +1,15 @@
 package defpackage;
-public abstract class wp7 {
-    public static final vp7 a;
-    public static final vp7 b;
 
-    static {
-        y19 y19Var = y19.c;
-        vp7 vp7Var = null;
-        try {
-            vp7Var = (vp7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = vp7Var;
-        b = new Object();
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+public final class wp7 {
+    public final WeakReference a;
+    public final Executor b;
+    public final vx2 c;
+
+    public wp7(vx2 vx2Var, jc3 jc3Var, Executor executor) {
+        this.c = vx2Var;
+        this.a = new WeakReference(jc3Var);
+        this.b = executor;
     }
 }

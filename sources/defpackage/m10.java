@@ -24,9 +24,9 @@ public final class m10 {
             }
             this.d = false;
             this.a = textureView;
-            xl3 xl3Var = (xl3) this.b;
-            if (xl3Var != null) {
-                xl3Var.a(textureView);
+            wl3 wl3Var = (wl3) this.b;
+            if (wl3Var != null) {
+                wl3Var.a(textureView);
             }
         }
     }

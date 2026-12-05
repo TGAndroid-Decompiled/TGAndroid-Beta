@@ -8,12 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class d0 extends lc9 {
+public final class d0 extends sd9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public q49 h;
+    public a69 h;
     public String n;
     public final ThemeEditorView.EditorAlert r;
 
@@ -60,7 +60,7 @@ public final class d0 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
+    public final boolean D(ue9 ue9Var) {
         return true;
     }
 
@@ -81,39 +81,39 @@ public final class d0 extends lc9 {
     }
 
     @Override
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(ue9 ue9Var, int i) {
         int c;
-        if (pd9Var.f == 0) {
+        if (ue9Var.f == 0) {
             boolean z = true;
             int i2 = i - 1;
-            wub wubVar = (wub) ((ArrayList) this.e.get(i2)).get(0);
-            if (wubVar.e == wtb.Ee) {
+            lwb lwbVar = (lwb) ((ArrayList) this.e.get(i2)).get(0);
+            if (lwbVar.e == lvb.Ee) {
                 c = 0;
             } else {
-                c = wubVar.c();
+                c = lwbVar.c();
             }
-            xqb xqbVar = (xqb) pd9Var.a;
-            xqbVar.a.setText((CharSequence) this.f.get(i2));
-            xqbVar.b = c;
+            ksb ksbVar = (ksb) ue9Var.a;
+            ksbVar.a.setText((CharSequence) this.f.get(i2));
+            ksbVar.b = c;
             if (c != 0) {
                 z = false;
             }
-            xqbVar.setWillNotDraw(z);
-            xqbVar.invalidate();
+            ksbVar.setWillNotDraw(z);
+            ksbVar.invalidate();
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View xqbVar;
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        View ksbVar;
         Context context = this.c;
         if (i != 0) {
-            xqbVar = new View(context);
-            xqbVar.setLayoutParams(new bd9(-1, pl.M(56.0f)));
+            ksbVar = new View(context);
+            ksbVar.setLayoutParams(new ge9(-1, pl.M(56.0f)));
         } else {
-            xqbVar = new xqb(context);
-            xqbVar.setLayoutParams(new bd9(-1, -2));
+            ksbVar = new ksb(context);
+            ksbVar.setLayoutParams(new ge9(-1, -2));
         }
-        return new pd9(xqbVar);
+        return new ue9(ksbVar);
     }
 }

@@ -1,17 +1,20 @@
 package defpackage;
-public final class zze implements xv7 {
-    public static final zze a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)));
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class zze extends c4 {
+    public static final Parcelable.Creator<zze> CREATOR = new oue((byte) 19);
+    public final boolean a;
+
+    public zze(boolean z) {
+        this.a = z;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

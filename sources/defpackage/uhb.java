@@ -1,56 +1,31 @@
 package defpackage;
-public final class uhb implements q21 {
-    public final float[] a = new float[2];
-    public final vhb b;
 
-    public uhb(vhb vhbVar) {
-        this.b = vhbVar;
+import android.content.DialogInterface;
+public final class uhb implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final bjb b;
+
+    public uhb(bjb bjbVar, byte b) {
+        this.a = b;
+        this.b = bjbVar;
     }
 
     @Override
-    public final boolean a() {
-        return true;
-    }
-
-    @Override
-    public final boolean d() {
-        return true;
-    }
-
-    @Override
-    public final int e(int i) {
-        vhb vhbVar = this.b;
-        hib hibVar = vhbVar.C0;
-        ob8 x = hibVar.x();
-        if (x == null) {
-            return 0;
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        bjb bjbVar = this.b;
+        switch (b) {
+            case 0:
+                bjbVar.Y0.x(3, false);
+                bjbVar.r0 = null;
+                return;
+            default:
+                qib qibVar = bjbVar.Y0;
+                if (qibVar != null) {
+                    qibVar.x(4, false);
+                    return;
+                }
+                return;
         }
-        ta8 ta8Var = x.W0;
-        vhb vhbVar2 = hibVar.s;
-        float[] fArr = this.a;
-        pl.r1(ta8Var, vhbVar2, fArr);
-        return (int) (vhbVar.getMeasuredHeight() - (fArr[1] + ta8Var.getMeasuredHeight()));
-    }
-
-    @Override
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override
-    public final void b(float f) {
-    }
-
-    @Override
-    public final void c(u31 u31Var) {
-    }
-
-    @Override
-    public final void g(u31 u31Var) {
     }
 }

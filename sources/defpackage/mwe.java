@@ -1,14 +1,17 @@
 package defpackage;
-public abstract class mwe {
-    public static final dwe a = new Object();
-    public static final dwe b;
+public final class mwe implements gx7 {
+    public static final mwe a = new Object();
 
     static {
-        dwe dweVar = null;
-        try {
-            dweVar = (dwe) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        b = dweVar;
+        throw new ClassCastException();
     }
 }

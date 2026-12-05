@@ -16,10 +16,10 @@ public final class io3 implements Runnable {
         mo3 mo3Var = this.b;
         switch (b) {
             case 0:
-                DictationAsr.N(mo3Var);
+                DictationAsr.Q(mo3Var);
                 return;
             default:
-                DictationAsr.N(mo3Var);
+                DictationAsr.Q(mo3Var);
                 return;
         }
     }

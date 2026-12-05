@@ -1,15 +1,12 @@
 package defpackage;
-public final class gy8 implements Runnable {
-    public final byte a;
-    public final hy8 b;
 
-    public gy8(hy8 hy8Var, byte b) {
-        this.a = b;
-        this.b = hy8Var;
-    }
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+public final class gy8 extends t1 {
+    public final my8 f0;
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gy8.run():void");
+    public gy8(my8 my8Var, Context context, e eVar, hvb hvbVar) {
+        super(context, eVar, hvbVar);
+        this.f0 = my8Var;
     }
 }

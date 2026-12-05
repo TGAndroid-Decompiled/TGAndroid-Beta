@@ -1,5 +1,6 @@
 package defpackage;
+public interface zg7 {
+    void a();
 
-import org.telegram.tgnet.TLRPC;
-public abstract class zg7 extends TLRPC.Updates {
+    void l(boolean z);
 }

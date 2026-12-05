@@ -1,69 +1,46 @@
 package defpackage;
-public final class s7c {
-    public static final s7c d = new s7c(new r7c[0]);
-    public static final String e;
-    public final int a;
-    public final te9 b;
-    public int c;
 
-    static {
-        String str = hic.a;
-        e = "0";
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class s7c extends Drawable {
+    public final Paint a = new Paint(1);
+    public final RectF b = new RectF();
+    public final int c;
+    public final z7c d;
+
+    public s7c(z7c z7cVar, int i) {
+        this.d = z7cVar;
+        this.c = i;
     }
 
-    public s7c(r7c... r7cVarArr) {
-        te9 r = ks5.r(r7cVarArr);
-        this.b = r;
-        this.a = r7cVarArr.length;
-        int i = 0;
-        while (i < r.d) {
-            int i2 = i + 1;
-            for (int i3 = i2; i3 < r.d; i3++) {
-                if (((r7c) r.get(i)).equals(r.get(i3))) {
-                    amd.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
-                }
-            }
-            i = i2;
-        }
+    @Override
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float f = this.c;
+        rectF.inset(f, f);
+        float height = rectF.height() / 2.0f;
+        int v0 = lvb.v0(lvb.O5, this.d.e);
+        Paint paint = this.a;
+        paint.setColor(v0);
+        canvas.drawRoundRect(rectF, height, height, paint);
     }
 
-    public final r7c a(int i) {
-        return (r7c) this.b.get(i);
+    @Override
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final int b(r7c r7cVar) {
-        int indexOf = this.b.indexOf(r7cVar);
-        if (indexOf >= 0) {
-            return indexOf;
-        }
-        return -1;
+    @Override
+    public final void setAlpha(int i) {
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && s7c.class == obj.getClass()) {
-                s7c s7cVar = (s7c) obj;
-                if (this.a == s7cVar.a && this.b.equals(s7cVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = this.c;
-        if (i == 0) {
-            int hashCode = this.b.hashCode();
-            this.c = hashCode;
-            return hashCode;
-        }
-        return i;
-    }
-
-    public final String toString() {
-        return this.b.toString();
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,95 +1,113 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-public final class vz9 extends Drawable {
-    public int a = 255;
-    public final ea6 b;
-    public final int[] c;
-    public final md2 d;
-    public final int[] e;
-    public final Bitmap f;
-    public final RectF g;
-    public final Paint h;
-    public final Paint i;
-    public final StaticLayout j;
+import android.os.Bundle;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SaveToGallerySettingsActivity;
+public final class vz9 implements id9, kd9, ll3 {
+    public final SaveToGallerySettingsActivity a;
 
-    public vz9(ea6 ea6Var, int[] iArr, md2 md2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
-        this.b = ea6Var;
-        this.c = iArr;
-        this.d = md2Var;
-        this.e = iArr2;
-        this.f = bitmap;
-        this.g = rectF;
-        this.h = paint;
-        this.i = paint2;
-        this.j = staticLayout;
+    public vz9(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.a = saveToGallerySettingsActivity;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        if (this.a <= 0) {
-            return;
-        }
-        RectF rectF = pl.P;
-        rectF.set(getBounds());
-        float f = rectF.left;
-        CornerPathEffect cornerPathEffect = ea6.w;
-        rectF.left = f - (pl.M(5.0f) / 2.0f);
-        canvas.save();
-        canvas.saveLayerAlpha(rectF, this.a, 31);
-        int[] iArr = this.c;
-        canvas.translate(iArr[0], iArr[1]);
-        ea6 ea6Var = this.b;
-        md2 md2Var = this.d;
-        if (md2Var != null && md2Var.L0()) {
-            t77 t77Var = md2Var.O6;
-            if (t77Var != null && t77Var.c != null) {
-                canvas.save();
-                md2Var.setBackgroundTopY(true);
-                canvas.translate(0.0f, -md2Var.O6.r);
-                canvas.drawPaint(md2Var.O6.c);
-                canvas.restore();
+    public final boolean F() {
+        return false;
+    }
+
+    @Override
+    public final boolean e0(View view) {
+        return false;
+    }
+
+    @Override
+    public final void f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (i == saveToGallerySettingsActivity.e) {
+            a0a c0 = saveToGallerySettingsActivity.c0();
+            c0.a = !c0.a;
+            saveToGallerySettingsActivity.d0();
+            saveToGallerySettingsActivity.e0();
+        } else if (i == saveToGallerySettingsActivity.f) {
+            a0a c02 = saveToGallerySettingsActivity.c0();
+            c02.b = !c02.b;
+            saveToGallerySettingsActivity.d0();
+            saveToGallerySettingsActivity.e0();
+        } else if (((xz9) arrayList.get(i)).a == 1) {
+            Bundle bundle = new Bundle();
+            bundle.putBoolean("onlySelect", true);
+            bundle.putBoolean("checkCanWrite", false);
+            int i2 = saveToGallerySettingsActivity.a;
+            if (i2 == 2) {
+                bundle.putInt("dialogsType", 6);
+            } else if (i2 == 4) {
+                bundle.putInt("dialogsType", 5);
             } else {
-                canvas.translate(-iArr[0], -iArr[1]);
-                int[] iArr2 = this.e;
-                canvas.translate(iArr2[0], md2Var.getPaddingTop() + iArr2[1]);
-                md2Var.M0(canvas, true, false);
-                canvas.translate(-iArr2[0], (-iArr2[1]) - md2Var.getPaddingTop());
-                canvas.translate(iArr[0], iArr[1]);
+                bundle.putInt("dialogsType", 4);
             }
-            Bitmap bitmap = this.f;
-            if (bitmap != null) {
-                canvas.save();
-                RectF rectF2 = this.g;
-                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
-                canvas.restore();
-            }
-        } else {
-            canvas.drawPath(ea6Var, this.i);
+            bundle.putBoolean("allowGlobalSearch", false);
+            rl3 rl3Var = new rl3(bundle);
+            rl3Var.E2 = new vz9(saveToGallerySettingsActivity);
+            saveToGallerySettingsActivity.presentFragment(rl3Var);
+        } else if (((xz9) arrayList.get(i)).a == 2) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("dialog_id", ((xz9) arrayList.get(i)).c.d);
+            bundle2.putInt("type", saveToGallerySettingsActivity.a);
+            saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle2));
+        } else if (((xz9) arrayList.get(i)).a == 4) {
+            qd qdVar = rj.L(saveToGallerySettingsActivity.getParentActivity(), ag6.M0(2131747587, null), ag6.M0(2131747588, null), ag6.M0(2131751555, null), new ax9(saveToGallerySettingsActivity, (byte) 2), null).a;
+            qdVar.show();
+            qdVar.h();
         }
-        canvas.clipPath(ea6Var);
-        this.j.draw(canvas);
-        canvas.restore();
     }
 
     @Override
-    public final int getOpacity() {
-        return -2;
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, f7c f7cVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ((zj7) arrayList.get(0)).a);
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        bundle.putInt("type", saveToGallerySettingsActivity.a);
+        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+        return true;
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a = i;
+    public final boolean t(rl3 rl3Var) {
+        return false;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void k() {
+    }
+
+    @Override
+    public final void l(float f) {
+    }
+
+    @Override
+    public final void H(View view, float f, float f2) {
+    }
+
+    @Override
+    public final boolean mo11f(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((xz9) arrayList.get(i)).a == 2) {
+            zz9 zz9Var = ((xz9) arrayList.get(i)).c;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
+            b8 c = s7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232114, ag6.M0(2131751237, null), false, null);
+            b8 c2 = s7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232116, ag6.M0(2131751499, null), false, null);
+            int i2 = lvb.p7;
+            c2.d(lvb.w0(null, i2, false), lvb.w0(null, i2, false));
+            n8 N = rj.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
+            actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
+            c.setOnClickListener(new ie(saveToGallerySettingsActivity, N, i, (byte) 14));
+            c2.setOnClickListener(new d05(saveToGallerySettingsActivity, N, zz9Var, (byte) 19));
+            return true;
+        }
+        return false;
     }
 }

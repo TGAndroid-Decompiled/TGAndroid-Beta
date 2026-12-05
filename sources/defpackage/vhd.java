@@ -1,163 +1,137 @@
 package defpackage;
 
-import android.os.Bundle;
+import android.os.IInterface;
 import android.os.Parcel;
-public abstract class vhd extends lad {
-    public final byte b;
-
-    public vhd(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                return;
-            default:
-                return;
-        }
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.data.DataHolder;
+public abstract class vhd extends acd implements IInterface {
+    public vhd() {
+        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
     }
 
-    public abstract void T(js jsVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(kgd kgdVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        kqd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    public void T(bqe bqeVar) {
+        throw new UnsupportedOperationException();
     }
 
-    public abstract void c0(wgd wgdVar);
+    public void U() {
+        throw new UnsupportedOperationException();
+    }
 
     @Override
     public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        boolean z = false;
-        switch (this.b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                srd.b(parcel);
-                U((Bundle) srd.a(parcel, Bundle.CREATOR));
-                return true;
+        switch (i) {
+            case 2:
+                j7e j7eVar = (j7e) aud.a(parcel, j7e.CREATOR);
+                throw wub.n(parcel);
+            case 3:
+                sne sneVar = (sne) aud.a(parcel, sne.CREATOR);
+                throw wub.n(parcel);
+            case 4:
+                m8e m8eVar = (m8e) aud.a(parcel, m8e.CREATOR);
+                throw wub.n(parcel);
+            case 5:
+                DataHolder dataHolder = (DataHolder) aud.a(parcel, DataHolder.CREATOR);
+                throw wub.n(parcel);
+            case 6:
+                b3e b3eVar = (b3e) aud.a(parcel, b3e.CREATOR);
+                throw wub.n(parcel);
+            case 7:
+                aud.b(parcel);
+                T((bqe) aud.a(parcel, bqe.CREATOR));
+                break;
+            case 8:
+                f9e f9eVar = (f9e) aud.a(parcel, f9e.CREATOR);
+                throw wub.n(parcel);
+            case 9:
+                o9e o9eVar = (o9e) aud.a(parcel, o9e.CREATOR);
+                throw wub.n(parcel);
+            case 10:
+                d8e d8eVar = (d8e) aud.a(parcel, d8e.CREATOR);
+                throw wub.n(parcel);
+            case 11:
+                Status status = (Status) aud.a(parcel, Status.CREATOR);
+                aud.b(parcel);
+                U();
+                break;
+            case 12:
+                tqe tqeVar = (tqe) aud.a(parcel, tqe.CREATOR);
+                throw wub.n(parcel);
+            case 13:
+                s7e s7eVar = (s7e) aud.a(parcel, s7e.CREATOR);
+                throw wub.n(parcel);
+            case 14:
+                ime imeVar = (ime) aud.a(parcel, ime.CREATOR);
+                throw wub.n(parcel);
+            case 15:
+                bvd bvdVar = (bvd) aud.a(parcel, bvd.CREATOR);
+                throw wub.n(parcel);
+            case 16:
+                bvd bvdVar2 = (bvd) aud.a(parcel, bvd.CREATOR);
+                throw wub.n(parcel);
+            case 17:
+                j4e j4eVar = (j4e) aud.a(parcel, j4e.CREATOR);
+                throw wub.n(parcel);
+            case 18:
+                v4e v4eVar = (v4e) aud.a(parcel, v4e.CREATOR);
+                throw wub.n(parcel);
+            case 19:
+                rsd rsdVar = (rsd) aud.a(parcel, rsd.CREATOR);
+                throw wub.n(parcel);
+            case 20:
+                btd btdVar = (btd) aud.a(parcel, btd.CREATOR);
+                throw wub.n(parcel);
+            case 21:
+            case 24:
+            case 25:
+            case 31:
+            case 32:
+            case 33:
             default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        srd.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        js jsVar = (js) srd.a(parcel, js.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        if (parcel.readInt() != 0) {
-                            z = true;
-                        }
-                        srd.b(parcel);
-                        T(jsVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        srd.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = srd.a;
-                        parcel.readInt();
-                        srd.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        srd.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        srd.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        srd.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        srd.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        srd.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        srd.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        srd.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        srd.b(parcel);
-                        Y((kgd) srd.a(parcel, kgd.CREATOR));
-                        break;
-                    case 13:
-                        srd.b(parcel);
-                        c0((wgd) srd.a(parcel, wgd.CREATOR));
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        srd.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        srd.b(parcel);
-                        h0(readInt8);
-                        break;
-                    default:
-                        return false;
-                }
-                return true;
+                return false;
+            case 22:
+                x3e x3eVar = (x3e) aud.a(parcel, x3e.CREATOR);
+                throw wub.n(parcel);
+            case 23:
+                m3e m3eVar = (m3e) aud.a(parcel, m3e.CREATOR);
+                throw wub.n(parcel);
+            case 26:
+                rbe rbeVar = (rbe) aud.a(parcel, rbe.CREATOR);
+                throw wub.n(parcel);
+            case 27:
+                qoe qoeVar = (qoe) aud.a(parcel, qoe.CREATOR);
+                throw wub.n(parcel);
+            case 28:
+                h5e h5eVar = (h5e) aud.a(parcel, h5e.CREATOR);
+                throw wub.n(parcel);
+            case 29:
+                q6e q6eVar = (q6e) aud.a(parcel, q6e.CREATOR);
+                throw wub.n(parcel);
+            case 30:
+                s5e s5eVar = (s5e) aud.a(parcel, s5e.CREATOR);
+                throw wub.n(parcel);
+            case 34:
+                ppe ppeVar = (ppe) aud.a(parcel, ppe.CREATOR);
+                throw wub.n(parcel);
+            case 35:
+                v8e v8eVar = (v8e) aud.a(parcel, v8e.CREATOR);
+                throw wub.n(parcel);
+            case 36:
+                gne gneVar = (gne) aud.a(parcel, gne.CREATOR);
+                throw wub.n(parcel);
+            case 37:
+                w6e w6eVar = (w6e) aud.a(parcel, w6e.CREATOR);
+                throw wub.n(parcel);
+            case 38:
+                qvd qvdVar = (qvd) aud.a(parcel, qvd.CREATOR);
+                throw wub.n(parcel);
+            case 39:
+                y9e y9eVar = (y9e) aud.a(parcel, y9e.CREATOR);
+                throw wub.n(parcel);
+            case 40:
+                dmf dmfVar = (dmf) aud.a(parcel, dmf.CREATOR);
+                throw wub.n(parcel);
         }
-    }
-
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        kqd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
-    }
-
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
-    }
-
-    public void h0(int i) {
+        parcel2.writeNoException();
+        return true;
     }
 }

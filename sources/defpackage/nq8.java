@@ -1,17 +1,31 @@
 package defpackage;
 
 import android.content.Context;
-import java.util.ArrayList;
-public final class nq8 extends p04 {
-    public final qq8 M1;
+import android.content.SharedPreferences;
+public final class nq8 extends h36 implements tu4 {
+    public final byte b;
+    public final Context c;
+    public final Object d;
 
-    public nq8(qq8 qq8Var, pv0 pv0Var, Context context, stb stbVar, ArrayList arrayList) {
-        super(pv0Var, context, stbVar, arrayList);
-        this.M1 = qq8Var;
+    public nq8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
     }
 
     @Override
-    public final void B0() {
-        this.M1.dismiss();
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return xpe.a(context, ((String) ((q66) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
+        }
     }
 }

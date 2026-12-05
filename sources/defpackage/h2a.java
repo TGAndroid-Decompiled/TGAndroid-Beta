@@ -1,3 +1,5 @@
 package defpackage;
-public interface h2a {
+public final class h2a {
+    public String a;
+    public int b;
 }

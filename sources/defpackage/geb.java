@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.view.View;
-public final class geb implements View.OnClickListener {
-    public final byte a;
-    public final meb b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+public final class geb extends FrameLayout {
+    public wc8 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final kjb e;
 
-    public geb(meb mebVar, byte b) {
-        this.a = b;
-        this.b = mebVar;
+    public geb(kjb kjbVar, Context context) {
+        super(context);
+        this.e = kjbVar;
+    }
+
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        meb mebVar = this.b;
-        switch (b) {
-            case 0:
-                mebVar.U0();
-                return;
-            default:
-                mebVar.X0();
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        if (!this.d) {
+            return;
         }
+        super.dispatchDraw(canvas);
     }
 }

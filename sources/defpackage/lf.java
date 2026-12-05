@@ -37,7 +37,7 @@ public final class lf implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 1:
-                ((qic) obj3).a(Integer.valueOf(((ji) obj).getValue() + (((hi) obj2).getValue() * 60)));
+                ((fkc) obj3).a(Integer.valueOf(((ji) obj).getValue() + (((hi) obj2).getValue() * 60)));
                 return;
             case 2:
                 e eVar2 = (e) obj2;
@@ -77,30 +77,30 @@ public final class lf implements DialogInterface.OnDismissListener {
                 return;
             case 5:
                 int i = ChatActivityEnterView.Y7;
-                ((lc) obj2).Q.remove((d02) obj);
+                ((lc) obj2).Q.remove((c02) obj);
                 ((ChatActivityEnterView) obj3).M0 = null;
                 return;
             case 6:
-                sl6 sl6Var = (sl6) obj3;
+                cm6 cm6Var = (cm6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (sl6Var.d0 == ((qd) obj2)) {
-                    sl6Var.d0 = null;
+                if (cm6Var.d0 == ((qd) obj2)) {
+                    cm6Var.d0 = null;
                 }
-                if (!zArr2[0] && sl6Var.o()) {
-                    sl6Var.t(false);
+                if (!zArr2[0] && cm6Var.o()) {
+                    cm6Var.t(false);
                     return;
                 }
                 return;
             case 7:
-                pl.v1((az8) obj2);
-                pl.X2((Activity) obj, ((pz8) obj3).a.getClassGuid());
+                pl.v1((h09) obj2);
+                pl.X2((Activity) obj, ((w09) obj3).a.getClassGuid());
                 return;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                qic qicVar = (qic) obj;
+                fkc fkcVar = (fkc) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    qicVar.a("USER_DECLINED");
+                    fkcVar.a("USER_DECLINED");
                     return;
                 }
                 return;

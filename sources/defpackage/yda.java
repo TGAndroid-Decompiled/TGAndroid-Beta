@@ -1,26 +1,19 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class yda implements sda {
-    public final byte a;
-    public final Object b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class yda implements RequestDelegate {
+    public final TLRPC.TL_messages_initHistoryImport a;
+    public final bea b;
 
-    public yda(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public yda(bea beaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
+        this.b = beaVar;
+        this.a = tL_messages_initHistoryImport;
     }
 
     @Override
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ?? obj2 = new Object();
-                obj2.c = ((mz5) obj).create(obj2, obj2);
-                return obj2;
-            default:
-                return (Iterator) obj;
-        }
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        pl.e3(new bw8(this, tLObject, this.a, tL_error, (byte) 18));
     }
 }

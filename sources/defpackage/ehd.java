@@ -1,76 +1,45 @@
 package defpackage;
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.text.TextUtils;
-public final class ehd extends o35 {
-    public final Context F;
-    public final byte G;
-    public final String H;
-    public final boolean I;
-    public final boolean J;
+import j$.util.Objects;
+public final class ehd extends chd {
+    public static final ehd w = new ehd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient boolean s;
 
-    public ehd(int i, ag4 ag4Var, v35 v35Var, w35 w35Var, Context context, Looper looper) {
-        super(4, ag4Var, v35Var, w35Var, context, looper);
-        this.F = context;
-        this.G = i;
-        this.H = null;
-        this.I = true;
-        this.J = true;
-    }
-
-    public final Bundle B() {
-        String packageName = this.F.getPackageName();
-        Bundle bundle = new Bundle();
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
-        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
-        bundle.putString("androidPackageName", packageName);
-        String str = this.H;
-        if (!TextUtils.isEmpty(str)) {
-            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
-        }
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
-        return bundle;
+    public ehd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.r = objArr;
+        this.s = i;
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
-        if (queryLocalInterface instanceof dof) {
-            return (dof) queryLocalInterface;
-        }
-        return new dof(iBinder);
+    public final Object get(int i) {
+        dcf.a(i, this.s ? 1 : 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
     @Override
-    public final bb4[] f() {
-        return uvd.b;
+    public final int l(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        boolean z = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
+        return z ? 1 : 0;
     }
 
     @Override
-    public final int i() {
-        return 12600000;
+    public final int m() {
+        return this.s ? 1 : 0;
     }
 
     @Override
-    public final String l() {
-        return "com.google.android.gms.wallet.internal.IOwService";
+    public final Object[] o() {
+        return this.r;
     }
 
     @Override
-    public final String n() {
-        return "com.google.android.gms.wallet.service.BIND";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+    public final int size() {
+        return this.s ? 1 : 0;
     }
 }

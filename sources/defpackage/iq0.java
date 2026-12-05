@@ -10,7 +10,7 @@ import java.io.File;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 public final class iq0 extends p21 {
-    public final stb a;
+    public final hvb a;
     public final gq0 b;
     public final hq0 c;
     public final TextView d;
@@ -18,12 +18,12 @@ public final class iq0 extends p21 {
     public jq0 f;
     public int h;
 
-    public iq0(Context context, stb stbVar) {
-        super(context, stbVar);
+    public iq0(Context context, hvb hvbVar) {
+        super(context, hvbVar);
         this.h = 0;
-        this.a = stbVar;
+        this.a = hvbVar;
         gq0 gq0Var = new gq0(pl.M(10.0f));
-        gq0Var.a.setColor(wtb.v0(wtb.wj, stbVar));
+        gq0Var.a.setColor(lvb.v0(lvb.wj, hvbVar));
         this.b = gq0Var;
         setBackground(gq0Var);
         ImageView imageView = new ImageView(context);
@@ -31,21 +31,21 @@ public final class iq0 extends p21 {
         hq0 hq0Var = new hq0(context, imageView);
         this.c = hq0Var;
         imageView.setImageDrawable(hq0Var);
-        addView(imageView, sye.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, j0f.d(40, 40.0f, 23, 7.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, sye.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
+        addView(linearLayout, j0f.d(-1, -2.0f, 23, 54.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.d = textView;
         textView.setTextSize(1, 14.0f);
-        int i = wtb.yj;
-        uub.X(textView, i, stbVar);
+        int i = lvb.yj;
+        jwb.X(textView, i, hvbVar);
         textView.setTypeface(pl.o());
-        TextView m = op8.m(linearLayout, textView, sye.t(-1, -2, 55, 0, 0, 0, 2), context);
+        TextView m = xq8.m(linearLayout, textView, j0f.t(-1, -2, 55, 0, 0, 0, 2), context);
         this.e = m;
         m.setTextSize(1, 13.0f);
-        uub.X(m, i, stbVar);
-        linearLayout.addView(m, sye.t(-1, -2, 55, 0, 0, 0, 0));
+        jwb.X(m, i, hvbVar);
+        linearLayout.addView(m, j0f.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     private void setButton(int i) {
@@ -55,10 +55,10 @@ public final class iq0 extends p21 {
                 setButton((o21) null);
                 return;
             }
-            stb stbVar = this.a;
+            hvb hvbVar = this.a;
             if (i == 1) {
-                s31 s31Var = new s31(stbVar, getContext(), true);
-                s31Var.e(qf6.M0(2131753059, null));
+                s31 s31Var = new s31(hvbVar, getContext(), true);
+                s31Var.e(ag6.M0(2131753059, null));
                 s31Var.b = new Runnable(this) {
                     public final iq0 b;
 
@@ -104,8 +104,8 @@ public final class iq0 extends p21 {
                 }
                 setButton(s31Var);
             } else if (i == 2) {
-                s31 s31Var2 = new s31(stbVar, getContext(), true);
-                s31Var2.e(qf6.M0(2131753058, null));
+                s31 s31Var2 = new s31(hvbVar, getContext(), true);
+                s31Var2.e(ag6.M0(2131753058, null));
                 s31Var2.b = new Runnable(this) {
                     public final iq0 b;
 
@@ -163,9 +163,9 @@ public final class iq0 extends p21 {
             hq0Var.h = false;
             umVar.getClass();
             umVar.e(true, 0.0f);
-            l79 l79Var = hq0Var.l;
-            if (l79Var != null) {
-                l79Var.y(true);
+            u89 u89Var = hq0Var.l;
+            if (u89Var != null) {
+                u89Var.y(true);
                 hq0Var.l = null;
             }
             um umVar2 = hq0Var.i;
@@ -191,7 +191,7 @@ public final class iq0 extends p21 {
             }
             hq0Var.invalidateSelf();
             if (((Long) b.first).longValue() <= 0) {
-                textView.setText(qf6.M0(2131753056, null));
+                textView.setText(ag6.M0(2131753056, null));
             } else {
                 int i = (((Long) b.second).longValue() > 0L ? 1 : (((Long) b.second).longValue() == 0L ? 0 : -1));
                 Object obj = b.first;
@@ -211,13 +211,13 @@ public final class iq0 extends p21 {
             return true;
         } else {
             if (jq0Var.h) {
-                textView.setText(qf6.M0(2131753057, null));
+                textView.setText(ag6.M0(2131753057, null));
                 setButton(2);
                 if (!hq0Var.h) {
                     hq0Var.h = true;
-                    l79 l79Var2 = new l79(2131623990, pl.M(40.0f), pl.M(40.0f));
-                    hq0Var.l = l79Var2;
-                    l79Var2.N(hq0Var.a);
+                    u89 u89Var2 = new u89(2131623990, pl.M(40.0f), pl.M(40.0f));
+                    hq0Var.l = u89Var2;
+                    u89Var2.N(hq0Var.a);
                     hq0Var.l.F(true);
                     hq0Var.l.start();
                     hq0Var.g = 1.0f;
@@ -260,10 +260,10 @@ public final class iq0 extends p21 {
         gq0 gq0Var = this.b;
         if (gq0Var != null) {
             try {
-                gq0Var.a.setColor(wtb.v0(wtb.wj, this.a));
+                gq0Var.a.setColor(lvb.v0(lvb.wj, this.a));
                 gq0Var.invalidateSelf();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
     }

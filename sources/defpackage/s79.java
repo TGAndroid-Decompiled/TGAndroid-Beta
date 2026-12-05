@@ -1,151 +1,106 @@
 package defpackage;
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.Components.RadioButton;
-public class s79 extends FrameLayout {
-    public final TextView a;
-    public final RadioButton b;
-    public boolean c;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class s79 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final long c;
+    public final Object d;
+    public final Object e;
 
-    public s79(Context context, stb stbVar) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        uub.X(textView, wtb.G6, stbVar);
-        op8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (qf6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (qf6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, sye.d(-1, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(pl.M(20.0f));
-        uub.O(radioButton, wtb.g7, wtb.h7, stbVar);
-        boolean z = qf6.a0;
-        int i4 = (z ? 3 : 5) | 48;
-        if (z) {
-            i3 = 22;
-        } else {
-            i3 = 0;
-        }
-        addView(radioButton, sye.d(22, 22.0f, i4, i3, 14.0f, z ? 0 : 22, 0.0f));
+    public s79(ahb ahbVar, TLRPC.Chat chat, ak7 ak7Var, long j) {
+        this.a = (byte) 14;
+        this.d = ahbVar;
+        this.e = chat;
+        this.b = ak7Var;
+        this.c = j;
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.b.a(z, z2);
-    }
-
-    public final void b(ArrayList arrayList, boolean z) {
-        float f;
-        float f2;
-        super.setEnabled(z);
-        RadioButton radioButton = this.b;
-        float f3 = 0.5f;
-        TextView textView = this.a;
-        if (arrayList != null) {
-            if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = 0.5f;
+    private final void a() {
+        e6c e6cVar = (e6c) this.d;
+        TLObject tLObject = (TLObject) this.b;
+        p7c p7cVar = (p7c) this.e;
+        e6cVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        Object obj = null;
+        Object obj2 = null;
+        int i = 0;
+        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
+            TLRPC.TL_messages_forumTopics tL_messages_forumTopics = (TLRPC.TL_messages_forumTopics) tLObject;
+            lm6 lm6Var = new lm6();
+            for (int i2 = 0; i2 < tL_messages_forumTopics.messages.size(); i2++) {
+                lm6Var.k(tL_messages_forumTopics.messages.get(i2).id, tL_messages_forumTopics.messages.get(i2));
             }
-            float[] fArr = {f2};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, property, fArr));
-            if (z) {
-                f3 = 1.0f;
+            e6cVar.getMessagesController().k4(tL_messages_forumTopics.users, false);
+            e6cVar.getMessagesController().d4(tL_messages_forumTopics.chats, false);
+            ArrayList<TLRPC.TL_forumTopic> arrayList2 = tL_messages_forumTopics.topics;
+            long j = this.c;
+            e6cVar.u(j, arrayList2, lm6Var, false, 2, -1);
+            e6cVar.getMessagesStorage().E1(e6cVar.getConnectionsManager().getCurrentTime(), -j, (List) e6cVar.a.f(j), true);
+            e6cVar.getMessagesStorage().l1(tL_messages_forumTopics.messages, false, true, false, 0, false, 0, 0L);
+            ArrayList<TLRPC.TL_forumTopic> arrayList3 = tL_messages_forumTopics.topics;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.TL_forumTopic tL_forumTopic = arrayList3.get(i3);
+                i3++;
+                TLRPC.TL_forumTopic tL_forumTopic2 = tL_forumTopic;
+                TLRPC.TL_forumTopic f = e6cVar.f(j, tL_forumTopic2.id);
+                if (f != null) {
+                    tL_forumTopic2 = f;
+                }
+                arrayList.add(tL_forumTopic2);
             }
-            arrayList.add(ObjectAnimator.ofFloat(radioButton, property, f3));
-            return;
+            int i4 = tL_messages_forumTopics.count;
+            if (!tL_messages_forumTopics.topics.isEmpty()) {
+                TLRPC.TL_forumTopic tL_forumTopic3 = (TLRPC.TL_forumTopic) a10.g(1, tL_messages_forumTopics.topics);
+                TLRPC.Message message = (TLRPC.Message) lm6Var.f(tL_forumTopic3.top_message);
+                ?? obj3 = new Object();
+                if (tL_messages_forumTopics.order_by_create_date) {
+                    i = tL_forumTopic3.date;
+                } else if (message != null) {
+                    i = message.date;
+                }
+                obj3.a = i;
+                obj3.b = tL_forumTopic3.top_message;
+                obj3.c = tL_forumTopic3.id;
+                obj2 = obj3;
+            }
+            i = i4;
+            obj = obj2;
         }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
-        }
-        textView.setAlpha(f);
-        if (z) {
-            f3 = 1.0f;
-        }
-        radioButton.setAlpha(f3);
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+        p7cVar.a(arrayList, obj, Integer.valueOf(i));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.c) {
-            if (qf6.a0) {
-                M = 0.0f;
-            } else {
-                M = pl.M(20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (qf6.a0) {
-                i = pl.M(20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s79.run():void");
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+    public s79(Object obj, long j, TLObject tLObject, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = j;
+        this.b = tLObject;
+        this.e = obj2;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(50.0f) + (this.c ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(34.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(pl.M(22.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(pl.M(22.0f), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    public s79(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.c = j;
+        this.e = obj3;
     }
 
-    public void setRadioIcon(Drawable drawable) {
-        this.b.setIcon(drawable);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public s79(Context context) {
-        this(context, null);
+    public s79(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = obj2;
+        this.e = obj3;
+        this.c = j;
     }
 }

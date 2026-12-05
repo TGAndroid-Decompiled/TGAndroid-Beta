@@ -17,7 +17,7 @@ public final class kq2 extends FrameLayout {
     public kq2(oq2 oq2Var, Context context) {
         super(context);
         this.d = oq2Var;
-        this.a = new um(250L, this, k63.h);
+        this.a = new um(250L, this, j63.h);
         this.c = new Path();
     }
 

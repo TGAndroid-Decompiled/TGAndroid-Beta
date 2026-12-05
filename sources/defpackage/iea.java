@@ -1,137 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-public abstract class iea {
-    public static final ki6 b = new ki6("Session", null);
-    public final rld a;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stories;
+public final class iea {
+    public int A;
+    public int B;
+    public int C;
+    public Object D;
+    public a97 E;
+    public boolean F;
+    public boolean G;
+    public TL_stories.StoryItem H;
+    public TL_stories.StoryItem I;
+    public qv1 J;
+    public vba K;
+    public boolean L;
+    public String M;
+    public int N;
+    public long O;
+    public long P;
+    public long Q;
+    public long R;
+    public boolean S;
+    public qb7 T;
+    public boolean U;
+    public long V;
+    public long W;
+    public long X;
+    public TL_iv.RichMessage Y;
+    public ArrayList Z;
+    public String a;
+    public String b;
+    public TLRPC.MessageMedia c;
+    public TLRPC.TL_photo d;
+    public emc e;
+    public TLRPC.User f;
+    public TLRPC.TL_document g;
+    public TLRPC.TL_game h;
+    public TLRPC.TL_messageMediaPoll i;
+    public yo8 j;
+    public int k;
+    public TLRPC.TL_messageMediaToDo l;
+    public TLRPC.TL_messageMediaInvoice m;
+    public TLRPC.TL_messageMediaWebPage n;
+    public TLRPC.PhotoSize o;
+    public long p;
+    public String q;
+    public e97 r;
+    public e97 s;
+    public TLRPC.WebPage t;
+    public boolean u;
+    public e97 v;
+    public ArrayList w;
+    public TLRPC.ReplyMarkup x;
+    public HashMap y;
+    public boolean z;
 
-    public iea(Context context, String str, String str2) {
-        rld rldVar;
-        try {
-            rldVar = did.b(context).b0(str, str2, new bhd(this));
-        } catch (RemoteException | el7 e) {
-            did.a.a(e, "Unable to call %s on %s.", "newSessionImpl", yid.class.getSimpleName());
-            rldVar = null;
-        }
-        this.a = rldVar;
+    public static iea a(long j, String str) {
+        return c(str, null, null, null, null, null, null, null, null, null, j, null, null, null, null, true, null, null, null, null, false, 0, 0, 0, null, null, false, false);
     }
 
-    public final String a() {
-        u2f.e("Must be called from the main thread.");
-        rld rldVar = this.a;
-        if (rldVar != null) {
-            try {
-                eld eldVar = (eld) rldVar;
-                Parcel T = eldVar.T(eldVar.R(), 3);
-                String readString = T.readString();
-                T.recycle();
-                return readString;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionId", rld.class.getSimpleName());
-            }
-        }
-        return null;
+    public static iea b(String str, long j, e97 e97Var, e97 e97Var2, TLRPC.WebPage webPage, boolean z, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, a97 a97Var, boolean z3) {
+        return c(str, null, null, null, null, null, null, null, null, null, j, null, e97Var, e97Var2, webPage, z, null, arrayList, replyMarkup, hashMap, z2, i, i2, 0, null, a97Var, z3, false);
     }
 
-    public final boolean b() {
-        boolean z;
-        u2f.e("Must be called from the main thread.");
-        rld rldVar = this.a;
-        if (rldVar != null) {
-            try {
-                eld eldVar = (eld) rldVar;
-                Parcel T = eldVar.T(eldVar.R(), 5);
-                int i = srd.a;
-                if (T.readInt() != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnected", rld.class.getSimpleName());
-            }
-        }
-        return false;
+    public static iea c(String str, String str2, TLRPC.MessageMedia messageMedia, TLRPC.TL_photo tL_photo, emc emcVar, TLRPC.User user, TLRPC.TL_document tL_document, TLRPC.TL_game tL_game, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, String str3, e97 e97Var, e97 e97Var2, TLRPC.WebPage webPage, boolean z, e97 e97Var3, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, int i3, Object obj, a97 a97Var, boolean z3, boolean z4) {
+        ?? obj2 = new Object();
+        obj2.a = str;
+        obj2.b = str2;
+        obj2.c = messageMedia;
+        obj2.d = tL_photo;
+        obj2.e = emcVar;
+        obj2.f = user;
+        obj2.g = tL_document;
+        obj2.h = tL_game;
+        obj2.i = tL_messageMediaPoll;
+        obj2.m = tL_messageMediaInvoice;
+        obj2.p = j;
+        obj2.q = str3;
+        obj2.r = e97Var;
+        obj2.s = e97Var2;
+        obj2.t = webPage;
+        obj2.u = z;
+        obj2.v = e97Var3;
+        obj2.w = arrayList;
+        obj2.x = replyMarkup;
+        obj2.y = hashMap;
+        obj2.z = z2;
+        obj2.A = i;
+        obj2.B = i2;
+        obj2.C = i3;
+        obj2.D = obj;
+        obj2.E = a97Var;
+        obj2.F = z3;
+        obj2.G = z4;
+        return obj2;
     }
 
-    public final boolean c() {
-        boolean z;
-        u2f.e("Must be called from the main thread.");
-        rld rldVar = this.a;
-        if (rldVar != null) {
-            try {
-                eld eldVar = (eld) rldVar;
-                Parcel T = eldVar.T(eldVar.R(), 6);
-                int i = srd.a;
-                if (T.readInt() != 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnecting", rld.class.getSimpleName());
-            }
-        }
-        return false;
+    public static iea d(TLRPC.MessageMedia messageMedia, long j, e97 e97Var, e97 e97Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i) {
+        return c(null, null, messageMedia, null, null, null, null, null, null, null, j, null, e97Var, e97Var2, null, true, null, null, replyMarkup, hashMap, z, i, 0, 0, null, null, false, false);
     }
 
-    public final void d(int i) {
-        rld rldVar = this.a;
-        if (rldVar == null) {
-            return;
-        }
-        try {
-            eld eldVar = (eld) rldVar;
-            Parcel R = eldVar.R();
-            R.writeInt(i);
-            eldVar.V(R, 13);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", rld.class.getSimpleName());
-        }
+    public static iea e(TLRPC.TL_document tL_document, emc emcVar, String str, long j, e97 e97Var, e97 e97Var2, String str2, ArrayList arrayList, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, boolean z2) {
+        return c(null, str2, null, null, emcVar, null, tL_document, null, null, null, j, str, e97Var, e97Var2, null, true, null, arrayList, null, hashMap, z, i, i2, i3, obj, null, false, z2);
     }
 
-    public final int e() {
-        u2f.e("Must be called from the main thread.");
-        rld rldVar = this.a;
-        if (rldVar != null) {
-            try {
-                eld eldVar = (eld) rldVar;
-                Parcel T = eldVar.T(eldVar.R(), 17);
-                int readInt = T.readInt();
-                T.recycle();
-                if (readInt >= 211100000) {
-                    eld eldVar2 = (eld) rldVar;
-                    Parcel T2 = eldVar2.T(eldVar2.R(), 18);
-                    int readInt2 = T2.readInt();
-                    T2.recycle();
-                    return readInt2;
-                }
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionStartType", rld.class.getSimpleName());
-            }
-        }
-        return 0;
+    public static iea f(TLRPC.TL_document tL_document, emc emcVar, String str, long j, e97 e97Var, e97 e97Var2, String str2, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, a97 a97Var, boolean z2) {
+        return c(null, str2, null, null, emcVar, null, tL_document, null, null, null, j, str, e97Var, e97Var2, null, true, null, arrayList, replyMarkup, hashMap, z, i, i2, i3, obj, a97Var, z2, false);
     }
 
-    public final wo5 f() {
-        rld rldVar = this.a;
-        if (rldVar != null) {
-            try {
-                eld eldVar = (eld) rldVar;
-                Parcel T = eldVar.T(eldVar.R(), 1);
-                wo5 T2 = zv7.T(T.readStrongBinder());
-                T.recycle();
-                return T2;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getWrappedObject", rld.class.getSimpleName());
-            }
-        }
-        return null;
+    public static iea g(TLRPC.User user, long j, e97 e97Var, e97 e97Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2) {
+        return c(null, null, null, null, null, user, null, null, null, null, j, null, e97Var, e97Var2, null, true, null, null, replyMarkup, hashMap, z, i, i2, 0, null, null, false, false);
     }
 }

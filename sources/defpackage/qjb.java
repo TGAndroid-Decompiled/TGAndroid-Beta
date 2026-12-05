@@ -1,7 +1,8 @@
 package defpackage;
-public final class qjb extends h5f {
-    public static final qjb b = new h5f();
-    public static final qjb c = new h5f();
-    public static final qjb d = new h5f();
-    public static final qjb e = new h5f();
+public interface qjb {
+    void B(long j, int i, gc8 gc8Var);
+
+    void i(boolean z);
+
+    boolean m(long j, int i, int i2, int i3, rjb rjbVar);
 }

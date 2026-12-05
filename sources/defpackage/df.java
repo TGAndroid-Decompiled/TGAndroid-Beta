@@ -1,12 +1,12 @@
 package defpackage;
 public final class df implements Runnable {
     public final byte a;
-    public final qic b;
+    public final fkc b;
     public final long c;
 
-    public df(qic qicVar, long j, byte b) {
+    public df(fkc fkcVar, long j, byte b) {
         this.a = b;
-        this.b = qicVar;
+        this.b = fkcVar;
         this.c = j;
     }
 
@@ -14,13 +14,13 @@ public final class df implements Runnable {
     public final void run() {
         byte b = this.a;
         long j = this.c;
-        qic qicVar = this.b;
+        fkc fkcVar = this.b;
         switch (b) {
             case 0:
-                qicVar.a(Long.valueOf(j));
+                fkcVar.a(Long.valueOf(j));
                 return;
             default:
-                qicVar.a(Long.valueOf(j));
+                fkcVar.a(Long.valueOf(j));
                 return;
         }
     }

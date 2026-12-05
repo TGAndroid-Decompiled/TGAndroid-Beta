@@ -1,58 +1,33 @@
 package defpackage;
 
-import android.text.TextUtils;
-public final class i59 implements qic {
-    public final byte a;
-    public final q59 b;
-    public final String c;
+import android.util.SparseArray;
+public final class i59 {
+    public static final i59 a;
+    public static final i59[] b;
 
-    public i59(q59 q59Var, String str, byte b) {
-        this.a = b;
-        this.b = q59Var;
-        this.c = str;
+    static {
+        ?? r0 = new Enum("DEFAULT", 0);
+        a = r0;
+        Enum r1 = new Enum("UNMETERED_ONLY", 1);
+        Enum r3 = new Enum("UNMETERED_OR_DAILY", 2);
+        Enum r5 = new Enum("FAST_IF_RADIO_AWAKE", 3);
+        Enum r7 = new Enum("NEVER", 4);
+        Enum r9 = new Enum("UNRECOGNIZED", 5);
+        b = new i59[]{r0, r1, r3, r5, r7, r9};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(-1, r9);
     }
 
-    @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = false;
-        String str = this.c;
-        q59 q59Var = this.b;
-        a49 a49Var = (a49) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(q59Var.d, str)) {
-                    if (q59Var.u0 == null) {
-                        z = true;
-                    }
-                    q59Var.u0 = a49Var;
-                    if (!q59Var.w0) {
-                        if (z) {
-                            q59Var.t0.a(a49Var);
-                            q59Var.invalidate();
-                            return;
-                        }
-                        q59Var.i1(a49Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (TextUtils.equals(q59Var.e, str)) {
-                    q59Var.v0 = a49Var;
-                    if (q59Var.w0 && q59Var.x0 && q59Var.B0) {
-                        q59Var.B0 = false;
-                        q59Var.A0 = System.currentTimeMillis() + 60000;
-                        q59Var.C2 = -1;
-                    }
-                    if (q59Var.w0) {
-                        q59Var.i1(a49Var);
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
+    public static i59 valueOf(String str) {
+        return (i59) Enum.valueOf(i59.class, str);
+    }
+
+    public static i59[] values() {
+        return (i59[]) b.clone();
     }
 }

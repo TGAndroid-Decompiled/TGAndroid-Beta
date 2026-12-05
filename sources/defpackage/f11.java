@@ -30,14 +30,21 @@ public final class f11 implements l01 {
     }
 
     @Override
-    public final void b(s01 s01Var) {
+    public final void a(String str) {
+        if (e21.a) {
+            ef4.b("[BroadcastListener] ".concat(str));
+        }
+    }
+
+    @Override
+    public final void c(s01 s01Var) {
         synchronized (this.g) {
             if (this.h) {
                 return;
             }
             int i = s01Var.d;
             if (i > 0 && !this.e.deliverListenerAudio(s01Var.a, s01Var.c, i)) {
-                c("segment " + s01Var.a + " was not queued");
+                a("segment " + s01Var.a + " was not queued");
             }
             ArrayList arrayList = s01Var.f;
             int size = arrayList.size();
@@ -50,13 +57,6 @@ public final class f11 implements l01 {
                     this.e.deliverListenerVideo(s01Var.a, v01Var.d, v01Var.e);
                 }
             }
-        }
-    }
-
-    @Override
-    public final void c(String str) {
-        if (e21.a) {
-            ve4.b("[BroadcastListener] ".concat(str));
         }
     }
 
@@ -124,7 +124,7 @@ public final class f11 implements l01 {
     }
 
     @Override
-    public final void a(float f) {
+    public final void b(float f) {
     }
 
     @Override

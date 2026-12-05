@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.e;
 public abstract class xq2 {
-    public static SpannableStringBuilder a(u87 u87Var, String str, String str2, boolean z, boolean z2) {
+    public static SpannableStringBuilder a(e97 e97Var, String str, String str2, boolean z, boolean z2) {
         boolean z3;
         boolean z4;
         int i;
@@ -16,9 +16,9 @@ public abstract class xq2 {
         int i4;
         int i5;
         int i6;
-        TLRPC.Message message = u87Var.k;
+        TLRPC.Message message = e97Var.k;
         TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
-        if (vh3.n(message.peer_id) == vh3.n(message.from_id)) {
+        if (uh3.n(message.peer_id) == uh3.n(message.from_id)) {
             z3 = true;
         } else {
             z3 = false;
@@ -37,7 +37,7 @@ public abstract class xq2 {
                 } else {
                     i6 = 2131751813;
                 }
-                return pl.U2(qf6.M0(i6, null));
+                return pl.U2(ag6.M0(i6, null));
             }
             if (z2) {
                 i5 = 2131751827;
@@ -46,8 +46,8 @@ public abstract class xq2 {
             } else {
                 i5 = 2131751815;
             }
-            return pl.U2(qf6.a0(null, null, i5, str));
-        } else if (u87Var.O3()) {
+            return pl.U2(ag6.a0(null, null, i5, str));
+        } else if (e97Var.O3()) {
             if (z4) {
                 if (z2) {
                     i4 = 2131751823;
@@ -56,7 +56,7 @@ public abstract class xq2 {
                 } else {
                     i4 = 2131751811;
                 }
-                return pl.U2(qf6.M0(i4, null));
+                return pl.U2(ag6.M0(i4, null));
             }
             if (z2) {
                 i3 = 2131751824;
@@ -65,7 +65,7 @@ public abstract class xq2 {
             } else {
                 i3 = 2131751812;
             }
-            return pl.U2(qf6.a0(null, null, i3, str));
+            return pl.U2(ag6.a0(null, null, i3, str));
         } else if (z4) {
             if (z2) {
                 i2 = 2131751826;
@@ -74,7 +74,7 @@ public abstract class xq2 {
             } else {
                 i2 = 2131751814;
             }
-            return pl.U2(qf6.a0(null, null, i2, str2));
+            return pl.U2(ag6.a0(null, null, i2, str2));
         } else {
             if (z2) {
                 i = 2131751828;
@@ -83,7 +83,7 @@ public abstract class xq2 {
             } else {
                 i = 2131751816;
             }
-            return pl.U2(qf6.a0(null, null, i, str2, str));
+            return pl.U2(ag6.a0(null, null, i, str2, str));
         }
     }
 
@@ -95,7 +95,7 @@ public abstract class xq2 {
         ArrayList<TL_communities.CommunityPeer> arrayList;
         TLRPC.Dialog dialog = null;
         if (j > 0) {
-            TLRPC.User X1 = ah7.s1(i).X1(Long.valueOf(j));
+            TLRPC.User X1 = kh7.s1(i).X1(Long.valueOf(j));
             if (X1 == null) {
                 return 0;
             }
@@ -103,23 +103,23 @@ public abstract class xq2 {
             user = X1;
             M0 = null;
         } else {
-            M0 = ah7.s1(i).M0(Long.valueOf(-j));
+            M0 = kh7.s1(i).M0(Long.valueOf(-j));
             if (M0 == null) {
                 return 0;
             }
             j2 = M0.linked_community_id;
             user = null;
         }
-        if (j2 != 0 && (N0 = ah7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
+        if (j2 != 0 && (N0 = kh7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
                 TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                 i2++;
                 TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (vh3.n(communityPeer2.peer) == j) {
+                if (uh3.n(communityPeer2.peer) == j) {
                     if (user != null) {
-                        dialog = ah7.s1(i).S0(user.id);
+                        dialog = kh7.s1(i).S0(user.id);
                     }
                     return c(M0, dialog, user, communityPeer2);
                 }
@@ -134,9 +134,9 @@ public abstract class xq2 {
                 return 2;
             }
         } else if (chat != null) {
-            if (!oe2.j0(chat)) {
-                if (!oe2.t0(chat) && !communityPeer.can_view_history) {
-                    if (a0e.a(communityPeer.flags, 1) && !communityPeer.visible) {
+            if (!ne2.j0(chat)) {
+                if (!ne2.t0(chat) && !communityPeer.can_view_history) {
+                    if (q1e.a(communityPeer.flags, 1) && !communityPeer.visible) {
                         return 4;
                     }
                     return 3;
@@ -157,11 +157,11 @@ public abstract class xq2 {
         if (qdVarArr[0] != null) {
             return;
         }
-        ah7 s1 = ah7.s1(i);
+        kh7 s1 = kh7.s1(i);
         f fVar = new f(qdVarArr, eVar, i, chat, (byte) 5);
         TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
         tL_channels_getAdminedPublicChannels.for_community_peer = true;
-        int sendRequestTyped = s1.getConnectionsManager().sendRequestTyped(tL_channels_getAdminedPublicChannels, new qc((byte) 0), new hg2(s1, fVar, (byte) 28));
+        int sendRequestTyped = s1.getConnectionsManager().sendRequestTyped(tL_channels_getAdminedPublicChannels, new qc((byte) 0), new gg2(s1, fVar, (byte) 28));
         ConnectionsManager.getInstance(i).bindRequestToGuid(sendRequestTyped, eVar.getClassGuid());
         qd qdVar = new qd(3, null, eVar.getContext());
         qdVarArr[0] = qdVar;
@@ -182,16 +182,16 @@ public abstract class xq2 {
             i3 = 36;
         }
         if (i == 0) {
-            M0 = qf6.M0(2131751900, null);
+            M0 = ag6.M0(2131751900, null);
         } else if (i == 1) {
             if (z) {
                 i4 = 2131751899;
             } else {
                 i4 = 2131751898;
             }
-            M0 = qf6.M0(i4, null);
+            M0 = ag6.M0(i4, null);
         } else {
-            M0 = qf6.M0(2131751897, null);
+            M0 = ag6.M0(2131751897, null);
         }
         c41Var.G(i2, i3, M0).j();
     }

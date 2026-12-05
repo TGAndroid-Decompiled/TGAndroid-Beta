@@ -69,14 +69,14 @@ public class RtpReceiver {
     public void SetObserver(Observer observer) {
         NativeLifecycleLock nativeLifecycleLock = this.lifecycleLock;
         if (observer == null) {
-            nativeLifecycleLock.runIfAlive(new ex9(this));
+            nativeLifecycleLock.runIfAlive(new ly9(this));
         } else {
-            nativeLifecycleLock.run(new md8(this, observer, (byte) 28));
+            nativeLifecycleLock.run(new ue8(this, observer, (byte) 28));
         }
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new ex9(this));
+        this.lifecycleLock.dispose(new ly9(this));
     }
 
     public long getNativeRtpReceiver() {
@@ -84,15 +84,15 @@ public class RtpReceiver {
     }
 
     public RtpParameters getParameters() {
-        return (RtpParameters) this.lifecycleLock.call(new dx9((byte) 0));
+        return (RtpParameters) this.lifecycleLock.call(new zv9((byte) 5));
     }
 
     public String id() {
-        return (String) this.lifecycleLock.call(new dx9((byte) 1));
+        return (String) this.lifecycleLock.call(new zv9((byte) 6));
     }
 
     public void setFrameDecryptor(FrameDecryptor frameDecryptor) {
-        this.lifecycleLock.run(new jk9(frameDecryptor, (byte) 15));
+        this.lifecycleLock.run(new pl9(frameDecryptor, (byte) 15));
     }
 
     public MediaStreamTrack track() {

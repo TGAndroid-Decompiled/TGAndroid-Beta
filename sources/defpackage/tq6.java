@@ -1,3 +1,4 @@
 package defpackage;
-public final class tq6 extends Exception {
+public interface tq6 {
+    uq6 a(rp rpVar);
 }

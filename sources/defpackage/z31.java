@@ -4,7 +4,9 @@ import android.content.Context;
 import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
+import java.util.HashSet;
 import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
@@ -19,6 +21,7 @@ public final class z31 extends ClickableSpan {
 
     @Override
     public final void onClick(View view) {
+        e97 e97Var;
         GroupCallMessage groupCallMessage;
         byte b = this.a;
         Object obj = this.b;
@@ -27,50 +30,70 @@ public final class z31 extends ClickableSpan {
                 ((c41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 return;
             case 1:
-                vf1 vf1Var = (vf1) obj;
-                Context context = vf1Var.getContext();
-                l11.u(context, "https://fragment.com/username/" + ((wf1) vf1Var.N).e.r);
+                uf1 uf1Var = (uf1) obj;
+                Context context = uf1Var.getContext();
+                l11.u(context, "https://fragment.com/username/" + ((vf1) uf1Var.N).e.r);
                 return;
             case 2:
-                ((yg1) obj).finishFragment();
+                ((xg1) obj).finishFragment();
                 return;
             case 3:
                 ((sv0) obj).run();
                 return;
             case 4:
-                q52 q52Var = (q52) obj;
-                ywc.O0(q52Var.J, q52Var.c, q52Var.getContext());
+                p52 p52Var = (p52) obj;
+                pyc.O0(p52Var.J, p52Var.c, p52Var.getContext());
                 return;
             case 5:
-                rd5 rd5Var = (rd5) obj;
-                od5 od5Var = rd5Var.J;
-                if (od5Var != null && (groupCallMessage = rd5Var.I) != null) {
-                    ((ib5) od5Var).a(groupCallMessage);
+                ic4 ic4Var = (ic4) obj;
+                ec4 ec4Var = ic4Var.P;
+                if (ec4Var != null && (e97Var = ic4Var.Q) != null) {
+                    gr7 gr7Var = (gr7) ec4Var;
+                    if (gr7Var.n3 == 0) {
+                        ts7 ts7Var = gr7Var.E3.o0;
+                        TLRPC.Message message = e97Var.k;
+                        ts7Var.getClass();
+                        String g = ts7.g(message);
+                        HashSet hashSet = ts7Var.h;
+                        if (!hashSet.remove(g)) {
+                            hashSet.add(g);
+                        }
+                        ts7Var.b.a(message);
+                        return;
+                    }
                     return;
                 }
                 return;
             case 6:
-                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
+                zd5 zd5Var = (zd5) obj;
+                wd5 wd5Var = zd5Var.J;
+                if (wd5Var != null && (groupCallMessage = zd5Var.I) != null) {
+                    ((qb5) wd5Var).a(groupCallMessage);
+                    return;
+                }
                 return;
             case 7:
-                k86 k86Var = ((c86) obj).c;
-                bo0.y0(k86Var.n1, k86Var.H0, k86Var.R1, null);
+                ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
                 return;
             case 8:
-                ((fk6) obj).p(false);
+                u86 u86Var = ((m86) obj).c;
+                bo0.y0(u86Var.n1, u86Var.H0, u86Var.R1, null);
                 return;
             case 9:
+                ((pk6) obj).p(false);
                 return;
             case 10:
-                ((ehb) obj).S1.T();
                 return;
             case 11:
-                k0d k0dVar = (k0d) obj;
-                ywc.O0(k0d.e0(k0dVar), k0dVar.getResourceProvider(), k0dVar.getParentActivity());
+                ((rib) obj).S1.T();
+                return;
+            case 12:
+                x1d x1dVar = (x1d) obj;
+                pyc.O0(x1d.e0(x1dVar), x1dVar.getResourceProvider(), x1dVar.getParentActivity());
                 return;
             default:
-                z0d z0dVar = (z0d) obj;
-                ywc.O0(z0d.d0(z0dVar), z0dVar.getResourceProvider(), z0dVar.getParentActivity());
+                n2d n2dVar = (n2d) obj;
+                pyc.O0(n2d.d0(n2dVar), n2dVar.getResourceProvider(), n2dVar.getParentActivity());
                 return;
         }
     }
@@ -97,45 +120,49 @@ public final class z31 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 return;
             case 4:
-                textPaint.setColor(wtb.v0(wtb.Fi, ((q52) obj).c));
+                textPaint.setColor(lvb.v0(lvb.Fi, ((p52) obj).c));
                 textPaint.setUnderlineText(false);
                 return;
             case 5:
+                textPaint.setColor(lvb.v0(lvb.J6, ((ic4) obj).b));
+                textPaint.setUnderlineText(false);
                 return;
             case 6:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
                 return;
             case 7:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                int i = wtb.Xc;
-                k86 k86Var = ((c86) obj).c;
-                int i2 = k86.N2;
-                textPaint.setColor(wtb.v0(i, k86Var.H0));
                 return;
             case 8:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
+                int i = lvb.Xc;
+                u86 u86Var = ((m86) obj).c;
+                int i2 = u86.N2;
+                textPaint.setColor(lvb.v0(i, u86Var.H0));
                 return;
             case 9:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                Integer num = ((qq8) obj).l2;
+                return;
+            case 10:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                Integer num = ((zr8) obj).l2;
                 if (num != null) {
                     textPaint.setColor(num.intValue());
                     return;
                 }
                 return;
-            case 10:
+            case 11:
                 textPaint.setUnderlineText(false);
                 return;
-            case 11:
-                textPaint.setColor(((k0d) obj).getThemedColor(wtb.Fi));
+            case 12:
+                textPaint.setColor(((x1d) obj).getThemedColor(lvb.Fi));
                 textPaint.setUnderlineText(false);
                 return;
             default:
-                textPaint.setColor(((z0d) obj).getThemedColor(wtb.Fi));
+                textPaint.setColor(((n2d) obj).getThemedColor(lvb.Fi));
                 textPaint.setUnderlineText(false);
                 return;
         }

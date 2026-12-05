@@ -1,17 +1,6 @@
 package defpackage;
-public final class fve implements xv7 {
-    public static final fve a = new Object();
-
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class fve {
+    public static final java.io.Serializable a(defpackage.op4 r4, defpackage.pp4 r5, defpackage.wy2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fve.a(op4, pp4, wy2):java.io.Serializable");
     }
 }

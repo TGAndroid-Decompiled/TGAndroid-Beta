@@ -1,14 +1,17 @@
 package defpackage;
-public final class ote {
-    public final i4f a;
-    public final qse b;
-    public final cse c;
-    public final oze d;
+public final class ote implements gx7 {
+    public static final ote a = new Object();
 
-    public ote(hea heaVar) {
-        this.a = (i4f) heaVar.a;
-        this.b = (qse) heaVar.b;
-        this.c = (cse) heaVar.c;
-        this.d = (oze) heaVar.d;
+    static {
+        wub.z(wub.r(jxd.class, new bwd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

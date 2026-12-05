@@ -1,54 +1,15 @@
 package defpackage;
+public final class znc extends b43 {
+    public final l48 b;
+    public final l48 c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public int g;
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class znc extends ViewOutlineProvider {
-    public final boolean a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-
-    public znc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
-    }
-
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        int i;
-        int i2;
-        int i3;
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i4 = 0;
-        int i5 = this.b;
-        if (z) {
-            i = 0;
-        } else {
-            i = i5;
-        }
-        int i6 = -i;
-        if (this.c) {
-            i2 = 0;
-        } else {
-            i2 = i5;
-        }
-        int i7 = -i2;
-        if (this.d) {
-            i3 = 0;
-        } else {
-            i3 = i5;
-        }
-        int i8 = width + i3;
-        if (!this.e) {
-            i4 = i5;
-        }
-        outline.setRoundRect(i6, i7, i8, height + i4, i5);
+    public znc(j9c j9cVar) {
+        super(j9cVar);
+        this.b = new l48(aod.a);
+        this.c = new l48(4);
     }
 }

@@ -1,9 +1,16 @@
 package defpackage;
 
-import android.graphics.Canvas;
+import android.os.Build;
 public abstract class e0e {
-    public abstract void b(Canvas canvas, x25 x25Var);
+    public static final int a;
 
-    public void a() {
+    static {
+        int i;
+        if (Build.VERSION.SDK_INT >= 31) {
+            i = 33554432;
+        } else {
+            i = 0;
+        }
+        a = i;
     }
 }

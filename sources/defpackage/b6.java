@@ -12,32 +12,32 @@ import android.widget.TextView;
 public final class b6 extends FrameLayout {
     public final byte a;
 
-    public b6(Context context, int i, String str, CharSequence charSequence, stb stbVar) {
+    public b6(Context context, int i, String str, CharSequence charSequence, hvb hvbVar) {
         super(context);
         this.a = (byte) 4;
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = wtb.G6;
-        uub.s(imageView, i2, stbVar, PorterDuff.Mode.SRC_IN);
+        int i2 = lvb.G6;
+        jwb.s(imageView, i2, hvbVar, PorterDuff.Mode.SRC_IN);
         imageView.setImageResource(i);
-        addView(imageView, sye.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
+        addView(imageView, j0f.d(24, 24.0f, 51, 0.0f, 5.0f, 18.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, sye.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
-        oa6 oa6Var = new oa6(context, null);
-        oa6Var.setTypeface(pl.o());
-        oa6Var.setTextSize(1, 14.0f);
-        uub.X(oa6Var, i2, stbVar);
-        int i3 = wtb.Xc;
-        uub.G(oa6Var, i3, stbVar);
-        oa6Var.setText(str);
-        linearLayout.addView(oa6Var, sye.t(-1, -2, 55, 0, 0, 0, 2));
-        oa6 oa6Var2 = new oa6(context, null);
-        oa6Var2.setTextSize(1, 14.0f);
-        uub.X(oa6Var2, wtb.y6, stbVar);
-        uub.G(oa6Var2, i3, stbVar);
-        oa6Var2.setText(charSequence);
-        linearLayout.addView(oa6Var2, sye.t(-1, -2, 55, 0, 0, 0, 0));
+        addView(linearLayout, j0f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        ya6 ya6Var = new ya6(context, null);
+        ya6Var.setTypeface(pl.o());
+        ya6Var.setTextSize(1, 14.0f);
+        jwb.X(ya6Var, i2, hvbVar);
+        int i3 = lvb.Xc;
+        jwb.G(ya6Var, i3, hvbVar);
+        ya6Var.setText(str);
+        linearLayout.addView(ya6Var, j0f.t(-1, -2, 55, 0, 0, 0, 2));
+        ya6 ya6Var2 = new ya6(context, null);
+        ya6Var2.setTextSize(1, 14.0f);
+        jwb.X(ya6Var2, lvb.y6, hvbVar);
+        jwb.G(ya6Var2, i3, hvbVar);
+        ya6Var2.setText(charSequence);
+        linearLayout.addView(ya6Var2, j0f.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     @Override
@@ -86,16 +86,16 @@ public final class b6 extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 1:
-                int intrinsicHeight = wtb.i3.getIntrinsicHeight();
-                wtb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                wtb.i3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), wtb.j2);
+                int intrinsicHeight = lvb.i3.getIntrinsicHeight();
+                lvb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                lvb.i3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), lvb.j2);
                 return;
             case 29:
-                int intrinsicHeight2 = wtb.i3.getIntrinsicHeight();
-                wtb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
-                wtb.i3.draw(canvas);
-                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), wtb.j2);
+                int intrinsicHeight2 = lvb.i3.getIntrinsicHeight();
+                lvb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight2);
+                lvb.i3.draw(canvas);
+                canvas.drawRect(0.0f, intrinsicHeight2, getMeasuredWidth(), getMeasuredHeight(), lvb.j2);
                 return;
             default:
                 super.onDraw(canvas);
@@ -225,19 +225,19 @@ public final class b6 extends FrameLayout {
         super(context);
         this.a = (byte) 21;
         setPadding(0, pl.M(7.0f), 0, pl.M(7.0f));
-        ImageView k = en4.k(context, i);
+        ImageView k = tg4.k(context, i);
         k.setScaleType(ImageView.ScaleType.CENTER);
-        int i2 = wtb.j5;
-        uub.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
-        boolean z = qf6.a0;
-        addView(k, sye.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
+        int i2 = lvb.j5;
+        jwb.s(k, i2, null, PorterDuff.Mode.MULTIPLY);
+        boolean z = ag6.a0;
+        addView(k, j0f.d(24, 24.0f, (z ? 5 : 3) | 16, z ? 0.0f : 22.0f, 0.0f, z ? 22.0f : 0.0f, 0.0f));
         TextView textView = new TextView(context);
-        uub.X(textView, i2, null);
+        jwb.X(textView, i2, null);
         textView.setTextSize(1, 14.0f);
-        textView.setGravity(qf6.a0 ? 5 : 3);
+        textView.setGravity(ag6.a0 ? 5 : 3);
         textView.setText(str);
-        boolean z2 = qf6.a0;
-        addView(textView, sye.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
+        boolean z2 = ag6.a0;
+        addView(textView, j0f.d(-1, -2.0f, 23, z2 ? 0.0f : 61.0f, 0.0f, z2 ? 61.0f : 0.0f, 0.0f));
     }
 
     public b6(Context context, byte b) {

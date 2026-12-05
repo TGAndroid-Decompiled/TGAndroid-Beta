@@ -1,10 +1,10 @@
 package defpackage;
 public interface l01 {
-    void a(float f);
+    void a(String str);
 
-    void b(s01 s01Var);
+    void b(float f);
 
-    void c(String str);
+    void c(s01 s01Var);
 
     void d(long j);
 

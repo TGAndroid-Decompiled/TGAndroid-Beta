@@ -1,34 +1,27 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-public final class nq7 extends View implements by5 {
-    public final Paint a;
-    public int b;
-    public int c;
-    public final xq7 d;
+import android.animation.ValueAnimator;
+public final class nq7 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final lr7 b;
 
-    public nq7(xq7 xq7Var, Context context) {
-        super(context);
-        this.d = xq7Var;
-        this.a = new Paint();
+    public nq7(lr7 lr7Var, byte b) {
+        this.a = b;
+        this.b = lr7Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        int themedColor = this.d.getThemedColor(wtb.d6);
-        Paint paint = this.a;
-        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
-            this.b = themedColor;
-            this.c = getHeight();
-            int alpha = Color.alpha(themedColor);
-            paint.setShader(new LinearGradient(0.0f, a10.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{mo2.o(themedColor, (alpha * 232) / 285), mo2.o(themedColor, (alpha * 176) / 285), mo2.o(themedColor, (alpha * 96) / 285), mo2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        lr7 lr7Var = this.b;
+        switch (b) {
+            case 0:
+                lr7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lr7Var.Z1();
+                return;
+            default:
+                lr7Var.k1();
+                return;
         }
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

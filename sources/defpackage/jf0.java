@@ -25,8 +25,8 @@ public final class jf0 extends ng0 {
             this.o0 = i;
             int i2 = this.o0;
             if (i2 < this.n0) {
-                l(canvas, (tl1) arrayList.get(i2));
-                p(canvas, (tl1) arrayList.get(this.o0));
+                l(canvas, (sl1) arrayList.get(i2));
+                p(canvas, (sl1) arrayList.get(this.o0));
                 i = this.o0 + 1;
             } else {
                 j(canvas);

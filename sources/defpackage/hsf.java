@@ -1,42 +1,25 @@
 package defpackage;
 
-import android.os.IBinder;
-import android.os.IInterface;
-public final class hsf extends o35 {
-    @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hsf extends bcd {
+    public final psf Z(ix7 ix7Var, bsf bsfVar) {
+        psf createFromParcel;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = vtd.a;
+        obtain.writeStrongBinder(ix7Var);
+        obtain.writeInt(1);
+        bsfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 3);
+        Parcelable.Creator<psf> creator = psf.CREATOR;
+        if (T.readInt() == 0) {
+            createFromParcel = null;
+        } else {
+            createFromParcel = creator.createFromParcel(T);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        if (queryLocalInterface instanceof tne) {
-            return (tne) queryLocalInterface;
-        }
-        return new tne(iBinder);
-    }
-
-    @Override
-    public final bb4[] f() {
-        return rpd.b;
-    }
-
-    @Override
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        psf psfVar = createFromParcel;
+        T.recycle();
+        return psfVar;
     }
 }

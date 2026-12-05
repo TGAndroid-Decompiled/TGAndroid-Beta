@@ -1,66 +1,24 @@
 package defpackage;
+public final class sbc implements l36, k36 {
+    public final ncc a;
+    public final e97 b;
+    public final u21 c;
+    public final qq2 d;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class sbc extends lg4 {
-    public final bcc Y;
-
-    public sbc(bcc bccVar, int i, rbc rbcVar) {
-        super(5, i, rbcVar);
-        this.Y = bccVar;
+    public sbc(ncc nccVar, e97 e97Var, u21 u21Var, qq2 qq2Var) {
+        this.a = nccVar;
+        this.b = e97Var;
+        this.c = u21Var;
+        this.d = qq2Var;
     }
 
     @Override
-    public final boolean A1() {
-        bcc bccVar = this.Y;
-        if (bccVar.n.getAdapter() == bccVar.w) {
-            return true;
-        }
-        return false;
+    public final void a(String str) {
+        pl.e3(new y3b(this.a, this.b, str, this.c, this.d, (byte) 9));
     }
 
     @Override
-    public final boolean X0() {
-        return qf6.a0;
-    }
-
-    @Override
-    public final int n0(int i, ej2 ej2Var, md9 md9Var) {
-        int i2;
-        View m;
-        bcc bccVar = this.Y;
-        if (bccVar.O) {
-            return super.n0(i, ej2Var, md9Var);
-        }
-        int i3 = 0;
-        if (bccVar.M != null) {
-            return 0;
-        }
-        if (bccVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                rbc rbcVar = bccVar.n;
-                View q = q(i3);
-                rbcVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = bccVar.r.m(i2)) != null && m.getTop() - i > pl.M(58.0f)) {
-                i = m.getTop() - pl.M(58.0f);
-            }
-        }
-        return super.n0(i, ej2Var, md9Var);
-    }
-
-    @Override
-    public final boolean x0() {
-        return false;
+    public final void l(Exception exc) {
+        pl.e3(new qza(this.a, this.b, this.c, this.d, (byte) 17));
     }
 }

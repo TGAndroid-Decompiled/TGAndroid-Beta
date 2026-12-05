@@ -1,34 +1,28 @@
 package defpackage;
-public final class mh9 implements Runnable {
-    public final byte a;
-    public final yi9 b;
 
-    public mh9(yi9 yi9Var, byte b) {
-        this.a = b;
-        this.b = yi9Var;
+import android.view.animation.Interpolator;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+public final class mh9 implements Iterable {
+    public final kb6 a;
+
+    public mh9(lh9 lh9Var, Interpolator interpolator, long j) {
+        this.a = new kb6(new cq4(this, lh9Var, false, (byte) 23), interpolator, j);
+    }
+
+    public final void h(Object obj, boolean z) {
+        List list;
+        if (obj != null) {
+            list = Collections.singletonList(obj);
+        } else {
+            list = null;
+        }
+        this.a.m(list, z);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        yi9 yi9Var = this.b;
-        switch (b) {
-            case 0:
-                pi9 pi9Var = yi9Var.e;
-                if (pi9Var != null) {
-                    pi9Var.s(yi9Var.K);
-                    return;
-                }
-                return;
-            case 1:
-                yi9Var.e.t(oi9.a);
-                return;
-            case 2:
-                yi9Var.e.t(oi9.b);
-                return;
-            default:
-                yi9Var.e.t(oi9.c);
-                return;
-        }
+    public final Iterator iterator() {
+        return this.a.b.iterator();
     }
 }

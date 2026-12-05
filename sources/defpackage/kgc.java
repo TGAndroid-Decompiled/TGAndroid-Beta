@@ -1,129 +1,138 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.RadialProgress2;
-import org.telegram.ui.IUpdateLayout;
-public final class kgc extends IUpdateLayout {
-    public FrameLayout a;
-    public RadialProgress2 b;
-    public hi2 c;
-    public final Activity d;
-    public final ViewGroup e;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_update;
+public final class kgc {
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean g;
+    public final ArrayList b = new ArrayList();
+    public final ggc f = new ggc(this, (byte) 0);
 
-    public kgc(Activity activity, ViewGroup viewGroup) {
-        super(activity, viewGroup);
-        this.d = activity;
-        this.e = viewGroup;
-    }
-
-    @Override
-    public final void createUpdateUI(int i) {
-        ViewGroup viewGroup = this.e;
-        if (viewGroup != null && this.a == null) {
-            Activity activity = this.d;
-            FrameLayout frameLayout = new FrameLayout(activity);
-            this.a = frameLayout;
-            frameLayout.setVisibility(4);
-            this.a.setTranslationY(pl.M(44.0f));
-            this.a.setBackground(wtb.f0(1090519039, 2, -1));
-            viewGroup.addView(this.a, sye.e(-1, 44, 83));
-            this.a.setOnClickListener(new w0(this, i, (byte) 28));
-            hi2 hi2Var = new hi2(this, activity);
-            this.c = hi2Var;
-            hi2Var.setTextSize(pl.M(15.0f));
-            this.c.setTypeface(pl.o());
-            this.c.setTextColor(-1);
-            this.c.setGravity(17);
-            this.a.addView(this.c, sye.g());
-            this.c.c(qf6.M0(2131754214, null), false, true);
-            RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
-            this.b = radialProgress2;
-            int i2 = wtb.Fi;
-            radialProgress2.setColors(-1, -1, wtb.w0(null, i2, false), wtb.w0(null, i2, false));
-            this.b.p(0, 0, pl.M(22.0f), pl.M(22.0f));
-            this.b.setCircleRadius(pl.M(11.0f));
-            this.b.setAsMini();
+    public kgc(int i) {
+        this.a = i;
+        if (!this.c && !this.d) {
+            this.d = true;
+            ak7.a0(i).a.b(new ggc(this, (byte) 2));
         }
     }
 
-    @Override
-    public final void updateAppUpdateViews(int i, boolean z) {
-        ki0 ki0Var;
-        int i2;
-        if (this.e != null) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            ni0 e = ni0.e();
-            String str = e.a;
-            if (str != null && (i2 = e.b) != 0) {
-                ki0Var = new ki0(str, i2, e.c);
-            } else {
-                ki0Var = null;
+    public final void a() {
+        this.b.clear();
+        d();
+        rt7.f(this.a).k(rt7.g3, new Object[0]);
+        e();
+    }
+
+    public final void b(TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        ArrayList arrayList;
+        int i = 0;
+        while (true) {
+            arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
             }
-            if (ki0Var != null) {
-                createUpdateUI(i);
-                File g = a.a.g();
-                if (g != null && g.exists()) {
-                    this.b.setIcon(15, true, z);
-                    this.c.c(qf6.M0(2131754210, null), z, true);
-                } else {
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    boolean z2 = ni0.e().j;
-                    RadialProgress2 radialProgress2 = this.b;
-                    if (z2) {
-                        radialProgress2.setIcon(3, true, z);
-                        RadialProgress2 radialProgress22 = this.b;
-                        ((ApplicationLoaderImpl) a.a).getClass();
-                        radialProgress22.o(true, ni0.e().k);
-                        ((ApplicationLoaderImpl) a.a).getClass();
-                        this.c.c(qf6.a0(null, null, 2131754211, Integer.valueOf((int) (ni0.e().k * 100.0f))), z, true);
-                    } else {
-                        radialProgress2.setIcon(2, true, z);
-                        this.c.c(qf6.M0(2131754214, null), z, true);
-                    }
+            jgc jgcVar = (jgc) arrayList.get(i);
+            if (jgcVar != null && !jgcVar.a && jgcVar.b == tL_updateNewAuthorization.hash) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        if (tL_updateNewAuthorization.unconfirmed) {
+            arrayList.add(new jgc(this, tL_updateNewAuthorization));
+        }
+        rt7.f(this.a).k(rt7.g3, new Object[0]);
+        e();
+        d();
+    }
+
+    public final void c(TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                jgc jgcVar = (jgc) arrayList.get(i);
+                if (jgcVar != null && jgcVar.a && jgcVar.c == tL_updateNewBotConnection.bot_id) {
+                    arrayList.remove(i);
+                    i--;
                 }
-                if (this.a.getTag() == null) {
-                    this.a.setVisibility(0);
-                    this.a.setTag(1);
-                    FrameLayout frameLayout = this.a;
-                    if (z) {
-                        frameLayout.animate().translationY(0.0f).setInterpolator(k63.g).setListener(null).setDuration(180L).start();
-                        return;
-                    } else {
-                        frameLayout.setTranslationY(0.0f);
-                        return;
-                    }
-                }
+                i++;
+            } else {
+                arrayList.add(new jgc(this, tL_updateNewBotConnection));
+                rt7.f(this.a).k(rt7.g3, new Object[0]);
+                e();
+                d();
                 return;
             }
-            FrameLayout frameLayout2 = this.a;
-            if (frameLayout2 != null && frameLayout2.getTag() != null) {
-                this.a.setTag(null);
-                FrameLayout frameLayout3 = this.a;
-                if (z) {
-                    frameLayout3.animate().translationY(pl.M(44.0f)).setInterpolator(k63.g).setListener(new kfb(this, (byte) 14)).setDuration(180L).start();
-                    return;
-                }
-                frameLayout3.setTranslationY(pl.M(44.0f));
-                this.a.setVisibility(4);
-            }
         }
     }
 
-    @Override
-    public final void updateFileProgress(Object[] objArr) {
-        if (this.a != null && this.c != null) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            if (ni0.e().j) {
-                ((ApplicationLoaderImpl) a.a).getClass();
-                float f = ni0.e().k;
-                this.b.o(true, f);
-                this.c.setText(qf6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
-                this.a.invalidate();
+    public final void d() {
+        if (this.g) {
+            return;
+        }
+        if (this.d) {
+            this.e = true;
+            return;
+        }
+        this.g = true;
+        ak7.a0(this.a).a.b(new ggc(this, (byte) 1));
+    }
+
+    public final void e() {
+        ggc ggcVar = this.f;
+        pl.r(ggcVar);
+        ArrayList arrayList = this.b;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            int i = 0;
+            long j = Long.MAX_VALUE;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                j = Math.min(j, ((jgc) obj).a());
+            }
+            if (j == Long.MAX_VALUE) {
+                return;
+            }
+            pl.f3(ggcVar, Math.max(0L, j * 1000));
+        }
+    }
+
+    public final void f(boolean z, ArrayList arrayList, fkc fkcVar) {
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        boolean[] zArr = new boolean[arrayList2.size()];
+        fkc[] fkcVarArr = new fkc[arrayList2.size()];
+        for (int i = 0; i < arrayList2.size(); i++) {
+            fkcVarArr[i] = new o42(zArr, i, z, (jgc) arrayList2.get(i));
+        }
+        Utilities.B(new kf7(this, zArr, arrayList2, z, fkcVar, (byte) 24), fkcVarArr);
+        if (z) {
+            HashSet hashSet = new HashSet();
+            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                hashSet.add(Long.valueOf(((jgc) arrayList2.get(i2)).b));
+            }
+            int i3 = 0;
+            while (true) {
+                ArrayList arrayList3 = this.b;
+                if (i3 >= arrayList3.size()) {
+                    break;
+                }
+                if (hashSet.contains(Long.valueOf(((jgc) arrayList3.get(i3)).b))) {
+                    arrayList3.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            if (!hashSet.isEmpty()) {
+                d();
+                rt7.f(this.a).k(rt7.g3, new Object[0]);
+                e();
             }
         }
     }

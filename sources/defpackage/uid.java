@@ -1,76 +1,55 @@
 package defpackage;
 
-import java.util.Map;
-public final class uid extends n3 {
-    public final Object b;
-    public int c;
-    public final cr2 d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class uid extends c4 {
+    public static final Parcelable.Creator<uid> CREATOR = new shd((byte) 12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public uid(cr2 cr2Var, int i) {
-        super((byte) 2, false);
-        this.d = cr2Var;
-        Object[] objArr = cr2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    public uid(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        cr2 cr2Var = this.d;
-        if (i != -1 && i < cr2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = cr2Var.d;
-            objArr.getClass();
-            if (ycf.a(obj, objArr[i2])) {
-                return;
+    public final boolean equals(Object obj) {
+        if (obj instanceof uid) {
+            uid uidVar = (uid) obj;
+            if (this.a == uidVar.a && this.b == uidVar.b && this.c == uidVar.c && this.d == uidVar.d) {
+                return true;
             }
         }
-        Object obj2 = cr2.w;
-        this.c = cr2Var.s(obj);
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        StringBuilder o = zt2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        o.append(this.d);
+        o.append(" system time ms: ");
+        o.append(this.c);
+        return o.toString();
     }
 
     @Override
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override
-    public final Object getValue() {
-        cr2 cr2Var = this.d;
-        Map m = cr2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = cr2Var.e;
-        objArr.getClass();
-        return objArr[i];
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        cr2 cr2Var = this.d;
-        Map m = cr2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            cr2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = cr2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        q6f.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        q6f.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        q6f.s(parcel, r);
     }
 }

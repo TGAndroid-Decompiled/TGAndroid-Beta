@@ -15,7 +15,7 @@ public final class k61 extends m61 {
         int i2 = this.f;
         if (((i2 - (i + 1)) | i) < 0) {
             if (i < 0) {
-                throw new ArrayIndexOutOfBoundsException(ep9.j(i, "Index < 0: "));
+                throw new ArrayIndexOutOfBoundsException(io9.j(i, "Index < 0: "));
             }
             throw new ArrayIndexOutOfBoundsException(a10.h(i, i2, "Index > length: ", ", "));
         }

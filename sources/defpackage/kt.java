@@ -3,7 +3,7 @@ package defpackage;
 import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.o;
-public final class kt implements gj8, cc9, k8 {
+public final class kt implements ok8, jd9, l8 {
     public final o a;
 
     public kt(o oVar) {
@@ -11,7 +11,7 @@ public final class kt implements gj8, cc9, k8 {
     }
 
     @Override
-    public final void a(float[] fArr) {
+    public final void b(float[] fArr) {
         o oVar = this.a;
         fArr[0] = oVar.K0;
         fArr[1] = oVar.v0[0].b.getMeasuredHeight();
@@ -28,10 +28,10 @@ public final class kt implements gj8, cc9, k8 {
     }
 
     @Override
-    public final void j(KeyEvent keyEvent) {
+    public final void m(KeyEvent keyEvent) {
         o oVar;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (oVar = this.a).I) != null && m8Var.isShowing()) {
+        n8 n8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (oVar = this.a).I) != null && n8Var.isShowing()) {
             oVar.I.d(true);
         }
     }

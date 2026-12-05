@@ -1,75 +1,108 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class oib implements Comparable, Parcelable {
-    public static final Parcelable.Creator<oib> CREATOR = new k17((byte) 20);
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final int b;
-    public final int c;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import java.util.Arrays;
+public final class oib extends FrameLayout {
+    public final Rect a;
+    public final Rect b;
+    public RenderNode c;
+    public final bjb d;
 
-    static {
-        String str = hic.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public oib(Parcel parcel) {
-        this.a = parcel.readInt();
-        this.b = parcel.readInt();
-        this.c = parcel.readInt();
+    public oib(bjb bjbVar, Activity activity) {
+        super(activity);
+        this.d = bjbVar;
+        this.a = new Rect();
+        this.b = new Rect();
     }
 
     @Override
-    public final int compareTo(Object obj) {
-        oib oibVar = (oib) obj;
-        int i = this.a - oibVar.a;
-        if (i == 0 && (i = this.b - oibVar.b) == 0) {
-            return this.c - oibVar.c;
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        RecordingCanvas recordingCanvas;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 31 && canvas.isHardwareAccelerated() && !pl.n0) {
+            RenderNode renderNode = this.c;
+            if (renderNode == null) {
+                renderNode = new RenderNode("StoryRecorder.PreviewView");
+                this.c = renderNode;
+            }
+            renderNode.setPosition(0, 0, getWidth(), getHeight());
+            recordingCanvas = this.c.beginRecording();
+            z = true;
+        } else {
+            z = false;
+            recordingCanvas = canvas;
         }
-        return i;
+        super.dispatchDraw(recordingCanvas);
+        if (z && i >= 31) {
+            this.c.endRecording();
+            rm0 rm0Var = this.d.s0;
+            if (rm0Var != null) {
+                rm0Var.g(this, this.c);
+            }
+            canvas.drawRenderNode(this.c);
+        }
     }
 
     @Override
-    public final int describeContents() {
-        return 0;
+    public final void invalidate() {
+        ValueAnimator valueAnimator = this.d.F;
+        if (valueAnimator != null && valueAnimator.isRunning()) {
+            return;
+        }
+        super.invalidate();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (Build.VERSION.SDK_INT >= 29) {
+            int i5 = i3 - i;
+            int i6 = i4 - i2;
+            int M = pl.M(40.0f);
+            Rect rect = this.a;
+            rect.set(0, i6 - pl.M(120.0f), M, i6);
+            Rect rect2 = this.b;
+            rect2.set(i5 - pl.M(40.0f), i6 - pl.M(120.0f), i5, i6);
+            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        bjb bjbVar = this.d;
+        cf8 cf8Var = bjbVar.G1;
+        if (cf8Var != null) {
+            rc9 rc9Var = cf8Var.e;
+            rc9Var.a = 0.0f;
+            rc9Var.b = 0.0f;
+            rc9Var.c = cf8Var.getMeasuredWidth();
+            rc9Var.d = bjbVar.G1.getMeasuredHeight();
+        }
+        af8 af8Var = bjbVar.F1;
+        if (af8Var != null) {
+            sta staVar = af8Var.d;
+            staVar.a = af8Var.getMeasuredWidth();
+            staVar.b = bjbVar.F1.getMeasuredHeight();
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        xib xibVar = this.d.w2;
+        if (xibVar != null) {
+            xibVar.h(motionEvent);
             return true;
         }
-        if (obj != null && oib.class == obj.getClass()) {
-            oib oibVar = (oib) obj;
-            if (this.a == oibVar.a && this.b == oibVar.b && this.c == oibVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((this.a * 31) + this.b) * 31) + this.c;
-    }
-
-    public final String toString() {
-        return this.a + "." + this.b + "." + this.c;
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a);
-        parcel.writeInt(this.b);
-        parcel.writeInt(this.c);
-    }
-
-    public oib(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+        return super.onTouchEvent(motionEvent);
     }
 }

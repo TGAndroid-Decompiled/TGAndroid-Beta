@@ -9,8 +9,8 @@ public final class oj {
     public final int g;
     public final int h;
 
-    public oj(defpackage.stb r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj.<init>(stb):void");
+    public oj(defpackage.hvb r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.oj.<init>(hvb):void");
     }
 
     public oj(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9) {

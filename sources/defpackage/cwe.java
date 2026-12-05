@@ -1,19 +1,47 @@
 package defpackage;
-public final class cwe extends kde {
+public final class cwe extends afe {
     private static final cwe zzb;
     private int zzd;
-    private int zzf;
-    private mue zzi;
-    private boolean zzj;
-    private boolean zzk;
-    private String zze = "";
-    private eee zzg = pde.e;
-    private iee zzh = wle.e;
+    private int zze;
+    private int zzg;
+    private int zzi;
+    private String zzf = "";
+    private String zzh = "";
 
     static {
         cwe cweVar = new cwe();
         zzb = cweVar;
-        kde.k(cwe.class, cweVar);
+        afe.k(cwe.class, cweVar);
+    }
+
+    public static void n(cwe cweVar, String str) {
+        cweVar.zzd |= 8;
+        cweVar.zzh = str;
+    }
+
+    public static void o(cwe cweVar, String str) {
+        str.getClass();
+        cweVar.zzd |= 2;
+        cweVar.zzf = str;
+    }
+
+    public static void p(cwe cweVar, int i) {
+        cweVar.zzd |= 16;
+        cweVar.zzi = i;
+    }
+
+    public static void q(cwe cweVar, int i) {
+        cweVar.zzg = wub.e(i);
+        cweVar.zzd |= 4;
+    }
+
+    public static void r(cwe cweVar, int i) {
+        cweVar.zzd |= 1;
+        cweVar.zze = i;
+    }
+
+    public static jve s() {
+        return (jve) zzb.f();
     }
 
     @Override
@@ -28,11 +56,11 @@ public final class cwe extends kde {
                         }
                         throw null;
                     }
-                    return new mbe(zzb);
+                    return new cde(zzb);
                 }
                 return new cwe();
             }
-            return new cme(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", g2e.f, "zzg", g2e.e, "zzh", q0f.class, "zzi", "zzj", "zzk"});
+            return new rne(zzb, "\u0004\u0005\u0000\u0001\u0001\u0007\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001\u0004᠌\u0002\u0005ဈ\u0003\u0007င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", w3e.d, "zzh", "zzi"});
         }
         return (byte) 1;
     }

@@ -1,46 +1,30 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-public final class sa8 implements r99 {
-    public final ob8 a;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+public final class sa8 implements NativeLifecycleLock.NativeRunnable {
+    public final byte a;
+    public final PeerConnection b;
+    public final boolean c;
 
-    public sa8(ob8 ob8Var) {
-        this.a = ob8Var;
+    public sa8(PeerConnection peerConnection, boolean z, byte b) {
+        this.a = b;
+        this.b = peerConnection;
+        this.c = z;
     }
 
     @Override
-    public final void k(View view, ga9 ga9Var, boolean z, boolean z2) {
-        vh7 vh7Var = new vh7(this, ga9Var, view, (byte) 29);
-        if (!z) {
-            this.a.f0(vh7Var);
-        } else {
-            vh7Var.run();
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
+        switch (b) {
+            case 0:
+                peerConnection.lambda$setAudioRecording$11(z);
+                return;
+            default:
+                peerConnection.lambda$setAudioPlayout$10(z);
+                return;
         }
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final boolean m() {
-        ((yhb) this.a.K1).b(false);
-        return false;
-    }
-
-    @Override
-    public final boolean u() {
-        return false;
-    }
-
-    @Override
-    public final void r() {
-    }
-
-    @Override
-    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

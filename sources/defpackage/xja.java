@@ -1,171 +1,115 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-public final class xja extends lc9 {
-    public final Context c;
-    public boolean d;
-    public boolean e;
-    public ArrayList f;
-    public final zja h;
+public final class xja {
+    public eh9 a;
+    public yg9 b;
+    public Paint c;
+    public Paint d;
+    public Paint e;
+    public Paint f;
+    public Paint g;
+    public oja h;
+    public float i;
+    public float j;
+    public wja k;
+    public tja l;
+    public ArrayList m;
+    public ArrayList n;
+    public Matrix o;
+    public float[] p;
 
-    public xja(zja zjaVar, Context context) {
-        this.h = zjaVar;
-        this.c = context;
+    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7 = f5 - f3;
+        float f8 = f6 - f4;
+        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
+        float f9 = ((f7 * max) + f3) - f;
+        float f10 = ((max * f8) + f4) - f2;
+        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
     }
 
-    @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f != 1) {
-            return true;
-        }
-        return false;
-    }
-
-    public final TLRPC.TL_forumTopic E(int i) {
-        int i2 = i - 1;
-        if (this.d) {
-            i2 = i - 2;
-        }
-        ArrayList arrayList = this.f;
-        if (arrayList != null && i2 >= 0 && i2 < arrayList.size()) {
-            return (TLRPC.TL_forumTopic) this.f.get(i2);
-        }
-        return null;
-    }
-
-    @Override
-    public final int b() {
-        int i;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            i = arrayList.size() + 1;
+    public final void b(Canvas canvas, sta staVar, wja wjaVar) {
+        Paint paint;
+        Paint paint2;
+        float width = (wjaVar.d / staVar.a) * canvas.getWidth();
+        float height = (wjaVar.e / staVar.b) * canvas.getHeight();
+        float M = pl.M(5.0f);
+        boolean z = wjaVar.a;
+        if (z) {
+            paint = this.d;
         } else {
-            i = 0;
+            paint = this.f;
         }
-        return i + (this.d ? 1 : 0);
+        canvas.drawCircle(width, height, M, paint);
+        float width2 = (wjaVar.d / staVar.a) * canvas.getWidth();
+        float height2 = (wjaVar.e / staVar.b) * canvas.getHeight();
+        float M2 = pl.M(5.0f);
+        if (z) {
+            paint2 = this.e;
+        } else {
+            paint2 = this.g;
+        }
+        canvas.drawCircle(width2, height2, M2, paint2);
     }
 
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
-        }
-        return 0;
+    public final void c(float f, float f2, boolean z) {
+        float[] fArr = this.p;
+        fArr[0] = f;
+        fArr[1] = f2;
+        d(z);
     }
 
-    @Override
-    public final void t(pd9 pd9Var, int i) {
-        boolean z;
-        long j;
-        int M;
-        if (pd9Var.f == 0) {
-            ika ikaVar = (ika) pd9Var.a;
-            if (i == 1 && this.d) {
-                ikaVar.setAsNewBotForumTopic(this.e);
-            } else if (this.f != null) {
-                TLRPC.TL_forumTopic E = E(i);
-                zja zjaVar = this.h;
-                TLRPC.Dialog dialog = zjaVar.t2;
-                if (E != null && zjaVar.L1.h(E.id) >= 0) {
-                    z = true;
+    public final void d(boolean z) {
+        int i;
+        float[] fArr = this.p;
+        oja ojaVar = this.h;
+        if (ojaVar != null) {
+            float f = ojaVar.h;
+            if (f != 0.0f) {
+                float f2 = fArr[0] - ojaVar.b;
+                fArr[0] = f2;
+                fArr[1] = fArr[1] - ojaVar.c;
+                if (z) {
+                    i = -1;
                 } else {
-                    z = false;
+                    i = 1;
                 }
-                aka akaVar = ikaVar.b;
-                int i2 = ikaVar.f;
-                bf0 bf0Var = ikaVar.a;
-                TextView textView = ikaVar.c;
-                if (dialog != null) {
-                    TLRPC.Chat M0 = ah7.s1(i2).M0(Long.valueOf(-dialog.id));
-                    String str = "";
-                    if (dialog.id > 0) {
-                        textView.setText(E.title);
-                        j = 0;
-                    } else if (M0 != null) {
-                        if (M0.monoforum) {
-                            j = 0;
-                            textView.setText(ah7.s1(i2).A1(vh3.n(E.from_id), false));
-                        } else {
-                            j = 0;
-                            textView.setText(E.title);
-                        }
-                    } else {
-                        j = 0;
-                        textView.setText("");
-                    }
-                    if (oe2.p0(M0)) {
-                        bf0Var.setAnimatedEmojiDrawable(null);
-                        bf0Var.setImageDrawable(null);
-                        long n = vh3.n(E.from_id);
-                        if (vh3.D(n)) {
-                            TLRPC.User X1 = ah7.s1(i2).X1(Long.valueOf(n));
-                            uub.X(textView, wtb.j5, ikaVar.h);
-                            akaVar.q(X1);
-                            if (X1 != null) {
-                                textView.setText(jx2.m(0, X1.first_name, X1.last_name));
-                            } else {
-                                textView.setText("");
-                            }
-                            bf0Var.g(X1, akaVar);
-                            bf0Var.setRoundRadius(pl.M(28.0f));
-                        } else {
-                            TLRPC.Chat M02 = ah7.s1(i2).M0(Long.valueOf(n));
-                            if (M02 != null) {
-                                textView.setText(M02.title);
-                            } else {
-                                textView.setText("");
-                            }
-                            akaVar.p(M02);
-                            bf0Var.g(M0, akaVar);
-                        }
-                    } else if (E.icon_emoji_id != j) {
-                        bf0Var.setImageDrawable(null);
-                        bf0Var.setAnimatedEmojiDrawable(new em(13, ygc.t0, E.icon_emoji_id));
-                    } else {
-                        bf0Var.setAnimatedEmojiDrawable(null);
-                        ir4 ir4Var = new ir4(E.icon_color);
-                        q66 q66Var = new q66(1, null);
-                        String upperCase = E.title.trim().toUpperCase();
-                        if (upperCase.length() >= 1) {
-                            str = upperCase.substring(0, 1);
-                        }
-                        q66Var.a(str);
-                        q66Var.i = 1.8f;
-                        qo2 qo2Var = new qo2(ir4Var, q66Var, 0, 0);
-                        qo2Var.x = true;
-                        bf0Var.setImageDrawable(qo2Var);
-                    }
-                    if (M0 != null && M0.forum && !z) {
-                        M = pl.M(16.0f);
-                    } else {
-                        M = pl.M(28.0f);
-                    }
-                    bf0Var.setRoundRadius(M);
-                    ikaVar.d = dialog.id;
-                    ikaVar.e = E.id;
-                }
+                double d = f * i;
+                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
+                double sin = Math.sin(d) * fArr[0];
+                oja ojaVar2 = this.h;
+                fArr[0] = cos + ojaVar2.b;
+                fArr[1] = ((float) xq8.d(d, fArr[1], sin)) + ojaVar2.c;
             }
         }
     }
 
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i != 0 && i != 2) {
-            view = new View(context);
-            view.setLayoutParams(new bd9(-1, a.getCurrentActionBarHeight()));
-        } else {
-            ika ikaVar = new ika(context, this.h.H0);
-            ikaVar.setLayoutParams(new bd9(-1, pl.M(100.0f)));
-            view = ikaVar;
+    public final void e() {
+        oja ojaVar;
+        eh9 eh9Var = this.a;
+        if (eh9Var != null && eh9Var.getPainting() != null && (ojaVar = this.h) != null) {
+            ojaVar.f = eh9Var.getCurrentWeight();
+            u38 painting = eh9Var.getPainting();
+            oja ojaVar2 = this.h;
+            int currentColor = eh9Var.getCurrentColor();
+            if (ojaVar2 != null) {
+                if (painting.r != null) {
+                    painting.f.f(new na5(painting, ojaVar2, currentColor, (byte) 22));
+                }
+            } else {
+                painting.getClass();
+            }
+            this.m.clear();
+            this.n.clear();
+            this.h = null;
+            dh9 dh9Var = eh9Var.a;
+            if (dh9Var != null) {
+                dh9Var.v();
+            }
+            eh9Var.e.z = true;
         }
-        return new pd9(view);
     }
 }

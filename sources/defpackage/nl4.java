@@ -1,3 +1,3 @@
 package defpackage;
-public interface nl4 {
+public class nl4 extends il4 {
 }

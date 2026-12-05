@@ -1,196 +1,171 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.content.DialogInterface;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.ThemeEditorView;
+import org.telegram.ui.Components.s;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
-public final class rg8 extends uc1 {
-    private final Path t1;
-    public final PhotoViewer u1;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ShareActivity;
+import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class rg8 implements DialogInterface.OnDismissListener {
+    public final byte a;
+    public final Object b;
 
-    public rg8(PhotoViewer photoViewer, Context context, z zVar, psa psaVar, FrameLayout frameLayout, stb stbVar, rm0 rm0Var, ze8 ze8Var) {
-        super(context, zVar, psaVar, frameLayout, stbVar, rm0Var, ze8Var);
-        this.u1 = photoViewer;
-        this.t1 = new Path();
+    public rg8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
     @Override
-    public final void A() {
-        Drawable[] drawableArr = PhotoViewer.e9;
-        this.u1.v2();
-    }
-
-    @Override
-    public final void B() {
-        z();
-        sg8 sg8Var = this.u1.W1;
-        if (sg8Var != null) {
-            sg8Var.z();
-        }
-    }
-
-    @Override
-    public final boolean G() {
-        hi8 hi8Var = this.u1.d;
-        if (hi8Var != null && hi8Var.l()) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void I() {
-        boolean z;
-        PhotoViewer photoViewer = this.u1;
-        hi8 hi8Var = photoViewer.d;
-        if (hi8Var != null && hi8Var.l() && (photoViewer.V1.M.c() || (!photoViewer.s1 && !TextUtils.isEmpty(photoViewer.d0().getText())))) {
-            z = true;
-        } else {
-            z = false;
-        }
-        D(z, true);
-    }
-
-    @Override
-    public final boolean e() {
-        PhotoViewer photoViewer = this.u1;
-        u31 u31Var = photoViewer.t7;
-        if (u31Var != null && u31.x == u31Var) {
-            return false;
-        }
-        return photoViewer.c2(photoViewer.f0);
-    }
-
-    @Override
-    public final void h(vm0 vm0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
-        int i;
-        int i2;
-        canvas.save();
-        this.t1.rewind();
-        this.t1.addRoundRect(rectF, f, f, Path.Direction.CW);
-        canvas.clipPath(this.t1);
-        PhotoViewer photoViewer = this.u1;
-        if (z2) {
-            canvas.translate(((-getX()) - photoViewer.Y1.getX()) + f2, ((-getY()) - photoViewer.Y1.getY()) + f3);
-        } else {
-            canvas.translate(f2, f3);
-        }
-        if (z) {
-            i = -8882056;
-        } else {
-            i = -14277082;
-        }
-        int p1 = wtb.p1(1.0f, i);
-        boolean z3 = false;
-        if (z2) {
-            if (z) {
-                i2 = 0;
-            } else {
-                i2 = 855638016;
-            }
-        } else {
-            i2 = 1140850688;
-        }
-        int p12 = wtb.p1(1.0f, i2);
-        boolean z4 = !z;
-        if (!z && z2) {
-            z3 = true;
-        }
-        photoViewer.Q(canvas, vm0Var, p1, p12, false, z4, z3);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        byte b;
-        if (mka.Y && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
-            return;
-        }
-        super.invalidate();
-    }
-
-    @Override
-    public final boolean l(float f, float f2) {
-        if (!this.p0 && this.u1.t4 != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void setText(CharSequence charSequence) {
-        super.setText(charSequence);
-        I();
-    }
-
-    @Override
-    public final void u(float f) {
-        int i;
-        int i2;
-        super.u(f);
-        PhotoViewer photoViewer = this.u1;
-        c7 c7Var = photoViewer.f1;
-        float f2 = 1.0f - f;
-        int i3 = 0;
-        if (c7Var.getTag() != null) {
-            i = 1;
-        } else {
-            i = 0;
-        }
-        c7Var.setAlpha(i * f2);
-        ud6 ud6Var = photoViewer.g1;
-        if (ud6Var.getTag() != null) {
-            i2 = 1;
-        } else {
-            i2 = 0;
-        }
-        ud6Var.setAlpha(i2 * f2);
-        FrameLayout frameLayout = photoViewer.X7;
-        if (frameLayout.getTag() != null) {
-            i3 = 1;
-        }
-        frameLayout.setAlpha(f2 * i3);
-    }
-
-    @Override
-    public final void w() {
-        this.N.getAdapter().c = false;
-        this.N.getAdapter().d = false;
-        this.N.getAdapter().e = false;
-        PhotoViewer photoViewer = this.u1;
-        cw1 cw1Var = photoViewer.k4;
-        mc1 mc1Var = this.N;
-        boolean z = true;
-        if (cw1Var != null) {
-            mc1Var.getAdapter().n0 = false;
-            this.N.getAdapter().V(photoViewer.k4.s8);
-            q57 adapter = this.N.getAdapter();
-            if (photoViewer.k4.e == null) {
-                z = false;
-            }
-            adapter.f0 = z;
-        } else {
-            mc1Var.getAdapter().n0 = true;
-            this.N.getAdapter().V(null);
-            this.N.getAdapter().f0 = false;
-        }
-        this.N.getAdapter().g0 = false;
-    }
-
-    @Override
-    public final void x(int r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rg8.x(int):void");
-    }
-
-    @Override
-    public final void y() {
-        mc1 mc1Var = this.N;
-        if (mc1Var != null) {
-            mc1Var.setTranslationY(((-getEditTextHeight()) - pl.M(14.0f)) - this.M.l);
+    public final void onDismiss(DialogInterface dialogInterface) {
+        u89 u89Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                ((PhotoViewer) obj).Q1 = null;
+                return;
+            case 1:
+                zr8 zr8Var = (zr8) obj;
+                ib4 ib4Var = zr8Var.i2;
+                if (ib4Var != null) {
+                    ib4Var.setDialogVisible(false);
+                }
+                zr8Var.h2.setPaused(false);
+                return;
+            case 2:
+                PrivacyControlActivity privacyControlActivity = (PrivacyControlActivity) obj;
+                boolean g = privacyControlActivity.u0.g();
+                u89 u89Var2 = privacyControlActivity.v0;
+                if (!g) {
+                    u89Var2.L(86);
+                    privacyControlActivity.w0.e.d();
+                    return;
+                }
+                u89Var2.J(0, false, false);
+                return;
+            case 3:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.a7;
+                boolean g2 = profileActivity.r0.g();
+                u89 u89Var3 = profileActivity.V;
+                if (!g2) {
+                    u89Var3.L(86);
+                    profileActivity.W.L(86);
+                    rv8 rv8Var = profileActivity.a0;
+                    if (rv8Var != null) {
+                        ov8 i = rv8.i(14, rv8Var.a);
+                        if (i != null && (u89Var = i.k) != null) {
+                            u89Var.start();
+                        }
+                    } else {
+                        profileActivity.s.d();
+                    }
+                    dsb dsbVar = profileActivity.N2;
+                    if (dsbVar != null) {
+                        dsbVar.getImageView().d();
+                        return;
+                    }
+                    return;
+                }
+                u89Var3.J(0, false, false);
+                profileActivity.W.J(0, false, false);
+                return;
+            case 4:
+                pl.v1((n52) obj);
+                return;
+            case 5:
+                ((nn9) obj).P0 = null;
+                return;
+            case 6:
+                pl.v1((a3a) obj);
+                return;
+            case 7:
+                ((g8a) obj).w(0.0f);
+                return;
+            case 8:
+                ShareActivity shareActivity = (ShareActivity) obj;
+                int i2 = ShareActivity.b;
+                if (!shareActivity.isFinishing()) {
+                    shareActivity.finish();
+                }
+                shareActivity.a = null;
+                return;
+            case 9:
+                ((pza) obj).run();
+                return;
+            case 10:
+                ((sh9) obj).run();
+                return;
+            case 11:
+                ujb ujbVar = (ujb) obj;
+                if (dialogInterface == ujbVar.v0) {
+                    ujbVar.v0 = null;
+                    ujbVar.U();
+                    return;
+                }
+                return;
+            case 12:
+                ThemeActivity themeActivity = (ThemeActivity) obj;
+                themeActivity.r = null;
+                themeActivity.h = null;
+                themeActivity.n = null;
+                return;
+            case 13:
+                ThemeEditorView themeEditorView = ((s) obj).d;
+                themeEditorView.n = null;
+                if (themeEditorView.d != null) {
+                    pl.u3(themeEditorView.j, themeEditorView.c, themeEditorView.i);
+                    try {
+                        themeEditorView.j.addView(themeEditorView.c, themeEditorView.i);
+                        themeEditorView.e();
+                        return;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                return;
+            case 14:
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj;
+                twoStepVerificationActivity.getNotificationCenter().k(56, new Object[0]);
+                twoStepVerificationActivity.finishFragment();
+                return;
+            case 15:
+                ((esc) obj).u0.b();
+                return;
+            case 16:
+                nnc nncVar = (nnc) obj;
+                if (nncVar != null) {
+                    nncVar.run();
+                    return;
+                }
+                return;
+            case 17:
+                TLRPC.User user = (TLRPC.User) obj;
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    S.presentFragment(new x1d(user));
+                    return;
+                }
+                return;
+            default:
+                x1d x1dVar = (x1d) obj;
+                EditTextBoldCursor editTextBoldCursor = x1dVar.I;
+                if (editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    pl.G3(x1dVar.I);
+                    return;
+                }
+                return;
         }
     }
 }

@@ -5,18 +5,18 @@ import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
-public final class pd extends Drawable implements ptb {
-    public final o79 a;
+public final class pd extends Drawable implements evb {
+    public final x89 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final stb e;
+    public final hvb e;
 
-    public pd(o79 o79Var, int i, int i2, int i3, stb stbVar) {
-        this.a = o79Var;
+    public pd(x89 x89Var, int i, int i2, int i3, hvb hvbVar) {
+        this.a = x89Var;
         this.c = i2;
         this.d = i3;
-        this.e = stbVar;
+        this.e = hvbVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -25,11 +25,11 @@ public final class pd extends Drawable implements ptb {
 
     @Override
     public final void draw(Canvas canvas) {
-        o79 o79Var = this.a;
-        int width = o79Var.getWidth();
+        x89 x89Var = this.a;
+        int width = x89Var.getWidth();
         int i = this.c;
         GradientDrawable gradientDrawable = this.b;
-        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((o79Var.getHeight() - i) / 2.0f), (int) ((o79Var.getWidth() + i) / 2.0f), (int) ((o79Var.getHeight() + i) / 2.0f));
+        gradientDrawable.setBounds((int) ((width - i) / 2.0f), (int) ((x89Var.getHeight() - i) / 2.0f), (int) ((x89Var.getWidth() + i) / 2.0f), (int) ((x89Var.getHeight() + i) / 2.0f));
         gradientDrawable.draw(canvas);
     }
 
@@ -52,7 +52,7 @@ public final class pd extends Drawable implements ptb {
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(wtb.v0(i, this.e));
+            this.b.setColor(lvb.v0(i, this.e));
             invalidateSelf();
         }
     }

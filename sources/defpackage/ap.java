@@ -8,9 +8,9 @@ import android.view.ActionMode;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.CheckedTextView;
-public final class ap extends CheckedTextView implements xyb {
+public final class ap extends CheckedTextView implements m0c {
     public final bp a;
-    public final kx4 b;
+    public final sx4 b;
     public final cr c;
     public vp d;
 
@@ -35,9 +35,9 @@ public final class ap extends CheckedTextView implements xyb {
         if (crVar != null) {
             crVar.b();
         }
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.b();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.b();
         }
         bp bpVar = this.a;
         if (bpVar != null) {
@@ -47,21 +47,21 @@ public final class ap extends CheckedTextView implements xyb {
 
     @Override
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return x6f.d(super.getCustomSelectionActionModeCallback());
+        return r8f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            return kx4Var.f();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            return sx4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            return kx4Var.g();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            return sx4Var.g();
         }
         return null;
     }
@@ -93,7 +93,7 @@ public final class ap extends CheckedTextView implements xyb {
     @Override
     public final InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        uxd.a(editorInfo, onCreateInputConnection, this);
+        kzd.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -106,18 +106,18 @@ public final class ap extends CheckedTextView implements xyb {
     @Override
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.i();
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.i();
         }
     }
 
     @Override
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.j(i);
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.j(i);
         }
     }
 
@@ -155,7 +155,7 @@ public final class ap extends CheckedTextView implements xyb {
 
     @Override
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(r8f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -163,16 +163,16 @@ public final class ap extends CheckedTextView implements xyb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.p(colorStateList);
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        kx4 kx4Var = this.b;
-        if (kx4Var != null) {
-            kx4Var.q(mode);
+        sx4 sx4Var = this.b;
+        if (sx4Var != null) {
+            sx4Var.q(mode);
         }
     }
 
@@ -219,6 +219,6 @@ public final class ap extends CheckedTextView implements xyb {
 
     @Override
     public void setCheckMarkDrawable(int i) {
-        setCheckMarkDrawable(vxd.a(getContext(), i));
+        setCheckMarkDrawable(lzd.a(getContext(), i));
     }
 }

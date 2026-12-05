@@ -1,117 +1,63 @@
 package defpackage;
 
-import java.math.RoundingMode;
-import java.util.ArrayList;
-public abstract class t4a extends y4a {
-    public final long d;
-    public final long e;
-    public final ArrayList f;
-    public final long g;
-    public final long h;
-    public final long i;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.SecretMediaViewer;
+public final class t4a extends Fade {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final SecretMediaViewer d;
 
-    public t4a(x79 x79Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, long j6, long j7) {
-        super(x79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
-        this.f = arrayList;
-        this.i = j5;
-        this.g = j6;
-        this.h = j7;
+    public t4a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                return;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                return;
+        }
     }
 
-    public final long c(long j, long j2) {
-        long e = e(j);
-        if (e != -1) {
-            return e;
-        }
-        return (int) (g((j2 - this.h) + this.i, j) - d(j, j2));
-    }
-
-    public final long d(long j, long j2) {
-        int i = (e(j) > (-1L) ? 1 : (e(j) == (-1L) ? 0 : -1));
-        long j3 = this.d;
-        if (i == 0) {
-            long j4 = this.g;
-            if (j4 != -9223372036854775807L) {
-                return Math.max(j3, g((j2 - this.h) - j4, j));
-            }
-        }
-        return j3;
-    }
-
-    public abstract long e(long j);
-
-    public final long f(long j, long j2) {
-        long j3 = this.b;
-        long j4 = this.d;
-        ArrayList arrayList = this.f;
-        if (arrayList != null) {
-            return (((w4a) arrayList.get((int) (j - j4))).b * 1000000) / j3;
-        }
-        long e = e(j2);
-        if (e != -1 && j == (j4 + e) - 1) {
-            return j2 - h(j);
-        }
-        return (this.e * 1000000) / j3;
-    }
-
-    public final long g(long j, long j2) {
-        long e = e(j2);
-        int i = (e > 0L ? 1 : (e == 0L ? 0 : -1));
-        long j3 = this.d;
-        if (i != 0) {
-            if (this.f == null) {
-                long j4 = (j / ((this.e * 1000000) / this.b)) + j3;
-                if (j4 >= j3) {
-                    if (e == -1) {
-                        return j4;
-                    }
-                    return Math.min(j4, (j3 + e) - 1);
+    @Override
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new x49(this, (byte) 10));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new e49(this, (byte) 21));
                 }
-            } else {
-                long j5 = (e + j3) - 1;
-                long j6 = j3;
-                while (j6 <= j5) {
-                    long j7 = ((j5 - j6) / 2) + j6;
-                    int i2 = (h(j7) > j ? 1 : (h(j7) == j ? 0 : -1));
-                    if (i2 < 0) {
-                        j6 = j7 + 1;
-                    } else if (i2 > 0) {
-                        j5 = j7 - 1;
-                    } else {
-                        return j7;
-                    }
-                }
-                if (j6 == j3) {
-                    return j6;
-                }
-                return j5;
-            }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
         }
-        return j3;
     }
 
-    public final long h(long j) {
-        long j2;
-        ArrayList arrayList = this.f;
-        long j3 = j - this.d;
-        if (arrayList != null) {
-            j2 = ((w4a) arrayList.get((int) j3)).a - this.c;
-        } else {
-            j2 = j3 * this.e;
+    @Override
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new x49(this, (byte) 11));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new e49(this, (byte) 22));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
         }
-        long j4 = j2;
-        String str = hic.a;
-        return hic.b0(j4, 1000000L, this.b, RoundingMode.DOWN);
-    }
-
-    public abstract x79 i(dh9 dh9Var, long j);
-
-    public boolean j() {
-        if (this.f != null) {
-            return true;
-        }
-        return false;
     }
 }

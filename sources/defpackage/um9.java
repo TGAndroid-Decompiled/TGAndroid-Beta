@@ -1,84 +1,70 @@
 package defpackage;
 
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 public final class um9 implements Runnable {
     public final byte a;
-    public final xn9 b;
+    public final nn9 b;
     public final kl0 c;
-    public final int d;
 
-    public um9(xn9 xn9Var, kl0 kl0Var, int i, byte b) {
+    public um9(nn9 nn9Var, kl0 kl0Var, byte b) {
         this.a = b;
-        this.b = xn9Var;
+        this.b = nn9Var;
         this.c = kl0Var;
-        this.d = i;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        View view = null;
-        int i = this.d;
         kl0 kl0Var = this.c;
-        xn9 xn9Var = this.b;
+        nn9 nn9Var = this.b;
         switch (b) {
             case 0:
-                if (kl0Var != null) {
-                    view = xn9Var.J1(kl0Var);
-                }
-                if (view instanceof ur9) {
-                    ur9 ur9Var = (ur9) view;
-                    ur9Var.A();
-                    ur9Var.getEditText().setSelection(Math.min(i, ur9Var.getEditText().length()));
+                View I1 = nn9Var.Q.I1(kl0Var);
+                boolean z = I1 instanceof up9;
+                dp9 dp9Var = nn9Var.Q;
+                if (z) {
+                    ((up9) I1).g(kl0Var, dp9Var.getMapDelegate());
+                    return;
+                } else {
+                    dp9Var.g3.O(false);
                     return;
                 }
-                return;
             case 1:
-                if (kl0Var != null) {
-                    view = xn9Var.J1(kl0Var);
-                }
-                if (view instanceof ur9) {
-                    ur9 ur9Var2 = (ur9) view;
-                    ur9Var2.A();
-                    ur9Var2.getEditText().setSelection(Math.min(i, ur9Var2.getEditText().length()));
-                    return;
-                }
+                dp9 dp9Var2 = nn9Var.Q;
+                ArrayList arrayList = dp9.A4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                dp9Var2.d5(this.c, pageblockpullquote, 0, 0, false, false);
                 return;
             case 2:
-                View J1 = xn9Var.J1(kl0Var);
-                if (J1 instanceof ur9) {
-                    ur9 ur9Var3 = (ur9) J1;
-                    ur9Var3.A();
-                    ur9Var3.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var3.getEditText().length())));
-                    return;
-                }
+                nn9Var.Q.e5(kl0Var, new TL_iv.pageBlockPreformatted());
                 return;
             case 3:
-                View J12 = xn9Var.J1(kl0Var);
-                if (J12 instanceof ur9) {
-                    ur9 ur9Var4 = (ur9) J12;
-                    ur9Var4.A();
-                    ur9Var4.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var4.getEditText().length())));
-                    return;
-                }
+                nn9Var.Q.e5(kl0Var, new TL_iv.pageBlockFooter());
                 return;
             case 4:
-                View J13 = xn9Var.J1(kl0Var);
-                if (J13 instanceof ur9) {
-                    ur9 ur9Var5 = (ur9) J13;
-                    ur9Var5.A();
-                    ur9Var5.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var5.getEditText().length())));
-                    return;
-                }
+                nn9Var.Q.e5(kl0Var, new TL_iv.pageBlockParagraph());
+                return;
+            case 5:
+                dp9 dp9Var3 = nn9Var.Q;
+                ArrayList arrayList2 = dp9.A4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                dp9Var3.d5(this.c, pageblockblockquote, 0, 0, false, false);
+                return;
+            case 6:
+                nn9Var.Q.f5(kl0Var, 0);
+                return;
+            case 7:
+                nn9Var.Q.f5(kl0Var, 1);
+                return;
+            case 8:
+                nn9Var.Q.f5(kl0Var, 2);
                 return;
             default:
-                View J14 = xn9Var.J1(kl0Var);
-                if (J14 instanceof ur9) {
-                    ur9 ur9Var6 = (ur9) J14;
-                    ur9Var6.A();
-                    ur9Var6.getEditText().setSelection(Math.max(0, Math.min(i, ur9Var6.getEditText().length())));
-                    return;
-                }
+                nn9Var.Q.f5(kl0Var, 3);
                 return;
         }
     }

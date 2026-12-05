@@ -1,17 +1,10 @@
 package defpackage;
-public final class qwd implements xv7 {
-    public static final qwd a = new Object();
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class qwd extends def {
+    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(twd.class, Thread.class, "a");
+    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(twd.class, twd.class, "b");
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(zwd.class, twd.class, "c");
+    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(zwd.class, lwd.class, "b");
+    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(zwd.class, Object.class, "a");
 }

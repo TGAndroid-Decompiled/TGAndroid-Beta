@@ -34,18 +34,18 @@ public final class gw0 implements TextView.OnEditorActionListener {
                 boolean[] zArr = (boolean[]) obj4;
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    ((JsPromptResult) obj3).confirm(((aw3) obj2).getText().toString());
+                    ((JsPromptResult) obj3).confirm(((bw3) obj2).getText().toString());
                     ((qd) obj).dismiss();
                 }
                 return true;
             default:
-                az8 az8Var = (az8) obj4;
+                h09 h09Var = (h09) obj4;
                 if (i != 6) {
                     return false;
                 }
-                String obj5 = az8Var.getText().toString();
+                String obj5 = h09Var.getText().toString();
                 if (obj5.length() > 0 && obj5.length() <= 12) {
-                    ((qic) obj3).a(obj5);
+                    ((fkc) obj3).a(obj5);
                     qd qdVar = ((qd[]) obj2)[0];
                     if (qdVar != null) {
                         qdVar.dismiss();
@@ -55,7 +55,7 @@ public final class gw0 implements TextView.OnEditorActionListener {
                         view.requestFocus();
                     }
                 } else {
-                    pl.B3(az8Var);
+                    pl.B3(h09Var);
                 }
                 return true;
         }

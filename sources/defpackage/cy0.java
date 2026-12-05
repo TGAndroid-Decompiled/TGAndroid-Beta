@@ -23,7 +23,7 @@ public final class cy0 extends jy0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             return true;
         }
     }

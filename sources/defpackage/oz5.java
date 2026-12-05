@@ -1,14 +1,49 @@
 package defpackage;
-public final class oz5 extends nv4 implements dv4 {
-    public static final oz5 a = new nv4(3, qz5.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+
+import sun.misc.Unsafe;
+public class oz5 extends a06 {
+    public final boolean d;
+
+    public oz5() {
+        super(true);
+        ni2 ni2Var;
+        ni2 ni2Var2;
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = rx.a;
+        long j = a06.a;
+        mi2 mi2Var = (mi2) unsafe.getObjectVolatile(this, j);
+        if (mi2Var instanceof ni2) {
+            ni2Var = (ni2) mi2Var;
+        } else {
+            ni2Var = null;
+        }
+        if (ni2Var != null) {
+            a06 j2 = ni2Var.j();
+            while (!j2.s()) {
+                mi2 mi2Var2 = (mi2) rx.a.getObjectVolatile(j2, j);
+                if (mi2Var2 instanceof ni2) {
+                    ni2Var2 = (ni2) mi2Var2;
+                } else {
+                    ni2Var2 = null;
+                }
+                if (ni2Var2 != null) {
+                    j2 = ni2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
+    }
 
     @Override
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = qz5.c;
-        ((qz5) obj).getClass();
-        if (!(obj3 instanceof pr2)) {
-            return obj3;
-        }
-        throw ((pr2) obj3).a;
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override
+    public final boolean t() {
+        return true;
     }
 }

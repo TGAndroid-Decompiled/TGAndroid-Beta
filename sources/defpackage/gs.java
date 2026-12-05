@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 public final class gs extends BroadcastReceiver {
@@ -24,11 +25,11 @@ public final class gs extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    qe4.K.b(new xgc((byte) 17, qe4.H(i), p));
+                    ze4.K.b(new mic((byte) 17, ze4.H(i), p));
                 }
                 return;
             case 1:
-                hc6.h(intent);
+                rc6.h(intent);
                 return;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -36,21 +37,24 @@ public final class gs extends BroadcastReceiver {
                     return;
                 }
                 return;
-            default:
+            case 3:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (e21.a) {
-                        ve4.b("screen off");
+                        ef4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(nic.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (e21.a) {
-                        ve4.b("screen on");
+                        ef4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(nic.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                es7.e().k(291, new Object[0]);
+                rt7.e().k(293, new Object[0]);
+                return;
+            default:
+                Utilities.d.b(new cl6((byte) 29));
                 return;
         }
     }

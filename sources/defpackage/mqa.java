@@ -1,8 +1,6 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
-public interface mqa {
-    void d(Canvas canvas, RectF rectF, RecyclerView recyclerView);
+import java.util.LinkedHashSet;
+public abstract class mqa {
+    public static final LinkedHashSet a = new LinkedHashSet();
 }

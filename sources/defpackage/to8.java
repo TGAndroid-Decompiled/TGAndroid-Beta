@@ -1,107 +1,67 @@
 package defpackage;
 
-import android.os.Build;
-import android.text.PrecomputedText;
-import android.text.TextDirectionHeuristic;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import j$.util.Objects;
-public final class to8 {
-    public final TextPaint a;
-    public final TextDirectionHeuristic b;
-    public final int c;
-    public final int d;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
+public final class to8 implements View.OnClickListener {
+    public final oa7 a;
+    public final bw1 b;
+    public final td9 c;
+    public final LinearLayout d;
+    public final ny5 e;
+    public final ny5 f;
+    public final xo8 h;
 
-    public to8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
-        }
-        this.a = textPaint;
-        this.b = textDirectionHeuristic;
-        this.c = i;
-        this.d = i2;
+    public to8(xo8 xo8Var, oa7 oa7Var, bw1 bw1Var, td9 td9Var, LinearLayout linearLayout, ny5 ny5Var, ny5 ny5Var2) {
+        this.h = xo8Var;
+        this.a = oa7Var;
+        this.b = bw1Var;
+        this.c = td9Var;
+        this.d = linearLayout;
+        this.e = ny5Var;
+        this.f = ny5Var2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof to8) {
-                to8 to8Var = (to8) obj;
-                int i = to8Var.c;
-                TextPaint textPaint = to8Var.a;
-                if (this.c == i && this.d == to8Var.d) {
-                    TextPaint textPaint2 = this.a;
-                    if (textPaint2.getTextSize() == textPaint.getTextSize() && textPaint2.getTextScaleX() == textPaint.getTextScaleX() && textPaint2.getTextSkewX() == textPaint.getTextSkewX() && textPaint2.getLetterSpacing() == textPaint.getLetterSpacing() && TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) && textPaint2.getFlags() == textPaint.getFlags()) {
-                        if (Build.VERSION.SDK_INT >= 24) {
-                            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
-                                return false;
-                            }
-                        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
-                            return false;
-                        }
-                        if (textPaint2.getTypeface() == null) {
-                            if (textPaint.getTypeface() != null) {
-                                return false;
-                            }
-                        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
-                            return false;
-                        }
-                        if (this.b == to8Var.b) {
-                            return true;
-                        }
-                        return false;
-                    }
-                    return false;
+    @Override
+    public final void onClick(View view) {
+        oa7 oa7Var = this.a;
+        ArrayList arrayList = oa7Var.b;
+        ArrayList arrayList2 = oa7Var.c;
+        if (!arrayList2.isEmpty()) {
+            int size = arrayList2.size();
+            xo8 xo8Var = this.h;
+            bw1 bw1Var = this.b;
+            if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+                TLObject tLObject = (TLObject) arrayList2.get(0);
+                if (tLObject == null) {
+                    return;
                 }
-                return false;
+                Bundle bundle = new Bundle();
+                if (tLObject instanceof TLRPC.User) {
+                    bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+                } else if (tLObject instanceof TLRPC.Chat) {
+                    bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+                }
+                bw1Var.presentFragment(new ProfileActivity(bundle, null));
+                xo8Var.b(false);
+                return;
             }
-            return false;
+            if (tla.X0 > 0 && bw1Var.m1.getKeyboardHeight() < pl.M(20.0f)) {
+                u31 t = new c41(n21.a(xo8Var.getContext()), xo8Var.b).t(pl.U2(ag6.M0(2131748231, null)), null);
+                bw1Var.C1 = t;
+                t.j = 4000;
+                t.j();
+                tla.P(tla.X0 - 1);
+            }
+            td9 td9Var = this.c;
+            td9Var.requestLayout();
+            this.d.requestLayout();
+            td9Var.getAdapter().f();
+            this.e.N(this.f);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        TextDirectionHeuristic textDirectionHeuristic = this.b;
-        int i2 = this.d;
-        int i3 = this.c;
-        TextPaint textPaint = this.a;
-        if (i >= 24) {
-            return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
-        }
-        return Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{");
-        StringBuilder sb2 = new StringBuilder("textSize=");
-        TextPaint textPaint = this.a;
-        sb2.append(textPaint.getTextSize());
-        sb.append(sb2.toString());
-        sb.append(", textScaleX=" + textPaint.getTextScaleX());
-        sb.append(", textSkewX=" + textPaint.getTextSkewX());
-        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
-        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 24) {
-            sb.append(", textLocale=" + textPaint.getTextLocales());
-        } else {
-            sb.append(", textLocale=" + textPaint.getTextLocale());
-        }
-        sb.append(", typeface=" + textPaint.getTypeface());
-        if (i >= 26) {
-            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
-        }
-        sb.append(", textDir=" + this.b);
-        sb.append(", breakStrategy=" + this.c);
-        sb.append(", hyphenationFrequency=" + this.d);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    public to8(PrecomputedText.Params params) {
-        this.a = params.getTextPaint();
-        this.b = params.getTextDirection();
-        this.c = params.getBreakStrategy();
-        this.d = params.getHyphenationFrequency();
     }
 }

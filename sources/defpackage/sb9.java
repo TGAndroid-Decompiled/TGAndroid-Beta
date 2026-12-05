@@ -1,50 +1,21 @@
 package defpackage;
+public abstract class sb9 extends Exception {
+    public static final boolean a;
+    public static final StackTraceElement[] b;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class sb9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final View b;
-    final Path c;
-    public final RectF d;
-    public final mc9 e;
-
-    public sb9(mc9 mc9Var, View view, Path path, RectF rectF) {
-        this.e = mc9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    static {
+        boolean z;
+        if (System.getProperty("surefire.test.class.path") != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        a = z;
+        b = new StackTraceElement[0];
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int v0 = wtb.v0(wtb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(mo2.o(v0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final synchronized Throwable fillInStackTrace() {
+        return null;
     }
 }

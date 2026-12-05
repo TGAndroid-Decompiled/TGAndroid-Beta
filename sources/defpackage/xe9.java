@@ -1,32 +1,12 @@
 package defpackage;
 
-import j$.util.Objects;
-public final class xe9 extends ks5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+import android.view.View;
+public interface xe9 {
+    void c(boolean z);
 
-    public xe9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
-    }
+    boolean h(int i);
 
-    @Override
-    public final Object get(int i) {
-        v2f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
+    void h0(View view, boolean z);
 
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.e;
-    }
+    boolean r0(int i);
 }

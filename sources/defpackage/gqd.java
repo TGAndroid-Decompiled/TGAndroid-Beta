@@ -1,14 +1,14 @@
 package defpackage;
 public abstract class gqd {
-    public static final bb4 a;
-    public static final bb4 b;
-    public static final bb4[] c;
+    public static final Object a = new Object();
 
-    static {
-        bb4 bb4Var = new bb4("EXECUTE", 1L);
-        a = bb4Var;
-        bb4 bb4Var2 = new bb4("INIT", 1L);
-        b = bb4Var2;
-        c = new bb4[]{bb4Var, bb4Var2};
+    public static final Object a(qva qvaVar, int i) {
+        Object obj;
+        qvaVar.getClass();
+        int a2 = ss3.a(qvaVar.c, i, qvaVar.a);
+        if (a2 >= 0 && (obj = qvaVar.b[a2]) != a) {
+            return obj;
+        }
+        return null;
     }
 }

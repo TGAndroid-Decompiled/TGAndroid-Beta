@@ -1,17 +1,16 @@
 package defpackage;
-public final class p0e implements xv7 {
-    public static final p0e a = new Object();
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import android.os.IBinder;
+import android.os.IInterface;
+public abstract class p0e extends eod implements z5e {
+    public static z5e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        throw new ClassCastException();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        if (queryLocalInterface instanceof z5e) {
+            return (z5e) queryLocalInterface;
+        }
+        return new hud(iBinder);
     }
 }

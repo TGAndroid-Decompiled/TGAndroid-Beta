@@ -1,4 +1,9 @@
 package defpackage;
-public interface hv7 {
-    int a();
+
+import android.graphics.ImageDecoder;
+public final class hv7 implements ImageDecoder.OnHeaderDecodedListener {
+    @Override
+    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+        imageDecoder.setPostProcessor(new Object());
+    }
 }

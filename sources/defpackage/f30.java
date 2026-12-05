@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
-public final class f30 extends lc9 {
+public final class f30 extends sd9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -21,8 +21,8 @@ public final class f30 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (this.n.k2 && pd9Var.b() == 0) {
+    public final boolean D(ue9 ue9Var) {
+        if (this.n.k2 && ue9Var.b() == 0) {
             return false;
         }
         return true;
@@ -112,7 +112,7 @@ public final class f30 extends lc9 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(k63.h).start();
+                }).setDuration(420L).setInterpolator(j63.h).start();
             } else {
                 o20Var.animate().translationY(pl.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) {
                     public final f30 b;
@@ -134,17 +134,17 @@ public final class f30 extends lc9 {
                                 return;
                         }
                     }
-                }).setDuration(420L).setInterpolator(k63.h).withEndAction(new f00(this, (byte) 4)).start();
+                }).setDuration(420L).setInterpolator(j63.h).withEndAction(new f00(this, (byte) 4)).start();
             }
         }
         int size = g30Var.m2.size();
         j20 j20Var = g30Var.t1;
         if (size > 1) {
-            uub.h(wtb.Ij, g30Var.H0, j20Var);
+            jwb.h(lvb.Ij, g30Var.H0, j20Var);
             view.setVisibility(0);
             o20Var.setPadding(0, o20Var.getPaddingTop(), 0, pl.M(231.0f));
         } else {
-            uub.h(wtb.Ij, g30Var.H0, j20Var);
+            jwb.h(lvb.Ij, g30Var.H0, j20Var);
             view.setVisibility(0);
             o20Var.setPadding(0, o20Var.getPaddingTop(), 0, 0);
         }
@@ -153,22 +153,22 @@ public final class f30 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r10, int r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.f30.t(pd9, int):void");
+    public final void t(defpackage.ue9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.f30.t(ue9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final ue9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         int i2 = 1;
         if (i == 1) {
-            i82 i82Var = new i82(activity, (byte) 3);
-            i82Var.setTag(-33024);
-            return new pd9(i82Var);
+            h82 h82Var = new h82(activity, (byte) 3);
+            h82Var.setTag(-33024);
+            return new ue9(h82Var);
         }
         if (MediaController.z().D0 == null) {
             i2 = 0;
         }
-        return new pd9(new h30(i2, this.n.H0, activity));
+        return new ue9(new h30(i2, this.n.H0, activity));
     }
 }

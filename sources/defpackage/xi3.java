@@ -1,161 +1,61 @@
 package defpackage;
 
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Process;
+import android.os.Bundle;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.UndoView;
-public final class xi3 implements bc9, cc9, kj4, nd, b25, lw7, c25, gka, pb9 {
+import org.telegram.tgnet.TLRPC;
+public final class xi3 implements hd9 {
     public final byte a;
-    public final sl3 b;
+    public final rl3 b;
 
-    public xi3(sl3 sl3Var, byte b) {
+    public xi3(rl3 rl3Var, byte b) {
         this.a = b;
-        this.b = sl3Var;
+        this.b = rl3Var;
     }
 
     @Override
-    public final void J(View view, float f, float f2) {
+    public final void c(int i, View view) {
+        vk4 vk4Var;
         byte b = this.a;
-    }
-
-    @Override
-    public final boolean c(int i, View view) {
-        this.b.N3(i);
-        return false;
-    }
-
-    @Override
-    public final void e() {
-        sl3 sl3Var = this.b;
-        sl3Var.R = true;
-        sl3Var.fragmentView.invalidate();
-    }
-
-    public final void f(int i) {
-        ak3 ak3Var = this.b.D1;
-        if (ak3Var == null) {
-            return;
-        }
-        if (i == 0) {
-            ak3Var.Q0(true);
-        } else {
-            ak3Var.m2(true, false);
-        }
-    }
-
-    @Override
-    public final boolean f0(View view) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final int g() {
-        return this.b.getThemedColor(wtb.d6);
-    }
-
-    @Override
-    public final void h(float r5, float r6, int r7, android.view.View r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xi3.h(float, float, int, android.view.View):void");
-    }
-
-    public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
-        this.b.t5(z, arrayList, arrayList2, z2, true);
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        sl3 sl3Var = this.b;
+        rl3 rl3Var = this.b;
         switch (b) {
-            case 5:
-                sl3Var.g4();
-                return;
-            case 6:
-            case 7:
-            default:
-                sl3Var.getMessagesController().g2();
-                sl3Var.A3(false);
-                return;
-            case 8:
-                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
-                intent.setPackage("com.miui.securitycenter");
-                intent.putExtra("extra_package_uid", Process.myUid());
-                intent.putExtra("extra_pkgname", a.b.getPackageName());
-                try {
-                    try {
-                        sl3Var.getParentActivity().startActivity(intent);
-                        return;
-                    } catch (Exception unused) {
-                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                        sl3Var.getParentActivity().startActivity(intent2);
-                        return;
+            case 0:
+                Object obj = rl3Var.D0.y0.G(i).H;
+                if (obj instanceof e97) {
+                    e97 e97Var = (e97) obj;
+                    Bundle bundle = new Bundle();
+                    int i2 = (e97.B0(e97Var.k) > 0L ? 1 : (e97.B0(e97Var.k) == 0L ? 0 : -1));
+                    TLRPC.Message message = e97Var.k;
+                    if (i2 >= 0) {
+                        bundle.putLong("user_id", e97.B0(message));
+                    } else {
+                        bundle.putLong("chat_id", -e97.B0(message));
                     }
-                } catch (Exception e) {
-                    ve4.g(e, true);
+                    bundle.putInt("message_id", e97Var.f1());
+                    bw1 bw1Var = new bw1(bundle);
+                    rl3.C3(bw1Var, e97Var);
+                    rl3Var.presentFragment(bw1Var);
+                    return;
+                } else if (obj instanceof adb) {
+                    adb adbVar = (adb) obj;
+                    Bundle j = wx6.j(3, "type");
+                    j.putString("hashtag", adbVar.C);
+                    j.putInt("storiesCount", adbVar.J);
+                    rl3Var.presentFragment(new pq6(j, null));
+                    return;
+                } else {
                     return;
                 }
-            case 9:
-                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
-                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                try {
-                    sl3Var.getParentActivity().startActivity(intent3);
-                    return;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
+            default:
+                rl3Var.c0.M0(true);
+                ArrayList arrayList = rl3Var.c0.f3;
+                if (arrayList.isEmpty()) {
+                    vk4Var = xk4.k3[i];
+                } else {
+                    vk4Var = (vk4) arrayList.get(i);
                 }
+                rl3Var.B2(vk4Var);
+                return;
         }
-    }
-
-    @Override
-    public final void o(int i) {
-        this.b.D3(i);
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        UndoView[] undoViewArr;
-        sl3 sl3Var = this.b;
-        sl3Var.w.j(d9dVar);
-        gu5 I0 = pl.I0(d9dVar, false);
-        sl3Var.l4 = I0.b;
-        sl3Var.m4 = I0.d;
-        int i = d9dVar.a.f(8).d;
-        if (sl3Var.n4 != i) {
-            sl3Var.n4 = i;
-            sl3Var.fragmentView.requestLayout();
-        }
-        sl3Var.G0.setPadding(0, sl3Var.l4, 0, 0);
-        sl3Var.u5();
-        for (UndoView undoView : sl3Var.z0) {
-            if (undoView != null) {
-                int i2 = sl3Var.m4 + sl3Var.o4;
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
-                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                    marginLayoutParams.bottomMargin = i2;
-                    undoView.setLayoutParams(marginLayoutParams);
-                }
-            }
-        }
-        kk3 kk3Var = sl3Var.H3;
-        if (kk3Var != null) {
-            knc.b(kk3Var, d9dVar);
-        }
-        return d9d.b;
-    }
-
-    private final void a(View view, float f, float f2) {
-    }
-
-    private final void b(View view, float f, float f2) {
-    }
-
-    private final void d(View view, float f, float f2) {
     }
 }

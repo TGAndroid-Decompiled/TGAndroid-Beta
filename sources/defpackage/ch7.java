@@ -1,21 +1,8 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ch7 extends bec {
-    public static final int b = 0;
-
-    static {
-        bec.h(new bec());
-    }
-
-    @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((dh7) view).a((lbb) cecVar.H);
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new dh7(context, stbVar);
-    }
+import org.telegram.tgnet.TLRPC;
+public final class ch7 {
+    public long a;
+    public long b;
+    public TLRPC.SendMessageAction c;
 }

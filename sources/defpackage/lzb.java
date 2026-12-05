@@ -1,169 +1,182 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.concurrent.atomic.AtomicBoolean;
-public class lzb extends View implements jn4 {
-    private final Path a;
-    public final Paint b;
-    public final Paint c;
-    public boolean d;
-    public final um e;
-    public Drawable f;
-    public Bitmap h;
-    public int n;
-    public ValueAnimator r;
+import j$.util.Objects;
+import java.util.HashMap;
+public final class lzb extends nzb {
+    public final yf9 e;
+    public final yf9 f;
+    public final int[] g;
+    public final int[] h;
+    public final vs5 i;
 
-    public lzb(Activity activity) {
-        super(activity);
-        this.a = new Path();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(3);
-        this.c = paint2;
-        this.e = new um(this, 0L, 380L, k63.h);
-        paint.setColor(-1);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-    }
-
-    public final void a(tm2 tm2Var, boolean z) {
-        if (this.f == tm2Var) {
-            return;
+    public lzb(yf9 yf9Var, yf9 yf9Var2, int[] iArr) {
+        boolean z;
+        int i;
+        int i2;
+        yf9 yf9Var3 = yf9Var;
+        int i3 = yf9Var3.d;
+        int i4 = yf9Var3.d;
+        int i5 = 1;
+        if (i3 == iArr.length) {
+            z = true;
+        } else {
+            z = false;
         }
-        ValueAnimator valueAnimator = this.r;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.r = null;
+        q4f.f(z);
+        this.g = iArr;
+        this.h = new int[iArr.length];
+        for (int i6 = 0; i6 < iArr.length; i6++) {
+            this.h[iArr[i6]] = i6;
         }
-        if (z) {
-            this.r = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-            this.r.addUpdateListener(new vk(this, new AtomicBoolean(), tm2Var, (byte) 7));
-            this.r.start();
-            return;
-        }
-        setDrawable(tm2Var);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        float f;
-        this.d = z;
-        if (!z2) {
-            if (z) {
-                f = 1.0f;
+        os5 p = rs5.p();
+        int i7 = 0;
+        while (i7 < i4) {
+            mzb mzbVar = (mzb) yf9Var3.get(i7);
+            if (i4 > i5 && Objects.equals(mzbVar.a, mzb.p)) {
+                mzb mzbVar2 = new mzb();
+                i = i7;
+                i2 = i4;
+                mzbVar2.b(new Object(), mzbVar.b, mzbVar.c, mzbVar.d, mzbVar.e, mzbVar.f, mzbVar.g, mzbVar.h, mzbVar.i, mzbVar.k, mzbVar.l, mzbVar.m, mzbVar.n, mzbVar.o);
+                mzbVar2.j = mzbVar.j;
+                mzbVar = mzbVar2;
             } else {
-                f = 0.0f;
+                i = i7;
+                i2 = i4;
             }
-            this.e.e(true, f);
+            p.c(mzbVar);
+            i7 = i + 1;
+            yf9Var3 = yf9Var;
+            i4 = i2;
+            i5 = 1;
         }
-        invalidate();
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f != null) {
-            float d = this.e.d(this.d);
-            int intrinsicWidth = this.f.getIntrinsicWidth();
-            int intrinsicHeight = this.f.getIntrinsicHeight();
-            Rect rect = pl.Q;
-            rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
-            if (d <= 0.0f) {
-                this.f.setBounds(rect);
-                this.f.draw(canvas);
-            } else if (d < 1.0f) {
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * d, Path.Direction.CW);
-                canvas.clipPath(this.a, Region.Op.DIFFERENCE);
-                this.f.setBounds(rect);
-                this.f.draw(canvas);
-                canvas.restore();
+        this.e = p.f();
+        os5 p2 = rs5.p();
+        HashMap hashMap = new HashMap(k1f.a(yf9Var2.d));
+        for (int i8 = 0; i8 < yf9Var2.d; i8++) {
+            kzb kzbVar = (kzb) yf9Var2.get(i8);
+            if (kzbVar.b == null) {
+                kzb kzbVar2 = new kzb();
+                Object obj = kzbVar.a;
+                Object obj2 = new Object();
+                int i9 = kzbVar.c;
+                long j = kzbVar.d;
+                long j2 = kzbVar.e;
+                ea eaVar = ea.c;
+                kzbVar2.h(obj, obj2, i9, j, j2, kzbVar.f);
+                kzbVar = kzbVar2;
             }
-            if (d > 0.0f) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-                canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * d, this.b);
-                canvas.save();
-                Bitmap bitmap = this.h;
-                if (bitmap != null) {
-                    canvas.drawBitmap(bitmap, (Rect) null, rect, this.c);
-                }
-                canvas.restore();
-                canvas.restore();
+            p2.c(kzbVar);
+            Object obj3 = kzbVar.b;
+            obj3.getClass();
+            if (!hashMap.containsKey(obj3)) {
+                hashMap.put(obj3, Integer.valueOf(i8));
             }
         }
+        this.f = p2.f();
+        this.i = vs5.b(hashMap);
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.h == null && this.n != 0) {
-            this.h = BitmapFactory.decodeResource(getResources(), this.n);
+    public final int a(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        if (!z) {
+            return 0;
+        }
+        return this.g[0];
+    }
+
+    @Override
+    public final int b(Object obj) {
+        Integer num = (Integer) this.i.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    @Override
+    public final int c(boolean z) {
+        if (p()) {
+            return -1;
+        }
+        yf9 yf9Var = this.e;
+        if (z) {
+            return this.g[yf9Var.d - 1];
+        }
+        return yf9Var.d - 1;
+    }
+
+    @Override
+    public final int e(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == c(z)) {
+            if (i2 == 2) {
+                return a(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] + 1];
+        } else {
+            return i + 1;
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-    }
-
-    public void setDrawable(Drawable drawable) {
-        this.f = drawable;
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        if (this.h == null && drawable != null && drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
-            Bitmap createBitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
-            this.h = createBitmap;
-            drawable.setBounds(0, 0, createBitmap.getWidth(), this.h.getHeight());
-            drawable.draw(new Canvas(this.h));
-        }
-        invalidate();
+    public final kzb f(int i, kzb kzbVar, boolean z) {
+        kzb kzbVar2 = (kzb) this.f.get(i);
+        Object obj = kzbVar2.a;
+        Object obj2 = kzbVar2.b;
+        int i2 = kzbVar2.c;
+        long j = kzbVar2.d;
+        long j2 = kzbVar2.e;
+        ea eaVar = ea.c;
+        kzbVar.h(obj, obj2, i2, j, j2, kzbVar2.f);
+        return kzbVar;
     }
 
     @Override
-    public void setInvert(float f) {
-        Drawable drawable = this.f;
-        if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(mo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        }
-        this.b.setColor(mo2.f(f, -1, -16777216));
-        invalidate();
+    public final int h() {
+        return this.f.d;
     }
 
     @Override
-    public void setSelected(boolean z) {
-        this.d = z;
-        invalidate();
+    public final int k(int i, int i2, boolean z) {
+        if (i2 == 1) {
+            return i;
+        }
+        if (i == a(z)) {
+            if (i2 == 2) {
+                return c(z);
+            }
+            return -1;
+        } else if (z) {
+            return this.g[this.h[i] - 1];
+        } else {
+            return i - 1;
+        }
     }
 
-    public void setDrawable(int i) {
-        this.f = getContext().getResources().getDrawable(i).mutate();
-        Bitmap bitmap = this.h;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.h = null;
-        }
-        if (this.h == null && i != 0) {
-            this.h = BitmapFactory.decodeResource(getResources(), i);
-        }
-        invalidate();
+    @Override
+    public final Object l(int i) {
+        Object obj = ((kzb) this.f.get(i)).b;
+        obj.getClass();
+        return obj;
+    }
+
+    @Override
+    public final mzb m(int i, mzb mzbVar, long j) {
+        mzb mzbVar2 = (mzb) this.e.get(i);
+        mzbVar.b(mzbVar2.a, mzbVar2.b, mzbVar2.c, mzbVar2.d, mzbVar2.e, mzbVar2.f, mzbVar2.g, mzbVar2.h, mzbVar2.i, mzbVar2.k, mzbVar2.l, mzbVar2.m, mzbVar2.n, mzbVar2.o);
+        mzbVar.j = mzbVar2.j;
+        return mzbVar;
+    }
+
+    @Override
+    public final int o() {
+        return this.e.d;
     }
 }

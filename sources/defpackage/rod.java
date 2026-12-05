@@ -1,3 +1,3 @@
 package defpackage;
-public interface rod {
+public final class rod extends bcd implements dp5 {
 }

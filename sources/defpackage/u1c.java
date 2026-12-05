@@ -1,28 +1,17 @@
 package defpackage;
-public enum u1c extends q2c {
+public enum u1c extends f4c {
     public u1c() {
-        super("Doctype", 50);
+        super("RawtextLessthanSign", 13);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char d = kl1Var.d();
-        v1c v1cVar = q2c.p0;
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '>') {
-                if (d != 65535) {
-                    a0cVar.m(this);
-                    a0cVar.c = v1cVar;
-                    return;
-                }
-                a0cVar.l(this);
-            }
-            a0cVar.m(this);
-            a0cVar.m.s();
-            a0cVar.j();
-            a0cVar.c = q2c.a;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (jl1Var.m('/')) {
+            p1cVar.e();
+            p1cVar.a(f4c.E);
             return;
         }
-        a0cVar.c = v1cVar;
+        p1cVar.f('<');
+        p1cVar.c = f4c.e;
     }
 }

@@ -1,4 +1,3 @@
 package defpackage;
-public interface ex7 {
-    void a();
+public abstract class ex7 extends rg0 {
 }

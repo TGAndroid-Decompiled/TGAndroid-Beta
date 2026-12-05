@@ -1,100 +1,104 @@
 package defpackage;
 
-import sun.misc.Unsafe;
-public abstract class gz5 extends xh6 implements gr3, ct5 {
-    public qz5 d;
+import java.util.Arrays;
+public final class gz5 extends hnb implements jv4 {
+    public final byte a;
+    public boolean b;
+    public final iz5 c;
+    public final oq8 d;
+    public final Long e;
 
-    @Override
-    public final lr7 b() {
-        return null;
+    public gz5(iz5 iz5Var, oq8 oq8Var, Long l, wy2 wy2Var, byte b) {
+        super(2, wy2Var);
+        this.a = b;
+        this.c = iz5Var;
+        this.d = oq8Var;
+        this.e = l;
     }
 
     @Override
-    public final void dispose() {
-        gz5 gz5Var;
-        Unsafe unsafe;
-        long j;
-        qz5 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof gz5) {
-                if (v == this) {
-                    do {
-                        unsafe = rx.a;
-                        j = qz5.b;
-                        if (unsafe.compareAndSwapObject(j2, j, v, vld.g)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(j2, j) == v);
-                } else {
-                    return;
-                }
-            } else if (!(v instanceof ct5) || ((ct5) v).b() == null) {
-                return;
-            } else {
-                while (true) {
-                    Object f = this.f();
-                    if (!(f instanceof pf9)) {
-                        if (f == this) {
-                            xh6 xh6Var = (xh6) f;
-                            return;
-                        }
-                        f.getClass();
-                        xh6 xh6Var2 = (xh6) f;
-                        Unsafe unsafe2 = rx.a;
-                        long j3 = xh6.c;
-                        pf9 pf9Var = (pf9) unsafe2.getObjectVolatile(xh6Var2, j3);
-                        if (pf9Var == null) {
-                            pf9Var = new pf9(xh6Var2);
-                            unsafe2.putObjectVolatile(xh6Var2, j3, pf9Var);
-                        }
-                        pf9 pf9Var2 = pf9Var;
-                        while (true) {
-                            Unsafe unsafe3 = rx.a;
-                            long j4 = xh6.a;
-                            gz5Var = this;
-                            if (unsafe3.compareAndSwapObject(gz5Var, j4, f, pf9Var2)) {
-                                xh6Var2.d();
-                                return;
-                            } else if (unsafe3.getObjectVolatile(gz5Var, j4) != f) {
-                                break;
-                            } else {
-                                this = gz5Var;
-                            }
-                        }
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        switch (this.a) {
+            case 0:
+                return new gz5(this.c, this.d, this.e, wy2Var, (byte) 0);
+            default:
+                return new gz5(this.c, this.d, this.e, wy2Var, (byte) 1);
+        }
+    }
+
+    @Override
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        vgc vgcVar = vgc.a;
+        rz2 rz2Var = (rz2) obj;
+        wy2 wy2Var = (wy2) obj2;
+        switch (b) {
+            case 0:
+                return ((gz5) create(rz2Var, wy2Var)).invokeSuspend(vgcVar);
+            default:
+                return ((gz5) create(rz2Var, wy2Var)).invokeSuspend(vgcVar);
+        }
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Long l = this.e;
+        oq8 oq8Var = this.d;
+        iz5 iz5Var = this.c;
+        sz2 sz2Var = sz2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        e6f.b(obj);
                     } else {
-                        return;
+                        xob.c("call to 'resume' before 'invoke' with coroutine");
+                        return null;
                     }
-                    this = gz5Var;
+                } else {
+                    e6f.b(obj);
+                    op4 data = iz5Var.c.a.getData();
+                    this.b = true;
+                    obj = gve.b(data, this);
+                    if (obj == sz2Var) {
+                        return sz2Var;
+                    }
                 }
-            }
+                eo7 eo7Var = (eo7) obj;
+                if (eo7Var != null) {
+                    oq8Var.getClass();
+                    Object obj2 = eo7Var.a.get(oq8Var);
+                    if (obj2 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj2;
+                        obj2 = Arrays.copyOf(bArr, bArr.length);
+                    }
+                    if (obj2 != null) {
+                        return obj2;
+                    }
+                    return l;
+                }
+                return l;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        e6f.b(obj);
+                        return obj;
+                    }
+                    xob.c("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                e6f.b(obj);
+                mq8 mq8Var = iz5Var.c;
+                hz5 hz5Var = new hz5(oq8Var, l, null);
+                this.b = true;
+                Object a = mq8Var.a(new lq8(hz5Var, null, (byte) 1), this);
+                if (a == sz2Var) {
+                    return sz2Var;
+                }
+                return a;
         }
-    }
-
-    @Override
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final qz5 j() {
-        qz5 qz5Var = this.d;
-        if (qz5Var != null) {
-            return qz5Var;
-        }
-        qv5.e("job");
-        throw null;
-    }
-
-    public boolean k() {
-        return false;
-    }
-
-    public void l(Throwable th) {
-        throw null;
-    }
-
-    @Override
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + lb3.a(this) + "[job@" + lb3.a(j()) + ']';
     }
 }

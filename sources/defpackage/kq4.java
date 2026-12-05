@@ -1,112 +1,85 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
-public final class kq4 extends Drawable {
-    public final Drawable a;
-    private final Path b;
-    public boolean c = true;
-    public final Paint d;
-    public final Paint e;
+import android.view.ViewGroup;
+import org.telegram.tgnet.tl.TL_chatlists;
+public final class kq4 extends sd9 {
+    public final rq4 c;
 
-    public kq4(Context context, int i, int i2) {
-        this.a = context.getResources().getDrawable(i);
-        if (i2 >= 0) {
-            this.b = new Path();
-            Paint paint = new Paint(1);
-            this.d = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setColor(-16777216);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-            paint.setPathEffect(new CornerPathEffect(pl.M(1.0f)));
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeJoin(Paint.Join.ROUND);
-            Paint paint2 = new Paint(1);
-            this.e = paint2;
-            paint2.setStyle(Paint.Style.FILL);
-            int[] iArr = wtb.r8;
-            paint2.setColor(wtb.w0(null, iArr[i2 % iArr.length], false));
-            paint2.setPathEffect(new CornerPathEffect(pl.M(1.0f)));
-            return;
-        }
-        this.b = null;
-        this.d = null;
-        this.e = null;
-    }
-
-    public final int a(float f) {
-        return pl.W1(f, getBounds().left, getBounds().right);
-    }
-
-    public final int b(float f) {
-        return pl.W1(f, getBounds().top, getBounds().bottom);
+    public kq4(rq4 rq4Var) {
+        this.c = rq4Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Path path = this.b;
-        Drawable drawable = this.a;
-        if (path != null) {
-            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, 255);
-            drawable.setBounds(getBounds());
-            drawable.draw(canvas);
-            boolean z = this.c;
-            Paint paint = this.d;
-            if (z) {
-                this.b.rewind();
-                this.b.moveTo(a(0.4871f), b(0.6025f));
-                this.b.lineTo(a(0.8974f), b(0.6025f));
-                this.b.lineTo(a(1.0f), b(0.7564f));
-                this.b.lineTo(a(0.8974f), b(0.9102f));
-                this.b.lineTo(a(0.4871f), b(0.9102f));
-                this.b.close();
-                this.c = false;
-                paint.setStrokeWidth(pl.M(3.0f));
+    public final boolean D(ue9 ue9Var) {
+        if (ue9Var.f == 2) {
+            int b = ue9Var.b();
+            rq4 rq4Var = this.c;
+            if (b >= rq4Var.i2 && ue9Var.b() <= rq4Var.j2) {
+                return true;
             }
-            canvas.drawPath(this.b, paint);
-            canvas.drawPath(this.b, this.e);
-            canvas.restore();
-            return;
+            return false;
         }
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
+        return false;
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public final int b() {
+        return this.c.f2;
     }
 
     @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        rq4 rq4Var = this.c;
+        if (i != rq4Var.g2 && i != rq4Var.k2 && i != rq4Var.o2) {
+            if (i != rq4Var.h2 && i != rq4Var.l2) {
+                return 2;
+            }
+            return 3;
+        }
+        return 1;
     }
 
     @Override
-    public final int getOpacity() {
-        return this.a.getOpacity();
+    public final void t(defpackage.ue9 r10, int r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kq4.t(ue9, int):void");
     }
 
     @Override
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.c = true;
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        qq4 qq4Var;
+        qq4 qq4Var2;
+        boolean z;
+        rq4 rq4Var = this.c;
+        if (i == 0) {
+            Context context = rq4Var.getContext();
+            if (!(rq4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) && rq4Var.R1 == null) {
+                z = false;
+            } else {
+                z = true;
+            }
+            qq4Var = new qq4(rq4Var, context, z, rq4Var.W1, rq4Var.U1, rq4Var.V1);
+            rq4Var.e2 = qq4Var;
+        } else {
+            qq4Var = null;
+            if (i == 1) {
+                ?? tsbVar = new tsb(rq4Var.getContext());
+                jwb.h(lvb.a7, null, tsbVar);
+                qq4Var2 = tsbVar;
+            } else if (i == 2) {
+                ?? dh5Var = new dh5(rq4Var.getContext(), 1, 0, false);
+                jwb.h(lvb.d6, null, dh5Var);
+                qq4Var2 = dh5Var;
+            } else if (i == 3) {
+                ?? oq4Var = new oq4(rq4Var.getContext());
+                jwb.h(lvb.d6, null, oq4Var);
+                qq4Var2 = oq4Var;
+            }
+            qq4Var = qq4Var2;
+        }
+        return new ue9(qq4Var);
     }
 }

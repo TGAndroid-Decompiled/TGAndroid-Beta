@@ -18,8 +18,8 @@ public final class n21 extends Dialog {
         this.a = m21Var;
         setContentView(m21Var, new ViewGroup.LayoutParams(-1, -1));
         bh0 bh0Var = new bh0(this, (byte) 18);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(m21Var, bh0Var);
+        WeakHashMap weakHashMap = zoc.a;
+        roc.i(m21Var, bh0Var);
         int i = Build.VERSION.SDK_INT;
         if (i >= 30) {
             m21Var.setSystemUiVisibility(1792);
@@ -43,7 +43,7 @@ public final class n21 extends Dialog {
                 attributes.layoutInDisplayCutoutMode = 1;
             }
             window.setAttributes(attributes);
-            pl.k3(this, pl.B(wtb.w0(null, wtb.a7, false)) > 0.721f);
+            pl.k3(this, pl.B(lvb.w0(null, lvb.a7, false)) > 0.721f);
         } catch (Exception unused) {
         }
     }

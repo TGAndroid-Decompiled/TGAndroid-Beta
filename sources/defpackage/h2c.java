@@ -1,35 +1,22 @@
 package defpackage;
-public enum h2c extends q2c {
+public enum h2c extends f4c {
     public h2c() {
-        super("DoctypeSystemIdentifier_doubleQuoted", 62);
+        super("ScriptDataEscapedEndTagOpen", 25);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        qzb qzbVar = a0cVar.m;
-        char d = kl1Var.d();
-        if (d != 0) {
-            if (d != '\"') {
-                l0c l0cVar = q2c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        qzbVar.g.append(d);
-                        return;
-                    }
-                    a0cVar.l(this);
-                    a0cVar.j();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.m(this);
-                a0cVar.j();
-                a0cVar.c = l0cVar;
-                return;
-            }
-            a0cVar.c = q2c.C0;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (jl1Var.o()) {
+            p1cVar.d(false);
+            k1c k1cVar = p1cVar.i;
+            char i = jl1Var.i();
+            k1cVar.getClass();
+            k1cVar.y(String.valueOf(i));
+            p1cVar.h.append(jl1Var.i());
+            p1cVar.a(f4c.Q);
             return;
         }
-        a0cVar.m(this);
-        qzbVar.g.append((char) 65533);
+        p1cVar.h("</");
+        p1cVar.c = f4c.L;
     }
 }

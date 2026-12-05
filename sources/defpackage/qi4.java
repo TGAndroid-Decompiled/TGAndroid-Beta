@@ -1,53 +1,40 @@
 package defpackage;
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
-public final class qi4 implements bc9, cc9 {
-    public final aj4 a;
+import android.text.style.ReplacementSpan;
+public final class qi4 extends ReplacementSpan {
+    public final hvb a;
+    public final Paint b;
+    public final int c;
+    public final asb d;
 
-    public qi4(aj4 aj4Var) {
-        this.a = aj4Var;
+    public qi4(String str, int i, hvb hvbVar) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = hvbVar;
+        this.c = i;
+        this.d = new asb(str, 9.33f, pl.o());
+        paint.setStyle(Paint.Style.FILL);
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        aj4 aj4Var = this.a;
-        if (aj4Var.K.b() && !aj4Var.n && aj4Var.K.k((yi4) view)) {
-            aj4Var.G.i1(true);
-            return true;
-        }
-        return false;
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int v0 = lvb.v0(this.c, this.a);
+        int p1 = lvb.p1(0.15f, v0);
+        Paint paint2 = this.b;
+        paint2.setColor(p1);
+        float f2 = (i5 + i3) / 2.0f;
+        RectF rectF = pl.P;
+        float M = pl.M(14.66f) / 2.0f;
+        rectF.set(f, f2 - M, this.d.j() + f + pl.M(9.33f), M + f2);
+        canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint2);
+        this.d.c(f + pl.M(4.66f), f2, 1.0f, v0, canvas);
     }
 
     @Override
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        vi4 vi4Var;
-        aj4 aj4Var = this.a;
-        if (aj4Var.K.b()) {
-            yi4 yi4Var = (yi4) view;
-            if (aj4Var.n) {
-                if (i != 0) {
-                    int M = pl.M(6.0f);
-                    RectF rectF = yi4Var.f;
-                    float f3 = M;
-                    if (rectF.left - f3 < f && rectF.right + f3 > f) {
-                        aj4Var.K.p(yi4Var.b.a);
-                    }
-                }
-            } else if (i == aj4Var.L && (vi4Var = aj4Var.K) != null) {
-                vi4Var.e();
-            } else {
-                aj4Var.i(yi4Var.b, i);
-            }
-        }
-    }
-
-    @Override
-    public final void J(View view, float f, float f2) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (this.d.j() + pl.M(9.33f));
     }
 }

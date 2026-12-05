@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class nxe {
-    public static pnc a(Class cls) {
-        try {
-            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
-            newInstance.getClass();
-            return (pnc) newInstance;
-        } catch (IllegalAccessException e) {
-            dx9.f("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            dx9.f("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            dx9.f("Cannot create an instance of ", cls, e3);
-            return null;
+public final class nxe implements gx7 {
+    public static final nxe a = new Object();
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

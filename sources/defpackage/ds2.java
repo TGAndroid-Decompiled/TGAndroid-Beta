@@ -1,4 +1,4 @@
 package defpackage;
 public final class ds2 {
-    public tnc a;
+    public ipc a;
 }

@@ -14,7 +14,7 @@ public final class ho3 implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ho3.run():void");
     }
 
-    public ho3(View view, pa6 pa6Var, ClickableSpan clickableSpan, byte b) {
+    public ho3(View view, za6 za6Var, ClickableSpan clickableSpan, byte b) {
         this.a = b;
     }
 

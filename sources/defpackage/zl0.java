@@ -1,6 +1,6 @@
 package defpackage;
 public interface zl0 {
-    float B0();
+    float C0();
 
     int Q1();
 
@@ -8,13 +8,13 @@ public interface zl0 {
 
     int m0();
 
-    float m1();
+    float n1();
 
-    int p1();
+    int q1();
 
-    int v0();
+    int t1();
+
+    int w0();
 
     float x0();
-
-    int x1();
 }

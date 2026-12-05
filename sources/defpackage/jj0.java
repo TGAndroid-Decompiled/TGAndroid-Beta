@@ -1,5 +1,5 @@
 package defpackage;
-public final class jj0 implements k4a {
+public final class jj0 implements s5a {
     public final lj0 a;
     public final long b;
     public final long c;
@@ -27,9 +27,9 @@ public final class jj0 implements k4a {
     }
 
     @Override
-    public final j4a e(long j) {
-        m4a m4aVar = new m4a(j, kj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new j4a(m4aVar, m4aVar);
+    public final r5a e(long j) {
+        u5a u5aVar = new u5a(j, kj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new r5a(u5aVar, u5aVar);
     }
 
     @Override

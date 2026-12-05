@@ -1,318 +1,365 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-public final class p77 extends FrameLayout implements as7, ptb {
-    public int E;
-    public int F;
-    public int G;
-    public CharSequence H;
-    public int I;
-    public SpannableStringBuilder J;
-    public int K;
-    public boolean L;
-    public ValueAnimator M;
-    public float N;
-    public Rect O;
-    public Rect P;
-    public final int a;
-    public TLRPC.InputStickerSet b;
-    public final Rect c;
-    public em d;
-    public boolean e;
-    public final we6 f;
-    public final TextPaint h;
-    public final CharSequence n;
-    public StaticLayout r;
-    public final String s;
-    public SpannableStringBuilder w;
-    public StaticLayout x;
-    public int y;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+public final class p77 implements gy6, fy6 {
+    public final gy6[] a;
+    public final boolean[] b;
+    public final IdentityHashMap c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public fy6 f;
+    public g9c h;
+    public gy6[] n;
+    public at2 r;
 
-    public p77(int i, int i2, stb stbVar, Context context, ArrayList arrayList) {
-        super(context);
-        String M0;
-        String str;
-        TLRPC.Document document;
-        TLRPC.TL_messages_stickerSet n0;
-        TLRPC.StickerSet stickerSet;
-        ArrayList<TLRPC.Document> arrayList2;
-        String G;
-        this.c = new Rect();
-        this.e = false;
-        this.K = -1;
-        this.L = true;
-        this.N = 0.0f;
-        this.a = i;
-        int i3 = wtb.i6;
-        fg0 Y = wtb.Y(wtb.v0(i3, stbVar), 0, 16);
-        qub M = uub.M(i3);
-        setBackground(Y);
-        uub.j(this, Y, null, M, stbVar);
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        textPaint.setTextSize(pl.M(13.0f));
-        textPaint.setColor(wtb.v0(wtb.E8, stbVar));
-        if (arrayList.size() > 1) {
-            if (i2 == 0) {
-                G = qf6.G(arrayList.size(), "MessageContainsEmojiPacks", new Object[0]);
-            } else {
-                G = qf6.G(arrayList.size(), "MessageContainsReactionsPacks", new Object[0]);
+    public p77(il7 il7Var, long[] jArr, gy6... gy6VarArr) {
+        this.a = gy6VarArr;
+        ps5 ps5Var = rs5.b;
+        yf9 yf9Var = yf9.e;
+        this.r = new at2(yf9Var, yf9Var);
+        this.c = new IdentityHashMap();
+        this.n = new gy6[0];
+        this.b = new boolean[gy6VarArr.length];
+        for (int i = 0; i < gy6VarArr.length; i++) {
+            long j = jArr[i];
+            if (j != 0) {
+                this.b[i] = true;
+                this.a[i] = new ezb(gy6VarArr[i], j);
             }
-            SpannableStringBuilder U2 = pl.U2(G);
-            this.n = U2;
-            zdc[] zdcVarArr = (zdc[]) U2.getSpans(0, U2.length(), zdc.class);
-            for (int i4 = 0; zdcVarArr != null && i4 < zdcVarArr.length; i4++) {
-                int spanStart = U2.getSpanStart(zdcVarArr[i4]);
-                int spanEnd = U2.getSpanEnd(zdcVarArr[i4]);
-                U2.removeSpan(zdcVarArr[i4]);
-                U2.setSpan(new o77(this), spanStart, spanEnd, 33);
-            }
-        } else if (arrayList.size() == 1) {
-            if (i2 == 0) {
-                M0 = qf6.M0(2131748340, null);
-            } else if (i2 == 3) {
-                M0 = qf6.M0(2131748336, null);
-            } else {
-                M0 = qf6.M0(2131748335, null);
-            }
-            String[] split = M0.split("%s");
-            if (split.length <= 1) {
-                this.n = M0;
-                return;
-            }
-            TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(0);
-            this.b = inputStickerSet;
-            if (inputStickerSet != null && (n0 = iw6.d0(i).n0(this.b, false)) != null && (stickerSet = n0.set) != null) {
-                str = stickerSet.title;
-                int i5 = 0;
-                while (true) {
-                    ArrayList<TLRPC.Document> arrayList3 = n0.documents;
-                    if (arrayList3 == null || i5 >= arrayList3.size()) {
-                        break;
-                    } else if (n0.documents.get(i5).id == n0.set.thumb_document_id) {
-                        document = n0.documents.get(i5);
-                        break;
-                    } else {
-                        i5++;
-                    }
-                }
-                document = null;
-                if (document == null && (arrayList2 = n0.documents) != null && arrayList2.size() > 0) {
-                    document = n0.documents.get(0);
-                }
-            } else {
-                str = null;
-                document = null;
-            }
-            if (str != null && document != null) {
-                SpannableString spannableString = new SpannableString(u87.U(document));
-                spannableString.setSpan(new m77(this, document, this.h.getFontMetricsInt()), 0, spannableString.length(), 33);
-                em l = em.l(i, 0, document);
-                this.d = l;
-                uub.x(this, l, wtb.n6, stbVar, PorterDuff.Mode.SRC_IN);
-                this.d.b(this);
-                SpannableString spannableString2 = new SpannableString(str);
-                spannableString2.setSpan(new o77(this), 0, spannableString2.length(), 33);
-                this.n = new SpannableStringBuilder().append((CharSequence) split[0]).append((CharSequence) spannableString).append(' ').append((CharSequence) spannableString2).append((CharSequence) split[1]);
-                this.N = 1.0f;
-                this.b = null;
-                return;
-            }
-            this.n = split[0];
-            this.s = split[1];
-            we6 we6Var = new we6(stbVar);
-            this.f = we6Var;
-            we6Var.l = wtb.G8;
-            we6Var.m = wtb.i6;
-            we6Var.j(4.0f);
-        } else if (i2 == 4) {
-            this.n = pl.P2(qf6.M0(2131744505, null), wtb.Xc, 2, null, stbVar);
         }
     }
 
-    public final int a(int i, boolean z) {
-        int i2;
-        float f;
-        float f2;
+    @Override
+    public final void a(gy6 gy6Var) {
+        ArrayList arrayList = this.d;
+        arrayList.remove(gy6Var);
+        if (!arrayList.isEmpty()) {
+            return;
+        }
+        gy6[] gy6VarArr = this.a;
+        int i = 0;
+        for (gy6 gy6Var2 : gy6VarArr) {
+            i += gy6Var2.q().a;
+        }
+        f9c[] f9cVarArr = new f9c[i];
+        int i2 = 0;
+        for (int i3 = 0; i3 < gy6VarArr.length; i3++) {
+            g9c q = gy6VarArr[i3].q();
+            int i4 = q.a;
+            int i5 = 0;
+            while (i5 < i4) {
+                f9c a = q.a(i5);
+                int i6 = a.a;
+                mr4[] mr4VarArr = new mr4[i6];
+                int i7 = 0;
+                while (i7 < i6) {
+                    mr4 mr4Var = a.d[i7];
+                    lr4 a2 = mr4Var.a();
+                    String str = mr4Var.n;
+                    gy6[] gy6VarArr2 = gy6VarArr;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(i3);
+                    sb.append(":");
+                    String str2 = mr4Var.a;
+                    if (str2 == null) {
+                        str2 = "";
+                    }
+                    sb.append(str2);
+                    a2.a = sb.toString();
+                    if (str != null) {
+                        a2.m = i3 + ":" + str;
+                    }
+                    mr4VarArr[i7] = new mr4(a2);
+                    i7++;
+                    gy6VarArr = gy6VarArr2;
+                }
+                gy6[] gy6VarArr3 = gy6VarArr;
+                f9c f9cVar = new f9c(i3 + ":" + a.b, mr4VarArr);
+                this.e.put(f9cVar, a);
+                f9cVarArr[i2] = f9cVar;
+                i5++;
+                i2++;
+                gy6VarArr = gy6VarArr3;
+            }
+        }
+        this.h = new g9c(f9cVarArr);
+        fy6 fy6Var = this.f;
+        fy6Var.getClass();
+        fy6Var.a(this);
+    }
+
+    @Override
+    public final long c(f94[] f94VarArr, boolean[] zArr, rz9[] rz9VarArr, boolean[] zArr2, long j) {
+        IdentityHashMap identityHashMap;
+        rz9 rz9Var;
+        int[] iArr;
+        Integer num;
+        int intValue;
+        int[] iArr2 = new int[f94VarArr.length];
+        int[] iArr3 = new int[f94VarArr.length];
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            int length = f94VarArr.length;
+            identityHashMap = this.c;
+            if (i2 >= length) {
+                break;
+            }
+            rz9 rz9Var2 = rz9VarArr[i2];
+            if (rz9Var2 == null) {
+                num = null;
+            } else {
+                num = (Integer) identityHashMap.get(rz9Var2);
+            }
+            if (num == null) {
+                intValue = -1;
+            } else {
+                intValue = num.intValue();
+            }
+            iArr2[i2] = intValue;
+            f94 f94Var = f94VarArr[i2];
+            if (f94Var != null) {
+                String str = f94Var.c().b;
+                iArr3[i2] = Integer.parseInt(str.substring(0, str.indexOf(":")));
+            } else {
+                iArr3[i2] = -1;
+            }
+            i2++;
+        }
+        identityHashMap.clear();
+        int length2 = f94VarArr.length;
+        rz9[] rz9VarArr2 = new rz9[length2];
+        rz9[] rz9VarArr3 = new rz9[f94VarArr.length];
+        f94[] f94VarArr2 = new f94[f94VarArr.length];
+        gy6[] gy6VarArr = this.a;
+        ArrayList arrayList = new ArrayList(gy6VarArr.length);
+        long j2 = j;
         int i3 = 0;
-        if (i <= 0) {
-            return 0;
-        }
-        CharSequence charSequence = this.H;
-        TextPaint textPaint = this.h;
-        CharSequence charSequence2 = this.n;
-        if (charSequence2 != charSequence || this.G != i) {
-            if (charSequence2 != null) {
-                StaticLayout staticLayout = new StaticLayout(charSequence2, 0, charSequence2.length(), textPaint, Math.max(i, 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.r = staticLayout;
-                we6 we6Var = this.f;
-                if (we6Var != null && this.P == null) {
-                    int lineCount = staticLayout.getLineCount() - 1;
-                    this.y = pl.M(2.0f) + ((int) this.r.getPrimaryHorizontal(charSequence2.length()));
-                    this.E = this.r.getLineTop(lineCount);
-                    this.F = r3 - this.E;
-                    float min = Math.min(pl.M(100.0f), this.r.getWidth() - this.y);
-                    Rect rect = this.O;
-                    if (rect == null) {
-                        rect = new Rect();
-                        this.O = rect;
+        while (i3 < gy6VarArr.length) {
+            int i4 = i;
+            while (i4 < f94VarArr.length) {
+                if (iArr2[i4] == i3) {
+                    rz9Var = rz9VarArr[i4];
+                } else {
+                    rz9Var = null;
+                }
+                rz9VarArr3[i4] = rz9Var;
+                if (iArr3[i4] == i3) {
+                    f94 f94Var2 = f94VarArr[i4];
+                    f94Var2.getClass();
+                    iArr = iArr2;
+                    f9c f9cVar = (f9c) this.e.get(f94Var2.c());
+                    f9cVar.getClass();
+                    f94VarArr2[i4] = new o77(f94Var2, f9cVar);
+                } else {
+                    iArr = iArr2;
+                    f94VarArr2[i4] = null;
+                }
+                i4++;
+                iArr2 = iArr;
+            }
+            int[] iArr4 = iArr2;
+            gy6[] gy6VarArr2 = gy6VarArr;
+            int i5 = i3;
+            long c = gy6VarArr2[i3].c(f94VarArr2, zArr, rz9VarArr3, zArr2, j2);
+            if (i5 == 0) {
+                j2 = c;
+            } else if (c != j2) {
+                xob.c("Children enabled at different positions.");
+                return 0L;
+            }
+            boolean z = false;
+            for (int i6 = 0; i6 < f94VarArr.length; i6++) {
+                boolean z2 = true;
+                if (iArr3[i6] == i5) {
+                    rz9 rz9Var3 = rz9VarArr3[i6];
+                    rz9Var3.getClass();
+                    rz9VarArr2[i6] = rz9VarArr3[i6];
+                    identityHashMap.put(rz9Var3, Integer.valueOf(i5));
+                    z = true;
+                } else if (iArr4[i6] == i5) {
+                    if (rz9VarArr3[i6] != null) {
+                        z2 = false;
                     }
-                    int i4 = this.y;
-                    rect.set(i4, this.E, (int) (i4 + min), r3);
-                    we6Var.setBounds(this.O);
-                    this.e = true;
+                    q4f.p(z2);
                 }
-            } else {
-                this.r = null;
-                this.e = false;
             }
-            this.H = charSequence2;
-            this.G = i;
-        }
-        SpannableStringBuilder spannableStringBuilder = this.w;
-        if (spannableStringBuilder != this.J || this.I != i) {
-            if (spannableStringBuilder != null) {
-                SpannableStringBuilder spannableStringBuilder2 = this.w;
-                i2 = i;
-                this.x = new StaticLayout(spannableStringBuilder2, 0, spannableStringBuilder2.length(), textPaint, i2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            } else {
-                i2 = i;
-                this.x = null;
-            }
-            this.J = this.w;
-            this.I = i2;
-        }
-        StaticLayout staticLayout2 = this.r;
-        if (staticLayout2 != null) {
-            i3 = staticLayout2.getHeight();
-        }
-        StaticLayout staticLayout3 = this.x;
-        if (staticLayout3 != null) {
-            float height = staticLayout3.getHeight() - this.F;
             if (z) {
-                f2 = 1.0f;
-            } else {
-                f2 = this.N;
+                arrayList.add(gy6VarArr2[i5]);
             }
-            f = height * f2;
+            i3 = i5 + 1;
+            gy6VarArr = gy6VarArr2;
+            iArr2 = iArr4;
+            i = 0;
+        }
+        int i7 = i;
+        System.arraycopy(rz9VarArr2, i7, rz9VarArr, i7, length2);
+        this.n = (gy6[]) arrayList.toArray(new gy6[i7]);
+        this.r = new at2(arrayList, a1f.b(arrayList, new o41((byte) 16)));
+        return j2;
+    }
+
+    @Override
+    public final void d() {
+        for (gy6 gy6Var : this.a) {
+            gy6Var.d();
+        }
+    }
+
+    @Override
+    public final long e() {
+        return this.r.e();
+    }
+
+    @Override
+    public final boolean f() {
+        return this.r.f();
+    }
+
+    @Override
+    public final void g(cfa cfaVar) {
+        gy6 gy6Var = (gy6) cfaVar;
+        fy6 fy6Var = this.f;
+        fy6Var.getClass();
+        fy6Var.g(this);
+    }
+
+    @Override
+    public final long h(long j, t5a t5aVar) {
+        gy6 gy6Var;
+        gy6[] gy6VarArr = this.n;
+        if (gy6VarArr.length > 0) {
+            gy6Var = gy6VarArr[0];
         } else {
-            f = 0.0f;
+            gy6Var = this.a[0];
         }
-        return i3 + ((int) f);
+        return gy6Var.h(j, t5aVar);
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.E8));
-    }
-
-    @Override
-    public final void didReceivedNotification(int r8, int r9, java.lang.Object... r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p77.didReceivedNotification(int, int, java.lang.Object[]):void");
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        em emVar = this.d;
-        if (emVar != null) {
-            emVar.b(this);
+    public final void j() {
+        for (gy6 gy6Var : this.a) {
+            gy6Var.j();
         }
-        es7.f(this.a).b(this, es7.B0);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        em emVar = this.d;
-        if (emVar != null) {
-            emVar.o(this);
-        }
-        es7.f(this.a).n(this, es7.B0);
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        Rect rect;
-        super.onDraw(canvas);
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            TextPaint textPaint = this.h;
-            textPaint.setAlpha(255);
-            this.r.draw(canvas);
-            we6 we6Var = this.f;
-            if (we6Var != null && this.e) {
-                we6Var.setAlpha((int) ((1.0f - this.N) * 255.0f));
-                Rect rect2 = this.O;
-                if (rect2 != null && (rect = this.P) != null) {
-                    float f = this.N;
-                    Rect rect3 = pl.Q;
-                    pl.Y1(rect2, rect, f, rect3);
-                    we6Var.setBounds(rect3);
+    public final long k(long j) {
+        long k = this.n[0].k(j);
+        int i = 1;
+        while (true) {
+            gy6[] gy6VarArr = this.n;
+            if (i < gy6VarArr.length) {
+                if (gy6VarArr[i].k(k) == k) {
+                    i++;
+                } else {
+                    xob.c("Unexpected child seekToUs result.");
+                    return 0L;
                 }
-                we6Var.draw(canvas);
-                invalidate();
+            } else {
+                return k;
             }
-            if (this.x != null) {
-                canvas.save();
-                canvas.translate(0.0f, this.E);
-                textPaint.setAlpha((int) (this.N * 255.0f));
-                this.x.draw(canvas);
-                canvas.restore();
-            }
-            em emVar = this.d;
-            if (emVar != null) {
-                emVar.setAlpha((int) (this.N * 255.0f));
-                this.d.setBounds(this.c);
-                this.d.draw(canvas);
-            }
-            canvas.restore();
         }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        setPadding(pl.M(13.0f), pl.M(8.0f), pl.M(13.0f), pl.M(8.0f));
-        int size = View.MeasureSpec.getSize(i);
-        if (this.L && (i3 = this.K) > 0) {
-            size = Math.min(size, i3);
+    public final void l(long j) {
+        for (gy6 gy6Var : this.n) {
+            gy6Var.l(j);
         }
-        this.K = size;
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        if (paddingLeft < 0) {
-            paddingLeft = 0;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + a(paddingLeft, false), 1073741824));
     }
 
     @Override
-    public final void updateColors() {
-        TextPaint textPaint = this.h;
-        if (textPaint != null) {
-            try {
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(wtb.w0(null, wtb.E8, false));
-                textPaint.setAlpha(alpha);
-                invalidate();
-            } catch (Exception e) {
-                ve4.g(e, true);
+    public final long n() {
+        long j;
+        gy6 gy6Var;
+        gy6[] gy6VarArr = this.n;
+        int length = gy6VarArr.length;
+        long j2 = -9223372036854775807L;
+        long j3 = -9223372036854775807L;
+        int i = 0;
+        while (i < length) {
+            gy6 gy6Var2 = gy6VarArr[i];
+            long n = gy6Var2.n();
+            if (n != j2) {
+                if (j3 == j2) {
+                    gy6[] gy6VarArr2 = this.n;
+                    int length2 = gy6VarArr2.length;
+                    int i2 = 0;
+                    while (true) {
+                        j = j2;
+                        if (i2 >= length2 || (gy6Var = gy6VarArr2[i2]) == gy6Var2) {
+                            break;
+                        } else if (gy6Var.k(n) == n) {
+                            i2++;
+                            j2 = j;
+                        } else {
+                            xob.c("Unexpected child seekToUs result.");
+                            return 0L;
+                        }
+                    }
+                    j3 = n;
+                } else {
+                    j = j2;
+                    if (n != j3) {
+                        xob.c("Conflicting discontinuities.");
+                        return 0L;
+                    }
+                }
+            } else {
+                j = j2;
+                if (j3 != j && gy6Var2.k(j3) != j3) {
+                    xob.c("Unexpected child seekToUs result.");
+                    return 0L;
+                }
             }
+            i++;
+            j2 = j;
         }
+        return j3;
+    }
+
+    @Override
+    public final void o(fy6 fy6Var, long j) {
+        this.f = fy6Var;
+        ArrayList arrayList = this.d;
+        gy6[] gy6VarArr = this.a;
+        Collections.addAll(arrayList, gy6VarArr);
+        for (gy6 gy6Var : gy6VarArr) {
+            gy6Var.o(this, j);
+        }
+    }
+
+    @Override
+    public final g9c q() {
+        g9c g9cVar = this.h;
+        g9cVar.getClass();
+        return g9cVar;
+    }
+
+    @Override
+    public final boolean r(if6 if6Var) {
+        ArrayList arrayList = this.d;
+        if (!arrayList.isEmpty()) {
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((gy6) arrayList.get(i)).r(if6Var);
+            }
+            return false;
+        }
+        return this.r.r(if6Var);
+    }
+
+    @Override
+    public final long s() {
+        return this.r.s();
+    }
+
+    @Override
+    public final void t(long j) {
+        this.r.t(j);
     }
 }

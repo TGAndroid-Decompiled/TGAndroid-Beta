@@ -19,10 +19,10 @@ public abstract class ft2 {
                 num2 = (Integer) c.second;
             }
             et2 et2Var2 = new et2(num2.intValue(), 1);
-            ?? px3Var = new px3();
-            px3Var.c = et2Var;
-            px3Var.d = et2Var2;
-            return px3Var;
+            ?? qx3Var = new qx3();
+            qx3Var.c = et2Var;
+            qx3Var.d = et2Var2;
+            return qx3Var;
         }
         return null;
     }

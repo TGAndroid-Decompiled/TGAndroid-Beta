@@ -1,50 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class mna implements Runnable {
-    public final byte a;
-    public final nna b;
-    public final String c;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class mna implements zg5 {
+    public final bqa a;
 
-    public mna(nna nnaVar, String str, byte b) {
-        this.a = b;
-        this.b = nnaVar;
-        this.c = str;
+    public mna(bqa bqaVar) {
+        this.a = bqaVar;
     }
 
     @Override
-    public final void run() {
-        long j;
-        switch (this.a) {
-            case 0:
-                nna nnaVar = this.b;
-                String str = this.c;
-                nnaVar.getClass();
-                pl.e3(new mna(nnaVar, str, (byte) 1));
-                return;
-            default:
-                nna nnaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                nnaVar2.f = null;
-                if (!oe2.T(nnaVar2.n) && nnaVar2.s.g1 != null) {
-                    arrayList = new ArrayList(nnaVar2.s.g1.participants.participants);
-                }
-                nnaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new is9(nnaVar2, str2, arrayList, (byte) 22));
-                } else {
-                    nnaVar2.r = 1;
-                }
-                c1a c1aVar = nnaVar2.e;
-                if (oe2.T(nnaVar2.n)) {
-                    j = nnaVar2.n.id;
-                } else {
-                    j = 0;
-                }
-                c1aVar.g(str2, false, false, true, false, j, false, 2, 1);
-                return;
+    public final void a(ah5 ah5Var, long j) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", j);
+        bundle.putBoolean("just_created_chat", true);
+        ah5Var.presentFragment(new bw1(bundle), true);
+        qoa qoaVar = this.a.S;
+        e eVar = qoaVar.r.y1;
+        if (qoaVar.n != 0) {
+            eVar.getConnectionsManager().cancelRequest(qoaVar.n, true);
+            qoaVar.n = 0;
+        }
+        qoaVar.d.clear();
+        qoaVar.e = false;
+        qoaVar.h = false;
+        qoaVar.E(0L);
+        TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(qoaVar.F()));
+        if (X1 != null) {
+            eVar.getMessagesController().f3(X1, eVar.getClassGuid(), true, null);
         }
     }
 }

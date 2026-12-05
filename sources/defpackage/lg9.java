@@ -1,18 +1,21 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class lg9 extends FrameLayout {
-    public View a;
-    public TextView b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lg9 extends c4 {
+    public static final Parcelable.Creator<lg9> CREATOR = new u17((byte) 17);
+    public final Bundle a;
+    public ct b;
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), 1073741824));
+    public lg9(Bundle bundle) {
+        this.a = bundle;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.b(parcel, 2, this.a);
+        q6f.s(parcel, r);
     }
 }

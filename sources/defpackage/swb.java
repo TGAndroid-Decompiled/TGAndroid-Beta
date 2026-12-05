@@ -1,24 +1,34 @@
 package defpackage;
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-public final class swb implements View.OnTouchListener {
+import org.telegram.tgnet.tl.TL_stories;
+public final class swb implements fkc {
     public final byte a;
+    public final cyb b;
+
+    public swb(cyb cybVar, byte b) {
+        this.a = b;
+        this.b = cybVar;
+    }
 
     @Override
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
+    public final void a(Object obj) {
+        byte b = this.a;
+        cyb cybVar = this.b;
+        switch (b) {
             case 0:
+                cybVar.p1 = ((Float) obj).floatValue();
+                cybVar.z0.invalidate();
+                cybVar.X0();
+                return;
             case 1:
-            case 2:
-            case 3:
-                break;
-            case 4:
+                cybVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
+                cybVar.W1 = true;
+                cybVar.m1(true);
+                cybVar.V1 = false;
+                return;
             default:
-                int i = UndoView.j0;
-                break;
+                cybVar.Y0((xh1) obj);
+                return;
         }
-        return true;
     }
 }

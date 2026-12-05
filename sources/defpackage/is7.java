@@ -1,12 +1,17 @@
 package defpackage;
 
-import android.app.Notification;
-import android.app.PendingIntent;
-public abstract class is7 {
-    public static Notification.MediaStyle a(Notification.MediaStyle mediaStyle, CharSequence charSequence, int i, PendingIntent pendingIntent, Boolean bool) {
-        if (bool.booleanValue()) {
-            mediaStyle.setRemotePlaybackInfo(charSequence, i, pendingIntent);
-        }
-        return mediaStyle;
+import android.view.View;
+public final class is7 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+
+    public is7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onClick(android.view.View r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.is7.onClick(android.view.View):void");
     }
 }

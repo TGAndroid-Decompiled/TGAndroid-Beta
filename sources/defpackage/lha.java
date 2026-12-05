@@ -1,6 +1,36 @@
 package defpackage;
 
-import org.json.JSONObject;
-public interface lha {
-    uga t0(qaf qafVar, JSONObject jSONObject);
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.ui.SessionsActivity;
+public final class lha implements nd {
+    public final byte a;
+    public final SessionsActivity b;
+
+    public lha(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                    sessionsActivity.getParentActivity().startActivity(intent);
+                    return;
+                } catch (Exception e) {
+                    ef4.g(e, true);
+                    return;
+                }
+            default:
+                sessionsActivity.j0();
+                return;
+        }
+    }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import android.widget.FrameLayout;
-public final class m34 extends tz7 {
+public final class m34 extends a18 {
     public final s44 c;
 
     public m34(s44 s44Var) {
@@ -10,8 +10,8 @@ public final class m34 extends tz7 {
     }
 
     @Override
-    public final void a(goc gocVar, Object obj) {
-        gocVar.removeView((View) obj);
+    public final void a(vpc vpcVar, Object obj) {
+        vpcVar.removeView((View) obj);
     }
 
     @Override
@@ -26,17 +26,17 @@ public final class m34 extends tz7 {
                 if (i != 2) {
                     return null;
                 }
-                return qf6.M0(2131754751, null);
+                return ag6.M0(2131754751, null);
             }
-            return qf6.M0(2131754875, null);
+            return ag6.M0(2131754875, null);
         }
-        return qf6.M0(2131751153, null);
+        return ag6.M0(2131751153, null);
     }
 
     @Override
-    public final Object e(goc gocVar, int i) {
+    public final Object e(vpc vpcVar, int i) {
         FrameLayout frameLayout = ((o44) this.c.e.get(i)).b;
-        gocVar.addView(frameLayout);
+        vpcVar.addView(frameLayout);
         return frameLayout;
     }
 

@@ -23,11 +23,11 @@ public final class hf implements nd {
             case 0:
                 try {
                     Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
-                    intent.putExtra("sms_body", jx2.r(eVar.getCurrentAccount()).s(1));
+                    intent.putExtra("sms_body", ix2.r(eVar.getCurrentAccount()).s(1));
                     eVar.getParentActivity().startActivityForResult(intent, 500);
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             default:
@@ -35,7 +35,7 @@ public final class hf implements nd {
                     eVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", Uri.parse("market://details?id=" + str)), 500);
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ef4.g(e2, true);
                     return;
                 }
         }

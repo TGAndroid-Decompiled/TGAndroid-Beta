@@ -1,92 +1,190 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class ij4 extends fd9 {
-    public final uj4 a;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class ij4 extends View {
+    public float E;
+    public float F;
+    public float G;
+    public boolean H;
+    public boolean I;
+    public int J;
+    public int K;
+    public StaticLayout L;
+    public StaticLayout M;
+    public StaticLayout N;
+    public CharSequence O;
+    public lm P;
+    public StaticLayout Q;
+    public lm R;
+    public StaticLayout S;
+    public lm T;
+    public StaticLayout U;
+    public boolean V;
+    public boolean W;
+    public ValueAnimator a;
+    public boolean a0;
+    public gj4 b;
+    public float b0;
+    public int c;
+    public int c0;
+    public int d;
+    public int d0;
+    public int e;
+    public int e0;
+    public final RectF f;
+    public float f0;
+    public float g0;
+    public CharSequence h;
+    public float h0;
+    public float i0;
+    public float j0;
+    public float k0;
+    public float l0;
+    public boolean m0;
+    public boolean n;
+    public final kj4 n0;
+    public lm r;
+    public StaticLayout s;
+    public int w;
+    public boolean x;
+    public float y;
 
-    public ij4(uj4 uj4Var) {
-        this.a = uj4Var;
+    public ij4(kj4 kj4Var, Context context) {
+        super(context);
+        this.n0 = kj4Var;
+        this.f = new RectF();
+        this.J = -1;
+    }
+
+    public final void a() {
+        this.x = false;
+        this.I = false;
+        this.V = false;
+        this.H = false;
+        this.a0 = false;
+        this.a = null;
+        invalidate();
+    }
+
+    public final void b(float f, int i) {
+        if (i == 6) {
+            this.E = 0.0f;
+            return;
+        }
+        AnimatorSet animatorSet = new AnimatorSet();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, pl.M(f));
+        ofFloat.addUpdateListener(new bj4(this, (byte) 1));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.setDuration(50L);
+        animatorSet.addListener(new hj4(this, i, f, (byte) 0));
+        animatorSet.start();
     }
 
     @Override
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            pl.v1(this.a.L.getCurrentFocus());
+    public int getId() {
+        return this.b.a;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        int i;
+        int i2;
+        int i3;
+        this.m0 = true;
+        super.onAttachedToWindow();
+        int i4 = 26;
+        if (this.b.g) {
+            i = 26;
+        } else {
+            i = 0;
+        }
+        this.r = pm.update(i, this, this.r, this.s);
+        if (this.b.g) {
+            i2 = 26;
+        } else {
+            i2 = 0;
+        }
+        this.P = pm.update(i2, this, this.P, this.Q);
+        if (this.b.g) {
+            i3 = 26;
+        } else {
+            i3 = 0;
+        }
+        this.R = pm.update(i3, this, this.R, this.S);
+        if (!this.b.g) {
+            i4 = 0;
+        }
+        this.T = pm.update(i4, this, this.T, this.U);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.m0 = false;
+        super.onDetachedFromWindow();
+        this.x = false;
+        this.I = false;
+        this.V = false;
+        this.H = false;
+        this.a0 = false;
+        ValueAnimator valueAnimator = this.a;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.a.removeAllUpdateListeners();
+            this.a.cancel();
+            this.a = null;
+        }
+        invalidate();
+        pm.release(this, this.r);
+        pm.release(this, this.P);
+        pm.release(this, this.R);
+        pm.release(this, this.T);
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ij4.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        int i2;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        gj4 gj4Var = this.b;
+        if (gj4Var != null && (i2 = this.n0.M) != -1 && gj4Var.a == i2) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
+        accessibilityNodeInfo.addAction(16);
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ag6.M0(2131754811, null)));
+        if (this.b != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.b.b);
+            gj4 gj4Var2 = this.b;
+            if (gj4Var2 != null) {
+                i = gj4Var2.d;
+            } else {
+                i = 0;
+            }
+            if (i > 0) {
+                sb.append("\n");
+                sb.append(ag6.G(i, "AccDescrUnreadCount", new Object[0]));
+            }
+            accessibilityNodeInfo.setContentDescription(sb);
         }
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        u87 u87Var;
-        uj4 uj4Var = this.a;
-        lj4 lj4Var = uj4Var.n0;
-        w86 w86Var = uj4Var.k0;
-        dn0 dn0Var = uj4Var.a;
-        yx3 yx3Var = uj4Var.o0;
-        if (recyclerView.getAdapter() != null && uj4Var.d != null) {
-            int K0 = w86Var.K0();
-            int M0 = w86Var.M0();
-            int abs = Math.abs(M0 - K0) + 1;
-            int b = recyclerView.getAdapter().b();
-            if (!uj4Var.N && abs > 0 && M0 >= b - 10 && !uj4Var.O) {
-                pl.e3(new yx3(this, (byte) 26));
-            }
-            if (uj4Var.d == uj4Var.V) {
-                if (i2 != 0 && !uj4Var.f.isEmpty() && TextUtils.isEmpty(uj4Var.R)) {
-                    pl.r(yx3Var);
-                    pl.f3(yx3Var, 1650L);
-                    dn0Var.a(true, true);
-                }
-                pd9 L = recyclerView.L(K0);
-                if (L != null && L.f == 0) {
-                    View view = L.a;
-                    if (view instanceof zoa) {
-                        zoa zoaVar = (zoa) view;
-                        if (zoaVar.e <= 0) {
-                            u87Var = null;
-                        } else {
-                            u87Var = zoaVar.b[0];
-                        }
-                        if (u87Var != null) {
-                            int i3 = u87Var.k.date;
-                            lj4Var.getClass();
-                            String u = qf6.u(i3, false);
-                            if (!TextUtils.equals(lj4Var.c, u)) {
-                                lj4Var.c = u;
-                                lj4Var.a.t(u, true, true);
-                                return;
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            View pinnedHeader = uj4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof i95) {
-                i95 i95Var = (i95) pinnedHeader;
-                CharSequence text = i95Var.getText();
-                if (!TextUtils.isEmpty(text) && i95Var.getAlpha() > 0.0f) {
-                    String charSequence = text.toString();
-                    if (!TextUtils.equals(lj4Var.c, charSequence)) {
-                        lj4Var.c = charSequence;
-                        lj4Var.a.t(charSequence, true, true);
-                    }
-                    if (i2 != 0) {
-                        pl.r(yx3Var);
-                        pl.f3(yx3Var, 1650L);
-                        dn0Var.a(true, true);
-                        return;
-                    }
-                    return;
-                }
-            }
-            pl.r(yx3Var);
-            dn0Var.a(false, true);
-        }
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(pl.M(24.0f) + this.b.a(false) + this.n0.O, View.MeasureSpec.getSize(i2));
     }
 }

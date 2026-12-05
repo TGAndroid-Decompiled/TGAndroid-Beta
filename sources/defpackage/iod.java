@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class iod {
-    public static final jqf a = new jqf((byte) 25);
+public final class iod extends bcd {
 }

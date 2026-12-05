@@ -1,199 +1,242 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.view.TextureView;
+import android.graphics.SurfaceTexture;
 import android.view.View;
-import android.view.ViewGroup;
-public final class zu9 extends k64 {
-    public float A0;
-    private final Path B0;
-    public boolean C0;
-    public boolean D0;
-    public final um E0;
-    public final int s0;
-    public boolean t0;
-    public final um u0;
-    public final gsa v0;
-    public final TextureView w0;
-    public final Bitmap x0;
-    public final Rect y0;
-    public final Rect z0;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
+public final class zu9 implements wk8 {
+    public final zk8 a = ee3.b().h(this);
+    public al8 b;
 
-    public zu9(Context context, PointF pointF, gsa gsaVar, String str) {
-        super(context, pointF);
-        this.s0 = -1;
-        this.t0 = false;
-        Rect rect = new Rect();
-        this.y0 = rect;
-        this.z0 = new Rect();
-        this.A0 = 1.0f;
-        this.B0 = new Path();
-        this.C0 = true;
-        this.D0 = true;
-        k63 k63Var = k63.h;
-        this.E0 = new um(this, 0L, 350L, k63Var);
-        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.v0 = gsaVar;
-        Bitmap decodeFile = BitmapFactory.decodeFile(str);
-        this.x0 = decodeFile;
-        if (decodeFile != null) {
-            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
-            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
+    @Override
+    public final boolean A(boolean z, float f, v5a v5aVar) {
+        return false;
+    }
+
+    @Override
+    public final boolean B() {
+        return false;
+    }
+
+    @Override
+    public final boolean B0() {
+        return false;
+    }
+
+    @Override
+    public final void E(Rect rect) {
+        rect.setEmpty();
+    }
+
+    @Override
+    public final View F(LaunchActivity launchActivity) {
+        return null;
+    }
+
+    @Override
+    public final View K() {
+        return null;
+    }
+
+    @Override
+    public final boolean L() {
+        return false;
+    }
+
+    @Override
+    public final int N() {
+        return 1;
+    }
+
+    @Override
+    public final int Q() {
+        return 1;
+    }
+
+    @Override
+    public final boolean T() {
+        return false;
+    }
+
+    @Override
+    public final boolean U() {
+        return false;
+    }
+
+    @Override
+    public final qm8 Y() {
+        return null;
+    }
+
+    public final void a() {
+        this.a.b();
+    }
+
+    @Override
+    public final boolean a0() {
+        return false;
+    }
+
+    @Override
+    public final void b() {
+        e97 e97Var = MediaController.z().v0;
+        if (e97Var != null) {
+            MediaController.z().U(e97Var, true);
         }
-        TextureView textureView = new TextureView(context);
-        this.w0 = textureView;
-        addView(textureView, sye.c(-1.0f, -1));
-        this.u0 = new um(this, 0L, 500L, k63Var);
-        k();
-        setWillNotDraw(false);
     }
 
     @Override
-    public final j64 a() {
-        return new b99(this, getContext());
+    public final void c0() {
+        this.b = null;
+        MediaController z = MediaController.z();
+        boolean z2 = this.a.f;
+        if (z.I0 == this) {
+            z.I0 = null;
+            bnc bncVar = z.F0;
+            if (bncVar != null) {
+                bncVar.z0(null);
+            }
+            if (z2) {
+                z.m(true, true, false, false);
+            }
+        }
     }
 
     @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        Rect rect;
-        Bitmap bitmap;
-        boolean drawChild;
-        if (!this.C0) {
+    public final void d(long j) {
+        e97 e97Var = MediaController.z().v0;
+        long duration = getDuration();
+        if (e97Var != null && duration > 0) {
+            MediaController.z().k0(e97Var, ((float) j) / ((float) duration));
+        }
+    }
+
+    @Override
+    public final boolean g() {
+        if (MediaController.z().v0 != null && !MediaController.z().G()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final long getDuration() {
+        e97 e97Var = MediaController.z().v0;
+        if (e97Var != null) {
+            return (long) (e97Var.M0() * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override
+    public final void j() {
+        e97 e97Var = MediaController.z().v0;
+        if (e97Var != null) {
+            MediaController.z().V(e97Var);
+        }
+    }
+
+    @Override
+    public final long k() {
+        e97 e97Var = MediaController.z().v0;
+        if (e97Var != null) {
+            return (long) (e97Var.M0() * e97Var.b0 * 1000.0d);
+        }
+        return 0L;
+    }
+
+    @Override
+    public final int n0() {
+        return 1;
+    }
+
+    @Override
+    public final float o0() {
+        return 0.0f;
+    }
+
+    @Override
+    public final int p() {
+        return 0;
+    }
+
+    @Override
+    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
+        surfaceTexture.release();
+    }
+
+    @Override
+    public final boolean s() {
+        TLRPC.Message message;
+        e97 e97Var = MediaController.z().v0;
+        if (e97Var == null) {
             return false;
         }
-        if (view == this.w0) {
-            canvas.save();
-            float d = this.u0.d(this.t0);
-            canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
-            canvas.skew(0.0f, en4.y(1.0f, d, 4.0f * d, 0.25f));
-            float d2 = this.E0.d(this.D0);
-            float width = (view.getWidth() / 2.0f) + view.getX();
-            float height = (view.getHeight() / 2.0f) + view.getY();
-            float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
-            int i = (d2 > 1.0f ? 1 : (d2 == 1.0f ? 0 : -1));
-            Rect rect2 = this.y0;
-            Rect rect3 = this.z0;
-            Bitmap bitmap2 = this.x0;
-            if (i < 0) {
-                bitmap = bitmap2;
-                rect = rect3;
-                canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
-                this.B0.rewind();
-                this.B0.addCircle(width, height, min, Path.Direction.CW);
-                canvas.clipPath(this.B0);
-                if (bitmap != null) {
-                    rect.set(0, 0, view.getWidth(), view.getHeight());
-                    canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-                }
-                super.drawChild(canvas, view, j);
-                canvas.restore();
-            } else {
-                rect = rect3;
-                bitmap = bitmap2;
+        if (!e97Var.g4() && ((message = e97Var.k) == null || !message.noforwards)) {
+            long B0 = e97.B0(message);
+            if (!uh3.B(B0) && !kh7.s1(e97Var.K1).E2(B0)) {
+                return false;
             }
-            canvas.save();
-            this.B0.rewind();
-            this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
-            canvas.clipPath(this.B0);
-            if (bitmap != null) {
-                rect.set(0, 0, view.getWidth(), view.getHeight());
-                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-            }
-            if ((getParent() instanceof d64) && ((d64) getParent()).a) {
-                drawChild = true;
-            } else {
-                drawChild = super.drawChild(canvas, view, j);
-            }
-            canvas.restore();
-            canvas.restore();
-            return drawChild;
         }
-        return super.drawChild(canvas, view, j);
-    }
-
-    public int getAnchor() {
-        return this.s0;
-    }
-
-    public gsa getBaseSize() {
-        return this.v0;
+        return true;
     }
 
     @Override
-    public jb9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new Object();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float scale = getScale();
-        float M = (pl.M(64.0f) / scaleX) + (scale * getMeasuredWidth());
-        float scale2 = getScale();
-        float M2 = (pl.M(64.0f) / scaleX) + (scale2 * getMeasuredHeight());
-        float e = ep9.e(M, 2.0f, getPositionX(), scaleX);
-        return new jb9(e, ep9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    public final boolean w0() {
+        return false;
     }
 
     @Override
-    public final void k() {
-        gsa gsaVar = this.v0;
-        setX(getPositionX() - (gsaVar.a / 2.0f));
-        setY(getPositionY() - (gsaVar.b / 2.0f));
-        m();
+    public final boolean z() {
+        return false;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
-            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
-            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
-        }
+    public final void D0(int i) {
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int i4;
-        gsa gsaVar = this.v0;
-        int i5 = (int) gsaVar.a;
-        int i6 = (int) gsaVar.b;
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            float f = this.A0;
-            if (f >= 1.0f) {
-                i3 = (int) (f * i6);
-            } else {
-                i3 = i5;
-            }
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
-            float f2 = this.A0;
-            if (f2 >= 1.0f) {
-                i4 = i6;
-            } else {
-                i4 = (int) (i5 / f2);
-            }
-            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, 1073741824));
-        }
-        setMeasuredDimension(i5, i6);
+    public final void G(View view) {
     }
 
-    public void setDraw(boolean z) {
-        if (this.C0 != z) {
-            this.C0 = z;
-            invalidate();
-        }
+    @Override
+    public final void J(View view) {
+    }
+
+    @Override
+    public final void M(al8 al8Var) {
+    }
+
+    @Override
+    public final void P() {
+    }
+
+    @Override
+    public final void R(float f) {
+    }
+
+    @Override
+    public final void j0(View view) {
+    }
+
+    @Override
+    public final void l(View view) {
+    }
+
+    @Override
+    public final void l0() {
+    }
+
+    @Override
+    public final void s0(int i, ArrayList arrayList) {
+    }
+
+    @Override
+    public final void u0(Canvas canvas, int i, int i2) {
     }
 }

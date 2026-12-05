@@ -20,12 +20,12 @@ public final class ws0 implements RequestDelegate {
     public final Object g;
     public final Object h;
 
-    public ws0(int i, qd qdVar, Context context, long j, stb stbVar, av0 av0Var, p pVar) {
+    public ws0(int i, qd qdVar, Context context, long j, hvb hvbVar, av0 av0Var, p pVar) {
         this.b = i;
         this.d = qdVar;
         this.e = context;
         this.c = j;
-        this.f = stbVar;
+        this.f = hvbVar;
         this.g = av0Var;
         this.h = pVar;
     }
@@ -41,31 +41,31 @@ public final class ws0 implements RequestDelegate {
         Object obj5 = this.d;
         switch (b) {
             case 0:
-                pl.e3(new zs0(tLObject, this.b, (qd) obj5, (Context) obj3, this.c, (stb) obj4, (av0) obj2, (p) obj));
+                pl.e3(new zs0(tLObject, this.b, (qd) obj5, (Context) obj3, this.c, (hvb) obj4, (av0) obj2, (p) obj));
                 return;
             case 1:
                 pl.e3(new zs0(this.b, tL_error, (pt0) obj5, (TLRPC.TL_inputCheckPasswordSRP) obj3, (TwoStepVerificationActivity) obj4, (vz) obj2, (e) obj, this.c));
                 return;
             case 2:
-                fd5 fd5Var = (fd5) obj5;
+                nd5 nd5Var = (nd5) obj5;
                 HashSet hashSet = (HashSet) obj3;
                 AtomicInteger atomicInteger = (AtomicInteger) obj4;
-                me2 me2Var = (me2) obj2;
+                le2 le2Var = (le2) obj2;
                 String str = (String) obj;
                 boolean z = tLObject instanceof TLRPC.Updates;
                 long j = this.c;
                 if (z) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    ah7.s1(fd5Var.a).Z3(updates, false);
-                    pl.e3(new lg2(fd5Var, updates, j, (byte) 24));
+                    kh7.s1(nd5Var.a).Z3(updates, false);
+                    pl.e3(new kg2(nd5Var, updates, j, (byte) 24));
                 } else {
-                    fd5Var.getClass();
+                    nd5Var.getClass();
                     if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
                         hashSet.add(Long.valueOf(j));
                     }
                 }
                 if (atomicInteger.incrementAndGet() == i && !hashSet.isEmpty()) {
-                    pl.e3(new aa5(fd5Var, hashSet, me2Var, str, (byte) 1));
+                    pl.e3(new ia5(nd5Var, hashSet, le2Var, str, (byte) 1));
                     return;
                 }
                 return;
@@ -75,25 +75,25 @@ public final class ws0 implements RequestDelegate {
                 return;
             default:
                 Activity activity = (Activity) obj5;
-                stb stbVar = (stb) obj4;
+                hvb hvbVar = (hvb) obj4;
                 byte[] bArr = (byte[]) obj3;
-                cw1 cw1Var = (cw1) obj2;
-                u87 u87Var = (u87) obj;
+                bw1 bw1Var = (bw1) obj2;
+                e97 e97Var = (e97) obj;
                 if (tLObject != null) {
                     if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
-                        pl.e3(new rt6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, stbVar, this.c, bArr, cw1Var, u87Var, (byte) 4));
+                        pl.e3(new bu6((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, activity, hvbVar, this.c, bArr, bw1Var, e97Var, (byte) 4));
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
-                        pl.f3(new og9(cw1Var, activity, stbVar, u87Var, (byte) 0), 200L);
+                        pl.f3(new th9(bw1Var, activity, hvbVar, e97Var, (byte) 0), 200L);
                         return;
                     } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                        pl.f3(new wm1(cw1Var, i, u87Var), 200L);
+                        pl.f3(new vm1(bw1Var, i, e97Var), 200L);
                         return;
                     } else {
                         return;
                     }
                 } else if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                    pl.f3(new og9(cw1Var, activity, stbVar, u87Var, (byte) 1), 200L);
+                    pl.f3(new th9(bw1Var, activity, hvbVar, e97Var, (byte) 1), 200L);
                     return;
                 } else {
                     return;
@@ -111,23 +111,23 @@ public final class ws0 implements RequestDelegate {
         this.c = j;
     }
 
-    public ws0(fd5 fd5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, me2 me2Var, String str) {
-        this.d = fd5Var;
+    public ws0(nd5 nd5Var, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, le2 le2Var, String str) {
+        this.d = nd5Var;
         this.c = j;
         this.e = hashSet;
         this.f = atomicInteger;
         this.b = i;
-        this.g = me2Var;
+        this.g = le2Var;
         this.h = str;
     }
 
-    public ws0(Activity activity, stb stbVar, long j, byte[] bArr, cw1 cw1Var, u87 u87Var, int i) {
+    public ws0(Activity activity, hvb hvbVar, long j, byte[] bArr, bw1 bw1Var, e97 e97Var, int i) {
         this.d = activity;
-        this.f = stbVar;
+        this.f = hvbVar;
         this.c = j;
         this.e = bArr;
-        this.g = cw1Var;
-        this.h = u87Var;
+        this.g = bw1Var;
+        this.h = e97Var;
         this.b = i;
     }
 

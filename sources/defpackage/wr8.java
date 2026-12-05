@@ -1,25 +1,17 @@
 package defpackage;
-public final class wr8 {
-    public static final wr8 a;
-    public static final wr8 b;
-    public static final wr8 c;
-    public static final wr8[] d;
 
-    static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        ?? r1 = new Enum("VERY_LOW", 1);
-        b = r1;
-        ?? r3 = new Enum("HIGHEST", 2);
-        c = r3;
-        d = new wr8[]{r0, r1, r3};
+import android.content.Context;
+import java.util.ArrayList;
+public final class wr8 extends p04 {
+    public final zr8 M1;
+
+    public wr8(zr8 zr8Var, pv0 pv0Var, Context context, hvb hvbVar, ArrayList arrayList) {
+        super(pv0Var, context, hvbVar, arrayList);
+        this.M1 = zr8Var;
     }
 
-    public static wr8 valueOf(String str) {
-        return (wr8) Enum.valueOf(wr8.class, str);
-    }
-
-    public static wr8[] values() {
-        return (wr8[]) d.clone();
+    @Override
+    public final void B0() {
+        this.M1.dismiss();
     }
 }

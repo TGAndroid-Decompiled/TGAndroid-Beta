@@ -1,112 +1,72 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.a;
-public final class r52 {
-    public static final dn i = new dn("headerAlpha", (byte) 9);
-    public final a a;
-    public final bra b;
-    public final ls9 c;
-    public float d;
-    public float e;
-    public boolean f;
-    public boolean g = true;
-    public boolean h = true;
+import android.location.Location;
+import android.view.View;
+public final class r52 implements Runnable {
+    public final byte a;
+    public final c62 b;
 
-    public r52(a aVar, bra braVar, ls9 ls9Var) {
-        this.a = aVar;
-        this.b = braVar;
-        this.c = ls9Var;
-        a();
+    public r52(c62 c62Var, byte b) {
+        this.a = b;
+        this.b = c62Var;
     }
 
-    public final void a() {
-        float f;
-        float f2;
-        int i2;
-        boolean z = this.h;
-        if (!z && this.g) {
-            f = this.d;
-        } else {
-            f = 0.0f;
-        }
-        if (z && this.g) {
-            f2 = Math.max(this.d, this.e);
-        } else {
-            f2 = 0.0f;
-        }
-        a aVar = this.a;
-        aVar.setAlpha(f);
-        int i3 = 4;
-        if (f > 0.0f) {
-            i2 = 0;
-        } else {
-            i2 = 4;
-        }
-        aVar.setVisibility(i2);
-        bra braVar = this.b;
-        braVar.setAlpha(f2);
-        if (f2 > 0.0f) {
-            i3 = 0;
-        }
-        braVar.setVisibility(i3);
-    }
-
-    public final void b(float f) {
-        boolean z;
-        float f2 = this.d;
-        if (f2 != f) {
-            this.d = f;
-            a();
-            x22 x22Var = (x22) this.c.b;
-            float f3 = 0.0f;
-            int i2 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
-            if (i2 == 0) {
-                l22 l22Var = x22Var.I1;
-                if (l22Var == null) {
-                    l22Var = x22Var.H1;
+    @Override
+    public final void run() {
+        Location location;
+        byte b = this.a;
+        c62 c62Var = this.b;
+        switch (b) {
+            case 0:
+            case 3:
+                c62Var.d0();
+                return;
+            case 1:
+                c62Var.q0();
+                return;
+            case 2:
+                double[] dArr = c62Var.d.z4;
+                c62Var.v0(dArr[0], dArr[1]);
+                return;
+            case 4:
+                c62Var.getClass();
+                pl.e3(new r52(c62Var, (byte) 7));
+                return;
+            case 5:
+                hh6 hh6Var = c62Var.f0;
+                c62Var.r0();
+                if (c62Var.C0) {
+                    c62Var.C0 = false;
+                    return;
                 }
-                x22Var.p1(l22Var);
-            }
-            boolean z2 = false;
-            if (f2 < 0.5f) {
-                z = true;
-            } else {
-                z = false;
-            }
-            if (f < 0.5f) {
-                z2 = true;
-            }
-            if (z != z2 || i2 == 0) {
-                x22Var.E(true);
-            }
-            g22 g22Var = x22Var.d;
-            r12 r12Var = x22Var.M1;
-            r12 r12Var2 = x22Var.B2;
-            if (g22Var != null) {
-                g22Var.invalidate();
-            }
-            if (r12Var != null && r12Var2 != null) {
-                Object tag = r12Var.getTag();
-                l22 l22Var2 = x22Var.H1;
-                if (tag == null) {
-                    if (l22Var2 == null || l22Var2.X()) {
-                        r12Var2.setAlpha(1.0f - f);
-                        r12Var2.setTranslationY(pl.M(44.0f) * f);
-                    }
-                    r12Var.setTranslationY(pl.M(48.0f) * f);
-                } else if (l22Var2 == null) {
-                    if (i2 == 0) {
-                        f3 = 1.0f;
-                    }
-                    if (r12Var2.getAlpha() != f3) {
-                        r12Var2.setAlpha(f3);
-                    }
+                q45 q45Var = c62Var.V;
+                if (q45Var != null && (location = c62Var.A0) != null) {
+                    location.setLatitude(((do5) q45Var.d().b).a);
+                    c62Var.A0.setLongitude(((do5) c62Var.V.d().b).b);
                 }
-            }
-            q52 q52Var = x22Var.C1;
-            if (q52Var != null && x22Var.H1 == q52Var) {
-                q52Var.invalidate();
-            }
+                hh6Var.L(c62Var.A0);
+                hh6Var.H();
+                return;
+            case 6:
+                View view = c62Var.d0;
+                if (view.getTag() == null) {
+                    view.animate().alpha(0.0f).setDuration(180L).start();
+                    return;
+                }
+                return;
+            case 7:
+                View view2 = c62Var.d0;
+                view2.setTag(1);
+                view2.animate().alpha(0.0f).setDuration(180L).start();
+                c62Var.r0();
+                return;
+            case 8:
+                c62Var.v0(0.0d, 0.0d);
+                return;
+            default:
+                c62Var.d.e.g();
+                c62Var.invalidate();
+                return;
         }
     }
 }

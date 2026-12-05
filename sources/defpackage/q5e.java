@@ -1,17 +1,12 @@
 package defpackage;
-public final class q5e implements xv7 {
-    public static final q5e a = new Object();
+public final class q5e {
+    public final g5e a;
+    public final Integer b;
+    public final agf c;
 
-    static {
-        zzb.y(zzb.n(qid.class, new nhd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public q5e(c0e c0eVar) {
+        this.a = (g5e) c0eVar.b;
+        this.b = (Integer) c0eVar.c;
+        this.c = (agf) c0eVar.d;
     }
 }

@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-public final class s34 extends lc9 {
+public final class s34 extends sd9 {
     public boolean E;
     public boolean F;
     public final s44 G;
@@ -27,7 +27,7 @@ public final class s34 extends lc9 {
 
     public s34(s44 s44Var, Context context) {
         this.G = s44Var;
-        n34 n34Var = new n34(context, s44Var.d1, new ca2(this, (byte) 25), new jw3(this, (byte) 4), s44Var.a2);
+        n34 n34Var = new n34(context, s44Var.d1, new ba2(this, (byte) 25), new kw3(this, (byte) 4), s44Var.a2);
         this.c = n34Var;
         n34Var.setPadding(pl.M(10.0f), 0, pl.M(10.0f), pl.M(5.0f));
         n34Var.setClipToPadding(false);
@@ -38,8 +38,8 @@ public final class s34 extends lc9 {
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
+    public final boolean D(ue9 ue9Var) {
+        int i = ue9Var.f;
         if (i != 0 && i != 4) {
             return false;
         }
@@ -52,7 +52,7 @@ public final class s34 extends lc9 {
         long j = 0;
         if (TextUtils.isEmpty(str)) {
             this.w = null;
-            sc9 adapter = f34Var.getAdapter();
+            yd9 adapter = f34Var.getAdapter();
             c34 c34Var = s44Var.S;
             if (adapter != c34Var) {
                 f34Var.setAdapter(c34Var);
@@ -95,7 +95,7 @@ public final class s34 extends lc9 {
         if (str3 == null) {
             return;
         }
-        iw6.d0(s44Var.d1).c2(true, str2, str3, new jv0((Object) this, str3, (Object) arrayList, (Object) runnable, (byte) 8), z);
+        sw6.d0(s44Var.d1).c2(true, str2, str3, new jv0((Object) this, str3, (Object) arrayList, (Object) runnable, (byte) 8), z);
     }
 
     @Override
@@ -138,15 +138,15 @@ public final class s34 extends lc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r12, int r13) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.s34.t(pd9, int):void");
+    public final void t(defpackage.ue9 r12, int r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s34.t(ue9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final ue9 x(ViewGroup viewGroup, int i) {
         hd hdVar;
         s44 s44Var = this.G;
-        stb stbVar = s44Var.a2;
+        hvb hvbVar = s44Var.a2;
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
@@ -154,40 +154,40 @@ public final class s34 extends lc9 {
                         if (i != 5) {
                             hd hdVar2 = new hd((byte) 18, s44Var.getContext(), this);
                             TextView textView = new TextView(s44Var.getContext());
-                            en4.u(16.0f, 2131747931, 1, textView, null);
-                            int i2 = wtb.Df;
-                            uub.X(textView, i2, stbVar);
-                            hdVar2.addView(textView, sye.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+                            tg4.v(16.0f, 2131747891, 1, textView, null);
+                            int i2 = lvb.Df;
+                            jwb.X(textView, i2, hvbVar);
+                            hdVar2.addView(textView, j0f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
                             ImageView imageView = new ImageView(s44Var.getContext());
                             imageView.setScaleType(ImageView.ScaleType.CENTER);
                             imageView.setImageResource(2131232132);
-                            uub.s(imageView, i2, stbVar, PorterDuff.Mode.MULTIPLY);
-                            hdVar2.addView(imageView, sye.e(48, 48, 85));
+                            jwb.s(imageView, i2, hvbVar, PorterDuff.Mode.MULTIPLY);
+                            hdVar2.addView(imageView, j0f.e(48, 48, 85));
                             imageView.setOnClickListener(new g6(this, (byte) 5));
-                            hdVar2.setLayoutParams(new bd9(-1, -2));
+                            hdVar2.setLayoutParams(new ge9(-1, -2));
                             hdVar = hdVar2;
                         } else {
                             View view = new View(s44Var.getContext());
-                            view.setLayoutParams(new bd9(-1, pl.M(68.0f)));
+                            view.setLayoutParams(new ge9(-1, pl.M(68.0f)));
                             hdVar = view;
                         }
                     } else {
-                        ViewGroup.LayoutParams bd9Var = new bd9(-1, pl.M(79.0f));
+                        ViewGroup.LayoutParams ge9Var = new ge9(-1, pl.M(79.0f));
                         View view2 = this.c;
-                        view2.setLayoutParams(bd9Var);
+                        view2.setLayoutParams(ge9Var);
                         hdVar = view2;
                     }
                 } else {
-                    hdVar = new o9b(s44Var.getContext(), true, false, s44Var.a2, s44Var.j2);
+                    hdVar = new bbb(s44Var.getContext(), true, false, s44Var.a2, s44Var.j2);
                 }
             } else {
                 View view3 = new View(s44Var.getContext());
-                view3.setLayoutParams(new bd9(-1, s44Var.c1));
+                view3.setLayoutParams(new ge9(-1, s44Var.c1));
                 hdVar = view3;
             }
         } else {
             hdVar = new b44(s44Var.getContext());
         }
-        return new pd9(hdVar);
+        return new ue9(hdVar);
     }
 }

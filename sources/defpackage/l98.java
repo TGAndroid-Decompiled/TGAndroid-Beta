@@ -1,36 +1,20 @@
 package defpackage;
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
-public final class l98 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
-    public final byte a;
-    public final PeerConnection b;
-    public final RTCStatsCollectorCallback c;
-
-    public l98(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
-    }
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class l98 extends c4 {
+    public static final Parcelable.Creator<l98> CREATOR = new shd((byte) 15);
+    public int a;
+    public Bundle b;
 
     @Override
-    public final void run(long j) {
-        byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
-                return;
-            default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
-                return;
-        }
-    }
-
-    @Override
-    public final void run() {
-        this.b.lambda$getStats$33(this.c);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        int i2 = this.a;
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        q6f.b(parcel, 3, this.b);
+        q6f.s(parcel, r);
     }
 }

@@ -1,17 +1,18 @@
 package defpackage;
-public final class fr4 extends la9 {
-    public static final fr4 c;
+public final class fr4 {
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    static {
-        ?? exc = new Exception();
-        c = exc;
-        exc.setStackTrace(la9.b);
-    }
-
-    public static fr4 a() {
-        if (la9.a) {
-            return new Exception();
-        }
-        return c;
+    public fr4(String str, int i, boolean z, String str2, int i2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = z;
+        this.d = str2;
+        this.e = i2;
+        this.f = i3;
     }
 }

@@ -7,7 +7,7 @@ public final class ug0 extends vg0 {
     @Override
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        v2f.n(0, i, bArr.length);
+        q4f.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             i2 += 3;

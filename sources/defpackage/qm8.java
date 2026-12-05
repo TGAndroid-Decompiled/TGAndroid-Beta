@@ -1,315 +1,198 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
-public final class qm8 extends Drawable implements ls3 {
-    public final dn0 E;
-    public final RadialProgress2 F;
-    public u87 G;
-    public final xp H;
-    public String I;
-    public final int J;
-    public boolean K;
-    public int L;
-    public int M;
-    public final un a;
-    public final jd0 b;
-    public final ImageReceiver c;
-    public final View d;
-    public final int e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public Drawable s;
-    public boolean w;
-    public final Paint x;
-    public final Paint y;
+import android.os.Looper;
+import android.view.SurfaceHolder;
+import java.util.List;
+public interface qm8 {
+    int A();
 
-    public qm8(int i, View view) {
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Paint(1);
-        this.H = new xp((byte) 11, false);
-        this.e = i;
-        this.d = view;
-        this.E = new dn0(380L, view, k63.h);
-        un unVar = new un(false, false, false);
-        this.a = unVar;
-        unVar.b = 21;
-        unVar.w(pl.M(11.0f));
-        unVar.setCallback(view);
-        this.b = new jd0(i, view, pl.M(18.0f), pl.M(8.33f), pl.O(1.0f));
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.c = imageReceiver;
-        imageReceiver.q0(pl.M(5.0f));
-        paint.setColor(1073741824);
-        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
-        this.F = radialProgress2;
-        radialProgress2.setCircleRadius(pl.M(18.0f));
-        radialProgress2.d = -1;
-        this.J = ns3.q(i).k();
-    }
+    void A0(int i, nx6 nx6Var);
 
-    public final void a(TLRPC.Photo photo, u87 u87Var) {
-        long j;
-        TLRPC.PhotoSize x = qe4.x(photo.sizes, 40, false, null, false);
-        TLRPC.PhotoSize x2 = qe4.x(photo.sizes, pl.M(36.0f), false, x, true);
-        er5 f = er5.f(x2, photo);
-        er5 f2 = er5.f(x, photo);
-        if (x2 != null) {
-            j = x2.size;
-        } else {
-            j = 0;
-        }
-        this.c.Z(f, "36_36", f2, "36_36_b", null, j, null, u87Var, 1);
-    }
+    ync B();
 
-    public final void b(boolean z) {
-        int i;
-        if (!this.G.o4() && !this.G.Z2()) {
-            if (!TextUtils.isEmpty(this.I) && qe4.H(this.e).U(this.I)) {
-                f(3, z);
-                return;
-            }
-            if (this.w) {
-                i = 0;
-            } else {
-                i = 4;
-            }
-            f(i, z);
-        }
-    }
+    Looper B0();
 
-    public final void c(Canvas canvas) {
-        float f;
-        int i;
-        int i2;
-        int w0;
-        Rect bounds = getBounds();
-        if (this.f) {
-            f = 56.33f;
-        } else {
-            f = 19.0f;
-        }
-        int M = pl.M(f);
-        if (this.E.e > 0.0f) {
-            za6 za6Var = this.b.c.d;
-            float f2 = za6Var.c.a;
-            int i3 = (int) za6Var.f.a;
-            int W1 = (bounds.right - M) - pl.W1(f2, pl.M(2.0f), pl.M(4.0f) + i3);
-            if (f2 > 0.0f) {
-                jd0 jd0Var = this.b;
-                jd0Var.i = (int) (this.E.e * 255.0f);
-                jd0Var.setBounds((bounds.right - M) - i3, bounds.bottom - pl.M(31.33f), bounds.right - M, bounds.bottom);
-                this.b.c(canvas);
-            }
-            int M2 = bounds.bottom - pl.M(21.33f);
-            un unVar = this.a;
-            unVar.C = (int) (this.E.e * 255.0f);
-            unVar.setBounds(bounds.left, pl.M(15.0f) + M2, W1, M2 - pl.M(15.0f));
-            this.a.draw(canvas);
-        }
-        if (this.h) {
-            int M3 = pl.M(36.0f);
-            Rect rect = pl.Q;
-            rect.set(x07.x(9.0f, bounds.right, M3), x07.x(4.0f, bounds.bottom, M3), bounds.right - pl.M(9.0f), bounds.bottom - pl.M(4.0f));
-            RectF rectF = pl.P;
-            rectF.set(rect);
-            RadialProgress2 radialProgress2 = this.F;
-            radialProgress2.a.set(rectF.left, rectF.top, rectF.right, rectF.bottom);
-            this.c.j0(rect);
-            if (!this.n || this.r) {
-                this.c.h(canvas, null);
-            }
-            if (this.w || this.n) {
-                if (this.n && !this.r) {
-                    Paint paint = this.y;
-                    if (this.G.P3()) {
-                        i = wtb.Wc;
-                    } else {
-                        i = wtb.Vc;
-                    }
-                    paint.setColor(mo2.o(wtb.w0(null, i, false), 16));
-                    canvas.drawRoundRect(rectF, pl.M(5.0f), pl.M(5.0f), this.y);
-                } else {
-                    canvas.drawRoundRect(rectF, pl.M(5.0f), pl.M(5.0f), this.x);
-                }
-            }
-            if (this.n) {
-                Drawable drawable = this.s;
-                if (drawable == null) {
-                    drawable = a10.e(a.b, 2131231752);
-                    this.s = drawable;
-                }
-                xp xpVar = this.H;
-                if (this.r) {
-                    w0 = -1;
-                } else {
-                    if (this.G.P3()) {
-                        i2 = wtb.jc;
-                    } else {
-                        i2 = wtb.ee;
-                    }
-                    w0 = wtb.w0(null, i2, false);
-                }
-                PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                xpVar.getClass();
-                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) xpVar.c;
-                if (porterDuffColorFilter == null || xpVar.b != w0 || ((PorterDuff.Mode) xpVar.d) != mode) {
-                    porterDuffColorFilter = new PorterDuffColorFilter(w0, mode);
-                    xpVar.c = porterDuffColorFilter;
-                    xpVar.b = w0;
-                    xpVar.d = mode;
-                }
-                drawable.setColorFilter(porterDuffColorFilter);
-                dt3.e(this.s, rectF.centerX(), rectF.centerY(), pl.M(24.0f), pl.M(24.0f), 17);
-                this.s.draw(canvas);
-            }
-            b(true);
-            if (this.K) {
-                this.F.draw(canvas);
-            }
-        }
-    }
+    void C();
 
-    public final float d(float f) {
-        jd0 jd0Var = this.b;
-        float c = this.a.c() + jd0Var.c.d.f.a;
-        float f2 = jd0Var.c.d.c.a;
-        float f3 = this.E.e;
-        return (f * f3) + (f2 * pl.M(4.0f) * f3) + c;
-    }
+    void C0();
 
-    @Override
-    public final void draw(Canvas canvas) {
-        c(canvas);
-    }
+    float D();
 
-    public final float e() {
-        int i;
-        float f = this.a.d;
-        int i2 = this.L;
-        if (i2 > 0) {
-            i = pl.M((i2 * 9.34f) + 8.66f);
-        } else {
-            i = 0;
-        }
-        return f + i;
-    }
+    void D0(nx6 nx6Var);
 
-    public final void f(int i, boolean z) {
-        if (this.M != i) {
-            this.M = i;
-            this.F.setIcon(i, true, z);
-        }
-    }
+    void E();
 
-    public final void g(defpackage.u87 r27, org.telegram.tgnet.TLRPC.MessageMedia r28, defpackage.u87 r29, java.lang.String r30, boolean r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qm8.g(u87, org.telegram.tgnet.TLRPC$MessageMedia, u87, java.lang.String, boolean):void");
-    }
+    void E0();
 
-    @Override
-    public final int getObserverTag() {
-        return this.J;
-    }
+    o00 F();
 
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
+    boolean F0();
 
-    @Override
-    public final void h(long j, long j2) {
-        float min;
-        int i;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
-        }
-        this.F.o(true, min);
-        if (min < 1.0f) {
-            i = 3;
-        } else if (this.w) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        f(i, true);
-        this.d.invalidate();
-    }
+    void G(int i, boolean z);
 
-    public final void i(ArrayList arrayList, boolean z) {
-        int i;
-        if (arrayList != null) {
-            i = arrayList.size();
-        } else {
-            i = 0;
-        }
-        this.L = i;
-        this.b.d(arrayList, z);
-    }
+    o9c G0();
 
-    public final void j(int i, boolean z) {
-        String str = null;
-        if (i > 0) {
-            str = qf6.S(null, i);
-        }
-        this.a.t(str, z, true);
-    }
+    vg3 H();
 
-    public final void k(int i) {
-        this.a.u(i);
-    }
+    long H0();
 
-    @Override
-    public final void m(long j, long j2) {
-        float min;
-        int i;
-        if (j2 == 0) {
-            min = 0.0f;
-        } else {
-            min = Math.min(1.0f, ((float) j) / ((float) j2));
-        }
-        this.F.o(true, min);
-        if (min < 1.0f) {
-            i = 3;
-        } else if (this.w) {
-            i = 0;
-        } else {
-            i = 4;
-        }
-        f(i, true);
-        this.d.invalidate();
-    }
+    void I();
 
-    @Override
-    public final void B(boolean z) {
-    }
+    void I0(int i);
 
-    @Override
-    public final void O(String str) {
-    }
+    void J(int i, int i2);
 
-    @Override
-    public final void setAlpha(int i) {
-    }
+    void J0();
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+    void K(int i);
+
+    void K0();
+
+    int L();
+
+    void L0();
+
+    void M(o9c o9cVar);
+
+    vx6 M0();
+
+    boolean N();
+
+    void N0(List list);
+
+    void O(int i);
+
+    long O0();
+
+    void P(int i, int i2);
+
+    boolean P0();
+
+    void Q(SurfaceHolder surfaceHolder);
+
+    void R(float f);
+
+    void S();
+
+    void T(List list, int i, long j);
+
+    f84 U();
+
+    void V(boolean z);
+
+    void W(int i);
+
+    long X();
+
+    long Y();
+
+    void Z(int i, List list);
+
+    void a();
+
+    void a0();
+
+    void b();
+
+    long b0();
+
+    void c(bm8 bm8Var);
+
+    boolean c0();
+
+    void d(long j);
+
+    void d0();
+
+    void e(float f);
+
+    void e0(int i);
+
+    boolean f();
+
+    r9c f0();
+
+    boolean g();
+
+    vx6 g0();
+
+    long getDuration();
+
+    int h();
+
+    m63 h0();
+
+    bm8 i();
+
+    void i0(o00 o00Var, boolean z);
+
+    void j();
+
+    void j0(vx6 vx6Var);
+
+    long k();
+
+    int k0();
+
+    int l();
+
+    int l0();
+
+    boolean m();
+
+    boolean m0(int i);
+
+    long n();
+
+    void n0(int i);
+
+    long o();
+
+    void o0(boolean z);
+
+    void p(int i, long j);
+
+    void p0(om8 om8Var);
+
+    mm8 q();
+
+    void q0(nx6 nx6Var);
+
+    void r(nx6 nx6Var, long j);
+
+    void r0(List list, int i, int i2);
+
+    boolean s();
+
+    void s0(int i, int i2);
+
+    void stop();
+
+    void t();
+
+    void t0(int i, int i2, int i3);
+
+    nx6 u();
+
+    boolean u0();
+
+    void v(boolean z);
+
+    int v0();
+
+    int w();
+
+    void w0(List list);
+
+    long x();
+
+    int x0();
+
+    void y(om8 om8Var);
+
+    nzb y0();
+
+    long z();
+
+    boolean z0();
 }

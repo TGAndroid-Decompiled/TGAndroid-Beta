@@ -2,7 +2,7 @@ package defpackage;
 
 import android.view.View;
 import java.io.Serializable;
-public final class w91 implements oic, pic, lw7 {
+public final class w91 implements dkc, ekc, ux7 {
     public final ja1 a;
 
     public w91(ja1 ja1Var) {
@@ -10,9 +10,14 @@ public final class w91 implements oic, pic, lw7 {
     }
 
     @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    public final tad A0(View view, tad tadVar) {
+        return this.a.onInsetsInternal(view, tadVar);
+    }
+
+    @Override
+    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
         boolean z;
-        Object obj = cecVar.H;
+        Object obj = rfcVar.H;
         if (obj instanceof ga1) {
             this.a.a0(((ga1) obj).c, (fa1) view);
             z = true;
@@ -23,15 +28,10 @@ public final class w91 implements oic, pic, lw7 {
     }
 
     @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         Integer num = (Integer) number;
         Float f = (Float) serializable;
         Float f2 = (Float) serializable2;
-        this.a.j0((cec) obj, (View) obj2);
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        return this.a.onInsetsInternal(view, d9dVar);
+        this.a.j0((rfc) obj, (View) obj2);
     }
 }

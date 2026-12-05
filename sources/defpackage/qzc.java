@@ -1,21 +1,25 @@
 package defpackage;
-public final class qzc implements Runnable {
+public final class qzc implements uu3 {
     public final byte a;
-    public final Object b;
-    public final Object c;
+    public final vzc b;
 
-    public qzc(Object obj, Object obj2, byte b) {
+    public qzc(vzc vzcVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qzc.a():void");
+        this.b = vzcVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qzc.run():void");
+    public final void a(axa axaVar, float f, float f2) {
+        byte b = this.a;
+        vzc vzcVar = this.b;
+        switch (b) {
+            case 0:
+                vzcVar.c.setScaleX(f);
+                vzcVar.c.setScaleY(f);
+                return;
+            default:
+                vzcVar.Q = f2;
+                return;
+        }
     }
 }

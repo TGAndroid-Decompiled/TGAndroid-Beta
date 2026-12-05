@@ -1,32 +1,30 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class ei9 extends a8 {
-    public final int W;
-    public long a0;
-    public ci9 b0;
-
-    public ei9(int i, stb stbVar, Context context) {
-        super(0, stbVar, context, false, false);
-        this.W = i;
-        setPadding(pl.M(18.0f), 0, pl.M(18.0f), 0);
-        c(wtb.E8, wtb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(pl.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new fd(this, (byte) 15));
+import android.app.Activity;
+import android.app.Fragment;
+import android.app.FragmentManager;
+import android.os.Build;
+import defpackage.gi9;
+public abstract class ei9 {
+    public static void a(Activity activity, f76 f76Var) {
+        f76Var.getClass();
+        if (activity instanceof p76) {
+            r76 m = ((p76) activity).m();
+            if (xq8.A(m)) {
+                m.e(f76Var);
+            }
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = pl.M(250.0f);
+    public static void b(Activity activity) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            gi9.a.Companion.getClass();
+            fi9.a(activity);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
+        FragmentManager fragmentManager = activity.getFragmentManager();
+        if (fragmentManager.findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag") == null) {
+            fragmentManager.beginTransaction().add(new Fragment(), "androidx.lifecycle.LifecycleDispatcher.report_fragment_tag").commit();
+            fragmentManager.executePendingTransactions();
+        }
     }
 }

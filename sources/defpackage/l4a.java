@@ -1,100 +1,57 @@
 package defpackage;
-public final class l4a {
-    public static final l4a c;
-    public static final l4a d;
-    public static final l4a e;
-    public static final l4a f;
-    public final long a;
-    public final long b;
 
-    static {
-        l4a l4aVar = new l4a(0L, 0L);
-        c = l4aVar;
-        d = new l4a(Long.MAX_VALUE, Long.MAX_VALUE);
-        e = new l4a(Long.MAX_VALUE, 0L);
-        new l4a(0L, Long.MAX_VALUE);
-        f = l4aVar;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class l4a implements Runnable {
+    public final byte a;
+    public final p4a b;
+    public final Activity c;
+    public final qd d;
+
+    public l4a(p4a p4aVar, Activity activity, qd qdVar, byte b) {
+        this.a = b;
+        this.b = p4aVar;
+        this.c = activity;
+        this.d = qdVar;
     }
 
-    public l4a(long j, long j2) {
-        boolean z;
-        if (j >= 0) {
-            z = true;
-        } else {
-            z = false;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        qd qdVar = this.d;
+        Activity activity = this.c;
+        p4a p4aVar = this.b;
+        switch (b) {
+            case 0:
+                p4aVar.n = false;
+                if (!activity.isFinishing()) {
+                    try {
+                        qdVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                if (!activity.isFinishing()) {
+                    p4aVar.n = false;
+                    try {
+                        qdVar.dismiss();
+                    } catch (Exception e2) {
+                        ef4.g(e2, true);
+                    }
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
+                    String M0 = ag6.M0(2131689472, null);
+                    qd qdVar2 = alertDialog$Builder.a;
+                    qdVar2.S = M0;
+                    qdVar2.U = ag6.M0(2131751707, null);
+                    alertDialog$Builder.j(ag6.M0(2131747505, null), null);
+                    alertDialog$Builder.o().setCanceledOnTouchOutside(true);
+                    return;
+                }
+                return;
         }
-        v2f.f(z);
-        v2f.f(j2 >= 0);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final long a(long j, long j2, long j3) {
-        boolean z;
-        boolean z2;
-        long j4;
-        boolean z3;
-        long j5 = this.a;
-        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
-        long j6 = this.b;
-        if (i == 0 && j6 == 0) {
-            return j;
-        }
-        String str = hic.a;
-        long j7 = j - j5;
-        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
-        boolean z4 = true;
-        if (i2 >= 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        if ((j ^ j7) >= 0) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        if (z | z2) {
-            j4 = j7;
-        } else {
-            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
-        }
-        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
-            j4 = Long.MIN_VALUE;
-        }
-        long a = hic.a(j, j6);
-        if (j4 <= j2 && j2 <= a) {
-            z3 = true;
-        } else {
-            z3 = false;
-        }
-        if (j4 > j3 || j3 > a) {
-            z4 = false;
-        }
-        if (z3) {
-            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
-                return j2;
-            }
-        } else if (!z4) {
-            return j4;
-        }
-        return j3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && l4a.class == obj.getClass()) {
-            l4a l4aVar = (l4a) obj;
-            if (this.a == l4aVar.a && this.b == l4aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

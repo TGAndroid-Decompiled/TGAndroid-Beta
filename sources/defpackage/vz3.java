@@ -8,7 +8,7 @@ public abstract class vz3 {
         try {
             a = new wz3();
         } catch (IOException e) {
-            yt3.f("Unable to open emoji.pack", e);
+            zt3.f("Unable to open emoji.pack", e);
         }
     }
 }

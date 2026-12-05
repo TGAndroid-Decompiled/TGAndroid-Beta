@@ -8,8 +8,8 @@ import org.telegram.tgnet.TLRPC;
 public final class x24 extends b14 {
     public final s44 g0;
 
-    public x24(s44 s44Var, Context context, stb stbVar, boolean z, k14 k14Var, boolean z2) {
-        super(context, stbVar, true, false, true, z, 0, k14Var, wtb.v0(wtb.v6, stbVar), z2);
+    public x24(s44 s44Var, Context context, hvb hvbVar, boolean z, k14 k14Var, boolean z2) {
+        super(context, hvbVar, true, false, true, z, 0, k14Var, lvb.v0(lvb.v6, hvbVar), z2);
         this.g0 = s44Var;
     }
 
@@ -22,8 +22,8 @@ public final class x24 extends b14 {
     public final void e() {
         s44 s44Var = this.g0;
         ArrayList arrayList = s44Var.o1;
-        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && ah7.s1(s44Var.d1).b4.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
-            ygc.h(ygc.t0);
+        if (arrayList.size() > 0 && ((TLRPC.StickerSetCovered) arrayList.get(0)).set != null && kh7.s1(s44Var.d1).b4.getLong("emoji_featured_hidden", 0L) != ((TLRPC.StickerSetCovered) arrayList.get(0)).set.id) {
+            nic.h(nic.t0);
         }
     }
 

@@ -1,100 +1,24 @@
 package defpackage;
+public final class v7a implements Runnable {
+    public final byte a;
+    public final w7a b;
 
-import android.view.View;
-import java.util.HashMap;
-public final class v7a extends mz0 implements as7 {
-    public final s94 O1;
-    public final b61 P1;
-    public final qbb Q1;
-    public final HashMap R1;
-    public final int S1;
-    public int T1;
-    public lfc U1;
-
-    public v7a(org.telegram.ui.ActionBar.e r17, long r18, int r20, defpackage.ky7 r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v7a.<init>(org.telegram.ui.ActionBar.e, long, int, ky7):void");
+    public v7a(w7a w7aVar, byte b) {
+        this.a = b;
+        this.b = w7aVar;
     }
 
     @Override
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, false, new rn8(this, (byte) 20), this.H0);
-        this.U1 = lfcVar;
-        lfcVar.r = false;
-        return lfcVar;
-    }
-
-    @Override
-    public final CharSequence E0() {
-        return qf6.M0(2131744438, null);
-    }
-
-    public final void T0() {
-        int abs;
-        s94 s94Var = this.O1;
-        int K0 = s94Var.K0();
-        if (K0 == -1) {
-            abs = 0;
-        } else {
-            abs = Math.abs(s94Var.M0() - K0) + 1;
+    public final void run() {
+        byte b = this.a;
+        w7a w7aVar = this.b;
+        switch (b) {
+            case 0:
+                w7aVar.dismiss();
+                return;
+            default:
+                w7aVar.b();
+                return;
         }
-        qbb qbbVar = this.Q1;
-        if (qbbVar != null) {
-            int i = K0 + abs;
-            int i2 = qbbVar.i();
-            int i3 = this.S1;
-            if (i > i2 - i3) {
-                qbbVar.p(Math.min(100, Math.max(1, i3 / 2) * i3 * i3), false);
-            }
-        }
-    }
-
-    public final boolean U0(int i, View view) {
-        cec G;
-        lfc lfcVar = this.U1;
-        if (lfcVar == null || i == 0 || (G = lfcVar.G(i - 1)) == null) {
-            return false;
-        }
-        Object obj = G.H;
-        if (obj instanceof u87) {
-            u87 u87Var = (u87) obj;
-            int f1 = u87Var.f1();
-            Integer valueOf = Integer.valueOf(f1);
-            HashMap hashMap = this.R1;
-            if (hashMap.containsKey(valueOf)) {
-                hashMap.remove(Integer.valueOf(f1));
-                G.e = false;
-                ((yoa) view).i(false, true);
-            } else {
-                hashMap.put(Integer.valueOf(f1), u87Var.l);
-                G.e = true;
-                ((yoa) view).i(true, true);
-            }
-            b61 b61Var = this.P1;
-            b61Var.setEnabled(!hashMap.isEmpty());
-            b61Var.c(hashMap.size(), true);
-        }
-        return true;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.A5 && ((qbb) objArr[0]) == this.Q1) {
-            this.U1.O(false);
-            T0();
-        }
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = this.Q1.o();
-        es7.f(this.a).b(this, es7.A5);
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.Q1.z(this.T1);
-        es7.f(this.a).n(this, es7.A5);
     }
 }

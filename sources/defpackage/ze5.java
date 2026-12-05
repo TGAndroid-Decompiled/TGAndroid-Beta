@@ -1,45 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-public final class ze5 extends FrameLayout {
-    public final bc5 a;
+import android.graphics.Matrix;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
+public final class ze5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public RadialGradient g;
+    public final int i;
+    public int j;
+    public int k;
+    public int l;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
 
-    public ze5(bc5 bc5Var, Context context) {
-        super(context);
-        this.a = bc5Var;
+    public ze5(int i) {
+        this.i = i;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.y0();
+    public final void a(float f) {
+        float f2;
+        int i = this.i;
+        if (i == 0) {
+            int i2 = this.j;
+            int i3 = lvb.Kh;
+            if (i2 != lvb.w0(null, i3, false) || this.k != lvb.w0(null, lvb.Lh, false)) {
+                int w0 = lvb.w0(null, i3, false);
+                this.j = w0;
+                int w02 = lvb.w0(null, lvb.Lh, false);
+                this.k = w02;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w0, w02}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        } else if (i == 1) {
+            int i4 = this.j;
+            int i5 = lvb.Mh;
+            if (i4 != lvb.w0(null, i5, false) || this.k != lvb.w0(null, lvb.Nh, false)) {
+                int w03 = lvb.w0(null, i5, false);
+                this.j = w03;
+                int w04 = lvb.w0(null, lvb.Nh, false);
+                this.k = w04;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w03, w04}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        } else if (i == 3) {
+            int i6 = this.j;
+            int i7 = lvb.Zh;
+            if (i6 != lvb.w0(null, i7, false) || this.k != lvb.w0(null, lvb.ai, false) || this.l != lvb.w0(null, lvb.bi, false)) {
+                int w05 = lvb.w0(null, lvb.ai, false);
+                this.k = w05;
+                int w06 = lvb.w0(null, lvb.bi, false);
+                this.l = w06;
+                int w07 = lvb.w0(null, i7, false);
+                this.j = w07;
+                this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{w05, w06, w07}, (float[]) null, Shader.TileMode.CLAMP);
+            }
+        } else {
+            return;
+        }
+        int M = pl.M(130.0f);
+        float f3 = this.e;
+        if (f3 == 0.0f || this.f >= f3) {
+            this.e = Utilities.b.nextInt(700) + 500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                b();
+            }
+            this.c = this.a;
+            this.d = this.b;
+            b();
+        }
+        float h = zt2.h(0.32f, f, 16.0f, this.f);
+        this.f = h;
+        float f4 = this.e;
+        if (h > f4) {
+            this.f = f4;
+            h = f4;
+        }
+        float interpolation = j63.g.getInterpolation(h / f4);
+        float f5 = M;
+        float f6 = this.c;
+        float f7 = ((((this.a - f6) * interpolation) + f6) * f5) - 200.0f;
+        float f8 = this.d;
+        float f9 = ((((this.b - f8) * interpolation) + f8) * f5) - 200.0f;
+        if (i == 3) {
+            f2 = 2.0f;
+        } else {
+            f2 = 1.5f;
+        }
+        float f10 = (f5 / 400.0f) * f2;
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f7, f9);
+        matrix.postScale(f10, f10, f7 + 200.0f, f9 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        if (View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2)) {
-            z = true;
+    public final void b() {
+        int i = this.i;
+        if (i == 0) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = wx6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.2f);
+            this.b = wx6.d(secureRandom.nextInt(100), 0.1f, 100.0f, 0.7f);
+        } else if (i == 3) {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = wx6.d(secureRandom2.nextInt(100), 0.1f, 100.0f, 0.6f);
+            this.b = (secureRandom2.nextInt(100) * 0.1f) / 100.0f;
         } else {
-            z = false;
+            SecureRandom secureRandom3 = Utilities.b;
+            this.a = a10.B(secureRandom3.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom3.nextInt(100) / 100.0f;
         }
-        bc5 bc5Var = this.a;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) bc5Var.i1.getLayoutParams();
-        if (z) {
-            int M = pl.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = pl.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
-        }
-        int D = op8.D(200.0f, View.MeasureSpec.getSize(i), 2);
-        bc5Var.h1.setPadding(D, 0, D, 0);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(370.0f), 1073741824));
-        measureChildWithMargins(bc5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(pl.M(64.0f), 1073741824), 0);
     }
 }

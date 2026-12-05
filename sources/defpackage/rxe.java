@@ -1,17 +1,14 @@
 package defpackage;
-public final class rxe implements xv7 {
-    public static final rxe a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+import java.io.Closeable;
+import java.io.IOException;
+public abstract class rxe {
+    public static void a(Closeable closeable) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
     }
 }

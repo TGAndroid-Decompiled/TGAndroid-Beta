@@ -1,5 +1,5 @@
 package defpackage;
-public final class lq2 extends zd3 {
+public final class lq2 extends yd3 {
     public final mq2 F;
 
     public lq2(mq2 mq2Var) {
@@ -25,7 +25,7 @@ public final class lq2 extends zd3 {
     }
 
     @Override
-    public final void P(pd9 pd9Var) {
+    public final void P(ue9 ue9Var) {
         mq2 mq2Var = this.F;
         oq2 oq2Var = mq2Var.f;
         int i = oq2.L1;
@@ -44,7 +44,7 @@ public final class lq2 extends zd3 {
     }
 
     @Override
-    public final boolean t(pd9 pd9Var) {
+    public final boolean t(ue9 ue9Var) {
         return true;
     }
 }

@@ -1,99 +1,53 @@
 package defpackage;
 
-import android.view.View;
-import android.view.Window;
-import java.lang.ref.WeakReference;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class c66 {
-    public final byte a = 1;
-    public boolean b;
-    public boolean c;
-    public final Object d;
+public final class c66 implements zg7 {
+    public final oh5 a;
+    public final boolean[] b;
+    public final Bundle c;
+    public final TLRPC.ChatInvite d;
+    public final LaunchActivity e;
 
-    public c66(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    public c66(LaunchActivity launchActivity, oh5 oh5Var, boolean[] zArr, Bundle bundle, TLRPC.ChatInvite chatInvite) {
+        this.e = launchActivity;
+        this.a = oh5Var;
+        this.b = zArr;
+        this.c = bundle;
+        this.d = chatInvite;
     }
 
+    @Override
     public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                return;
-            default:
-                b(false);
-                this.c = true;
-                return;
+        LaunchActivity launchActivity = this.e;
+        if (!launchActivity.isFinishing()) {
+            rj.r0((e) a10.g(1, launchActivity.e0), null, ag6.M0(2131748821, null), null);
+        }
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
     }
 
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        int i2 = 8;
-        Object obj = this.d;
-        int i3 = 1;
-        boolean z2 = true;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.C1;
-                        int i4 = launchActivity.B1;
-                        if (!z) {
-                            i3 = -1;
-                        }
-                        int i5 = i4 + i3;
-                        launchActivity.B1 = i5;
-                        b66 b66Var = launchActivity.v0;
-                        if (b66Var != null) {
-                            if (i5 <= 0) {
-                                i2 = 0;
-                            }
-                            b66Var.setVisibility(i2);
-                        }
-                        launchActivity.getWindow();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    djc djcVar = (djc) obj;
-                    if (z) {
-                        i = djcVar.b + 1;
-                        djcVar.b = i;
-                    } else {
-                        i = djcVar.b - 1;
-                        djcVar.b = i;
-                    }
-                    if (i <= 0) {
-                        z2 = false;
-                    }
-                    if (djcVar.a != z2) {
-                        djcVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((dzb) djcVar.c).b).get();
-                        if (window != null) {
-                            View decorView = window.getDecorView();
-                            if (!z2) {
-                                i2 = 0;
-                            }
-                            decorView.setVisibility(i2);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+    @Override
+    public final void l(boolean z) {
+        try {
+            this.a.run();
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
-    }
-
-    public c66(djc djcVar) {
-        this.d = djcVar;
+        if (this.b[0]) {
+            return;
+        }
+        bw1 bw1Var = new bw1(this.c);
+        TLRPC.ChatInvite chatInvite = this.d;
+        if (chatInvite instanceof TLRPC.TL_chatInvitePeek) {
+            bw1Var.c6 = chatInvite;
+        }
+        ((ActionBarLayout) this.e.N()).S(bw1Var);
     }
 }

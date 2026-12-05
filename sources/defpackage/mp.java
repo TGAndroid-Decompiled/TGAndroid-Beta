@@ -6,8 +6,8 @@ import androidx.appcompat.widget.ContentFrameLayout;
 public final class mp extends ContentFrameLayout {
     public final op r;
 
-    public mp(op opVar, wy2 wy2Var) {
-        super(wy2Var);
+    public mp(op opVar, vy2 vy2Var) {
+        super(vy2Var);
         this.r = opVar;
     }
 
@@ -35,6 +35,6 @@ public final class mp extends ContentFrameLayout {
 
     @Override
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(vxd.a(getContext(), i));
+        setBackgroundDrawable(lzd.a(getContext(), i));
     }
 }

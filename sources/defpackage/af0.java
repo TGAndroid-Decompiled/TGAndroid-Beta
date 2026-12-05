@@ -31,41 +31,41 @@ public final class af0 implements ValueAnimator.AnimatorUpdateListener {
                 es0Var.f.invalidate();
                 return;
             case 2:
-                cw1 cw1Var = (cw1) obj;
-                cw1Var.Ka = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                cw1Var.m1.invalidate();
+                bw1 bw1Var = (bw1) obj;
+                bw1Var.Ka = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bw1Var.m1.invalidate();
                 return;
             case 3:
-                bn2 bn2Var = (bn2) obj;
-                bn2Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bn2Var.p.invalidate();
+                an2 an2Var = (an2) obj;
+                an2Var.l = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                an2Var.p.invalidate();
                 return;
             case 4:
-                sl3 sl3Var = (sl3) obj;
-                sl3Var.I0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view2 = sl3Var.fragmentView;
+                rl3 rl3Var = (rl3) obj;
+                rl3Var.I0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View view2 = rl3Var.fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
                     return;
                 }
                 return;
             case 5:
-                vr3 vr3Var = (vr3) obj;
-                vr3Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vr3Var.I = true;
-                vr3Var.invalidate();
+                wr3 wr3Var = (wr3) obj;
+                wr3Var.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wr3Var.I = true;
+                wr3Var.invalidate();
                 return;
             case 6:
-                s1a s1aVar = ((hx5) obj).e.j1;
-                int i = s1aVar.D1;
-                if (i != -1 && (view = s1aVar.E1) != null) {
-                    s1aVar.s1(i, view);
-                    s1aVar.invalidate();
+                y2a y2aVar = ((px5) obj).e.j1;
+                int i = y2aVar.D1;
+                if (i != -1 && (view = y2aVar.E1) != null) {
+                    y2aVar.r1(i, view);
+                    y2aVar.invalidate();
                     return;
                 }
                 return;
             case 7:
-                ((fy5) obj).y = valueAnimator.getAnimatedFraction();
+                ((py5) obj).y = valueAnimator.getAnimatedFraction();
                 return;
             case 8:
                 MediaController mediaController = (MediaController) obj;
@@ -73,13 +73,13 @@ public final class af0 implements ValueAnimator.AnimatorUpdateListener {
                 mediaController.p0();
                 return;
             case 9:
-                dh7 dh7Var = (dh7) obj;
-                dh7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dh7Var.invalidate();
+                nh7 nh7Var = (nh7) obj;
+                nh7Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nh7Var.invalidate();
                 for (int i2 = 0; i2 < 2; i2++) {
-                    dh7Var.c[i2].setTranslationX(pl.W1(dh7Var.e, 0, -pl.M(62.0f)));
-                    dh7Var.c[i2].setVisibility(0);
-                    TextView textView = dh7Var.c[i2];
+                    nh7Var.c[i2].setTranslationX(pl.W1(nh7Var.e, 0, -pl.M(62.0f)));
+                    nh7Var.c[i2].setVisibility(0);
+                    TextView textView = nh7Var.c[i2];
                     float f4 = 0.0f;
                     if (i2 == 0) {
                         f = 1.0f;
@@ -91,10 +91,10 @@ public final class af0 implements ValueAnimator.AnimatorUpdateListener {
                     } else {
                         f2 = 0.0f;
                     }
-                    textView.setAlpha(pl.T1(f, f2, dh7Var.e));
-                    dh7Var.d[i2].setTranslationX(pl.W1(dh7Var.e, 0, -pl.M(62.0f)));
-                    dh7Var.d[i2].setVisibility(0);
-                    TextView textView2 = dh7Var.d[i2];
+                    textView.setAlpha(pl.T1(f, f2, nh7Var.e));
+                    nh7Var.d[i2].setTranslationX(pl.W1(nh7Var.e, 0, -pl.M(62.0f)));
+                    nh7Var.d[i2].setVisibility(0);
+                    TextView textView2 = nh7Var.d[i2];
                     if (i2 == 0) {
                         f3 = 1.0f;
                     } else {
@@ -103,58 +103,58 @@ public final class af0 implements ValueAnimator.AnimatorUpdateListener {
                     if (i2 == 1) {
                         f4 = 1.0f;
                     }
-                    textView2.setAlpha(pl.T1(f3, f4, dh7Var.e));
+                    textView2.setAlpha(pl.T1(f3, f4, nh7Var.e));
                 }
                 return;
             case 10:
-                up8 up8Var = (up8) obj;
-                up8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                up8Var.e();
+                dr8 dr8Var = (dr8) obj;
+                dr8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dr8Var.e();
                 return;
             case 11:
-                ((rp8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((ar8) obj).setOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 12:
-                s8a s8aVar = (s8a) obj;
-                s8aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                s8aVar.invalidate();
+                z9a z9aVar = (z9a) obj;
+                z9aVar.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z9aVar.invalidate();
                 return;
             case 13:
-                yoa yoaVar = (yoa) obj;
-                yoaVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yoaVar.invalidate();
+                fqa fqaVar = (fqa) obj;
+                fqaVar.C0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fqaVar.invalidate();
                 return;
             case 14:
-                xva xvaVar = (xva) obj;
-                xvaVar.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xvaVar.I = true;
-                xvaVar.invalidate();
+                kxa kxaVar = (kxa) obj;
+                kxaVar.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kxaVar.I = true;
+                kxaVar.invalidate();
                 return;
             case 15:
-                ((mwb) obj).z0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((cyb) obj).z0.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
             case 16:
-                woc wocVar = (woc) obj;
-                View[] viewArr = wocVar.e;
-                if (wocVar.y) {
+                mqc mqcVar = (mqc) obj;
+                View[] viewArr = mqcVar.e;
+                if (mqcVar.y) {
                     float abs = 1.0f - (Math.abs(viewArr[0].getTranslationX()) / viewArr[0].getMeasuredWidth());
-                    wocVar.c = abs;
-                    moc mocVar = wocVar.N;
-                    if (mocVar != null) {
-                        mocVar.f(abs, wocVar.d, wocVar.b);
+                    mqcVar.c = abs;
+                    bqc bqcVar = mqcVar.N;
+                    if (bqcVar != null) {
+                        bqcVar.f(abs, mqcVar.d, mqcVar.b);
                     }
                 }
-                wocVar.w(false);
+                mqcVar.w(false);
                 return;
             default:
-                xpc xpcVar = (xpc) obj;
+                mrc mrcVar = (mrc) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xpcVar.K = floatValue;
-                wpc wpcVar = xpcVar.j0;
-                if (wpcVar != null) {
-                    ((zpc) wpcVar).b.e0.d(xpcVar.Q, floatValue);
+                mrcVar.K = floatValue;
+                lrc lrcVar = mrcVar.j0;
+                if (lrcVar != null) {
+                    ((orc) lrcVar).b.e0.d(mrcVar.Q, floatValue);
                 }
-                xpcVar.invalidate();
+                mrcVar.invalidate();
                 return;
         }
     }

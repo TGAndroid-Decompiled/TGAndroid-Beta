@@ -1,13 +1,12 @@
 package defpackage;
-public final class pib implements nd0 {
-    public final String a;
 
-    public pib(String str) {
-        this.a = str;
-    }
+import android.app.Activity;
+import android.widget.FrameLayout;
+public final class pib extends bn2 {
+    public final bjb y0;
 
-    @Override
-    public final int getType() {
-        return 1852994675;
+    public pib(bjb bjbVar, Activity activity, rm0 rm0Var, FrameLayout frameLayout, w73 w73Var) {
+        super(activity, rm0Var, frameLayout, w73Var);
+        this.y0 = bjbVar;
     }
 }

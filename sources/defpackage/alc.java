@@ -1,62 +1,93 @@
 package defpackage;
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
-public final class alc extends ykc implements Choreographer$VsyncCallback {
-    public final Handler e;
-
-    public alc(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = hic.q(null);
-    }
-
-    @Override
-    public final void a() {
-        this.b.registerDisplayListener(this, hic.q(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
-    }
+import android.graphics.Paint;
+public final class alc extends dlc {
+    public xp d;
+    public float e;
+    public xp f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
     @Override
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    public final void c() {
-        this.a.postVsyncCallback(this);
-    }
-
-    @Override
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
+    public final boolean a() {
+        if (!this.f.n() && !this.d.n()) {
+            return false;
         }
+        return true;
     }
 
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        long j = -9223372036854775807L;
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            if (expectedPresentationTimeNanos != 0) {
-                j = expectedPresentationTimeNanos;
-            }
-            this.d = j;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new byb(this, (byte) 20), 500L);
+    @Override
+    public final boolean b(int[] r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.alc.b(int[]):boolean");
+    }
+
+    public float getFillAlpha() {
+        return this.h;
+    }
+
+    public int getFillColor() {
+        return this.f.b;
+    }
+
+    public float getStrokeAlpha() {
+        return this.g;
+    }
+
+    public int getStrokeColor() {
+        return this.d.b;
+    }
+
+    public float getStrokeWidth() {
+        return this.e;
+    }
+
+    public float getTrimPathEnd() {
+        return this.j;
+    }
+
+    public float getTrimPathOffset() {
+        return this.k;
+    }
+
+    public float getTrimPathStart() {
+        return this.i;
+    }
+
+    public void setFillAlpha(float f) {
+        this.h = f;
+    }
+
+    public void setFillColor(int i) {
+        this.f.b = i;
+    }
+
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

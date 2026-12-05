@@ -14,7 +14,7 @@ public abstract class nc {
 
     public static TL_aicompose.AiComposeTone a(int i, TL_aicompose.InputAiComposeTone inputAiComposeTone) {
         if (inputAiComposeTone != null) {
-            ArrayList arrayList = ah7.s1(i).Q1().b;
+            ArrayList arrayList = kh7.s1(i).Q1().b;
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
@@ -46,8 +46,8 @@ public abstract class nc {
             return null;
         }
         int i2 = 0;
-        if (!vh3.B(j)) {
-            iw6 d0 = iw6.d0(i);
+        if (!uh3.B(j)) {
+            sw6 d0 = sw6.d0(i);
             d0.k();
             TL_aicompose.inputAiComposeStyle inputaicomposestyle = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
             if (inputaicomposestyle != null) {
@@ -73,14 +73,14 @@ public abstract class nc {
                 }
                 String str4 = obj.c;
                 if (str4 != null) {
-                    String z0 = p9c.z0(p9c.E0(str4, null, null));
+                    String A0 = dbc.A0(dbc.F0(str4, null, null));
                     if (str3 != null) {
-                        z0 = en4.x(str3, " ", z0);
+                        A0 = wx6.o(str3, " ", A0);
                     }
-                    obj.e = z0;
+                    obj.e = A0;
                 } else {
                     if (str3 == null) {
-                        str3 = qf6.M0(2131754960, null);
+                        str3 = ag6.M0(2131754960, null);
                     }
                     obj.e = str3;
                 }
@@ -131,7 +131,7 @@ public abstract class nc {
         if (mcVar2 == null) {
             return null;
         }
-        if (!mcVar2.a && !vh3.B(j)) {
+        if (!mcVar2.a && !uh3.B(j)) {
             return null;
         }
         return mcVar2;
@@ -157,7 +157,7 @@ public abstract class nc {
         String str;
         if (j != 0) {
             boolean z3 = true;
-            if (mcVar != null && (mcVar.a || vh3.B(j))) {
+            if (mcVar != null && (mcVar.a || uh3.B(j))) {
                 z = true;
             } else {
                 z = false;
@@ -208,8 +208,8 @@ public abstract class nc {
                     serializedData.cleanup();
                 }
             }
-            if (!vh3.B(j)) {
-                iw6 d0 = iw6.d0(i);
+            if (!uh3.B(j)) {
+                sw6 d0 = sw6.d0(i);
                 if (mcVar != null && !z) {
                     inputaicomposestyle = new TL_aicompose.inputAiComposeStyle();
                     inputaicomposestyle.tone = d(mcVar.d);
@@ -223,21 +223,21 @@ public abstract class nc {
                 } else {
                     inputaicomposestyle = null;
                 }
-                if (!vh3.B(j)) {
+                if (!uh3.B(j)) {
                     TLRPC.InputPeer j1 = d0.getMessagesController().j1(j);
                     d0.k();
                     TL_aicompose.inputAiComposeStyle inputaicomposestyle3 = (TL_aicompose.inputAiComposeStyle) d0.r1.f(j);
-                    if (iw6.A0(inputaicomposestyle)) {
+                    if (sw6.A0(inputaicomposestyle)) {
                         inputaicomposestyle2 = null;
                     } else {
                         inputaicomposestyle2 = inputaicomposestyle;
                     }
-                    if (!iw6.j(inputaicomposestyle3, inputaicomposestyle2)) {
+                    if (!sw6.j(inputaicomposestyle3, inputaicomposestyle2)) {
                         d0.G1(j, inputaicomposestyle2);
                         TL_aicompose.setChatStyle setchatstyle = new TL_aicompose.setChatStyle();
                         setchatstyle.peer = j1;
                         setchatstyle.style = inputaicomposestyle2;
-                        d0.getConnectionsManager().sendRequestTyped(setchatstyle, new qc((byte) 0), new yn3(d0, j, inputaicomposestyle2, inputaicomposestyle3));
+                        d0.getConnectionsManager().sendRequestTyped(setchatstyle, new qc((byte) 0), new xn3(d0, j, inputaicomposestyle2, inputaicomposestyle3));
                     }
                 }
             }

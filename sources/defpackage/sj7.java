@@ -1,18 +1,12 @@
 package defpackage;
-public enum sj7 implements v19 {
-    UNKNOWN_OS(0),
-    ANDROID(1),
-    IOS(2),
-    WEB(3);
-    
-    public final byte a;
+public final class sj7 {
+    public int a;
+    public int b;
+    public final int c;
 
-    sj7(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final int a() {
-        return this.a;
+    public sj7(int i, int i2, int i3) {
+        this.c = i;
+        this.a = i2;
+        this.b = i3;
     }
 }

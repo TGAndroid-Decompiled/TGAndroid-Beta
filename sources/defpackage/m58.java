@@ -1,123 +1,66 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class m58 implements TextWatcher {
-    public final byte a;
-    public final b68 b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class m58 extends Drawable implements Drawable.Callback {
+    public final hm0 a;
+    public final RectF b = new RectF();
+    public int c = 255;
 
-    public m58(b68 b68Var, byte b) {
-        this.a = b;
-        this.b = b68Var;
+    public m58(hm0 hm0Var) {
+        this.a = hm0Var;
+        hm0Var.setCallback(this);
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        String str;
-        int indexOf;
-        byte b = this.a;
-        b68 b68Var = this.b;
-        switch (b) {
-            case 0:
-                if (!b68Var.a1 && b68Var.U0 != 0 && b68Var.Z[0].length() == b68Var.U0) {
-                    b68Var.M.callOnClick();
-                    return;
-                }
-                return;
-            default:
-                ArrayList arrayList = b68Var.V0;
-                HashMap hashMap = b68Var.X0;
-                if (!b68Var.a1) {
-                    b68Var.a1 = true;
-                    String i = fc8.i(b68Var.Z[1].getText().toString(), false);
-                    b68Var.Z[1].setText(i);
-                    bk5 bk5Var = (bk5) b68Var.Z[2];
-                    if (i.length() == 0) {
-                        bk5Var.setHintText((String) null);
-                        bk5Var.setHint(qf6.M0(2131747086, null));
-                        b68Var.Z[0].setText(qf6.M0(2131752091, null));
-                    } else {
-                        int i2 = 4;
-                        if (i.length() > 4) {
-                            while (true) {
-                                if (i2 >= 1) {
-                                    String substring = i.substring(0, i2);
-                                    if (((String) hashMap.get(substring)) != null) {
-                                        b68Var.Z[1].setText(substring);
-                                        str = i.substring(i2) + b68Var.Z[2].getText().toString();
-                                        i = substring;
-                                        z = true;
-                                    } else {
-                                        i2--;
-                                    }
-                                } else {
-                                    z = false;
-                                    str = null;
-                                }
-                            }
-                            if (!z) {
-                                str = i.substring(1) + b68Var.Z[2].getText().toString();
-                                EditTextBoldCursor editTextBoldCursor = b68Var.Z[1];
-                                i = i.substring(0, 1);
-                                editTextBoldCursor.setText(i);
-                            }
-                        } else {
-                            z = false;
-                            str = null;
-                        }
-                        String str2 = (String) hashMap.get(i);
-                        if (str2 != null && (indexOf = arrayList.indexOf(str2)) != -1) {
-                            b68Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
-                            String str3 = (String) b68Var.Y0.get(i);
-                            if (str3 != null) {
-                                bk5Var.setHintText(str3.replace('X', (char) 8211));
-                                bk5Var.setHint((CharSequence) null);
-                            }
-                        } else {
-                            bk5Var.setHintText((String) null);
-                            bk5Var.setHint(qf6.M0(2131747086, null));
-                            b68Var.Z[0].setText(qf6.M0(2131742400, null));
-                        }
-                        if (!z) {
-                            EditTextBoldCursor editTextBoldCursor2 = b68Var.Z[1];
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                        }
-                        if (str != null) {
-                            bk5Var.requestFocus();
-                            bk5Var.setText(str);
-                            bk5Var.setSelection(bk5Var.length());
-                        }
-                    }
-                    b68Var.a1 = false;
-                    return;
-                }
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        this.a.draw(canvas);
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds);
+        float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+        float f = this.c / 255.0f;
+        y59.c(canvas, rectF, min, f);
+        y59.a(min, f, 0, canvas, rectF);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    public final void invalidateDrawable(Drawable drawable) {
+        invalidateSelf();
     }
 
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void onBoundsChange(Rect rect) {
+        this.a.setBounds(rect);
     }
 
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        scheduleSelf(runnable, j);
     }
 
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void setAlpha(int i) {
+        this.c = i;
+        this.a.setAlpha(i);
+        invalidateSelf();
     }
 
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.getClass();
+    }
+
+    @Override
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        unscheduleSelf(runnable);
     }
 }

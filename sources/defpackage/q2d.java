@@ -1,64 +1,59 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.WallpapersListActivity;
-public final class q2d extends lc9 {
-    public final Context c;
-    public final WallpapersListActivity d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class q2d extends Drawable {
+    public final Paint a = new Paint(1);
+    public final boolean b;
+    public final int c;
 
-    public q2d(WallpapersListActivity wallpapersListActivity, Context context) {
-        this.d = wallpapersListActivity;
-        this.c = context;
+    public q2d(int i, boolean z) {
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.f == 0) {
-            return true;
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float exactCenterX = bounds.exactCenterX();
+        float exactCenterY = bounds.exactCenterY();
+        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
+        Paint paint = this.a;
+        paint.setColor(-1);
+        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
+        paint.setColor(this.c);
+        float f = 0.5927778f * min;
+        float f2 = min * 0.14833334f;
+        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
+        if (this.b) {
+            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
         }
-        return false;
     }
 
     @Override
-    public final int b() {
-        return this.d.a;
+    public final int getIntrinsicHeight() {
+        return pl.M(18.0f);
     }
 
     @Override
-    public final int d(int i) {
-        int i2;
-        WallpapersListActivity wallpapersListActivity = this.d;
-        i2 = wallpapersListActivity.uploadImageRow;
-        if (i != i2 && i != wallpapersListActivity.h && i != wallpapersListActivity.b && i != wallpapersListActivity.e) {
-            if (i != wallpapersListActivity.f && i != wallpapersListActivity.n) {
-                return 2;
-            }
-            return 3;
-        }
-        return 0;
+    public final int getIntrinsicWidth() {
+        return pl.M(18.0f);
     }
 
     @Override
-    public final void t(defpackage.pd9 r14, int r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.q2d.t(pd9, int):void");
+    public final int getOpacity() {
+        return -3;
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View qqbVar;
-        Context context = this.c;
-        if (i != 0) {
-            if (i != 3) {
-                qqbVar = new u32(this, context, (byte) 1);
-                qqbVar.setTag(-33024);
-            } else {
-                qqbVar = new grb(context);
-            }
-        } else {
-            qqbVar = new qqb(context);
-        }
-        return new pd9(qqbVar);
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

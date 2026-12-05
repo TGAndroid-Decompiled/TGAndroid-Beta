@@ -7,7 +7,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.io.IOException;
 import java.util.Calendar;
 import java.util.ConcurrentModificationException;
-public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
+public final class jg implements lw7, nd, nw7, qf3, fy4, OnSuccessListener {
     public final byte a;
 
     public jg(bk bkVar) {
@@ -26,7 +26,7 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
         layoutParams.layoutInDisplayCutoutMode = i;
     }
 
-    public static void f(Object obj, String str) {
+    public static void e(Object obj, String str) {
         throw new IOException(str + obj);
     }
 
@@ -35,26 +35,26 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
         int i2;
         switch (this.a) {
             case 0:
-                return qf6.M0(2131747622, null);
+                return ag6.M0(2131747582, null);
             case 1:
                 if (i == 0) {
-                    return qf6.M0(2131748274, null);
+                    return ag6.M0(2131748274, null);
                 }
                 Calendar calendar = Calendar.getInstance();
                 int i3 = calendar.get(1);
                 calendar.add(6, i);
                 long timeInMillis = calendar.getTimeInMillis();
                 if (calendar.get(1) == i3) {
-                    return qf6.D0().z0().format(timeInMillis) + ", " + qf6.D0().v0().format(timeInMillis);
+                    return ag6.D0().z0().format(timeInMillis) + ", " + ag6.D0().v0().format(timeInMillis);
                 }
-                return qf6.D0().x0().format(timeInMillis);
+                return ag6.D0().x0().format(timeInMillis);
             case 2:
                 return String.format("%02d", Integer.valueOf(i));
             case 3:
                 return String.format("%02d", Integer.valueOf(i));
             case 4:
                 if (i == 0) {
-                    return qf6.M0(2131748274, null);
+                    return ag6.M0(2131748274, null);
                 }
                 Calendar calendar2 = Calendar.getInstance();
                 int i4 = calendar2.get(1);
@@ -62,11 +62,11 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
                 long timeInMillis2 = calendar2.getTimeInMillis();
                 if (calendar2.get(1) == i4) {
                     if (i < 7) {
-                        return qf6.D0().z0().format(timeInMillis2) + ", " + qf6.D0().v0().format(timeInMillis2);
+                        return ag6.D0().z0().format(timeInMillis2) + ", " + ag6.D0().v0().format(timeInMillis2);
                     }
-                    return qf6.D0().v0().format(timeInMillis2);
+                    return ag6.D0().v0().format(timeInMillis2);
                 }
-                return qf6.D0().x0().format(timeInMillis2);
+                return ag6.D0().x0().format(timeInMillis2);
             case 5:
                 return String.format("%02d", Integer.valueOf(i));
             case 6:
@@ -76,29 +76,29 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
                 return String.format("%02d", Integer.valueOf(i));
             case 8:
                 if (i == 0) {
-                    return qf6.M0(2131745073, null);
+                    return ag6.M0(2131745033, null);
                 }
                 if (i >= 1 && i < 16) {
-                    return qf6.c0(i);
+                    return ag6.c0(i);
                 }
                 if (i == 16) {
-                    return qf6.c0(30);
+                    return ag6.c0(30);
                 }
                 if (i == 17) {
-                    return qf6.c0(60);
+                    return ag6.c0(60);
                 }
                 if (i == 18) {
-                    return qf6.c0(3600);
+                    return ag6.c0(3600);
                 }
                 if (i == 19) {
-                    return qf6.c0(86400);
+                    return ag6.c0(86400);
                 }
                 if (i == 20) {
-                    return qf6.c0(604800);
+                    return ag6.c0(604800);
                 }
                 return "";
             case 9:
-                boolean z = qf6.c0;
+                boolean z = ag6.c0;
                 int i5 = 12;
                 if (z) {
                     i2 = 24;
@@ -111,7 +111,7 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
                 }
                 String format = String.format("%02d", Integer.valueOf(i5));
                 if (i >= 24) {
-                    return qf6.a0(null, null, 2131752720, format);
+                    return ag6.a0(null, null, 2131752720, format);
                 }
                 return format;
             case 10:
@@ -121,29 +121,29 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
             case 12:
                 switch (i) {
                     case 0:
-                        return qf6.M0(2131748832, null);
+                        return ag6.M0(2131748832, null);
                     case 1:
-                        return qf6.M0(2131750786, null);
+                        return ag6.M0(2131750786, null);
                     case 2:
-                        return qf6.M0(2131748426, null);
+                        return ag6.M0(2131748426, null);
                     case 3:
-                        return qf6.M0(2131754158, null);
+                        return ag6.M0(2131754158, null);
                     case 4:
-                        return qf6.M0(2131748405, null);
+                        return ag6.M0(2131748405, null);
                     case 5:
-                        return qf6.M0(2131748810, null);
+                        return ag6.M0(2131748810, null);
                     case 6:
-                        return qf6.M0(2131748812, null);
+                        return ag6.M0(2131748812, null);
                     case 7:
-                        return qf6.M0(2131753880, null);
+                        return ag6.M0(2131753880, null);
                     case 8:
-                        return qf6.M0(2131745277, null);
+                        return ag6.M0(2131745237, null);
                     case 9:
-                        return qf6.M0(2131747544, null);
+                        return ag6.M0(2131747504, null);
                     case 10:
-                        return qf6.M0(2131747549, null);
+                        return ag6.M0(2131747509, null);
                     default:
-                        return qf6.M0(2131751562, null);
+                        return ag6.M0(2131751562, null);
                 }
             case 13:
                 return String.format("%02d", Integer.valueOf(i));
@@ -155,16 +155,16 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
     }
 
     @Override
-    public final void i(f29 f29Var) {
+    public final void h(m39 m39Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        f29Var.get().getClass();
+        m39Var.get().getClass();
         throw new ClassCastException();
     }
 
     @Override
-    public final Object j(Object obj) {
+    public final Object m(Object obj) {
         Integer num = (Integer) obj;
         switch (this.a) {
             case 22:
@@ -193,7 +193,7 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
     public final void onSuccess(Object obj) {
         Void r1 = (Void) obj;
         boolean z = e21.a;
-        ve4.b("sms listener registered");
+        ef4.b("sms listener registered");
     }
 
     public jg(byte b) {
@@ -201,6 +201,6 @@ public final class jg implements bv7, nd, dv7, rf3, xx4, OnSuccessListener {
     }
 
     @Override
-    public final void e(fv7 fv7Var, int i) {
+    public final void i(pw7 pw7Var, int i) {
     }
 }

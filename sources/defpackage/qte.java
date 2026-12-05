@@ -1,10 +1,12 @@
 package defpackage;
-public abstract class qte {
-    public static final java.lang.Object a(defpackage.gp4 r5, defpackage.yy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qte.a(gp4, yy2):java.lang.Object");
+public final class qte extends cde {
+    public final void c(jve jveVar) {
+        b();
+        cue.q((cue) this.b, (cwe) jveVar.a());
     }
 
-    public static final java.lang.Object b(defpackage.gp4 r4, defpackage.yy2 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qte.b(gp4, yy2):java.lang.Object");
+    public final void d(t3f t3fVar) {
+        b();
+        cue.s((cue) this.b, (b4f) t3fVar.a());
     }
 }

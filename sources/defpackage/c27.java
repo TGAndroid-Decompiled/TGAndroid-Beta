@@ -1,58 +1,95 @@
 package defpackage;
-public final class c27 implements n27 {
-    public final byte a;
-    public final o27 b;
-    public final int c;
+public final class c27 implements xv4 {
+    public final byte a = 0;
+    public final f17 b;
+    public final boolean c;
+    public final g27 d;
 
-    public c27(o27 o27Var, int i, byte b) {
-        this.a = b;
-        this.b = o27Var;
-        this.c = i;
+    public c27(g27 g27Var, f17 f17Var, boolean z) {
+        this.d = g27Var;
+        this.b = f17Var;
+        this.c = z;
     }
 
     @Override
-    public final void a(u07 u07Var) {
-        byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        o27 o27Var = this.b;
-        switch (b) {
+    public final void j(Throwable th) {
+        switch (this.a) {
             case 0:
-                w17 w17Var = o27Var.j;
-                w17Var.t();
-                ul8 ul8Var = w17Var.t;
-                int i3 = l66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1) {
-                        if (i2 != 2 && i2 != 3) {
-                            amd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                        } else {
-                            i = 2;
-                        }
-                    } else {
-                        i = 1;
-                    }
-                }
-                ul8Var.n0(i);
+                qnd.d("MediaSessionImpl", "Failed calling onPlayRequested", th);
                 return;
             default:
-                w17 w17Var2 = o27Var.j;
-                w17Var2.t();
-                ul8 ul8Var2 = w17Var2.t;
-                int i4 = l66.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        pf6.i(ep9.j(i2, "Unrecognized ShuffleMode: "));
-                        return;
-                    }
-                    z = true;
+                if (th instanceof UnsupportedOperationException) {
+                    qnd.g("MediaSessionImpl", "UnsupportedOperationException: Make sure to implement MediaSession.Callback.onPlaybackResumption() if you add a media button receiver to your manifest or if you implement the recent media item contract with your MediaLibraryService.", th);
+                } else {
+                    qnd.d("MediaSessionImpl", "Failure calling MediaSession.Callback.onPlaybackResumption(): " + th.getMessage(), th);
                 }
-                ul8Var2.v(z);
+                g27 g27Var = this.d;
+                wjc.L(g27Var.t);
+                if (this.c) {
+                    g27Var.n(this.b);
+                    return;
+                }
                 return;
         }
+    }
+
+    @Override
+    public final void onSuccess(Object obj) {
+        boolean z;
+        boolean z2;
+        byte b = this.a;
+        g27 g27Var = this.d;
+        boolean z3 = this.c;
+        f17 f17Var = this.b;
+        switch (b) {
+            case 0:
+                if (((Boolean) obj).booleanValue()) {
+                    if (g27Var.t.m0(16) && g27Var.t.u() != null) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    if (!g27Var.t.m0(31) && !g27Var.t.m0(20)) {
+                        z2 = false;
+                    } else {
+                        z2 = true;
+                    }
+                    f17 q = g27Var.q(f17Var);
+                    lm8 lm8Var = new lm8();
+                    lm8Var.a.b(1);
+                    mm8 b2 = lm8Var.b();
+                    if (!z) {
+                        if (!z2) {
+                            qnd.f("MediaSessionImpl", "Play requested without current MediaItem, but playback resumption prevented by missing available commands");
+                        } else {
+                            g27Var.e.getClass();
+                            es5 b3 = tve.b(new UnsupportedOperationException());
+                            b3.b(new yv4(b3, new c27(g27Var, q, z3, b2), (byte) 0), new fg2(g27Var, (byte) 3));
+                            return;
+                        }
+                    }
+                    wjc.L(g27Var.t);
+                    if (z3) {
+                        g27Var.n(q);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                a2f.b(g27Var.t, (g17) obj);
+                wjc.L(g27Var.t);
+                if (z3) {
+                    g27Var.n(f17Var);
+                    return;
+                }
+                return;
+        }
+    }
+
+    public c27(g27 g27Var, f17 f17Var, boolean z, mm8 mm8Var) {
+        this.d = g27Var;
+        this.b = f17Var;
+        this.c = z;
     }
 }

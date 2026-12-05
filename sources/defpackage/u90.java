@@ -1,60 +1,60 @@
 package defpackage;
 
 import java.util.List;
-public final class u90 extends n13 {
+public final class u90 extends m13 {
     public final List a;
     public final w90 b;
-    public final z03 c;
-    public final e13 d;
+    public final y03 c;
+    public final d13 d;
     public final x90 e;
     public final List f;
 
-    public u90(List list, w90 w90Var, z03 z03Var, e13 e13Var, x90 x90Var, List list2) {
+    public u90(List list, w90 w90Var, y03 y03Var, d13 d13Var, x90 x90Var, List list2) {
         this.a = list;
         this.b = w90Var;
-        this.c = z03Var;
-        this.d = e13Var;
+        this.c = y03Var;
+        this.d = d13Var;
         this.e = x90Var;
         this.f = list2;
     }
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof n13) {
-                n13 n13Var = (n13) obj;
+            if (obj instanceof m13) {
+                m13 m13Var = (m13) obj;
                 List list = this.a;
                 if (list == null) {
-                    if (((u90) n13Var).a != null) {
+                    if (((u90) m13Var).a != null) {
                         return false;
                     }
-                } else if (!list.equals(((u90) n13Var).a)) {
+                } else if (!list.equals(((u90) m13Var).a)) {
                     return false;
                 }
                 w90 w90Var = this.b;
                 if (w90Var == null) {
-                    if (((u90) n13Var).b != null) {
+                    if (((u90) m13Var).b != null) {
                         return false;
                     }
-                } else if (!w90Var.equals(((u90) n13Var).b)) {
+                } else if (!w90Var.equals(((u90) m13Var).b)) {
                     return false;
                 }
-                z03 z03Var = this.c;
-                if (z03Var == null) {
-                    if (((u90) n13Var).c != null) {
+                y03 y03Var = this.c;
+                if (y03Var == null) {
+                    if (((u90) m13Var).c != null) {
                         return false;
                     }
-                } else if (!z03Var.equals(((u90) n13Var).c)) {
+                } else if (!y03Var.equals(((u90) m13Var).c)) {
                     return false;
                 }
-                e13 e13Var = this.d;
-                if (e13Var == null) {
-                    if (((u90) n13Var).d != null) {
+                d13 d13Var = this.d;
+                if (d13Var == null) {
+                    if (((u90) m13Var).d != null) {
                         return false;
                     }
-                } else if (!e13Var.equals(((u90) n13Var).d)) {
+                } else if (!d13Var.equals(((u90) m13Var).d)) {
                     return false;
                 }
-                u90 u90Var = (u90) n13Var;
+                u90 u90Var = (u90) m13Var;
                 if (this.e.equals(u90Var.e) && this.f.equals(u90Var.f)) {
                     return true;
                 }
@@ -84,16 +84,16 @@ public final class u90 extends n13 {
             hashCode2 = w90Var.hashCode();
         }
         int i3 = (i2 ^ hashCode2) * 1000003;
-        z03 z03Var = this.c;
-        if (z03Var == null) {
+        y03 y03Var = this.c;
+        if (y03Var == null) {
             hashCode3 = 0;
         } else {
-            hashCode3 = z03Var.hashCode();
+            hashCode3 = y03Var.hashCode();
         }
         int i4 = (i3 ^ hashCode3) * 1000003;
-        e13 e13Var = this.d;
-        if (e13Var != null) {
-            i = e13Var.hashCode();
+        d13 d13Var = this.d;
+        if (d13Var != null) {
+            i = d13Var.hashCode();
         }
         return ((((i4 ^ i) * 1000003) ^ this.e.hashCode()) * 1000003) ^ this.f.hashCode();
     }

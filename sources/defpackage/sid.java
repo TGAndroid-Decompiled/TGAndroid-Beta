@@ -1,4 +1,29 @@
 package defpackage;
-public abstract class sid extends lad implements wid {
-    public static final int b = 0;
+public final class sid extends ar2 {
+    public final byte f;
+    public final cr2 h;
+
+    public sid(cr2 cr2Var, byte b) {
+        super(cr2Var, (byte) 0);
+        this.f = b;
+        this.h = cr2Var;
+    }
+
+    @Override
+    public final Object b(int i) {
+        byte b = this.f;
+        cr2 cr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = cr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new kkd(cr2Var, i);
+            default:
+                Object[] objArr2 = cr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
+    }
 }

@@ -1,6 +1,10 @@
 package defpackage;
-public final class u18 extends q9b {
-    @Override
-    public final void q(l79 l79Var) {
-    }
+public interface u18 {
+    void a();
+
+    void s(u11 u11Var);
+
+    id8 w();
+
+    void z();
 }

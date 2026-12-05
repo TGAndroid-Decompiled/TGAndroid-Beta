@@ -1,10 +1,8 @@
 package defpackage;
+public class xlb extends rb3 {
+    public long r;
 
-import android.graphics.RectF;
-public final class xlb {
-    public final RectF a;
-
-    public xlb(RectF rectF) {
-        this.a = rectF;
+    public xlb() {
+        super(1, 0);
     }
 }

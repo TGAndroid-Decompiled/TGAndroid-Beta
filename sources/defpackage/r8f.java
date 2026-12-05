@@ -1,146 +1,116 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.os.ParcelFileDescriptor;
-import android.os.Process;
-import android.os.StrictMode;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.TextDirectionHeuristic;
+import android.text.TextDirectionHeuristics;
+import android.text.TextPaint;
+import android.text.method.PasswordTransformationMethod;
+import android.view.ActionMode;
+import android.widget.TextView;
 public abstract class r8f {
-    public static boolean a(File file, Resources resources, int i) {
-        InputStream inputStream;
-        try {
-            inputStream = resources.openRawResource(i);
-        } catch (Throwable th) {
-            th = th;
-            inputStream = null;
+    public static cq8 a(fr frVar) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 28) {
+            return new cq8(to.r(frVar));
         }
-        try {
-            boolean b = b(file, inputStream);
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException unused) {
+        TextPaint textPaint = new TextPaint(frVar.getPaint());
+        TextDirectionHeuristic textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR;
+        int breakStrategy = frVar.getBreakStrategy();
+        int hyphenationFrequency = frVar.getHyphenationFrequency();
+        if (frVar.getTransformationMethod() instanceof PasswordTransformationMethod) {
+            textDirectionHeuristic = TextDirectionHeuristics.LTR;
+        } else {
+            boolean z = true;
+            if (i >= 28 && (frVar.getInputType() & 15) == 3) {
+                byte directionality = Character.getDirectionality(to.h(ji0.i(frVar.getTextLocale()))[0].codePointAt(0));
+                textDirectionHeuristic = (directionality == 1 || directionality == 2) ? TextDirectionHeuristics.RTL : TextDirectionHeuristics.LTR;
+            } else {
+                if (frVar.getLayoutDirection() != 1) {
+                    z = false;
                 }
-            }
-            return b;
-        } catch (Throwable th2) {
-            th = th2;
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException unused2) {
-                }
-            }
-            throw th;
-        }
-    }
-
-    public static boolean b(File file, InputStream inputStream) {
-        FileOutputStream fileOutputStream;
-        StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
-        FileOutputStream fileOutputStream2 = null;
-        try {
-            try {
-                fileOutputStream = new FileOutputStream(file, false);
-            } catch (IOException e) {
-                e = e;
-            }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
-            byte[] bArr = new byte[1024];
-            while (true) {
-                int read = inputStream.read(bArr);
-                if (read != -1) {
-                    fileOutputStream.write(bArr, 0, read);
-                } else {
-                    try {
+                switch (frVar.getTextDirection()) {
+                    case 2:
+                        textDirectionHeuristic = TextDirectionHeuristics.ANYRTL_LTR;
                         break;
-                    } catch (IOException unused) {
-                    }
+                    case 3:
+                        textDirectionHeuristic = TextDirectionHeuristics.LTR;
+                        break;
+                    case 4:
+                        textDirectionHeuristic = TextDirectionHeuristics.RTL;
+                        break;
+                    case 5:
+                        textDirectionHeuristic = TextDirectionHeuristics.LOCALE;
+                        break;
+                    case 6:
+                        break;
+                    case 7:
+                        textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
+                        break;
+                    default:
+                        if (z) {
+                            textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_RTL;
+                            break;
+                        }
+                        break;
                 }
             }
-            fileOutputStream.close();
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            return true;
-        } catch (IOException e2) {
-            e = e2;
-            fileOutputStream2 = fileOutputStream;
-            Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
-            if (fileOutputStream2 != null) {
-                try {
-                    fileOutputStream2.close();
-                } catch (IOException unused2) {
-                }
-            }
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            return false;
-        } catch (Throwable th2) {
-            th = th2;
-            fileOutputStream2 = fileOutputStream;
-            if (fileOutputStream2 != null) {
-                try {
-                    fileOutputStream2.close();
-                } catch (IOException unused3) {
-                }
-            }
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            throw th;
         }
+        return new cq8(textPaint, textDirectionHeuristic, breakStrategy, hyphenationFrequency);
     }
 
-    public static File c(Context context) {
-        File cacheDir = context.getCacheDir();
-        if (cacheDir == null) {
-            return null;
-        }
-        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
-        for (int i = 0; i < 100; i++) {
-            File file = new File(cacheDir, ep9.j(i, str));
-            if (file.createNewFile()) {
-                return file;
+    public static void b(TextView textView, int i) {
+        int i2;
+        if (i >= 0) {
+            if (Build.VERSION.SDK_INT >= 28) {
+                to.y(textView, i);
+                return;
             }
+            Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
+            if (textView.getIncludeFontPadding()) {
+                i2 = fontMetricsInt.top;
+            } else {
+                i2 = fontMetricsInt.ascent;
+            }
+            if (i > Math.abs(i2)) {
+                textView.setPadding(textView.getPaddingLeft(), i + i2, textView.getPaddingRight(), textView.getPaddingBottom());
+                return;
+            }
+            return;
         }
-        return null;
+        ab8.i();
     }
 
-    public static MappedByteBuffer d(Context context, Uri uri) {
-        ParcelFileDescriptor openFileDescriptor;
-        try {
-            openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
-        } catch (IOException unused) {
-        }
-        if (openFileDescriptor == null) {
-            if (openFileDescriptor != null) {
-                openFileDescriptor.close();
-                return null;
+    public static void c(TextView textView, int i) {
+        int i2;
+        if (i >= 0) {
+            Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
+            if (textView.getIncludeFontPadding()) {
+                i2 = fontMetricsInt.bottom;
+            } else {
+                i2 = fontMetricsInt.descent;
             }
-            return null;
-        }
-        FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-        try {
-            FileChannel channel = fileInputStream.getChannel();
-            MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-            fileInputStream.close();
-            openFileDescriptor.close();
-            return map;
-        } catch (Throwable th) {
-            try {
-                fileInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
+            if (i > Math.abs(i2)) {
+                textView.setPadding(textView.getPaddingLeft(), textView.getPaddingTop(), textView.getPaddingRight(), i - i2);
+                return;
             }
-            throw th;
+            return;
         }
+        ab8.i();
+    }
+
+    public static ActionMode.Callback d(ActionMode.Callback callback) {
+        if ((callback instanceof fub) && Build.VERSION.SDK_INT >= 26) {
+            return ((fub) callback).a;
+        }
+        return callback;
+    }
+
+    public static ActionMode.Callback e(ActionMode.Callback callback, TextView textView) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 26 && i <= 27 && !(callback instanceof fub) && callback != null) {
+            return new fub(callback, textView);
+        }
+        return callback;
     }
 }

@@ -1,26 +1,51 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-public final class gm4 extends yy2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public vfa c;
-    public LinkedHashMap d;
-    public Object e;
-    public Object f;
-    public final hm4 h;
-    public int n;
+import android.content.Context;
+import android.os.Build;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+public abstract class gm4 {
+    public static cm4 a;
 
-    public gm4(hm4 hm4Var, xy2 xy2Var) {
-        super(xy2Var);
-        this.h = hm4Var;
+    public static defpackage.ki0 a(android.content.Context r8, defpackage.llc r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gm4.a(android.content.Context, llc):ki0");
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.b(this);
+    public static int b(Context context, int i) {
+        try {
+            int i2 = Build.VERSION.SDK_INT;
+            if (i2 >= 34) {
+                return SubscriptionManager.getSubscriptionId(i);
+            }
+            boolean z = false;
+            SubscriptionInfo subscriptionInfo = null;
+            int[] iArr = null;
+            if (i2 >= 29) {
+                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService(SubscriptionManager.class);
+                if (subscriptionManager != null) {
+                    iArr = subscriptionManager.getSubscriptionIds(i);
+                }
+                if (iArr != null && iArr.length > 0) {
+                    return iArr[0];
+                }
+            } else {
+                if (context.checkSelfPermission("android.permission.READ_PHONE_STATE") == 0) {
+                    z = true;
+                }
+                if (z) {
+                    SubscriptionManager subscriptionManager2 = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
+                    if (subscriptionManager2 != null) {
+                        subscriptionInfo = subscriptionManager2.getActiveSubscriptionInfoForSimSlotIndex(i);
+                    }
+                    if (subscriptionInfo != null) {
+                        return subscriptionInfo.getSubscriptionId();
+                    }
+                }
+            }
+            return -1;
+        } catch (Exception e) {
+            ef4.g(e, true);
+            return -1;
+        }
     }
 }

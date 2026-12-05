@@ -1,58 +1,55 @@
 package defpackage;
 
-import android.os.Bundle;
-import j$.util.Objects;
-public final class ub8 extends c89 {
-    public static final String c;
-    public final float b;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+public final class ub8 implements s42 {
+    public final wc8 a;
 
-    static {
-        String str = hic.a;
-        c = "1";
-    }
-
-    public ub8(float f) {
-        boolean z;
-        if (f >= 0.0f && f <= 100.0f) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.e("percent must be in the range of [0, 100]", z);
-        this.b = f;
+    public ub8(wc8 wc8Var) {
+        this.a = wc8Var;
     }
 
     @Override
-    public final boolean b() {
-        if (this.b != -1.0f) {
-            return true;
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        k5 accountInstance;
+        boolean z3;
+        wc8 wc8Var = this.a;
+        TL_stories.StoryItem storyItem = wc8Var.I1.a;
+        if (storyItem != null && !(storyItem instanceof TL_stories.TL_storyItemSkipped)) {
+            accountInstance = wc8Var.getAccountInstance();
+            kea.U(i, wc8Var.v1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
+            if (j2 <= 0) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            wc8Var.c0(z3);
         }
-        return false;
     }
 
     @Override
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(c89.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ub8)) {
-            return false;
+    public final void z() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
+            intent.setType("*/*");
+            e eVar = this.a.D0.f;
+            if (eVar.getParentActivity() == null) {
+                return;
+            }
+            eVar.getParentActivity().startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
-        if (this.b != ((ub8) obj).b) {
-            return false;
-        }
-        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
+    @Override
+    public final void T() {
     }
 
-    public ub8() {
-        this.b = -1.0f;
+    @Override
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

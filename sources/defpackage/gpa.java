@@ -1,6 +1,9 @@
 package defpackage;
 
-import java.util.LinkedHashSet;
-public abstract class gpa {
-    public static final LinkedHashSet a = new LinkedHashSet();
+import org.telegram.tgnet.TLRPC;
+public final class gpa extends e97 {
+    @Override
+    public final boolean s(TLRPC.Chat chat, boolean z) {
+        return false;
+    }
 }

@@ -70,13 +70,13 @@ public final class dc1 extends Drawable {
         if (i != 0) {
             if (i != 1) {
                 if (i != 3) {
-                    return wtb.w0(null, wtb.Sh, false);
+                    return lvb.w0(null, lvb.Sh, false);
                 }
-                return mo2.f(0.5f, mo2.f(0.5f, wtb.w0(null, wtb.Zh, false), wtb.w0(null, wtb.ai, false)), wtb.w0(null, wtb.bi, false));
+                return mo2.f(0.5f, mo2.f(0.5f, lvb.w0(null, lvb.Zh, false), lvb.w0(null, lvb.ai, false)), lvb.w0(null, lvb.bi, false));
             }
-            return mo2.f(0.5f, wtb.w0(null, wtb.Qh, false), wtb.w0(null, wtb.Rh, false));
+            return mo2.f(0.5f, lvb.w0(null, lvb.Qh, false), lvb.w0(null, lvb.Rh, false));
         }
-        return mo2.f(0.5f, wtb.w0(null, wtb.Oh, false), wtb.w0(null, wtb.Ph, false));
+        return mo2.f(0.5f, lvb.w0(null, lvb.Oh, false), lvb.w0(null, lvb.Ph, false));
     }
 
     public final void a(int i) {
@@ -114,105 +114,105 @@ public final class dc1 extends Drawable {
         float f6 = ((cc1Var.d - f4) * f5) + f4;
         float f7 = 1.0f;
         float f8 = 0.0f;
-        float f9 = zzb.f(f5, 1.0f, 0.0f, this.d * cc1Var.e);
+        float A = wub.A(f5, 1.0f, 0.0f, this.d * cc1Var.e);
         float[] fArr = cc1Var.u;
         float[] fArr2 = cc1Var.v;
         float[] fArr3 = cc1Var.w;
         int i5 = 0;
         for (int i6 = 0; i6 < i4; i6++) {
             float interpolation = H.getInterpolation(cc1Var.o[i6]);
-            float f10 = 1.0f - interpolation;
-            fArr[i6] = (cc1Var.l[i6] * interpolation) + (cc1Var.k[i6] * f10);
-            fArr3[i6] = (cc1Var.n[i6] * interpolation) + (cc1Var.m[i6] * f10);
+            float f9 = 1.0f - interpolation;
+            fArr[i6] = (cc1Var.l[i6] * interpolation) + (cc1Var.k[i6] * f9);
+            fArr3[i6] = (cc1Var.n[i6] * interpolation) + (cc1Var.m[i6] * f9);
         }
-        float f11 = this.g;
+        float f10 = this.g;
         char c2 = 2;
-        if (f11 > 0.0f) {
+        if (f10 > 0.0f) {
             int i7 = 0;
             while (i7 < 2) {
                 int i8 = 0;
                 while (i8 < i4) {
                     int i9 = i8 == 0 ? i4 - 1 : i8 - 1;
-                    float f12 = f7;
+                    float f11 = f7;
                     int i10 = i8 + 1;
                     if (i10 == i4) {
                         i3 = 0;
                     } else {
                         i3 = i10;
                     }
-                    float f13 = f8;
-                    float f14 = fArr[i8];
-                    fArr2[i8] = en4.z((fArr[i9] + fArr[i3]) * 0.5f, f14, f11, f14);
+                    float f12 = f8;
+                    float f13 = fArr[i8];
+                    fArr2[i8] = tg4.A((fArr[i9] + fArr[i3]) * 0.5f, f13, f10, f13);
                     i8 = i10;
-                    f7 = f12;
-                    f8 = f13;
+                    f7 = f11;
+                    f8 = f12;
                 }
-                float f15 = f7;
+                float f14 = f7;
                 i7++;
                 float[] fArr4 = fArr2;
                 fArr2 = fArr;
                 fArr = fArr4;
-                f7 = f15;
+                f7 = f14;
             }
         }
-        float f16 = f7;
-        float f17 = f8;
+        float f15 = f7;
+        float f16 = f8;
         int i11 = 0;
         while (i11 < i4) {
-            float f18 = (i11 / i4) + fArr3[i11];
-            float floor = (f18 - ((float) Math.floor(f18))) * this.p;
-            float f19 = this.m;
-            int i12 = (floor > f19 ? 1 : (floor == f19 ? 0 : -1));
+            float f17 = (i11 / i4) + fArr3[i11];
+            float floor = (f17 - ((float) Math.floor(f17))) * this.p;
+            float f18 = this.m;
+            int i12 = (floor > f18 ? 1 : (floor == f18 ? 0 : -1));
             float[] fArr5 = this.z;
             if (i12 < 0) {
                 fArr5[i5] = (-this.k) + floor;
                 fArr5[1] = -this.i;
-                fArr5[c2] = f16;
-                fArr5[3] = f17;
+                fArr5[c2] = f15;
+                fArr5[3] = f16;
                 i2 = i5;
                 c = c2;
             } else {
-                float f20 = floor - f19;
-                float f21 = this.o;
-                int i13 = (f20 > f21 ? 1 : (f20 == f21 ? 0 : -1));
+                float f19 = floor - f18;
+                float f20 = this.o;
+                int i13 = (f19 > f20 ? 1 : (f19 == f20 ? 0 : -1));
                 i2 = i5;
-                float f22 = this.c;
+                float f21 = this.c;
                 if (i13 < 0) {
                     c = c2;
-                    b(this.k, -this.l, (f20 / (f22 * this.j)) - 1.5707964f, fArr5);
+                    b(this.k, -this.l, (f19 / (f21 * this.j)) - 1.5707964f, fArr5);
                 } else {
                     c = c2;
-                    float f23 = f20 - f21;
-                    float f24 = this.n;
-                    if (f23 < f24) {
+                    float f22 = f19 - f20;
+                    float f23 = this.n;
+                    if (f22 < f23) {
                         fArr5[i2] = this.h;
-                        fArr5[1] = (-this.l) + f23;
-                        fArr5[c] = f17;
-                        fArr5[3] = f16;
+                        fArr5[1] = (-this.l) + f22;
+                        fArr5[c] = f16;
+                        fArr5[3] = f15;
                     } else {
-                        float f25 = f23 - f24;
-                        if (f25 < f21) {
-                            b(this.k, this.l, f25 / (f22 * this.j), fArr5);
+                        float f24 = f22 - f23;
+                        if (f24 < f20) {
+                            b(this.k, this.l, f24 / (f21 * this.j), fArr5);
                         } else {
-                            float f26 = f25 - f21;
-                            if (f26 < f19) {
-                                fArr5[i2] = this.k - f26;
+                            float f25 = f24 - f20;
+                            if (f25 < f18) {
+                                fArr5[i2] = this.k - f25;
                                 fArr5[1] = this.i;
                                 fArr5[c] = -1.0f;
-                                fArr5[3] = f17;
+                                fArr5[3] = f16;
                             } else {
-                                float f27 = f26 - f19;
-                                if (f27 < f21) {
-                                    b(-this.k, this.l, (f27 / (f22 * this.j)) + 1.5707964f, fArr5);
+                                float f26 = f25 - f18;
+                                if (f26 < f20) {
+                                    b(-this.k, this.l, (f26 / (f21 * this.j)) + 1.5707964f, fArr5);
                                 } else {
-                                    float f28 = f27 - f21;
-                                    if (f28 < f24) {
+                                    float f27 = f26 - f20;
+                                    if (f27 < f23) {
                                         fArr5[i2] = -this.h;
-                                        fArr5[1] = this.l - f28;
-                                        fArr5[c] = f17;
+                                        fArr5[1] = this.l - f27;
+                                        fArr5[c] = f16;
                                         fArr5[3] = -1.0f;
                                     } else {
-                                        b(-this.k, -this.l, ((f28 - f24) / (f22 * this.j)) + 3.1415927f, fArr5);
+                                        b(-this.k, -this.l, ((f27 - f23) / (f21 * this.j)) + 3.1415927f, fArr5);
                                     }
                                 }
                             }
@@ -220,10 +220,10 @@ public final class dc1 extends Drawable {
                     }
                 }
             }
-            float f29 = fArr5[3];
-            float f30 = (fArr[i11] * f9) + f6 + f3;
-            cc1Var.q[i11] = (f29 * f30) + f + fArr5[i2];
-            cc1Var.r[i11] = ((-fArr5[c]) * f30) + f2 + fArr5[1];
+            float f28 = fArr5[3];
+            float f29 = (fArr[i11] * A) + f6 + f3;
+            cc1Var.q[i11] = (f28 * f29) + f + fArr5[i2];
+            cc1Var.r[i11] = ((-fArr5[c]) * f29) + f2 + fArr5[1];
             cc1Var.s[i11] = fArr5[c];
             cc1Var.t[i11] = fArr5[3];
             i11++;
@@ -242,23 +242,23 @@ public final class dc1 extends Drawable {
                 i = i14;
             }
             float[] fArr6 = cc1Var.q;
-            float f31 = fArr6[i] - fArr6[i15];
+            float f30 = fArr6[i] - fArr6[i15];
             float[] fArr7 = cc1Var.r;
-            float f32 = fArr7[i] - fArr7[i15];
-            float sqrt = ((float) Math.sqrt((f32 * f32) + (f31 * f31))) / 3.0f;
+            float f31 = fArr7[i] - fArr7[i15];
+            float sqrt = ((float) Math.sqrt((f31 * f31) + (f30 * f30))) / 3.0f;
             Path path = this.y;
             float[] fArr8 = cc1Var.q;
-            float f33 = fArr8[i15];
+            float f32 = fArr8[i15];
             float[] fArr9 = cc1Var.s;
-            float f34 = (fArr9[i15] * sqrt) + f33;
+            float f33 = (fArr9[i15] * sqrt) + f32;
             float[] fArr10 = cc1Var.r;
-            float f35 = fArr10[i15];
+            float f34 = fArr10[i15];
             float[] fArr11 = cc1Var.t;
-            float f36 = (fArr11[i15] * sqrt) + f35;
-            float f37 = fArr8[i];
-            float f38 = f37 - (fArr9[i] * sqrt);
-            float f39 = fArr10[i];
-            path.cubicTo(f34, f36, f38, f39 - (fArr11[i] * sqrt), f37, f39);
+            float f35 = (fArr11[i15] * sqrt) + f34;
+            float f36 = fArr8[i];
+            float f37 = f36 - (fArr9[i] * sqrt);
+            float f38 = fArr10[i];
+            path.cubicTo(f33, f35, f37, f38 - (fArr11[i] * sqrt), f36, f38);
             i15 = i16;
         }
         this.y.close();
@@ -291,7 +291,7 @@ public final class dc1 extends Drawable {
                 min = Math.min(40L, Math.max(0L, elapsedRealtime - this.t));
             }
             this.t = elapsedRealtime;
-            boolean e = hc6.e(512);
+            boolean e = rc6.e(512);
             cc1 cc1Var = this.r;
             cc1 cc1Var2 = this.q;
             if (e && min > 0) {
@@ -334,10 +334,10 @@ public final class dc1 extends Drawable {
             float f7 = 1.0f - (this.v * 0.7f);
             float f8 = cc1Var2.f;
             float f9 = this.e;
-            float f10 = zzb.f((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-            float f11 = zzb.f((float) Math.sin(this.s + cc1Var.b), 0.5f, 0.5f, f9 * cc1Var.f * f7);
-            c(canvas, this.q, exactCenterX, exactCenterY, f10);
-            c(canvas, this.r, exactCenterX, exactCenterY, f11);
+            float A = wub.A((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+            float A2 = wub.A((float) Math.sin(this.s + cc1Var.b), 0.5f, 0.5f, f9 * cc1Var.f * f7);
+            c(canvas, this.q, exactCenterX, exactCenterY, A);
+            c(canvas, this.r, exactCenterX, exactCenterY, A2);
             if (this.E < 1.0f) {
                 invalidateSelf();
             }
@@ -347,7 +347,7 @@ public final class dc1 extends Drawable {
     public final void f(float f) {
         float f2;
         this.w = f;
-        if (!hc6.e(512)) {
+        if (!rc6.e(512)) {
             return;
         }
         float f3 = this.w - this.v;
@@ -365,7 +365,7 @@ public final class dc1 extends Drawable {
         }
         this.A = i;
         int e = e(i);
-        if (z && this.B != 0 && hc6.e(512)) {
+        if (z && this.B != 0 && rc6.e(512)) {
             this.C = this.B;
             this.D = e;
             this.E = 0.0f;
@@ -396,10 +396,10 @@ public final class dc1 extends Drawable {
             g(2, z);
             return;
         }
-        me2 me2Var = sharedInstance.groupCall;
-        if (me2Var != null) {
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) me2Var.d.f(sharedInstance.getSelfId());
-            if ((groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !oe2.w(14, sharedInstance.getChat())) || sharedInstance.groupCall.b.rtmp_stream) {
+        le2 le2Var = sharedInstance.groupCall;
+        if (le2Var != null) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) le2Var.d.f(sharedInstance.getSelfId());
+            if ((groupCallParticipant != null && !groupCallParticipant.can_self_unmute && groupCallParticipant.muted && !ne2.w(14, sharedInstance.getChat())) || sharedInstance.groupCall.b.rtmp_stream) {
                 sharedInstance.setMicMute(true, false, false);
                 g(3, z);
                 return;

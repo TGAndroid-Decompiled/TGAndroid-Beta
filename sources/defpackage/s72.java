@@ -1,26 +1,29 @@
 package defpackage;
-public final class s72 implements qic {
+public final class s72 implements Runnable {
     public final byte a;
-    public final p82 b;
+    public final o82 b;
     public final int c;
 
-    public s72(p82 p82Var, int i, byte b) {
+    public s72(o82 o82Var, int i, byte b) {
         this.a = b;
-        this.b = p82Var;
+        this.b = o82Var;
         this.c = i;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final void run() {
         byte b = this.a;
         int i = this.c;
-        p82 p82Var = this.b;
+        o82 o82Var = this.b;
         switch (b) {
             case 0:
-                p82Var.v0(i, (fm8) obj);
+                o82Var.v0(i, null);
+                return;
+            case 1:
+                o82Var.r0(i);
                 return;
             default:
-                p82Var.v0(i, new km8((String) obj));
+                o82Var.v0(i, null);
                 return;
         }
     }

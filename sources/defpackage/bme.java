@@ -1,15 +1,15 @@
 package defpackage;
-public final class bme implements xv7 {
+public final class bme implements gx7 {
     public static final bme a = new Object();
 
     static {
-        zzb.y(zzb.p(ptd.class, new krd(1)));
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
+            hx7 hx7Var = (hx7) obj2;
             throw null;
         }
         throw new ClassCastException();

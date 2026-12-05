@@ -1,57 +1,19 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class qsb extends MetricAffectingSpan {
+import java.util.regex.Pattern;
+public final class qsb {
+    public static final Pattern d = Pattern.compile("\\s+");
+    public static final dt5 e = dt5.p(2, "auto", "none");
+    public static final dt5 f = dt5.p(3, "dot", "sesame", "circle");
+    public static final dt5 g = dt5.p(2, "filled", "open");
+    public static final dt5 h = dt5.p(3, "after", "before", "outside");
     public final int a;
-    public final psb b;
+    public final byte b;
+    public final int c;
 
-    public qsb(psb psbVar, int i) {
-        this.b = psbVar;
-        if (i > 0) {
-            this.a = i;
-        }
-    }
-
-    public final void a(TextPaint textPaint) {
-        psb psbVar = this.b;
-        if (a0e.a(psbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (a0e.a(psbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (a0e.a(psbVar.a, 16384)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
-
-    public final boolean b() {
-        if ((this.b.a & 256) > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
+    public qsb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

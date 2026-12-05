@@ -1,106 +1,72 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-public final class z19 extends t3 implements RandomAccess {
-    public static final z19 d = new z19(new Object[0], 0, false);
-    public Object[] b;
+import android.graphics.RectF;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
+public final class z19 {
+    public final int a;
+    public final ImageReceiver b;
     public int c;
+    public boolean d;
+    public float e;
+    public final um f;
+    public final um g;
+    public final um h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    public z19(Object[] objArr, int i, boolean z) {
-        this.a = z;
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i >= 0 && i <= (i2 = this.c)) {
-            Object[] objArr = this.b;
-            if (i2 < objArr.length) {
-                System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
-            } else {
-                Object[] objArr2 = new Object[x07.y(i2, 3, 2, 1)];
-                System.arraycopy(objArr, 0, objArr2, 0, i);
-                System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
-                this.b = objArr2;
+    public z19(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        pc0 pc0Var = new pc0((hvb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        j63 j63Var = j63.h;
+        this.f = new um(420L, profileStoriesView, j63Var);
+        this.g = new um(420L, profileStoriesView, j63Var);
+        this.h = new um(420L, profileStoriesView, j63Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.q0(pl.M(200.0f));
+        imageReceiver.p0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.I();
+        }
+        h55[] h55VarArr = deb.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject b2 = kh7.s1(imageReceiver.d).b2(storyItem.dialogId);
+            pc0Var.k(b2);
+            imageReceiver.U(b2, pc0Var, null);
+            return;
+        }
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.Z(lr5.c(ze4.x(document.thumbs, pl.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, kr5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
             }
-            this.b[i] = obj;
-            this.c++;
-            ((AbstractList) this).modCount++;
-            return;
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
         }
-        pf6.g(this.c, ep9.l(i, "Index:", ", Size:"));
-    }
-
-    @Override
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i >= 0 && i < this.c) {
-            return;
+        if (photo != null && (arrayList = photo.sizes) != null) {
+            imageReceiver.Y(null, null, lr5.i(ze4.x(arrayList, pl.M(25.0f), false, null, true), photo), "25_25", null, null, kr5.i(photo.sizes), 0L, null, storyItem, 0);
+        } else {
+            imageReceiver.f();
         }
-        pf6.g(this.c, ep9.l(i, "Index:", ", Size:"));
-    }
-
-    public final z19 j(int i) {
-        if (i >= this.c) {
-            return new z19(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        zf8.d();
-        return null;
-    }
-
-    @Override
-    public final Object remove(int i) {
-        int i2;
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (i2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.c;
-    }
-
-    @Override
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        if (i == objArr.length) {
-            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
     }
 }

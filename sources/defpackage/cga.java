@@ -1,29 +1,32 @@
 package defpackage;
 
-import org.telegram.ui.SessionsActivity;
-public final class cga implements Runnable {
-    public final byte a;
-    public final SessionsActivity b;
-    public final boolean c;
+import j$.util.Objects;
+import java.util.HashSet;
+public final class cga {
+    public static final cga b = new cga(new HashSet());
+    public static final String c;
+    public final dt5 a;
 
-    public cga(SessionsActivity sessionsActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
-        this.c = z;
+    static {
+        String str = wjc.a;
+        c = "0";
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                sessionsActivity.p0(z);
-                return;
-            default:
-                sessionsActivity.p0(z);
-                return;
+    public cga(HashSet hashSet) {
+        this.a = dt5.q(hashSet);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof cga)) {
+            return false;
+        }
+        return this.a.equals(((cga) obj).a);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a);
     }
 }

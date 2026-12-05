@@ -1,152 +1,316 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.File;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-public final class i58 {
-    public final TLRPC.SecureValueType a;
-    public final boolean b;
-    public final int c;
-    public final b68 d;
+public final class i58 extends FrameLayout {
+    public static final int n = 0;
+    public final byte a = 1;
+    public final Object b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public i58(b68 b68Var, TLRPC.SecureValueType secureValueType, boolean z, int i) {
-        this.d = b68Var;
-        this.a = secureValueType;
-        this.b = z;
-        this.c = i;
-    }
-
-    public static TLRPC.InputSecureFile a(z3a z3aVar) {
-        if (z3aVar.d != null) {
-            TLRPC.TL_inputSecureFileUploaded tL_inputSecureFileUploaded = new TLRPC.TL_inputSecureFileUploaded();
-            TLRPC.TL_inputFile tL_inputFile = z3aVar.d;
-            tL_inputSecureFileUploaded.id = tL_inputFile.id;
-            tL_inputSecureFileUploaded.parts = tL_inputFile.parts;
-            tL_inputSecureFileUploaded.md5_checksum = tL_inputFile.md5_checksum;
-            tL_inputSecureFileUploaded.file_hash = z3aVar.f;
-            tL_inputSecureFileUploaded.secret = z3aVar.e;
-            return tL_inputSecureFileUploaded;
+    public i58(n58 n58Var, Context context) {
+        super(context);
+        this.h = n58Var;
+        this.b = new ArrayList(4);
+        this.c = new ArrayList(4);
+        this.d = new StringBuilder(4);
+        for (int i = 0; i < 4; i++) {
+            TextView textView = new TextView(context);
+            textView.setTextColor(-1);
+            textView.setTypeface(pl.o());
+            textView.setTextSize(1, 36.0f);
+            textView.setGravity(17);
+            textView.setAlpha(0.0f);
+            textView.setPivotX(pl.M(25.0f));
+            textView.setPivotY(pl.M(25.0f));
+            addView(textView, j0f.e(50, 50, 51));
+            ((ArrayList) this.b).add(textView);
+            TextView textView2 = new TextView(context);
+            textView2.setTextColor(-1);
+            textView2.setTypeface(pl.o());
+            textView2.setTextSize(1, 36.0f);
+            textView2.setGravity(17);
+            textView2.setAlpha(0.0f);
+            textView2.setText("•");
+            textView2.setPivotX(pl.M(25.0f));
+            textView2.setPivotY(pl.M(25.0f));
+            addView(textView2, j0f.e(50, 50, 51));
+            ((ArrayList) this.c).add(textView2);
         }
-        TLRPC.TL_inputSecureFile tL_inputSecureFile = new TLRPC.TL_inputSecureFile();
-        TLRPC.TL_secureFile tL_secureFile = z3aVar.b;
-        tL_inputSecureFile.id = tL_secureFile.id;
-        tL_inputSecureFile.access_hash = tL_secureFile.access_hash;
-        return tL_inputSecureFile;
     }
 
-    public static void b(z3a z3aVar, TLRPC.TL_secureFile tL_secureFile) {
-        qe4.H(ygc.t0);
-        File J = qe4.J(z3aVar);
-        qe4.H(ygc.t0);
-        File J2 = qe4.J(tL_secureFile);
-        J.renameTo(J2);
-        dr5.z().P(z3aVar.b.dc_id + "_" + z3aVar.b.id, tL_secureFile.dc_id + "_" + tL_secureFile.id, null);
-    }
-
-    public final void c(TLRPC.TL_secureRequiredType tL_secureRequiredType, String str, String str2, TLRPC.TL_secureRequiredType tL_secureRequiredType2, String str3, ArrayList arrayList, z3a z3aVar, ArrayList arrayList2, z3a z3aVar2, z3a z3aVar3, Runnable runnable, up4 up4Var) {
-        TLRPC.TL_inputSecureValue tL_inputSecureValue;
-        TLRPC.TL_securePlainPhone tL_securePlainPhone;
-        TLRPC.TL_inputSecureValue tL_inputSecureValue2;
-        int i;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        b68 b68Var = this.d;
-        if (!isEmpty) {
-            tL_inputSecureValue = new TLRPC.TL_inputSecureValue();
-            tL_inputSecureValue.type = tL_secureRequiredType.type;
-            tL_inputSecureValue.flags |= 1;
-            sn2 d1 = b68Var.d1(pl.i1(str2));
-            TLRPC.TL_secureData tL_secureData = new TLRPC.TL_secureData();
-            tL_inputSecureValue.data = tL_secureData;
-            tL_secureData.data = (byte[]) d1.d;
-            tL_secureData.data_hash = (byte[]) d1.e;
-            tL_secureData.secret = (byte[]) d1.b;
-        } else if (!TextUtils.isEmpty(str)) {
-            TLRPC.SecureValueType secureValueType = this.a;
-            if (secureValueType instanceof TLRPC.TL_secureValueTypeEmail) {
-                TLRPC.TL_securePlainEmail tL_securePlainEmail = new TLRPC.TL_securePlainEmail();
-                tL_securePlainEmail.email = str;
-                tL_securePlainPhone = tL_securePlainEmail;
-            } else if (secureValueType instanceof TLRPC.TL_secureValueTypePhone) {
-                TLRPC.TL_securePlainPhone tL_securePlainPhone2 = new TLRPC.TL_securePlainPhone();
-                tL_securePlainPhone2.phone = str;
-                tL_securePlainPhone = tL_securePlainPhone2;
-            } else {
-                return;
-            }
-            TLRPC.TL_inputSecureValue tL_inputSecureValue3 = new TLRPC.TL_inputSecureValue();
-            tL_inputSecureValue3.type = tL_secureRequiredType.type;
-            tL_inputSecureValue3.flags |= 32;
-            tL_inputSecureValue3.plain_data = tL_securePlainPhone;
-            tL_inputSecureValue = tL_inputSecureValue3;
-        } else {
-            tL_inputSecureValue = null;
-        }
-        boolean z = this.b;
-        if (!z && tL_inputSecureValue == null) {
-            if (up4Var != null) {
-                up4Var.b0(null, null);
-                return;
-            }
+    public final void a(String str) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 4) {
             return;
         }
-        if (tL_secureRequiredType2 != null) {
-            TLRPC.TL_inputSecureValue tL_inputSecureValue4 = new TLRPC.TL_inputSecureValue();
-            tL_inputSecureValue4.type = tL_secureRequiredType2.type;
-            if (!TextUtils.isEmpty(str3)) {
-                tL_inputSecureValue4.flags |= 1;
-                sn2 d12 = b68Var.d1(pl.i1(str3));
-                TLRPC.TL_secureData tL_secureData2 = new TLRPC.TL_secureData();
-                tL_inputSecureValue4.data = tL_secureData2;
-                tL_secureData2.data = (byte[]) d12.d;
-                tL_secureData2.data_hash = (byte[]) d12.e;
-                tL_secureData2.secret = (byte[]) d12.b;
+        try {
+            performHapticFeedback(3);
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+        ArrayList arrayList3 = new ArrayList();
+        int length = sb.length();
+        sb.append(str);
+        TextView textView = (TextView) arrayList2.get(length);
+        textView.setText(str);
+        textView.setTranslationX(c(length));
+        Property property = View.SCALE_X;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property, 0.0f, 1.0f));
+        Property property2 = View.SCALE_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property2, 0.0f, 1.0f));
+        Property property3 = View.ALPHA;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property3, 0.0f, 1.0f));
+        Property property4 = View.TRANSLATION_Y;
+        arrayList3.add(ObjectAnimator.ofFloat(textView, property4, pl.M(20.0f), 0.0f));
+        TextView textView2 = (TextView) arrayList.get(length);
+        textView2.setTranslationX(c(length));
+        textView2.setAlpha(0.0f);
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, property, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, property2, 0.0f, 1.0f));
+        arrayList3.add(ObjectAnimator.ofFloat(textView2, property4, pl.M(20.0f), 0.0f));
+        for (int i = length + 1; i < 4; i++) {
+            TextView textView3 = (TextView) arrayList2.get(i);
+            if (textView3.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView3, property3, 0.0f));
             }
-            if (z3aVar2 != null) {
-                tL_inputSecureValue4.front_side = a(z3aVar2);
-                tL_inputSecureValue4.flags |= 2;
-            }
-            if (z3aVar3 != null) {
-                tL_inputSecureValue4.reverse_side = a(z3aVar3);
-                tL_inputSecureValue4.flags |= 4;
-            }
-            if (z3aVar != null) {
-                tL_inputSecureValue4.selfie = a(z3aVar);
-                tL_inputSecureValue4.flags |= 8;
-            }
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                tL_inputSecureValue4.flags |= 64;
-                int size = arrayList2.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    tL_inputSecureValue4.translation.add(a((z3a) arrayList2.get(i2)));
-                }
-            }
-            if (arrayList != null && !arrayList.isEmpty()) {
-                tL_inputSecureValue4.flags |= 16;
-                int size2 = arrayList.size();
-                for (int i3 = 0; i3 < size2; i3++) {
-                    tL_inputSecureValue4.files.add(a((z3a) arrayList.get(i3)));
-                }
-            }
-            if (z) {
-                tL_inputSecureValue = tL_inputSecureValue4;
-            } else {
-                tL_inputSecureValue2 = tL_inputSecureValue4;
-                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
-                savesecurevalue.value = tL_inputSecureValue;
-                savesecurevalue.secure_secret_id = b68Var.c1;
-                i = ((e) b68Var).currentAccount;
-                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new h58(this, up4Var, str, savesecurevalue, tL_secureRequiredType2, tL_secureRequiredType, arrayList, z3aVar, z3aVar2, z3aVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
+            TextView textView4 = (TextView) arrayList.get(i);
+            if (textView4.getAlpha() != 0.0f) {
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, property, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, property2, 0.0f));
+                arrayList3.add(ObjectAnimator.ofFloat(textView4, property3, 0.0f));
             }
         }
-        tL_inputSecureValue2 = null;
-        TL_account.saveSecureValue savesecurevalue2 = new TL_account.saveSecureValue();
-        savesecurevalue2.value = tL_inputSecureValue;
-        savesecurevalue2.secure_secret_id = b68Var.c1;
-        i = ((e) b68Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(savesecurevalue2, new h58(this, up4Var, str, savesecurevalue2, tL_secureRequiredType2, tL_secureRequiredType, arrayList, z3aVar, z3aVar2, z3aVar3, arrayList2, str2, str3, runnable, this, tL_inputSecureValue2));
+        eg0 eg0Var = (eg0) this.f;
+        if (eg0Var != null) {
+            pl.r(eg0Var);
+        }
+        eg0 eg0Var2 = new eg0(this, length, (byte) 3);
+        this.f = eg0Var2;
+        pl.f3(eg0Var2, 1500L);
+        for (int i2 = 0; i2 < length; i2++) {
+            TextView textView5 = (TextView) arrayList2.get(i2);
+            Property property5 = View.TRANSLATION_X;
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property2, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property3, 0.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView5, property4, 0.0f));
+            TextView textView6 = (TextView) arrayList.get(i2);
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property5, c(i2)));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property2, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property3, 1.0f));
+            arrayList3.add(ObjectAnimator.ofFloat(textView6, property4, 0.0f));
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.e = animatorSet2;
+        animatorSet2.setDuration(150L);
+        ((AnimatorSet) this.e).playTogether(arrayList3);
+        ((AnimatorSet) this.e).addListener(new h58(this, (byte) 0));
+        ((AnimatorSet) this.e).start();
+        ((n58) this.h).e();
+    }
+
+    public final void b(boolean z) {
+        ArrayList arrayList = (ArrayList) this.c;
+        ArrayList arrayList2 = (ArrayList) this.b;
+        StringBuilder sb = (StringBuilder) this.d;
+        if (sb.length() == 0) {
+            return;
+        }
+        eg0 eg0Var = (eg0) this.f;
+        if (eg0Var != null) {
+            pl.r(eg0Var);
+            this.f = null;
+        }
+        AnimatorSet animatorSet = (AnimatorSet) this.e;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.e = null;
+        }
+        sb.delete(0, sb.length());
+        if (z) {
+            ArrayList arrayList3 = new ArrayList();
+            for (int i = 0; i < 4; i++) {
+                TextView textView = (TextView) arrayList2.get(i);
+                int i2 = (textView.getAlpha() > 0.0f ? 1 : (textView.getAlpha() == 0.0f ? 0 : -1));
+                Property property = View.ALPHA;
+                Property property2 = View.SCALE_Y;
+                Property property3 = View.SCALE_X;
+                if (i2 != 0) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView, property, 0.0f));
+                }
+                TextView textView2 = (TextView) arrayList.get(i);
+                if (textView2.getAlpha() != 0.0f) {
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, property3, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, property2, 0.0f));
+                    arrayList3.add(ObjectAnimator.ofFloat(textView2, property, 0.0f));
+                }
+            }
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.e = animatorSet2;
+            animatorSet2.setDuration(150L);
+            ((AnimatorSet) this.e).playTogether(arrayList3);
+            ((AnimatorSet) this.e).addListener(new h58(this, (byte) 2));
+            ((AnimatorSet) this.e).start();
+        } else {
+            for (int i3 = 0; i3 < 4; i3++) {
+                ((TextView) arrayList2.get(i3)).setAlpha(0.0f);
+                ((TextView) arrayList.get(i3)).setAlpha(0.0f);
+            }
+        }
+        ((n58) this.h).e();
+    }
+
+    public final int c(int i) {
+        return io9.y(30.0f, i, (getMeasuredWidth() - (pl.M(30.0f) * ((StringBuilder) this.d).length())) / 2) - pl.M(10.0f);
+    }
+
+    public final void d(boolean z) {
+        int i;
+        float f;
+        float f2;
+        ImageView imageView = (ImageView) this.c;
+        if (z) {
+            i = 0;
+        } else {
+            i = 8;
+        }
+        imageView.setVisibility(i);
+        TextView textView = (TextView) this.d;
+        boolean z2 = ag6.a0;
+        if (!z2 && z) {
+            f = 53.0f;
+        } else {
+            f = 22.0f;
+        }
+        if (z2 && z) {
+            f2 = 53.0f;
+        } else {
+            f2 = 22.0f;
+        }
+        textView.setLayoutParams(j0f.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                Paint paint = (Paint) this.f;
+                paint.setColor(lvb.v0(lvb.d7, (hvb) this.b));
+                canvas.drawRect(0.0f, getHeight() - pl.g1(), getWidth(), getHeight(), paint);
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                return;
+        }
+    }
+
+    public final void e(String str) {
+        ((TextView) this.d).setText(str);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                ArrayList arrayList = (ArrayList) this.c;
+                eg0 eg0Var = (eg0) this.f;
+                if (eg0Var != null) {
+                    pl.r(eg0Var);
+                    this.f = null;
+                }
+                AnimatorSet animatorSet = (AnimatorSet) this.e;
+                if (animatorSet != null) {
+                    animatorSet.cancel();
+                    this.e = null;
+                }
+                for (int i5 = 0; i5 < 4; i5++) {
+                    int length = ((StringBuilder) this.d).length();
+                    ArrayList arrayList2 = (ArrayList) this.b;
+                    if (i5 < length) {
+                        TextView textView = (TextView) arrayList2.get(i5);
+                        textView.setAlpha(0.0f);
+                        textView.setScaleX(1.0f);
+                        textView.setScaleY(1.0f);
+                        textView.setTranslationY(0.0f);
+                        textView.setTranslationX(c(i5));
+                        TextView textView2 = (TextView) arrayList.get(i5);
+                        textView2.setAlpha(1.0f);
+                        textView2.setScaleX(1.0f);
+                        textView2.setScaleY(1.0f);
+                        textView2.setTranslationY(0.0f);
+                        textView2.setTranslationX(c(i5));
+                    } else {
+                        ((TextView) arrayList2.get(i5)).setAlpha(0.0f);
+                        ((TextView) arrayList.get(i5)).setAlpha(0.0f);
+                    }
+                }
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                return;
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), 1073741824));
+                return;
+            default:
+                super.onMeasure(i, i2);
+                return;
+        }
+    }
+
+    public i58(Context context, hvb hvbVar) {
+        super(context);
+        this.f = new Paint(1);
+        this.b = hvbVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        xq8.v(textView, 1, 20.0f);
+        textView.setGravity(ag6.a0 ? 5 : 3);
+        jwb.X(textView, lvb.j5, hvbVar);
+        boolean z = ag6.a0;
+        addView(textView, j0f.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ee0 ee0Var = new ee0(false);
+        this.e = ee0Var;
+        imageView.setImageDrawable(ee0Var);
+        ee0Var.a(-1);
+        ee0Var.b(-1);
+        ee0Var.k = 220.0f;
+        addView(imageView, j0f.d(24, 24.0f, (ag6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new dya(this, (byte) 14));
     }
 }

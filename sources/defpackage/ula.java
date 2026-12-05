@@ -1,17 +1,11 @@
 package defpackage;
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import androidx.datastore.core.NativeSharedCounter;
 public final class ula {
-    public final Context a;
-    public final e b;
-    public final stb c;
-    public final uoa d;
+    public static final NativeSharedCounter b = new Object();
+    public final long a;
 
-    public ula(uoa uoaVar, Context context, e eVar, stb stbVar) {
-        this.d = uoaVar;
-        this.a = context;
-        this.b = eVar;
-        this.c = stbVar;
+    public ula(long j) {
+        this.a = j;
     }
 }

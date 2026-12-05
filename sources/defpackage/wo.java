@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.Arrays;
-public final class wo extends sp5 {
+public final class wo extends zp5 {
     public final String b;
     public final String c;
     public final short d;
@@ -17,8 +17,8 @@ public final class wo extends sp5 {
     }
 
     @Override
-    public final void b(jx6 jx6Var) {
-        jx6Var.a(this.d, this.e);
+    public final void b(tx6 tx6Var) {
+        tx6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -37,14 +37,14 @@ public final class wo extends sp5 {
 
     public final int hashCode() {
         int i;
-        int i2 = zt2.i((527 + this.d) * 31, 31, this.b);
+        int j = zt2.j((527 + this.d) * 31, 31, this.b);
         String str = this.c;
         if (str != null) {
             i = str.hashCode();
         } else {
             i = 0;
         }
-        return Arrays.hashCode(this.e) + ((i2 + i) * 31);
+        return Arrays.hashCode(this.e) + ((j + i) * 31);
     }
 
     @Override

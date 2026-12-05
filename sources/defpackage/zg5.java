@@ -1,5 +1,4 @@
 package defpackage;
-public final class zg5 {
-    public int[] a;
-    public float[] b;
+public interface zg5 {
+    void a(ah5 ah5Var, long j);
 }

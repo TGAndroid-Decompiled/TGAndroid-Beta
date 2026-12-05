@@ -1,32 +1,36 @@
 package defpackage;
 
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoTrack;
-public final class k47 implements NativeLifecycleLock.NativePointerCallable {
+import android.util.Pair;
+public final class k47 implements Runnable {
     public final byte a;
-    public final MediaStream b;
-    public final long c;
-    public final VideoTrack d;
+    public final n47 b;
+    public final Pair c;
+    public final rx6 d;
 
-    public k47(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+    public k47(n47 n47Var, Pair pair, rx6 rx6Var, byte b) {
         this.a = b;
-        this.b = mediaStream;
-        this.c = j;
-        this.d = videoTrack;
+        this.b = n47Var;
+        this.c = pair;
+        this.d = rx6Var;
     }
 
     @Override
-    public final Object call(long j) {
-        Boolean lambda$addTrack$2;
-        Boolean lambda$addPreservedTrack$4;
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        rx6 rx6Var = this.d;
+        Pair pair = this.c;
+        n47 n47Var = this.b;
+        switch (b) {
             case 0:
-                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
-                return lambda$addTrack$2;
+                dc3 dc3Var = n47Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                d47 d47Var = (d47) pair.second;
+                d47Var.getClass();
+                dc3Var.k(intValue, d47Var, rx6Var);
+                return;
             default:
-                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
-                return lambda$addPreservedTrack$4;
+                n47Var.b.i.j(((Integer) pair.first).intValue(), (d47) pair.second, rx6Var);
+                return;
         }
     }
 }

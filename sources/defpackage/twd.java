@@ -1,8 +1,10 @@
 package defpackage;
+public final class twd {
+    public static final twd c = new Object();
+    public volatile Thread a;
+    public volatile twd b;
 
-import java.util.Comparator;
-public abstract class twd implements Comparator {
-    public twd a() {
-        return new rxd(this);
+    public twd() {
+        zwd.h.d(this, Thread.currentThread());
     }
 }

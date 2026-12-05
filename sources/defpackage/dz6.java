@@ -1,67 +1,108 @@
 package defpackage;
 
-import android.os.Bundle;
-public final class dz6 {
-    public final Bundle a;
-    public a07 b;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.AnimationSet;
+import android.view.animation.TranslateAnimation;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+public final class dz6 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final HashMap a;
+    public final HashMap b;
+    public final jz6 c;
 
-    public dz6(a07 a07Var, boolean z) {
-        if (a07Var != null) {
-            Bundle bundle = new Bundle();
-            this.a = bundle;
-            this.b = a07Var;
-            bundle.putBundle("selector", a07Var.a);
-            bundle.putBoolean("activeScan", z);
-            return;
-        }
-        pf6.i("selector must not be null");
-        throw null;
+    public dz6(jz6 jz6Var, HashMap hashMap, HashMap hashMap2) {
+        this.c = jz6Var;
+        this.a = hashMap;
+        this.b = hashMap2;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            a07 b = a07.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = a07.c;
+    @Override
+    public final void onGlobalLayout() {
+        HashMap hashMap;
+        HashMap hashMap2;
+        s08 s08Var;
+        int i;
+        r07 r07Var;
+        jz6 jz6Var = this.c;
+        jz6Var.V.getViewTreeObserver().removeGlobalOnLayoutListener(this);
+        HashSet hashSet = jz6Var.Y;
+        if (hashSet != null && jz6Var.Z != null) {
+            int size = hashSet.size() - jz6Var.Z.size();
+            boolean z = true;
+            zy6 zy6Var = new zy6(jz6Var, (byte) 1);
+            int firstVisiblePosition = jz6Var.V.getFirstVisiblePosition();
+            int i2 = 0;
+            boolean z2 = false;
+            while (true) {
+                int childCount = jz6Var.V.getChildCount();
+                hashMap = this.a;
+                hashMap2 = this.b;
+                if (i2 >= childCount) {
+                    break;
+                }
+                View childAt = jz6Var.V.getChildAt(i2);
+                r07 r07Var2 = (r07) jz6Var.W.getItem(firstVisiblePosition + i2);
+                Rect rect = (Rect) hashMap.get(r07Var2);
+                int top = childAt.getTop();
+                if (rect != null) {
+                    i = rect.top;
+                } else {
+                    i = (jz6Var.f0 * size) + top;
+                }
+                AnimationSet animationSet = new AnimationSet(z);
+                HashSet hashSet2 = jz6Var.Y;
+                if (hashSet2 != null && hashSet2.contains(r07Var2)) {
+                    AlphaAnimation alphaAnimation = new AlphaAnimation(0.0f, 0.0f);
+                    r07Var = r07Var2;
+                    alphaAnimation.setDuration(jz6Var.z0);
+                    animationSet.addAnimation(alphaAnimation);
+                    i = top;
+                } else {
+                    r07Var = r07Var2;
+                }
+                TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, i - top, 0.0f);
+                translateAnimation.setDuration(jz6Var.y0);
+                animationSet.addAnimation(translateAnimation);
+                z = true;
+                animationSet.setFillAfter(true);
+                animationSet.setFillEnabled(true);
+                animationSet.setInterpolator(jz6Var.B0);
+                if (!z2) {
+                    animationSet.setAnimationListener(zy6Var);
+                    z2 = true;
+                }
+                childAt.clearAnimation();
+                childAt.startAnimation(animationSet);
+                r07 r07Var3 = r07Var;
+                hashMap.remove(r07Var3);
+                hashMap2.remove(r07Var3);
+                i2++;
+            }
+            for (Map.Entry entry : hashMap2.entrySet()) {
+                r07 r07Var4 = (r07) entry.getKey();
+                BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
+                Rect rect2 = (Rect) hashMap.get(r07Var4);
+                if (jz6Var.Z.contains(r07Var4)) {
+                    s08Var = new s08(bitmapDrawable, rect2);
+                    s08Var.h = 0.0f;
+                    s08Var.e = jz6Var.A0;
+                    s08Var.d = jz6Var.B0;
+                } else {
+                    s08 s08Var2 = new s08(bitmapDrawable, rect2);
+                    s08Var2.g = jz6Var.f0 * size;
+                    s08Var2.e = jz6Var.y0;
+                    s08Var2.d = jz6Var.B0;
+                    s08Var2.l = new cq4(jz6Var, r07Var4, false, (byte) 9);
+                    jz6Var.a0.add(r07Var4);
+                    s08Var = s08Var2;
+                }
+                jz6Var.V.a.add(s08Var);
             }
         }
-    }
-
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof dz6) {
-            dz6 dz6Var = (dz6) obj;
-            a();
-            a07 a07Var = this.b;
-            dz6Var.a();
-            if (a07Var.equals(dz6Var.b) && b() == dz6Var.b()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ b();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        a07 a07Var = this.b;
-        a07Var.a();
-        sb.append(!a07Var.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
     }
 }

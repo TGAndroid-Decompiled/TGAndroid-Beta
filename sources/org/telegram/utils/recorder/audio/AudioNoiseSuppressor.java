@@ -28,7 +28,7 @@ final class AudioNoiseSuppressor {
         if (!this.b.get()) {
             return nProcess(this.a, byteBuffer, i);
         }
-        knb.g("Native noise suppressor is already released");
+        xob.c("Native noise suppressor is already released");
         return false;
     }
 

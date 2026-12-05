@@ -1,3 +1,4 @@
 package defpackage;
-public interface on5 {
+public abstract class on5 extends acd implements pn5 {
+    public static final int b = 0;
 }

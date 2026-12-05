@@ -1,147 +1,227 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.net.Uri;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.nio.ByteBuffer;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.List;
-public final class udc extends o8f {
-    public static final Class a;
-    public static final Constructor b;
-    public static final Method c;
-    public static final Method d;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
+public final class udc extends AtomicReference implements Runnable {
+    public static final fw d = new fw((byte) 8);
+    public static final fw e = new fw((byte) 8);
+    public static final fw f = new fw((byte) 16);
+    public static final fw h = new fw((byte) 16);
+    public final byte a = 1;
+    public final Callable b;
+    public final Object c;
 
-    static {
-        Class<?> cls;
-        Method method;
-        Method method2;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            Class<?> cls2 = Integer.TYPE;
-            method2 = cls.getMethod("addFontWeightStyle", ByteBuffer.class, cls2, List.class, cls2, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
-            Log.e("TypefaceCompatApi24Impl", e.getClass().getName(), e);
-            cls = null;
-            method = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+    public udc(aqf aqfVar, Callable callable) {
+        this.c = aqfVar;
+        callable.getClass();
+        this.b = callable;
     }
 
-    public static boolean f(Object obj, ByteBuffer byteBuffer, int i, int i2, boolean z) {
-        try {
-            return ((Boolean) c.invoke(obj, byteBuffer, Integer.valueOf(i), null, Integer.valueOf(i2), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return false;
+    public final void a(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        xv5 xv5Var = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof xv5;
+            fw fwVar = e;
+            if (!z2) {
+                if (runnable != fwVar) {
+                    break;
+                }
+            } else {
+                xv5Var = (xv5) runnable;
+            }
+            i++;
+            if (i > 1000) {
+                if (runnable == fwVar || compareAndSet(runnable, fwVar)) {
+                    if (!Thread.interrupted() && !z) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    LockSupport.park(xv5Var);
+                }
+            } else {
+                Thread.yield();
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
         }
     }
 
-    public static Typeface g(Object obj) {
-        try {
-            Object newInstance = Array.newInstance(a, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) d.invoke(null, newInstance);
-        } catch (IllegalAccessException | InvocationTargetException unused) {
-            return null;
+    public final void b(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        fpf fpfVar = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof fpf;
+            fw fwVar = h;
+            if (!z2) {
+                if (runnable != fwVar) {
+                    break;
+                }
+            } else {
+                fpfVar = (fpf) runnable;
+            }
+            i++;
+            if (i > 1000) {
+                if (runnable == fwVar || compareAndSet(runnable, fwVar)) {
+                    if (!Thread.interrupted() && !z) {
+                        z = false;
+                    } else {
+                        z = true;
+                    }
+                    LockSupport.park(fpfVar);
+                }
+            } else {
+                Thread.yield();
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
         }
     }
 
     @Override
-    public final Typeface a(Context context, wq4 wq4Var, Resources resources, int i) {
-        Object obj;
-        xq4[] xq4VarArr;
-        MappedByteBuffer mappedByteBuffer;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            for (xq4 xq4Var : wq4Var.a) {
-                int i2 = xq4Var.f;
-                File c2 = r8f.c(context);
-                if (c2 != null) {
-                    try {
-                        if (r8f.a(c2, resources, i2)) {
+    public final void run() {
+        Object call;
+        byte b = this.a;
+        Callable callable = this.b;
+        Object obj = null;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                vdc vdcVar = (vdc) obj2;
+                Thread currentThread = Thread.currentThread();
+                if (compareAndSet(null, currentThread)) {
+                    boolean isDone = vdcVar.isDone();
+                    fw fwVar = d;
+                    if (!isDone) {
+                        try {
+                            obj = callable.call();
+                        } catch (Throwable th) {
                             try {
-                                FileInputStream fileInputStream = new FileInputStream(c2);
-                                try {
-                                    FileChannel channel = fileInputStream.getChannel();
-                                    mappedByteBuffer = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                                    fileInputStream.close();
-                                } finally {
-                                    break;
+                                if (th instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
                                 }
-                            } catch (IOException unused2) {
-                                mappedByteBuffer = null;
-                            }
-                            if (mappedByteBuffer != null && f(obj, mappedByteBuffer, xq4Var.e, xq4Var.b, xq4Var.c)) {
+                                if (!compareAndSet(currentThread, fwVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    vdcVar.m(th);
+                                    return;
+                                }
+                                return;
+                            } finally {
+                                if (!compareAndSet(currentThread, fwVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    vdcVar.l(null);
+                                }
                             }
                         }
-                    } finally {
-                        c2.delete();
                     }
+                    if (!isDone) {
+                        return;
+                    }
+                    return;
                 }
-                mappedByteBuffer = null;
-                if (mappedByteBuffer != null) {
+                return;
+            default:
+                aqf aqfVar = (aqf) obj2;
+                Thread currentThread2 = Thread.currentThread();
+                if (compareAndSet(null, currentThread2)) {
+                    boolean isDone2 = aqfVar.isDone();
+                    fw fwVar2 = f;
+                    if (!isDone2) {
+                        try {
+                            call = callable.call();
+                        } catch (Throwable th2) {
+                            try {
+                                if (th2 instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread2, fwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (rof.f.f(aqfVar, null, new kof(th2))) {
+                                    rof.g(aqfVar);
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th3) {
+                                if (!compareAndSet(currentThread2, fwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (rof.f.f(aqfVar, null, rof.h)) {
+                                    rof.g(aqfVar);
+                                }
+                                throw th3;
+                            }
+                        }
+                    } else {
+                        call = null;
+                    }
+                    if (!compareAndSet(currentThread2, fwVar2)) {
+                        b(currentThread2);
+                    }
+                    if (!isDone2) {
+                        if (call == null) {
+                            call = rof.h;
+                        }
+                        if (rof.f.f(aqfVar, null, call)) {
+                            rof.g(aqfVar);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-            }
-            return g(obj);
+                return;
         }
-        return null;
     }
 
     @Override
-    public final Typeface b(Context context, ar4[] ar4VarArr, int i) {
-        Object obj;
-        try {
-            obj = b.newInstance(null);
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
-            obj = null;
-        }
-        if (obj != null) {
-            int i2 = 0;
-            lra lraVar = new lra(0);
-            int length = ar4VarArr.length;
-            while (true) {
-                if (i2 < length) {
-                    ar4 ar4Var = ar4VarArr[i2];
-                    Uri uri = ar4Var.a;
-                    ByteBuffer byteBuffer = (ByteBuffer) lraVar.get(uri);
-                    if (byteBuffer == null) {
-                        byteBuffer = r8f.d(context, uri);
-                        lraVar.put(uri, byteBuffer);
-                    }
-                    if (byteBuffer == null || !f(obj, byteBuffer, ar4Var.b, ar4Var.c, ar4Var.d)) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    Typeface g = g(obj);
-                    if (g != null) {
-                        return Typeface.create(g, i);
-                    }
+    public final String toString() {
+        byte b = this.a;
+        Callable callable = this.b;
+        String str = "running=[NOT STARTED YET]";
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) get();
+                if (runnable == d) {
+                    str = "running=[DONE]";
+                } else if (runnable instanceof xv5) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable instanceof Thread) {
+                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
                 }
-            }
+                StringBuilder l = a10.l(str, ", ");
+                l.append(callable.toString());
+                return l.toString();
+            default:
+                Runnable runnable2 = (Runnable) get();
+                if (runnable2 == f) {
+                    str = "running=[DONE]";
+                } else if (runnable2 instanceof fpf) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable2 instanceof Thread) {
+                    str = wx6.o("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                }
+                return wx6.o(str, ", ", callable.toString());
         }
-        return null;
+    }
+
+    public udc(vdc vdcVar, Callable callable) {
+        this.c = vdcVar;
+        callable.getClass();
+        this.b = callable;
     }
 }

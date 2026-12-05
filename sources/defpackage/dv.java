@@ -7,7 +7,7 @@ import java.util.HashMap;
 import org.telegram.messenger.a;
 import org.telegram.ui.j;
 import org.telegram.ui.o;
-public final class dv implements w4d {
+public final class dv implements l6d {
     public final j a;
 
     public dv(j jVar) {
@@ -19,11 +19,11 @@ public final class dv implements w4d {
         j jVar = this.a;
         o oVar = jVar.y;
         if (z) {
-            oVar.S.addView(oVar.R, sye.c(-1.0f, -1));
+            oVar.S.addView(oVar.R, j0f.c(-1.0f, -1));
             oVar.S.setVisibility(0);
             oVar.S.a(f, i);
             oVar.G0 = jVar.b;
-            oVar.Q.addView(view, sye.c(-1.0f, -1));
+            oVar.Q.addView(view, j0f.c(-1.0f, -1));
             oVar.Q.setVisibility(0);
         } else {
             oVar.S.removeView(oVar.R);
@@ -56,31 +56,31 @@ public final class dv implements w4d {
     }
 
     @Override
-    public final void g(z4d z4dVar, boolean z) {
+    public final void g(o6d o6dVar, boolean z) {
         o oVar = this.a.y;
         if (z) {
-            z4d z4dVar2 = oVar.F0;
-            if (z4dVar2 != null && z4dVar2 != z4dVar) {
-                z4dVar2.a.f0();
-                z4dVar2.n();
-                z4dVar2.g0.d(true, true);
+            o6d o6dVar2 = oVar.F0;
+            if (o6dVar2 != null && o6dVar2 != o6dVar) {
+                o6dVar2.a.f0();
+                o6dVar2.n();
+                o6dVar2.g0.d(true, true);
             }
-            oVar.F0 = z4dVar;
+            oVar.F0 = o6dVar;
             try {
                 oVar.M.getWindow().addFlags(128);
                 return;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
                 return;
             }
         }
-        if (oVar.F0 == z4dVar) {
+        if (oVar.F0 == o6dVar) {
             oVar.F0 = null;
         }
         try {
             oVar.M.getWindow().clearFlags(128);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ef4.g(e2, true);
         }
     }
 
@@ -99,6 +99,6 @@ public final class dv implements w4d {
     }
 
     @Override
-    public final void a(boolean z, s4d s4dVar, float f, boolean z2) {
+    public final void a(boolean z, h6d h6dVar, float f, boolean z2) {
     }
 }

@@ -1,83 +1,62 @@
 package defpackage;
-public final class ts5 extends ws5 {
-    public final byte d;
-    public final us5 e;
 
-    public ts5(us5 us5Var, byte b) {
-        this.d = b;
-        this.e = us5Var;
+import java.io.Serializable;
+public final class ts5 implements Serializable {
+    public static final ts5 c = new ts5(0, new long[0]);
+    public final long[] a;
+    public final int b;
+
+    public ts5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        us5 us5Var = this.e;
-        switch (b) {
-            case 0:
-                if (obj instanceof tv7) {
-                    tv7 tv7Var = (tv7) obj;
-                    if (tv7Var.a() > 0) {
-                        if (((ze9) us5Var).e.b(tv7Var.a) == tv7Var.a()) {
-                            return true;
+    public final long a(int i) {
+        q4f.j(i, this.b);
+        return this.a[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof ts5) {
+                ts5 ts5Var = (ts5) obj;
+                int i = ts5Var.b;
+                int i2 = this.b;
+                if (i2 == i) {
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (a(i3) == ts5Var.a(i3)) {
                         }
                     }
+                    return true;
                 }
-                return false;
-            default:
-                return ((ze9) us5Var).contains(obj);
+            }
+            return false;
         }
+        return true;
     }
 
-    @Override
     public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + h1f.b(this.a[i2]);
         }
+        return i;
     }
 
-    @Override
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
-    }
-
-    @Override
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
         }
-    }
-
-    @Override
-    public final vfc iterator() {
-        return h().listIterator(0);
-    }
-
-    @Override
-    public final ks5 r() {
-        return new it5(this);
-    }
-
-    @Override
-    public final int size() {
-        byte b = this.d;
-        us5 us5Var = this.e;
-        switch (b) {
-            case 0:
-                ze9 ze9Var = (ze9) us5Var;
-                ts5 ts5Var = ze9Var.h;
-                if (ts5Var == null) {
-                    ts5Var = new ts5(ze9Var, (byte) 1);
-                    ze9Var.h = ts5Var;
-                }
-                return ts5Var.size();
-            default:
-                return ((ze9) us5Var).e.c;
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
         }
+        sb.append(']');
+        return sb.toString();
     }
 }

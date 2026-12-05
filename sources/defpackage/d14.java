@@ -2,7 +2,7 @@ package defpackage;
 
 import android.text.InputFilter;
 import android.widget.TextView;
-public final class d14 extends wqe {
+public final class d14 extends mse {
     public final c14 a;
 
     public d14(TextView textView) {
@@ -12,7 +12,7 @@ public final class d14 extends wqe {
     @Override
     public final InputFilter[] a(InputFilter[] inputFilterArr) {
         boolean z;
-        if (kz3.j != null) {
+        if (lz3.j != null) {
             z = true;
         } else {
             z = false;
@@ -26,7 +26,7 @@ public final class d14 extends wqe {
     @Override
     public final void b(boolean z) {
         boolean z2;
-        if (kz3.j != null) {
+        if (lz3.j != null) {
             z2 = true;
         } else {
             z2 = false;
@@ -40,7 +40,7 @@ public final class d14 extends wqe {
     @Override
     public final void c(boolean z) {
         boolean z2;
-        if (kz3.j != null) {
+        if (lz3.j != null) {
             z2 = true;
         } else {
             z2 = false;

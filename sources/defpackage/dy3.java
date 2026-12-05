@@ -1,300 +1,50 @@
 package defpackage;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.Window;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import org.telegram.messenger.Utilities;
-public final class dy3 extends FrameLayout {
-    public final byte a = 0;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
-    public Object h;
-    public final Object n;
-    public final Object r;
-    public Object s;
-    public final Object w;
+public final class dy3 extends dqc {
+    public final boolean a;
+    public final Context b;
+    public final ez3 c;
 
-    public dy3(hka hkaVar, Activity activity, stb stbVar) {
-        super(activity);
-        this.w = hkaVar;
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        linearLayout.setBackground(wtb.a0(wtb.v0(wtb.i6, stbVar), 20, 20, 6, 6));
-        d5f.b(linearLayout, 0.02f, 1.2f);
-        addView(linearLayout, sye.d(-1, -1.0f, 119, 4.0f, 4.0f, 4.0f, 4.0f));
-        ImageView imageView = new ImageView(activity);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        uub.s(imageView, wtb.lf, stbVar, PorterDuff.Mode.MULTIPLY);
-        linearLayout.addView(imageView, sye.r(40, 38, 51));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.h = frameLayout;
-        linearLayout.addView(frameLayout, sye.t(-2, -1, 115, 6, 0, 0, 0));
-        this.n = new bf0[3];
-        for (int i = 2; i >= 0; i--) {
-            ((bf0[]) this.n)[i] = new bf0(activity);
-            ((bf0[]) this.n)[i].setRoundRadius(pl.M(6.0f));
-            ((bf0[]) this.n)[i].setVisibility(8);
-            int i2 = 32 - (i << 2);
-            ((FrameLayout) this.h).addView(((bf0[]) this.n)[i], sye.d(i2, i2, 19, i * 12, 0.0f, 0.0f, 0.0f));
-        }
-        bf0 bf0Var = new bf0(activity);
-        this.r = bf0Var;
-        bf0Var.setRoundRadius(pl.M(4.0f));
-        bf0Var.setVisibility(8);
-        ((LinearLayout) this.b).addView(bf0Var, sye.t(34, 34, 19, 6, 0, 0, 0));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        ((LinearLayout) this.b).addView(frameLayout2, sye.p(0, -1, 1.0f, 119));
-        ura uraVar = new ura(activity);
-        this.d = uraVar;
-        uraVar.setTextSize(14);
-        uraVar.setTypeface(pl.o());
-        uub.W(uraVar, wtb.nf, stbVar);
-        frameLayout2.addView(uraVar, sye.d(-1, 18.0f, 51, 8.0f, 2.0f, 8.0f, 0.0f));
-        ura uraVar2 = new ura(activity);
-        this.e = uraVar2;
-        uraVar2.setTextSize(14);
-        int i3 = wtb.Ol;
-        uub.W(uraVar2, i3, stbVar);
-        frameLayout2.addView(uraVar2, sye.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
-        ura uraVar3 = new ura(activity);
-        this.f = uraVar3;
-        uraVar3.setTextSize(14);
-        uub.W(uraVar3, i3, stbVar);
-        uraVar3.setAlpha(0.0f);
-        frameLayout2.addView(uraVar3, sye.d(-1, 18.0f, 51, 8.0f, 20.0f, 8.0f, 0.0f));
-        ImageView imageView2 = new ImageView(activity);
-        this.s = imageView2;
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        imageView2.setImageResource(2131231506);
-        uub.s(imageView2, wtb.Nl, stbVar, PorterDuff.Mode.MULTIPLY);
-        imageView2.setBackground(wtb.f0(wtb.v0(wtb.i6, stbVar), 1, pl.M(18.0f)));
-        imageView2.setVisibility(8);
-        imageView2.setOnClickListener(new xs8(this, (byte) 24));
-        ((LinearLayout) this.b).addView(imageView2, sye.t(36, 36, 21, 0, 0, 4, 0));
+    public dy3(ez3 ez3Var, boolean z, Context context) {
+        this.c = ez3Var;
+        this.a = z;
+        this.b = context;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        boolean z;
-        switch (this.a) {
-            case 0:
-                RectF rectF = (RectF) this.r;
-                Paint paint = (Paint) this.d;
-                Paint paint2 = (Paint) this.b;
-                int i = wtb.h5;
-                dz3 dz3Var = (dz3) this.w;
-                js1 js1Var = dz3Var.l1;
-                paint2.setColor(wtb.v0(i, dz3Var.H0));
-                if (((Bitmap) this.e) == null) {
-                    f = 1.0f;
-                } else {
-                    f = 0.85f;
-                }
-                paint2.setAlpha((int) (f * 255.0f));
-                View[] viewPages = js1Var.getViewPages();
-                dz3Var.t1 = 0.0f;
-                for (View view : viewPages) {
-                    if (view instanceof ny3) {
-                        ny3 ny3Var = (ny3) view;
-                        dz3Var.t1 = (Utilities.i(1.0f - Math.abs(ny3Var.getTranslationX() / ny3Var.getMeasuredWidth()), 1.0f, 0.0f) * ny3Var.b()) + dz3Var.t1;
-                        if (ny3Var.getVisibility() == 0) {
-                            ny3Var.c();
-                        }
-                    }
-                }
-                um umVar = (um) this.n;
-                if (dz3Var.t1 <= 0.0f) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = 0.0f;
-                }
-                boolean z2 = false;
-                float e = umVar.e(false, f2);
-                float paddingTop = (dz3Var.t1 + js1Var.getPaddingTop()) - pl.W1(e, pl.M(8.0f), js1Var.getPaddingTop());
-                RectF rectF2 = pl.P;
-                rectF2.set(dz3Var.s0, paddingTop, getWidth() - dz3Var.s0, pl.M(8.0f) + getHeight());
-                if (((Bitmap) this.e) != null) {
-                    ((Matrix) this.h).reset();
-                    ((Matrix) this.h).postScale(16.0f, 16.0f);
-                    ((Matrix) this.h).postTranslate(0.0f, -getY());
-                    ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
-                    canvas.drawRoundRect(rectF2, pl.M(14.0f), pl.M(14.0f), (Paint) this.c);
-                }
-                if (rectF2.top < pl.m) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                Boolean bool = (Boolean) this.s;
-                if (bool == null || bool.booleanValue() != z) {
-                    this.s = Boolean.valueOf(z);
-                    Window window = dz3Var.getWindow();
-                    if (z && pl.B(paint2.getColor()) >= 0.721f) {
-                        z2 = true;
-                    }
-                    pl.p3(window, z2);
-                }
-                float f3 = 1.0f - e;
-                canvas.drawRoundRect(rectF2, pl.M(14.0f) * f3, pl.M(14.0f) * f3, paint2);
-                rectF.set((getWidth() - pl.M(36.0f)) / 2.0f, pl.M(9.66f) + paddingTop, (pl.M(36.0f) + getWidth()) / 2.0f, paddingTop + pl.M(13.66f));
-                paint.setColor(1367573379);
-                paint.setAlpha((int) (f3 * 81.0f));
-                canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
-                canvas.save();
-                canvas.clipRect(rectF2);
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                return;
-            default:
-                super.dispatchDraw(canvas);
-                return;
+    public final void b(View view, int i, int i2) {
+        oy3 oy3Var = (oy3) view;
+        if (this.a) {
+            i = 1;
         }
+        oy3Var.a(i);
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    float y = motionEvent.getY();
-                    dz3 dz3Var = (dz3) this.w;
-                    if (y < dz3Var.t1) {
-                        dz3Var.dismiss();
-                        return true;
-                    }
-                }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+    public final View d(int i) {
+        Context context = this.b;
+        ez3 ez3Var = this.c;
+        if (i == 1) {
+            return new ny3(ez3Var, context);
         }
+        return new ty3(ez3Var, context);
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                super.onDetachedFromWindow();
-                Bitmap bitmap = (Bitmap) this.e;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                }
-                ((Paint) this.c).setShader(null);
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
+    public final int e() {
+        if (this.a) {
+            return 1;
         }
+        return 3;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                dz3 dz3Var = (dz3) this.w;
-                if (((Bitmap) this.e) == null) {
-                    stb stbVar = dz3Var.H0;
-                    if (stbVar == null) {
-                        if (!wtb.I.o()) {
-                            return;
-                        }
-                    } else if (!stbVar.b()) {
-                        return;
-                    }
-                    if (dz3Var.s1 != null && mka.o() > 0 && !hc6.f()) {
-                        Point point = pl.q;
-                        Bitmap createBitmap = Bitmap.createBitmap(point.x / 16, point.y / 16, Bitmap.Config.ARGB_8888);
-                        ((nhb) dz3Var.s1.b).Z(16.0f, createBitmap);
-                        Utilities.stackBlurBitmap(createBitmap, 8);
-                        this.e = createBitmap;
-                        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                        BitmapShader bitmapShader = new BitmapShader((Bitmap) this.e, tileMode, tileMode);
-                        this.f = bitmapShader;
-                        ((Paint) this.c).setShader(bitmapShader);
-                        Matrix matrix = (Matrix) this.h;
-                        if (matrix == null) {
-                            matrix = new Matrix();
-                            this.h = matrix;
-                        }
-                        matrix.postScale(16.0f, 16.0f);
-                        ((BitmapShader) this.f).setLocalMatrix((Matrix) this.h);
-                        invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                return;
+    public final int h(int i) {
+        if (i != 0 && i != 1) {
+            return 1;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                int size2 = View.MeasureSpec.getSize(i2);
-                float min = Math.min(size2 * 0.45f, (pl.M(350.0f) / 0.55f) * 0.45f);
-                dz3 dz3Var = (dz3) this.w;
-                dz3Var.n1 = min;
-                js1 js1Var = dz3Var.l1;
-                js1Var.setPadding(0, pl.m, 0, 0);
-                js1Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
-                cz3 cz3Var = dz3Var.m1;
-                if (cz3Var != null) {
-                    cz3Var.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), 0);
-                }
-                setMeasuredDimension(size, size2);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationY(f);
-                invalidate();
-                return;
-            default:
-                super.setTranslationY(f);
-                return;
-        }
-    }
-
-    public dy3(dz3 dz3Var, Context context) {
-        super(context);
-        this.w = dz3Var;
-        this.b = new Paint(1);
-        this.c = new Paint(3);
-        this.d = new Paint(1);
-        this.n = new um(this, 0L, 250L, k63.h);
-        this.r = new RectF();
+        return 0;
     }
 }

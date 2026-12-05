@@ -1,44 +1,27 @@
 package defpackage;
-
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-public final class y3c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public y3c(String str, String str2) {
-        String str3;
-        if (str2 != null && str2.startsWith("/topics/")) {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        } else {
-            str3 = str2;
-        }
-        if (str3 != null && d.matcher(str3).matches()) {
-            this.a = str3;
-            this.b = str;
-            this.c = en4.p(str, "!", str2);
-            return;
-        }
-        pf6.i(en4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-        throw null;
+public enum y3c extends f4c {
+    public y3c() {
+        super("AfterDoctypeSystemIdentifier", 64);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof y3c) {
-            y3c y3cVar = (y3c) obj;
-            if (this.a.equals(y3cVar.a) && this.b.equals(y3cVar.b)) {
-                return true;
+    @Override
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            a2c a2cVar = f4c.a;
+            if (d != '>') {
+                if (d != 65535) {
+                    p1cVar.m(this);
+                    p1cVar.c = f4c.D0;
+                    return;
+                }
+                p1cVar.l(this);
+                p1cVar.j();
+                p1cVar.c = a2cVar;
+                return;
             }
-            return false;
+            p1cVar.j();
+            p1cVar.c = a2cVar;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

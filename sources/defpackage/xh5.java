@@ -1,84 +1,50 @@
 package defpackage;
-public final class xh5 implements ex3 {
-    public static final float[] l = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 1.0f};
-    public final z4a a;
-    public final d38 b;
-    public final boolean[] c = new boolean[4];
-    public final vh5 d;
-    public final ao7 e;
-    public wh5 f;
-    public long g;
-    public String h;
-    public v7c i;
-    public boolean j;
-    public long k;
 
-    public xh5(z4a z4aVar) {
-        this.a = z4aVar;
-        ?? obj = new Object();
-        obj.e = new byte[128];
-        this.d = obj;
-        this.k = -9223372036854775807L;
-        this.e = new ao7(178);
-        this.b = new d38();
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+public final class xh5 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final zh5 b;
+
+    public xh5(zh5 zh5Var, byte b) {
+        this.a = b;
+        this.b = zh5Var;
     }
 
     @Override
-    public final void b(defpackage.d38 r20) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xh5.b(d38):void");
-    }
-
-    @Override
-    public final void d() {
-        kmd.a(this.c);
-        vh5 vh5Var = this.d;
-        vh5Var.c = false;
-        vh5Var.a = 0;
-        vh5Var.d = (byte) 0;
-        wh5 wh5Var = this.f;
-        if (wh5Var != null) {
-            wh5Var.b = false;
-            wh5Var.c = false;
-            wh5Var.d = false;
-            wh5Var.e = -1;
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zh5 zh5Var = this.b;
+        switch (b) {
+            case 0:
+                if (zh5Var.c0 == animator) {
+                    zh5Var.c0 = null;
+                    zh5Var.b();
+                    return;
+                }
+                return;
+            default:
+                if (zh5Var.b0 == animator) {
+                    zh5Var.b0 = null;
+                    return;
+                }
+                return;
         }
-        ao7 ao7Var = this.e;
-        if (ao7Var != null) {
-            ao7Var.c();
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                yh5 yh5Var = this.b.a0;
+                if (yh5Var != null) {
+                    ((sh8) yh5Var).a.f0.requestLayout();
+                    return;
+                }
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        this.g = 0L;
-        this.k = -9223372036854775807L;
-    }
-
-    @Override
-    public final void f() {
-        this.f.getClass();
-        this.f.b(0, this.g, this.j);
-        wh5 wh5Var = this.f;
-        wh5Var.b = false;
-        wh5Var.c = false;
-        wh5Var.d = false;
-        wh5Var.e = -1;
-    }
-
-    @Override
-    public final void g(int i, long j) {
-        this.k = j;
-    }
-
-    @Override
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.h = jccVar.e;
-        jccVar.b();
-        v7c e0 = ha4Var.e0(jccVar.d, 2);
-        this.i = e0;
-        this.f = new wh5(e0);
-        this.a.b(ha4Var, jccVar);
-    }
-
-    @Override
-    public final void e() {
     }
 }

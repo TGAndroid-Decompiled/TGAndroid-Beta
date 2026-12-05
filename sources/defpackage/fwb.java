@@ -1,7 +1,14 @@
 package defpackage;
-public final class fwb extends u87 {
-    @Override
-    public final boolean l5() {
-        return false;
+public final class fwb {
+    public final int a;
+    public final int b;
+    public final byte c;
+    public final float d;
+
+    public fwb(int i, int i2, float f, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = f;
     }
 }

@@ -19,7 +19,7 @@ public final class k14 implements Runnable {
         switch (b) {
             case 0:
                 s44Var.Y(false);
-                s44Var.B();
+                s44Var.C();
                 return;
             case 1:
                 c34 c34Var = s44Var.S;
@@ -40,7 +40,7 @@ public final class k14 implements Runnable {
                 for (int i = 0; i < emojipacks.size(); i++) {
                     if (emojipacks.get(i).i) {
                         SparseIntArray sparseIntArray = s44Var.S.s;
-                        char[] cArr = nz3.a;
+                        char[] cArr = oz3.a;
                         int i2 = sparseIntArray.get(i + 8);
                         s44Var.Q.G0();
                         s44Var.V(i2);
@@ -59,8 +59,8 @@ public final class k14 implements Runnable {
             default:
                 s44Var.getClass();
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", ygc.h(s44Var.d1).e());
-                s44Var.Z1.presentFragment(new cw1(bundle));
+                bundle.putLong("user_id", nic.h(s44Var.d1).e());
+                s44Var.Z1.presentFragment(new bw1(bundle));
                 return;
         }
     }

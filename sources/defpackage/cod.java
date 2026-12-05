@@ -1,3 +1,11 @@
 package defpackage;
-public final class cod extends ys9 {
+public abstract class cod {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
+
+    public static synchronized java.lang.ClassLoader a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.cod.a():java.lang.ClassLoader");
+    }
 }

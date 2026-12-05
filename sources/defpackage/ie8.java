@@ -1,14 +1,31 @@
 package defpackage;
 
-import android.text.Editable;
-public interface ie8 {
-    void b();
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+public final class ie8 extends FrameLayout {
+    public final byte a;
+    public RectF b;
 
-    boolean d();
+    public ie8(Context context, byte b) {
+        super(context);
+        this.a = b;
+    }
 
-    void j(Editable editable);
-
-    void q();
-
-    void s(int i, boolean z, boolean z2);
+    @Override
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.b;
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), lvb.i2);
+                return;
+            default:
+                RectF rectF2 = this.b;
+                rectF2.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawRoundRect(rectF2, pl.M(4.0f), pl.M(4.0f), lvb.i2);
+                return;
+        }
+    }
 }

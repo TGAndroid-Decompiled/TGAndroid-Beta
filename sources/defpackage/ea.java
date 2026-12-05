@@ -9,7 +9,7 @@ public final class ea {
     public final ca[] b;
 
     static {
-        ca caVar = new ca(-1, new int[0], new dx6[0], new long[0], new String[0], new da[0]);
+        ca caVar = new ca(-1, new int[0], new nx6[0], new long[0], new String[0], new da[0]);
         int[] iArr = caVar.d;
         int length = iArr.length;
         int max = Math.max(0, length);
@@ -20,11 +20,11 @@ public final class ea {
         int max2 = Math.max(0, length2);
         long[] copyOf2 = Arrays.copyOf(jArr, max2);
         Arrays.fill(copyOf2, length2, max2, -9223372036854775807L);
-        dx6[] dx6VarArr = (dx6[]) Arrays.copyOf(caVar.c, 0);
+        nx6[] nx6VarArr = (nx6[]) Arrays.copyOf(caVar.c, 0);
         String[] strArr = (String[]) Arrays.copyOf(caVar.f, 0);
         da[] daVarArr = caVar.g;
-        d = new ca(0, copyOf, dx6VarArr, copyOf2, strArr, (da[]) Arrays.copyOf(daVarArr, Math.max(0, daVarArr.length)));
-        String str = hic.a;
+        d = new ca(0, copyOf, nx6VarArr, copyOf2, strArr, (da[]) Arrays.copyOf(daVarArr, Math.max(0, daVarArr.length)));
+        String str = wjc.a;
         e = "1";
     }
 

@@ -1,12 +1,12 @@
 package defpackage;
 
-import java.io.Serializable;
-public abstract class bpd implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
-    }
-
-    public boolean b() {
-        return false;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public abstract class bpd {
+    public static Task a(BasePendingResult basePendingResult, ad8 ad8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new dgd(basePendingResult, taskCompletionSource, ad8Var));
+        return taskCompletionSource.getTask();
     }
 }

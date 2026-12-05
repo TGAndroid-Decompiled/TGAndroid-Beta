@@ -1,19 +1,19 @@
 package defpackage;
-public final class h70 implements xv7 {
+public final class h70 implements gx7 {
     public static final h70 a = new Object();
-    public static final ld4 b = ld4.c("processName");
-    public static final ld4 c = ld4.c("pid");
-    public static final ld4 d = ld4.c("importance");
-    public static final ld4 e = ld4.c("defaultProcess");
+    public static final ud4 b = ud4.c("processName");
+    public static final ud4 c = ud4.c("pid");
+    public static final ud4 d = ud4.c("importance");
+    public static final ud4 e = ud4.c("defaultProcess");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        o13 o13Var = (o13) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ((ba0) o13Var).a);
-        ba0 ba0Var = (ba0) o13Var;
-        yv7Var.e(c, ba0Var.b);
-        yv7Var.e(d, ba0Var.c);
-        yv7Var.d(e, ba0Var.d);
+        n13 n13Var = (n13) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, ((ba0) n13Var).a);
+        ba0 ba0Var = (ba0) n13Var;
+        hx7Var.e(c, ba0Var.b);
+        hx7Var.e(d, ba0Var.c);
+        hx7Var.d(e, ba0Var.d);
     }
 }

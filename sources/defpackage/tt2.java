@@ -63,7 +63,7 @@ public final class tt2 extends ut2 {
             try {
                 this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
             } catch (ClassCastException e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
                 this.i = this.d;
             }
         } catch (ClassCastException unused) {

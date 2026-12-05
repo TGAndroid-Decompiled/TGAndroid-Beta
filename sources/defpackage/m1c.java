@@ -1,22 +1,41 @@
 package defpackage;
-public enum m1c extends q2c {
-    public m1c() {
-        super("MarkupDeclarationOpen", 43);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public enum m1c implements Parcelable {
+    PRESENT("present"),
+    SUPPORTED("supported"),
+    NOT_SUPPORTED("not-supported");
+    
+    public static final Parcelable.Creator<m1c> CREATOR = new kmd((byte) 8);
+    public final String a;
+
+    m1c(String str) {
+        this.a = str;
+    }
+
+    public static m1c a(String str) {
+        m1c[] values;
+        for (m1c m1cVar : values()) {
+            if (str.equals(m1cVar.a)) {
+                return m1cVar;
+            }
+        }
+        throw new Exception(wx6.o("TokenBindingStatus ", str, " not supported"));
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (kl1Var.k("--")) {
-            a0cVar.n.s();
-            a0cVar.c = q2c.i0;
-        } else if (kl1Var.l("DOCTYPE")) {
-            a0cVar.c = q2c.o0;
-        } else if (kl1Var.k("[CDATA[")) {
-            a0cVar.e();
-            a0cVar.c = q2c.E0;
-        } else {
-            a0cVar.m(this);
-            a0cVar.a(q2c.g0);
-        }
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

@@ -7,9 +7,9 @@ public class pd0 {
     public int c;
 
     public pd0(String str, String str2) {
-        int l = tt9.l(35633, str);
+        int l = yu9.l(35633, str);
         this.b = l;
-        int l2 = tt9.l(35632, str2);
+        int l2 = yu9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -28,7 +28,7 @@ public class pd0 {
         }
         String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
         GLES20.glDeleteProgram(glCreateProgram);
-        knb.g(a10.i("Unable to link program: ", glGetProgramInfoLog));
+        xob.c(a10.i("Unable to link program: ", glGetProgramInfoLog));
         throw null;
     }
 

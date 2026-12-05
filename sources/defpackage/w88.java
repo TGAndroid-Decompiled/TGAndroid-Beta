@@ -1,65 +1,58 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class w88 extends y6a {
-    public final z88 f2;
-    public final o6a[] g2;
-    public final a98 h2;
+import org.telegram.ui.p;
+public final class w88 extends d6 {
+    public final p a;
 
-    public w88(a98 a98Var, e eVar, Context context, Integer num, int i, stb stbVar, int i2, int i3, z88 z88Var, o6a[] o6aVarArr) {
-        super(eVar, context, true, num, i, true, stbVar, i2, i3);
-        this.h2 = a98Var;
-        this.f2 = z88Var;
-        this.g2 = o6aVarArr;
+    public w88(p pVar) {
+        this.a = pVar;
     }
 
     @Override
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        long longValue;
-        a98 a98Var = this.h2;
-        if (tL_starGiftUnique != null) {
-            if (!a98Var.n0) {
-                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
-                if (peerColor instanceof TLRPC.TL_peerColorCollectible) {
-                    a98Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
-                    a98Var.r = null;
-                } else {
+    public final void b(int i) {
+        p pVar = this.a;
+        if (i == -1) {
+            if (!pVar.Q0) {
+                pVar.finishFragment();
+            }
+        } else if (i == 1 && !pVar.Q0) {
+            if (pVar.v0 != 3) {
+                pl.v1(pVar.getParentActivity().getCurrentFocus());
+            }
+            byte b = pVar.v0;
+            if (b != 0) {
+                int i2 = 0;
+                if (b != 1) {
+                    if (b != 2) {
+                        if (b != 3) {
+                            if (b == 6) {
+                                pVar.G0(false);
+                                return;
+                            }
+                            return;
+                        }
+                        pVar.a0();
+                        return;
+                    }
+                    pVar.D0();
                     return;
                 }
-            } else {
-                a98Var.s = null;
-                a98Var.r = ah7.p0(tL_starGiftUnique);
+                while (true) {
+                    b99[] b99VarArr = pVar.h;
+                    if (i2 >= b99VarArr.length) {
+                        break;
+                    } else if (b99VarArr[i2].b.f) {
+                        pVar.H0 = pVar.F0.shipping_options.get(i2);
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                pVar.i0();
+                return;
             }
-            a98Var.J = null;
-            a98Var.h = -1;
-        } else {
-            if (l == null) {
-                longValue = 0;
-            } else {
-                longValue = l.longValue();
-            }
-            a98Var.n = longValue;
-            a98Var.r = null;
-            a98Var.s = null;
-            a98Var.J = null;
-        }
-        this.f2.b(true);
-        a98Var.j(true);
-        a98Var.i();
-        a98Var.f(true);
-        o6a o6aVar = this.g2[0];
-        if (o6aVar != null) {
-            a98Var.p0 = null;
-            o6aVar.dismiss();
+            pVar.J0(true);
+            pVar.F0();
         }
     }
 }

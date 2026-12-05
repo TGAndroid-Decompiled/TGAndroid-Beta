@@ -1,56 +1,46 @@
 package defpackage;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
+import android.graphics.RectF;
 import org.telegram.ui.PhotoViewer;
-public final class vh8 extends p8b {
-    private final Path t0;
-    public boolean u0;
-    public final um v0;
-    public final PhotoViewer w0;
+public final class vh8 extends eoc {
+    private final Path h0;
+    public final vm0 i0;
+    public final PhotoViewer j0;
 
-    public vh8(PhotoViewer photoViewer) {
-        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
-        this.w0 = photoViewer;
-        this.t0 = new Path();
-        this.v0 = new um(this, 0L, 420L, k63.h);
-    }
-
-    public final void m(boolean z, boolean z2) {
-        this.u0 = z;
-        if (!z2) {
-            this.v0.f(z, true);
-        }
-        invalidate();
+    public vh8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.j0 = photoViewer;
+        this.h0 = new Path();
+        this.i0 = new vm0(photoViewer.c0, this, 0, false);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void b(Canvas canvas, RectF rectF) {
         canvas.save();
-        this.t0.rewind();
-        Path.Direction direction = Path.Direction.CW;
-        this.t0.addRoundRect(this.n0, pl.M(this.r0), pl.M(this.r0), direction);
-        canvas.clipPath(this.t0);
-        canvas.translate(-getX(), -getY());
-        PhotoViewer photoViewer = this.w0;
-        if (this == photoViewer.u5 || this == photoViewer.v5) {
-            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
-        }
-        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
-        float d = this.v0.d(this.u0);
-        if (d > 0.0f) {
-            canvas.drawColor(wtb.p1(d, -1));
-        }
-        setTextColor(mo2.f(d, -1, -16777216));
+        canvas.clipRect(rectF);
+        PhotoViewer photoViewer = this.j0;
+        canvas.translate((-getX()) - photoViewer.X7.getX(), (-getY()) - photoViewer.X7.getY());
+        photoViewer.Q(canvas, this.i0, -14803426, 855638016, false, true, false);
         canvas.restore();
-        super.onDraw(canvas);
     }
 
     @Override
-    public final void onDrawForeground(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.t0);
-        super.onDrawForeground(canvas);
-        canvas.restore();
+    public final void invalidate() {
+        byte b;
+        if (tla.Y && ((b = this.j0.m4) == 1 || b == 2 || b == 3)) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.j0.f0.invalidate();
+        }
     }
 }

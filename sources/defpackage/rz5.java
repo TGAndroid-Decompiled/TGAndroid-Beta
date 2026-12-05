@@ -1,27 +1,27 @@
 package defpackage;
+public final class rz5 extends wb1 {
+    public final a06 r;
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
-public final class rz5 implements DialogInterface.OnCancelListener {
-    public final byte a;
-    public final k5 b;
-    public final int c;
-
-    public rz5(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
+    public rz5(wy2 wy2Var, a06 a06Var) {
+        super(1, wy2Var);
+        this.r = a06Var;
     }
 
     @Override
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                return;
+    public final Throwable p(a06 a06Var) {
+        Throwable c;
+        Object v = this.r.v();
+        if ((v instanceof tz5) && (c = ((tz5) v).c()) != null) {
+            return c;
         }
+        if (v instanceof pr2) {
+            return ((pr2) v).a;
+        }
+        return a06Var.getCancellationException();
+    }
+
+    @Override
+    public final String y() {
+        return "AwaitContinuation";
     }
 }

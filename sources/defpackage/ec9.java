@@ -1,51 +1,42 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-public final class ec9 implements Runnable {
-    public final View a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final fc9 e;
+import org.telegram.tgnet.TLObject;
+public final class ec9 extends qfc {
+    public static final int b = 0;
 
-    public ec9(fc9 fc9Var, View view, int i, float f, float f2) {
-        this.e = fc9Var;
-        this.a = view;
-        this.b = i;
-        this.c = f;
-        this.d = f2;
+    static {
+        qfc.h(new qfc());
     }
 
     @Override
-    public final void run() {
-        ey5 ey5Var = this.e.b;
-        mc9 mc9Var = (mc9) ey5Var.b;
-        if (this == mc9Var.R1) {
-            mc9Var.R1 = null;
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        na7 na7Var = (na7) view;
+        na7Var.a((TLObject) rfcVar.H, rfcVar.A, true);
+        na7Var.setOnClickListener(rfcVar.E);
+    }
+
+    @Override
+    public final boolean c(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.C == rfcVar2.C) {
+            return true;
         }
-        View view = this.a;
-        if (view != null) {
-            mc9Var.r1(view, 0.0f, 0.0f, false);
-            if (!((mc9) ey5Var.b).Q1) {
-                try {
-                    view.playSoundEffect(0);
-                } catch (Exception unused) {
-                }
-                view.sendAccessibilityEvent(1);
-                int i = this.b;
-                if (i != -1) {
-                    mc9 mc9Var2 = (mc9) ey5Var.b;
-                    ac9 ac9Var = mc9Var2.U0;
-                    if (ac9Var != null) {
-                        ac9Var.c(i, view);
-                        return;
-                    }
-                    bc9 bc9Var = mc9Var2.V0;
-                    if (bc9Var != null) {
-                        bc9Var.h(this.c - view.getX(), this.d - view.getY(), i, view);
-                    }
-                }
-            }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        na7 na7Var = new na7(context);
+        na7Var.setBackground(lvb.L0(false));
+        return na7Var;
+    }
+
+    @Override
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.C == rfcVar2.C) {
+            return true;
         }
+        return false;
     }
 }

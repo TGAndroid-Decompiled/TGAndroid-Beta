@@ -1,3 +1,5 @@
 package defpackage;
-public final class eld extends mad implements rld {
+
+import android.os.IInterface;
+public interface eld extends IInterface {
 }

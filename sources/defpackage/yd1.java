@@ -35,7 +35,7 @@ public final class yd1 {
         while (it.hasNext()) {
             Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
             if (!this.a.contains(cls)) {
-                pf6.i("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                zf6.i("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
                 return;
             }
         }

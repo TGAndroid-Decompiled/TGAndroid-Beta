@@ -13,6 +13,6 @@ public final class vu extends lp {
     public final int i(int i) {
         zu zuVar = this.c;
         ArrayList<TL_iv.PageBlock> arrayList = zuVar.s.items;
-        return ((m87) zuVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
+        return ((w87) zuVar.w.b.get(arrayList.get((arrayList.size() - i) - 1))).i;
     }
 }

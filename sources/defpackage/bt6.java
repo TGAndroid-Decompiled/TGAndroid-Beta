@@ -1,3 +1,7 @@
 package defpackage;
-public class bt6 extends at6 {
+public final class bt6 {
+    public e97 a;
+    public emc b;
+    public int c;
+    public boolean d;
 }

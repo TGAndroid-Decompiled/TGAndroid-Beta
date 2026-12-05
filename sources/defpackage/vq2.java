@@ -1,8 +1,8 @@
 package defpackage;
 public interface vq2 {
-    void E(long j);
+    void D(long j);
 
-    void U();
+    void S();
 
     void close();
 }

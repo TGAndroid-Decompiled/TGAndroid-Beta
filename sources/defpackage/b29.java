@@ -1,41 +1,73 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-public final class b29 implements q54 {
-    public final HashMap a;
-    public final HashMap b;
+import j$.util.Objects;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+public final class b29 {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
 
-    public b29() {
-        this.a = new HashMap();
-        this.b = new HashMap();
+    public b29(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    @Override
-    public final q54 a(Class cls, xv7 xv7Var) {
-        this.a.put(cls, xv7Var);
-        this.b.remove(cls);
-        return this;
-    }
-
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.b;
-        HashMap hashMap2 = this.a;
-        a29 a29Var = new a29(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
+    public static b29 a(File file) {
+        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
+        try {
+            b29 b29Var = new b29(dataInputStream.readInt(), dataInputStream.readInt(), dataInputStream.readLong(), dataInputStream.readLong());
+            dataInputStream.close();
+            return b29Var;
+        } catch (Throwable th) {
+            try {
+                dataInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
-        xv7 xv7Var = (xv7) hashMap2.get(obj.getClass());
-        if (xv7Var != null) {
-            xv7Var.a(obj, a29Var);
-            return;
-        }
-        Class<?> cls = obj.getClass();
-        throw new RuntimeException("No encoder for " + cls);
     }
 
-    public b29(HashMap hashMap, HashMap hashMap2) {
-        this.a = hashMap;
-        this.b = hashMap2;
+    public final void b(File file) {
+        file.delete();
+        DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(file));
+        try {
+            dataOutputStream.writeInt(this.a);
+            dataOutputStream.writeInt(this.b);
+            dataOutputStream.writeLong(this.c);
+            dataOutputStream.writeLong(this.d);
+            dataOutputStream.close();
+        } catch (Throwable th) {
+            try {
+                dataOutputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && (obj instanceof b29)) {
+            b29 b29Var = (b29) obj;
+            if (this.b == b29Var.b && this.c == b29Var.c && this.a == b29Var.a && this.d == b29Var.d) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Long.valueOf(this.c), Integer.valueOf(this.a), Long.valueOf(this.d));
     }
 }

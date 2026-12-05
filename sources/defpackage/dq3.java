@@ -6,9 +6,9 @@ public interface dq3 {
 
     void e(float f);
 
-    void f(String str);
+    void h(String str);
 
-    void h(int i, String str);
+    void j(int i, String str);
 
-    void i(String str);
+    void k(String str);
 }

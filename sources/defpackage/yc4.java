@@ -1,39 +1,306 @@
 package defpackage;
-public final class yc4 {
-    public long a;
-    public int b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final xc4 j;
 
-    public yc4(long j, int i, long j2, float f, float f2, float f3, float f4, xc4 xc4Var) {
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = f;
-        this.g = f2;
-        this.h = f3;
-        this.i = f4;
-        this.j = xc4Var;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import java.util.HashSet;
+public abstract class yc4 extends FrameLayout implements evb {
+    public int E;
+    public final hvb a;
+    public int b;
+    public final gr7 c;
+    public final FrameLayout d;
+    public final tj2 e;
+    public final yi7 f;
+    public final int h;
+    public float n;
+    public float r;
+    public float s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+
+    public yc4(Context context, gr7 gr7Var, hvb hvbVar, yi7 yi7Var) {
+        super(context);
+        int i;
+        boolean z;
+        this.E = -1;
+        this.c = gr7Var;
+        this.f = yi7Var;
+        this.h = ViewConfiguration.get(context).getScaledTouchSlop();
+        addView(gr7Var, j0f.c(-1.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        int M = pl.M(20.0f);
+        int i2 = lvb.d6;
+        ShapeDrawable b0 = lvb.b0(M, lvb.v0(i2, hvbVar));
+        fwb M2 = jwb.M(i2);
+        frameLayout.setBackground(b0);
+        r4 r4Var = null;
+        jwb.j(frameLayout, b0, M2, null, hvbVar);
+        frameLayout.setElevation(pl.M(4.0f));
+        addView(frameLayout, j0f.e(40, 40, 49));
+        tj2 tj2Var = new tj2(context);
+        this.e = tj2Var;
+        float f = tj2Var.c.getDisplayMetrics().density;
+        float f2 = 2.5f * f;
+        rj2 rj2Var = tj2Var.a;
+        rj2Var.h = f2;
+        rj2Var.b.setStrokeWidth(f2);
+        rj2Var.q = 7.5f * f;
+        rj2Var.a(0);
+        rj2Var.r = (int) (10.0f * f);
+        rj2Var.s = (int) (5.0f * f);
+        tj2Var.invalidateSelf();
+        float M3 = pl.M(2.25f);
+        rj2Var.h = M3;
+        rj2Var.b.setStrokeWidth(M3);
+        tj2Var.invalidateSelf();
+        this.a = hvbVar;
+        int v0 = lvb.v0(lvb.Fi, hvbVar);
+        this.b = v0;
+        rj2Var.i = new int[]{v0};
+        rj2Var.a(0);
+        rj2Var.a(0);
+        tj2Var.invalidateSelf();
+        ImageView imageView = new ImageView(context);
+        imageView.setImageDrawable(tj2Var);
+        frameLayout.addView(imageView, j0f.e(32, 32, 17));
+        frameLayout.setImportantForAccessibility(2);
+        String M0 = ag6.M0(2131746014, null);
+        y54 y54Var = new y54((zq7) this, yi7Var, (byte) 1);
+        ArrayList f3 = zoc.f(gr7Var);
+        int i3 = 0;
+        while (true) {
+            if (i3 < f3.size()) {
+                if (TextUtils.equals(M0, ((AccessibilityNodeInfo.AccessibilityAction) ((s4) f3.get(i3)).a).getLabel())) {
+                    i = ((s4) f3.get(i3)).a();
+                    break;
+                }
+                i3++;
+            } else {
+                int i4 = -1;
+                int i5 = 0;
+                while (true) {
+                    int[] iArr = zoc.d;
+                    if (i5 >= 32 || i4 != -1) {
+                        break;
+                    }
+                    int i6 = iArr[i5];
+                    boolean z2 = true;
+                    for (int i7 = 0; i7 < f3.size(); i7++) {
+                        if (((s4) f3.get(i7)).a() != i6) {
+                            z = true;
+                        } else {
+                            z = false;
+                        }
+                        z2 &= z;
+                    }
+                    if (z2) {
+                        i4 = i6;
+                    }
+                    i5++;
+                }
+                i = i4;
+            }
+        }
+        if (i != -1) {
+            s4 s4Var = new s4(null, i, M0, y54Var, null);
+            View.AccessibilityDelegate e = zoc.e(gr7Var);
+            if (e != null) {
+                if (e instanceof q4) {
+                    r4Var = ((q4) e).a;
+                } else {
+                    r4Var = new r4(e);
+                }
+            }
+            zoc.l(gr7Var, r4Var == null ? new r4() : r4Var);
+            int a = s4Var.a();
+            ArrayList f4 = zoc.f(gr7Var);
+            int i8 = 0;
+            while (true) {
+                if (i8 >= f4.size()) {
+                    break;
+                } else if (((s4) f4.get(i8)).a() == a) {
+                    f4.remove(i8);
+                    break;
+                } else {
+                    i8++;
+                }
+            }
+            zoc.f(gr7Var).add(s4Var);
+            zoc.h(0, gr7Var);
+        }
+        b();
     }
 
-    public final String a() {
-        Object valueOf;
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.c);
-        sb.append(":");
-        long j = this.d;
-        if (j != 0) {
-            valueOf = x07.n(j, "g");
-        } else {
-            valueOf = Integer.valueOf(this.e);
+    public final void a(boolean z) {
+        this.w = false;
+        this.x = false;
+        this.E = -1;
+        getParent().requestDisallowInterceptTouchEvent(false);
+        if (z) {
+            setRefreshing(true);
+            this.f.run();
+            return;
         }
-        sb.append(valueOf);
-        return sb.toString();
+        setRefreshing(false);
+    }
+
+    public final void b() {
+        FrameLayout frameLayout = this.d;
+        frameLayout.setVisibility(4);
+        frameLayout.setTranslationY(-pl.M(48.0f));
+        frameLayout.setAlpha(0.0f);
+        this.e.stop();
+        this.s = 0.0f;
+        this.c.setTranslationY(0.0f);
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.y) {
+            tj2 tj2Var = this.e;
+            if (!tj2Var.d.isRunning()) {
+                tj2Var.start();
+            }
+        }
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        this.e.stop();
+        this.d.animate().cancel();
+        this.c.animate().cancel();
+        this.w = false;
+        this.x = false;
+        this.E = -1;
+        if (!this.y) {
+            b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override
+    public boolean onInterceptTouchEvent(android.view.MotionEvent r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yc4.onInterceptTouchEvent(android.view.MotionEvent):boolean");
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.x) {
+            return super.onTouchEvent(motionEvent);
+        }
+        int findPointerIndex = motionEvent.findPointerIndex(this.E);
+        int actionMasked = motionEvent.getActionMasked();
+        boolean z = false;
+        if (actionMasked != 1) {
+            if (actionMasked != 2) {
+                if (actionMasked != 3 && actionMasked != 5 && actionMasked != 6) {
+                    return true;
+                }
+                a(false);
+                return true;
+            } else if (findPointerIndex < 0) {
+                a(false);
+                return true;
+            } else {
+                this.s = Math.min(pl.M(112.0f), Math.max(0.0f, ((motionEvent.getY(findPointerIndex) - this.r) - this.h) * 0.5f));
+                FrameLayout frameLayout = this.d;
+                frameLayout.animate().cancel();
+                frameLayout.setVisibility(0);
+                frameLayout.setAlpha(Math.min(1.0f, this.s / pl.M(48.0f)));
+                frameLayout.setTranslationY((this.s - pl.M(40.0f)) / 2.0f);
+                gr7 gr7Var = this.c;
+                gr7Var.animate().cancel();
+                gr7Var.setTranslationY(this.s);
+                float max = (Math.max(Math.min(1.0f, this.s / pl.M(72.0f)) - 0.4f, 0.0f) * 5.0f) / 3.0f;
+                tj2 tj2Var = this.e;
+                rj2 rj2Var = tj2Var.a;
+                rj2 rj2Var2 = tj2Var.a;
+                if (!rj2Var.n) {
+                    rj2Var.n = true;
+                }
+                tj2Var.invalidateSelf();
+                if (max != rj2Var2.p) {
+                    rj2Var2.p = max;
+                }
+                tj2Var.invalidateSelf();
+                rj2Var2.e = 0.0f;
+                rj2Var2.f = 0.8f * max;
+                tj2Var.invalidateSelf();
+                rj2Var2.g = cq1.h(max, 0.4f, -0.25f, 0.5f, Math.max(0.0f, this.s - pl.M(72.0f)) / pl.M(80.0f));
+                tj2Var.invalidateSelf();
+                return true;
+            }
+        }
+        if (this.s >= pl.M(72.0f)) {
+            z = true;
+        }
+        a(z);
+        return true;
+    }
+
+    public void setIndicatorTop(int i) {
+        FrameLayout frameLayout = this.d;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) frameLayout.getLayoutParams();
+        if (layoutParams.topMargin == i) {
+            return;
+        }
+        layoutParams.topMargin = i;
+        frameLayout.requestLayout();
+    }
+
+    public void setRefreshing(boolean z) {
+        boolean z2 = this.y;
+        this.y = z;
+        FrameLayout frameLayout = this.d;
+        frameLayout.animate().cancel();
+        gr7 gr7Var = this.c;
+        gr7Var.animate().cancel();
+        if (z) {
+            frameLayout.setVisibility(0);
+            if (!z2) {
+                this.e.start();
+            }
+            frameLayout.animate().translationY(pl.M(16.0f)).alpha(1.0f).setDuration(180L).start();
+            gr7Var.animate().translationY(pl.M(72.0f)).setDuration(180L).start();
+            return;
+        }
+        gr7Var.animate().translationY(0.0f).setDuration(180L).start();
+        frameLayout.animate().translationY(-pl.M(20.0f)).alpha(0.0f).setDuration(180L).withEndAction(new zx3(this, (byte) 16)).start();
+    }
+
+    @Override
+    public final void updateColors() {
+        tj2 tj2Var = this.e;
+        if (tj2Var != null) {
+            try {
+                int v0 = lvb.v0(lvb.Fi, this.a);
+                if (v0 != this.b) {
+                    this.b = v0;
+                    int[] iArr = {v0};
+                    rj2 rj2Var = tj2Var.a;
+                    rj2Var.i = iArr;
+                    rj2Var.a(0);
+                    rj2Var.a(0);
+                    tj2Var.invalidateSelf();
+                }
+            } catch (Exception e) {
+                ef4.g(e, true);
+            }
+        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -52,7 +52,7 @@ public final class zs implements Iterator {
             this.c = true;
             return f;
         }
-        w95.o();
+        ea5.o();
         return null;
     }
 
@@ -78,7 +78,7 @@ public final class zs implements Iterator {
             this.c = false;
             return;
         }
-        knb.g("Call next() before removing an element.");
+        xob.c("Call next() before removing an element.");
     }
 
     public zs(et etVar) {

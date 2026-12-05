@@ -25,7 +25,7 @@ public final class uo {
             return false;
         }
         uo uoVar = (uo) obj;
-        if (!p1f.a(this.b, uoVar.b) || !p1f.a(this.c, uoVar.c) || !p1f.a(this.d, uoVar.d)) {
+        if (!k3f.a(this.b, uoVar.b) || !k3f.a(this.c, uoVar.c) || !k3f.a(this.d, uoVar.d)) {
             return false;
         }
         return true;

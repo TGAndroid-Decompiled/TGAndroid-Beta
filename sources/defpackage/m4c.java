@@ -1,10 +1,19 @@
 package defpackage;
+public final class m4c implements Runnable {
+    public final byte a;
+    public final n4c b;
+    public final String c;
+    public final int d;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class m4c implements RequestDelegate {
+    public m4c(n4c n4cVar, String str, int i, byte b) {
+        this.a = b;
+        this.b = n4cVar;
+        this.c = str;
+        this.d = i;
+    }
+
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m4c.run():void");
     }
 }

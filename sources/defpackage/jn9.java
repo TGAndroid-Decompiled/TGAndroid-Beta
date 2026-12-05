@@ -1,77 +1,141 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-public final class jn9 implements ap9 {
-    public final o47 a;
-    public final kl0 b;
-    public final xn9 c;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewPropertyAnimator;
+import android.widget.ImageView;
+import java.util.HashSet;
+public final class jn9 extends ImageView implements evb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public boolean d;
+    public byte e;
+    public int f;
+    public final hvb h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public jn9(xn9 xn9Var, o47 o47Var, kl0 kl0Var) {
-        this.c = xn9Var;
-        this.a = o47Var;
-        this.b = kl0Var;
+    public jn9(int i, hvb hvbVar, Context context) {
+        super(context);
+        this.e = (byte) 20;
+        this.f = lvb.d6;
+        this.n = true;
+        this.s = true;
+        this.b = i;
+        this.a = i;
+        this.h = hvbVar;
+        if (i != 0) {
+            setImageResource(i);
+        }
+        setScaleType(ImageView.ScaleType.CENTER);
+        x6f.a(this);
+        updateColors();
     }
 
-    @Override
     public final void a() {
-        o47 o47Var = this.a;
-        o47Var.a = (byte) 3;
-        xn9 xn9Var = this.c;
-        xn9Var.h4.remove(o47Var);
-        ArrayList arrayList = xn9Var.t3;
-        int indexOf = arrayList.indexOf(this.b);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-            xn9Var.g3.O(true);
+        e(this.a);
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.Fi));
+        hashSet.add(Integer.valueOf(lvb.G6));
+        hashSet.add(Integer.valueOf(lvb.i6));
+        hashSet.add(Integer.valueOf(this.f));
+    }
+
+    public final void b() {
+        if (!this.s) {
+            return;
         }
-        xn9Var.p3.onContentChanged();
+        this.s = false;
+        updateColors();
     }
 
-    @Override
-    public final void f(TLRPC.Document document) {
-        o47 o47Var = this.a;
-        o47Var.h = document;
-        o47Var.i = document;
-        o47Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockAudio) {
-            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+    public final void c(int i) {
+        if (this.f == i) {
+            return;
         }
-        xn9 xn9Var = this.c;
-        xn9Var.h4.remove(o47Var);
-        xn9Var.g3.O(false);
-        xn9Var.p3.onContentChanged();
+        this.f = i;
+        updateColors();
     }
 
-    @Override
-    public final void g(float f) {
-        this.a.f = f;
-        kl0 kl0Var = this.b;
-        xn9 xn9Var = this.c;
-        View J1 = xn9Var.J1(kl0Var);
-        if (J1 instanceof ik9) {
-            ((ik9) J1).o(false);
-            J1.invalidate();
+    public final void d() {
+        this.c = true;
+        ln9 ln9Var = new ln9(getContext(), this.b);
+        ln9Var.d = this.f;
+        ln9Var.a(this.d);
+        setImageDrawable(ln9Var);
+    }
+
+    public final void e(int i) {
+        if (this.b == i) {
+            return;
         }
-        xn9Var.p3.onContentChanged();
+        this.b = i;
+        if (this.c) {
+            ln9 ln9Var = new ln9(getContext(), i);
+            ln9Var.d = this.f;
+            ln9Var.a(this.d);
+            pl.O3(this, ln9Var);
+            return;
+        }
+        pl.N3(this, i);
     }
 
     @Override
-    public final void c(TLRPC.Photo photo) {
+    public void setEnabled(boolean z) {
+        float f;
+        if (this.n == z) {
+            return;
+        }
+        setClickable(z);
+        ViewPropertyAnimator animate = animate();
+        this.n = z;
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.5f;
+        }
+        animate.alpha(f).setDuration(320L).setInterpolator(j63.h).start();
+    }
+
+    public void setPremiumLocked(boolean z) {
+        this.d = z;
+        if (getDrawable() instanceof ln9) {
+            ((ln9) getDrawable()).a(z);
+        }
     }
 
     @Override
-    public final void d(TLRPC.Document document) {
+    public void setSelected(boolean z) {
+        if (this.r == z) {
+            return;
+        }
+        this.r = z;
+        updateColors();
     }
 
     @Override
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override
-    public final void b(int i, int i2) {
+    public final void updateColors() {
+        int i;
+        boolean z = this.r;
+        hvb hvbVar = this.h;
+        if (z) {
+            if (this.s) {
+                i = lvb.Fi;
+            } else {
+                i = lvb.G6;
+            }
+            int w0 = lvb.w0(null, i, false);
+            setBackground(lvb.Z(lvb.v(lvb.v0(this.f, hvbVar), lvb.p1(0.1f, w0)), lvb.p1(0.1f, w0), pl.M(this.e), pl.M(this.e)));
+            setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        setBackground(lvb.Z(lvb.v0(this.f, hvbVar), lvb.v0(lvb.i6, hvbVar), pl.M(this.e), pl.M(this.e)));
+        setColorFilter(new PorterDuffColorFilter(lvb.v0(lvb.G6, hvbVar), PorterDuff.Mode.SRC_IN));
     }
 }

@@ -1,24 +1,40 @@
 package defpackage;
+public abstract class eye {
+    public static void a(bsb bsbVar, bsb bsbVar2, int i) {
+        if (bsbVar != null && bsbVar2 != null && bsbVar != bsbVar2) {
+            StringBuilder sb = new StringBuilder(i);
+            sb.append(bsbVar.g);
+            jn6 jn6Var = (jn6) bsbVar2.f;
+            for (jn6 jn6Var2 = (jn6) bsbVar.f; jn6Var2 != jn6Var; jn6Var2 = (jn6) jn6Var2.f) {
+                sb.append(((bsb) jn6Var2).g);
+                jn6Var2.g();
+            }
+            bsbVar.g = sb.toString();
+        }
+    }
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class eye extends c4 {
-    public static final Parcelable.Creator<eye> CREATOR = new yse((byte) 17);
-    public Bundle a;
-    public bb4[] b;
-    public int c;
-    public uu2 d;
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.b(parcel, 1, this.a);
-        v4f.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        v4f.k(parcel, 4, this.d, i);
-        v4f.s(parcel, r);
+    public static void b(jn6 jn6Var, jn6 jn6Var2) {
+        bsb bsbVar = null;
+        bsb bsbVar2 = null;
+        int i = 0;
+        while (jn6Var != null) {
+            if (jn6Var instanceof bsb) {
+                bsbVar2 = (bsb) jn6Var;
+                if (bsbVar == null) {
+                    bsbVar = bsbVar2;
+                }
+                i = bsbVar2.g.length() + i;
+            } else {
+                a(bsbVar, bsbVar2, i);
+                bsbVar = null;
+                bsbVar2 = null;
+                i = 0;
+            }
+            if (jn6Var == jn6Var2) {
+                break;
+            }
+            jn6Var = (jn6) jn6Var.f;
+        }
+        a(bsbVar, bsbVar2, i);
     }
 }

@@ -1,7 +1,17 @@
 package defpackage;
-public final class uyd extends uk7 implements zjb {
+public final class uyd implements gx7 {
+    public static final uyd a = new Object();
+
+    static {
+        wub.z(wub.p(ild.class, new akd(1)));
+    }
+
     @Override
-    public final bb4[] a() {
-        return new bb4[]{xy7.c};
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

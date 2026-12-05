@@ -1,69 +1,39 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class it1 extends s99 {
-    public final int[] n1;
-    public ValueAnimator o1;
-    public boolean p1;
-    public final cw1 q1;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public final class it1 implements ya9 {
+    public final bw1 a;
 
-    public it1(cw1 cw1Var, cw1 cw1Var2, Activity activity, int i, stb stbVar) {
-        super(3, i, stbVar, activity, cw1Var2);
-        this.q1 = cw1Var;
-        this.n1 = new int[2];
-        this.p1 = true;
+    public it1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 
     @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        aVar = ((e) this.q1).actionBar;
-        r7 j = aVar.t(null).j(28);
-        if (j != null) {
-            int[] iArr = this.n1;
-            getLocationInWindow(iArr);
-            float x = getX();
-            float width = getWidth() + x;
-            j.getLocationInWindow(iArr);
-            float width2 = (j.getWidth() / 2.0f) + iArr[0];
-            int M = pl.M(20.0f);
-            boolean z2 = qf6.a0;
-            if (z2) {
-                i5 = -1;
-            } else {
-                i5 = 1;
-            }
-            float f = width2 + (M * i5);
-            boolean z3 = this.p1;
-            if (z2) {
-                q(!z3, f - x);
-            } else {
-                q(!z3, f - width);
-            }
-            this.p1 = false;
-        }
+    public final void j(android.view.View r23, defpackage.nb9 r24, boolean r25, boolean r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.it1.j(android.view.View, nb9, boolean, boolean):void");
     }
 
-    public final void q(boolean z, float f) {
-        ValueAnimator valueAnimator = this.o1;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.o1 = null;
-        }
-        if (!z) {
-            setBubbleOffset(f);
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
-        this.o1 = ofFloat;
-        ofFloat.addUpdateListener(new ht1(this, (byte) 0));
-        this.o1.setInterpolator(k63.h);
-        this.o1.setDuration(420L);
-        this.o1.start();
+    @Override
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final boolean u() {
+        return false;
+    }
+
+    @Override
+    public final void s() {
+    }
+
+    @Override
+    public final void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

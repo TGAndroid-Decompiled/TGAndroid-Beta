@@ -1,43 +1,40 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class yo1 implements View.OnClickListener {
+import org.telegram.ui.ActionBar.e;
+public final class yo1 implements fkc {
     public final byte a;
-    public final dy5 b;
+    public final long b;
+    public final long c;
+    public final Long d;
+    public final Object e;
 
-    public yo1(dy5 dy5Var, sc scVar) {
-        this.a = (byte) 1;
-        this.b = dy5Var;
+    public yo1(Object obj, long j, long j2, Long l, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = j;
+        this.c = j2;
+        this.d = l;
     }
 
     @Override
-    public final void onClick(View view) {
+    public final void a(Object obj) {
+        int i;
         byte b = this.a;
-        dy5 dy5Var = this.b;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                dy5Var.s();
-                return;
-            case 1:
-                if (dy5Var.O) {
-                    dy5Var.v();
-                    return;
-                }
-                return;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                dy5Var.s();
+                ((bw1) obj2).S9(this.b, this.c, this.d, (Boolean) obj);
                 return;
             default:
-                dy5Var.s();
+                Boolean bool = (Boolean) obj;
+                i = ((e) ((pr1) obj2).b).currentAccount;
+                boolean z = false;
+                o4b v = o4b.v(i, false);
+                if (this.d.longValue() > 0 && bool.booleanValue()) {
+                    z = true;
+                }
+                v.h0(this.b, this.c, z, true);
                 return;
         }
-    }
-
-    public yo1(dy5 dy5Var, byte b) {
-        this.a = b;
-        this.b = dy5Var;
     }
 }

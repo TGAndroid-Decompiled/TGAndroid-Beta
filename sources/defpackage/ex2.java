@@ -1,19 +1,23 @@
 package defpackage;
-public final class ex2 implements Runnable {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
 
-    public ex2(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+import java.text.CollationKey;
+import java.text.Collator;
+public final class ex2 extends Collator {
+    @Override
+    public final int compare(String str, String str2) {
+        if (str != null && str2 != null) {
+            return str.compareTo(str2);
+        }
+        return 0;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ex2.run():void");
+    public final CollationKey getCollationKey(String str) {
+        return null;
+    }
+
+    @Override
+    public final int hashCode() {
+        return 0;
     }
 }

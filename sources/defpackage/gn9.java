@@ -1,53 +1,193 @@
 package defpackage;
 
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
-public final class gn9 {
-    public final xn9 a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
+public final class gn9 implements t34 {
+    public final nn9 a;
 
-    public gn9(xn9 xn9Var) {
-        this.a = xn9Var;
+    public gn9(nn9 nn9Var) {
+        this.a = nn9Var;
     }
 
-    public final void a(kl0 kl0Var) {
-        kl0 kl0Var2;
-        xn9 xn9Var = this.a;
-        ArrayList arrayList = xn9Var.t3;
-        int indexOf = arrayList.indexOf(kl0Var);
-        if (indexOf >= 0 && xn9.A3(kl0Var)) {
-            int T3 = xn9Var.T3(indexOf);
-            if (T3 >= arrayList.size()) {
-                T3 = arrayList.size() - 1;
-            }
-            lm9 lm9Var = xn9Var.R3;
-            if (lm9Var != null) {
-                lm9Var.d();
-            }
-            while (T3 >= indexOf) {
-                arrayList.remove(T3);
-                T3--;
-            }
-            kl0 kl0Var3 = null;
-            if (indexOf > 0) {
-                kl0Var2 = (kl0) arrayList.get(indexOf - 1);
-            } else {
-                kl0Var2 = null;
-            }
-            if (kl0Var2 != null && !kl0Var2.i && !xn9.A3(kl0Var2) && !xn9.H3(kl0Var2.b)) {
-                kl0Var3 = kl0Var2;
-            }
-            if (arrayList.isEmpty()) {
-                kl0Var3 = new kl0(new TL_iv.pageBlockParagraph(), 0, 0);
-                arrayList.add(kl0Var3);
-            }
-            xn9Var.g3.O(false);
-            lm9 lm9Var2 = xn9Var.R3;
-            if (lm9Var2 != null) {
-                lm9Var2.h();
-            }
-            if (kl0Var3 != null) {
-                xn9Var.post(new sm9(xn9Var, kl0Var3, (byte) 23));
+    @Override
+    public final boolean A() {
+        return false;
+    }
+
+    @Override
+    public final long a() {
+        return 0L;
+    }
+
+    @Override
+    public final boolean b() {
+        return false;
+    }
+
+    @Override
+    public final boolean c() {
+        return false;
+    }
+
+    @Override
+    public final int f() {
+        return 0;
+    }
+
+    @Override
+    public final boolean h() {
+        return false;
+    }
+
+    @Override
+    public final void j(int i) {
+        tm9 focusedEditTextOrNull;
+        boolean z = false;
+        nn9 nn9Var = this.a;
+        if (i != 0 && (focusedEditTextOrNull = nn9Var.Q.getFocusedEditTextOrNull()) != null) {
+            nn9Var.S0 = focusedEditTextOrNull;
+            nn9Var.T0 = Math.max(0, focusedEditTextOrNull.getSelectionEnd());
+        }
+        if (i != 0) {
+            z = true;
+        }
+        nn9Var.D0 = z;
+        nn9Var.b0(z);
+    }
+
+    @Override
+    public final boolean k() {
+        return false;
+    }
+
+    @Override
+    public final boolean l() {
+        tm9 t0 = this.a.t0();
+        if (t0 == null || t0.length() == 0) {
+            return false;
+        }
+        t0.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override
+    public final void m(String str) {
+        nn9 nn9Var = this.a;
+        tm9 t0 = nn9Var.t0();
+        if (t0 != null) {
+            int u0 = nn9Var.u0(t0);
+            try {
+                CharSequence m = ux3.m(str, t0.getPaint().getFontMetricsInt(), false, null, 0);
+                t0.setText(t0.getText().insert(u0, m));
+                int length = u0 + m.length();
+                t0.setSelection(length, length);
+                if (t0 == nn9Var.S0) {
+                    nn9Var.T0 = length;
+                }
+            } catch (Exception unused) {
             }
         }
+    }
+
+    @Override
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override
+    public final void s(ArrayList arrayList) {
+        this.a.presentFragment(new StickersActivity(5, arrayList));
+    }
+
+    @Override
+    public final void v() {
+        this.a.presentFragment(new StickersActivity(0, null));
+    }
+
+    @Override
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        pm pmVar;
+        nn9 nn9Var = this.a;
+        tm9 t0 = nn9Var.t0();
+        if (t0 != null) {
+            int u0 = nn9Var.u0(t0);
+            try {
+                if (str == null) {
+                    str = "😀";
+                }
+                SpannableString spannableString = new SpannableString(str);
+                if (document != null) {
+                    pmVar = new pm(document, t0.getPaint().getFontMetricsInt());
+                } else {
+                    pmVar = new pm(j, t0.getPaint().getFontMetricsInt());
+                }
+                pmVar.cacheType = em.f();
+                spannableString.setSpan(pmVar, 0, spannableString.length(), 33);
+                t0.setText(t0.getText().insert(u0, spannableString));
+                int length = u0 + spannableString.length();
+                t0.setSelection(length, length);
+                if (t0 == nn9Var.S0) {
+                    nn9Var.T0 = length;
+                }
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final boolean z() {
+        return this.a.D0;
+    }
+
+    @Override
+    public final void n() {
+    }
+
+    @Override
+    public final void p() {
+    }
+
+    @Override
+    public final void t() {
+    }
+
+    @Override
+    public final void g(qdc qdcVar) {
+    }
+
+    @Override
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override
+    public final void r(int i) {
+    }
+
+    @Override
+    public final void y(long j) {
+    }
+
+    @Override
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override
+    public final void x(View view, TLRPC.Document document, String str, Object obj, a97 a97Var, boolean z, int i) {
     }
 }

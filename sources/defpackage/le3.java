@@ -1,58 +1,77 @@
 package defpackage;
-public final class le3 implements jw7 {
-    public final iw7 a;
-    public final long b;
-    public final long c;
-    public final rib d;
-    public byte e;
-    public long f;
-    public long h;
-    public long n;
-    public long r;
-    public long s;
-    public long w;
-    public long x;
+public final class le3 {
+    public final String a;
+    public int b;
+    public long c;
+    public final d47 d;
+    public boolean e;
+    public boolean f;
+    public final me3 g;
 
-    public le3(rib ribVar, long j, long j2, long j3, long j4, boolean z) {
-        boolean z2;
-        if (j >= 0 && j2 > j) {
-            z2 = true;
+    public le3(me3 me3Var, String str, int i, d47 d47Var) {
+        long j;
+        this.g = me3Var;
+        this.a = str;
+        this.b = i;
+        if (d47Var == null) {
+            j = -1;
         } else {
-            z2 = false;
+            j = d47Var.d;
         }
-        v2f.f(z2);
-        this.d = ribVar;
-        this.b = j;
-        this.c = j2;
-        if (j3 != j2 - j && !z) {
-            this.e = (byte) 0;
-        } else {
-            this.f = j4;
-            this.e = (byte) 4;
+        this.c = j;
+        if (d47Var != null && d47Var.c()) {
+            this.d = d47Var;
         }
-        this.a = new iw7();
     }
 
-    @Override
-    public final k4a D() {
-        if (this.f != 0) {
-            return new ke3(this);
+    public final boolean a(ck ckVar) {
+        d47 d47Var = ckVar.d;
+        nzb nzbVar = ckVar.b;
+        if (d47Var == null) {
+            if (this.b != ckVar.c) {
+                return true;
+            }
+            return false;
         }
-        return null;
+        long j = this.c;
+        if (j != -1) {
+            if (d47Var.d <= j) {
+                d47 d47Var2 = this.d;
+                if (d47Var2 != null) {
+                    int i = d47Var2.b;
+                    int b = nzbVar.b(d47Var.a);
+                    int b2 = nzbVar.b(d47Var2.a);
+                    if (d47Var.d >= d47Var2.d && b >= b2) {
+                        if (b <= b2) {
+                            if (d47Var.c()) {
+                                int i2 = d47Var.b;
+                                int i3 = d47Var.c;
+                                if (i2 <= i) {
+                                    if (i2 == i && i3 > d47Var2.c) {
+                                        return true;
+                                    }
+                                    return false;
+                                }
+                                return true;
+                            }
+                            int i4 = d47Var.e;
+                            if (i4 == -1 || i4 > i) {
+                                return true;
+                            }
+                            return false;
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final long o(defpackage.cd3 r31) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.le3.o(cd3):long");
-    }
-
-    @Override
-    public final void p0(long j) {
-        this.n = hic.j(j, 0L, this.f - 1);
-        this.e = (byte) 2;
-        this.r = this.b;
-        this.s = this.c;
-        this.w = 0L;
-        this.x = this.f;
+    public final boolean b(defpackage.nzb r7, defpackage.nzb r8) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.le3.b(nzb, nzb):boolean");
     }
 }

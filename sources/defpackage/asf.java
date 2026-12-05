@@ -1,18 +1,17 @@
 package defpackage;
-public interface asf {
-    void a(Object obj);
 
-    boolean b(cqf cqfVar, cqf cqfVar2);
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+public abstract class asf {
+    public static final Charset a;
+    public static final byte[] b;
 
-    void c(Object obj, Object obj2);
-
-    int d(cqf cqfVar);
-
-    int e(cqf cqfVar);
-
-    boolean f(Object obj);
-
-    void g(Object obj, gxd gxdVar);
-
-    cqf zzc();
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+    }
 }

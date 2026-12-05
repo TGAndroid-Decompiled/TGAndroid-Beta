@@ -1,31 +1,34 @@
 package defpackage;
 
-import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
 public final class xu1 implements Runnable {
     public final byte a;
-    public final md2 b;
-    public final RectF c;
+    public final lv1 b;
+    public final TLRPC.Chat c;
 
-    public xu1(md2 md2Var, RectF rectF, byte b) {
+    public xu1(lv1 lv1Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = md2Var;
-        this.c = rectF;
+        this.b = lv1Var;
+        this.c = chat;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        RectF rectF = this.c;
-        md2 md2Var = this.b;
+        TLRPC.Chat chat = this.c;
+        lv1 lv1Var = this.b;
         switch (b) {
             case 0:
-                pl.f3(new xu1(md2Var, rectF, (byte) 1), 400L);
+                c41.b0(lv1Var.a).Q(2131623990, 36, ag6.a0(null, null, 2131742335, chat.title)).k(true);
+                return;
+            case 1:
+                lv1Var.m(chat);
+                return;
+            case 2:
+                lv1Var.a(chat);
                 return;
             default:
-                if (md2Var.getScrimBlockBounds() == rectF) {
-                    md2Var.setScrimBlockBounds(null);
-                    return;
-                }
+                lv1Var.a.Aa(chat);
                 return;
         }
     }

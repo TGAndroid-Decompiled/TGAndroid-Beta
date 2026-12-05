@@ -1,30 +1,32 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class rjd extends bid {
-    public final vjd r;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class rjd extends c4 {
+    public static final Parcelable.Creator<rjd> CREATOR = new shd((byte) 18);
+    public final String a;
 
-    public rjd(vjd vjdVar) {
-        super((byte) 2);
-        this.r = vjdVar;
+    public rjd(String str) {
+        n4f.h(str);
+        this.a = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rjd)) {
+            return false;
+        }
+        return this.a.equals(((rjd) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
     @Override
-    public final Object get(int i) {
-        vjd vjdVar = this.r;
-        bgf.a(i, vjdVar.w);
-        Object[] objArr = vjdVar.s;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final int size() {
-        return this.r.w;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 1, this.a);
+        q6f.s(parcel, r);
     }
 }

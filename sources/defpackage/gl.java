@@ -6,13 +6,13 @@ import android.view.View;
 public final class gl extends ClickableSpan {
     public final int a;
     public final int b;
-    public final stb c;
+    public final hvb c;
     public final Runnable d;
 
-    public gl(int i, int i2, stb stbVar, Runnable runnable) {
+    public gl(int i, int i2, hvb hvbVar, Runnable runnable) {
         this.a = i;
         this.b = i2;
-        this.c = stbVar;
+        this.c = hvbVar;
         this.d = runnable;
     }
 
@@ -37,7 +37,7 @@ public final class gl extends ClickableSpan {
         textPaint.setUnderlineText(z);
         int i2 = this.b;
         if (i2 >= 0) {
-            textPaint.setColor(wtb.v0(i2, this.c));
+            textPaint.setColor(lvb.v0(i2, this.c));
         }
         if (i == 2) {
             textPaint.setTypeface(pl.o());

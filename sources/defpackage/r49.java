@@ -1,42 +1,52 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-public final class r49 implements Runnable {
-    public final byte a = 1;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class r49 extends c4 {
+    public static final Parcelable.Creator<r49> CREATOR = new shd((byte) 29);
+    public final String a;
     public final String b;
-    public final qic c;
-    public final e d;
+    public final String c;
 
-    public r49(String str, qic qicVar, e eVar) {
-        this.b = str;
-        this.c = qicVar;
-        this.d = eVar;
+    public r49(String str, String str2, String str3) {
+        n4f.h(str);
+        this.a = str;
+        n4f.h(str2);
+        this.b = str2;
+        this.c = str3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof r49)) {
+            return false;
+        }
+        r49 r49Var = (r49) obj;
+        if (!k3f.a(this.a, r49Var.a) || !k3f.a(this.b, r49Var.b) || !k3f.a(this.c, r49Var.c)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return a10.k(sb, this.c, "'}");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.d;
-        qic qicVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                u49.p(eVar, 0, new r49(str, qicVar, eVar));
-                return;
-            default:
-                if (str != null) {
-                    qicVar.a(str);
-                    return;
-                } else {
-                    c41.b0(eVar).N(qf6.M0(2131745573, null), qf6.M0(2131751062, null)).j();
-                    return;
-                }
-        }
-    }
-
-    public r49(e eVar, String str, qic qicVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = qicVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.l(parcel, 4, this.c);
+        q6f.s(parcel, r);
     }
 }

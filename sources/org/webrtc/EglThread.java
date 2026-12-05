@@ -85,9 +85,9 @@ public class EglThread implements RenderSynchronizer.Listener {
         HandlerThread handlerThread = new HandlerThread("EglThread");
         handlerThread.start();
         HandlerWithExceptionCallbacks handlerWithExceptionCallbacks = new HandlerWithExceptionCallbacks(handlerThread.getLooper());
-        EglBase.EglConnection eglConnection = (EglBase.EglConnection) ThreadUtils.invokeAtFrontUninterruptibly(handlerWithExceptionCallbacks, new i93(context, iArr, (byte) 3));
+        EglBase.EglConnection eglConnection = (EglBase.EglConnection) ThreadUtils.invokeAtFrontUninterruptibly(handlerWithExceptionCallbacks, new h93(context, iArr, (byte) 3));
         if (releaseMonitor == null) {
-            releaseMonitor = new yt3((byte) 4);
+            releaseMonitor = new zt3((byte) 4);
         }
         return new EglThread(releaseMonitor, handlerWithExceptionCallbacks, eglConnection, renderSynchronizer);
     }
@@ -102,7 +102,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (context instanceof EglBase10.Context) {
             return new EglBase10Impl.EglConnection(((EglBase10.Context) context).getRawContext(), iArr);
         }
-        pf6.i("Unrecognized Context");
+        zf6.i("Unrecognized Context");
         return null;
     }
 
@@ -142,7 +142,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         if (eglConnection instanceof EglBase10Impl.EglConnection) {
             return new EglBase10Impl((EglBase10Impl.EglConnection) eglConnection);
         }
-        pf6.i("Unrecognized EglConnection");
+        zf6.i("Unrecognized EglConnection");
         return null;
     }
 
@@ -152,12 +152,12 @@ public class EglThread implements RenderSynchronizer.Listener {
 
     @Override
     public void onRenderWindowClose() {
-        this.handler.post(new cx3(this, (byte) 1));
+        this.handler.post(new dx3(this, (byte) 1));
     }
 
     @Override
     public void onRenderWindowOpen() {
-        this.handler.post(new cx3(this, (byte) 0));
+        this.handler.post(new dx3(this, (byte) 0));
     }
 
     public void release() {
@@ -171,7 +171,7 @@ public class EglThread implements RenderSynchronizer.Listener {
         HandlerWithExceptionCallbacks handlerWithExceptionCallbacks = this.handler;
         EglBase.EglConnection eglConnection = this.eglConnection;
         Objects.requireNonNull(eglConnection);
-        handlerWithExceptionCallbacks.post(new cf3(eglConnection, (byte) 26));
+        handlerWithExceptionCallbacks.post(new bf3(eglConnection, (byte) 26));
         this.handler.getLooper().quitSafely();
     }
 

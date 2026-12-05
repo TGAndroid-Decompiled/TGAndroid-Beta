@@ -1,17 +1,6 @@
 package defpackage;
-public final class n3e implements xv7 {
-    public static final n3e a = new Object();
+public interface n3e {
+    boolean zza(Class cls);
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    d7e zzb(Class cls);
 }

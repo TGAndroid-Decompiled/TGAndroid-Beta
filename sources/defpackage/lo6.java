@@ -1,20 +1,30 @@
 package defpackage;
+public final class lo6 implements q96 {
+    public final r96 a;
+    public final mo6 b;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class lo6 extends c4 {
-    public static final Parcelable.Creator<lo6> CREATOR = new y9e((byte) 22);
-    public final String a;
-
-    public lo6(String str) {
-        u2f.i(str, "json must not be null");
-        this.a = str;
+    public lo6(mo6 mo6Var, r96 r96Var) {
+        this.b = mo6Var;
+        this.a = r96Var;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.s(parcel, r);
+    public final void e() {
+        this.b.d.k0();
+    }
+
+    @Override
+    public final void f() {
+        no6 no6Var = this.b.d;
+        no6Var.m0 = new gx5(this.a.getContext(), no6Var.e, no6Var.d, no6Var.l0, no6Var, no6Var.n, true, no6Var.h);
+        no6Var.m0.show();
+    }
+
+    @Override
+    public final void a() {
+    }
+
+    @Override
+    public final void h() {
     }
 }

@@ -1,88 +1,220 @@
 package defpackage;
-
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.Components.RadioButton;
-public final class ld8 extends FrameLayout {
-    public final TextView a;
-    public final LinearLayout b;
-    public View.OnClickListener c;
+public final class ld8 implements zdc {
+    public final fx3 a;
+    public final af1 b = new af1(10, new byte[10]);
+    public byte c = 0;
     public int d;
-    public final int[] e;
+    public h0c e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
 
-    public ld8(Context context) {
-        super(context);
-        this.e = new int[]{0, -45747, -753630, -13056, -8269183, -9321002, -16747844, -10080879};
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setGravity(5);
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, sye.d(80, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(0);
-        for (int i = 0; i < this.e.length; i++) {
-            RadioButton radioButton = new RadioButton(context);
-            radioButton.setSize(pl.M(20.0f));
-            radioButton.setTag(Integer.valueOf(i));
-            this.b.addView(radioButton, sye.l(1.0f / this.e.length, 0, -1));
-            radioButton.setOnClickListener(new ov7(this, (byte) 11));
-        }
-        addView(this.b, sye.d(-1, 40.0f, 51, 96.0f, 0.0f, 24.0f, 0.0f));
+    public ld8(fx3 fx3Var) {
+        this.a = fx3Var;
     }
 
-    public final void a(int i, String str) {
-        this.d = i;
-        this.a.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        boolean z2;
-        int i;
-        LinearLayout linearLayout = this.b;
-        int childCount = linearLayout.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            View childAt = linearLayout.getChildAt(i2);
-            if (childAt instanceof RadioButton) {
-                RadioButton radioButton = (RadioButton) childAt;
-                int intValue = ((Integer) radioButton.getTag()).intValue();
-                int[] iArr = this.e;
-                if (this.d == iArr[intValue]) {
-                    z2 = true;
+    @Override
+    public final void a(int i, l48 l48Var) {
+        int i2;
+        byte b;
+        byte b2;
+        int i3;
+        long j;
+        this.e.getClass();
+        int i4 = i & 1;
+        int i5 = -1;
+        byte b3 = 2;
+        int i6 = 0;
+        byte b4 = 3;
+        fx3 fx3Var = this.a;
+        if (i4 != 0) {
+            byte b5 = this.c;
+            if (b5 != 0 && b5 != 1) {
+                if (b5 != 2) {
+                    if (b5 == 3) {
+                        if (this.j != -1) {
+                            qnd.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                        }
+                        fx3Var.e();
+                    } else {
+                        xob.b();
+                        return;
+                    }
                 } else {
-                    z2 = false;
+                    qnd.f("PesReader", "Unexpected start indicator reading extended header");
                 }
-                radioButton.a(z2, z);
-                if (intValue == 0) {
-                    i = -1;
-                } else {
-                    i = iArr[intValue];
-                }
-                radioButton.b(i, i);
             }
+            if (l48Var.c == 0) {
+                fx3Var.f();
+            }
+            this.c = (byte) 1;
+            this.d = 0;
+        }
+        int i7 = i;
+        while (l48Var.a() > 0) {
+            byte b6 = this.c;
+            if (b6 != 0) {
+                af1 af1Var = this.b;
+                if (b6 != 1) {
+                    if (b6 != b3) {
+                        if (b6 == b4) {
+                            int a = l48Var.a();
+                            int i8 = this.j;
+                            if (i8 == i5) {
+                                i3 = i6;
+                            } else {
+                                i3 = a - i8;
+                            }
+                            if (i3 > 0) {
+                                a -= i3;
+                                l48Var.M(l48Var.b + a);
+                            }
+                            fx3Var.b(l48Var);
+                            int i9 = this.j;
+                            if (i9 != i5) {
+                                int i10 = i9 - a;
+                                this.j = i10;
+                                if (i10 == 0) {
+                                    fx3Var.e();
+                                    this.c = (byte) 1;
+                                    this.d = i6;
+                                }
+                            }
+                            i2 = i6;
+                            b = b4;
+                        } else {
+                            xob.b();
+                            return;
+                        }
+                    } else {
+                        if (b(l48Var, af1Var.b, Math.min(10, this.i)) && b(l48Var, null, this.i)) {
+                            af1Var.l(i6);
+                            int i11 = 4;
+                            if (this.f) {
+                                af1Var.n(4);
+                                af1Var.n(1);
+                                af1Var.n(1);
+                                long f = (af1Var.f(b4) << 30) | (af1Var.f(15) << 15) | af1Var.f(15);
+                                af1Var.n(1);
+                                if (!this.h && this.g) {
+                                    af1Var.n(4);
+                                    af1Var.n(1);
+                                    af1Var.n(1);
+                                    af1Var.n(1);
+                                    this.e.b((af1Var.f(b4) << 30) | (af1Var.f(15) << 15) | af1Var.f(15));
+                                    this.h = true;
+                                }
+                                j = this.e.b(f);
+                            } else {
+                                j = -9223372036854775807L;
+                            }
+                            if (!this.k) {
+                                i11 = 0;
+                            }
+                            i7 |= i11;
+                            fx3Var.g(i7, j);
+                            this.c = (byte) 3;
+                            this.d = 0;
+                            b4 = 3;
+                            i5 = -1;
+                            b3 = 2;
+                            i6 = 0;
+                        } else {
+                            b = b4;
+                            i2 = i6;
+                        }
+                    }
+                } else {
+                    b = b4;
+                    if (b(l48Var, af1Var.b, 9)) {
+                        if (e()) {
+                            b2 = 2;
+                        } else {
+                            b2 = 0;
+                        }
+                        this.c = b2;
+                        i2 = 0;
+                        this.d = 0;
+                    } else {
+                        i2 = 0;
+                    }
+                }
+            } else {
+                i2 = i6;
+                b = b4;
+                l48Var.O(l48Var.a());
+            }
+            b4 = b;
+            i6 = i2;
+            i5 = -1;
+            b3 = 2;
         }
     }
 
-    public int getCurrentColor() {
-        return this.d;
+    public final boolean b(l48 l48Var, byte[] bArr, int i) {
+        int min = Math.min(l48Var.a(), i - this.d);
+        if (min <= 0) {
+            return true;
+        }
+        if (bArr == null) {
+            l48Var.O(min);
+        } else {
+            l48Var.k(this.d, min, bArr);
+        }
+        int i2 = this.d + min;
+        this.d = i2;
+        if (i2 == i) {
+            return true;
+        }
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(40.0f), 1073741824));
+    public final void c(h0c h0cVar, ga4 ga4Var, ydc ydcVar) {
+        this.e = h0cVar;
+        this.a.h(ga4Var, ydcVar);
     }
 
     @Override
-    public void setOnClickListener(View.OnClickListener onClickListener) {
-        this.c = onClickListener;
+    public final void d() {
+        this.c = (byte) 0;
+        this.d = 0;
+        this.h = false;
+        this.a.d();
+    }
+
+    public final boolean e() {
+        af1 af1Var = this.b;
+        af1Var.l(0);
+        int f = af1Var.f(24);
+        if (f != 1) {
+            a10.p(f, "Unexpected start code prefix: ", "PesReader");
+            this.j = -1;
+            return false;
+        }
+        af1Var.n(8);
+        int f2 = af1Var.f(16);
+        af1Var.n(5);
+        this.k = af1Var.e();
+        af1Var.n(2);
+        this.f = af1Var.e();
+        this.g = af1Var.e();
+        af1Var.n(6);
+        int f3 = af1Var.f(8);
+        this.i = f3;
+        if (f2 == 0) {
+            this.j = -1;
+            return true;
+        }
+        int i = (f2 - 3) - f3;
+        this.j = i;
+        if (i < 0) {
+            qnd.f("PesReader", "Found negative packet payload size: " + this.j);
+            this.j = -1;
+        }
+        return true;
     }
 }

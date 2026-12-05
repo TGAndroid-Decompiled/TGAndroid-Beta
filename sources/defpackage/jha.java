@@ -1,18 +1,29 @@
 package defpackage;
-public final class jha extends yy2 {
-    public Object a;
-    public final kha b;
-    public int c;
 
-    public jha(kha khaVar, yy2 yy2Var) {
-        super(yy2Var);
-        this.b = khaVar;
+import org.telegram.ui.SessionsActivity;
+public final class jha implements Runnable {
+    public final byte a;
+    public final SessionsActivity b;
+    public final boolean c;
+
+    public jha(SessionsActivity sessionsActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
+        this.c = z;
     }
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= Integer.MIN_VALUE;
-        return this.b.c(null, this);
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                sessionsActivity.p0(z);
+                return;
+            default:
+                sessionsActivity.p0(z);
+                return;
+        }
     }
 }

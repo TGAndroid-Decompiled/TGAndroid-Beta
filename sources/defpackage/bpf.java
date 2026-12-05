@@ -1,3 +1,7 @@
 package defpackage;
-public abstract class bpf {
+
+import java.io.Closeable;
+import java.util.HashMap;
+public abstract class bpf implements Closeable {
+    public static final HashMap a = new HashMap();
 }

@@ -1,5 +1,5 @@
 package defpackage;
-public final class x80 extends xk2 {
+public final class x80 extends wk2 {
     public final u80 a;
 
     public x80(u80 u80Var) {
@@ -8,11 +8,11 @@ public final class x80 extends xk2 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof xk2) {
-                xk2 xk2Var = (xk2) obj;
-                Object obj2 = wk2.a;
+            if (obj instanceof wk2) {
+                wk2 wk2Var = (wk2) obj;
+                Object obj2 = vk2.a;
                 if (obj2.equals(obj2)) {
-                    if (this.a.equals(((x80) xk2Var).a)) {
+                    if (this.a.equals(((x80) wk2Var).a)) {
                         return true;
                     }
                     return false;
@@ -25,10 +25,10 @@ public final class x80 extends xk2 {
     }
 
     public final int hashCode() {
-        return ((wk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
+        return ((vk2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ClientInfo{clientType=" + wk2.a + ", androidClientInfo=" + this.a + "}";
+        return "ClientInfo{clientType=" + vk2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

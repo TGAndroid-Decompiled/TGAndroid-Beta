@@ -1,6 +1,10 @@
 package defpackage;
-public interface en2 {
-    void onActionViewCollapsed();
 
-    void onActionViewExpanded();
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+public final class en2 extends CharacterStyle {
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.65f));
+    }
 }

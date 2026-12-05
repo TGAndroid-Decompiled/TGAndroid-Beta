@@ -34,16 +34,16 @@ public final class rh implements View.OnClickListener {
                 ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new og(i, (b61) frameLayout, (ly0) obj, this.c));
                 return;
             default:
-                kk1 kk1Var = (kk1) frameLayout;
+                jk1 jk1Var = (jk1) frameLayout;
                 Activity activity = (Activity) obj;
                 if (view.isEnabled()) {
-                    b61 b61Var = kk1Var.J0;
+                    b61 b61Var = jk1Var.J0;
                     if (!b61Var.R) {
                         b61Var.setLoading(true);
                         TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
                         int i2 = this.b;
-                        tL_payments_getStarsRevenueAdsAccountUrl.peer = ah7.s1(i2).j1(this.c);
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new yl(kk1Var, activity, (byte) 12));
+                        tL_payments_getStarsRevenueAdsAccountUrl.peer = kh7.s1(i2).j1(this.c);
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new yl(jk1Var, activity, (byte) 12));
                         return;
                     }
                     return;
@@ -52,8 +52,8 @@ public final class rh implements View.OnClickListener {
         }
     }
 
-    public rh(kk1 kk1Var, int i, long j, Activity activity) {
-        this.d = kk1Var;
+    public rh(jk1 jk1Var, int i, long j, Activity activity) {
+        this.d = jk1Var;
         this.b = i;
         this.c = j;
         this.e = activity;

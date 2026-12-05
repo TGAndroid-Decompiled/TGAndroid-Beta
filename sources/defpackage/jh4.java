@@ -1,28 +1,32 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class jh4 implements RequestDelegate {
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class jh4 implements DialogInterface.OnDismissListener {
     public final byte a;
-    public final hi4 b;
+    public final EditTextBoldCursor b;
 
-    public jh4(hi4 hi4Var, byte b) {
+    public jh4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = hi4Var;
+        this.b = editTextBoldCursor;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        hi4 hi4Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                pl.e3(new d24(hi4Var, tLObject, (byte) 27));
+                pl.v1(editTextBoldCursor);
+                return;
+            case 1:
+                pl.v1(editTextBoldCursor);
+                return;
+            case 2:
+                pl.v1(editTextBoldCursor);
                 return;
             default:
-                hi4Var.getClass();
-                pl.e3(new ex2(hi4Var, tL_error, tLObject, (byte) 29));
+                pl.v1(editTextBoldCursor);
                 return;
         }
     }

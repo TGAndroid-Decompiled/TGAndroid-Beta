@@ -30,23 +30,23 @@ public final class oq implements PopupWindow.OnDismissListener {
                 }
                 return;
             default:
-                dy5 dy5Var = (dy5) obj2;
-                dy5Var.m = null;
-                dy5Var.w((ViewGroup) obj);
-                View view2 = dy5Var.A0;
+                ny5 ny5Var = (ny5) obj2;
+                ny5Var.m = null;
+                ny5Var.w((ViewGroup) obj);
+                View view2 = ny5Var.H0;
                 if (view2 != null) {
                     view2.setPressed(false);
-                    dy5Var.A0 = null;
+                    ny5Var.H0 = null;
                 }
-                if (dy5Var.z0 != null && (view = dy5Var.f) != null) {
+                if (ny5Var.G0 != null && (view = ny5Var.f) != null) {
                     view.setOnTouchListener(null);
                 }
-                dy5Var.z0 = null;
-                dy5Var.Q();
-                Runnable runnable = dy5Var.p;
+                ny5Var.G0 = null;
+                ny5Var.Q();
+                Runnable runnable = ny5Var.p;
                 if (runnable != null) {
                     runnable.run();
-                    dy5Var.p = null;
+                    ny5Var.p = null;
                     return;
                 }
                 return;

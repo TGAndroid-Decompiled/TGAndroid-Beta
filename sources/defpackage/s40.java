@@ -1,26 +1,26 @@
 package defpackage;
 public interface s40 {
-    void A();
+    void I(tj5 tj5Var);
 
-    void A0(long j, int i, long j2);
+    void W();
 
-    void K(lj5 lj5Var);
+    void d0(Exception exc);
 
-    void Y();
+    void e(int i);
 
-    void f(int i);
-
-    void g0(Exception exc);
+    void f0();
 
     void i(boolean z);
 
-    void j0();
-
     void m(long j);
 
-    void s(lj5 lj5Var);
+    void r(tj5 tj5Var);
 
-    void u0();
+    void t0();
 
-    void z();
+    void u();
+
+    void y();
+
+    void z0(long j, int i, long j2);
 }

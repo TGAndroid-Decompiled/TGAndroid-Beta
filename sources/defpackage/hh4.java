@@ -1,32 +1,40 @@
 package defpackage;
 
-import org.telegram.tgnet.tl.TL_chatlists;
-public final class hh4 implements qic {
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+public final class hh4 implements TextView.OnEditorActionListener {
     public final byte a;
-    public final hi4 b;
+    public final AlertDialog$Builder b;
 
-    public hh4(hi4 hi4Var, byte b) {
+    public hh4(AlertDialog$Builder alertDialog$Builder, byte b) {
         this.a = b;
-        this.b = hi4Var;
+        this.b = alertDialog$Builder;
     }
 
     @Override
-    public final void a(Object obj) {
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        hi4 hi4Var = this.b;
+        AlertDialog$Builder alertDialog$Builder = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                hi4Var.finishFragment();
-                return;
+                pl.v1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             case 1:
-            case 3:
-                hi4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                return;
+                pl.v1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             case 2:
+                pl.v1(textView);
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return false;
             default:
-                hi4Var.r0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                return;
+                if (i != 5) {
+                    return false;
+                }
+                alertDialog$Builder.a.c(-1).callOnClick();
+                return true;
         }
     }
 }

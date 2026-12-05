@@ -1,12 +1,14 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class p4d {
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
+import android.widget.FrameLayout;
+import java.util.HashSet;
+public final class p4d extends FrameLayout implements evb {
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.a7));
+    }
 
-    public p4d(int i) {
-        this.a = i;
+    @Override
+    public final void updateColors() {
     }
 }

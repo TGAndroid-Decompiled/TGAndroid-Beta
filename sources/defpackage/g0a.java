@@ -1,22 +1,37 @@
 package defpackage;
-public final class g0a {
-    public static final g0a a;
-    public static final g0a b;
-    public static final g0a[] c;
 
-    static {
-        ?? r0 = new Enum("LINE", 0);
-        a = r0;
-        ?? r1 = new Enum("TAB", 1);
-        b = r1;
-        c = new g0a[]{r0, r1};
+import java.io.Closeable;
+public final class g0a implements m76, Closeable {
+    public final String a;
+    public final f0a b;
+    public boolean c;
+
+    public g0a(String str, f0a f0aVar) {
+        this.a = str;
+        this.b = f0aVar;
     }
 
-    public static g0a valueOf(String str) {
-        return (g0a) Enum.valueOf(g0a.class, str);
+    public final void a(bp bpVar, h76 h76Var) {
+        bpVar.getClass();
+        h76Var.getClass();
+        if (!this.c) {
+            this.c = true;
+            h76Var.a(this);
+            bpVar.f(this.a, this.b.e);
+            return;
+        }
+        xob.c("Already attached to lifecycleOwner");
     }
 
-    public static g0a[] values() {
-        return (g0a[]) c.clone();
+    @Override
+    public final void b(p76 p76Var, f76 f76Var) {
+        if (f76Var == f76.ON_DESTROY) {
+            this.c = false;
+            p76Var.m().b(this);
+        }
+    }
+
+    @Override
+    public final void close() {
     }
 }

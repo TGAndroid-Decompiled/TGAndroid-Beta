@@ -1,293 +1,385 @@
 package defpackage;
 
-import android.content.Intent;
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-public final class dgb implements CameraView.CameraViewDelegate, nd, kkc, udb, lw7, had, afb {
-    public final byte a;
-    public final ohb b;
+public abstract class dgb extends FrameLayout implements View.OnClickListener {
+    public final um E;
+    private final Path F;
+    public Bitmap G;
+    public boolean H;
+    public bgb a;
+    public bgb b;
+    public ok5 c;
+    public final FrameLayout d;
+    public final Matrix e;
+    public final float[] f;
+    public final dc8 h;
+    public final w73 n;
+    public ArrayList r;
+    public final Rect s;
+    public final RectF w;
+    public final Paint x;
+    public final um y;
 
-    public dgb(ohb ohbVar, byte b) {
-        this.a = b;
-        this.b = ohbVar;
+    public dgb(Context context, dc8 dc8Var, w73 w73Var) {
+        super(context);
+        this.a = null;
+        this.b = null;
+        this.c = null;
+        this.e = new Matrix();
+        this.f = new float[2];
+        this.s = new Rect();
+        this.w = new RectF();
+        Paint paint = new Paint(1);
+        this.x = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        paint.setColor(-1);
+        this.F = new Path();
+        this.H = false;
+        this.h = dc8Var;
+        this.n = w73Var;
+        this.y = new um(dc8Var, 0L, 120L, new LinearInterpolator());
+        this.E = new um(dc8Var, 0L, 360L, j63.h);
+        setClipChildren(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.d = frameLayout;
+        addView(frameLayout);
+        setLayerType(2, null);
     }
 
-    @Override
-    public final void a(mi4 mi4Var) {
-        wdb wdbVar;
-        os6 os6Var;
-        if (mi4Var != null && (wdbVar = this.b.L1) != null && (os6Var = wdbVar.a1) != null) {
-            mi4Var.c(new oz3(os6Var, (byte) 2));
-        }
-    }
-
-    @Override
-    public final void b(float f) {
-        ohb ohbVar = this.b;
-        tgb tgbVar = ohbVar.C0;
-        if (tgbVar != null) {
-            ohbVar.U1 = f;
-            tgbVar.setZoom(f);
-        }
-        ohbVar.j0(true);
-    }
-
-    @Override
-    public final void c(final qfb qfbVar, final boolean z, final boolean z2, boolean z3, final boolean z4, final TLRPC.InputPeer inputPeer, final int i, ieb iebVar, final jcb jcbVar) {
-        int i2 = 0;
-        switch (this.a) {
-            case 11:
-                ArrayList arrayList = qfbVar.b;
-                ohb ohbVar = this.b;
-                if (ohbVar.L1 != null) {
-                    ohbVar.Y0.x(5, true);
-                    ohbVar.L1.E0 = qfbVar;
-                    int i3 = ohbVar.c;
-                    int i4 = ufb.a;
-                    SerializedData serializedData = new SerializedData(true);
-                    ufb.c(serializedData, qfbVar);
-                    SerializedData serializedData2 = new SerializedData(serializedData.length());
-                    serializedData.cleanup();
-                    ufb.c(serializedData2, qfbVar);
-                    ah7.s1(i3).a4.edit().putString("story_privacy2", Utilities.f(serializedData2.toByteArray())).apply();
-                    serializedData2.cleanup();
-                    wdb wdbVar = ohbVar.L1;
-                    wdbVar.G0 = z3;
-                    wdbVar.H0 = z2;
-                    wdbVar.F0.clear();
-                    ohbVar.L1.F0.addAll(arrayList);
-                    wdb wdbVar2 = ohbVar.L1;
-                    wdbVar2.l = true;
-                    wdbVar2.v0 = inputPeer;
-                    ArrayList arrayList2 = ohbVar.I1;
-                    if (arrayList2 != null) {
-                        int size = arrayList2.size();
-                        while (i2 < size) {
-                            Object obj = arrayList2.get(i2);
-                            i2++;
-                            wdb wdbVar3 = (wdb) obj;
-                            wdbVar3.E0 = qfbVar;
-                            ArrayList arrayList3 = wdbVar3.F0;
-                            wdbVar3.G0 = z3;
-                            wdbVar3.H0 = z2;
-                            arrayList3.clear();
-                            arrayList3.addAll(arrayList);
-                            wdbVar3.l = true;
-                            wdbVar3.v0 = inputPeer;
-                        }
-                    }
-                    ohbVar.g(new ieb(ohbVar, iebVar, (byte) 6));
-                    return;
+    public static ArrayList a(lfb lfbVar) {
+        if (lfbVar != null && lfbVar.T0 != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < lfbVar.T0.size(); i++) {
+                if (((cmc) lfbVar.T0.get(i)).N instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                    arrayList.add(((cmc) lfbVar.T0.get(i)).N);
                 }
+            }
+            return arrayList;
+        }
+        return null;
+    }
+
+    public abstract void b(boolean z);
+
+    public final void c(TL_stories.StoryItem storyItem, yx3 yx3Var) {
+        ArrayList<TL_stories.MediaArea> arrayList;
+        if (storyItem != null) {
+            arrayList = storyItem.media_areas;
+        } else {
+            arrayList = null;
+        }
+        d(storyItem, arrayList, yx3Var);
+    }
+
+    public final void d(TL_stories.StoryItem storyItem, ArrayList arrayList, yx3 yx3Var) {
+        FrameLayout frameLayout;
+        jhb jhbVar;
+        ArrayList arrayList2 = this.r;
+        if (arrayList != arrayList2 || (arrayList != null && arrayList2 != null && arrayList.size() != this.r.size())) {
+            ok5 ok5Var = this.c;
+            if (ok5Var != null) {
+                ok5Var.f(true);
+                this.c = null;
+            }
+            int i = 0;
+            while (true) {
+                int childCount = getChildCount();
+                frameLayout = this.d;
+                if (i >= childCount) {
+                    break;
+                }
+                View childAt = getChildAt(i);
+                if (childAt != frameLayout) {
+                    removeView(childAt);
+                    i--;
+                }
+                i++;
+            }
+            this.b = null;
+            this.E.e(true, 0.0f);
+            invalidate();
+            b(false);
+            this.r = arrayList;
+            if (arrayList == null) {
                 return;
-            default:
-                String[] strArr = z4 ? new String[0] : new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-                final ohb ohbVar2 = this.b;
-                h2f.b(strArr, strArr, new qic() {
-                    @Override
-                    public final void a(Object obj2) {
-                        boolean z5;
-                        final boolean z6;
-                        TLRPC.InputPeer inputPeer2;
-                        long e;
-                        final ohb ohbVar3 = ohb.this;
-                        int i5 = ohbVar3.c;
-                        boolean booleanValue = ((Boolean) obj2).booleanValue();
-                        final jcb jcbVar2 = jcbVar;
-                        if (!booleanValue) {
-                            jcbVar2.run();
-                            return;
+            }
+            this.H = false;
+            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                TL_stories.MediaArea mediaArea = (TL_stories.MediaArea) arrayList.get(i2);
+                if (mediaArea != null && mediaArea.coordinates != null) {
+                    if (mediaArea instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                        jhb jhbVar2 = new jhb(getContext(), this, (TL_stories.TL_mediaAreaSuggestedReaction) mediaArea, yx3Var);
+                        if (storyItem != null) {
+                            jhbVar2.c(storyItem.views, false);
                         }
-                        tgb tgbVar = ohbVar3.C0;
-                        if (tgbVar != null && !tgbVar.isFrontface()) {
-                            z6 = false;
-                            z5 = true;
-                        } else {
-                            z5 = true;
-                            z6 = true;
-                        }
-                        final TL_stories.TL_startLive tL_startLive = new TL_stories.TL_startLive();
-                        tL_startLive.noforwards = z2 ^ z5;
-                        TLRPC.InputPeer inputPeer3 = inputPeer;
-                        if (inputPeer3 == null) {
-                            inputPeer2 = new TLRPC.TL_inputPeerSelf();
-                        } else {
-                            inputPeer2 = inputPeer3;
-                        }
-                        tL_startLive.peer = inputPeer2;
-                        if (inputPeer3 != null && !(inputPeer3 instanceof TLRPC.TL_inputPeerSelf)) {
-                            e = vh3.m(inputPeer3);
-                        } else {
-                            e = ygc.h(i5).e();
-                        }
-                        final long j = e;
-                        tL_startLive.privacy_rules.addAll(qfbVar.b);
-                        tL_startLive.random_id = Utilities.b.nextLong();
-                        final boolean z7 = z4;
-                        tL_startLive.rtmp_stream = z7;
-                        tL_startLive.messages_enabled = Boolean.valueOf(z);
-                        tL_startLive.send_paid_messages_stars = Long.valueOf(i);
-                        ConnectionsManager.getInstance(i5).sendRequest(tL_startLive, new RequestDelegate() {
-                            @Override
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                pl.e3(new d2b(ohb.this, tLObject, tL_startLive, z7, j, z6, tL_error, jcbVar2));
-                            }
-                        });
-                    }
-                });
-                return;
-        }
-    }
-
-    @Override
-    public final Bitmap h(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b.L1.L.getAbsolutePath(), options);
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        wdb wdbVar = null;
-        ohb ohbVar = this.b;
-        switch (b) {
-            case 1:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    ohbVar.b.startActivity(intent);
-                    return;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
-            case 2:
-            case 4:
-            case 7:
-            case 8:
-            default:
-                wdb wdbVar2 = ohbVar.L1;
-                if (wdbVar2 != null && !wdbVar2.g && ((!wdbVar2.n || wdbVar2.u) && wdbVar2.c)) {
-                    ah7.s1(ohbVar.c).O1().w.b(ohbVar.L1);
-                    ohbVar.L1 = null;
-                } else {
-                    wdbVar = wdbVar2;
-                }
-                if (wdbVar != null && (wdbVar.o || wdbVar.g || (wdbVar.n && !wdbVar.u))) {
-                    ohbVar.p(true);
-                    return;
-                } else {
-                    ohbVar.J(0, true);
-                    return;
-                }
-            case 3:
-                try {
-                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    ohbVar.b.startActivity(intent2);
-                    return;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
-            case 5:
-                try {
-                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    ohbVar.b.startActivity(intent3);
-                    return;
-                } catch (Exception e3) {
-                    ve4.g(e3, true);
-                    return;
-                }
-            case 6:
-                try {
-                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    ohbVar.b.startActivity(intent4);
-                    return;
-                } catch (Exception e4) {
-                    ve4.g(e4, true);
-                    return;
-                }
-            case 9:
-                int i2 = ohbVar.c;
-                wdb wdbVar3 = ohbVar.L1;
-                if (wdbVar3 != null) {
-                    wdbVar3.D0 = ah7.s1(i2).m5();
-                    ohbVar.W1 = !ohbVar.L1.c;
-                    ohbVar.g(null);
-                    ohbVar.j();
-                    ohbVar.k();
-                    ohbVar.x();
-                    wdb wdbVar4 = ohbVar.L1;
-                    wdbVar4.i(true);
-                    wdbVar4.C0 = ohbVar.d1.getText();
-                    ohbVar.L1 = null;
-                    ohbVar.W(wdbVar4, true);
-                    ct3 ct3Var = ah7.s1(i2).O1().w;
-                    if (wdbVar4.c) {
-                        ct3Var.d(wdbVar4);
+                        x6f.a(jhbVar2);
+                        jhbVar = jhbVar2;
+                    } else if (mediaArea instanceof TL_stories.TL_mediaAreaWeather) {
+                        TL_stories.TL_mediaAreaWeather tL_mediaAreaWeather = (TL_stories.TL_mediaAreaWeather) mediaArea;
+                        ?? tLObject = new TLObject();
+                        tLObject.c = tL_mediaAreaWeather.emoji;
+                        tLObject.d = (float) tL_mediaAreaWeather.temperature_c;
+                        xh6 xh6Var = new xh6(getContext(), pl.p);
+                        xh6Var.setMaxWidth(pl.q.x);
+                        xh6Var.setIsVideo(true);
+                        xh6Var.d(nic.t0, tLObject.c);
+                        xh6Var.setText(tLObject.a());
+                        xh6Var.e(3, tL_mediaAreaWeather.color);
+                        jhbVar = new cgb(getContext(), xh6Var, mediaArea);
                     } else {
-                        ArrayList arrayList = ct3Var.b;
-                        if (!wdbVar4.u) {
-                            ct3Var.e(wdbVar4);
-                            wdbVar4.b = Utilities.b.nextLong();
-                            bt3 bt3Var = new bt3(wdbVar4);
-                            arrayList.remove(wdbVar4);
-                            arrayList.add(0, wdbVar4);
-                            ct3Var.a(bt3Var);
+                        jhbVar = new bgb(getContext(), this.h, mediaArea);
+                    }
+                    jhbVar.setOnClickListener(this);
+                    addView(jhbVar);
+                    double d = mediaArea.coordinates.w;
+                }
+            }
+            frameLayout.bringToFront();
+        }
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        boolean z2;
+        Canvas canvas2;
+        RectF rectF;
+        float f;
+        float f2;
+        bgb bgbVar;
+        float measuredHeight;
+        boolean z3;
+        if (view == this.d) {
+            bgb bgbVar2 = this.b;
+            if (bgbVar2 != null && bgbVar2.s && !bgbVar2.x) {
+                z = true;
+            } else {
+                z = false;
+            }
+            float d = this.y.d(z);
+            bgb bgbVar3 = this.b;
+            if (bgbVar3 != null && bgbVar3.x) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            float d2 = this.E.d(z2);
+            int i = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
+            RectF rectF2 = this.w;
+            if (i > 0) {
+                rectF = rectF2;
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), 255, 31);
+                canvas2.drawColor(lvb.p1(d, 402653184));
+                for (int i2 = 0; i2 < getChildCount(); i2++) {
+                    View childAt = getChildAt(i2);
+                    if (childAt instanceof bgb) {
+                        um umVar = ((bgb) childAt).a;
+                        bgb bgbVar4 = this.b;
+                        if (childAt == bgbVar4 && bgbVar4.s) {
+                            z3 = true;
+                        } else {
+                            z3 = false;
+                        }
+                        float d3 = umVar.d(z3);
+                        if (d3 > 0.0f) {
+                            canvas2.save();
+                            rectF.set(childAt.getX(), childAt.getY(), childAt.getX() + childAt.getMeasuredWidth(), childAt.getY() + childAt.getMeasuredHeight());
+                            canvas2.rotate(childAt.getRotation(), rectF.centerX(), rectF.centerY());
+                            int i3 = (int) (d3 * 255.0f);
+                            Paint paint = this.x;
+                            paint.setAlpha(i3);
+                            canvas2.drawRoundRect(rectF, rectF.height() * 0.2f, rectF.height() * 0.2f, paint);
+                            canvas2.restore();
                         }
                     }
-                    ohbVar.J(0, true);
-                    return;
                 }
-                return;
+                f = 0.2f;
+                canvas2.restore();
+            } else {
+                canvas2 = canvas;
+                rectF = rectF2;
+                f = 0.2f;
+            }
+            if ((z2 || d2 > 0.0f) && this.a != null) {
+                Bitmap bitmap = this.G;
+                if (bitmap == null) {
+                    bitmap = ((ac8) this).J.getPlayingBitmap();
+                    this.G = bitmap;
+                }
+                if (bitmap != null) {
+                    canvas2.drawColor(lvb.p1(d2, 805306368));
+                    canvas2.save();
+                    this.F.rewind();
+                    rectF.set(this.a.getX(), this.a.getY(), this.a.getX() + this.a.getMeasuredWidth(), this.a.getY() + this.a.getMeasuredHeight());
+                    bgb bgbVar5 = this.a;
+                    if (bgbVar5.y) {
+                        f2 = bgbVar5.r.a(0.05f);
+                    } else {
+                        f2 = 1.0f;
+                    }
+                    float T1 = pl.T1(1.0f, f2 * 1.05f, d2);
+                    canvas2.scale(T1, T1, rectF.centerX(), rectF.centerY());
+                    canvas2.rotate(this.a.getRotation(), rectF.centerX(), rectF.centerY());
+                    TL_stories.MediaAreaCoordinates mediaAreaCoordinates = this.a.b.coordinates;
+                    if ((mediaAreaCoordinates.flags & 1) != 0) {
+                        measuredHeight = (float) ((mediaAreaCoordinates.radius / 100.0d) * bgbVar.getMeasuredWidth());
+                    } else {
+                        measuredHeight = bgbVar.getMeasuredHeight() * f;
+                    }
+                    this.F.addRoundRect(rectF, measuredHeight, measuredHeight, Path.Direction.CW);
+                    canvas2.clipPath(this.F);
+                    RectF rectF3 = pl.P;
+                    rectF3.set(0.0f, 0.0f, getWidth(), getHeight());
+                    int width = this.G.getWidth();
+                    int height = this.G.getHeight();
+                    Rect rect = this.s;
+                    rect.set(0, 0, width, height);
+                    canvas2.rotate(-this.a.getRotation(), rectF.centerX(), rectF.centerY());
+                    canvas2.drawBitmap(this.G, rect, rectF3, (Paint) null);
+                    canvas2.restore();
+                    canvas2.save();
+                    canvas2.translate(this.a.getX(), this.a.getY());
+                    canvas2.rotate(this.a.getRotation(), this.a.getPivotX(), this.a.getPivotY());
+                    canvas2.scale(this.a.getScaleX() * T1, this.a.getScaleY() * T1, this.a.getPivotX(), this.a.getPivotY());
+                    this.a.b(canvas2);
+                    canvas2.restore();
+                }
+            } else {
+                Bitmap bitmap2 = this.G;
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                    this.G = null;
+                }
+            }
+            invalidate();
+        } else if (view instanceof bgb) {
+            canvas.save();
+            canvas.translate(view.getLeft(), view.getTop());
+            canvas.concat(view.getMatrix());
+            ((bgb) view).a(canvas);
+            canvas.restore();
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public final void e() {
+        if (!this.H) {
+            this.H = true;
+            for (int i = 0; i < getChildCount(); i++) {
+                View childAt = getChildAt(i);
+                if (childAt instanceof bgb) {
+                    bgb bgbVar = (bgb) childAt;
+                    icb icbVar = bgbVar.I;
+                    if (bgbVar.w) {
+                        pl.r(icbVar);
+                        pl.f3(icbVar, 400L);
+                    }
+                }
+            }
+        }
+    }
+
+    public Bitmap getPlayingBitmap() {
+        return null;
+    }
+
+    @Override
+    public final void onClick(android.view.View r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dgb.onClick(android.view.View):void");
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Bitmap bitmap = this.G;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.G = null;
         }
     }
 
     @Override
-    public final void onCameraInit() {
-        ohb ohbVar = this.b;
-        String B = ohbVar.B();
-        String str = null;
-        if (TextUtils.equals(B, ohbVar.E())) {
-            B = null;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            View childAt = getChildAt(i5);
+            if (childAt == this.d) {
+                childAt.layout(0, 0, i3 - i, i4 - i2);
+            } else if (childAt instanceof bgb) {
+                bgb bgbVar = (bgb) childAt;
+                TL_stories.MediaArea mediaArea = bgbVar.b;
+                int measuredWidth = bgbVar.getMeasuredWidth();
+                int measuredHeight = bgbVar.getMeasuredHeight();
+                bgbVar.layout((-measuredWidth) / 2, (-measuredHeight) / 2, measuredWidth / 2, measuredHeight / 2);
+                bgbVar.setTranslationX((float) ((mediaArea.coordinates.x / 100.0d) * getMeasuredWidth()));
+                bgbVar.setTranslationY((float) ((mediaArea.coordinates.y / 100.0d) * getMeasuredHeight()));
+                bgbVar.setRotation((float) mediaArea.coordinates.rotation);
+            } else if (childAt instanceof cgb) {
+                cgb cgbVar = (cgb) childAt;
+                TL_stories.MediaArea mediaArea2 = cgbVar.a;
+                int measuredWidth2 = cgbVar.getMeasuredWidth();
+                int measuredHeight2 = cgbVar.getMeasuredHeight();
+                cgbVar.layout((-measuredWidth2) / 2, (-measuredHeight2) / 2, measuredWidth2 / 2, measuredHeight2 / 2);
+                cgbVar.setTranslationX((float) ((mediaArea2.coordinates.x / 100.0d) * getMeasuredWidth()));
+                cgbVar.setTranslationY((float) ((mediaArea2.coordinates.y / 100.0d) * getMeasuredHeight()));
+                cgbVar.setRotation((float) mediaArea2.coordinates.rotation);
+            }
         }
-        if (ohbVar.g0 == 0) {
-            str = B;
-        }
-        ohbVar.e0(str);
-        iad iadVar = ohbVar.W0;
-        if (iadVar != null) {
-            ohbVar.U1 = 0.0f;
-            iadVar.b(false, 0.0f);
-        }
-        ohbVar.m0(true);
     }
 
     @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        gu5 I0 = pl.I0(d9dVar, false);
-        int i = I0.a;
-        ohb ohbVar = this.b;
-        ohbVar.Z = i;
-        ohbVar.a0 = I0.b;
-        ohbVar.b0 = I0.c;
-        ohbVar.c0 = I0.d;
-        ohbVar.n.requestLayout();
-        return d9d.b;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            FrameLayout frameLayout = this.d;
+            if (childAt == frameLayout) {
+                frameLayout.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+            } else if (childAt instanceof bgb) {
+                bgb bgbVar = (bgb) getChildAt(i3);
+                bgbVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((bgbVar.b.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((bgbVar.b.coordinates.h / 100.0d) * size2), 1073741824));
+            } else if (childAt instanceof cgb) {
+                cgb cgbVar = (cgb) getChildAt(i3);
+                cgbVar.measure(View.MeasureSpec.makeMeasureSpec((int) Math.ceil((cgbVar.a.coordinates.w / 100.0d) * size), 1073741824), View.MeasureSpec.makeMeasureSpec((int) Math.ceil((cgbVar.a.coordinates.h / 100.0d) * size2), 1073741824));
+            }
+        }
+        setMeasuredDimension(size, size2);
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ok5 ok5Var;
+        if (getChildCount() == 0 || (ok5Var = this.c) == null || !ok5Var.W) {
+            return false;
+        }
+        if (motionEvent.getAction() == 1) {
+            ok5 ok5Var2 = this.c;
+            if (ok5Var2 != null) {
+                ok5Var2.f(true);
+                this.c = null;
+            }
+            this.b = null;
+            invalidate();
+            b(false);
+        }
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

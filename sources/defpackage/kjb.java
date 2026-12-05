@@ -1,10 +1,11 @@
 package defpackage;
-public final class kjb {
-    public final ys9 a;
-    public final njb b;
 
-    public kjb(ys9 ys9Var, njb njbVar) {
-        this.b = njbVar;
-        this.a = ys9Var;
+import android.content.Context;
+public final class kjb extends wm5 {
+    public final ujb S0;
+
+    public kjb(ujb ujbVar, int i, Context context, ujb ujbVar2, w73 w73Var) {
+        super(i, context, ujbVar2, w73Var);
+        this.S0 = ujbVar;
     }
 }

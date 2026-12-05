@@ -13,7 +13,7 @@ public final class e61 extends qg0 {
         super(false);
         d61 d61Var = new d61(bArr);
         this.a = d61Var;
-        v2f.f(bArr.length > 0);
+        q4f.f(bArr.length > 0);
     }
 
     @Override
@@ -32,14 +32,14 @@ public final class e61 extends qg0 {
     }
 
     @Override
-    public final long open(n93 n93Var) {
-        transferInitializing(n93Var);
-        Uri uri = n93Var.a;
-        long j = n93Var.f;
+    public final long open(m93 m93Var) {
+        transferInitializing(m93Var);
+        Uri uri = m93Var.a;
+        long j = m93Var.f;
         this.b = uri;
         byte[] bArr = this.a.a;
         this.c = bArr;
-        long j2 = n93Var.e;
+        long j2 = m93Var.e;
         if (j2 <= bArr.length) {
             int i = (int) j2;
             this.d = i;
@@ -50,13 +50,13 @@ public final class e61 extends qg0 {
                 this.e = (int) Math.min(length, j);
             }
             this.f = true;
-            transferStarted(n93Var);
+            transferStarted(m93Var);
             if (i2 != 0) {
                 return j;
             }
             return this.e;
         }
-        throw new k93(2008);
+        throw new j93(2008);
     }
 
     @Override

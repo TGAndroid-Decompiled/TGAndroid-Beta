@@ -1,32 +1,27 @@
 package defpackage;
+public final class e6a {
+    public final long a;
+    public final long b;
 
-import android.animation.ValueAnimator;
-public final class e6a implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final h6a b;
-
-    public e6a(h6a h6aVar, byte b) {
-        this.a = b;
-        this.b = h6aVar;
+    public e6a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h6a h6aVar = this.b;
-        switch (b) {
-            case 0:
-                h6aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h6aVar.W.i0.invalidate();
-                return;
-            case 1:
-                h6aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h6aVar.W.i0.invalidate();
-                return;
-            default:
-                h6aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h6aVar.W.i0.invalidate();
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && e6a.class == obj.getClass()) {
+            e6a e6aVar = (e6a) obj;
+            if (this.a == e6aVar.a && this.b == e6aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

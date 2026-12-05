@@ -1,18 +1,20 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-public final class xjb {
-    public final Bitmap a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+import android.content.Context;
+import android.view.View;
+public final class xjb extends xh6 {
+    public final yjb S;
 
-    public xjb(Bitmap bitmap, int i, int i2, int i3, int i4) {
-        this.a = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public xjb(yjb yjbVar, Context context, float f) {
+        super(context, f);
+        this.S = yjbVar;
+    }
+
+    @Override
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

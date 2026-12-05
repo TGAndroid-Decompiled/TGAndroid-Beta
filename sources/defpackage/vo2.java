@@ -9,7 +9,7 @@ public abstract class vo2 {
     static {
         Map map;
         try {
-            Field declaredField = zl5.class.getDeclaredField("a");
+            Field declaredField = gm5.class.getDeclaredField("a");
             declaredField.setAccessible(true);
             map = (Map) declaredField.get(null);
         } catch (Throwable th) {

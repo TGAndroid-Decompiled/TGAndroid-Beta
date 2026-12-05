@@ -1,101 +1,35 @@
 package defpackage;
 
 import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import java.io.File;
-import java.io.IOException;
-public abstract class v09 {
-    public static final dj9 a = new Object();
-    public static final Object b = new Object();
-    public static xk7 c = null;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
+public final class v09 extends ly0 {
+    public long h1;
 
-    public static long a(Context context) {
-        PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        if (Build.VERSION.SDK_INT >= 33) {
-            return t09.a(packageManager, context).lastUpdateTime;
-        }
-        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
-    }
-
-    public static xk7 b() {
-        xk7 xk7Var = new xk7((byte) 24);
-        c = xk7Var;
-        a.k(xk7Var);
-        return c;
-    }
-
-    public static void c(Context context, boolean z) {
-        boolean z2;
-        boolean z3;
-        u09 a2;
-        int i;
-        if (z || c == null) {
-            synchronized (b) {
-                if (!z) {
-                    if (c != null) {
-                        return;
-                    }
-                }
-                int i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 28 && i2 != 30) {
-                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
-                    long length = file.length();
-                    int i3 = 0;
-                    if (file.exists() && length > 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
-                    long length2 = file2.length();
-                    if (file2.exists() && length2 > 0) {
-                        z3 = true;
-                    } else {
-                        z3 = false;
-                    }
-                    try {
-                        long a3 = a(context);
-                        File file3 = new File(context.getFilesDir(), "profileInstalled");
-                        if (file3.exists()) {
-                            try {
-                                a2 = u09.a(file3);
-                            } catch (IOException unused) {
-                                b();
-                                return;
-                            }
-                        } else {
-                            a2 = null;
-                        }
-                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
-                            i3 = i;
-                        } else if (z2) {
-                            i3 = 1;
-                        } else if (z3) {
-                            i3 = 2;
-                        }
-                        if (z && z3 && i3 != 1) {
-                            i3 = 2;
-                        }
-                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
-                            i3 = 3;
-                        }
-                        u09 u09Var = new u09(1, i3, a3, length2);
-                        if (a2 == null || !a2.equals(u09Var)) {
-                            try {
-                                u09Var.b(file3);
-                            } catch (IOException unused2) {
-                            }
-                        }
-                        b();
-                        return;
-                    } catch (PackageManager.NameNotFoundException unused3) {
-                        b();
-                        return;
-                    }
-                }
-                b();
-            }
-        }
+    public v09(Context context, long j, TL_stars.SavedStarGift savedStarGift, hvb hvbVar, xjc xjcVar) {
+        super(1, hvbVar, context, false);
+        this.h1 = 0L;
+        F();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = n8f.b(context, 20.0f, lvb.G6, true, hvbVar);
+        b.setText(ag6.M0(2131749819, null));
+        linearLayout.addView(b, j0f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = n8f.b(context, 14.0f, lvb.y6, false, hvbVar);
+        b2.setText(ag6.M0(2131749820, null));
+        linearLayout.addView(b2, j0f.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        b61 b61Var = new b61(hvbVar, context, true);
+        f4b D = o4b.v(this.a, false).D(j, true);
+        fhc fhcVar = new fhc(context, this.a, 0, false, new xe7(this, D, (byte) 9), new ue8(this, b61Var, (byte) 16), null, hvbVar);
+        fhcVar.setSpanCount(3);
+        fhcVar.setOverScrollMode(2);
+        fhcVar.setScrollEnabled(false);
+        linearLayout.addView(fhcVar, j0f.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        b61Var.i(ag6.M0(2131749821, null), false, true);
+        linearLayout.addView(b61Var, j0f.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        b61Var.setEnabled(false);
+        b61Var.setOnClickListener(new kg(this, D, savedStarGift, xjcVar, (byte) 16));
+        this.N = linearLayout;
     }
 }

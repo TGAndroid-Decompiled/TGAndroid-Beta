@@ -1,108 +1,22 @@
 package defpackage;
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class gt6 implements RequestDelegate {
-    public final byte a;
-    public final iw6 b;
-    public final SharedPreferences c;
+import android.content.Context;
+import android.media.session.MediaController;
+import java.util.ArrayList;
+import java.util.HashMap;
+public class gt6 {
+    public final MediaController a;
+    public final Object b = new Object();
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final x17 e;
 
-    public gt6(iw6 iw6Var, SharedPreferences sharedPreferences, byte b) {
-        this.a = b;
-        this.b = iw6Var;
-        this.c = sharedPreferences;
-    }
-
-    @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final SharedPreferences sharedPreferences = this.c;
-        final iw6 iw6Var = this.b;
-        switch (b) {
-            case 0:
-                pl.e3(new aa5(this.b, tL_error, tLObject, this.c, (byte) 25));
-                return;
-            case 1:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        iw6 iw6Var2 = iw6Var;
-                        switch (b2) {
-                            case 0:
-                                iw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    iw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    iw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                iw6Var.getClass();
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r4;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        iw6 iw6Var2 = iw6Var;
-                        switch (b2) {
-                            case 0:
-                                iw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    iw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    return;
-                                }
-                                return;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    iw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+    public gt6(Context context, x17 x17Var) {
+        this.e = x17Var;
+        MediaController mediaController = new MediaController(context, x17Var.b);
+        this.a = mediaController;
+        if (x17Var.a() == null) {
+            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new n33(this));
         }
     }
 }

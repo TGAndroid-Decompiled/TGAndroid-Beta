@@ -1,34 +1,48 @@
 package defpackage;
 
 import android.content.Context;
-public final class uk0 {
+import android.content.pm.PackageInfo;
+public final class uk0 implements ocd {
     public Context a;
 
-    public static int b(defpackage.er4 r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk0.b(er4):int");
+    public uk0(Context context, boolean z) {
+        this.a = context;
     }
 
-    public final u73 a() {
+    public static int d(defpackage.mr4 r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uk0.d(mr4):int");
+    }
+
+    @Override
+    public final Object a() {
+        return this.a;
+    }
+
+    public final t73 b() {
         Context context = this.a;
         if (context != null) {
             ?? obj = new Object();
-            obj.a = sr3.a(skd.a);
-            oz3 oz3Var = new oz3(context, (byte) 13);
-            obj.b = oz3Var;
-            obj.c = sr3.a(new up4(oz3Var, new z33(oz3Var, (byte) 0), (byte) 11));
-            oz3 oz3Var2 = obj.b;
-            obj.d = new yc9(oz3Var2, (byte) 5);
-            e29 a = sr3.a(new em4(obj.d, sr3.a(new z33(oz3Var2, (byte) 1)), (byte) 23));
+            obj.a = tr3.a(imd.a);
+            su5 su5Var = new su5(context);
+            obj.b = su5Var;
+            obj.c = tr3.a(new cq4(su5Var, new y33(su5Var, (byte) 0), (byte) 11));
+            su5 su5Var2 = obj.b;
+            obj.d = new mc9(su5Var2, (byte) 6);
+            l39 a = tr3.a(new nm4(obj.d, tr3.a(new y33(su5Var2, (byte) 1)), (byte) 23));
             obj.e = a;
-            qdf qdfVar = new qdf((byte) 25);
-            oz3 oz3Var3 = obj.b;
-            ys9 ys9Var = new ys9(oz3Var3, a, qdfVar, (byte) 3);
-            e29 e29Var = obj.a;
-            e29 e29Var2 = obj.c;
-            obj.f = sr3.a(new ys9(new sn2(e29Var, e29Var2, ys9Var, a, a, (byte) 4), new o3c(oz3Var3, e29Var2, a, ys9Var, e29Var, a, a), new d5d(e29Var, a, ys9Var, a, (byte) 19), (byte) 10));
+            fff fffVar = new fff((byte) 25);
+            su5 su5Var3 = obj.b;
+            du9 du9Var = new du9(su5Var3, a, fffVar, (byte) 3);
+            l39 l39Var = obj.a;
+            l39 l39Var2 = obj.c;
+            obj.f = tr3.a(new du9(new rn2(l39Var, l39Var2, du9Var, a, a, (byte) 4), new c5c(su5Var3, l39Var2, a, du9Var, l39Var, a, a), new s6d(l39Var, a, du9Var, a, (byte) 19), (byte) 10));
             return obj;
         }
         String canonicalName = Context.class.getCanonicalName();
         throw new IllegalStateException(canonicalName + " must be set");
+    }
+
+    public final PackageInfo c(int i, String str) {
+        return this.a.getPackageManager().getPackageInfo(str, i);
     }
 }

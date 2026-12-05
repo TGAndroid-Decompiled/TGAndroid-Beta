@@ -1,222 +1,30 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.SecretMediaViewer;
-public final class p89 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
-
-    public p89(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float f;
-        byte b = this.a;
-        float f2 = 1.0f;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                y89 y89Var = (y89) obj;
-                y89Var.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                y89Var.e.setAlpha(floatValue);
-                y89Var.h.setAlpha(1.0f - floatValue);
-                return;
-            case 1:
-                s99 s99Var = (s99) obj;
-                s99Var.C0 = ((Float) s99Var.z0.getAnimatedValue()).floatValue();
-                fu fuVar = s99Var.T;
-                if (fuVar != null) {
-                    fuVar.invalidate();
-                }
-                s99Var.invalidate();
-                return;
-            case 2:
-                i73 i73Var = (i73) obj;
-                i73Var.getClass();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i73Var.setScaleX(floatValue2);
-                i73Var.setScaleY(floatValue2);
-                ((s99) i73Var.c).T.invalidate();
-                return;
-            case 3:
-                ((mv2) obj).accept((Float) valueAnimator.getAnimatedValue());
-                return;
-            case 4:
-                q99 q99Var = (q99) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q99Var.J = floatValue3;
-                p99 p99Var = q99Var.b;
-                if (q99Var.x) {
-                    f = 0.76f;
-                } else {
-                    f = 1.0f;
-                }
-                p99Var.setScaleY(floatValue3 * f);
-                float f3 = q99Var.J;
-                if (q99Var.x) {
-                    f2 = 0.76f;
-                }
-                p99Var.setScaleX(f3 * f2);
-                return;
-            case 5:
-                ig9 ig9Var = (ig9) obj;
-                ig9Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ig9Var.invalidateSelf();
-                return;
-            case 6:
-                uo9 uo9Var = (uo9) obj;
-                uo9Var.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uo9Var.requestLayout();
-                uo9Var.invalidate();
-                return;
-            case 7:
-                op9 op9Var = (op9) obj;
-                op9Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                op9Var.t.run();
-                return;
-            case 8:
-                eq9 eq9Var = (eq9) obj;
-                eq9Var.e0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                View view = eq9Var.Y;
-                if (view != null) {
-                    view.invalidate();
-                    return;
-                }
-                return;
-            case 9:
-                kk3 kk3Var = (kk3) obj;
-                kk3Var.getClass();
-                kk3Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kk3Var.g();
-                return;
-            case 10:
-                au9 au9Var = (au9) obj;
-                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                au9Var.F = floatValue4;
-                zt9 zt9Var = au9Var.a;
-                zt9Var.setScaleX(1.0f - floatValue4);
-                zt9Var.setScaleY(1.0f - au9Var.F);
-                au9Var.invalidate();
-                return;
-            case 11:
-                ((nw9) obj).k(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 12:
-                wz9 wz9Var = (wz9) obj;
-                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wz9Var.r = floatValue5;
-                wz9Var.E.setScaleX(pl.T1(0.8f, 1.0f, floatValue5));
-                wz9Var.E.setScaleY(pl.T1(0.8f, 1.0f, wz9Var.r));
-                wz9Var.E.setAlpha(wz9Var.r);
-                wz9Var.s.invalidate();
-                wz9Var.w.invalidate();
-                return;
-            case 13:
-                h0a h0aVar = (h0a) obj;
-                h0aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h0aVar.j();
-                return;
-            case 14:
-                ((h0a) ((oh8) obj).b).invalidate();
-                return;
-            case 15:
-                ((m0a) obj).setScrollX((int) ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 16:
-                a2a a2aVar = (a2a) obj;
-                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a2aVar.G = floatValue6;
-                a2aVar.setShown(floatValue6);
-                a2aVar.b(false);
-                return;
-            case 17:
-                SecretMediaViewer secretMediaViewer = ((l3a) obj).d;
-                secretMediaViewer.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                secretMediaViewer.Z.invalidate();
-                return;
-            case 18:
-                SecretMediaViewer secretMediaViewer2 = ((l3a) obj).d;
-                secretMediaViewer2.Z.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                secretMediaViewer2.Z.invalidate();
-                return;
-            case 19:
-                ((SecretMediaViewer) ((oh8) obj).b).Z.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
-                return;
-            case 20:
-                v3a v3aVar = (v3a) obj;
-                v3aVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (v3aVar.T) {
-                    v3aVar.O.invalidate();
-                    return;
-                }
-                return;
-            case 21:
-                ((o5a) obj).e.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                return;
-            case 22:
-                p5a p5aVar = (p5a) obj;
-                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p5aVar.r = floatValue7;
-                View view2 = p5aVar.e;
-                if (view2 != null) {
-                    view2.setAlpha(floatValue7);
-                    return;
-                }
-                el3 el3Var = p5aVar.d;
-                if (el3Var != null) {
-                    el3Var.invalidate();
-                    return;
-                }
-                return;
-            case 23:
-                u6a u6aVar = (u6a) obj;
-                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                u6aVar.M = floatValue8;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = u6aVar.w;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue8);
-                kub kubVar = actionBarPopupWindow$ActionBarPopupWindowLayout.M;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(k63.g.getInterpolation(u6aVar.M));
-                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-                for (int i = 0; i < itemsCount; i++) {
-                    float s = pl.s(u6aVar.M, i, itemsCount, 4.0f);
-                    kubVar.getChildAt(i).setTranslationY((1.0f - s) * pl.M(-12.0f));
-                    kubVar.getChildAt(i).setAlpha(s);
-                }
-                return;
-            case 24:
-                ((m8a) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            case 25:
-                c9a c9aVar = (c9a) obj;
-                c9aVar.r = ((Float) c9aVar.x.getAnimatedValue()).floatValue();
-                c9aVar.invalidate();
-                return;
-            case 26:
-                r9a r9aVar = (r9a) obj;
-                r9aVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r9aVar.e.setTranslationY(((-r9aVar.d) + r9aVar.getMeasuredHeight()) - r9aVar.w);
-                return;
-            case 27:
-                pda pdaVar = (pda) obj;
-                pdaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pdaVar.invalidate();
-                return;
-            case 28:
-                ((gha) obj).l0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
-            default:
-                cja cjaVar = (cja) obj;
-                zja zjaVar = cjaVar.b;
-                zjaVar.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zjaVar.i1.invalidate();
-                cjaVar.invalidate();
-                return;
-        }
-    }
+public abstract class p89 {
+    public static final int[] a = {2130968630, 2130968632, 2130968633, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968747, 2130968756, 2130968757, 2130968777, 2130968802, 2130968803, 2130968804, 2130968805, 2130968806, 2130968813, 2130968818, 2130968849, 2130968883, 2130968899, 2130968902, 2130968903, 2130968945, 2130968948, 2130968976, 2130968985};
+    public static final int[] b = {16842931};
+    public static final int[] c = {16843071};
+    public static final int[] d = {2130968630, 2130968632, 2130968720, 2130968802, 2130968948, 2130968985};
+    public static final int[] e = {16842994, 2130968645, 2130968646, 2130968837, 2130968838, 2130968880, 2130968933, 2130968934};
+    public static final int[] f = {16843033, 2130968940, 2130968974, 2130968975};
+    public static final int[] g = {16843074, 2130968971, 2130968972, 2130968973};
+    public static final int[] h = {16842804, 16843117, 16843118, 16843119, 16843120, 16843666, 16843667};
+    public static final int[] i = {16842804, 2130968625, 2130968626, 2130968627, 2130968628, 2130968629, 2130968762, 2130968763, 2130968764, 2130968765, 2130968767, 2130968768, 2130968769, 2130968770, 2130968778, 2130968784, 2130968786, 2130968796, 2130968826, 2130968832, 2130968954, 2130968965};
+    public static final int[] j = {16842839, 16842926, 2130968576, 2130968577, 2130968578, 2130968579, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968590, 2130968591, 2130968592, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968611, 2130968612, 2130968613, 2130968614, 2130968615, 2130968624, 2130968637, 2130968638, 2130968639, 2130968640, 2130968641, 2130968642, 2130968648, 2130968649, 2130968716, 2130968717, 2130968724, 2130968725, 2130968726, 2130968727, 2130968728, 2130968729, 2130968730, 2130968731, 2130968732, 2130968734, 2130968744, 2130968753, 2130968754, 2130968755, 2130968758, 2130968760, 2130968772, 2130968773, 2130968774, 2130968775, 2130968776, 2130968804, 2130968812, 2130968833, 2130968834, 2130968835, 2130968836, 2130968839, 2130968840, 2130968841, 2130968842, 2130968843, 2130968844, 2130968845, 2130968846, 2130968847, 2130968892, 2130968893, 2130968894, 2130968898, 2130968900, 2130968907, 2130968908, 2130968909, 2130968910, 2130968918, 2130968924, 2130968925, 2130968926, 2130968937, 2130968938, 2130968952, 2130968955, 2130968956, 2130968957, 2130968958, 2130968959, 2130968960, 2130968961, 2130968962, 2130968963, 2130968964, 2130968987, 2130968988, 2130968990, 2130968991, 2130969010, 2130969018, 2130969019, 2130969020, 2130969021, 2130969022, 2130969023, 2130969024, 2130969025, 2130969026, 2130969027};
+    public static final int[] k = {2130968617};
+    public static final int[] l = {16843016, 2130968713, 2130968714, 2130968715};
+    public static final int[] m = {16843015, 2130968643, 2130968650, 2130968651};
+    public static final int[] n = {16842927, 16842948, 16843046, 16843047, 16843048, 2130968757, 2130968759, 2130968861, 2130968931};
+    public static final int[] o = {16843436, 16843437};
+    public static final int[] p = {16842766, 16842960, 16843156, 16843230, 16843231, 16843232};
+    public static final int[] q = {16842754, 16842766, 16842960, 16843014, 16843156, 16843230, 16843231, 16843233, 16843234, 16843235, 16843236, 16843237, 16843375, 2130968589, 2130968609, 2130968610, 2130968619, 2130968736, 2130968807, 2130968808, 2130968886, 2130968930, 2130968992};
+    public static final int[] r = {16842926, 16843052, 16843053, 16843054, 16843055, 16843056, 16843057, 2130968901, 2130968942};
+    public static final int[] s = {16843126, 16843465, 2130968887};
+    public static final int[] t = {2130968888, 2130968891};
+    public static final int[] u = {16842970, 16843039, 16843296, 16843364, 2130968719, 2130968735, 2130968752, 2130968801, 2130968809, 2130968831, 2130968904, 2130968905, 2130968915, 2130968916, 2130968943, 2130968949, 2130969011};
+    public static final int[] v = {16842930, 16843126, 16843131, 16843362, 2130968899};
+    public static final int[] w = {16842901, 16842902, 16842903, 16842904, 16842906, 16842907, 16843105, 16843106, 16843107, 16843108, 16843692, 16844165, 2130968786, 2130968796, 2130968954, 2130968965};
+    public static final int[] x = {16842927, 16843072, 2130968644, 2130968721, 2130968722, 2130968737, 2130968738, 2130968739, 2130968740, 2130968741, 2130968742, 2130968849, 2130968850, 2130968860, 2130968879, 2130968881, 2130968882, 2130968899, 2130968945, 2130968946, 2130968947, 2130968976, 2130968977, 2130968978, 2130968979, 2130968980, 2130968981, 2130968982, 2130968983, 2130968984};
+    public static final int[] y = {16842752, 16842970, 2130968889, 2130968890, 2130968966};
+    public static final int[] z = {16842964, 2130968634, 2130968635};
+    public static final int[] A = {16842960, 16842994, 16842995};
 }

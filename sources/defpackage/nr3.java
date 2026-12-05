@@ -5,44 +5,44 @@ import android.graphics.Path;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 public abstract class nr3 {
-    public static cmb a(int i) {
+    public static pnb a(int i) {
         try {
-            cmb cmbVar = new cmb();
-            vlb vlbVar = new vlb(256.0f, 256.0f, 204.8f);
-            cmbVar.a.add(vlbVar);
-            cmbVar.b.put(vlbVar, new Paint(1));
-            cmbVar.e = 512;
-            cmbVar.f = 512;
-            cmbVar.e(i, null, 0.65f, false);
-            return cmbVar;
+            pnb pnbVar = new pnb();
+            inb inbVar = new inb(256.0f, 256.0f, 204.8f);
+            pnbVar.a.add(inbVar);
+            pnbVar.b.put(inbVar, new Paint(1));
+            pnbVar.e = 512;
+            pnbVar.f = 512;
+            pnbVar.e(i, null, 0.65f, false);
+            return pnbVar;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             return null;
         }
     }
 
-    public static cmb b(int i) {
+    public static pnb b(int i) {
         Path path = new Path();
         path.addRect(0.0f, 0.0f, 512.0f, 512.0f, Path.Direction.CW);
         path.close();
-        cmb cmbVar = new cmb();
-        cmbVar.a.add(path);
-        cmbVar.b.put(path, new Paint(1));
-        cmbVar.e = 512;
-        cmbVar.f = 512;
-        cmbVar.e(i, null, 1.0f, false);
-        return cmbVar;
+        pnb pnbVar = new pnb();
+        pnbVar.a.add(path);
+        pnbVar.b.put(path, new Paint(1));
+        pnbVar.e = 512;
+        pnbVar.f = 512;
+        pnbVar.e(i, null, 1.0f, false);
+        return pnbVar;
     }
 
-    public static cmb c(float f, int i) {
-        cmb g = dmb.g(2131624085, -65536);
+    public static pnb c(float f, int i) {
+        pnb g = qnb.g(2131624085, -65536);
         if (g != null) {
             g.e(i, null, f, false);
         }
         return g;
     }
 
-    public static cmb d(ArrayList arrayList, int i, float f, boolean z) {
+    public static pnb d(ArrayList arrayList, int i, float f, boolean z) {
         int size = arrayList.size();
         int i2 = 512;
         int i3 = 512;
@@ -59,18 +59,18 @@ public abstract class nr3 {
         if (tL_photoPathSize == null || i2 == 0 || i3 == 0) {
             return null;
         }
-        cmb i5 = dmb.i(i2, i3, tL_photoPathSize.svgPath);
+        pnb i5 = qnb.i(i2, i3, tL_photoPathSize.svgPath);
         if (i5 != null) {
             i5.e(i, null, f, false);
         }
         return i5;
     }
 
-    public static cmb e(TLRPC.Document document, int i, float f) {
+    public static pnb e(TLRPC.Document document, int i, float f) {
         return f(document, i, f, null);
     }
 
-    public static cmb f(TLRPC.Document document, int i, float f, stb stbVar) {
+    public static pnb f(TLRPC.Document document, int i, float f, hvb hvbVar) {
         int i2;
         int i3;
         if (document != null) {
@@ -90,9 +90,9 @@ public abstract class nr3 {
                     i2 = 512;
                     i3 = 512;
                     if (i2 != 0 && i3 != 0) {
-                        cmb i6 = dmb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
+                        pnb i6 = qnb.i((int) (i2 * 1.0f), (int) (i3 * 1.0f), ((TLRPC.TL_photoPathSize) photoSize).svgPath);
                         if (i6 != null) {
-                            i6.e(i, stbVar, f, false);
+                            i6.e(i, hvbVar, f, false);
                         }
                         return i6;
                     }

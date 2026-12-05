@@ -1,108 +1,124 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Region;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-public final class mzb extends View implements jn4 {
-    public final Drawable a;
-    public final int b;
-    public Bitmap c;
-    public final Paint d;
-    public final Paint e;
-    public float f;
-    public final um h;
-    private final Path n;
+import android.net.Uri;
+import j$.util.Objects;
+public final class mzb {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final Object p = new Object();
+    public static final nx6 q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public Object a = p;
+    public nx6 b = q;
+    public Object c;
+    public long d;
+    public long e;
+    public long f;
+    public boolean g;
+    public boolean h;
+    public hx6 i;
+    public boolean j;
+    public long k;
+    public long l;
+    public int m;
+    public int n;
+    public long o;
 
-    public mzb(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Paint paint2 = new Paint(3);
-        this.e = paint2;
-        this.h = new um(this, 0L, 350L, k63.h);
-        this.n = new Path();
-        this.a = activity.getResources().getDrawable(2131231748).mutate();
-        this.b = 2131231747;
-        paint.setColor(-1);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    static {
+        ax6 ax6Var = new ax6();
+        ax6Var.a = "androidx.media3.common.Timeline";
+        ax6Var.b = Uri.EMPTY;
+        q = ax6Var.a();
+        r = "1";
+        s = "2";
+        t = "3";
+        u = "4";
+        v = "5";
+        w = "6";
+        x = "7";
+        y = "8";
+        z = "9";
+        A = "a";
+        B = "b";
+        C = "c";
+        D = "d";
+        E = "e";
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.c == null) {
-            this.c = BitmapFactory.decodeResource(getResources(), this.b);
+    public final boolean a() {
+        if (this.i != null) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        Bitmap bitmap = this.c;
-        if (bitmap != null) {
-            bitmap.recycle();
-            this.c = null;
+    public final void b(Object obj, nx6 nx6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, hx6 hx6Var, long j4, long j5, int i, int i2, long j6) {
+        this.a = obj;
+        if (nx6Var == null) {
+            nx6Var = q;
         }
+        this.b = nx6Var;
+        this.c = obj2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = z2;
+        this.h = z3;
+        this.i = hx6Var;
+        this.k = j4;
+        this.l = j5;
+        this.m = i;
+        this.n = i2;
+        this.o = j6;
+        this.j = false;
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.h.e(false, this.f);
-        Drawable drawable = this.a;
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        Rect rect = pl.Q;
-        rect.set((getWidth() - intrinsicWidth) / 2, (getHeight() - intrinsicHeight) / 2, (getWidth() + intrinsicWidth) / 2, (getHeight() + intrinsicHeight) / 2);
-        if (e <= 0.0f) {
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-        } else if (e < 1.0f) {
-            canvas.save();
-            this.n.rewind();
-            this.n.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, Path.Direction.CW);
-            canvas.clipPath(this.n, Region.Op.DIFFERENCE);
-            drawable.setBounds(rect);
-            drawable.draw(canvas);
-            canvas.restore();
-        }
-        if (e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), 255, 31);
-            canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, pl.M(16.0f) * e, this.d);
-            canvas.save();
-            Bitmap bitmap = this.c;
-            if (bitmap != null) {
-                canvas.drawBitmap(bitmap, (Rect) null, rect, this.e);
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && mzb.class.equals(obj.getClass())) {
+                mzb mzbVar = (mzb) obj;
+                if (Objects.equals(this.a, mzbVar.a) && Objects.equals(this.b, mzbVar.b) && Objects.equals(this.c, mzbVar.c) && Objects.equals(this.i, mzbVar.i) && this.d == mzbVar.d && this.e == mzbVar.e && this.f == mzbVar.f && this.g == mzbVar.g && this.h == mzbVar.h && this.j == mzbVar.j && this.k == mzbVar.k && this.l == mzbVar.l && this.m == mzbVar.m && this.n == mzbVar.n && this.o == mzbVar.o) {
+                    return true;
+                }
+                return false;
             }
-            canvas.restore();
-            canvas.restore();
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public void setInvert(float f) {
-        this.a.setColorFilter(new PorterDuffColorFilter(mo2.f(f, -1, -16777216), PorterDuff.Mode.MULTIPLY));
-        this.d.setColor(mo2.f(f, -1, -16777216));
-    }
-
-    public void setValue(boolean z) {
-        float f;
-        if (z) {
-            f = 1.0f;
+    public final int hashCode() {
+        int hashCode;
+        int hashCode2 = (this.b.hashCode() + ((this.a.hashCode() + 217) * 31)) * 31;
+        Object obj = this.c;
+        int i = 0;
+        if (obj == null) {
+            hashCode = 0;
         } else {
-            f = 0.0f;
+            hashCode = obj.hashCode();
         }
-        this.f = f;
-        invalidate();
+        int i2 = (hashCode2 + hashCode) * 31;
+        hx6 hx6Var = this.i;
+        if (hx6Var != null) {
+            i = hx6Var.hashCode();
+        }
+        long j = this.d;
+        long j2 = this.e;
+        long j3 = this.f;
+        long j4 = this.k;
+        long j5 = this.l;
+        long j6 = this.o;
+        return ((((((((((((((((((((((i2 + i) * 31) + ((int) (j ^ (j >>> 32)))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31) + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31) + ((int) (j4 ^ (j4 >>> 32)))) * 31) + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31) + ((int) (j6 ^ (j6 >>> 32)));
     }
 }

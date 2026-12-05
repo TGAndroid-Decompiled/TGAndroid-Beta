@@ -1,11 +1,5 @@
 package defpackage;
-public final class lqd {
-    public static final int a = 0;
-
-    static {
-        try {
-            Class.forName("com.google.protobuf.Extension");
-        } catch (ClassNotFoundException unused) {
-        }
-    }
+public abstract class lqd {
+    public static final ct8 a = new ct8("NONE", (byte) 19);
+    public static final ct8 b = new ct8("PENDING", (byte) 19);
 }

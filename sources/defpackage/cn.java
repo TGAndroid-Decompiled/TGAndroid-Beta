@@ -23,7 +23,7 @@ public abstract class cn extends Drawable {
     public final short k;
     public final float l;
     public final float m;
-    public final k63 n;
+    public final j63 n;
     public int o;
 
     public cn() {
@@ -38,7 +38,7 @@ public abstract class cn extends Drawable {
         this.k = (short) 300;
         this.l = 0.18f;
         this.m = 0.18f;
-        this.n = k63.h;
+        this.n = j63.h;
         this.o = 255;
         textPaint.setTextSize(pl.M(16.0f));
     }
@@ -120,11 +120,11 @@ public abstract class cn extends Drawable {
         if (f >= 1.0f) {
             return 1.0f;
         }
-        k63 k63Var = this.n;
-        if (k63Var == null) {
+        j63 j63Var = this.n;
+        if (j63Var == null) {
             return f;
         }
-        return k63Var.getInterpolation(f);
+        return j63Var.getInterpolation(f);
     }
 
     public final boolean d() {

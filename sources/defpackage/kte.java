@@ -1,17 +1,6 @@
 package defpackage;
-public final class kte implements xv7 {
-    public static final kte a = new Object();
-
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+public abstract class kte {
+    public static float a(float f) {
+        return 1.0f - p1f.a(f, 0.0f, 1.0f);
     }
 }

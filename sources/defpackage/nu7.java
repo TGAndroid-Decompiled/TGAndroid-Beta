@@ -1,26 +1,29 @@
 package defpackage;
 
-import android.widget.ImageView;
-public final class nu7 extends qqb {
-    public ImageView a0;
+import android.os.Bundle;
+public abstract class nu7 {
+    public eu7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = i3 - i;
-        if (qf6.a0) {
-            M = pl.M(17.0f);
-        } else {
-            M = i5 - pl.M(41.0f);
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
         }
-        int D = op8.D(24.0f, i4 - i2, 2);
-        this.a0.layout(M, D, pl.M(24.0f) + M, pl.M(24.0f) + D);
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a0.measure(i, i2);
+    public abstract void b(p41 p41Var);
+
+    public String c() {
+        return null;
     }
 }

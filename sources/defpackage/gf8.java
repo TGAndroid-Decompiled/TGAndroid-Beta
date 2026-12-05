@@ -1,117 +1,76 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.ClippingImageView;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.z;
-public final class gf8 implements pj, nd, o28, jr5, lw7 {
-    public final PhotoViewer a;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+public final class gf8 implements TextureView.SurfaceTextureListener {
+    public final boolean a;
+    public final rm0 b;
+    public final kf8 c;
 
-    public gf8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public gf8(kf8 kf8Var, boolean z, rm0 rm0Var) {
+        this.c = kf8Var;
+        this.a = z;
+        this.b = rm0Var;
     }
 
     @Override
-    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        hi8 hi8Var;
-        int i;
-        Bitmap n;
-        boolean z4;
-        int i2;
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.a;
-        if (imageReceiver == photoViewer.B4 && z && !z2) {
-            if (!photoViewer.s1 && ((photoViewer.t4 == 1 || (i2 = photoViewer.d2) == 1 || i2 == 11) && photoViewer.D1 != null && (n = imageReceiver.n()) != null)) {
-                kd8 kd8Var = photoViewer.D1;
-                int i3 = imageReceiver.V;
-                int i4 = photoViewer.d2;
-                if (i4 != 1 && i4 != 11) {
-                    z4 = true;
-                } else {
-                    z4 = false;
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        kf8 kf8Var = this.c;
+        TextureView textureView = kf8Var.j0;
+        if (kf8Var.m0 == null && surfaceTexture != null) {
+            vi4 vi4Var = new vi4(surfaceTexture, kf8Var.D0, kf8Var.I0, kf8Var.x0, this.a, this.b, i, i2);
+            kf8Var.m0 = vi4Var;
+            if (!this.a) {
+                vi4Var.f(kf8Var.K0, kf8Var.L0);
+                vi4 vi4Var2 = kf8Var.m0;
+                Matrix transform = textureView.getTransform(null);
+                int width = textureView.getWidth();
+                int height = textureView.getHeight();
+                wm0 wm0Var = vi4Var2.J;
+                if (wm0Var != null) {
+                    Matrix matrix = wm0Var.v;
+                    transform.invert(matrix);
+                    float f = width;
+                    float f2 = height;
+                    matrix.preScale(f, f2);
+                    matrix.postScale(1.0f / f, 1.0f / f2);
+                    wm0Var.c(matrix);
+                    vi4Var2.b(false, false, false);
                 }
-                kd8Var.b(n, i3, z4, true, photoViewer.E1, null, null);
             }
-            if (photoViewer.x4.getVisibility() == 0) {
-                photoViewer.f0.requestLayout();
-            }
-            photoViewer.N();
-        }
-        if (imageReceiver == photoViewer.B4 && z && (hi8Var = photoViewer.d) != null && hi8Var.J() && !photoViewer.j5 && (i = photoViewer.d2) != 1 && i != 11) {
-            if (!photoViewer.S5) {
-                photoViewer.T5 = true;
-            } else {
-                photoViewer.W1();
-            }
+            kf8Var.m0.c(kf8Var);
+            vi4 vi4Var3 = kf8Var.m0;
+            vi4Var3.getClass();
+            vi4Var3.postRunnable(new si4(vi4Var3, i, i2, (byte) 1));
+            kf8Var.m0.b(true, true, false);
         }
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        Drawable[] drawableArr = PhotoViewer.e9;
-        this.a.o2(0);
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.a;
-        ze8 ze8Var = photoViewer.u4;
-        Rect rect = photoViewer.t2;
-        Rect rect2 = new Rect(rect);
-        gu5 I0 = pl.I0(d9dVar, false);
-        int i = d9dVar.a.f(647).d;
-        int i2 = I0.a;
-        int i3 = I0.b;
-        int i4 = I0.c;
-        rect.set(i2, i3, i4, i);
-        if (!rect2.equals(rect)) {
-            byte b = photoViewer.m4;
-            if (b == 1 || b == 3) {
-                ClippingImageView clippingImageView = photoViewer.i0;
-                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - rect.left);
-                photoViewer.j4[0][2] = photoViewer.i0.getTranslationX();
-            }
-            z zVar = photoViewer.h0;
-            if (zVar != null) {
-                zVar.requestLayout();
-            }
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        kf8 kf8Var = this.c;
+        vi4 vi4Var = kf8Var.m0;
+        if (vi4Var != null) {
+            vi4Var.postRunnable(new ti4(vi4Var, (byte) 0));
+            kf8Var.m0 = null;
+            return true;
         }
-        View view2 = photoViewer.k0;
-        if (view2 != null) {
-            photoViewer.l0 = rect.bottom;
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
-            int i5 = photoViewer.l0;
-            marginLayoutParams.height = i5;
-            marginLayoutParams.bottomMargin = (-i5) / 2;
-            photoViewer.k0.setLayoutParams(marginLayoutParams);
+        return true;
+    }
+
+    @Override
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        kf8 kf8Var = this.c;
+        vi4 vi4Var = kf8Var.m0;
+        if (vi4Var != null) {
+            vi4Var.postRunnable(new si4(vi4Var, i, i2, (byte) 1));
+            kf8Var.m0.b(false, true, false);
+            kf8Var.m0.postRunnable(new s58(this, (byte) 14));
         }
-        photoViewer.f0.setPadding(i2, 0, i4, 0);
-        if (photoViewer.G != null) {
-            pl.r(ze8Var);
-            if (photoViewer.e && photoViewer.m4 == 0) {
-                pl.f3(ze8Var, 200L);
-            }
-        }
-        return d9d.b;
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
-        Drawable[] drawableArr = PhotoViewer.e9;
-        this.a.F1(z, i, i2, false, false, false);
-    }
-
-    @Override
-    public final void w(ImageReceiver imageReceiver) {
-    }
-
-    @Override
-    public final void H(int i, Drawable drawable) {
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

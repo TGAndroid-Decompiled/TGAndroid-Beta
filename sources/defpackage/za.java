@@ -2,14 +2,14 @@ package defpackage;
 
 import android.content.Context;
 import android.view.ViewGroup;
-public final class za extends ei2 {
+public final class za extends di2 {
     public final byte d;
     public final ViewGroup e;
 
-    public za(pw4 pw4Var, Context context, x73 x73Var) {
-        super(24, x73Var, context);
+    public za(yw4 yw4Var, Context context, w73 w73Var) {
+        super(24, w73Var, context);
         this.d = (byte) 2;
-        this.e = pw4Var;
+        this.e = yw4Var;
     }
 
     @Override
@@ -23,17 +23,17 @@ public final class za extends ei2 {
                 return;
             case 1:
                 super.invalidate();
-                ((nh3) viewGroup).invalidate();
+                ((mh3) viewGroup).invalidate();
                 return;
             default:
                 super.invalidate();
-                ((pw4) viewGroup).invalidate();
+                ((yw4) viewGroup).invalidate();
                 return;
         }
     }
 
-    public za(ViewGroup viewGroup, Context context, stb stbVar, byte b) {
-        super(21, stbVar, context);
+    public za(ViewGroup viewGroup, Context context, hvb hvbVar, byte b) {
+        super(21, hvbVar, context);
         this.d = b;
         this.e = viewGroup;
     }

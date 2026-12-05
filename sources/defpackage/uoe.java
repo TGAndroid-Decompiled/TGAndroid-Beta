@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class uoe {
-    public static defpackage.qq4 a(android.content.Context r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uoe.a(android.content.Context):qq4");
+public final class uoe implements gx7 {
+    public static final uoe a = new Object();
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

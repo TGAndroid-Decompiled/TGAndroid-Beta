@@ -1,169 +1,61 @@
 package defpackage;
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-public class lg4 extends n95 {
-    public final SparseArray Q;
-    public int R;
-    public int S;
-    public int T;
-    public final int U;
-    public final mc9 V;
-    public boolean W;
-    public boolean X;
+import java.nio.ByteBuffer;
+import java.util.LinkedList;
+public final class lg4 extends z1 {
+    public static final qj4 d;
+    public static final qj4 e;
+    public String a;
+    public long b;
+    public LinkedList c;
 
-    public lg4(int i, nc5 nc5Var) {
-        super(i, false);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = nc5Var;
-        this.U = 0;
-    }
-
-    public boolean A1() {
-        return true;
+    static {
+        ua4 ua4Var = new ua4(lg4.class, "FileTypeBox.java");
+        d = ua4Var.e(ua4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
+        ua4Var.e(ua4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
+        ua4Var.e(ua4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
+        e = ua4Var.e(ua4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
+        ua4Var.e(ua4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
+        ua4Var.e(ua4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
     }
 
     @Override
-    public final void P() {
-        this.Q.clear();
-        z1();
-    }
-
-    @Override
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        super.U(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override
-    public final void V(RecyclerView recyclerView) {
-        this.Q.clear();
-        z1();
-        super.V(recyclerView);
-    }
-
-    @Override
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        super.W(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        super.X(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override
-    public final void Y() {
-        z1();
-    }
-
-    @Override
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        super.Z(recyclerView, i, i2, obj);
-        z1();
-    }
-
-    @Override
-    public final void c0(ej2 ej2Var, md9 md9Var, int i, int i2) {
-        int i3 = this.S;
-        this.T = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.S = size;
-        if (i3 != size) {
-            z1();
-        }
-        super.c0(ej2Var, md9Var, i, i2);
-    }
-
-    @Override
-    public final boolean e() {
-        return this.X;
-    }
-
-    @Override
-    public final void v1(int i, View view, boolean z) {
-        if (this.V.H(view).b() == A() - 1) {
-            ((ViewGroup.MarginLayoutParams) ((bd9) view.getLayoutParams())).height = Math.max(this.R, 0);
-        }
-        super.v1(i, view, z);
-    }
-
-    public final void z1() {
-        mc9 mc9Var;
-        sc9 adapter;
-        int i;
-        mc9 mc9Var2;
-        if (this.S > 0 && A1() && (adapter = (mc9Var = this.V).getAdapter()) != null) {
-            int i2 = this.J;
-            boolean z = true;
-            int b = adapter.b() - 1;
-            lp lpVar = this.O;
-            boolean z2 = true;
-            int i3 = 0;
-            int i4 = 0;
-            int i5 = 0;
-            while (true) {
-                i = this.U;
-                if (i3 < b) {
-                    int i6 = lpVar.i(i3);
-                    i4 += i6;
-                    if (i6 == i2 || i4 > i2) {
-                        z2 = z;
-                        i4 = i6;
-                    }
-                    if (!z2) {
-                        mc9Var2 = mc9Var;
-                    } else {
-                        int d = adapter.d(i3);
-                        SparseArray sparseArray = this.Q;
-                        pd9 pd9Var = (pd9) sparseArray.get(d, null);
-                        if (pd9Var == null) {
-                            pd9Var = adapter.a(mc9Var, d);
-                            View view = pd9Var.a;
-                            sparseArray.put(d, pd9Var);
-                            if (view.getLayoutParams() == null) {
-                                view.setLayoutParams(n());
-                            }
-                        }
-                        View view2 = pd9Var.a;
-                        if (this.W) {
-                            adapter.t(pd9Var, i3);
-                        }
-                        bd9 bd9Var = (bd9) view2.getLayoutParams();
-                        mc9Var2 = mc9Var;
-                        view2.measure(ad9.s(d(), this.T, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) bd9Var).leftMargin + ((ViewGroup.MarginLayoutParams) bd9Var).rightMargin, ((ViewGroup.MarginLayoutParams) bd9Var).width), ad9.s(this.X, this.S, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) bd9Var).topMargin + ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) bd9Var).height));
-                        i5 += view2.getMeasuredHeight();
-                        if (i5 >= (this.S - i) - mc9Var2.getPaddingBottom()) {
-                            break;
-                        }
-                        z2 = false;
-                    }
-                    i3++;
-                    mc9Var = mc9Var2;
-                    z = true;
-                } else {
-                    mc9Var2 = mc9Var;
-                    break;
-                }
-            }
-            this.R = Math.max(0, ((this.S - i5) - i) - mc9Var2.getPaddingBottom());
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        this.a = lye.b(byteBuffer);
+        this.b = lye.g(byteBuffer);
+        int remaining = byteBuffer.remaining() / 4;
+        this.c = new LinkedList();
+        for (int i = 0; i < remaining; i++) {
+            this.c.add(lye.b(byteBuffer));
         }
     }
 
-    public lg4(int i, int i2, mc9 mc9Var) {
-        super(i);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = mc9Var;
-        this.U = i2;
+    @Override
+    public final void getContent(ByteBuffer byteBuffer) {
+        byteBuffer.put(vx5.d(this.a));
+        byteBuffer.putInt((int) this.b);
+        for (String str : this.c) {
+            byteBuffer.put(vx5.d(str));
+        }
+    }
+
+    @Override
+    public final long getContentSize() {
+        return (this.c.size() << 2) + 8;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
+        cq1.s(ua4.b(d, this, this));
+        sb.append(this.a);
+        sb.append(";minorVersion=");
+        cq1.s(ua4.b(e, this, this));
+        sb.append(this.b);
+        for (String str : this.c) {
+            sb.append(";compatibleBrand=");
+            sb.append(str);
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

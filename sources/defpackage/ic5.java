@@ -1,37 +1,33 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class ic5 extends m8 {
-    public final fd5 o;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class ic5 implements DialogInterface.OnShowListener {
+    public final byte a;
+    public final qd b;
+    public final EditTextBoldCursor c;
+    public final Object d;
 
-    public ic5(fd5 fd5Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.o = fd5Var;
+    public ic5(Object obj, qd qdVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = qdVar;
+        this.c = editTextBoldCursor;
     }
 
     @Override
-    public final void dismiss() {
-        d(true);
-        fd5 fd5Var = this.o;
-        if (fd5Var.Q4 != this) {
-            return;
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        qd qdVar = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((oc5) obj).b.f1(null, qdVar, editTextBoldCursor, true);
+                return;
+            default:
+                ((jc5) obj).n1.b.f1(null, qdVar, editTextBoldCursor, true);
+                return;
         }
-        fd5Var.Q4 = null;
-        AnimatorSet animatorSet = fd5Var.P4;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            fd5Var.P4 = null;
-        }
-        fd5Var.N1.X = true;
-        fd5Var.P4 = new AnimatorSet();
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(ObjectAnimator.ofInt(fd5Var.H4, go.b, 0));
-        fd5Var.P4.playTogether(arrayList);
-        fd5Var.P4.setDuration(220L);
-        fd5Var.P4.addListener(new fi2(this, (byte) 28));
-        fd5Var.P4.start();
     }
 }

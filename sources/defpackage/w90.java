@@ -1,18 +1,18 @@
 package defpackage;
 
 import java.util.List;
-public final class w90 extends j13 {
+public final class w90 extends i13 {
     public final String a;
     public final String b;
     public final List c;
-    public final j13 d;
+    public final i13 d;
     public final int e;
 
-    public w90(String str, String str2, List list, j13 j13Var, int i) {
+    public w90(String str, String str2, List list, i13 i13Var, int i) {
         this.a = str;
         this.b = str2;
         this.c = list;
-        this.d = j13Var;
+        this.d = i13Var;
         this.e = i;
     }
 
@@ -20,16 +20,16 @@ public final class w90 extends j13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j13) {
-            w90 w90Var = (w90) ((j13) obj);
+        if (obj instanceof i13) {
+            w90 w90Var = (w90) ((i13) obj);
             if (this.a.equals(w90Var.a)) {
                 String str = w90Var.b;
                 String str2 = this.b;
                 if (str2 != null ? str2.equals(str) : str == null) {
                     if (this.c.equals(w90Var.c)) {
-                        j13 j13Var = w90Var.d;
-                        j13 j13Var2 = this.d;
-                        if (j13Var2 != null ? j13Var2.equals(j13Var) : j13Var == null) {
+                        i13 i13Var = w90Var.d;
+                        i13 i13Var2 = this.d;
+                        if (i13Var2 != null ? i13Var2.equals(i13Var) : i13Var == null) {
                             if (this.e == w90Var.e) {
                                 return true;
                             }
@@ -52,9 +52,9 @@ public final class w90 extends j13 {
             hashCode = str.hashCode();
         }
         int hashCode3 = (((hashCode2 ^ hashCode) * 1000003) ^ this.c.hashCode()) * 1000003;
-        j13 j13Var = this.d;
-        if (j13Var != null) {
-            i = j13Var.hashCode();
+        i13 i13Var = this.d;
+        if (i13Var != null) {
+            i = i13Var.hashCode();
         }
         return ((hashCode3 ^ i) * 1000003) ^ this.e;
     }
@@ -69,6 +69,6 @@ public final class w90 extends j13 {
         sb.append(", causedBy=");
         sb.append(this.d);
         sb.append(", overflowCount=");
-        return ep9.k(sb, this.e, "}");
+        return io9.k(sb, this.e, "}");
     }
 }

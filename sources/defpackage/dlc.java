@@ -1,48 +1,45 @@
 package defpackage;
+public abstract class dlc extends clc {
+    public z78[] a;
+    public String b;
+    public int c;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class dlc extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final ki6 d = new ki6("VideoInfo", null);
-    public static final Parcelable.Creator<dlc> CREATOR = new z0e((byte) 9);
-
-    public dlc(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public dlc(dlc dlcVar) {
+        this.a = null;
+        this.c = 0;
+        this.b = dlcVar.b;
+        this.a = y3f.e(dlcVar.a);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dlc)) {
-            return false;
-        }
-        dlc dlcVar = (dlc) obj;
-        if (this.b == dlcVar.b && this.a == dlcVar.a && this.c == dlcVar.c) {
-            return true;
-        }
-        return false;
+    public z78[] getPathData() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    public String getPathName() {
+        return this.b;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        v4f.s(parcel, r);
+    public void setPathData(z78[] z78VarArr) {
+        if (!y3f.a(this.a, z78VarArr)) {
+            this.a = y3f.e(z78VarArr);
+            return;
+        }
+        z78[] z78VarArr2 = this.a;
+        for (int i = 0; i < z78VarArr.length; i++) {
+            z78VarArr2[i].a = z78VarArr[i].a;
+            int i2 = 0;
+            while (true) {
+                float[] fArr = z78VarArr[i].b;
+                if (i2 < fArr.length) {
+                    z78VarArr2[i].b[i2] = fArr[i2];
+                    i2++;
+                }
+            }
+        }
+    }
+
+    public dlc() {
+        this.a = null;
+        this.c = 0;
     }
 }

@@ -2,7 +2,7 @@ package defpackage;
 
 import j$.util.Objects;
 import java.util.ArrayList;
-public final class ja extends rpe {
+public final class ja extends hre {
     public final byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -38,9 +38,9 @@ public final class ja extends rpe {
                 }
                 return kaVar.equals(kaVar2);
             default:
-                i6c i6cVar = (i6c) this.b.get(i);
-                i6c i6cVar2 = (i6c) this.c.get(i2);
-                if (i6cVar.a != i6cVar2.a || !Objects.equals(i6cVar.b, i6cVar2.b)) {
+                w7c w7cVar = (w7c) this.b.get(i);
+                w7c w7cVar2 = (w7c) this.c.get(i2);
+                if (w7cVar.a != w7cVar2.a || !Objects.equals(w7cVar.b, w7cVar2.b)) {
                     return false;
                 }
                 return true;

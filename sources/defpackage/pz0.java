@@ -4,11 +4,11 @@ import java.nio.channels.WritableByteChannel;
 public interface pz0 {
     void getBox(WritableByteChannel writableByteChannel);
 
-    ox2 getParent();
+    nx2 getParent();
 
     long getSize();
 
     String getType();
 
-    void setParent(ox2 ox2Var);
+    void setParent(nx2 nx2Var);
 }

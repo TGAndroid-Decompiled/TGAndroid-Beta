@@ -1,39 +1,51 @@
 package defpackage;
 public final class wm1 implements Runnable {
-    public final byte a = 1;
-    public final cw1 b;
+    public final byte a;
+    public final bw1 b;
     public final int c;
-    public final u87 d;
 
-    public wm1(cw1 cw1Var, int i, u87 u87Var) {
-        this.b = cw1Var;
+    public wm1(bw1 bw1Var, int i, byte b) {
+        this.a = b;
+        this.b = bw1Var;
         this.c = i;
-        this.d = u87Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        u87 u87Var = this.d;
         int i = this.c;
-        cw1 cw1Var = this.b;
+        bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                cw1Var.D4 = null;
-                u87Var.k.replies.read_max_id = i;
+                bw1Var.a9(i);
+                return;
+            case 1:
+                bw1Var.b9(i);
+                return;
+            case 2:
+                bw1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 3:
+                this.b.k(this.c, 0, false, 0, true, 0);
+                return;
+            case 4:
+                bw1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 5:
+                bw1Var.C8(i);
+                return;
+            case 6:
+                bw1Var.B8(i);
+                return;
+            case 7:
+                bw1Var.getConnectionsManager().cancelRequest(i, true);
+                return;
+            case 8:
+                bw1Var.G9(i);
                 return;
             default:
-                c41.b0(cw1Var).c(qf6.M0(2131754481, null)).j();
-                ah7.s1(i).n0(false);
-                cw1Var.ab(u87Var);
-                cw1Var.cb(u87Var);
+                bw1Var.getConnectionsManager().cancelRequest(i, true);
                 return;
         }
-    }
-
-    public wm1(cw1 cw1Var, u87 u87Var, int i) {
-        this.b = cw1Var;
-        this.d = u87Var;
-        this.c = i;
     }
 }

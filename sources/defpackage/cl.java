@@ -29,7 +29,7 @@ public final class cl extends ClickableSpan {
                 l11.u(a.b, (String) this.c);
                 return;
             case 1:
-                ((tm5) this.b).a((qx) this.c, (nrb) this.d);
+                ((an5) this.b).a((qx) this.c, (atb) this.d);
                 return;
             default:
                 qd qdVar = ((qd[]) this.b)[0];
@@ -45,7 +45,7 @@ public final class cl extends ClickableSpan {
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(wtb.v0(wtb.Xc, (stb) this.d));
+                textPaint.setColor(lvb.v0(lvb.Xc, (hvb) this.d));
                 textPaint.setUnderlineText(false);
                 return;
             case 1:

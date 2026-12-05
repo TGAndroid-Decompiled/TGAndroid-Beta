@@ -1,12 +1,12 @@
 package defpackage;
 public final class fe1 {
-    public final w67 a;
-    public final e67 b;
+    public final g77 a;
+    public final o67 b;
     public final int c;
 
-    public fe1(w67 w67Var, e67 e67Var, int i) {
-        this.a = w67Var;
-        this.b = e67Var;
+    public fe1(g77 g77Var, o67 o67Var, int i) {
+        this.a = g77Var;
+        this.b = o67Var;
         this.c = i;
     }
 }

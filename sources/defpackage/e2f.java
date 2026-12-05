@@ -1,58 +1,59 @@
 package defpackage;
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import j$.util.Objects;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.MappedByteBuffer;
 public abstract class e2f {
-    public static int a(Context context, String str, int i, int i2, String str2) {
-        int noteProxyOpNoThrow;
-        if (context.checkPermission(str, i, i2) != -1) {
-            String permissionToOp = AppOpsManager.permissionToOp(str);
-            if (permissionToOp != null) {
-                if (str2 == null) {
-                    String[] packagesForUid = context.getPackageManager().getPackagesForUid(i2);
-                    if (packagesForUid != null && packagesForUid.length > 0) {
-                        str2 = packagesForUid[0];
+    public static pk7 a(MappedByteBuffer mappedByteBuffer) {
+        long j;
+        ByteBuffer duplicate = mappedByteBuffer.duplicate();
+        duplicate.order(ByteOrder.BIG_ENDIAN);
+        duplicate.position(duplicate.position() + 4);
+        int i = duplicate.getShort() & 65535;
+        if (i <= 100) {
+            duplicate.position(duplicate.position() + 6);
+            int i2 = 0;
+            while (true) {
+                if (i2 < i) {
+                    int i3 = duplicate.getInt();
+                    duplicate.position(duplicate.position() + 4);
+                    j = duplicate.getInt() & 4294967295L;
+                    duplicate.position(duplicate.position() + 4);
+                    if (1835365473 == i3) {
+                        break;
                     }
-                }
-                int myUid = Process.myUid();
-                String packageName = context.getPackageName();
-                if (myUid == i2 && Objects.equals(packageName, str2)) {
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService(AppOpsManager.class);
-                        int callingUid = Binder.getCallingUid();
-                        int i3 = 1;
-                        if (appOpsManager == null) {
-                            noteProxyOpNoThrow = 1;
-                        } else {
-                            noteProxyOpNoThrow = appOpsManager.checkOpNoThrow(permissionToOp, callingUid, str2);
-                        }
-                        if (noteProxyOpNoThrow == 0) {
-                            String i4 = es.i(context);
-                            if (appOpsManager != null) {
-                                i3 = appOpsManager.checkOpNoThrow(permissionToOp, i2, i4);
-                            }
-                            noteProxyOpNoThrow = i3;
-                        }
-                    } else {
-                        noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                    }
+                    i2++;
                 } else {
-                    noteProxyOpNoThrow = ((AppOpsManager) context.getSystemService(AppOpsManager.class)).noteProxyOpNoThrow(permissionToOp, str2);
-                }
-                if (noteProxyOpNoThrow != 0) {
-                    return -2;
+                    j = -1;
+                    break;
                 }
             }
-            return 0;
+            if (j != -1) {
+                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
+                duplicate.position(duplicate.position() + 12);
+                long j2 = duplicate.getInt() & 4294967295L;
+                for (int i4 = 0; i4 < j2; i4++) {
+                    int i5 = duplicate.getInt();
+                    long j3 = duplicate.getInt() & 4294967295L;
+                    duplicate.getInt();
+                    if (1164798569 == i5 || 1701669481 == i5) {
+                        duplicate.position((int) (j3 + j));
+                        ?? ipbVar = new ipb();
+                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
+                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
+                        ipbVar.b = duplicate;
+                        ipbVar.a = position;
+                        int i6 = position - duplicate.getInt(position);
+                        ipbVar.c = i6;
+                        ipbVar.d = ipbVar.b.getShort(i6);
+                        return ipbVar;
+                    }
+                }
+            }
+            zt3.d("Cannot read metadata.");
+            return null;
         }
-        return -1;
-    }
-
-    public static int b(Context context, String str) {
-        return a(context, str, Process.myPid(), Process.myUid(), context.getPackageName());
+        zt3.d("Cannot read metadata.");
+        return null;
     }
 }

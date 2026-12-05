@@ -1,23 +1,92 @@
 package defpackage;
 
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.Spannable;
 import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class sc2 extends ClickableSpan {
-    public final TLRPC.User a;
-    public final tc2 b;
+import android.view.accessibility.AccessibilityNodeProvider;
+import java.util.ArrayList;
+public final class sc2 extends AccessibilityNodeProvider {
+    public final ld2 a;
+    private Path b = new Path();
+    public final RectF c = new RectF();
+    public final Rect d = new Rect();
 
-    public sc2(tc2 tc2Var, TLRPC.User user) {
-        this.b = tc2Var;
-        this.a = user;
+    public sc2(ld2 ld2Var) {
+        this.a = ld2Var;
+    }
+
+    public final ClickableSpan a(int i, boolean z) {
+        if (i != 5000) {
+            ld2 ld2Var = this.a;
+            if (z) {
+                int i2 = i - 3000;
+                CharSequence charSequence = ld2Var.T5.z;
+                if ((charSequence instanceof Spannable) && i2 >= 0) {
+                    Spannable spannable = (Spannable) charSequence;
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(0, spannable.length(), ClickableSpan.class);
+                    if (clickableSpanArr.length > i2) {
+                        return clickableSpanArr[i2];
+                    }
+                    return null;
+                }
+                return null;
+            }
+            int i3 = i - 2000;
+            CharSequence charSequence2 = ld2Var.T5.v;
+            if ((charSequence2 instanceof Spannable) && i3 >= 0) {
+                Spannable spannable2 = (Spannable) charSequence2;
+                ClickableSpan[] clickableSpanArr2 = (ClickableSpan[]) spannable2.getSpans(0, spannable2.length(), ClickableSpan.class);
+                if (clickableSpanArr2.length > i3) {
+                    return clickableSpanArr2[i3];
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    public final rq9 b(int[] iArr, int i) {
+        vr9 vr9Var;
+        int i2;
+        e97 e97Var = this.a.T5;
+        if (e97Var != null && (vr9Var = e97Var.y2) != null) {
+            ArrayList arrayList = vr9Var.g;
+            int i3 = i - 6000;
+            if (i3 >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    rq9 rq9Var = (rq9) arrayList.get(i5);
+                    if (rq9Var.T()) {
+                        if (rq9Var.r == null) {
+                            i2 = 0;
+                        } else {
+                            i2 = 1;
+                        }
+                        int D = rq9Var.D() + i2 + i4;
+                        if (i3 < D) {
+                            iArr[0] = i3 - i4;
+                            return rq9Var;
+                        }
+                        i4 = D;
+                    }
+                }
+                return null;
+            }
+            return null;
+        }
+        return null;
     }
 
     @Override
-    public final void onClick(View view) {
-        md2 md2Var = this.b.a;
-        gd2 gd2Var = md2Var.ib;
-        if (gd2Var != null) {
-            gd2Var.W(md2Var, this.a, 0.0f, 0.0f);
-        }
+    public final android.view.accessibility.AccessibilityNodeInfo createAccessibilityNodeInfo(int r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc2.createAccessibilityNodeInfo(int):android.view.accessibility.AccessibilityNodeInfo");
+    }
+
+    @Override
+    public final boolean performAction(int r10, int r11, android.os.Bundle r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sc2.performAction(int, int, android.os.Bundle):boolean");
     }
 }

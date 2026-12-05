@@ -1,32 +1,33 @@
 package defpackage;
 
-import java.util.Set;
-public final class c6d {
-    public String a;
-    public String b;
-    public Set c;
-    public String d;
-    public String e;
-    public int f;
-    public boolean g;
-    public int h;
-    public boolean i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+public final class c6d extends TLObject {
+    public final ArrayList a = new ArrayList();
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (!str.isEmpty() && i != -1) {
-            if (!str.equals(str2)) {
-                return -1;
+    @Override
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        for (int i = 0; i < readInt32; i++) {
+            d6d d6dVar = new d6d();
+            d6dVar.readParams(inputSerializedData, z);
+            if (!TextUtils.isEmpty(d6dVar.b)) {
+                this.a.add(d6dVar);
+            } else {
+                return;
             }
-            return i + i2;
         }
-        return i;
+    }
+
+    @Override
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        ArrayList arrayList = this.a;
+        outputSerializedData.writeInt32(arrayList.size());
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((d6d) arrayList.get(i)).serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,19 +1,18 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.regex.Pattern;
-public final class ee9 implements Serializable {
-    public final Pattern a;
-
-    public ee9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class ee9 {
+    public void d(Rect rect, View view, RecyclerView recyclerView, re9 re9Var) {
+        ((ge9) view.getLayoutParams()).b();
+        rect.set(0, 0, 0, 0);
     }
 
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
+    public void f(Canvas canvas, RecyclerView recyclerView) {
+    }
+
+    public void g(Canvas canvas, RecyclerView recyclerView) {
     }
 }

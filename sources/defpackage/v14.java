@@ -2,7 +2,7 @@ package defpackage;
 
 import android.content.Context;
 import android.view.MotionEvent;
-public final class v14 extends mc9 {
+public final class v14 extends td9 {
     public boolean f3;
     public boolean g3;
     public final s44 h3;
@@ -14,7 +14,7 @@ public final class v14 extends mc9 {
 
     @Override
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        py2 e = py2.e();
+        oy2 e = oy2.e();
         s44 s44Var = this.h3;
         boolean h = e.h(motionEvent, s44Var.i0, s44Var.h2, this.o2);
         if (!super.onInterceptTouchEvent(motionEvent) && !h) {

@@ -1,13 +1,7 @@
 package defpackage;
-
-import java.io.DataInputStream;
-public abstract class j1f {
-    public static float[] a(DataInputStream dataInputStream) {
-        int readInt = dataInputStream.readInt();
-        float[] fArr = new float[readInt];
-        for (int i = 0; i < readInt; i++) {
-            fArr[i] = dataInputStream.readFloat();
-        }
-        return fArr;
+public final class j1f extends cde {
+    public final void c(jye jyeVar) {
+        b();
+        r1f.q((r1f) this.b, jyeVar);
     }
 }

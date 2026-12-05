@@ -1,89 +1,32 @@
 package defpackage;
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public abstract class jvd implements hyd {
-    public static final Object d = new Object();
-    public static final h66 e = new h66(b0e.class, (byte) 3);
-    public static final boolean f;
-    public static final kcf h;
-    public volatile Object a;
-    public volatile vud b;
-    public volatile dvd c;
+import j$.util.Objects;
+public final class jvd extends esd {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
 
-    static {
-        boolean z;
-        Object obj;
-        Throwable th;
-        Throwable th2;
-        ?? r0;
-        Object obj2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property != null && !property.contains("Android")) {
-            try {
-                obj2 = new Object();
-            } catch (NoClassDefFoundError unused2) {
-                obj2 = new Object();
-            }
-        } else {
-            try {
-                obj2 = new Object();
-            } catch (Error | Exception e2) {
-                try {
-                    obj = new Object();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    obj = new Object();
-                }
-                th = th3;
-                th2 = e2;
-                r0 = obj;
-            }
-        }
-        th = null;
-        th2 = null;
-        r0 = obj2;
-        h = r0;
-        if (th != null) {
-            h66 h66Var = e;
-            Logger c = h66Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            h66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
-        }
+    public jvd(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    public final void a(dvd dvdVar) {
-        dvdVar.a = null;
-        while (true) {
-            dvd dvdVar2 = this.c;
-            if (dvdVar2 != dvd.c) {
-                dvd dvdVar3 = null;
-                while (dvdVar2 != null) {
-                    dvd dvdVar4 = dvdVar2.b;
-                    if (dvdVar2.a != null) {
-                        dvdVar3 = dvdVar2;
-                    } else if (dvdVar3 != null) {
-                        dvdVar3.b = dvdVar4;
-                        if (dvdVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, dvdVar2, dvdVar4)) {
-                    }
-                    dvdVar2 = dvdVar4;
-                }
-                return;
-            }
-            return;
-        }
+    @Override
+    public final Object get(int i) {
+        jdf.a(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public abstract Throwable d();
+    @Override
+    public final boolean l() {
+        return true;
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
+    }
 }

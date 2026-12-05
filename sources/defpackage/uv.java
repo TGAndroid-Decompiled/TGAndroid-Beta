@@ -9,8 +9,8 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class uv extends View implements yrb, qw {
-    public final tm5 a;
+public final class uv extends View implements ltb, qw {
+    public final an5 a;
     public final qx b;
     public ow c;
     public ow d;
@@ -19,9 +19,9 @@ public final class uv extends View implements yrb, qw {
     public int h;
     public TL_iv.pageBlockPullquote n;
 
-    public uv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public uv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
     }
 
@@ -41,7 +41,7 @@ public final class uv extends View implements yrb, qw {
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return op8.h(this.a, 18.0f, i);
+        return xq8.h(this.a, 18.0f, i);
     }
 
     @Override
@@ -60,29 +60,29 @@ public final class uv extends View implements yrb, qw {
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, i);
+        return xq8.C(this.a, 18.0f, i);
     }
 
     @Override
     public int getLastLineBoundRight() {
         ow owVar = this.d;
-        tm5 tm5Var = this.a;
+        an5 an5Var = this.a;
         if (owVar != null) {
             int o = owVar.o() + owVar.s;
-            tm5Var.getClass();
+            an5Var.getClass();
             return pl.M(18.0f) + o;
         }
         ow owVar2 = this.c;
         if (owVar2 != null) {
             int o2 = owVar2.o() + owVar2.s;
-            tm5Var.getClass();
+            an5Var.getClass();
             return pl.M(18.0f) + o2;
         }
         return -1;
     }
 
     public int getMinWidth() {
-        return op8.a(this);
+        return xq8.a(this);
     }
 
     @Override
@@ -127,12 +127,12 @@ public final class uv extends View implements yrb, qw {
     public final void onDraw(Canvas canvas) {
         if (this.n != null) {
             ow owVar = this.c;
-            tm5 tm5Var = this.a;
+            an5 an5Var = this.a;
             int i = 0;
             if (owVar != null) {
                 canvas.save();
                 canvas.translate(this.f, this.h);
-                o.s(tm5Var, canvas, this, 0);
+                o.s(an5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
                 i = 1;
@@ -140,7 +140,7 @@ public final class uv extends View implements yrb, qw {
             if (this.d != null) {
                 canvas.save();
                 canvas.translate(this.f, this.e);
-                o.s(tm5Var, canvas, this, i);
+                o.s(an5Var, canvas, this, i);
                 this.d.d(canvas, this);
                 canvas.restore();
             }
@@ -159,12 +159,12 @@ public final class uv extends View implements yrb, qw {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         ow owVar = this.c;
         qx qxVar = this.b;
-        tm5 tm5Var = this.a;
-        if (owVar != null && (g2 = o.g(tm5Var, qxVar, owVar)) != null) {
+        an5 an5Var = this.a;
+        if (owVar != null && (g2 = o.g(an5Var, qxVar, owVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         ow owVar2 = this.d;
-        if (owVar2 != null && (g = o.g(tm5Var, qxVar, owVar2)) != null) {
+        if (owVar2 != null && (g = o.g(an5Var, qxVar, owVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -173,7 +173,7 @@ public final class uv extends View implements yrb, qw {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) qf6.M0(2131754854, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) ag6.M0(2131754854, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -183,20 +183,20 @@ public final class uv extends View implements yrb, qw {
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
-        tm5 tm5Var = this.a;
-        tm5Var.getClass();
+        an5 an5Var = this.a;
+        an5Var.getClass();
         this.f = pl.M(18.0f);
-        tm5Var.getClass();
+        an5Var.getClass();
         this.h = pl.M(8.0f);
         TL_iv.pageBlockPullquote pageblockpullquote = this.n;
         if (pageblockpullquote != null) {
             TL_iv.RichText richText = pageblockpullquote.text;
-            tm5 tm5Var2 = this.a;
+            an5 an5Var2 = this.a;
             uvVar = this;
-            ow m = o.m(tm5Var2, uvVar, null, richText, op8.h(tm5Var2, 36.0f, size), this.h, this.n, this.b);
+            ow m = o.m(an5Var2, uvVar, null, richText, xq8.h(an5Var2, 36.0f, size), this.h, this.n, this.b);
             uvVar.c = m;
             if (m != null) {
-                tm5Var.getClass();
+                an5Var.getClass();
                 i4 = uvVar.c.d.getHeight() + pl.M(8.0f);
                 ow owVar = uvVar.c;
                 owVar.s = uvVar.f;
@@ -207,18 +207,18 @@ public final class uv extends View implements yrb, qw {
             i3 = i4;
             uvVar.e = pl.M(2.0f) + i3;
             TL_iv.RichText richText2 = uvVar.n.caption;
-            tm5 tm5Var3 = uvVar.a;
-            ow m2 = o.m(tm5Var3, uvVar, null, richText2, op8.h(tm5Var3, 36.0f, size), uvVar.e, uvVar.n, uvVar.b);
+            an5 an5Var3 = uvVar.a;
+            ow m2 = o.m(an5Var3, uvVar, null, richText2, xq8.h(an5Var3, 36.0f, size), uvVar.e, uvVar.n, uvVar.b);
             uvVar.d = m2;
             if (m2 != null) {
-                tm5Var.getClass();
+                an5Var.getClass();
                 i3 += uvVar.d.d.getHeight() + pl.M(8.0f);
                 ow owVar2 = uvVar.d;
                 owVar2.s = uvVar.f;
                 owVar2.w = uvVar.e;
             }
             if (i3 != 0) {
-                i3 = op8.C(tm5Var, 8.0f, i3);
+                i3 = xq8.C(an5Var, 8.0f, i3);
             }
         } else {
             uvVar = this;

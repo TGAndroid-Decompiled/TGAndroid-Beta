@@ -1,21 +1,28 @@
 package defpackage;
+public final class s5c implements Runnable {
+    public final byte a;
+    public final e6c b;
+    public final long c;
 
-import java.util.Iterator;
-public final class s5c implements nd {
-    public final u5c a;
-
-    public s5c(u5c u5cVar) {
-        this.a = u5cVar;
+    public s5c(e6c e6cVar, long j, byte b) {
+        this.a = b;
+        this.b = e6cVar;
+        this.c = j;
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        x5c x5cVar = this.a.a;
-        Iterator it = x5cVar.e.iterator();
-        while (it.hasNext()) {
-            x5cVar.Z(((Integer) it.next()).intValue());
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        e6c e6cVar = this.b;
+        switch (b) {
+            case 0:
+                e6cVar.c.put(j, 0);
+                e6cVar.getNotificationCenter().k(325, Long.valueOf(j), Boolean.FALSE);
+                return;
+            default:
+                e6cVar.n(0, j, false);
+                return;
         }
-        x5cVar.e.clear();
-        x5cVar.a0();
     }
 }

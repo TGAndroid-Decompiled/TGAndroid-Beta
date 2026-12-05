@@ -1,46 +1,24 @@
 package defpackage;
-public final class thd extends bid {
-    public final transient int r;
-    public final transient int s;
-    public final bid w;
 
-    public thd(bid bidVar, int i, int i2) {
-        super((byte) 2);
-        this.w = bidVar;
-        this.r = i;
-        this.s = i2;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class thd extends c4 {
+    public static final Parcelable.Creator<thd> CREATOR = new htd((byte) 4);
+    public final PointF[] a;
+    public final int b;
+
+    public thd(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
     @Override
-    public final Object get(int i) {
-        bgf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override
-    public final bid subList(int i, int i2) {
-        bgf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.o(parcel, 2, this.a, i);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        q6f.s(parcel, r);
     }
 }

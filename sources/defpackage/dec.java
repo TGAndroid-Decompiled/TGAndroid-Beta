@@ -1,48 +1,26 @@
 package defpackage;
-
-import android.text.TextPaint;
-public final class dec extends gec {
-    public static boolean h = true;
+public final class dec {
+    public final String a;
+    public final float b;
+    public final float c;
+    public final int d;
     public final int e;
-    public final psb f;
+    public final float f;
+    public final float g;
+    public final int h;
+    public final float i;
+    public final int j;
 
-    public dec(String str, int i, psb psbVar) {
-        super(str, (psb) null);
-        this.e = i;
-        this.f = psbVar;
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        int i;
-        int i2;
-        super.updateDrawState(textPaint);
-        int i3 = this.e;
-        if (i3 == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i3 == 1) {
-                if (z) {
-                    i2 = wtb.Yc;
-                } else {
-                    i2 = wtb.Wc;
-                }
-                textPaint.setColor(wtb.w0(null, i2, false));
-            } else {
-                if (z) {
-                    i = wtb.Xc;
-                } else {
-                    i = wtb.Vc;
-                }
-                textPaint.setColor(wtb.w0(null, i, false));
-            }
-        }
-        psb psbVar = this.f;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    public dec(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
+        this.a = str;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
+        this.e = i2;
+        this.f = f3;
+        this.g = f4;
+        this.h = i3;
+        this.i = f5;
+        this.j = i4;
     }
 }

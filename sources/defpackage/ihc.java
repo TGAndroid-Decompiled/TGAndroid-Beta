@@ -1,58 +1,64 @@
 package defpackage;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+import java.io.IOException;
 public final class ihc {
-    public static final ihc[] f = new ihc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final hhc e = new hhc(this);
-
-    public ihc(int i) {
-        this.a = i;
+    public static hhc a(Object obj) {
+        by4 by4Var = (by4) obj;
+        hhc hhcVar = by4Var.unknownFields;
+        if (hhcVar == hhc.f) {
+            hhc hhcVar2 = new hhc(0, new int[8], new Object[8], true);
+            by4Var.unknownFields = hhcVar2;
+            return hhcVar2;
+        }
+        return hhcVar;
     }
 
-    public final void a(mc9 mc9Var) {
-        long j;
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < mc9Var.getChildCount(); i++) {
-            View childAt = mc9Var.getChildAt(i);
-            if (childAt instanceof nh3) {
-                j = ((nh3) childAt).getDialogId();
-            } else if (childAt instanceof vgc) {
-                j = ((vgc) childAt).getDialogId();
-            } else {
-                j = 0;
-            }
-            int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i3 = this.a;
-            if (i2 > 0) {
-                TLRPC.User X1 = ah7.s1(i3).X1(Long.valueOf(j));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
+    public static boolean b(int i, ag0 ag0Var, Object obj) {
+        mm2 mm2Var = (mm2) ag0Var.d;
+        int i2 = ag0Var.a;
+        int i3 = i2 >>> 3;
+        int i4 = i2 & 7;
+        if (i4 != 0) {
+            if (i4 != 1) {
+                if (i4 != 2) {
+                    if (i4 != 3) {
+                        if (i4 == 4) {
+                            return false;
+                        }
+                        if (i4 == 5) {
+                            ag0Var.B(5);
+                            ((hhc) obj).c((i3 << 3) | 5, Integer.valueOf(mm2Var.j()));
+                            return true;
+                        }
+                        throw fw5.b();
+                    }
+                    hhc hhcVar = new hhc(0, new int[8], new Object[8], true);
+                    int i5 = i3 << 3;
+                    int i6 = i5 | 4;
+                    int i7 = i + 1;
+                    if (i7 < 100) {
+                        while (ag0Var.c() != Integer.MAX_VALUE && b(i7, ag0Var, hhcVar)) {
+                        }
+                        if (i6 == ag0Var.a) {
+                            if (hhcVar.e) {
+                                hhcVar.e = false;
+                            }
+                            ((hhc) obj).c(i5 | 3, hhcVar);
+                            return true;
+                        }
+                        throw new IOException("Protocol message end-group tag did not match expected tag.");
+                    }
+                    throw new IOException("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
                 }
-            } else {
-                TLRPC.Chat M0 = ah7.s1(i3).M0(Long.valueOf(-j));
-                if (oe2.T(M0) && !oe2.p0(M0) && currentTimeMillis - longSparseLongArray.get(j, 0L) > 3600000) {
-                    longSparseLongArray.put(j, currentTimeMillis);
-                    arrayList.add(Long.valueOf(j));
-                }
+                ((hhc) obj).c((i3 << 3) | 2, ag0Var.h());
+                return true;
             }
+            ag0Var.B(1);
+            ((hhc) obj).c((i3 << 3) | 1, Long.valueOf(mm2Var.k()));
+            return true;
         }
-        if (!arrayList.isEmpty()) {
-            this.d.addAll(arrayList);
-            hhc hhcVar = this.e;
-            pl.r(hhcVar);
-            pl.f3(hhcVar, 300L);
-        }
+        ag0Var.B(0);
+        ((hhc) obj).c(i3 << 3, Long.valueOf(mm2Var.n()));
+        return true;
     }
 }

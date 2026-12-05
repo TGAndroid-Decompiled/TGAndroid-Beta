@@ -1,86 +1,51 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class kz6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public final tz6 d;
+import android.app.Dialog;
+import android.content.res.Configuration;
+public class kz6 extends rh3 {
+    public boolean B0 = false;
+    public qp C0;
+    public l07 D0;
 
-    public kz6(tz6 tz6Var) {
-        Bitmap bitmap;
-        this.d = tz6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = tz6Var.c0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
+    public kz6() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
+        }
+    }
+
+    @Override
+    public final void I() {
+        super.I();
+        qp qpVar = this.C0;
+        if (qpVar != null && !this.B0) {
+            ((jz6) qpVar).i(false);
+        }
+    }
+
+    @Override
+    public final Dialog P() {
+        if (this.B0) {
+            e07 e07Var = new e07(n());
+            this.C0 = e07Var;
+            e07Var.i(this.D0);
         } else {
-            bitmap = mediaDescriptionCompat.e;
+            this.C0 = new jz6(n());
         }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = tz6Var.c0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            openConnection.setConnectTimeout(30000);
-            openConnection.setReadTimeout(30000);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.d.E.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
+        return this.C0;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.kz6.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        tz6 tz6Var = this.d;
-        tz6Var.d0 = null;
-        Bitmap bitmap2 = tz6Var.e0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(tz6Var.f0, uri)) {
-            return;
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        qp qpVar = this.C0;
+        if (qpVar != null) {
+            if (this.B0) {
+                ((e07) qpVar).j();
+            } else {
+                ((jz6) qpVar).s();
+            }
         }
-        tz6Var.e0 = bitmap3;
-        tz6Var.h0 = bitmap;
-        tz6Var.f0 = uri;
-        tz6Var.i0 = this.c;
-        tz6Var.g0 = true;
-        tz6Var.k();
-    }
-
-    @Override
-    public final void onPreExecute() {
-        tz6 tz6Var = this.d;
-        tz6Var.g0 = false;
-        tz6Var.h0 = null;
-        tz6Var.i0 = 0;
     }
 }

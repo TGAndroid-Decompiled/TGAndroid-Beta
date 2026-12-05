@@ -1,98 +1,70 @@
 package defpackage;
+public final class tdc {
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.util.Log;
-import java.io.File;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-public class tdc extends o8f {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
-
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            knb.h(e2);
-            return false;
+    public final void a(j9c j9cVar, i9c i9cVar) {
+        if (this.c > 0) {
+            j9cVar.a(this.d, this.e, this.f, this.g, i9cVar);
+            this.c = 0;
         }
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
-            return;
+    public final void b(j9c j9cVar, long j, int i, int i2, int i3, i9c i9cVar) {
+        boolean z;
+        if (this.g <= i2 + i3) {
+            z = true;
+        } else {
+            z = false;
         }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
+        q4f.o("TrueHD chunk samples must be contiguous in the sample queue.", z);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
+            }
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(j9cVar, i9cVar);
+            }
         }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
     }
 
-    @Override
-    public Typeface a(Context context, wq4 wq4Var, Resources resources, int i) {
-        xq4[] xq4VarArr;
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (xq4 xq4Var : wq4Var.a) {
-                File c2 = r8f.c(context);
-                if (c2 == null) {
-                    return null;
-                }
-                try {
-                    if (r8f.a(c2, resources, xq4Var.f) && f(newInstance, c2.getPath(), xq4Var.b, xq4Var.c)) {
-                        c2.delete();
+    public final void c(fa4 fa4Var) {
+        char c;
+        if (!this.b) {
+            int i = 0;
+            byte[] bArr = this.a;
+            fa4Var.b(0, 10, bArr);
+            fa4Var.i();
+            if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+                byte b = bArr[7];
+                if ((b & 254) == 186) {
+                    if ((b & 255) == 187) {
+                        i = 1;
                     }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
+                    if (i != 0) {
+                        c = '\t';
+                    } else {
+                        c = '\b';
+                    }
+                    i = 40 << ((bArr[c] >> 4) & 7);
                 }
-                c2.delete();
-                return null;
             }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance(a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                knb.h(e2);
-                return null;
+            if (i == 0) {
+                return;
             }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            knb.h(e3);
-            return null;
+            this.b = true;
         }
-    }
-
-    @Override
-    public android.graphics.Typeface b(android.content.Context r3, defpackage.ar4[] r4, int r5) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tdc.b(android.content.Context, ar4[], int):android.graphics.Typeface");
     }
 }

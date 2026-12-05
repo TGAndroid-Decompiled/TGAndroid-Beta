@@ -1,57 +1,83 @@
 package defpackage;
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteException;
-import android.net.Uri;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-public final class zgd {
-    public static final ConcurrentHashMap h = new ConcurrentHashMap();
-    public static final String[] i = {"key", "value"};
-    public final ContentResolver a;
-    public final Uri b;
-    public volatile HashMap e;
-    public final Object d = new Object();
-    public final Object f = new Object();
-    public final ArrayList g = new ArrayList();
-    public final t63 c = new t63(this, (byte) 2);
+import java.util.ListIterator;
+public final class zgd extends khc implements ListIterator {
+    public final int b;
+    public int c;
+    public final chd d;
 
-    public zgd(ContentResolver contentResolver, Uri uri) {
-        this.a = contentResolver;
-        this.b = uri;
+    public zgd(chd chdVar, int i) {
+        super((byte) 2);
+        int size = chdVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = chdVar;
+            return;
+        }
+        zt3.g(dcf.c(i, size, "index"));
+        throw null;
     }
 
-    public final HashMap a() {
-        try {
-            HashMap hashMap = new HashMap();
-            Cursor query = this.a.query(this.b, i, null, null, null);
-            if (query != null) {
-                while (query.moveToNext()) {
-                    hashMap.put(query.getString(0), query.getString(1));
-                }
-                query.close();
-                return hashMap;
-            }
-            return hashMap;
-        } catch (SQLiteException | SecurityException unused) {
-            Log.e("ConfigurationContentLoader", "PhenotypeFlag unable to load ContentProvider, using default values");
-            return null;
-        }
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public final void b() {
-        synchronized (this.f) {
-            Iterator it = this.g.iterator();
-            if (it.hasNext()) {
-                if (it.next() == null) {
-                    throw null;
-                }
-                throw new ClassCastException();
-            }
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ea5.o();
+        return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ea5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

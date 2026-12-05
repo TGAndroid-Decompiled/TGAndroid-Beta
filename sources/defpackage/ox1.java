@@ -1,45 +1,77 @@
 package defpackage;
 
-import android.content.DialogInterface;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
-public final class ox1 implements DialogInterface.OnDismissListener {
-    public final byte a;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class ox1 implements pj, l36, qec {
+    public final Object a;
     public final boolean b;
-    public final as7 c;
+    public final nt7 c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public ox1(as7 as7Var, boolean z, byte b) {
-        this.a = b;
-        this.c = as7Var;
+    public ox1(bw1 bw1Var, e97 e97Var, kea keaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.c = keaVar;
         this.b = z;
+        this.d = e97Var;
+        this.a = keyboardButtonProto;
+        this.e = twoStepVerificationActivity;
+        this.f = bw1Var;
     }
 
     @Override
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        boolean z = true;
-        boolean z2 = this.b;
-        as7 as7Var = this.c;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) as7Var;
-                int i = ChatActivityEnterView.Y7;
-                if (nc.b(chatActivityEnterView.R, chatActivityEnterView.l()) == null) {
-                    z = false;
-                }
-                if (z || z2) {
-                    pl.f3(new yw1(chatActivityEnterView, z, (byte) 0), 180L);
-                    return;
-                }
-                return;
-            default:
-                ohb ohbVar = (ohb) as7Var;
-                ohbVar.B2 = false;
-                ohbVar.Y0.x(7, true);
-                if (z2) {
-                    ohbVar.p(true);
-                    return;
-                }
-                return;
+    public final void a(String str) {
+        boolean z;
+        TLRPC.Chat chat;
+        ProfileActivity profileActivity = (ProfileActivity) this.c;
+        boolean[] zArr = (boolean[]) this.e;
+        String str2 = (String) this.a;
+        eu euVar = (eu) this.f;
+        RectF rectF = ProfileActivity.a7;
+        ((String[]) this.d)[0] = str;
+        if (str != null && ((!str.equals(str2) || str.equals("und")) && ((this.b && !vk9.c0().contains(str)) || ((chat = profileActivity.F2) != null && ((chat.has_link || ne2.t0(chat)) && ("uk".equals(str) || "ru".equals(str))))))) {
+            z = true;
+        } else {
+            z = false;
         }
+        zArr[0] = z;
+        euVar.run();
+    }
+
+    @Override
+    public final void j(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((kea) this.c).m0(this.b, (e97) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (bw1) this.f);
+    }
+
+    @Override
+    public final void y(int i, int i2, boolean z) {
+        ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
+        TLRPC.Document document = (TLRPC.Document) this.d;
+        String str = (String) this.a;
+        a97 a97Var = (a97) this.f;
+        int i3 = ChatActivityEnterView.Y7;
+        chatActivityEnterView.e(document, str, this.e, a97Var, this.b, z, i, i2);
+    }
+
+    public ox1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, a97 a97Var, boolean z) {
+        this.c = chatActivityEnterView;
+        this.d = document;
+        this.a = str;
+        this.e = obj;
+        this.f = a97Var;
+        this.b = z;
+    }
+
+    public ox1(ProfileActivity profileActivity, String[] strArr, boolean[] zArr, String str, boolean z, eu euVar) {
+        this.c = profileActivity;
+        this.d = strArr;
+        this.e = zArr;
+        this.a = str;
+        this.b = z;
+        this.f = euVar;
     }
 }

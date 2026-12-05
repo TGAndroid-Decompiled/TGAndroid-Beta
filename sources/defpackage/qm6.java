@@ -1,7 +1,10 @@
 package defpackage;
 
-import java.util.HashMap;
-public final class qm6 {
-    public String a;
-    public final HashMap b = new HashMap();
+import android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener;
+import android.media.MediaCodec;
+import android.os.Bundle;
+public final class qm6 implements LoudnessCodecController$OnLoudnessCodecUpdateListener {
+    public final Bundle onLoudnessCodecUpdate(MediaCodec mediaCodec, Bundle bundle) {
+        return bundle;
+    }
 }

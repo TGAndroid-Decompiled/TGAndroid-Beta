@@ -1,12 +1,20 @@
 package defpackage;
-public final class mxe {
-    public final w7f a;
-    public final bxe b;
-    public final ewe c;
+public enum mxe implements vjd {
+    SOURCE_UNKNOWN(0),
+    BITMAP(1),
+    BYTEARRAY(2),
+    BYTEBUFFER(3),
+    FILEPATH(4),
+    ANDROID_MEDIA_IMAGE(5);
+    
+    public final byte a;
 
-    public mxe(myd mydVar) {
-        this.a = (w7f) mydVar.b;
-        this.b = (bxe) mydVar.c;
-        this.c = (ewe) mydVar.d;
+    mxe(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
     }
 }

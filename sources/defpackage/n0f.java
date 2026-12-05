@@ -1,59 +1,17 @@
 package defpackage;
+public final class n0f implements gx7 {
+    public static final n0f a = new Object();
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
-public abstract class n0f {
-    public static ek7 a(MappedByteBuffer mappedByteBuffer) {
-        long j;
-        ByteBuffer duplicate = mappedByteBuffer.duplicate();
-        duplicate.order(ByteOrder.BIG_ENDIAN);
-        duplicate.position(duplicate.position() + 4);
-        int i = duplicate.getShort() & 65535;
-        if (i <= 100) {
-            duplicate.position(duplicate.position() + 6);
-            int i2 = 0;
-            while (true) {
-                if (i2 < i) {
-                    int i3 = duplicate.getInt();
-                    duplicate.position(duplicate.position() + 4);
-                    j = duplicate.getInt() & 4294967295L;
-                    duplicate.position(duplicate.position() + 4);
-                    if (1835365473 == i3) {
-                        break;
-                    }
-                    i2++;
-                } else {
-                    j = -1;
-                    break;
-                }
-            }
-            if (j != -1) {
-                duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
-                duplicate.position(duplicate.position() + 12);
-                long j2 = duplicate.getInt() & 4294967295L;
-                for (int i4 = 0; i4 < j2; i4++) {
-                    int i5 = duplicate.getInt();
-                    long j3 = duplicate.getInt() & 4294967295L;
-                    duplicate.getInt();
-                    if (1164798569 == i5 || 1701669481 == i5) {
-                        duplicate.position((int) (j3 + j));
-                        ?? vnbVar = new vnb();
-                        duplicate.order(ByteOrder.LITTLE_ENDIAN);
-                        int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                        vnbVar.b = duplicate;
-                        vnbVar.a = position;
-                        int i6 = position - duplicate.getInt(position);
-                        vnbVar.c = i6;
-                        vnbVar.d = vnbVar.b.getShort(i6);
-                        return vnbVar;
-                    }
-                }
-            }
-            yt3.e("Cannot read metadata.");
-            return null;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        yt3.e("Cannot read metadata.");
-        return null;
+        throw new ClassCastException();
     }
 }

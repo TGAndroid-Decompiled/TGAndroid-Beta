@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class et0 implements cm1 {
+public final class et0 implements bm1 {
     @Override
     public final long a() {
         return 0L;
@@ -19,7 +19,7 @@ public final class et0 implements cm1 {
     }
 
     @Override
-    public final boolean i0(fm1 fm1Var, float f, float f2) {
+    public final boolean i0(em1 em1Var, float f, float f2) {
         return false;
     }
 
@@ -33,19 +33,19 @@ public final class et0 implements cm1 {
     }
 
     @Override
-    public final void J(fm1 fm1Var) {
+    public final void J(em1 em1Var) {
     }
 
     @Override
-    public final void b0(fm1 fm1Var) {
+    public final void b0(em1 em1Var) {
     }
 
     @Override
-    public final void i(fm1 fm1Var) {
+    public final void i(em1 em1Var) {
     }
 
     @Override
-    public final void n(fm1 fm1Var) {
+    public final void n(em1 em1Var) {
     }
 
     @Override
@@ -53,26 +53,26 @@ public final class et0 implements cm1 {
     }
 
     @Override
-    public final void C(fm1 fm1Var, int i) {
+    public final void C(em1 em1Var, int i) {
     }
 
     @Override
-    public final void k(fm1 fm1Var, String str) {
+    public final void k(em1 em1Var, String str) {
     }
 
     @Override
-    public final void f0(fm1 fm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    public final void f0(em1 em1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
     }
 
     @Override
-    public final void m(fm1 fm1Var, int i, int i2) {
+    public final void m(em1 em1Var, int i, int i2) {
     }
 
     @Override
-    public final void q(fm1 fm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    public final void q(em1 em1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
     }
 
     @Override
-    public final void y(fm1 fm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void y(em1 em1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

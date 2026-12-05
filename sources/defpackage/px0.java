@@ -20,7 +20,7 @@ public final class px0 implements RequestDelegate {
             case 0:
                 vx0 vx0Var = qx0Var.d;
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    ah7.s1(vx0Var.I).Z3((TLRPC.TL_updates) tLObject, false);
+                    kh7.s1(vx0Var.I).Z3((TLRPC.TL_updates) tLObject, false);
                 }
                 pl.e3(new uw0(vx0Var, (byte) 16));
                 return;

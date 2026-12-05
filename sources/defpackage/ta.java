@@ -56,7 +56,7 @@ public final class ta implements Comparator {
             case 6:
                 return ((ce0) obj2).b - ((ce0) obj).b;
             case 7:
-                return Integer.compare(((er4) obj2).k, ((er4) obj).k);
+                return Integer.compare(((mr4) obj2).k, ((mr4) obj).k);
             case 8:
                 vh0 vh0Var = (vh0) obj;
                 vh0 vh0Var2 = (vh0) obj2;
@@ -103,20 +103,20 @@ public final class ta implements Comparator {
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((u87) obj).f1() - ((u87) obj2).f1();
+                return ((e97) obj).f1() - ((e97) obj2).f1();
             case 21:
-                return ((u87) obj2).f1() - ((u87) obj).f1();
+                return ((e97) obj2).f1() - ((e97) obj).f1();
             case 22:
-                return ((u87) obj2).f1() - ((u87) obj).f1();
+                return ((e97) obj2).f1() - ((e97) obj).f1();
             case 23:
-                return ((pd9) obj2).a.getTop() - ((pd9) obj).a.getTop();
+                return ((ue9) obj2).a.getTop() - ((ue9) obj).a.getTop();
             case 24:
-                ld2 ld2Var = (ld2) obj;
-                ld2 ld2Var2 = (ld2) obj2;
-                float f = ld2Var.e;
-                float f2 = ld2Var2.e;
+                kd2 kd2Var = (kd2) obj;
+                kd2 kd2Var2 = (kd2) obj2;
+                float f = kd2Var.e;
+                float f2 = kd2Var2.e;
                 if (f <= f2) {
-                    if (f < f2 || (i3 = ld2Var.d) > (i4 = ld2Var2.d)) {
+                    if (f < f2 || (i3 = kd2Var.d) > (i4 = kd2Var2.d)) {
                         return 1;
                     }
                     if (i3 >= i4) {
@@ -129,8 +129,8 @@ public final class ta implements Comparator {
             case 26:
                 TLObject tLObject = (TLObject) obj;
                 TLObject tLObject2 = (TLObject) obj2;
-                int k0 = sh2.k0(tLObject);
-                int k02 = sh2.k0(tLObject2);
+                int k0 = rh2.k0(tLObject);
+                int k02 = rh2.k0(tLObject2);
                 if (k0 > k02) {
                     return 1;
                 }
@@ -140,10 +140,10 @@ public final class ta implements Comparator {
                 if (!(tLObject instanceof TLRPC.ChannelParticipant) || !(tLObject2 instanceof TLRPC.ChannelParticipant)) {
                     return 0;
                 }
-                return (int) (u87.C1(((TLRPC.ChannelParticipant) tLObject).peer) - u87.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                return (int) (e97.C1(((TLRPC.ChannelParticipant) tLObject).peer) - e97.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
             case 27:
-                int k03 = sh2.k0((TLObject) obj);
-                int k04 = sh2.k0((TLObject) obj2);
+                int k03 = rh2.k0((TLObject) obj);
+                int k04 = rh2.k0((TLObject) obj2);
                 if (k03 > k04) {
                     return 1;
                 }

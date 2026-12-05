@@ -4,13 +4,13 @@ import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
-public abstract class ta1 implements a16, Serializable {
+public abstract class ta1 implements j16, Serializable {
     public static final Object NO_RECEIVER = sa1.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient a16 reflected;
+    private transient j16 reflected;
     private final String signature;
 
     public ta1(Object obj, Class cls, String str, String str2, boolean z) {
@@ -31,18 +31,18 @@ public abstract class ta1 implements a16, Serializable {
         return getReflected().callBy(map);
     }
 
-    public a16 compute() {
-        a16 a16Var = this.reflected;
-        if (a16Var == null) {
-            a16 computeReflected = computeReflected();
+    public j16 compute() {
+        j16 j16Var = this.reflected;
+        if (j16Var == null) {
+            j16 computeReflected = computeReflected();
             this.reflected = computeReflected;
             return computeReflected;
         }
-        return a16Var;
+        return j16Var;
     }
 
-    public a16 computeReflected() {
-        ce9.a.getClass();
+    public j16 computeReflected() {
+        hf9.a.getClass();
         return this;
     }
 
@@ -59,16 +59,16 @@ public abstract class ta1 implements a16, Serializable {
         return this.name;
     }
 
-    public b16 getOwner() {
+    public k16 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (this.isTopLevel) {
-            ce9.a.getClass();
-            return new nz7(cls);
+            hf9.a.getClass();
+            return new u08(cls);
         }
-        return ce9.a(cls);
+        return hf9.a(cls);
     }
 
     @Override
@@ -76,10 +76,10 @@ public abstract class ta1 implements a16, Serializable {
         return getReflected().getParameters();
     }
 
-    public abstract a16 getReflected();
+    public abstract j16 getReflected();
 
     @Override
-    public f16 getReturnType() {
+    public o16 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -94,7 +94,7 @@ public abstract class ta1 implements a16, Serializable {
     }
 
     @Override
-    public g16 getVisibility() {
+    public p16 getVisibility() {
         return getReflected().getVisibility();
     }
 

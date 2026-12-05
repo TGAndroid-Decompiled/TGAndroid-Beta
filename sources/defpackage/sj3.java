@@ -1,76 +1,87 @@
 package defpackage;
 
+import android.animation.ValueAnimator;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-public final class sj3 implements Runnable {
-    public final byte a;
-    public final rl3 b;
+public final class sj3 extends g96 {
+    public boolean I;
+    public boolean J;
+    public ValueAnimator K;
+    public final ql3 L;
+    public final rl3 M;
 
-    public sj3(rl3 rl3Var, byte b) {
-        this.a = b;
-        this.b = rl3Var;
+    public sj3(rl3 rl3Var, ql3 ql3Var) {
+        this.M = rl3Var;
+        this.L = ql3Var;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        byte b = this.a;
-        int i = 1;
-        rl3 rl3Var = this.b;
-        switch (b) {
-            case 0:
-                rl3Var.d.f();
-                return;
-            case 1:
-                sl3 sl3Var = rl3Var.L;
-                ol3 ol3Var = rl3Var.a;
-                if (ol3Var != null && ol3Var.getScrollState() == 0 && rl3Var.a.getChildCount() > 0 && rl3Var.a.getLayoutManager() != null) {
-                    if (rl3Var.s == 0 && sl3Var.y3() && rl3Var.w == 2) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    float f = sl3Var.O;
-                    w86 w86Var = (w86) rl3Var.a.getLayoutManager();
-                    View view = null;
-                    int i2 = Integer.MAX_VALUE;
-                    int i3 = -1;
-                    for (int i4 = 0; i4 < rl3Var.a.getChildCount(); i4++) {
-                        int S = RecyclerView.S(rl3Var.a.getChildAt(i4));
-                        View childAt = rl3Var.a.getChildAt(i4);
-                        if (S != -1 && childAt != null && childAt.getTop() < i2) {
-                            i2 = childAt.getTop();
-                            i3 = S;
-                            view = childAt;
-                        }
-                    }
-                    if (view != null) {
-                        float top = view.getTop() - rl3Var.a.getPaddingTop();
-                        if (sl3Var.L) {
-                            f = 0.0f;
-                        }
-                        if (rl3Var.a.getScrollState() != 1) {
-                            if (z && i3 == 0 && ((rl3Var.a.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
-                                top = f;
-                            } else {
-                                i = i3;
-                            }
-                            w86Var.g1(i, (int) top);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                rl3Var.d.S(rl3Var.J);
-                rl3Var.L.R = true;
-                ol3 ol3Var2 = rl3Var.a;
-                ol3Var2.k3 = true;
-                rl3Var.I = false;
-                ol3Var2.invalidate();
-                return;
+    public final int Q0() {
+        ql3 ql3Var = this.L;
+        if (ql3Var.s == 0 && this.M.y3() && ql3Var.w == 2) {
+            return 1;
         }
+        return 0;
+    }
+
+    @Override
+    public final void a0(dj2 dj2Var, re9 re9Var) {
+        boolean z = e21.a;
+        try {
+            super.a0(dj2Var, re9Var);
+        } catch (IndexOutOfBoundsException e) {
+            ef4.g(e, true);
+            pl.e3(new rj3(this.L, (byte) 0));
+        }
+    }
+
+    @Override
+    public final void a1(View view, View view2, int i, int i2) {
+        this.I = true;
+        super.a1(view, view2, i, i2);
+        this.I = false;
+    }
+
+    @Override
+    public final void e0() {
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.K.cancel();
+        }
+        ql3 ql3Var = this.L;
+        if (ql3Var.a.getScrollState() != 1) {
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.M.U, 0.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new tk(this, ql3Var, (byte) 14));
+            this.K.addListener(new ei2(this, (byte) 9));
+            this.K.setDuration(200L);
+            this.K.setInterpolator(j63.f);
+            this.K.start();
+        }
+    }
+
+    @Override
+    public final void g1(int i, int i2) {
+        if (this.I) {
+            i2 -= this.L.a.getPaddingTop();
+        }
+        super.g1(i, i2);
+    }
+
+    @Override
+    public final int n0(int r23, defpackage.dj2 r24, defpackage.re9 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.sj3.n0(int, dj2, re9):int");
+    }
+
+    @Override
+    public final void u0(RecyclerView recyclerView, re9 re9Var, int i) {
+        if (this.M.y3() && i == 1) {
+            super.u0(recyclerView, re9Var, i);
+            return;
+        }
+        i96 i96Var = new i96(recyclerView.getContext(), 0);
+        i96Var.a = i;
+        v0(i96Var);
     }
 }

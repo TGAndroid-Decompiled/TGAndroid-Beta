@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.ViewGroup;
-public final class r20 extends hk5 {
+public final class r20 extends pk5 {
     @Override
     public final void setVisibility(int i) {
         super.setVisibility(i);

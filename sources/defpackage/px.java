@@ -35,12 +35,12 @@ public abstract class px {
     }
 
     public static File c(TLObject tLObject) {
-        qe4.H(ygc.t0);
-        File L = qe4.L(tLObject, null, false, true);
+        ze4.H(nic.t0);
+        File L = ze4.L(tLObject, null, false, true);
         if (L != null && L.exists()) {
             return L;
         }
-        File L2 = qe4.L(tLObject, null, true, true);
+        File L2 = ze4.L(tLObject, null, true, true);
         if (L2 != null && L2.exists()) {
             return L2;
         }
@@ -102,7 +102,7 @@ public abstract class px {
     public static boolean g(TLRPC.WebPage webPage, TL_iv.PageBlock pageBlock) {
         TLRPC.Document a;
         if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
-            return u87.K4(a);
+            return e97.K4(a);
         }
         return false;
     }

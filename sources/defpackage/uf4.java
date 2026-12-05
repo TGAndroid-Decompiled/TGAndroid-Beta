@@ -1,46 +1,33 @@
 package defpackage;
 
-import java.io.File;
-public final class uf4 extends y26 implements lu4 {
-    public final byte b;
-    public final Object c;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_ephemeral;
+public final class uf4 implements Runnable {
+    public final byte a;
+    public final ag4 b;
+    public final TL_ephemeral.TL_sendMessage c;
+    public final Object[] d;
 
-    public uf4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
+    public uf4(ag4 ag4Var, TL_ephemeral.TL_sendMessage tL_sendMessage, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = ag4Var;
+        this.c = tL_sendMessage;
+        this.d = objArr;
     }
 
     @Override
-    public final Object invoke() {
-        switch (this.b) {
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        ag4 ag4Var = this.b;
+        switch (b) {
             case 0:
-                Object obj = vf4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    vf4.d.remove(file.getAbsolutePath());
-                }
-                return gfc.a;
-            case 1:
-                ((fi5) this.c).dispose();
-                return gfc.a;
-            case 2:
-                File file2 = (File) ((ep8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                String str = "";
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if (lastIndexOf != -1) {
-                    str = name.substring(lastIndexOf + 1, name.length());
-                }
-                if (str.equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
+                boolean booleanValue = ((Boolean) objArr[5]).booleanValue();
+                ag4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (wda) objArr[4], booleanValue);
+                return;
             default:
-                return eod.c((unc) this.c);
+                ag4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (wda) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                return;
         }
     }
 }

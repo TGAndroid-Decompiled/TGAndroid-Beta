@@ -1,4 +1,4 @@
 package defpackage;
 public interface u37 {
-    void a(qh0 qh0Var, wxb wxbVar);
+    void d(bn8 bn8Var, f17 f17Var);
 }

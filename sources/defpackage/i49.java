@@ -1,40 +1,80 @@
 package defpackage;
+public final class i49 {
+    public final byte a;
+    public final h0c b;
+    public final l48 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-import android.content.Context;
-import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class i49 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final a59 c;
+    public i49(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new h0c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new l48();
+                return;
+            default:
+                this.b = new h0c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new l48();
+                return;
+        }
+    }
 
-    public i49(a59 a59Var, Context context) {
-        super(context);
-        this.c = a59Var;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        textView.setTextColor(a59Var.y);
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(pl.o());
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(16);
-        addView(textView, sye.d(-1, -1.0f, 51, 15.0f, 8.0f, 15.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setTypeface(pl.o());
-        textView2.setGravity(17);
-        textView2.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
-        textView2.setText(qf6.M0(2131743514, null));
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        gradientDrawable.setColor(620756991);
-        gradientDrawable.setCornerRadius(pl.M(13.0f));
-        textView2.setBackground(gradientDrawable);
-        textView2.setOnClickListener(new xs8(this, (byte) 5));
-        addView(textView2, sye.d(-2, 26.0f, 21, 0.0f, 4.0f, 12.0f, 0.0f));
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static long c(l48 l48Var) {
+        int i = l48Var.b;
+        if (l48Var.a() >= 9) {
+            byte[] bArr = new byte[9];
+            l48Var.k(0, 9, bArr);
+            l48Var.N(i);
+            byte b = bArr[0];
+            if ((b & 196) == 68) {
+                byte b2 = bArr[2];
+                if ((b2 & 4) == 4) {
+                    byte b3 = bArr[4];
+                    if ((b3 & 4) == 4 && (bArr[5] & 1) == 1 && (bArr[8] & 3) == 3) {
+                        long j = b;
+                        long j2 = b2;
+                        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+                    }
+                    return -9223372036854775807L;
+                }
+                return -9223372036854775807L;
+            }
+            return -9223372036854775807L;
+        }
+        return -9223372036854775807L;
+    }
+
+    public final void a(bd3 bd3Var) {
+        byte b = this.a;
+        l48 l48Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = wjc.b;
+                l48Var.L(bArr.length, bArr);
+                this.d = true;
+                bd3Var.f = 0;
+                return;
+            default:
+                byte[] bArr2 = wjc.b;
+                l48Var.L(bArr2.length, bArr2);
+                this.d = true;
+                bd3Var.f = 0;
+                return;
+        }
     }
 }

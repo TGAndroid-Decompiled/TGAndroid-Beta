@@ -1,8 +1,19 @@
 package defpackage;
 public abstract class f5e {
-    public static mr2 a() {
-        ?? qz5Var = new qz5(true);
-        qz5Var.y(null);
-        return qz5Var;
+    public static int a(int i) {
+        if (i != 0) {
+            if (i != 90) {
+                if (i != 180) {
+                    if (i == 270) {
+                        return 3;
+                    }
+                    zf6.i(io9.j(i, "Invalid rotation: "));
+                    return 0;
+                }
+                return 2;
+            }
+            return 1;
+        }
+        return 0;
     }
 }

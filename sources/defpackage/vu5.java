@@ -1,7 +1,53 @@
 package defpackage;
 
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-public abstract class vu5 extends FrameLayout {
-    public abstract void setImageReceiver(ImageReceiver imageReceiver);
+import android.os.SystemClock;
+import org.telegram.ui.Components.r;
+public final class vu5 implements Runnable {
+    public final byte a;
+    public final r b;
+
+    public vu5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
+    }
+
+    @Override
+    public final void run() {
+        xv9 xv9Var;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                xv9 xv9Var2 = rVar.S;
+                if (xv9Var2 != null && xv9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                return;
+            default:
+                int i2 = r.N0;
+                yv9 yv9Var = rVar.Q;
+                if (yv9Var != null && (xv9Var = rVar.S) != null) {
+                    if (xv9Var.a == 3) {
+                        rVar.r();
+                        return;
+                    } else if (xv9Var.e) {
+                        yv9Var.p();
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                return;
+        }
+    }
 }

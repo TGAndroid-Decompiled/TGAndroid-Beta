@@ -102,8 +102,8 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     public final Paint[] r0;
     public qm s;
     public WeakReference s0;
-    public final be9 t0;
-    public final be9 u0;
+    public final gf9 t0;
+    public final gf9 u0;
     public AnimatedFileDrawableStream v0;
     public qm w;
     public boolean w0;
@@ -113,8 +113,8 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     public boolean y0;
     public int z0;
 
-    public tm(java.io.File r19, boolean r20, long r21, int r23, org.telegram.tgnet.TLRPC.Document r24, defpackage.er5 r25, java.lang.Object r26, long r27, int r29, boolean r30, int r31, int r32, defpackage.zk0 r33, int r34, boolean r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tm.<init>(java.io.File, boolean, long, int, org.telegram.tgnet.TLRPC$Document, er5, java.lang.Object, long, int, boolean, int, int, zk0, int, boolean):void");
+    public tm(java.io.File r19, boolean r20, long r21, int r23, org.telegram.tgnet.TLRPC.Document r24, defpackage.lr5 r25, java.lang.Object r26, long r27, int r29, boolean r30, int r31, int r32, defpackage.zk0 r33, int r34, boolean r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tm.<init>(java.io.File, boolean, long, int, org.telegram.tgnet.TLRPC$Document, lr5, java.lang.Object, long, int, boolean, int, int, zk0, int, boolean):void");
     }
 
     public final void A(boolean z) {
@@ -394,12 +394,12 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
             if (!this.V0 && (i = this.d[5]) > 0) {
                 this.V0 = true;
                 this.R0 = 0;
-                zi2.d().b(this.T0, i);
+                yi2.d().b(this.T0, i);
             }
         } else if (this.V0) {
             this.V0 = false;
             this.R0 = 0;
-            zi2.d().f(this.T0);
+            yi2.d().f(this.T0);
         }
     }
 
@@ -409,14 +409,14 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     }
 
     public final void j() {
-        be9 be9Var = this.u0;
-        Iterator it = be9Var.iterator();
+        gf9 gf9Var = this.u0;
+        Iterator it = gf9Var.iterator();
         int i = 0;
         int i2 = 0;
         while (it.hasNext()) {
             ImageReceiver imageReceiver = (ImageReceiver) it.next();
             if (!imageReceiver.y1) {
-                be9Var.remove(imageReceiver);
+                gf9Var.remove(imageReceiver);
             } else {
                 i++;
             }
@@ -665,7 +665,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         }
         if (this.E0 != null) {
             cl0.d();
-            l79.U0.cancelRunnable(this.E0);
+            u89.U0.cancelRunnable(this.E0);
             this.E0 = null;
         }
         if (this.e == null) {
@@ -729,18 +729,18 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
     }
 
     public final void v(ImageReceiver imageReceiver) {
-        be9 be9Var = this.u0;
-        be9Var.remove(imageReceiver);
-        if (be9Var.isEmpty()) {
+        gf9 gf9Var = this.u0;
+        gf9Var.remove(imageReceiver);
+        if (gf9Var.isEmpty()) {
             this.z0 = 0;
         }
         h();
     }
 
     public final void w(View view) {
-        be9 be9Var = this.t0;
-        be9Var.remove(view);
-        if (be9Var.isEmpty()) {
+        gf9 gf9Var = this.t0;
+        gf9Var.remove(view);
+        if (gf9Var.isEmpty()) {
             if (this.L) {
                 u();
                 return;
@@ -836,7 +836,7 @@ public final class tm extends BitmapDrawable implements Animatable, al0 {
         this.x0 = true;
     }
 
-    public tm(File file, boolean z, long j, int i, TLRPC.Document document, er5 er5Var, Object obj, long j2, int i2, boolean z2) {
-        this(file, z, j, i, document, er5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
+    public tm(File file, boolean z, long j, int i, TLRPC.Document document, lr5 lr5Var, Object obj, long j2, int i2, boolean z2) {
+        this(file, z, j, i, document, lr5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
     }
 }

@@ -6,8 +6,8 @@ import android.view.View;
 public final class rx0 extends xp0 {
     public final vx0 s;
 
-    public rx0(vx0 vx0Var, Context context, stb stbVar) {
-        super(context, stbVar);
+    public rx0(vx0 vx0Var, Context context, hvb hvbVar) {
+        super(context, hvbVar);
         this.s = vx0Var;
     }
 

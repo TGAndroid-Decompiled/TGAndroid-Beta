@@ -9,13 +9,13 @@ import android.widget.FrameLayout;
 public final class a extends FrameLayout {
     public final Paint a;
     public final RectF b;
-    public final stb c;
+    public final hvb c;
     public final ChatActivityEnterView d;
 
-    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, stb stbVar) {
+    public a(ChatActivityEnterView chatActivityEnterView, Activity activity, hvb hvbVar) {
         super(activity);
         this.d = chatActivityEnterView;
-        this.c = stbVar;
+        this.c = hvbVar;
         this.a = new Paint(1);
         this.b = new RectF();
     }
@@ -24,13 +24,13 @@ public final class a extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         ChatActivityEnterView chatActivityEnterView = this.d;
         if (!chatActivityEnterView.b1 && !chatActivityEnterView.U7) {
-            yx1 yx1Var = chatActivityEnterView.T0;
+            xx1 xx1Var = chatActivityEnterView.T0;
             float f = 1.0f;
-            if (yx1Var != null && yx1Var.getVisibility() == 0) {
+            if (xx1Var != null && xx1Var.getVisibility() == 0) {
                 f = 1.0f - chatActivityEnterView.T0.getAlpha();
             }
             float O = pl.O(19.0f);
-            int I0 = chatActivityEnterView.I0(wtb.Pe);
+            int I0 = chatActivityEnterView.I0(lvb.Pe);
             Paint paint = this.a;
             paint.setColor(I0);
             float O2 = pl.O(3.0f);

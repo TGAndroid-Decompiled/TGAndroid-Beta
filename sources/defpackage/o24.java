@@ -12,7 +12,7 @@ import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class o24 implements ny2 {
+public final class o24 implements my2 {
     public final s44 a;
 
     public o24(s44 s44Var) {
@@ -30,24 +30,24 @@ public final class o24 implements ny2 {
     }
 
     @Override
-    public final void C(TLRPC.Document document) {
+    public final void D(TLRPC.Document document) {
         TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = iw6.c0(document, "").document;
+        tL_stickers_removeStickerFromSet.sticker = sw6.c0(document, "").document;
         ConnectionsManager.getInstance(this.a.d1).sendRequest(tL_stickers_removeStickerFromSet, new gf(this, (byte) 23));
     }
 
     @Override
-    public final String D(boolean z) {
+    public final String E(boolean z) {
         s44 s44Var = this.a;
         if (z) {
-            sc9 adapter = s44Var.i0.getAdapter();
+            yd9 adapter = s44Var.i0.getAdapter();
             x34 x34Var = s44Var.k0;
             if (adapter == x34Var) {
                 return x34Var.x;
             }
             return null;
         }
-        sc9 adapter2 = s44Var.Q.getAdapter();
+        yd9 adapter2 = s44Var.Q.getAdapter();
         s34 s34Var = s44Var.T;
         if (adapter2 == s34Var) {
             return s34Var.w;
@@ -56,9 +56,9 @@ public final class o24 implements ny2 {
     }
 
     @Override
-    public final void G(TLRPC.Document document) {
+    public final void H(TLRPC.Document document) {
         c41 c41Var;
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(u87.U(document));
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(e97.U(document));
         valueOf.setSpan(new pm(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
         if (pl.g(valueOf)) {
             s44 s44Var = this.a;
@@ -68,17 +68,17 @@ public final class o24 implements ny2 {
             } else {
                 c41Var = new c41(s44Var.r, s44Var.a2);
             }
-            c41Var.i(qf6.M0(2131751141, null)).j();
+            c41Var.i(ag6.M0(2131751141, null)).j();
         }
     }
 
     @Override
-    public final boolean H() {
+    public final boolean I() {
         return false;
     }
 
     @Override
-    public final dy5 J(ViewGroup viewGroup) {
+    public final ny5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -113,7 +113,7 @@ public final class o24 implements ny2 {
     @Override
     public final boolean R(TLRPC.Document document) {
         if (document != null) {
-            ArrayList arrayList = tx3.i;
+            ArrayList arrayList = ux3.i;
             if (arrayList.contains("animated_" + document.id)) {
                 return true;
             }
@@ -126,10 +126,10 @@ public final class o24 implements ny2 {
     public final Boolean T(TLRPC.Document document) {
         TLRPC.User f;
         boolean z;
-        if (!ygc.h(ygc.t0).p() || (f = ygc.h(ygc.t0).f()) == null) {
+        if (!nic.h(nic.t0).p() || (f = nic.h(nic.t0).f()) == null) {
             return null;
         }
-        Long i = mhc.i(f);
+        Long i = bjc.i(f);
         if (document != null && (i == null || i.longValue() != document.id)) {
             z = true;
         } else {
@@ -196,9 +196,9 @@ public final class o24 implements ny2 {
     public final boolean j(int i) {
         e eVar = this.a.Z1;
         if (i == 2) {
-            if ((eVar instanceof cw1) && ((cw1) eVar).N4()) {
-                if (!ygc.h(ygc.t0).p()) {
-                    if (((cw1) eVar).i() == null || !mhc.D(((cw1) eVar).i())) {
+            if ((eVar instanceof bw1) && ((bw1) eVar).N4()) {
+                if (!nic.h(nic.t0).p()) {
+                    if (((bw1) eVar).h() == null || !bjc.D(((bw1) eVar).h())) {
                         return false;
                     }
                     return true;
@@ -232,7 +232,7 @@ public final class o24 implements ny2 {
             }
         }
         s44 s44Var = this.a;
-        nab.B0(s44Var.Z1, iw6.d0(s44Var.d1).n0(inputStickerSet, true), document);
+        zbb.B0(s44Var.Z1, sw6.d0(s44Var.d1).n0(inputStickerSet, true), document);
     }
 
     @Override
@@ -244,12 +244,12 @@ public final class o24 implements ny2 {
     public final void o(TLRPC.Document document) {
         if (document != null) {
             String str = "animated_" + document.id;
-            HashMap hashMap = tx3.h;
+            HashMap hashMap = ux3.h;
             hashMap.remove(str);
-            ArrayList arrayList = tx3.i;
+            ArrayList arrayList = ux3.i;
             arrayList.remove(str);
             if (hashMap.isEmpty() || arrayList.isEmpty()) {
-                tx3.a(tx3.o[0]);
+                ux3.a(ux3.o[0]);
             }
             c34 c34Var = this.a.S;
             if (c34Var != null) {
@@ -283,7 +283,7 @@ public final class o24 implements ny2 {
         s44 s44Var = this.a;
         FrameLayout frameLayout = s44Var.r;
         e eVar = s44Var.Z1;
-        stb stbVar = s44Var.a2;
+        hvb hvbVar = s44Var.a2;
         if (document == null) {
             emojiStatus = new TLRPC.TL_emojiStatusEmpty();
         } else {
@@ -291,23 +291,23 @@ public final class o24 implements ny2 {
             tL_emojiStatus.document_id = document.id;
             emojiStatus = tL_emojiStatus;
         }
-        TLRPC.User f = ygc.h(ygc.t0).f();
+        TLRPC.User f = nic.h(nic.t0).f();
         if (f == null) {
             obj = new TLRPC.TL_emojiStatusEmpty();
         } else {
             obj = f.emoji_status;
         }
-        ah7.s1(s44Var.d1).w5(emojiStatus, null);
+        kh7.s1(s44Var.d1).w5(emojiStatus, null);
         d24 d24Var = new d24(this, obj, (byte) 0);
         if (document == null) {
-            m31 m31Var = new m31(s44Var.getContext(), stbVar);
-            m31Var.b.setText(qf6.M0(2131746001, null));
+            m31 m31Var = new m31(s44Var.getContext(), hvbVar);
+            m31Var.b.setText(ag6.M0(2131745961, null));
             ImageView imageView = m31Var.a;
             imageView.setImageResource(2131232370);
             imageView.setScaleX(0.8f);
             imageView.setScaleY(0.8f);
-            uub.s(imageView, wtb.z9, stbVar, PorterDuff.Mode.MULTIPLY);
-            s31 s31Var = new s31(stbVar, s44Var.getContext(), true);
+            jwb.s(imageView, lvb.z9, hvbVar, PorterDuff.Mode.MULTIPLY);
+            s31 s31Var = new s31(hvbVar, s44Var.getContext(), true);
             s31Var.b = d24Var;
             m31Var.setButton(s31Var);
             if (eVar != null) {
@@ -321,9 +321,9 @@ public final class o24 implements ny2 {
         if (eVar != null) {
             c41Var = c41.b0(eVar);
         } else {
-            c41Var = new c41(frameLayout, stbVar);
+            c41Var = new c41(frameLayout, hvbVar);
         }
-        c41Var.r(document, qf6.M0(2131745257, null), qf6.M0(2131743523, null), d24Var).j();
+        c41Var.r(document, ag6.M0(2131745217, null), ag6.M0(2131743481, null), d24Var).j();
     }
 
     @Override
@@ -343,7 +343,7 @@ public final class o24 implements ny2 {
     }
 
     @Override
-    public final u87 x() {
+    public final e97 x() {
         return null;
     }
 
@@ -355,13 +355,13 @@ public final class o24 implements ny2 {
     @Override
     public final void z(TLRPC.Document document) {
         e eVar = this.a.Z1;
-        if (eVar instanceof cw1) {
-            ((cw1) eVar).yb(document);
+        if (eVar instanceof bw1) {
+            ((bw1) eVar).yb(document);
         }
     }
 
     @Override
-    public final void K(wca wcaVar) {
+    public final void K(dea deaVar) {
     }
 
     @Override
@@ -381,7 +381,7 @@ public final class o24 implements ny2 {
     }
 
     @Override
-    public final void v(String str) {
+    public final void w(String str) {
     }
 
     @Override
@@ -389,6 +389,6 @@ public final class o24 implements ny2 {
     }
 
     @Override
-    public final void E(CharSequence charSequence, String str, uy1 uy1Var) {
+    public final void F(CharSequence charSequence, String str, ty1 ty1Var) {
     }
 }

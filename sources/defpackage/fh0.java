@@ -1,22 +1,22 @@
 package defpackage;
 public final class fh0 implements eh0 {
-    public final oqa a;
+    public final ura a;
 
-    public fh0(oqa oqaVar) {
-        this.a = oqaVar;
+    public fh0(ura uraVar) {
+        this.a = uraVar;
     }
 
     @Override
     public final void a(su2 su2Var) {
         boolean c = su2Var.c();
-        oqa oqaVar = this.a;
+        ura uraVar = this.a;
         if (c) {
-            oqaVar.j(null, oqaVar.E);
+            uraVar.j(null, uraVar.E);
             return;
         }
-        v59 v59Var = oqaVar.u;
-        if (v59Var != null) {
-            ((w35) v59Var.b).onConnectionFailed(su2Var);
+        ct8 ct8Var = uraVar.u;
+        if (ct8Var != null) {
+            ((e45) ct8Var.b).onConnectionFailed(su2Var);
         }
     }
 }

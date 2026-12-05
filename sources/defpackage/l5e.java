@@ -1,9 +1,17 @@
 package defpackage;
-public abstract class l5e {
-    public static final Object a(Object obj) {
-        if (obj instanceof pr2) {
-            return j4f.a(((pr2) obj).a);
+public final class l5e implements gx7 {
+    public static final l5e a = new Object();
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return obj;
+        throw new ClassCastException();
     }
 }

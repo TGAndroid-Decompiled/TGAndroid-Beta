@@ -1,16 +1,11 @@
 package defpackage;
-public final class ip4 extends yy2 {
-    public hp4 a;
-    public bu8 b;
-    public x11 c;
-    public boolean d;
-    public Object e;
-    public int f;
+
+import android.view.animation.Interpolator;
+public final class ip4 implements Interpolator {
+    public final float a = 1.0f / ((float) (1.0d - Math.pow(100.0d, -1.0d)));
 
     @Override
-    public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.f |= Integer.MIN_VALUE;
-        return gte.a(null, null, false, this);
+    public final float getInterpolation(float f) {
+        return 1.0f - (((float) (1.0d - Math.pow(100.0d, -(1.0f - f)))) * this.a);
     }
 }

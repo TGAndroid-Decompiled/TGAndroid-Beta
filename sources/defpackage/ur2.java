@@ -9,7 +9,7 @@ public final class ur2 implements ks2 {
     }
 
     @Override
-    public final Object X(sn2 sn2Var) {
+    public final Object X(rn2 rn2Var) {
         byte b = this.a;
         return this.b;
     }

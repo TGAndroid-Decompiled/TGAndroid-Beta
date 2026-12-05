@@ -1,125 +1,291 @@
 package defpackage;
 
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class mu8 implements qic {
-    public final byte a = 2;
-    public final boolean b;
-    public final Object c;
-    public final as7 d;
-    public final Object e;
-    public final Object f;
-    public final Object g;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+public final class mu8 extends e implements nt7 {
+    public final boolean E;
+    public td9 a;
+    public g96 b;
+    public lu8 c;
+    public f54 d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public final boolean y;
 
-    public mu8(y6a y6aVar, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
-        this.d = y6aVar;
-        this.b = z;
-        this.e = linkedHashSet;
-        this.c = str;
-        this.f = hashMap;
-        this.g = arrayList;
+    public mu8() {
+        super(null);
+        this.E = true;
+        this.y = true;
     }
 
-    @Override
-    public final void a(Object obj) {
+    public final void Z(Long l, View view) {
         boolean z;
-        ArrayList<TLRPC.Document> arrayList;
-        ArrayList<TLRPC.Document> arrayList2;
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.g;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        as7 as7Var = this.d;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = (ProfileActivity) as7Var;
-                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj5;
-                TLRPC.User user = (TLRPC.User) obj4;
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) obj3;
-                String str = (String) obj2;
-                Integer num = (Integer) obj;
-                RectF rectF = ProfileActivity.a7;
-                boolean z2 = this.b;
-                if (channelParticipant != null) {
-                    profileActivity.e3(num.intValue(), user, chatParticipant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, z2);
-                    return;
-                } else {
-                    profileActivity.e3(num.intValue(), user, chatParticipant, null, null, str, z2);
-                    return;
-                }
-            case 1:
-                y6a y6aVar = (y6a) as7Var;
-                LinkedHashSet linkedHashSet = (LinkedHashSet) obj5;
-                String str2 = (String) obj2;
-                HashMap hashMap = (HashMap) obj4;
-                ArrayList arrayList3 = (ArrayList) obj3;
-                Runnable runnable = (Runnable) obj;
-                int i = y6aVar.W;
-                if (this.b) {
-                    ArrayList t0 = iw6.d0(i).t0(5);
-                    for (int i2 = 0; i2 < t0.size(); i2++) {
-                        if (((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents != null && (arrayList2 = ((TLRPC.TL_messages_stickerSet) t0.get(i2)).documents) != null) {
-                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                                String V = u87.V(arrayList2.get(i3), null, null);
-                                long j = arrayList2.get(i3).id;
-                                if (V != null && !linkedHashSet.contains(Long.valueOf(j)) && str2.contains(V.toLowerCase())) {
-                                    linkedHashSet.add(Long.valueOf(j));
-                                }
-                            }
-                        }
+        boolean z2;
+        if (getParentActivity() == null) {
+            return;
+        }
+        ny5 K = ny5.K(this, view);
+        int i = 0;
+        K.Z(new ColorDrawable(lvb.w0(null, lvb.d6, false)));
+        boolean z3 = this.E;
+        if (z3) {
+            z = true;
+        } else {
+            z = false;
+        }
+        K.l(0, ag6.M0(2131743507, null), new ro8(this, l, (byte) 13), z);
+        if (!z3) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (!z3) {
+            i = 2131232423;
+        }
+        K.m(i, new cl6(this, l), ag6.M0(2131745995, null), z2, true);
+        K.i0 = 190;
+        K.c0();
+    }
+
+    public final void a0() {
+        this.e = 0;
+        this.f = -1;
+        this.n = -1;
+        this.h = -1;
+        this.x = -1;
+        if (!this.y || getMessagesController().A0 >= 0) {
+            int i = this.e;
+            int i2 = i + 1;
+            this.e = i2;
+            this.f = i;
+            boolean z = this.E;
+            if (z) {
+                this.e = i + 2;
+                this.h = i2;
+                int size = getMessagesController().z0.size();
+                if (size != 0) {
+                    if (z) {
+                        int i3 = this.e;
+                        this.e = i3 + 1;
+                        this.n = i3;
                     }
-                    ArrayList arrayList4 = iw6.d0(i).t0[1];
-                    for (int i4 = 0; i4 < arrayList4.size(); i4++) {
-                        if ((arrayList4.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).keywords != null && (arrayList = ((TLRPC.TL_stickerSetFullCovered) arrayList4.get(i4)).documents) != null) {
-                            for (int i5 = 0; i5 < arrayList.size(); i5++) {
-                                String V2 = u87.V(arrayList.get(i5), null, null);
-                                long j2 = arrayList.get(i5).id;
-                                if (V2 != null && !linkedHashSet.contains(Long.valueOf(j2)) && str2.contains(V2)) {
-                                    linkedHashSet.add(Long.valueOf(j2));
-                                }
-                            }
-                        }
+                    int i4 = this.e;
+                    this.r = i4;
+                    int i5 = i4 + size;
+                    this.s = i5;
+                    int i6 = i5 + 1;
+                    this.e = i6;
+                    this.w = i5;
+                    if (!z) {
+                        this.e = i5 + 2;
+                        this.x = i6;
                     }
-                    runnable.run();
-                    return;
-                }
-                iw6 d0 = iw6.d0(i);
-                String[] strArr = y6a.c2;
-                fh fhVar = new fh(y6aVar, linkedHashSet, hashMap, arrayList3, runnable);
-                if (y6aVar.a0 == 3) {
-                    z = true;
                 } else {
-                    z = false;
+                    this.n = -1;
+                    this.r = -1;
+                    this.s = -1;
+                    this.w = -1;
+                    this.x = -1;
                 }
-                d0.X(strArr, str2, false, fhVar, true, z, false, false, 30);
-                return;
-            default:
-                ((dda) as7Var).O((TLObject) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (pca) obj2, this.b);
-                return;
+            } else {
+                throw null;
+            }
+        }
+        lu8 lu8Var = this.c;
+        if (lu8Var != null) {
+            lu8Var.f();
         }
     }
 
-    public mu8(dda ddaVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, pca pcaVar, boolean z) {
-        this.d = ddaVar;
-        this.e = arrayList;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.c = pcaVar;
-        this.b = z;
+    @Override
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(lvb.v6));
+        hashSet.add(Integer.valueOf(lvb.u6));
+        hashSet.add(Integer.valueOf(lvb.m6));
+        hashSet.add(Integer.valueOf(lvb.G6));
+        hashSet.add(Integer.valueOf(lvb.L6));
+        hashSet.add(Integer.valueOf(lvb.U7));
+        hashSet.add(Integer.valueOf(lvb.T7));
+        hashSet.add(Integer.valueOf(lvb.S7));
+        hashSet.add(Integer.valueOf(lvb.R7));
+        hashSet.add(Integer.valueOf(lvb.Q7));
+        hashSet.add(Integer.valueOf(lvb.P7));
+        hashSet.add(Integer.valueOf(lvb.O7));
+        hashSet.add(Integer.valueOf(lvb.J7));
+        hashSet.add(Integer.valueOf(lvb.b7));
+        hashSet.add(Integer.valueOf(lvb.i6));
+        hashSet.add(Integer.valueOf(lvb.t8));
+        hashSet.add(Integer.valueOf(lvb.A8));
+        hashSet.add(Integer.valueOf(lvb.v8));
+        hashSet.add(Integer.valueOf(lvb.s8));
     }
 
-    public mu8(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
-        this.d = profileActivity;
-        this.e = channelParticipant;
-        this.f = user;
-        this.g = chatParticipant;
-        this.b = z;
-        this.c = str;
+    @Override
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(2131231246);
+        nsa nsaVar = this.simpleActionBar;
+        int i = 2;
+        boolean z = this.E;
+        if (z) {
+            nsaVar.setTitle(ag6.M0(2131753666, null));
+        } else if (z) {
+            nsaVar.setTitle(ag6.M0(2131750686, null));
+        } else {
+            nsaVar.setTitle(ag6.M0(2131748033, null));
+        }
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ku8(this, (byte) 0));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        f54 f54Var = new f54(context, null);
+        this.d = f54Var;
+        if (z) {
+            f54Var.setText(ag6.M0(2131747917, null));
+        } else {
+            f54Var.setText(ag6.M0(2131747901, null));
+        }
+        td9 td9Var = new td9(context, null);
+        this.a = td9Var;
+        td9Var.x1();
+        this.a.setItemSelectorColorProvider(new ju8(this));
+        this.a.setSectionsDrawBackground(true);
+        this.a.setEmptyView(this.d);
+        td9 td9Var2 = this.a;
+        g96 g96Var = new g96(1, false);
+        this.b = g96Var;
+        td9Var2.setLayoutManager(g96Var);
+        this.a.setVerticalScrollBarEnabled(false);
+        td9 td9Var3 = this.a;
+        lu8 lu8Var = new lu8(this, context);
+        this.c = lu8Var;
+        td9Var3.setAdapter(lu8Var);
+        td9 td9Var4 = this.a;
+        if (ag6.a0) {
+            i = 1;
+        }
+        td9Var4.setVerticalScrollbarPosition(i);
+        frameLayout.addView(this.a, j0f.c(-1.0f, -1));
+        frameLayout.addView(this.d, j0f.c(-1.0f, -1));
+        this.a.setOnItemClickListener(new fk4(this, (byte) 25));
+        this.a.setOnItemLongClickListener(new ju8(this));
+        if (z) {
+            this.a.setOnScrollListener(new qr7(this, (byte) 8));
+            int i2 = getMessagesController().A0;
+            f54 f54Var2 = this.d;
+            if (i2 < 0) {
+                f54Var2.b();
+            } else {
+                f54Var2.c();
+            }
+        }
+        a0();
+        return this.fragmentView;
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        td9 td9Var;
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = kh7.u5;
+            if (((intValue & 2) != 0 || (intValue & 1) != 0) && (td9Var = this.a) != null) {
+                int childCount = td9Var.getChildCount();
+                for (int i4 = 0; i4 < childCount; i4++) {
+                    View childAt = this.a.getChildAt(i4);
+                    if (childAt instanceof wn6) {
+                        ((wn6) childAt).d(intValue);
+                    }
+                }
+            }
+        } else if (i == rt7.i0) {
+            this.d.c();
+            a0();
+        }
+    }
+
+    @Override
+    public final td9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        sb2 sb2Var = new sb2(this, (byte) 6);
+        arrayList.add(new lwb(this.a, 16, new Class[]{wn6.class, tn6.class, pj5.class}, (Paint) null, (Drawable[]) null, (kwb) null, lvb.d6));
+        arrayList.add(new lwb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.c7));
+        arrayList.add(new lwb(this.d, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (kwb) null, lvb.h6));
+        arrayList.add(new lwb(this.a, 0, new Class[]{wn6.class}, new String[]{"statusColor"}, (Drawable[]) null, sb2Var, lvb.y6));
+        arrayList.add(new lwb(this.a, 0, new Class[]{wn6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, sb2Var, lvb.n6));
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        rt7.f(this.currentAccount).b(this, 2);
+        if (this.E) {
+            rt7.f(this.currentAccount).b(this, rt7.i0);
+        }
+        return true;
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        rt7.f(this.currentAccount).n(this, 2);
+        if (this.E) {
+            rt7.f(this.currentAccount).n(this, rt7.i0);
+        }
+    }
+
+    @Override
+    public final void onResume() {
+        super.onResume();
+        lu8 lu8Var = this.c;
+        if (lu8Var != null) {
+            lu8Var.f();
+        }
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            f54 f54Var = this.d;
+            if (f54Var != null) {
+                f54Var.setProgressBarColor(lvb.w0(null, lvb.h6, false));
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+        try {
+            super.onThemeColorsChanged();
+        } catch (Exception e2) {
+            ef4.g(e2, true);
+        }
+    }
+
+    @Override
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

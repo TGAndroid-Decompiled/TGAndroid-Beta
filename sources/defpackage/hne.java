@@ -1,30 +1,56 @@
 package defpackage;
-public enum hne implements ize {
-    UNRECOGNIZED(0),
-    CODE_128(1),
-    CODE_39(2),
-    CODE_93(3),
-    CODABAR(4),
-    DATA_MATRIX(5),
-    EAN_13(6),
-    EAN_8(7),
-    ITF(8),
-    QR_CODE(9),
-    UPC_A(10),
-    UPC_E(11),
-    PDF417(12),
-    AZTEC(13),
-    DATABAR(14),
-    TEZ_CODE(16);
-    
-    public final byte a;
 
-    hne(int i) {
-        this.a = i;
-    }
-
-    @Override
-    public final String toString() {
-        return "<" + hne.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+import android.os.Bundle;
+import org.json.JSONObject;
+public abstract class hne {
+    public static a33 a(String str, Bundle bundle) {
+        str.getClass();
+        bundle.getClass();
+        try {
+            int hashCode = str.hashCode();
+            if (hashCode != -1678407252) {
+                if (hashCode != -543568185) {
+                    if (hashCode == -95037569 && str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REGISTRATION_RESPONSE_JSON");
+                            string.getClass();
+                            return new r33(string, bundle);
+                        } catch (Exception unused) {
+                            throw new Exception();
+                        }
+                    }
+                } else if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                    return new a33("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                }
+                throw new Exception();
+            }
+            if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                try {
+                    String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON");
+                    string2.getClass();
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putString("androidx.credentials.BUNDLE_KEY_RESPONSE_JSON", string2);
+                    a33 a33Var = new a33("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle2);
+                    if (string2.length() != 0) {
+                        try {
+                            new JSONObject(string2);
+                            return a33Var;
+                        } catch (Exception unused2) {
+                        }
+                    }
+                    throw new IllegalArgumentException("responseJson must not be empty, and must be a valid JSON");
+                } catch (Exception unused3) {
+                    throw new Exception();
+                }
+            }
+            throw new Exception();
+        } catch (ou4 unused4) {
+            a33 a33Var2 = new a33(str, bundle);
+            if (str.length() > 0) {
+                return a33Var2;
+            }
+            zf6.i("type should not be empty");
+            return null;
+        }
     }
 }

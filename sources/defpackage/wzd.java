@@ -1,42 +1,68 @@
 package defpackage;
-
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
 public abstract class wzd {
-    public static wse a;
-
-    public static ls9 a(Bitmap bitmap) {
-        try {
-            wse wseVar = a;
-            u2f.i(wseVar, "IBitmapDescriptorFactory is not initialized");
-            fhe fheVar = (fhe) wseVar;
-            Parcel R = fheVar.R();
-            bsd.b(R, bitmap);
-            Parcel Q = fheVar.Q(R, 6);
-            wo5 T = zv7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new ls9(T);
-        } catch (RemoteException e) {
-            h7d.k(e);
-            return null;
+    public static boolean a(String str, String str2) {
+        char charAt;
+        char charAt2;
+        char c;
+        int length = str.length();
+        if (str != str2) {
+            if (length == str2.length()) {
+                for (int i = 0; i < length; i++) {
+                    if (str.charAt(i) == str2.charAt(i) || ((c = (char) ((charAt | ' ') - 97)) < 26 && c == ((char) ((charAt2 | ' ') - 97)))) {
+                    }
+                }
+                return true;
+            }
+            return false;
         }
+        return true;
     }
 
-    public static ls9 b(int i) {
-        try {
-            wse wseVar = a;
-            u2f.i(wseVar, "IBitmapDescriptorFactory is not initialized");
-            fhe fheVar = (fhe) wseVar;
-            Parcel R = fheVar.R();
-            R.writeInt(i);
-            Parcel Q = fheVar.Q(R, 1);
-            wo5 T = zv7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new ls9(T);
-        } catch (RemoteException e) {
-            h7d.k(e);
-            return null;
+    public static boolean b(char c) {
+        if (c >= 'A' && c <= 'Z') {
+            return true;
         }
+        return false;
+    }
+
+    public static String c(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            if (b(str.charAt(i))) {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (b(c)) {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
+    }
+
+    public static String d(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
+            i++;
+        }
+        return str;
     }
 }

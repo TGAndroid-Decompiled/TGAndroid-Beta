@@ -1,11 +1,59 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class br5 {
-    public TLRPC.Document a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public boolean e;
+import android.os.AsyncTask;
+import android.os.SystemClock;
+import java.io.File;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+public final class br5 extends AsyncTask {
+    public final String a;
+    public final File b;
+    public final String c;
+    public int d;
+    public RandomAccessFile e = null;
+    public boolean f = true;
+    public long g;
+    public final int h;
+    public final kr5 i;
+
+    public br5(kr5 kr5Var, String str, File file, String str2, int i) {
+        this.i = kr5Var;
+        this.a = str;
+        this.b = file;
+        this.c = str2;
+        this.h = i;
+    }
+
+    public final void a(long j, long j2) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (j != j2) {
+            long j3 = this.g;
+            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
+                return;
+            }
+        }
+        this.g = elapsedRealtime;
+        Utilities.d.b(new ar5(this, j, j2, (byte) 0));
+    }
+
+    @Override
+    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.br5.doInBackground(java.lang.Object[]):java.lang.Object");
+    }
+
+    @Override
+    public final void onCancelled() {
+        pl.e3(new ue4(this.i, this, 2, (byte) 4));
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        int i;
+        if (((Boolean) obj).booleanValue()) {
+            i = 2;
+        } else {
+            i = 1;
+        }
+        pl.e3(new ue4(this.i, this, i, (byte) 4));
+    }
 }

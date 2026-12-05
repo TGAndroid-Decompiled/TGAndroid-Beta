@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
-public final class ro0 implements qic {
+public final class ro0 implements fkc {
     public final byte a;
     public final yo0 b;
 

@@ -1,35 +1,37 @@
 package defpackage;
+public final class gq5 extends jn6 {
+    public final byte g;
+    public final String h;
+    public final String i;
 
-import java.util.Arrays;
-public final class gq5 {
-    public static final gq5 b;
-    public final float a;
-
-    static {
-        ?? obj = new Object();
-        obj.a = 0.5f;
-        b = new gq5(obj);
+    public gq5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    public gq5(qn4 qn4Var) {
-        this.a = qn4Var.a;
+    @Override
+    public final void a(qyd qydVar) {
+        switch (this.g) {
+            case 0:
+                qydVar.i(this);
+                return;
+            default:
+                qydVar.s(this);
+                return;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
         }
-        if (!(obj instanceof gq5)) {
-            return false;
-        }
-        gq5 gq5Var = (gq5) obj;
-        if (gq5.class.equals(gq5.class) && Float.compare(this.a, gq5Var.a) == 0 && p1f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{gq5.class, Float.valueOf(this.a), null});
     }
 }

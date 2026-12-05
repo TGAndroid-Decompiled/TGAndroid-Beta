@@ -1,19 +1,24 @@
 package defpackage;
+public enum h3f implements xwd {
+    UNKNOWN_FORMAT(0),
+    NV16(1),
+    NV21(2),
+    YV12(3),
+    YUV_420_888(7),
+    JPEG(8),
+    BITMAP(4),
+    CM_SAMPLE_BUFFER_REF(5),
+    UI_IMAGE(6),
+    CV_PIXEL_BUFFER_REF(9);
+    
+    public final byte a;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class h3f extends c4 {
-    public static final Parcelable.Creator<h3f> CREATOR = new yse((byte) 20);
-    public final byte[] a;
-
-    public h3f(byte[] bArr) {
-        this.a = bArr;
+    h3f(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.c(parcel, 2, this.a);
-        v4f.s(parcel, r);
+    public final int zza() {
+        return this.a;
     }
 }

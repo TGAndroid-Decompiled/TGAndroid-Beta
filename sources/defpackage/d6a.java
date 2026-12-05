@@ -1,85 +1,69 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class d6a extends FrameLayout {
-    public final TextView a;
-    public final o79 b;
-    public final ImageView c;
-    public float d;
-    public ValueAnimator e;
-    public final y6a f;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+public final class d6a extends b6a {
+    public final du9 j;
+    public final du9 k;
+    public final long l;
 
-    public d6a(y6a y6aVar, Context context, boolean z) {
-        super(context);
-        int i;
-        this.f = y6aVar;
-        LinearLayout i2 = ep9.i(context, 0);
-        if (z) {
-            i = 3;
-        } else {
-            i = 17;
-        }
-        addView(i2, sye.e(-2, -2, i));
-        ?? imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.f(2131624312, 20, 20, null);
-        int i3 = wtb.Lf;
-        stb stbVar = y6aVar.a1;
-        uub.s(imageView, i3, stbVar, PorterDuff.Mode.SRC_ATOP);
-        i2.addView((View) imageView, sye.o(20, 20));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        uub.X(textView, i3, stbVar);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        i2.addView(textView, sye.r(-2, -2, 17));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setImageResource(2131232104);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER);
-        uub.s(imageView2, wtb.Nf, stbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView2, sye.e(24, 24, 21));
-    }
-
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        b(z);
-    }
-
-    public final void b(boolean z) {
-        float f;
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
-        }
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        this.d = f;
-        float M = (1.0f - this.d) * pl.M(-8.0f);
-        o79 o79Var = this.b;
-        o79Var.setTranslationX(M);
-        this.a.setTranslationX((1.0f - this.d) * pl.M(-8.0f));
-        o79Var.setAlpha(this.d);
+    public d6a(g99 g99Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, du9 du9Var, du9 du9Var2, long j7, long j8) {
+        super(g99Var, j, j2, j3, j5, arrayList, j6, j7, j8);
+        this.j = du9Var;
+        this.k = du9Var2;
+        this.l = j4;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(30.0f), 1073741824));
+    public final g6a a() {
+        return new d6a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    }
+
+    @Override
+    public final g99 b(li9 li9Var) {
+        du9 du9Var = this.j;
+        if (du9Var != null) {
+            mr4 mr4Var = li9Var.a;
+            return new g99(0L, -1L, du9Var.f(mr4Var.k, 0L, 0L, mr4Var.a));
+        }
+        return this.a;
+    }
+
+    @Override
+    public final long e(long j) {
+        ArrayList arrayList = this.f;
+        if (arrayList != null) {
+            return arrayList.size();
+        }
+        long j2 = this.l;
+        if (j2 != -1) {
+            return (j2 - this.d) + 1;
+        }
+        if (j == -9223372036854775807L) {
+            return -1L;
+        }
+        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
+        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        int i = si0.a;
+        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
+    }
+
+    @Override
+    public final g99 i(ji9 ji9Var, long j) {
+        long j2;
+        ArrayList arrayList = this.f;
+        long j3 = j - this.d;
+        if (arrayList != null) {
+            j2 = ((e6a) arrayList.get((int) j3)).a;
+        } else {
+            j2 = j3 * this.e;
+        }
+        long j4 = j2;
+        mr4 mr4Var = ji9Var.a;
+        String str = mr4Var.a;
+        return new g99(0L, -1L, this.k.f(mr4Var.k, j, j4, str));
     }
 }

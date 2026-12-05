@@ -1,22 +1,33 @@
 package defpackage;
-public enum k2c extends q2c {
+public enum k2c extends f4c {
     public k2c() {
-        super("BogusDoctype", 65);
+        super("ScriptDataDoubleEscaped", 28);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char d = kl1Var.d();
-        l0c l0cVar = q2c.a;
-        if (d != '>') {
-            if (d != 65535) {
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char i = jl1Var.i();
+        if (i != 0) {
+            if (i != '-') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        p1cVar.h(jl1Var.g('-', '<', 0));
+                        return;
+                    }
+                    p1cVar.l(this);
+                    p1cVar.c = f4c.a;
+                    return;
+                }
+                p1cVar.f(i);
+                p1cVar.a(f4c.V);
                 return;
             }
-            a0cVar.j();
-            a0cVar.c = l0cVar;
+            p1cVar.f(i);
+            p1cVar.a(f4c.T);
             return;
         }
-        a0cVar.j();
-        a0cVar.c = l0cVar;
+        p1cVar.m(this);
+        jl1Var.a();
+        p1cVar.f((char) 65533);
     }
 }

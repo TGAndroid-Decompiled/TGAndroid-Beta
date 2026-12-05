@@ -33,8 +33,8 @@ public final class eo3 implements Runnable {
                     z = false;
                 }
                 if (z2 == z) {
-                    ArrayList arrayList = new ArrayList(mo3Var.l);
-                    mo3Var.l.clear();
+                    ArrayList arrayList = new ArrayList(mo3Var.o);
+                    mo3Var.o.clear();
                     int size = arrayList.size();
                     while (i2 < size) {
                         Object obj = arrayList.get(i2);
@@ -47,7 +47,7 @@ public final class eo3 implements Runnable {
             default:
                 final boolean z3 = this.b;
                 mo3 mo3Var2 = this.c;
-                DictationAsr.s().mkdirs();
+                DictationAsr.t().mkdirs();
                 if (rp3.d() && (e = rp3.e()) != null) {
                     try {
                         e.await(20000L, TimeUnit.MILLISECONDS);
@@ -61,16 +61,16 @@ public final class eo3 implements Runnable {
                         ArrayList arrayList2 = a;
                         boolean z4 = z3;
                         mo3[] mo3VarArr2 = DictationAsr.a;
-                        return Integer.valueOf(DictationAsr.v("silero_vad.onnx", rp3.f(arrayList2, "silero-vad"), null, z4));
+                        return Integer.valueOf(DictationAsr.w("silero_vad.onnx", rp3.f(arrayList2, "silero-vad"), null, z4));
                     }
                 });
-                int v = DictationAsr.v(mo3Var2.b(), rp3.f(a, mo3Var2.c), mo3Var2, z3);
+                int w = DictationAsr.w(mo3Var2.b(), rp3.f(a, mo3Var2.c), mo3Var2, z3);
                 try {
                     i = ((Integer) submit.get()).intValue();
                 } catch (Exception unused2) {
                     i = -1;
                 }
-                int[] iArr = {i, v};
+                int[] iArr = {i, w};
                 boolean z4 = false;
                 boolean z5 = true;
                 for (int i3 = 0; i3 < 2; i3++) {
@@ -82,29 +82,29 @@ public final class eo3 implements Runnable {
                         z4 = true;
                     }
                 }
-                mo3Var2.j = false;
+                mo3Var2.m = false;
                 if (z5) {
-                    ah7.e1().edit().putLong("tinyasr_checked_" + mo3Var2.a, System.currentTimeMillis()).apply();
+                    kh7.e1().edit().putLong("tinyasr_checked_" + mo3Var2.a, System.currentTimeMillis()).apply();
                 }
-                boolean z6 = DictationAsr.z(mo3Var2);
-                synchronized (mo3Var2.m) {
-                    if (z6) {
-                        Iterator it = mo3Var2.m.iterator();
+                boolean B = DictationAsr.B(mo3Var2);
+                synchronized (mo3Var2.p) {
+                    if (B) {
+                        Iterator it = mo3Var2.p.iterator();
                         while (it.hasNext()) {
-                            DictationAsr.O((String) it.next());
+                            DictationAsr.R((String) it.next());
                         }
                     }
-                    mo3Var2.m.clear();
+                    mo3Var2.p.clear();
                 }
-                if (z6) {
+                if (B) {
                     if (z4 || mo3Var2.f == 0) {
-                        mo3Var2.i = true;
+                        mo3Var2.l = true;
                         DictationAsr.e.execute(new io3(mo3Var2, (byte) 1));
                     }
                 } else {
                     pl.e3(new eo3(false, mo3Var2, (byte) 0));
                 }
-                DictationAsr.o();
+                DictationAsr.p();
                 return;
         }
     }

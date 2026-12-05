@@ -1,13 +1,11 @@
 package defpackage;
-public final class nib implements nd0 {
-    public final er4 a;
 
-    public nib(er4 er4Var) {
-        this.a = er4Var;
-    }
+import android.content.Context;
+public final class nib extends p53 {
+    public final bjb G;
 
-    @Override
-    public final int getType() {
-        return 1718776947;
+    public nib(bjb bjbVar, Context context, qib qibVar) {
+        super(context, qibVar);
+        this.G = bjbVar;
     }
 }

@@ -1,66 +1,46 @@
 package defpackage;
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
-public final class x59 extends InputStream {
-    public int a;
-    public int b;
-    public final z59 c;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class x59 implements nt7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final d75 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    public x59(z59 z59Var, w59 w59Var) {
-        this.c = z59Var;
-        this.a = z59Var.d(w59Var.b + 4);
-        this.b = w59Var.c;
+    public x59(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, d75 d75Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = d75Var;
+        rt7.f(i).a(this, rt7.a2);
+        ze4.H(i);
+        if (!ze4.L(document, null, true, true).exists()) {
+            ze4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
     }
 
-    @Override
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr != null) {
-            if ((i | i2) >= 0 && i2 <= bArr.length - i) {
-                int i3 = this.b;
-                if (i3 > 0) {
-                    if (i2 > i3) {
-                        i2 = i3;
-                    }
-                    int i4 = this.a;
-                    z59 z59Var = this.c;
-                    int d = z59Var.d(i4);
-                    int i5 = d + i2;
-                    int i6 = z59Var.b;
-                    RandomAccessFile randomAccessFile = z59Var.a;
-                    if (i5 <= i6) {
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i2);
-                    } else {
-                        int i7 = i6 - d;
-                        randomAccessFile.seek(d);
-                        randomAccessFile.readFully(bArr, i, i7);
-                        randomAccessFile.seek(16L);
-                        randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-                    }
-                    this.a = z59Var.d(this.a + i2);
-                    this.b -= i2;
-                    return i2;
-                }
-                return -1;
+    public final void a() {
+        if (!this.e && !this.f) {
+            ze4.H(this.a);
+            if (ze4.L(this.b, null, true, true).exists()) {
+                this.f = true;
+                rt7.f(this.a).n(this, rt7.a2);
+                ze4.H(this.a);
+                Utilities.e.b(new qy8(this, ze4.L(this.b, null, true, true), (byte) 7));
             }
-            throw new ArrayIndexOutOfBoundsException();
         }
-        h7d.j("buffer");
-        return 0;
     }
 
     @Override
-    public final int read() {
-        z59 z59Var = this.c;
-        RandomAccessFile randomAccessFile = z59Var.a;
-        if (this.b == 0) {
-            return -1;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == rt7.a2) {
+            a();
         }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = z59Var.d(this.a + 1);
-        this.b--;
-        return read;
     }
 }

@@ -1,56 +1,10 @@
 package defpackage;
+public interface ec6 {
+    void I(int i, int i2);
 
-import java.util.AbstractList;
-import java.util.ListIterator;
-public final class ec6 extends v8c implements ListIterator {
-    public final byte b;
-    public final AbstractList c;
+    void X(int i, int i2);
 
-    public ec6(AbstractList abstractList, ListIterator listIterator, byte b) {
-        super(listIterator);
-        this.b = b;
-        this.c = abstractList;
-    }
+    void s(int i, int i2);
 
-    @Override
-    public final Object a(Object obj) {
-        byte b = this.b;
-        AbstractList abstractList = this.c;
-        switch (b) {
-            case 0:
-                return ((fc6) abstractList).b.apply(obj);
-            default:
-                return ((gc6) abstractList).b.apply(obj);
-        }
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        return ((ListIterator) this.a).hasPrevious();
-    }
-
-    @Override
-    public final int nextIndex() {
-        return ((ListIterator) this.a).nextIndex();
-    }
-
-    @Override
-    public final Object previous() {
-        return a(((ListIterator) this.a).previous());
-    }
-
-    @Override
-    public final int previousIndex() {
-        return ((ListIterator) this.a).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    void w0(int i, int i2);
 }

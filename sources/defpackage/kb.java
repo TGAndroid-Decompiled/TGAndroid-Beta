@@ -8,16 +8,16 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-public final class kb extends FrameLayout implements ptb {
+public final class kb extends FrameLayout implements evb {
     public final bf0 a;
-    public final ura b;
-    public final ura c;
+    public final gta b;
+    public final gta c;
     public final pc0 d;
     public final ImageView e;
     public TLRPC.Chat f;
     public boolean h;
     public final int n;
-    public final ei2 r;
+    public final di2 r;
     public int s;
 
     public kb(Context context, View.OnClickListener onClickListener, boolean z, int i) {
@@ -37,12 +37,12 @@ public final class kb extends FrameLayout implements ptb {
         int i7;
         float f8;
         float f9;
-        this.n = ygc.t0;
-        this.d = new pc0((stb) null);
+        this.n = nic.t0;
+        this.d = new pc0((hvb) null);
         bf0 bf0Var = new bf0(context);
         this.a = bf0Var;
         bf0Var.setRoundRadius(pl.M(24.0f));
-        boolean z2 = qf6.a0;
+        boolean z2 = ag6.a0;
         if (z2) {
             i2 = 5;
         } else {
@@ -59,14 +59,14 @@ public final class kb extends FrameLayout implements ptb {
         } else {
             f2 = 0.0f;
         }
-        addView(bf0Var, sye.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
+        addView(bf0Var, j0f.d(48, 48.0f, i8, f, 6.0f, f2, 6.0f));
         if (z) {
-            ei2 ei2Var = new ei2(21, null, context);
-            this.r = ei2Var;
-            ei2Var.b(-1, wtb.d6, wtb.k7);
-            ei2Var.setDrawUnchecked(false);
-            ei2Var.setDrawBackgroundAsArc(3);
-            boolean z3 = qf6.a0;
+            di2 di2Var = new di2(21, null, context);
+            this.r = di2Var;
+            di2Var.b(-1, lvb.d6, lvb.k7);
+            di2Var.setDrawUnchecked(false);
+            di2Var.setDrawBackgroundAsArc(3);
+            boolean z3 = ag6.a0;
             if (z3) {
                 i7 = 5;
             } else {
@@ -83,19 +83,19 @@ public final class kb extends FrameLayout implements ptb {
             } else {
                 f9 = 0.0f;
             }
-            addView(ei2Var, sye.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
+            addView(di2Var, j0f.d(24, 24.0f, i9, f8, 32.0f, f9, 0.0f));
         }
-        ura uraVar = new ura(context);
-        this.b = uraVar;
-        uub.W(uraVar, wtb.G6, null);
-        uraVar.setTextSize(17);
-        if (qf6.a0) {
+        gta gtaVar = new gta(context);
+        this.b = gtaVar;
+        jwb.W(gtaVar, lvb.G6, null);
+        gtaVar.setTextSize(17);
+        if (ag6.a0) {
             i3 = 5;
         } else {
             i3 = 3;
         }
-        uraVar.setGravity(i3 | 48);
-        boolean z4 = qf6.a0;
+        gtaVar.setGravity(i3 | 48);
+        boolean z4 = ag6.a0;
         if (z4) {
             i4 = 5;
         } else {
@@ -113,20 +113,20 @@ public final class kb extends FrameLayout implements ptb {
         } else {
             f4 = 62;
         }
-        addView(uraVar, sye.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
-        ura uraVar2 = new ura(context);
-        this.c = uraVar2;
-        uraVar2.setTextSize(14);
-        int i11 = wtb.y6;
-        uub.W(uraVar2, i11, null);
-        uraVar2.setLinkTextColor(wtb.w0(null, wtb.J6, false));
-        if (qf6.a0) {
+        addView(gtaVar, j0f.d(-1, 20.0f, i10, f10, 9.5f, f4, 0.0f));
+        gta gtaVar2 = new gta(context);
+        this.c = gtaVar2;
+        gtaVar2.setTextSize(14);
+        int i11 = lvb.y6;
+        jwb.W(gtaVar2, i11, null);
+        gtaVar2.setLinkTextColor(lvb.w0(null, lvb.J6, false));
+        if (ag6.a0) {
             i5 = 5;
         } else {
             i5 = 3;
         }
-        uraVar2.setGravity(i5 | 48);
-        boolean z5 = qf6.a0;
+        gtaVar2.setGravity(i5 | 48);
+        boolean z5 = ag6.a0;
         if (z5) {
             i6 = 5;
         } else {
@@ -138,19 +138,19 @@ public final class kb extends FrameLayout implements ptb {
         } else {
             f5 = i + 73;
         }
-        addView(uraVar2, sye.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
+        addView(gtaVar2, j0f.d(-1, 20.0f, i12, f5, 32.5f, z5 ? i + 73 : 62, 6.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131232279);
         imageView.setOnClickListener(onClickListener);
-        int i13 = wtb.i6;
-        fg0 f0 = wtb.f0(wtb.w0(null, i13, false), 1, -1);
-        qub M = uub.M(i13);
+        int i13 = lvb.i6;
+        fg0 f0 = lvb.f0(lvb.w0(null, i13, false), 1, -1);
+        fwb M = jwb.M(i13);
         imageView.setBackground(f0);
-        uub.j(imageView, f0, null, M, null);
-        uub.s(imageView, i11, null, PorterDuff.Mode.MULTIPLY);
-        boolean z6 = qf6.a0;
+        jwb.j(imageView, f0, null, M, null);
+        jwb.s(imageView, i11, null, PorterDuff.Mode.MULTIPLY);
+        boolean z6 = ag6.a0;
         int i14 = (z6 ? 3 : 5) | 48;
         if (z6) {
             f6 = 7.0f;
@@ -162,17 +162,17 @@ public final class kb extends FrameLayout implements ptb {
         } else {
             f7 = 7.0f;
         }
-        addView(imageView, sye.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
+        addView(imageView, j0f.d(48, 48.0f, i14, f6, 6.0f, f7, 0.0f));
     }
 
     public final void a(TLRPC.Chat chat, boolean z) {
-        String k = a10.k(new StringBuilder(), ah7.s1(this.n).P2, "/");
+        String k = a10.k(new StringBuilder(), kh7.s1(this.n).P2, "/");
         this.f = chat;
         pc0 pc0Var = this.d;
         pc0Var.p(chat);
         this.b.l(chat.title, false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k + oe2.K(chat, false));
-        spannableStringBuilder.setSpan(new gec("", (psb) null), k.length(), spannableStringBuilder.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k + ne2.K(chat, false));
+        spannableStringBuilder.setSpan(new vfc("", (cub) null), k.length(), spannableStringBuilder.length(), 33);
         this.c.l(spannableStringBuilder, false);
         this.a.g(chat, pc0Var);
         this.h = z;
@@ -186,11 +186,11 @@ public final class kb extends FrameLayout implements ptb {
         return this.e;
     }
 
-    public ura getNameTextView() {
+    public gta getNameTextView() {
         return this.b;
     }
 
-    public ura getStatusTextView() {
+    public gta getStatusTextView() {
         return this.c;
     }
 
@@ -217,14 +217,14 @@ public final class kb extends FrameLayout implements ptb {
         int i2 = 0;
         while (true) {
             try {
-                int[] iArr = wtb.p8;
+                int[] iArr = lvb.p8;
                 if (i >= iArr.length) {
                     break;
                 }
-                i2 = (i2 * 31) + wtb.w0(null, iArr[i], false);
+                i2 = (i2 * 31) + lvb.w0(null, iArr[i], false);
                 i++;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
                 return;
             }
         }
@@ -236,9 +236,9 @@ public final class kb extends FrameLayout implements ptb {
                 this.a.invalidate();
             }
         }
-        ura uraVar = this.c;
-        if (uraVar != null) {
-            uraVar.setLinkTextColor(wtb.w0(null, wtb.J6, false));
+        gta gtaVar = this.c;
+        if (gtaVar != null) {
+            gtaVar.setLinkTextColor(lvb.w0(null, lvb.J6, false));
         }
     }
 

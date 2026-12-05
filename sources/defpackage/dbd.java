@@ -1,4 +1,3 @@
 package defpackage;
-public interface dbd {
-    Object a();
+public enum dbd extends hbd {
 }

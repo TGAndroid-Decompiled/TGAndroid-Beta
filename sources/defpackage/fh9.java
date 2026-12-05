@@ -1,35 +1,29 @@
 package defpackage;
+public final class fh9 {
+    public static final fh9 c = new fh9(0, false);
+    public final byte a;
+    public final boolean b;
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
-public abstract class fh9 {
-    public final er4 a;
-    public final ks5 b;
-    public final long c;
-    public final List d;
-    public final x79 e;
-
-    public fh9(er4 er4Var, ks5 ks5Var, y4a y4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        v2f.f(!ks5Var.isEmpty());
-        this.a = er4Var;
-        this.b = ks5.q(ks5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = y4aVar.b(this);
-        long j = y4aVar.c;
-        long j2 = y4aVar.b;
-        String str = hic.a;
-        this.c = hic.b0(j, 1000000L, j2, RoundingMode.DOWN);
+    public fh9(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public String a() {
-        return null;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && fh9.class == obj.getClass()) {
+                fh9 fh9Var = (fh9) obj;
+                if (this.a == fh9Var.a && this.b == fh9Var.b) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
     }
 
-    public abstract j83 b();
-
-    public x79 c() {
-        return null;
+    public final int hashCode() {
+        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

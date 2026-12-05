@@ -1,104 +1,66 @@
 package defpackage;
 
-import android.app.Notification;
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.PackageInfo;
-import android.hardware.display.DisplayManager;
-import android.view.Display;
-import android.view.ViewConfiguration;
-import android.webkit.WebView;
-public abstract class lu5 {
-    public static Context a;
-    public static Boolean b;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+public final class lu5 {
+    public volatile Bitmap a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public static Notification.Builder a(Context context, String str) {
-        return new Notification.Builder(context, str);
+    public lu5(int i, Bitmap bitmap) {
+        n4f.h(bitmap);
+        this.a = bitmap;
+        this.b = bitmap.getWidth();
+        this.c = bitmap.getHeight();
+        boolean z = true;
+        if (i != 0 && i != 90 && i != 180 && i != 270) {
+            z = false;
+        }
+        n4f.a("Invalid rotation. Only 0, 90, 180, 270 are supported currently.", z);
+        this.d = i;
     }
 
-    public static boolean b(Context context) {
-        Display display;
-        Display.HdrCapabilities hdrCapabilities;
-        DisplayManager displayManager = (DisplayManager) context.getSystemService("display");
-        if (displayManager != null) {
-            display = displayManager.getDisplay(0);
+    public static lu5 a(int i, Bitmap bitmap) {
+        cef a;
+        String a2;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        lu5 lu5Var = new lu5(i, bitmap);
+        int height = bitmap.getHeight();
+        int width = bitmap.getWidth();
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        synchronized (xef.class) {
+            a = xef.a(new Object());
+        }
+        long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+        sye syeVar = sye.INPUT_IMAGE_CONSTRUCTION;
+        Task task = a.e;
+        long elapsedRealtime3 = SystemClock.elapsedRealtime();
+        HashMap hashMap = a.i;
+        if (hashMap.get(syeVar) != null && elapsedRealtime3 - ((Long) hashMap.get(syeVar)).longValue() <= 30000) {
+            return lu5Var;
+        }
+        hashMap.put(syeVar, Long.valueOf(elapsedRealtime3));
+        ?? obj = new Object();
+        obj.c = lwe.BITMAP;
+        obj.b = mxe.BITMAP;
+        obj.d = Integer.valueOf(allocationByteCount & Integer.MAX_VALUE);
+        obj.f = Integer.valueOf(height & Integer.MAX_VALUE);
+        obj.e = Integer.valueOf(width & Integer.MAX_VALUE);
+        obj.a = Long.valueOf(elapsedRealtime2 & Long.MAX_VALUE);
+        obj.h = Integer.valueOf(i & Integer.MAX_VALUE);
+        vxe vxeVar = new vxe(obj);
+        c0e c0eVar = new c0e((byte) 8);
+        c0eVar.d = vxeVar;
+        dkb dkbVar = new dkb(c0eVar);
+        if (task.isSuccessful()) {
+            a2 = (String) task.getResult();
         } else {
-            display = null;
+            a2 = c76.c.a(a.g);
         }
-        if (display == null || !display.isHdr() || (hdrCapabilities = display.getHdrCapabilities()) == null) {
-            return false;
-        }
-        for (int i : hdrCapabilities.getSupportedHdrTypes()) {
-            if (i == 1) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public static PackageInfo c() {
-        return WebView.getCurrentWebViewPackage();
-    }
-
-    public static float d(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledHorizontalScrollFactor();
-    }
-
-    public static float e(ViewConfiguration viewConfiguration) {
-        return viewConfiguration.getScaledVerticalScrollFactor();
-    }
-
-    public static synchronized boolean f(Context context) {
-        Boolean bool;
-        Boolean bool2;
-        synchronized (lu5.class) {
-            Context applicationContext = context.getApplicationContext();
-            Context context2 = a;
-            if (context2 != null && (bool2 = b) != null && context2 == applicationContext) {
-                return bool2.booleanValue();
-            }
-            b = null;
-            if (n2f.a()) {
-                bool = Boolean.valueOf(applicationContext.getPackageManager().isInstantApp());
-                b = bool;
-            } else {
-                try {
-                    context.getClassLoader().loadClass("com.google.android.instantapps.supervisor.InstantAppsRuntime");
-                    bool = Boolean.TRUE;
-                    b = bool;
-                } catch (ClassNotFoundException unused) {
-                    bool = Boolean.FALSE;
-                    b = bool;
-                }
-            }
-            a = applicationContext;
-            return bool.booleanValue();
-        }
-    }
-
-    public static Intent g(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
-        return context.registerReceiver(broadcastReceiver, intentFilter, null, null, i);
-    }
-
-    public static void h(Notification.Builder builder) {
-        builder.setBadgeIconType(0);
-    }
-
-    public static void i(Notification.Builder builder, int i) {
-        builder.setGroupAlertBehavior(i);
-    }
-
-    public static void j(Notification.Builder builder) {
-        builder.setSettingsText(null);
-    }
-
-    public static void k(Notification.Builder builder, String str) {
-        builder.setShortcutId(str);
-    }
-
-    public static void l(Notification.Builder builder, long j) {
-        builder.setTimeoutAfter(j);
+        wub.c(1, new wz1(a, dkbVar, a2));
+        return lu5Var;
     }
 }

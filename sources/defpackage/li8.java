@@ -1,13 +1,15 @@
 package defpackage;
-public final class li8 extends zd3 {
-    public final mi8 F;
+public final class li8 implements Runnable {
+    public final byte a;
+    public final m41 b;
 
-    public li8(mi8 mi8Var) {
-        this.F = mi8Var;
+    public li8(m41 m41Var, byte b) {
+        this.a = b;
+        this.b = m41Var;
     }
 
     @Override
-    public final void P(pd9 pd9Var) {
-        this.F.invalidate();
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.li8.run():void");
     }
 }

@@ -1,52 +1,27 @@
 package defpackage;
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-import org.telegram.ui.ProfileActivity;
-public final class yw8 extends ClickableSpan {
-    public final TLRPC.TL_username a;
-    public final String b;
-    public final gx8 c;
-
-    public yw8(gx8 gx8Var, TLRPC.TL_username tL_username, String str) {
-        this.c = gx8Var;
-        this.a = tL_username;
-        this.b = str;
+import android.graphics.Canvas;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class yw8 extends xx8 {
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        vl vlVar;
+        super.dispatchDraw(canvas);
+        em emVar = this.e;
+        if (emVar != null && (vlVar = emVar.k) != null) {
+            vlVar.w0(false);
+        }
     }
 
     @Override
-    public final void onClick(View view) {
-        TLRPC.TL_username tL_username = this.a;
-        boolean z = tL_username.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.o5 != this) {
-                profileActivity.w3(this);
-                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
-                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
-                tL_inputCollectibleUsername.username = tL_username.username;
-                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new rp7(this, tL_username, (byte) 15)), profileActivity.getClassGuid());
-                return;
-            }
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (getImageReceiver().E()) {
+            accessibilityNodeInfo.setText(ag6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, ag6.M0(2131747491, null)));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, ag6.M0(2131754813, null)));
             return;
         }
-        profileActivity.w3(null);
-        String str = profileActivity.getMessagesController().P2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.F2;
-        if (chat != null && chat.noforwards) {
-            return;
-        }
-        pl.g(str);
-        profileActivity.M.j(56, 0L, null);
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
+        accessibilityNodeInfo.setVisibleToUser(false);
     }
 }

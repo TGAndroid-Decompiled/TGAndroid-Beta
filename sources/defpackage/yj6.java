@@ -1,34 +1,30 @@
 package defpackage;
 
 import android.os.Bundle;
-import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.widget.TextView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class yj6 extends vsa {
-    public final tl6 E;
-    public final ej6 a;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class yj6 extends hua {
+    public final dm6 E;
+    public final EditTextBoldCursor a;
     public final TextView b;
     public final TextView c;
-    public final lva d;
-    public final o79 e;
+    public final TextView d;
+    public final x89 e;
     public Bundle f;
-    public String h;
-    public boolean n;
+    public boolean h;
+    public TL_account.Password n;
     public String r;
     public String s;
     public String w;
-    public boolean x;
-    public final wj6 y;
+    public String x;
+    public final q08 y;
 
-    public yj6(defpackage.tl6 r20, android.content.Context r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj6.<init>(tl6, android.content.Context):void");
-    }
-
-    @Override
-    public final boolean a() {
-        return true;
+    public yj6(defpackage.dm6 r21, android.content.Context r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yj6.<init>(dm6, android.content.Context):void");
     }
 
     @Override
@@ -38,60 +34,52 @@ public final class yj6 extends vsa {
 
     @Override
     public final boolean c(boolean z) {
+        this.h = false;
         this.E.y1(true, true);
         this.f = null;
-        this.n = false;
         return true;
     }
 
     @Override
     public final void e() {
-        this.n = false;
+        this.h = false;
     }
 
     @Override
     public String getHeaderName() {
-        return qf6.M0(2131748469, "LoginPassword");
+        return ag6.M0(2131748469, "LoginPassword");
     }
 
     @Override
     public final void h(String str) {
-        int i;
-        if (this.n) {
-            return;
+        if (!this.h && this.n != null) {
+            String obj = this.a.getText().toString();
+            if (obj.length() == 0) {
+                if (this.E.getParentActivity() == null) {
+                    return;
+                }
+                dm6.E1(this.y, true);
+                return;
+            }
+            this.h = true;
+            this.E.B1(0, true);
+            Utilities.e.b(new e86(this, obj, (byte) 16));
         }
-        ej6 ej6Var = this.a;
-        ej6Var.e = true;
-        for (fm2 fm2Var : ej6Var.f) {
-            fm2Var.C(0.0f);
-        }
-        String code = ej6Var.getCode();
-        if (code.length() == 0) {
-            n(false);
-            return;
-        }
-        this.n = true;
-        tl6 tl6Var = this.E;
-        tl6Var.B1(0, true);
-        TLRPC.TL_auth_checkRecoveryPassword tL_auth_checkRecoveryPassword = new TLRPC.TL_auth_checkRecoveryPassword();
-        tL_auth_checkRecoveryPassword.code = code;
-        i = ((e) tl6Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(tL_auth_checkRecoveryPassword, new qy3(this, code, (byte) 20), 10);
     }
 
     @Override
     public final void j() {
-        pl.f3(new wj6(this, (byte) 0), tl6.A0);
+        pl.f3(new ka6(this, (byte) 9), dm6.A0);
     }
 
     @Override
     public final void k(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("recoveryview_params");
+        Bundle bundle2 = bundle.getBundle("passview_params");
         this.f = bundle2;
         if (bundle2 != null) {
             m(bundle2, true);
         }
-        String string = bundle.getString("recoveryview_code");
+        String string = bundle.getString("passview_code");
         if (string != null) {
             this.a.setText(string);
         }
@@ -99,13 +87,13 @@ public final class yj6 extends vsa {
 
     @Override
     public final void l(Bundle bundle) {
-        String code = this.a.getCode();
-        if (code != null && code.length() != 0) {
-            bundle.putString("recoveryview_code", code);
+        String obj = this.a.getText().toString();
+        if (obj.length() != 0) {
+            bundle.putString("passview_code", obj);
         }
         Bundle bundle2 = this.f;
         if (bundle2 != null) {
-            bundle.putBundle("recoveryview_params", bundle2);
+            bundle.putBundle("passview_params", bundle2);
         }
     }
 
@@ -114,62 +102,42 @@ public final class yj6 extends vsa {
         if (bundle == null) {
             return;
         }
-        ej6 ej6Var = this.a;
-        ej6Var.setText("");
-        this.f = bundle;
-        this.h = bundle.getString("password");
-        this.r = this.f.getString("requestPhone");
-        this.s = this.f.getString("phoneHash");
-        this.w = this.f.getString("phoneCode");
-        String string = this.f.getString("email_unconfirmed_pattern");
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(string);
-        int indexOf = string.indexOf(42);
-        int lastIndexOf = string.lastIndexOf(42);
-        if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
-            ?? obj = new Object();
-            obj.a |= 256;
-            obj.b = indexOf;
-            int i = lastIndexOf + 1;
-            obj.c = i;
-            valueOf.setSpan(new qsb(obj, 0), indexOf, i, 0);
-        }
-        this.d.setText(pl.n0(qf6.M0(2131745792, null), valueOf));
-        this.E.M1(ej6Var);
-        ej6Var.requestFocus();
-    }
-
-    public final void n(boolean z) {
-        ej6 ej6Var = this.a;
-        if (this.E.getParentActivity() == null) {
+        boolean isEmpty = bundle.isEmpty();
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        if (isEmpty) {
+            pl.v1(editTextBoldCursor);
             return;
         }
-        try {
-            ej6Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+        editTextBoldCursor.setText("");
+        this.f = bundle;
+        String string = bundle.getString("password");
+        this.r = string;
+        if (string != null) {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            this.n = TL_account.Password.TLdeserialize(serializedData, serializedData.readInt32(false), false);
         }
-        if (z) {
-            for (fm2 fm2Var : ej6Var.f) {
-                fm2Var.setText("");
-            }
+        this.s = bundle.getString("phoneFormated");
+        this.w = bundle.getString("phoneHash");
+        this.x = bundle.getString("code");
+        TL_account.Password password = this.n;
+        if (password != null && !TextUtils.isEmpty(password.hint)) {
+            editTextBoldCursor.setHint(this.n.hint);
+        } else {
+            editTextBoldCursor.setHint((CharSequence) null);
         }
-        for (fm2 fm2Var2 : ej6Var.f) {
-            fm2Var2.B(1.0f);
-        }
-        ej6Var.f[0].requestFocus();
-        pl.C3(10.0f, ej6Var, new wj6(this, (byte) 2));
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.y);
     }
 
     @Override
     public final void updateColors() {
-        this.b.setTextColor(wtb.w0(null, wtb.G6, false));
-        this.c.setTextColor(wtb.w0(null, wtb.D6, false));
-        this.d.setTextColor(wtb.w0(null, wtb.q6, false));
-        this.a.invalidate();
+        int i = lvb.G6;
+        this.d.setTextColor(lvb.w0(null, i, false));
+        this.b.setTextColor(lvb.w0(null, lvb.D6, false));
+        int w0 = lvb.w0(null, i, false);
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setTextColor(w0);
+        editTextBoldCursor.setCursorColor(lvb.w0(null, i, false));
+        editTextBoldCursor.setHintTextColor(lvb.w0(null, lvb.H6, false));
+        this.c.setTextColor(lvb.w0(null, lvb.q6, false));
+        this.y.f();
     }
 }

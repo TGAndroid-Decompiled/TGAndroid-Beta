@@ -1,92 +1,72 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-public final class c63 extends Drawable {
-    public final Drawable a;
-    public final RectF b = new RectF();
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public final int f;
-    public float g;
-    public boolean h;
-    public float i;
-    public float j;
-    public float k;
+public final class c63 implements Drawable.Callback {
+    public final byte a;
+    public final d63 b;
 
-    public c63(Context context, int i, int i2) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.a = context.getDrawable(i);
-        this.f = i2;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(pl.O(1.7f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-16777216);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(pl.O(2.5f));
+    public c63(d63 d63Var, byte b) {
+        this.a = b;
+        this.b = d63Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.h != z) {
-            this.h = z;
-            float f = 0.0f;
-            if (!z2) {
-                if (z) {
-                    f = 1.0f;
+    @Override
+    public final void invalidateDrawable(Drawable drawable) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.invalidateSelf();
+                    return;
                 }
-                this.g = f;
-            } else {
-                if (!z) {
-                    f = 1.0f;
+                return;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.invalidateSelf();
+                    return;
                 }
-                this.g = f;
-            }
-            invalidateSelf();
+                return;
         }
     }
 
     @Override
-    public final void draw(android.graphics.Canvas r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c63.draw(android.graphics.Canvas):void");
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.scheduleSelf(runnable, j);
+                    return;
+                }
+                return;
+        }
     }
 
     @Override
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.a.setBounds(i, i2, i3, i4);
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+        byte b = this.a;
+        d63 d63Var = this.b;
+        switch (b) {
+            case 0:
+                if (d63Var.c < 1.0f) {
+                    d63Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
+            default:
+                if (d63Var.c > 0.0f) {
+                    d63Var.unscheduleSelf(runnable);
+                    return;
+                }
+                return;
+        }
     }
 }

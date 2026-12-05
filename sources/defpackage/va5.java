@@ -1,20 +1,20 @@
 package defpackage;
 
-import org.telegram.ui.Components.UndoView;
+import android.view.animation.OvershootInterpolator;
 import org.telegram.ui.LaunchActivity;
-public final class va5 extends UndoView {
-    public final fd5 k0;
+public final class va5 extends pd5 {
+    public final OvershootInterpolator d;
+    public int e;
+    public final nd5 f;
 
-    public va5(fd5 fd5Var, LaunchActivity launchActivity) {
+    public va5(nd5 nd5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.k0 = fd5Var;
+        this.f = nd5Var;
+        this.d = new OvershootInterpolator(1.5f);
     }
 
     @Override
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.k0.p2 != null) {
-            return;
-        }
-        super.k(j, i, obj, obj2, runnable, runnable2);
+    public final void dispatchDraw(android.graphics.Canvas r43) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.va5.dispatchDraw(android.graphics.Canvas):void");
     }
 }

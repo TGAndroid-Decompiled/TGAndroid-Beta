@@ -1,62 +1,28 @@
 package defpackage;
 
 import java.io.Serializable;
-public final class ms5 implements Serializable {
-    public static final ms5 c = new ms5(0, new long[0]);
-    public final long[] a;
-    public final int b;
+public final class ms5 extends n3 implements Serializable {
+    public final Object b;
+    public final Object c;
 
-    public ms5(int i, long[] jArr) {
-        this.a = jArr;
-        this.b = i;
+    public ms5(Object obj, Object obj2) {
+        super((byte) 0, false);
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final long a(int i) {
-        v2f.j(i, this.b);
-        return this.a[i];
+    @Override
+    public final Object getKey() {
+        return this.b;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof ms5) {
-                ms5 ms5Var = (ms5) obj;
-                int i = ms5Var.b;
-                int i2 = this.b;
-                if (i2 == i) {
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        if (a(i3) == ms5Var.a(i3)) {
-                        }
-                    }
-                    return true;
-                }
-            }
-            return false;
-        }
-        return true;
+    @Override
+    public final Object getValue() {
+        return this.c;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + qze.b(this.a[i2]);
-        }
-        return i;
-    }
-
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
-        }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        long[] jArr = this.a;
-        sb.append(jArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(jArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+    @Override
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

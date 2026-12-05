@@ -1,59 +1,37 @@
 package defpackage;
 
-import java.util.List;
-import java.util.ListIterator;
-public final class uhd extends d3 implements ListIterator {
-    public final m3 e;
-
-    public uhd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
-    }
-
-    @Override
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((tid) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
-        }
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class uhd extends c4 {
+    public static final Parcelable.Creator<uhd> CREATOR = new kmd((byte) 15);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public String h;
+    public String n;
+    public String r;
+    public boolean s;
+    public String w;
 
     @Override
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
-    }
-
-    @Override
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
-    }
-
-    @Override
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    public uhd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.l(parcel, 4, this.c);
+        q6f.l(parcel, 5, this.d);
+        q6f.l(parcel, 6, this.e);
+        q6f.l(parcel, 7, this.f);
+        q6f.l(parcel, 8, this.h);
+        q6f.l(parcel, 9, this.n);
+        q6f.l(parcel, 10, this.r);
+        boolean z = this.s;
+        q6f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        q6f.l(parcel, 12, this.w);
+        q6f.s(parcel, r);
     }
 }

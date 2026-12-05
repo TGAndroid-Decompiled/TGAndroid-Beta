@@ -1,174 +1,145 @@
 package defpackage;
-
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
-public class zte implements Serializable, Iterable {
-    public static final zte c = new zte(nze.b);
-    public static final vse d;
-    public int a = 0;
-    public final byte[] b;
-
-    static {
-        phd phdVar;
-        if (qpe.a()) {
-            phdVar = new phd((byte) 3);
-        } else {
-            phdVar = new Object();
-        }
-        d = phdVar;
-    }
-
-    public zte(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static zte j(int i, int i2, byte[] bArr) {
-        l(i, i + i2, bArr.length);
-        return new zte(d.a(i, i2, bArr));
-    }
-
-    public static int l(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) < 0) {
-            if (i >= 0) {
-                if (i2 < i) {
-                    StringBuilder sb = new StringBuilder(66);
-                    sb.append("Beginning index larger than ending index: ");
-                    sb.append(i);
-                    sb.append(", ");
-                    sb.append(i2);
-                    throw new IndexOutOfBoundsException(sb.toString());
-                }
-                StringBuilder sb2 = new StringBuilder(37);
-                sb2.append("End index: ");
-                sb2.append(i2);
-                sb2.append(" >= ");
-                sb2.append(i3);
-                throw new IndexOutOfBoundsException(sb2.toString());
-            }
-            StringBuilder sb3 = new StringBuilder(32);
-            sb3.append("Beginning index: ");
-            sb3.append(i);
-            sb3.append(" < 0");
-            throw new IndexOutOfBoundsException(sb3.toString());
-        }
-        return i4;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if ((obj instanceof zte) && i() == ((zte) obj).i()) {
-                if (i() != 0) {
-                    if (obj instanceof zte) {
-                        zte zteVar = (zte) obj;
-                        int i = this.a;
-                        int i2 = zteVar.a;
-                        if (i == 0 || i2 == 0 || i == i2) {
-                            int i3 = i();
-                            if (i3 <= zteVar.i()) {
-                                if (i3 <= zteVar.i()) {
-                                    byte[] bArr = zteVar.b;
-                                    int m = m() + i3;
-                                    int m2 = m();
-                                    int m3 = zteVar.m();
-                                    while (m2 < m) {
-                                        if (this.b[m2] != bArr[m3]) {
-                                            return false;
-                                        }
-                                        m2++;
-                                        m3++;
-                                    }
-                                    return true;
-                                }
-                                int i4 = zteVar.i();
-                                StringBuilder sb = new StringBuilder(59);
-                                sb.append("Ran off end of other: 0, ");
-                                sb.append(i3);
-                                sb.append(", ");
-                                sb.append(i4);
-                                throw new IllegalArgumentException(sb.toString());
-                            }
-                            int i5 = i();
-                            StringBuilder sb2 = new StringBuilder(40);
-                            sb2.append("Length too large: ");
-                            sb2.append(i3);
-                            sb2.append(i5);
-                            throw new IllegalArgumentException(sb2.toString());
-                        }
-                        return false;
-                    }
-                    return obj.equals(this);
-                }
-                return true;
-            }
+public abstract class zte {
+    public static boolean a(l48 l48Var, in4 in4Var, int i, u21 u21Var) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        long C = l48Var.C();
+        long j = C >>> 16;
+        if (j != i) {
             return false;
         }
-        return true;
-    }
-
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i == 0) {
-            int i2 = i();
-            int m = m();
-            int i3 = i2;
-            for (int i4 = m; i4 < m + i2; i4++) {
-                i3 = (i3 * 31) + this.b[i4];
-            }
-            if (i3 == 0) {
-                i3 = 1;
-            }
-            this.a = i3;
-            return i3;
-        }
-        return i;
-    }
-
-    public int i() {
-        return this.b.length;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return new j61(this);
-    }
-
-    public byte k(int i) {
-        return this.b[i];
-    }
-
-    public int m() {
-        return 0;
-    }
-
-    public final String toString() {
-        zte gseVar;
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int i = i();
-        if (i() <= 50) {
-            concat = zef.a(this);
+        if ((j & 1) == 1) {
+            z = true;
         } else {
-            int l = l(0, 47, i());
-            if (l == 0) {
-                gseVar = c;
-            } else {
-                gseVar = new gse(this.b, m(), l);
-            }
-            concat = zef.a(gseVar).concat("...");
+            z = false;
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(i);
-        sb.append(" contents=\"");
-        return a10.k(sb, concat, "\">");
+        int i2 = (int) ((C >> 12) & 15);
+        int i3 = (int) ((C >> 8) & 15);
+        int i4 = (int) ((C >> 4) & 15);
+        int i5 = (int) ((C >> 1) & 7);
+        if ((C & 1) == 1) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (i4 <= 7) {
+            if (i4 != in4Var.g - 1) {
+                return false;
+            }
+        } else if (i4 > 10 || in4Var.g != 2) {
+            return false;
+        }
+        if ((i5 != 0 && i5 != in4Var.i) || z2) {
+            return false;
+        }
+        try {
+            long I = l48Var.I();
+            if (!z) {
+                I *= in4Var.b;
+            }
+            long j2 = in4Var.j;
+            if (j2 != 0 && I > j2) {
+                return false;
+            }
+            u21Var.a = I;
+            int b = b(i2, l48Var);
+            long j3 = in4Var.j;
+            if (j3 != 0 && I + b < j3) {
+                z3 = false;
+            } else {
+                z3 = true;
+            }
+            if (b == -1) {
+                return false;
+            }
+            if ((!z3 && b < in4Var.a) || b > in4Var.b) {
+                return false;
+            }
+            int i6 = in4Var.e;
+            if (i3 != 0) {
+                if (i3 <= 11) {
+                    if (i3 != in4Var.f) {
+                        return false;
+                    }
+                } else if (i3 == 12) {
+                    if (l48Var.A() * 1000 != i6) {
+                        return false;
+                    }
+                } else if (i3 > 14) {
+                    return false;
+                } else {
+                    int H = l48Var.H();
+                    if (i3 == 14) {
+                        H *= 10;
+                    }
+                    if (H != i6) {
+                        return false;
+                    }
+                }
+            }
+            int A = l48Var.A();
+            int i7 = l48Var.b;
+            byte[] bArr = l48Var.a;
+            int i8 = i7 - 1;
+            int i9 = 0;
+            for (int i10 = l48Var.b; i10 < i8; i10++) {
+                i9 = wjc.l[i9 ^ (bArr[i10] & 255)];
+            }
+            String str = wjc.a;
+            if (A != i9) {
+                return false;
+            }
+            if (l48Var.a() != 0) {
+                int j4 = l48Var.j();
+                if ((j4 & 128) != 0) {
+                    return false;
+                }
+                int i11 = (j4 & 126) >> 1;
+                if ((i11 >= 2 && i11 <= 7) || (i11 >= 13 && i11 <= 31)) {
+                    qnd.e("FlacFrameReader", "Ignoring frame where first subframe has a reserved type: " + i11);
+                    return false;
+                }
+            }
+            return true;
+        } catch (NumberFormatException unused) {
+            return false;
+        }
+    }
+
+    public static int b(int i, l48 l48Var) {
+        int i2;
+        int i3;
+        int A;
+        switch (i) {
+            case 1:
+                return 192;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                i2 = i - 2;
+                i3 = 576;
+                return i3 << i2;
+            case 6:
+                A = l48Var.A();
+                return A + 1;
+            case 7:
+                A = l48Var.H();
+                return A + 1;
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+                i2 = i - 8;
+                i3 = 256;
+                return i3 << i2;
+            default:
+                return -1;
+        }
     }
 }

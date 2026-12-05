@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.app.Activity;
 import android.os.Bundle;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 import org.telegram.SQLite.SQLiteDatabase;
 public abstract class zt2 {
-    public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
-        sQLiteDatabase.executeFast(str).stepThis().dispose();
-        sQLiteDatabase.executeFast(str2).stepThis().dispose();
-        sQLiteDatabase.executeFast(str3).stepThis().dispose();
-        sQLiteDatabase.executeFast(str4).stepThis().dispose();
-    }
-
-    public static float B(float f, float f2, float f3, float f4) {
+    public static float A(float f, float f2, float f3, float f4) {
         return f4 - ((f + f2) / f3);
     }
 
-    public static void C(lt3 lt3Var, lt3 lt3Var2) {
-        if (lt3Var != lt3Var2) {
-            if (lt3Var2 != null) {
-                lt3Var2.d(null);
+    public static float B(float f, float f2, float f3, float f4) {
+        return Math.max(f4, (f - f2) / f3);
+    }
+
+    public static void C(mt3 mt3Var, mt3 mt3Var2) {
+        if (mt3Var != mt3Var2) {
+            if (mt3Var2 != null) {
+                mt3Var2.d(null);
             }
-            if (lt3Var != null) {
-                lt3Var.c(null);
+            if (mt3Var != null) {
+                mt3Var.c(null);
             }
         }
     }
@@ -123,24 +118,22 @@ public abstract class zt2 {
         return (f * f2) + f3 + f4;
     }
 
-    public static int i(int i, int i2, String str) {
+    public static float i(float f, float f2, float f3, float f4, float f5) {
+        return Math.max(f5, Math.min(f4, (f - f2) / f3));
+    }
+
+    public static int j(int i, int i2, String str) {
         return (str.hashCode() + i) * i2;
     }
 
-    public static int j(int i, int i2, ArrayList arrayList) {
+    public static int k(int i, int i2, ArrayList arrayList) {
         return i2 - (arrayList.size() + i);
     }
 
-    public static Bundle k(String str, boolean z) {
+    public static Bundle l(String str, boolean z) {
         Bundle bundle = new Bundle();
         bundle.putBoolean(str, z);
         return bundle;
-    }
-
-    public static LinearLayout l(Activity activity, int i) {
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(i);
-        return linearLayout;
     }
 
     public static String m(int i, int i2, String str) {
@@ -165,11 +158,11 @@ public abstract class zt2 {
 
     public static void q(float f, int i, int i2, TextView textView, String str) {
         textView.setTextSize(i, f);
-        textView.setText(qf6.M0(i2, str));
+        textView.setText(ag6.M0(i2, str));
     }
 
-    public static void r(dm3 dm3Var, int i, ArrayList arrayList) {
-        arrayList.add(new bm3(dm3Var, i));
+    public static void r(cm3 cm3Var, int i, ArrayList arrayList) {
+        arrayList.add(new am3(cm3Var, i));
     }
 
     public static void s(TextView textView, int i, float f) {
@@ -177,42 +170,43 @@ public abstract class zt2 {
         textView.setTypeface(pl.o());
     }
 
-    public static void t(TextView textView, int i, stb stbVar, int i2, float f) {
-        uub.X(textView, i, stbVar);
-        textView.setTextSize(i2, f);
-        textView.setTypeface(pl.o());
-    }
-
-    public static void u(Object obj) {
+    public static void t(Object obj) {
         if (obj == null) {
             return;
         }
-        rkc.c();
+        ucc.d();
     }
 
-    public static void v(String str, int i, c41 c41Var, int i2, int i3) {
-        c41Var.Q(i2, i3, qf6.M0(i, str)).j();
+    public static void u(String str, int i, c41 c41Var, int i2, int i3) {
+        c41Var.Q(i2, i3, ag6.M0(i, str)).j();
     }
 
-    public static void w(StringBuilder sb, int i, String str, int i2, String str2) {
+    public static void v(StringBuilder sb, int i, String str, int i2, String str2) {
         sb.append(i);
         sb.append(str);
         sb.append(i2);
         sb.append(str2);
     }
 
-    public static void x(SQLiteDatabase sQLiteDatabase, String str) {
+    public static void w(SQLiteDatabase sQLiteDatabase, String str) {
         sQLiteDatabase.executeFast(str).stepThis().dispose();
     }
 
-    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2) {
+    public static void x(SQLiteDatabase sQLiteDatabase, String str, String str2) {
         sQLiteDatabase.executeFast(str).stepThis().dispose();
         sQLiteDatabase.executeFast(str2).stepThis().dispose();
     }
 
-    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
+    public static void y(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {
         sQLiteDatabase.executeFast(str).stepThis().dispose();
         sQLiteDatabase.executeFast(str2).stepThis().dispose();
         sQLiteDatabase.executeFast(str3).stepThis().dispose();
+    }
+
+    public static void z(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
+        sQLiteDatabase.executeFast(str).stepThis().dispose();
+        sQLiteDatabase.executeFast(str2).stepThis().dispose();
+        sQLiteDatabase.executeFast(str3).stepThis().dispose();
+        sQLiteDatabase.executeFast(str4).stepThis().dispose();
     }
 }

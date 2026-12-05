@@ -7,7 +7,7 @@ import android.os.SystemClock;
 import android.view.animation.OvershootInterpolator;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-public final class d34 extends ht3 {
+public final class d34 extends it3 {
     public int N;
     public int O;
     public ArrayList P;
@@ -31,13 +31,13 @@ public final class d34 extends ht3 {
             return;
         }
         boolean z3 = true;
-        if (arrayList.size() > 4 && mka.o() != 0 && hc6.e(16388)) {
+        if (arrayList.size() > 4 && tla.o() != 0 && rc6.e(16388)) {
             z = false;
         } else {
             z = true;
         }
         if (!z) {
-            if (s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.G1()) {
+            if (s44Var.v2 > 0 && SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.F1()) {
                 z2 = true;
             } else {
                 z2 = false;
@@ -68,11 +68,11 @@ public final class d34 extends ht3 {
                 b44 b44Var = (b44) arrayList.get(i);
                 em emVar = b44Var.b;
                 if (emVar != null) {
-                    gr5 gr5Var = b44Var.f[this.L];
+                    nr5 nr5Var = b44Var.f[this.L];
                     vl vlVar = emVar.k;
                     if (vlVar != null) {
                         vlVar.setAlpha(emVar.l);
-                        emVar.k.h(canvas, gr5Var);
+                        emVar.k.h(canvas, nr5Var);
                     }
                 }
                 i++;
@@ -114,17 +114,17 @@ public final class d34 extends ht3 {
                     }
                     if (s44Var.v2 > 0) {
                         i = i3;
-                        if (SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.G1() && s44Var.t2 >= 0 && s44Var.u2 >= 0 && s44Var.v2 > 0) {
+                        if (SystemClock.elapsedRealtime() - s44Var.v2 < f34Var.F1() && s44Var.t2 >= 0 && s44Var.u2 >= 0 && s44Var.v2 > 0) {
                             int S = RecyclerView.S(b44Var);
                             int i4 = s44Var.t2;
                             int i5 = S - i4;
                             int i6 = s44Var.u2 - i4;
                             if (i5 >= 0 && i5 < i6) {
                                 SystemClock.elapsedRealtime();
-                                k63 k63Var = k63.g;
+                                j63 j63Var = j63.g;
                                 float elapsedRealtime = ((float) (SystemClock.elapsedRealtime() - s44Var.v2)) / ((float) Math.max(600L, Math.min(55, i2 - i4) * 40));
                                 f2 = 0.0f;
-                                float interpolation = k63Var.getInterpolation(yze.a(elapsedRealtime, 0.0f, 1.0f));
+                                float interpolation = j63Var.getInterpolation(p1f.a(elapsedRealtime, 0.0f, 1.0f));
                                 float f7 = i6;
                                 float f8 = f7 / 4.0f;
                                 float s = pl.s(interpolation, i5, f7, f8);
@@ -164,9 +164,9 @@ public final class d34 extends ht3 {
         while (true) {
             ArrayList arrayList = this.Q;
             if (i < arrayList.size()) {
-                gr5[] gr5VarArr = ((b44) arrayList.get(i)).f;
-                if (gr5VarArr != null) {
-                    gr5VarArr[this.L].c();
+                nr5[] nr5VarArr = ((b44) arrayList.get(i)).f;
+                if (nr5VarArr != null) {
+                    nr5VarArr[this.L].c();
                 }
                 i++;
             } else {
@@ -186,28 +186,28 @@ public final class d34 extends ht3 {
         for (int i = 0; i < this.P.size(); i++) {
             b44 b44Var = (b44) this.P.get(i);
             pm span = b44Var.getSpan();
-            gr5[] gr5VarArr = b44Var.f;
+            nr5[] nr5VarArr = b44Var.f;
             if (span != null && (emVar = (em) s44Var.e2.get(b44Var.d.getDocumentId())) != null && emVar.k != null) {
                 emVar.s(j);
                 vl vlVar = emVar.k;
                 int i2 = this.L;
-                gr5 Q = vlVar.Q(gr5VarArr[i2], i2);
-                gr5VarArr[i2] = Q;
+                nr5 Q = vlVar.Q(nr5VarArr[i2], i2);
+                nr5VarArr[i2] = Q;
                 Q.c = j;
                 Q.b = 1.0f;
                 emVar.setAlpha(255);
                 int height = (int) (b44Var.getHeight() * 0.03f);
                 Rect rect = pl.Q;
                 rect.set((b44Var.getPaddingLeft() + b44Var.getLeft()) - this.O, height, (b44Var.getRight() - b44Var.getPaddingRight()) - this.O, ((b44Var.getMeasuredHeight() + height) - b44Var.getPaddingTop()) - b44Var.getPaddingBottom());
-                gr5VarArr[i2].d(rect);
+                nr5VarArr[i2].d(rect);
                 b44Var.b = emVar;
-                gr5 gr5Var = gr5VarArr[i2];
+                nr5 nr5Var = nr5VarArr[i2];
                 if (emVar.c()) {
                     porterDuffColorFilter = s44Var.f2;
                 } else {
                     porterDuffColorFilter = null;
                 }
-                gr5Var.z = porterDuffColorFilter;
+                nr5Var.z = porterDuffColorFilter;
                 arrayList.add(b44Var);
             }
         }

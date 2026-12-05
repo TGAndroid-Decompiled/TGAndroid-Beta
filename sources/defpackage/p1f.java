@@ -1,12 +1,22 @@
 package defpackage;
 public abstract class p1f {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj == obj2) {
-            return true;
+    public static float a(float f, float f2, float f3) {
+        if (f < f2) {
+            return f2;
         }
-        if (obj != null && obj.equals(obj2)) {
-            return true;
+        if (f > f3) {
+            return f3;
         }
-        return false;
+        return f;
+    }
+
+    public static int b(int i, int i2, int i3) {
+        if (i < i2) {
+            return i2;
+        }
+        if (i > i3) {
+            return i3;
+        }
+        return i;
     }
 }

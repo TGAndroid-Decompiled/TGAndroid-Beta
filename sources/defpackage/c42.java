@@ -1,32 +1,34 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class c42 implements i42 {
+import org.telegram.tgnet.TLRPC;
+public final class c42 implements h42 {
     public final byte a;
-    public final gx2 b;
+    public final TLRPC.User b;
 
-    public c42(gx2 gx2Var, byte b) {
+    public c42(TLRPC.User user, byte b) {
         this.a = b;
-        this.b = gx2Var;
+        this.b = user;
     }
 
     @Override
     public final String run() {
+        nd8 g;
+        StringBuilder sb;
+        String str;
         byte b = this.a;
-        gx2 gx2Var = this.b;
+        TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = gx2Var.e;
-                if (arrayList.isEmpty()) {
-                    return "";
-                }
-                return fc8.g().f((String) arrayList.get(0));
+                g = nd8.g();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
             default:
-                ArrayList arrayList2 = gx2Var.e;
-                if (arrayList2.isEmpty()) {
-                    return "";
-                }
-                return fc8.g().f((String) arrayList2.get(0));
+                g = nd8.g();
+                sb = new StringBuilder("+");
+                str = user.phone;
+                break;
         }
+        return wub.l(sb, str, g);
     }
 }

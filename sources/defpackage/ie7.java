@@ -1,330 +1,280 @@
 package defpackage;
 
-import android.os.Build;
-import android.util.SparseArray;
-import android.widget.TextView;
+import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Set;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
-public final class ie7 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final Object c;
-    public final Object d;
+public final class ie7 implements RequestDelegate {
+    public final byte a = 2;
+    public final Object b;
+    public final String c;
+    public final long d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
+    public final Object h;
 
-    public ie7(cw1 cw1Var, ArrayList arrayList, int i) {
-        this.a = (byte) 8;
-        this.c = cw1Var;
-        this.d = arrayList;
-        this.b = i;
-    }
-
-    private final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ie7.a():void");
-    }
-
-    private final void b() {
-        hb2 hb2Var = (hb2) this.c;
-        jb2 jb2Var = hb2Var.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jb2Var.o2, jb2Var.getContext());
-        String M0 = qf6.M0(2131743310, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = qf6.M0(2131743311, null);
-        alertDialog$Builder.j(qf6.M0(2131747545, null), new jh(hb2Var, (TLRPC.TL_username) this.d, this.b, (byte) 6));
-        alertDialog$Builder.o();
-    }
-
-    private final void c() {
-        zb2 zb2Var = (zb2) this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) this.d;
-        dc2 dc2Var = zb2Var.y.d;
-        dc2Var.P = false;
-        if (!this.b && chat.join_request) {
-            chat.join_request = false;
-            dc2Var.Q = true;
-            dc2Var.getMessagesController().r5(chat.id, 0L, false, false, false, new xb2(zb2Var, (byte) 1), new yb2(zb2Var, chat, (byte) 3));
-        }
-    }
-
-    private final void d() {
-        boolean z;
-        String G;
-        int i;
-        ArrayList arrayList = (ArrayList) this.d;
-        sl3 sl3Var = ((jl3) this.c).b;
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int size = arrayList.size();
-            z = this.b;
-            if (i2 >= size) {
-                break;
-            }
-            TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList.get(i2);
-            if (dialog != null) {
-                fu7 notificationsController = sl3Var.getNotificationsController();
-                long j = dialog.id;
-                if (z) {
-                    i = 3;
-                } else {
-                    i = 4;
-                }
-                notificationsController.T(j, i, 0L);
-                i3++;
-            }
-            i2++;
-        }
-        b31 b31Var = new b31(sl3Var.getParentActivity(), null);
-        TextView textView = b31Var.b;
-        if (z) {
-            G = qf6.G(i3, "NotificationsMutedHintChats", new Object[0]);
-        } else {
-            G = qf6.G(i3, "NotificationsUnmutedHintChats", new Object[0]);
-        }
-        textView.setText(G);
-        if (z) {
-            b31Var.h(2131624054, "Body Main", "Body Top", "Line", "Curve Big", "Curve Small");
-        } else {
-            b31Var.h(2131624060, "BODY", "Wibe Big", "Wibe Big 3", "Wibe Small");
-        }
-        u31.g(sl3Var, b31Var, 1500).j();
-    }
-
-    private final void e() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ie7.e():void");
-    }
-
-    private final void f() {
-        hg4 hg4Var;
-        qe4 qe4Var = (qe4) this.c;
-        boolean z = this.b;
-        String str = (String) this.d;
-        if (!z) {
-            hg4Var = (hg4) qe4Var.h.get(str);
-        } else {
-            hg4Var = (hg4) qe4Var.n.get(str);
-        }
-        qe4Var.y.remove(str);
-        if (hg4Var != null) {
-            qe4Var.n.remove(str);
-            qe4Var.e.remove(hg4Var);
-            qe4Var.f.remove(hg4Var);
-            if (hg4Var.m != 3) {
-                hg4Var.m = (byte) 2;
-                Utilities.d.b(new dg4(hg4Var, (byte) 1));
-                String str2 = hg4Var.l;
-                if (str2 == null) {
-                    Set set = r70.a;
-                } else {
-                    r70.a.remove(str2);
-                }
-                hg4Var.o.a();
-                hg4Var.b();
-            }
-        }
-    }
-
-    private final void g() {
-        ((jq4) this.c).U0((gq4) this.d, !this.b);
-    }
-
-    private final void h() {
-        sw4 sw4Var = (sw4) this.c;
-        TLObject tLObject = (TLObject) this.d;
-        ArrayList arrayList = sw4Var.c;
-        if (tLObject instanceof TLRPC.messages_BotResults) {
-            TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) tLObject;
-            sw4Var.h = messages_botresults.next_offset;
-            if (this.b) {
-                arrayList.clear();
-            }
-            for (int i = 0; i < messages_botresults.results.size(); i++) {
-                TLRPC.BotInlineResult botInlineResult = messages_botresults.results.get(i);
-                TLRPC.Document document = botInlineResult.document;
-                if (document != null) {
-                    arrayList.add(document);
-                } else {
-                    TLRPC.Photo photo = botInlineResult.photo;
-                    if (photo != null) {
-                        arrayList.add(photo);
-                    } else if (botInlineResult.content != null) {
-                        arrayList.add(botInlineResult);
-                    }
-                }
-            }
-            sw4Var.d = false;
-            sw4Var.F(false);
-            sw4Var.f();
-        }
-    }
-
-    private final void i() {
-        j75 j75Var = (j75) this.c;
-        i12 i12Var = (i12) this.d;
-        boolean z = this.b;
-        if (!j75Var.b) {
-            try {
-                if (i12Var.b == ((e75) i12Var.c).l()) {
-                    xue.b = j75Var;
-                    LaunchActivity launchActivity = LaunchActivity.H1;
-                    if (launchActivity != null && !launchActivity.isFinishing() && !launchActivity.isDestroyed() && !launchActivity.u().P()) {
-                        j75Var.e = launchActivity;
-                        try {
-                            if (z) {
-                                j75Var.a();
-                            } else if (Build.VERSION.SDK_INT >= 30) {
-                                j75Var.d();
-                            } else {
-                                j75Var.b();
-                            }
-                            return;
-                        } catch (Exception e) {
-                            ve4.g(e, true);
-                            j75Var.a();
-                            return;
-                        }
-                    }
-                    j75Var.c("AUTH_UNAVAILABLE");
-                    return;
-                }
-                j75Var.c("STORAGE_CANCELED");
-            } catch (Exception e2) {
-                ve4.g(e2, true);
-                j75Var.c("AUTH_UNAVAILABLE");
-            }
-        }
-    }
-
-    private final void j() {
-        ge5 ge5Var = (ge5) this.c;
-        ge5 ge5Var2 = (ge5) this.d;
-        if (this.b) {
-            ge5Var.y.removeView(ge5Var2);
-        }
-        ge5Var2.setVisibility(8);
-        ge5Var.A0 = null;
-    }
-
-    private final void k() {
-        dr5 dr5Var = (dr5) this.c;
-        ImageReceiver imageReceiver = (ImageReceiver) this.d;
-        int i = 0;
-        while (true) {
-            int i2 = 3;
-            if (i < 3) {
-                if (i <= 0 || this.b) {
-                    if (i == 0) {
-                        i2 = 1;
-                    } else if (i == 1) {
-                        i2 = 0;
-                    }
-                    int A = imageReceiver.A(i2);
-                    if (A != 0) {
-                        if (i == 0) {
-                            HashMap hashMap = dr5Var.l;
-                            SparseArray sparseArray = dr5Var.m;
-                            String str = (String) sparseArray.get(A);
-                            if (str != null) {
-                                br5 br5Var = (br5) hashMap.get(str);
-                                if (br5Var != null) {
-                                    ArrayList arrayList = br5Var.c;
-                                    int indexOf = arrayList.indexOf(imageReceiver);
-                                    if (indexOf >= 0) {
-                                        arrayList.remove(indexOf);
-                                        br5Var.d.remove(indexOf);
-                                    }
-                                    if (arrayList.isEmpty()) {
-                                        hashMap.remove(str);
-                                    }
-                                }
-                                sparseArray.remove(A);
-                            }
-                        }
-                        rq5 rq5Var = (rq5) dr5Var.k.get(A);
-                        if (rq5Var != null) {
-                            rq5Var.b(imageReceiver);
-                        }
-                    }
-                    i++;
-                } else {
-                    return;
-                }
-            } else {
-                return;
-            }
-        }
-    }
-
-    private final void l() {
-        LanguageSelectActivity languageSelectActivity = (LanguageSelectActivity) this.c;
-        languageSelectActivity.getClass();
-        ((qd) this.d).dismiss();
-        if (!this.b) {
-            pl.f3(new h36(languageSelectActivity, (byte) 2), 10L);
-        }
-    }
-
-    private final void m() {
-        String str = LaunchActivity.C1;
-        ((LaunchActivity) this.c).u0((e) this.d, this.b, false);
-    }
-
-    private final void n() {
-        ki0 ki0Var;
-        int i;
-        LaunchActivity launchActivity = (LaunchActivity) this.c;
-        ki0 ki0Var2 = (ki0) this.d;
-        String str = LaunchActivity.C1;
-        ((ApplicationLoaderImpl) a.a).getClass();
-        ni0 e = ni0.e();
-        String str2 = e.a;
-        if (str2 != null && (i = e.b) != 0) {
-            ki0Var = new ki0(str2, i, e.c);
-        } else {
-            ki0Var = null;
-        }
-        if (ki0Var != null) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            if (!ni0.e().j) {
-                if (this.b || ki0Var2 == null || (mka.R(ki0Var.b, ki0Var2.b) && ki0Var.a > ki0Var2.a)) {
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    try {
-                        new jgc(launchActivity, ki0Var).show();
-                    } catch (Exception e2) {
-                        ve4.g(e2, true);
-                    }
-                }
-            }
-        }
+    public ie7(kh7 kh7Var, long j, String str, Runnable runnable, e eVar, TLRPC.TL_channels_updateUsername tL_channels_updateUsername, Runnable runnable2) {
+        this.b = kh7Var;
+        this.d = j;
+        this.c = str;
+        this.e = runnable;
+        this.g = eVar;
+        this.h = tL_channels_updateUsername;
+        this.f = runnable2;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ie7.run():void");
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        boolean z;
+        TLRPC.Photo photo;
+        TLRPC.VideoSize videoSize;
+        boolean z2;
+        String str;
+        byte b = this.a;
+        Object obj = this.h;
+        Object obj2 = this.g;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        Object obj5 = this.b;
+        switch (b) {
+            case 0:
+                kh7 kh7Var = (kh7) obj5;
+                Runnable runnable = (Runnable) obj4;
+                e eVar = (e) obj2;
+                TLRPC.TL_channels_updateUsername tL_channels_updateUsername = (TLRPC.TL_channels_updateUsername) obj;
+                Runnable runnable2 = (Runnable) obj3;
+                if (!(tLObject instanceof TLRPC.TL_boolTrue) && (tL_error == null || !"USERNAME_NOT_MODIFIED".equals(tL_error.text))) {
+                    pl.e3(new ze7(kh7Var, tL_error, eVar, tL_channels_updateUsername, runnable2, (byte) 0));
+                    return;
+                } else {
+                    pl.e3(new ke7(kh7Var, this.d, this.c, runnable, (byte) 17));
+                    return;
+                }
+            case 1:
+                kh7 kh7Var2 = (kh7) obj5;
+                TLRPC.TL_inputChatPhoto tL_inputChatPhoto = (TLRPC.TL_inputChatPhoto) obj4;
+                TLRPC.FileLocation fileLocation = (TLRPC.FileLocation) obj3;
+                TLRPC.FileLocation fileLocation2 = (TLRPC.FileLocation) obj2;
+                xc5 xc5Var = (xc5) obj;
+                if (tL_error == null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    if (tL_inputChatPhoto == null) {
+                        int size = updates.updates.size();
+                        int i = 0;
+                        while (true) {
+                            if (i < size) {
+                                TLRPC.Update update = updates.updates.get(i);
+                                if (update instanceof TL_update.TL_updateNewChannelMessage) {
+                                    TLRPC.MessageAction messageAction = ((TL_update.TL_updateNewChannelMessage) update).message.action;
+                                    if (messageAction instanceof TLRPC.TL_messageActionChatEditPhoto) {
+                                        photo = messageAction.photo;
+                                        if (photo instanceof TLRPC.TL_photo) {
+                                        }
+                                    } else {
+                                        continue;
+                                    }
+                                    i++;
+                                } else {
+                                    if (update instanceof TL_update.TL_updateNewMessage) {
+                                        TLRPC.MessageAction messageAction2 = ((TL_update.TL_updateNewMessage) update).message.action;
+                                        if (messageAction2 instanceof TLRPC.TL_messageActionChatEditPhoto) {
+                                            photo = messageAction2.photo;
+                                            if (!(photo instanceof TLRPC.TL_photo)) {
+                                            }
+                                        } else {
+                                            continue;
+                                        }
+                                    } else {
+                                        continue;
+                                    }
+                                    i++;
+                                }
+                                kh7Var2.Z3(updates, z);
+                                pl.e3(new fd7(kh7Var2, xc5Var, (byte) 1));
+                                return;
+                            }
+                            photo = null;
+                        }
+                        if (photo != null) {
+                            TLRPC.PhotoSize x = ze4.x(photo.sizes, 150, false, null, false);
+                            if (photo.video_sizes.isEmpty()) {
+                                videoSize = null;
+                            } else {
+                                videoSize = photo.video_sizes.get(0);
+                            }
+                            if (x != null && fileLocation != null) {
+                                kh7Var2.getFileLoader().getClass();
+                                File L = ze4.L(x, null, true, true);
+                                kh7Var2.getFileLoader().getClass();
+                                ze4.L(fileLocation, null, true, true).renameTo(L);
+                                StringBuilder sb = new StringBuilder();
+                                sb.append(fileLocation.volume_id);
+                                sb.append("_");
+                                String k = io9.k(sb, fileLocation.local_id, "@50_50");
+                                StringBuilder sb2 = new StringBuilder();
+                                sb2.append(x.location.volume_id);
+                                sb2.append("_");
+                                String k2 = io9.k(sb2, x.location.local_id, "@50_50");
+                                z2 = true;
+                                kr5.z().O(k, k2, lr5.i(x, photo), true);
+                            } else {
+                                z2 = true;
+                            }
+                            TLRPC.PhotoSize x2 = ze4.x(photo.sizes, 800, false, null, false);
+                            if (x2 != null && fileLocation2 != null) {
+                                kh7Var2.getFileLoader().getClass();
+                                File L2 = ze4.L(x2, null, z2, z2);
+                                kh7Var2.getFileLoader().getClass();
+                                ze4.L(fileLocation2, null, z2, z2).renameTo(L2);
+                            }
+                            if (videoSize != null && (str = this.c) != null) {
+                                kh7Var2.getFileLoader().getClass();
+                                new File(str).renameTo(ze4.L(videoSize, "mp4", z2, z2));
+                            }
+                            kh7Var2.U0(-this.d);
+                            z = false;
+                            kh7Var2.Z3(updates, z);
+                            pl.e3(new fd7(kh7Var2, xc5Var, (byte) 1));
+                            return;
+                        }
+                    }
+                    z = false;
+                    kh7Var2.Z3(updates, z);
+                    pl.e3(new fd7(kh7Var2, xc5Var, (byte) 1));
+                    return;
+                }
+                return;
+            case 2:
+                final d2b d2bVar = (d2b) obj5;
+                final qd qdVar = (qd) obj4;
+                final TLRPC.Document document = (TLRPC.Document) obj3;
+                final String str2 = (String) obj2;
+                final String str3 = (String) obj;
+                final String str4 = this.c;
+                final long j = this.d;
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        throw new UnsupportedOperationException("Method not decompiled: defpackage.kza.run():void");
+                    }
+                });
+                return;
+            default:
+                final ncc nccVar = (ncc) obj5;
+                final e97 e97Var = (e97) obj4;
+                final u21 u21Var = (u21) obj3;
+                final xg8 xg8Var = (xg8) obj2;
+                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
+                nccVar.getClass();
+                boolean z3 = tLObject instanceof TLRPC.TL_messages_translateResult;
+                final String str5 = this.c;
+                final long j2 = this.d;
+                if (z3) {
+                    ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
+                    if (arrayList.size() <= 0) {
+                        pl.e3(new Runnable() {
+                            @Override
+                            public final void run() {
+                                byte b2 = r8;
+                                long j3 = j2;
+                                xg8 xg8Var2 = xg8Var;
+                                u21 u21Var2 = u21Var;
+                                String str6 = str5;
+                                e97 e97Var2 = e97Var;
+                                ncc nccVar2 = nccVar;
+                                nccVar2.getClass();
+                                switch (b2) {
+                                    case 0:
+                                        TLRPC.Message message = e97Var2.k;
+                                        message.translatedToLanguage = str6;
+                                        message.translatedText = null;
+                                        nccVar2.getMessagesStorage().a2(u21Var2.a, e97Var2.k);
+                                        nccVar2.N.remove(u21Var2);
+                                        pl.f3(xg8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
+                                        return;
+                                    default:
+                                        TLRPC.Message message2 = e97Var2.k;
+                                        message2.translatedToLanguage = str6;
+                                        message2.translatedText = null;
+                                        nccVar2.getMessagesStorage().a2(u21Var2.a, e97Var2.k);
+                                        nccVar2.N.remove(u21Var2);
+                                        pl.f3(xg8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
+                                        return;
+                                }
+                            }
+                        });
+                        return;
+                    } else {
+                        pl.e3(new cj3(nccVar, e97Var, str5, tL_textWithEntities, arrayList.get(0), u21Var, xg8Var, j2));
+                        return;
+                    }
+                }
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r8;
+                        long j3 = j2;
+                        xg8 xg8Var2 = xg8Var;
+                        u21 u21Var2 = u21Var;
+                        String str6 = str5;
+                        e97 e97Var2 = e97Var;
+                        ncc nccVar2 = nccVar;
+                        nccVar2.getClass();
+                        switch (b2) {
+                            case 0:
+                                TLRPC.Message message = e97Var2.k;
+                                message.translatedToLanguage = str6;
+                                message.translatedText = null;
+                                nccVar2.getMessagesStorage().a2(u21Var2.a, e97Var2.k);
+                                nccVar2.N.remove(u21Var2);
+                                pl.f3(xg8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
+                                return;
+                            default:
+                                TLRPC.Message message2 = e97Var2.k;
+                                message2.translatedToLanguage = str6;
+                                message2.translatedText = null;
+                                nccVar2.getMessagesStorage().a2(u21Var2.a, e97Var2.k);
+                                nccVar2.N.remove(u21Var2);
+                                pl.f3(xg8Var2, Math.max(0L, 400 - (System.currentTimeMillis() - j3)));
+                                return;
+                        }
+                    }
+                });
+                return;
+        }
     }
 
-    public ie7(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = z;
+    public ie7(kh7 kh7Var, TLRPC.TL_inputChatPhoto tL_inputChatPhoto, TLRPC.FileLocation fileLocation, TLRPC.FileLocation fileLocation2, String str, long j, xc5 xc5Var) {
+        this.b = kh7Var;
+        this.e = tL_inputChatPhoto;
+        this.f = fileLocation;
+        this.g = fileLocation2;
+        this.c = str;
+        this.d = j;
+        this.h = xc5Var;
     }
 
-    public ie7(Object obj, boolean z, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
-        this.d = obj2;
+    public ie7(d2b d2bVar, qd qdVar, TLRPC.Document document, String str, String str2, String str3, long j) {
+        this.b = d2bVar;
+        this.e = qdVar;
+        this.f = document;
+        this.c = str;
+        this.g = str2;
+        this.h = str3;
+        this.d = j;
+    }
+
+    public ie7(ncc nccVar, e97 e97Var, String str, u21 u21Var, xg8 xg8Var, long j, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        this.b = nccVar;
+        this.e = e97Var;
+        this.c = str;
+        this.f = u21Var;
+        this.g = xg8Var;
+        this.d = j;
+        this.h = tL_textWithEntities;
     }
 }

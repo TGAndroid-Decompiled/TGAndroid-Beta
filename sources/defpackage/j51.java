@@ -9,15 +9,15 @@ public final class j51 extends EditTextBoldCursor {
     public final tl N1;
     public int O1;
     public final un P1;
-    public final stb Q1;
+    public final hvb Q1;
 
-    public j51(Activity activity, stb stbVar) {
+    public j51(Activity activity, hvb hvbVar) {
         super(activity);
-        this.Q1 = stbVar;
+        this.Q1 = hvbVar;
         this.N1 = new tl(this);
         un unVar = new un(false, true, true);
         this.P1 = unVar;
-        unVar.n(0.2f, 160L, k63.h);
+        unVar.n(0.2f, 160L, j63.h);
         unVar.w(pl.M(15.33f));
         unVar.setCallback(this);
         unVar.b = 5;
@@ -28,11 +28,11 @@ public final class j51 extends EditTextBoldCursor {
         int i;
         super.dispatchDraw(canvas);
         if (this.O1 < 0) {
-            i = wtb.p7;
+            i = lvb.p7;
         } else {
-            i = wtb.P5;
+            i = lvb.P5;
         }
-        int a = this.N1.a(wtb.v0(i, this.Q1), false);
+        int a = this.N1.a(lvb.v0(i, this.Q1), false);
         un unVar = this.P1;
         unVar.u(a);
         unVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());

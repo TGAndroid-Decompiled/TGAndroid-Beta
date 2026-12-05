@@ -1,15 +1,40 @@
 package defpackage;
+public final class c5d implements Runnable {
+    public final byte a;
+    public final ju b;
 
-import org.telegram.tgnet.RequestTimeDelegate;
-public final class c5d {
-    public final ev2 a;
-    public final t29 b;
-    public final RequestTimeDelegate c;
-    public int d;
+    public c5d(ju juVar, byte b) {
+        this.a = b;
+        this.b = juVar;
+    }
 
-    public c5d(ev2 ev2Var, t29 t29Var, RequestTimeDelegate requestTimeDelegate) {
-        this.a = ev2Var;
-        this.b = t29Var;
-        this.c = requestTimeDelegate;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        ju juVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = juVar.a0;
+                wt0 wt0Var = juVar.c0;
+                if (z) {
+                    wt0Var.requestFocus();
+                    pl.G3(wt0Var);
+                    return;
+                }
+                wt0Var.clearFocus();
+                pl.v1(wt0Var);
+                return;
+            default:
+                juVar.B0 = true;
+                if (juVar.getParent() != null) {
+                    juVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    juVar.performHapticFeedback(0, 1);
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+        }
     }
 }

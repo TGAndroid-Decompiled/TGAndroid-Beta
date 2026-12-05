@@ -1,11 +1,3 @@
 package defpackage;
-public enum a1c extends q2c {
-    public a1c() {
-        super("ScriptDataDoubleEscapeEnd", 32);
-    }
-
-    @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        q2c.a(a0cVar, kl1Var, q2c.L, q2c.S);
-    }
+public interface a1c {
 }

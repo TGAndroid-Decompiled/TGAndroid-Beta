@@ -19,7 +19,7 @@ public final class p01 {
                 sb.append(", ch=");
                 sb.append(this.b);
                 sb.append(", q=");
-                return ep9.k(sb, this.d, "}");
+                return io9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

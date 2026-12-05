@@ -1,23 +1,19 @@
 package defpackage;
 
-import java.util.HashSet;
-public abstract class ex6 {
-    public static final HashSet a = new HashSet();
-    public static String b = "media3.common";
+import android.net.Uri;
+import java.util.UUID;
+public final class ex6 {
+    public UUID a;
+    public Uri b;
+    public boolean d;
+    public boolean f;
+    public rs5 g;
+    public byte[] h;
+    public vs5 c = dg9.h;
+    public boolean e = true;
 
-    public static synchronized void a(String str) {
-        synchronized (ex6.class) {
-            if (a.add(str)) {
-                b += ", " + str;
-            }
-        }
-    }
-
-    public static synchronized String b() {
-        String str;
-        synchronized (ex6.class) {
-            str = b;
-        }
-        return str;
+    public ex6() {
+        ps5 ps5Var = rs5.b;
+        this.g = yf9.e;
     }
 }

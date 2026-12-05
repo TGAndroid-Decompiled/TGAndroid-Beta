@@ -1,50 +1,31 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class oqe extends zqe {
-    public final String a;
-
-    public oqe(String str) {
-        this.a = str;
-    }
-
-    @Override
-    public final int compareTo(Object obj) {
-        zqe zqeVar = (zqe) obj;
-        int zza = zqeVar.zza();
-        int c = zqe.c((byte) 96);
-        if (c != zza) {
-            return c - zqeVar.zza();
+public abstract class oqe {
+    public static final Object a(long j, wy2 wy2Var) {
+        if (j > 0) {
+            wb1 wb1Var = new wb1(1, hye.a(wy2Var));
+            wb1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(wb1Var.e).b(j, wb1Var);
+            }
+            Object q = wb1Var.q();
+            if (q == sz2.a) {
+                return q;
+            }
         }
-        String str = ((oqe) zqeVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() != length) {
-            return str2.length() - str.length();
+        return vgc.a;
+    }
+
+    public static final vf3 b(jz2 jz2Var) {
+        vf3 vf3Var;
+        hz2 hz2Var = jz2Var.get(gl2.b);
+        if (hz2Var instanceof vf3) {
+            vf3Var = (vf3) hz2Var;
+        } else {
+            vf3Var = null;
         }
-        return str2.compareTo(str);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (vf3Var == null) {
+            return ad3.a;
         }
-        if (obj == null || oqe.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((oqe) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zqe.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return a10.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override
-    public final int zza() {
-        return zqe.c((byte) 96);
+        return vf3Var;
     }
 }

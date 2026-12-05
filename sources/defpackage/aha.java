@@ -1,37 +1,67 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-public final class aha extends bec {
-    public static final int b = 0;
+import android.os.Bundle;
+import android.os.SystemClock;
+public final class aha {
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public final int a;
+    public final Bundle b;
+    public final long c;
+    public final nga d;
 
     static {
-        bec.h(new bec());
+        String str = wjc.a;
+        e = "0";
+        f = "1";
+        g = "2";
+        h = "3";
     }
 
-    @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((bha) view).set(cecVar.A);
-    }
-
-    @Override
-    public final boolean c(cec cecVar, cec cecVar2) {
-        if (cecVar.A == cecVar2.A) {
-            return true;
+    public aha(int i, Bundle bundle, long j, nga ngaVar) {
+        boolean z = true;
+        if (ngaVar != null && i >= 0 && i != 1) {
+            z = false;
         }
-        return false;
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new bha(context, stbVar);
-    }
-
-    @Override
-    public final boolean e(cec cecVar, cec cecVar2) {
-        if (cecVar.d == cecVar2.d) {
-            return true;
+        q4f.f(z);
+        this.a = i;
+        this.b = new Bundle(bundle);
+        this.c = j;
+        if (ngaVar == null && i < 0) {
+            ngaVar = new nga(i);
         }
-        return false;
+        this.d = ngaVar;
+    }
+
+    public static aha a(Bundle bundle) {
+        nga ngaVar;
+        int i = bundle.getInt(e, -1);
+        Bundle o = wjc.o(bundle.getBundle(f));
+        long j = bundle.getLong(g, SystemClock.elapsedRealtime());
+        Bundle bundle2 = bundle.getBundle(h);
+        if (bundle2 != null) {
+            int i2 = bundle2.getInt(nga.d, 1000);
+            String string = bundle2.getString(nga.e, "");
+            Bundle o2 = wjc.o(bundle2.getBundle(nga.f));
+            if (o2 == null) {
+                o2 = Bundle.EMPTY;
+            }
+            ngaVar = new nga(string, i2, o2);
+        } else if (i != 0) {
+            ngaVar = new nga(i);
+        } else {
+            ngaVar = null;
+        }
+        nga ngaVar2 = ngaVar;
+        if (o == null) {
+            o = Bundle.EMPTY;
+        }
+        return new aha(i, o, j, ngaVar2);
+    }
+
+    public aha(int i) {
+        this(i, Bundle.EMPTY, SystemClock.elapsedRealtime(), null);
     }
 }

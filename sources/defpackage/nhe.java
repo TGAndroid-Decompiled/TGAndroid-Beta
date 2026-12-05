@@ -1,24 +1,17 @@
 package defpackage;
+public final class nhe implements gx7 {
+    public static final nhe a = new Object();
 
-import android.os.Bundle;
-public final class nhe extends wfd {
-    public final gh0 g;
-
-    public nhe(gh0 gh0Var, int i, Bundle bundle) {
-        super(gh0Var, i, bundle);
-        this.g = gh0Var;
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
     }
 
     @Override
-    public final boolean a() {
-        this.g.o.a(su2.f);
-        return true;
-    }
-
-    @Override
-    public final void b(su2 su2Var) {
-        gh0 gh0Var = this.g;
-        gh0Var.o.a(su2Var);
-        gh0Var.s(su2Var);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

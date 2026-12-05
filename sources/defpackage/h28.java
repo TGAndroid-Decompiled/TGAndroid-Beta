@@ -1,75 +1,44 @@
 package defpackage;
-
-import android.animation.ValueAnimator;
-public final class h28 implements ValueAnimator.AnimatorUpdateListener {
+public final class h28 implements tu3 {
     public final byte a;
-    public final m28 b;
+    public final j38 b;
+    public final boolean c;
 
-    public h28(m28 m28Var, byte b) {
+    public h28(j38 j38Var, boolean z, byte b) {
         this.a = b;
-        this.b = m28Var;
+        this.b = j38Var;
+        this.c = z;
     }
 
     @Override
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+    public final void a(axa axaVar, boolean z, float f, float f2) {
         byte b = this.a;
-        final m28 m28Var = this.b;
+        boolean z2 = this.c;
+        j38 j38Var = this.b;
         switch (b) {
             case 0:
-                m28Var.f.f(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        m28 m28Var2 = m28Var;
-                        switch (b2) {
-                            case 0:
-                                m28Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var = m28Var2.a;
-                                if (yt8Var != null) {
-                                    yt8Var.Z();
-                                    return;
-                                }
-                                return;
-                            default:
-                                m28Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var2 = m28Var2.a;
-                                if (yt8Var2 != null) {
-                                    yt8Var2.Z();
-                                    return;
-                                }
-                                return;
-                        }
+                t28 t28Var = j38Var.q1;
+                if (axaVar == j38Var.w1) {
+                    j38Var.w1 = null;
+                    if (!z2) {
+                        t28Var.setVisibility(8);
+                        id8.e(j38Var.z1).g();
+                        t28Var.getAdapter().f();
+                        return;
                     }
-                });
+                    return;
+                }
                 return;
             default:
-                m28Var.f.f(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        m28 m28Var2 = m28Var;
-                        switch (b2) {
-                            case 0:
-                                m28Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var = m28Var2.a;
-                                if (yt8Var != null) {
-                                    yt8Var.Z();
-                                    return;
-                                }
-                                return;
-                            default:
-                                m28Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var2 = m28Var2.a;
-                                if (yt8Var2 != null) {
-                                    yt8Var2.Z();
-                                    return;
-                                }
-                                return;
-                        }
+                d28 d28Var = j38Var.g1;
+                if (axaVar == j38Var.p1) {
+                    j38Var.p1 = null;
+                    if (!z2) {
+                        d28Var.setVisibility(8);
                     }
-                });
+                    d28Var.setMaskProvider(null);
+                    return;
+                }
                 return;
         }
     }

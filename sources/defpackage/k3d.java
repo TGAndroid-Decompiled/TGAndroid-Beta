@@ -1,15 +1,23 @@
 package defpackage;
 
-import java.util.TimeZone;
-public abstract class k3d {
-    public static String a;
-    public static j3d b;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import java.util.List;
+public final class k3d extends BitmapDrawable {
+    public final List a;
 
-    public static boolean a() {
-        String id = TimeZone.getDefault().getID();
-        if (!id.startsWith("US/") && !"America/Nassau".equals(id) && !"America/Belize".equals(id) && !"America/Cayman".equals(id) && !"Pacific/Palau".equals(id)) {
-            return true;
+    public k3d(Bitmap bitmap, List list) {
+        super(bitmap);
+        this.a = list;
+    }
+
+    public static BitmapDrawable a(Bitmap bitmap, List list) {
+        if (bitmap == null) {
+            return null;
         }
-        return false;
+        if (list != null && !list.isEmpty()) {
+            return new k3d(bitmap, list);
+        }
+        return new BitmapDrawable(bitmap);
     }
 }

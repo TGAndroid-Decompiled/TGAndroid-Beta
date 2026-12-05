@@ -1,19 +1,17 @@
 package defpackage;
+public final class wvd implements gx7 {
+    public static final wvd a = new Object();
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class wvd extends hye {
-    public final TaskCompletionSource b;
-
-    public wvd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
     }
 
     @Override
-    public final void t(ehe eheVar) {
-        p6f.a(eheVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override
-    public final void zze() {
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

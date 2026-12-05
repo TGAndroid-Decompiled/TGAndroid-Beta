@@ -23,7 +23,7 @@ public final class ll extends LinkMovementMethod {
                     }
                     return onTouchEvent;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return false;
                 }
             case 1:
@@ -34,14 +34,14 @@ public final class ll extends LinkMovementMethod {
                     }
                     return onTouchEvent2;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ef4.g(e2, true);
                     return false;
                 }
             case 2:
                 try {
                     return super.onTouchEvent(textView, spannable, motionEvent);
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ef4.g(e3, true);
                     return false;
                 }
             default:
@@ -52,7 +52,7 @@ public final class ll extends LinkMovementMethod {
                     }
                     return onTouchEvent3;
                 } catch (Exception e4) {
-                    ve4.g(e4, true);
+                    ef4.g(e4, true);
                     return false;
                 }
         }

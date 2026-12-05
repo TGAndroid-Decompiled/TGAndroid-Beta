@@ -14,24 +14,24 @@ public final class ef0 {
     public final Object e;
     public Object f;
 
-    public ef0(rk2 rk2Var, byte[] bArr) {
-        this.f = rk2Var;
-        this.a = rk2Var.e;
-        this.c = rk2Var.d;
-        this.d = rk2Var.f;
+    public ef0(qk2 qk2Var, byte[] bArr) {
+        this.f = qk2Var;
+        this.a = qk2Var.e;
+        this.c = qk2Var.d;
+        this.d = qk2Var.f;
         ?? obj = new Object();
         obj.a = 0L;
         obj.b = 0L;
         obj.c = 0;
-        if (foe.a == null) {
-            synchronized (rge.a) {
-                if (foe.a == null) {
-                    foe.a = new foe[0];
+        if (vpe.a == null) {
+            synchronized (hie.a) {
+                if (vpe.a == null) {
+                    vpe.a = new vpe[0];
                 }
             }
         }
-        obj.d = foe.a;
-        byte[] bArr2 = xsd.b;
+        obj.d = vpe.a;
+        byte[] bArr2 = nud.b;
         obj.e = bArr2;
         obj.f = bArr2;
         obj.h = "";
@@ -40,14 +40,14 @@ public final class ef0 {
         obj.s = 180000L;
         obj.w = bArr2;
         obj.x = "";
-        obj.y = xsd.a;
+        obj.y = nud.a;
         obj.E = false;
         this.e = obj;
         this.b = false;
-        obj.E = qgd.a(rk2Var.a);
-        rk2Var.h.getClass();
+        obj.E = fid.a(qk2Var.a);
+        qk2Var.h.getClass();
         obj.a = System.currentTimeMillis();
-        rk2Var.h.getClass();
+        qk2Var.h.getClass();
         obj.b = SystemClock.elapsedRealtime();
         obj.s = TimeZone.getDefault().getOffset(obj.a) / 1000;
         obj.f = bArr;

@@ -1,14 +1,21 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class soc {
-    public int a;
-    public CharSequence b;
-    public int c;
+import android.view.View;
+import android.view.WindowInsets;
+public abstract class soc {
+    public static tad a(View view) {
+        WindowInsets rootWindowInsets = view.getRootWindowInsets();
+        if (rootWindowInsets == null) {
+            return null;
+        }
+        tad h = tad.h(null, rootWindowInsets);
+        qad qadVar = h.a;
+        qadVar.r(h);
+        qadVar.d(view.getRootView());
+        return h;
+    }
 
-    public final int a(TextPaint textPaint) {
-        int ceil = (int) Math.ceil(gk5.h(this.b, textPaint));
-        this.c = ceil;
-        return Math.max(0, ceil);
+    public static void b(View view, int i, int i2) {
+        view.setScrollIndicators(i, i2);
     }
 }

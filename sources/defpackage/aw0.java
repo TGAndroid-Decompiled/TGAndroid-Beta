@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.webkit.PermissionRequest;
-public final class aw0 implements mv2 {
+public final class aw0 implements lv2 {
     public final byte a;
     public final iw0 b;
     public final PermissionRequest c;

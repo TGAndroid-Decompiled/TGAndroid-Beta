@@ -192,7 +192,7 @@ public final class ws implements Collection {
         switch (this.a) {
             case 0:
                 objArr.getClass();
-                return lb3.c(this, objArr);
+                return kb3.c(this, objArr);
             default:
                 ct ctVar = (ct) this.b;
                 int i = ctVar.c;

@@ -1,83 +1,25 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class znf extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final qqf d;
+import android.util.LruCache;
+import java.util.ArrayList;
+public final class znf extends LruCache {
+    public final ky6 a;
 
-    public znf(qqf qqfVar, int i) {
-        super((byte) 4);
-        int size = qqfVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = qqfVar;
+    public znf(ky6 ky6Var) {
+        super(20);
+        this.a = ky6Var;
+    }
+
+    @Override
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = this.a.g;
+        Integer num = (Integer) obj;
+        ny6 ny6Var = (ny6) obj2;
+        ny6 ny6Var2 = (ny6) obj3;
+        if (!z) {
             return;
         }
-        yt3.g(nef.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        n4f.h(arrayList);
+        arrayList.add(num);
     }
 }

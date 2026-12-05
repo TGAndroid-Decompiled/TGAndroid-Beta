@@ -29,10 +29,10 @@ public final class tz3 implements KeyListener {
             if (i != 112) {
                 s = false;
             } else {
-                s = bj2.s(editable, keyEvent, true);
+                s = aj2.s(editable, keyEvent, true);
             }
         } else {
-            s = bj2.s(editable, keyEvent, false);
+            s = aj2.s(editable, keyEvent, false);
         }
         if (s) {
             MetaKeyKeyListener.adjustMetaAfterKeypress(editable);

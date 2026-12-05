@@ -1,51 +1,40 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public final class sz7 extends lc9 {
-    public q57 c;
-    public Integer d;
-    public tb e;
-    public boolean f;
-    public int h;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class sz7 implements Runnable {
+    public final byte a;
+    public final uz7 b;
 
-    @Override
-    public final boolean D(pd9 pd9Var) {
-        if (pd9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(pd9Var);
+    public sz7(uz7 uz7Var, byte b) {
+        this.a = b;
+        this.b = uz7Var;
     }
 
     @Override
-    public final int b() {
-        q57 q57Var = this.c;
-        int K = q57Var.K();
-        q57Var.N0 = K;
-        return K + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+    public final void run() {
+        byte b = this.a;
+        uz7 uz7Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = uz7Var.n1;
+                editTextBoldCursor.requestFocus();
+                pl.G3(editTextBoldCursor);
+                return;
+            case 1:
+                pya pyaVar = uz7Var.j1;
+                if (pyaVar != null) {
+                    pyaVar.run();
+                }
+                uz7Var.dismiss();
+                return;
+            default:
+                int i = uz7Var.a;
+                String str = uz7Var.h1.slug;
+                HashMap hashMap = cz7.a;
+                ak7 a0 = ak7.a0(i);
+                a0.a.b(new fd7(a0, str, (byte) 28));
+                return;
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override
-    public final void t(pd9 pd9Var, int i) {
-        if (i > 0) {
-            this.c.t(pd9Var, i - 1);
-        }
-    }
-
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        if (i == -983904) {
-            tb tbVar = new tb((byte) 23, viewGroup.getContext(), this);
-            this.e = tbVar;
-            return new pd9(tbVar);
-        }
-        return this.c.x(viewGroup, i);
     }
 }

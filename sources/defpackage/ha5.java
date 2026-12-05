@@ -1,41 +1,48 @@
 package defpackage;
-public final class ha5 extends lp {
-    public final fd5 c;
 
-    public ha5(fd5 fd5Var) {
-        this.c = fd5Var;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+public final class ha5 implements RequestDelegate {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+
+    public ha5(ag6 ag6Var, boolean z, int i) {
+        this.a = (byte) 1;
+        this.d = ag6Var;
+        this.b = z;
+        this.c = i;
     }
 
     @Override
-    public final int i(int i) {
-        int i2;
-        ad5 ad5Var;
-        int i3;
-        int i4;
-        int i5;
-        if (fd5.q5) {
-            i2 = 6;
-        } else {
-            i2 = 2;
-        }
-        if (!fd5.r5 && i >= (i3 = (ad5Var = this.c.E1).H) && i < (i4 = ad5Var.I)) {
-            int i6 = i4 - i3;
-            if (i == i4 - 1 && (fd5.q5 || i6 % 2 != 0)) {
-                i5 = 2;
-            } else {
-                i5 = 1;
-            }
-            if (fd5.q5) {
-                if (i6 == 1) {
-                    return 6;
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                pl.e3(new qt1((nd5) obj, tLObject, this.c, this.b, (byte) 5));
+                return;
+            case 1:
+                ag6 ag6Var = (ag6) obj;
+                if (tLObject instanceof Vector) {
+                    pl.e3(new qt1(ag6Var, (Vector) tLObject, this.b, this.c, (byte) 7));
+                    return;
                 }
-                if (i6 != 2) {
-                    return 2;
-                }
-                return 3;
-            }
-            return i5;
+                return;
+            default:
+                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                return;
         }
-        return i2;
+    }
+
+    public ha5(nt7 nt7Var, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = nt7Var;
+        this.c = i;
+        this.b = z;
     }
 }

@@ -1,24 +1,23 @@
 package defpackage;
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ww5 extends vgc {
-    public final TextView c0;
-    public final TextView d0;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.ActionBar.e;
+public final class ww5 extends r96 {
+    public final bx5 N;
 
-    public ww5(Context context) {
-        super(context, 6, 0, true);
-        LinearLayout i = ep9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.c0 = textView;
-        zt2.t(textView, wtb.G6, null, 1, 16.0f);
-        i.addView(textView, sye.r(-2, -2, 5));
-        TextView textView2 = new TextView(context);
-        this.d0 = textView2;
-        uub.X(textView2, wtb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        i.addView(textView2, sye.t(-2, -2, 5, 0, 1, 0, 0));
-        addView(i, sye.d(-2, -2.0f, (qf6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+    public ww5(bx5 bx5Var, Context context, e eVar, ly0 ly0Var, boolean z) {
+        super(context, eVar, ly0Var, false, z);
+        this.N = bx5Var;
+    }
+
+    @Override
+    public final void e(SpannableStringBuilder spannableStringBuilder) {
+        gx5 gx5Var = this.N.c;
+        cy0 cy0Var = gx5Var.c;
+        int i = gx5.d2;
+        u31 Q = new c41(cy0Var, gx5Var.H0).Q(2131624029, 36, spannableStringBuilder);
+        Q.s = false;
+        Q.k(true);
     }
 }

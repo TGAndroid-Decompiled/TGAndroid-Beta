@@ -1,34 +1,28 @@
 package defpackage;
+public final class sea implements t21 {
+    public final u31 a;
+    public final uea b;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
-public final class sea extends ly0 {
-    public TLRPC.TL_authorization h1;
-    public SessionsActivity i1;
-    public o79 j1;
+    public sea(uea ueaVar, u31 u31Var) {
+        this.b = ueaVar;
+        this.a = u31Var;
+    }
 
     @Override
-    public final void show() {
-        super.show();
-        this.j1.d();
+    public final void a() {
+        this.b.H.add(this.a);
     }
 
-    public final void y0(String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        alertDialog$Builder.e(new CharSequence[]{qf6.M0(2131751724, null)}, new wh(this, str, (byte) 11));
-        alertDialog$Builder.o();
+    @Override
+    public final void b() {
+        this.b.H.remove(this.a);
     }
 
-    public final void z0() {
-        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
-        TLRPC.TL_authorization tL_authorization = this.h1;
-        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
-        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
-        changeauthorizationsettings.flags = 3;
-        changeauthorizationsettings.hash = tL_authorization.hash;
-        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new og2((byte) 0));
+    @Override
+    public final void c() {
+    }
+
+    @Override
+    public final void d(u31 u31Var) {
     }
 }

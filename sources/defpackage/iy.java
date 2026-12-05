@@ -79,19 +79,19 @@ public final class iy extends MediaCodec.Callback {
 
     @Override
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        y84 y84Var;
+        x84 x84Var;
         synchronized (this.a) {
             this.d.a(i);
             ap3 ap3Var = this.o;
-            if (ap3Var != null && (y84Var = ((qq6) ap3Var.b).Y) != null) {
-                y84Var.a();
+            if (ap3Var != null && (x84Var = ((br6) ap3Var.a).Y) != null) {
+                x84Var.a();
             }
         }
     }
 
     @Override
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        y84 y84Var;
+        x84 x84Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -102,8 +102,8 @@ public final class iy extends MediaCodec.Callback {
             this.e.a(i);
             this.f.add(bufferInfo);
             ap3 ap3Var = this.o;
-            if (ap3Var != null && (y84Var = ((qq6) ap3Var.b).Y) != null) {
-                y84Var.a();
+            if (ap3Var != null && (x84Var = ((br6) ap3Var.a).Y) != null) {
+                x84Var.a();
             }
         }
     }

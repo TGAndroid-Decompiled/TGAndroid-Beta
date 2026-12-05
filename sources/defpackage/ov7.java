@@ -1,17 +1,12 @@
 package defpackage;
+public final class ov7 {
+    public final long a;
+    public final long b;
+    public final boolean c;
 
-import android.view.View;
-public final class ov7 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-
-    public ov7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override
-    public final void onClick(android.view.View r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ov7.onClick(android.view.View):void");
+    public ov7(long j, long j2, boolean z) {
+        this.a = j;
+        this.b = j2;
+        this.c = z;
     }
 }

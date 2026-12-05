@@ -1,25 +1,10 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class o8a extends bec {
-    public static final int b = 0;
-
-    static {
-        bec.h(new bec());
-    }
-
+import android.widget.FrameLayout;
+public final class o8a extends FrameLayout {
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        p8a p8aVar = (p8a) view;
-        p8aVar.setUser((TLRPC.User) cecVar.H);
-        p8aVar.c(cecVar.e, false);
-        p8aVar.setDivider(z);
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new p8a(context, true, false, stbVar, false);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(240.0f), 1073741824));
     }
 }

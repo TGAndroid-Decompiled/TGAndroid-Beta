@@ -1,6 +1,6 @@
 package defpackage;
+public abstract class xn4 {
+    public abstract float a(Object obj);
 
-import java.util.List;
-public interface xn4 {
-    List E();
+    public abstract void b(Object obj, float f);
 }

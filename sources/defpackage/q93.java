@@ -1,23 +1,18 @@
 package defpackage;
-public final class q93 extends yy2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public zd9 d;
-    public oa3 e;
-    public Object f;
-    public final r93 h;
-    public int n;
+public final class q93 {
+    public final io7 a;
+    public final bf9 b;
+    public final ef9 c;
+    public final na3 d;
 
-    public q93(r93 r93Var, yy2 yy2Var) {
-        super(yy2Var);
-        this.h = r93Var;
+    public q93(io7 io7Var, bf9 bf9Var, ef9 ef9Var, na3 na3Var) {
+        this.a = io7Var;
+        this.b = bf9Var;
+        this.c = ef9Var;
+        this.d = na3Var;
     }
 
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= Integer.MIN_VALUE;
-        return this.h.a(null, this);
+    public final java.lang.Object a(defpackage.x83 r9, defpackage.xy2 r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.q93.a(x83, xy2):java.lang.Object");
     }
 }

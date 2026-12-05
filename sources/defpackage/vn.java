@@ -37,8 +37,8 @@ public class vn extends View {
         this.c.a();
     }
 
-    public final void b(float f, long j, k63 k63Var) {
-        this.c.n(f, j, k63Var);
+    public final void b(float f, long j, j63 j63Var) {
+        this.c.n(f, j, j63Var);
     }
 
     public final void c(CharSequence charSequence, boolean z, boolean z2) {

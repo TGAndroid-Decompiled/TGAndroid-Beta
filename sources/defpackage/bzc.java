@@ -1,11 +1,4 @@
 package defpackage;
-public final class bzc {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
+public interface bzc {
+    void d(float f, float f2, int i);
 }

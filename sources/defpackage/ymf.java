@@ -1,3 +1,3 @@
 package defpackage;
-public final class ymf extends sff {
+public abstract class ymf {
 }

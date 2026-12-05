@@ -51,26 +51,26 @@ public final class v61 {
         if (i == 3) {
             return 6;
         }
-        return mka.E;
+        return tla.E;
     }
 
     public static String f(int i) {
         if (i == 5) {
-            return qf6.G(1, "Minutes", new Object[0]);
+            return ag6.G(1, "Minutes", new Object[0]);
         }
         if (i == 3) {
-            return qf6.G(1, "Days", new Object[0]);
+            return ag6.G(1, "Days", new Object[0]);
         }
         if (i == 6) {
-            return qf6.G(2, "Days", new Object[0]);
+            return ag6.G(2, "Days", new Object[0]);
         }
         if (i == 0) {
-            return qf6.G(1, "Weeks", new Object[0]);
+            return ag6.G(1, "Weeks", new Object[0]);
         }
         if (i == 1) {
-            return qf6.G(1, "Months", new Object[0]);
+            return ag6.G(1, "Months", new Object[0]);
         }
-        return qf6.M0(2131753836, null);
+        return ag6.M0(2131753836, null);
     }
 
     public final int c(int i) {
@@ -79,12 +79,12 @@ public final class v61 {
         if (!z) {
             this.b = true;
             for (int i2 = 0; i2 < 4; i2++) {
-                iArr[i2] = mka.q().getInt(ep9.j(i2, "keep_media_type_"), b(i2));
+                iArr[i2] = tla.q().getInt(io9.j(i2, "keep_media_type_"), b(i2));
             }
         }
         int i3 = iArr[i];
         if (i3 == -1) {
-            return mka.E;
+            return tla.E;
         }
         return i3;
     }
@@ -92,7 +92,7 @@ public final class v61 {
     public final ArrayList d(int i) {
         ArrayList arrayList = new ArrayList();
         HashSet hashSet = new HashSet();
-        SharedPreferences j = ygc.h(this.a).j();
+        SharedPreferences j = nic.h(this.a).j();
         String string = j.getString("keep_media_exceptions_" + i, "");
         if (TextUtils.isEmpty(string)) {
             return arrayList;
@@ -125,15 +125,15 @@ public final class v61 {
     public final void g(ArrayList arrayList) {
         int i;
         int i2 = this.a;
-        cf4 cf4Var = qe4.H(i2).d;
-        cf4Var.getClass();
+        lf4 lf4Var = ze4.H(i2).d;
+        lf4Var.getClass();
         CountDownLatch countDownLatch = new CountDownLatch(1);
         LongSparseArray longSparseArray = new LongSparseArray();
-        cf4Var.i(new ep1(cf4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
+        lf4Var.i(new dp1(lf4Var, arrayList, longSparseArray, countDownLatch, (byte) 18));
         try {
             countDownLatch.await();
         } catch (InterruptedException e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
         LongSparseArray e2 = e();
         for (int i3 = 0; i3 < longSparseArray.size(); i3++) {
@@ -143,13 +143,13 @@ public final class v61 {
                 i = 0;
             } else {
                 long j = -keyAt;
-                TLRPC.Chat M0 = ah7.s1(i2).M0(Long.valueOf(j));
+                TLRPC.Chat M0 = kh7.s1(i2).M0(Long.valueOf(j));
                 if (M0 == null) {
-                    M0 = pj7.a0(i2).Q(j);
+                    M0 = ak7.a0(i2).Q(j);
                 }
                 if (M0 == null) {
                     i = -1;
-                } else if (oe2.T(M0)) {
+                } else if (ne2.T(M0)) {
                     i = 2;
                 } else {
                     i = 1;
@@ -169,11 +169,11 @@ public final class v61 {
     }
 
     public final void h(int i, ArrayList arrayList) {
-        String j = ep9.j(i, "keep_media_exceptions_");
+        String j = io9.j(i, "keep_media_exceptions_");
         boolean isEmpty = arrayList.isEmpty();
         int i2 = this.a;
         if (isEmpty) {
-            ygc.h(i2).j().edit().remove(j).apply();
+            nic.h(i2).j().edit().remove(j).apply();
             return;
         }
         int size = arrayList.size();
@@ -183,7 +183,7 @@ public final class v61 {
             allocate.putLong(((t61) arrayList.get(i3)).a);
             allocate.putInt(((t61) arrayList.get(i3)).b);
         }
-        ygc.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
+        nic.h(i2).j().edit().putString(j, Utilities.f(allocate.array())).apply();
         allocate.clear();
     }
 }

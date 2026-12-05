@@ -1,37 +1,35 @@
 package defpackage;
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-public final class ca8 extends qo2 {
-    public final byte E;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ca8 extends ke9 {
+    public final boolean a;
+    public final ia8 b;
 
-    public ca8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public ca8(ia8 ia8Var, int i) {
+        this.b = ia8Var;
+        this.a = i;
     }
 
     @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
-    }
-
-    public ca8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        f4b f4bVar;
+        ia8 ia8Var = this.b;
+        ia8Var.h();
+        if (ia8Var.L != null) {
+            if (ia8Var.K != null && ia8Var.b()) {
+                ia8Var.K.o(false);
+                return;
+            }
+            return;
+        }
+        pa8 pa8Var = ia8Var.q0;
+        if (this.a) {
+            f4bVar = pa8Var.c;
+        } else {
+            f4bVar = pa8Var.b;
+        }
+        if (f4bVar != null && ia8Var.b()) {
+            f4bVar.a();
+        }
     }
 }

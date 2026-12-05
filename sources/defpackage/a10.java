@@ -87,8 +87,8 @@ public abstract class a10 {
         return context.getResources().getDrawable(i).mutate();
     }
 
-    public static CharSequence f(ura uraVar, String str, boolean z, int[] iArr, int i) {
-        return tx3.m(str, uraVar.getPaint().getFontMetricsInt(), z, iArr, i);
+    public static CharSequence f(gta gtaVar, String str, boolean z, int[] iArr, int i) {
+        return ux3.m(str, gtaVar.getPaint().getFontMetricsInt(), z, iArr, i);
     }
 
     public static Object g(int i, ArrayList arrayList) {
@@ -134,12 +134,12 @@ public abstract class a10 {
     }
 
     public static void p(int i, String str, String str2) {
-        amd.f(str2, str + i);
+        qnd.f(str2, str + i);
     }
 
     public static void q(int i, StringBuilder sb) {
         sb.append(i);
-        ve4.b(sb.toString());
+        ef4.b(sb.toString());
     }
 
     public static void r(int i, HashMap hashMap, String str, int i2, String str2) {
@@ -148,17 +148,17 @@ public abstract class a10 {
     }
 
     public static void s(String str, int i, ArrayList arrayList, int i2, ArrayList arrayList2) {
-        arrayList.add(qf6.M0(i, str));
+        arrayList.add(ag6.M0(i, str));
         arrayList2.add(Integer.valueOf(i2));
     }
 
     public static void t(String str, int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(qf6.M0(i, str));
+        arrayList.add(ag6.M0(i, str));
         arrayList2.add(num);
     }
 
     public static void u(String str, int i, AlertDialog$Builder alertDialog$Builder, nd ndVar) {
-        alertDialog$Builder.j(qf6.M0(i, str), ndVar);
+        alertDialog$Builder.j(ag6.M0(i, str), ndVar);
         alertDialog$Builder.o();
     }
 
@@ -168,7 +168,7 @@ public abstract class a10 {
 
     public static void w(EGL10 egl10, StringBuilder sb) {
         sb.append(GLUtils.getEGLErrorString(egl10.eglGetError()));
-        ve4.d(sb.toString());
+        ef4.d(sb.toString());
     }
 
     public static float x(float f, float f2, float f3, float f4) {

@@ -1,17 +1,17 @@
 package defpackage;
-public final class z6f implements xv7 {
-    public static final z6f a = new Object();
-
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+public abstract class z6f {
+    public static final a6a a(Object obj) {
+        if (obj != tf3.a) {
+            return (a6a) obj;
+        }
+        xob.c("Does not contain segment");
+        return null;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static final boolean b(Object obj) {
+        if (obj == tf3.a) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
     }
 }

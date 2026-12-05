@@ -1,31 +1,31 @@
 package defpackage;
 
 import java.util.List;
-public final class qd0 implements fa4 {
-    public final d38 a;
+public final class qd0 implements ea4 {
+    public final l48 a;
     public final pd0 b;
     public final boolean c;
-    public final lpf d;
+    public final arf d;
     public byte e;
-    public ha4 f;
+    public ga4 f;
     public rd0 g;
     public long h;
-    public kj2[] i;
+    public jj2[] i;
     public long j;
-    public kj2 k;
+    public jj2 k;
     public int l;
     public long m;
     public long n;
     public int o;
     public boolean p;
 
-    public qd0(int i, lpf lpfVar) {
-        this.d = lpfVar;
+    public qd0(int i, arf arfVar) {
+        this.d = arfVar;
         this.c = (i & 1) == 0;
-        this.a = new d38(12);
+        this.a = new l48(12);
         this.b = new Object();
-        this.f = new wgf((byte) 22);
-        this.i = new kj2[0];
+        this.f = new lif((byte) 22);
+        this.i = new jj2[0];
         this.m = -1L;
         this.n = -1L;
         this.l = -1;
@@ -33,18 +33,18 @@ public final class qd0 implements fa4 {
     }
 
     @Override
-    public final int b(defpackage.ga4 r26, defpackage.u21 r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd0.b(ga4, u21):int");
+    public final int b(defpackage.fa4 r26, defpackage.u21 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qd0.b(fa4, u21):int");
     }
 
     @Override
-    public final boolean c(ga4 ga4Var) {
-        d38 d38Var = this.a;
-        ((cd3) ga4Var).d(d38Var.a, 0, 12, false);
-        d38Var.N(0);
-        if (d38Var.o() == 1179011410) {
-            d38Var.O(4);
-            if (d38Var.o() == 541677121) {
+    public final boolean c(fa4 fa4Var) {
+        l48 l48Var = this.a;
+        ((bd3) fa4Var).d(l48Var.a, 0, 12, false);
+        l48Var.N(0);
+        if (l48Var.o() == 1179011410) {
+            l48Var.O(4);
+            if (l48Var.o() == 541677121) {
                 return true;
             }
         }
@@ -53,14 +53,14 @@ public final class qd0 implements fa4 {
 
     @Override
     public final void d(long j, long j2) {
-        kj2[] kj2VarArr;
+        jj2[] jj2VarArr;
         this.j = -1L;
         this.k = null;
-        for (kj2 kj2Var : this.i) {
-            if (kj2Var.l == 0) {
-                kj2Var.j = 0;
+        for (jj2 jj2Var : this.i) {
+            if (jj2Var.l == 0) {
+                jj2Var.j = 0;
             } else {
-                kj2Var.j = kj2Var.o[hic.f(kj2Var.n, j, true)];
+                jj2Var.j = jj2Var.o[wjc.f(jj2Var.n, j, true)];
             }
         }
         if (j == 0) {
@@ -77,22 +77,22 @@ public final class qd0 implements fa4 {
 
     @Override
     public final List e() {
-        is5 is5Var = ks5.b;
-        return te9.e;
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
     }
 
     @Override
-    public final void f(ha4 ha4Var) {
+    public final void f(ga4 ga4Var) {
         this.e = (byte) 0;
         if (this.c) {
-            ha4Var = new qk4(ha4Var, this.d);
+            ga4Var = new bl4(ga4Var, this.d);
         }
-        this.f = ha4Var;
+        this.f = ga4Var;
         this.j = -1L;
     }
 
     @Override
-    public final fa4 a() {
+    public final ea4 a() {
         return this;
     }
 

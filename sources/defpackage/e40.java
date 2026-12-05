@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class e40 implements wu3 {
+public final class e40 implements xu3 {
     public int a;
 
     @Override

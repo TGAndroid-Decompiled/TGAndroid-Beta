@@ -1,28 +1,31 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.MotionEvent;
-public final class n28 extends pw3 {
-    public final byte i2;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
+public final class n28 implements l8, bkc {
+    public final j38 a;
 
-    public n28(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public n28(j38 j38Var) {
+        this.a = j38Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
+    public final void h(Object obj, TLRPC.Document document, Boolean bool) {
+        j38 j38Var = this.a;
+        j38Var.j2 = true;
+        b38 m0 = j38Var.m0(obj, document);
+        if (bool.booleanValue()) {
+            m0.setScale(1.5f);
+        }
+        j38Var.c0(m0);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
+    public final void m(KeyEvent keyEvent) {
+        j38 j38Var;
+        n8 n8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = (j38Var = this.a).B1) != null && n8Var.isShowing()) {
+            j38Var.B1.d(true);
         }
     }
 }

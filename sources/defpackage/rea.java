@@ -1,36 +1,33 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
-public final class rea implements View.OnClickListener {
-    public final hga a;
-    public final TLRPC.TL_authorization b;
-    public final SessionsActivity c;
-    public final sea d;
+import android.widget.FrameLayout;
+public final class rea extends FrameLayout {
+    public final uea a;
 
-    public rea(sea seaVar, hga hgaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
-        this.d = seaVar;
-        this.a = hgaVar;
-        this.b = tL_authorization;
-        this.c = sessionsActivity;
+    public rea(uea ueaVar, Context context) {
+        super(context);
+        this.a = ueaVar;
     }
 
     @Override
-    public final void onClick(View view) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
-        String M0 = qf6.M0(2131743840, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.U = M0;
-        qdVar.S = qf6.M0(2131754058, null);
-        alertDialog$Builder.j(qf6.M0(2131743845, null), new o98(this, this.a, this.b, (byte) 12));
-        alertDialog$Builder.g(qf6.M0(2131752562, null), null);
-        this.c.showDialog(qdVar);
-        TextView textView = (TextView) qdVar.c(-1);
-        if (textView != null) {
-            uub.X(textView, wtb.q7, null);
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        uea ueaVar = this.a;
+        View contentView = ueaVar.getContentView();
+        contentView.getLocationInWindow(r3);
+        int[] iArr = {iArr[0] + ueaVar.F, iArr[1] + ueaVar.G};
+        int[] iArr2 = new int[2];
+        getLocationInWindow(iArr2);
+        if ((motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) && motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1] && motionEvent.getY() < contentView.getHeight() + iArr[1]) {
+            motionEvent.offsetLocation(iArr2[0] - iArr[0], (pl.m + iArr2[1]) - iArr[1]);
+            return contentView.dispatchTouchEvent(motionEvent);
         }
+        if (!ueaVar.B && !ueaVar.E) {
+            ueaVar.E = true;
+            ueaVar.l(new axa[0]);
+        }
+        return true;
     }
 }

@@ -1,22 +1,16 @@
 package defpackage;
+public interface g4b {
+    void a();
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-public final class g4b extends ClickableSpan {
-    public final j3b a;
+    int b(int i);
 
-    public g4b(j3b j3bVar) {
-        this.a = j3bVar;
-    }
+    int c();
 
-    @Override
-    public final void onClick(View view) {
-        this.a.run();
-    }
+    void d();
 
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-    }
+    int e();
+
+    Object get(int i);
+
+    int indexOf(Object obj);
 }

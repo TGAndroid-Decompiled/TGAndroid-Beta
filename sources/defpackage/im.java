@@ -35,42 +35,42 @@ public final class im implements ValueAnimator.AnimatorUpdateListener {
                 pmVar.lastDrawnCx = pl.T1(f2, f, floatValue);
                 return;
             case 1:
-                wl1 wl1Var = (wl1) obj;
+                vl1 vl1Var = (vl1) obj;
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wl1Var.k = en4.z(f3, f4, floatValue2, f4);
-                wl1Var.l = en4.z(f, f2, floatValue2, f2);
-                wl1Var.a.a(f3, f, false);
+                vl1Var.k = tg4.A(f3, f4, floatValue2, f4);
+                vl1Var.l = tg4.A(f, f2, floatValue2, f2);
+                vl1Var.a.a(f3, f, false);
                 return;
             case 2:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
                 int i = ChatActivityEnterView.Y7;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float z = en4.z(f3, f4, floatValue3, f4);
-                pda pdaVar = chatActivityEnterView.q0;
-                if (pdaVar != null) {
-                    pdaVar.setAlpha(((f - f2) * floatValue3) + f2);
-                    chatActivityEnterView.q0.setTranslationX(z);
+                float A = tg4.A(f3, f4, floatValue3, f4);
+                wea weaVar = chatActivityEnterView.q0;
+                if (weaVar != null) {
+                    weaVar.setAlpha(((f - f2) * floatValue3) + f2);
+                    chatActivityEnterView.q0.setTranslationX(A);
                 }
-                chatActivityEnterView.R0.setTranslationX(z);
-                chatActivityEnterView.H = z;
-                chatActivityEnterView.A2();
+                chatActivityEnterView.R0.setTranslationX(A);
+                chatActivityEnterView.H = A;
+                chatActivityEnterView.z2();
                 return;
             case 3:
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rv4 rv4Var = ((xn3) ((wn3) obj).b).a;
-                rv4Var.d = en4.z(f3, f4, floatValue4, f4);
-                rv4Var.i = en4.z(f, f2, floatValue4, f2);
+                zv4 zv4Var = ((wn3) ((vn3) obj).b).a;
+                zv4Var.d = tg4.A(f3, f4, floatValue4, f4);
+                zv4Var.i = tg4.A(f, f2, floatValue4, f2);
                 return;
             default:
                 xc1 xc1Var = (xc1) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zt9 zt9Var = xc1Var.a;
-                zt9Var.setScaleX(pl.T1(f4, f3, floatValue5));
-                zt9Var.setScaleY(pl.T1(f4, f3, floatValue5));
-                zt9Var.setTranslationX(f2 * floatValue5);
-                zt9Var.setTranslationY(f * floatValue5);
+                ev9 ev9Var = xc1Var.a;
+                ev9Var.setScaleX(pl.T1(f4, f3, floatValue5));
+                ev9Var.setScaleY(pl.T1(f4, f3, floatValue5));
+                ev9Var.setTranslationX(f2 * floatValue5);
+                ev9Var.setTranslationY(f * floatValue5);
                 float f5 = 1.0f - floatValue5;
-                zt9Var.setAlpha(f5);
+                ev9Var.setAlpha(f5);
                 xc1Var.s = f5;
                 xc1Var.invalidate();
                 return;

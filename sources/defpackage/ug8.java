@@ -1,74 +1,62 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
-public final class ug8 extends ld9 {
-    public final float k;
-    public final LinearInterpolator i = new LinearInterpolator();
-    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
-    public int l = 0;
-    public int m = 0;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+public final class ug8 implements Runnable {
+    public final byte a;
+    public final PhotoViewer b;
+    public final Bitmap c;
 
-    public ug8(Context context) {
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    public ug8(PhotoViewer photoViewer, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = photoViewer;
+        this.c = bitmap;
     }
 
     @Override
-    public final PointF a(int i) {
-        ad9 ad9Var = this.c;
-        if (ad9Var instanceof w86) {
-            return ((w86) ad9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override
-    public final void d(int i, int i2, kd9 kd9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        int i5 = 0;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i6 = this.m;
-        int i7 = i6 - i2;
-        if (i6 * i7 > 0) {
-            i5 = i7;
-        }
-        this.m = i5;
-        if (i4 == 0 && i5 == 0) {
-            PointF a = a(this.a);
-            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
-                ld9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                kd9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        PhotoViewer photoViewer = this.b;
+        switch (b) {
+            case 0:
+                Drawable[] drawableArr = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                pl.e3(new ug8(photoViewer, bitmap, (byte) 5));
                 return;
-            }
-            kd9Var.d = this.a;
-            h();
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                pl.e3(new ug8(photoViewer, bitmap, (byte) 4));
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                pl.e3(new ug8(photoViewer, bitmap, (byte) 6));
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.e9;
+                photoViewer.f(bitmap);
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.e9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.e9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
+            default:
+                Drawable[] drawableArr7 = PhotoViewer.e9;
+                photoViewer.B4.f0(bitmap);
+                photoViewer.s5.setUndoCutState(true);
+                photoViewer.k2(true, true);
+                return;
         }
-    }
-
-    @Override
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    @Override
-    public final void g(android.view.View r8, defpackage.kd9 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ug8.g(android.view.View, kd9):void");
-    }
-
-    @Override
-    public final void e() {
     }
 }

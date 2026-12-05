@@ -1,59 +1,99 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-public final class cz2 implements Iterable {
-    public final Object a = new Object();
-    public final HashMap b = new HashMap();
-    public Set c = Collections.EMPTY_SET;
-    public List d = Collections.EMPTY_LIST;
+import android.text.Editable;
+import android.text.Html;
+import java.util.ArrayDeque;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.Locator;
+import org.xml.sax.XMLReader;
+public final class cz2 implements Html.TagHandler, ContentHandler {
+    public ContentHandler a;
+    public Editable b;
+    public final ArrayDeque c = new ArrayDeque();
 
-    public final int h(ot3 ot3Var) {
-        int i;
-        synchronized (this.a) {
-            if (this.b.containsKey(ot3Var)) {
-                i = ((Integer) this.b.get(ot3Var)).intValue();
-            } else {
-                i = 0;
-            }
-        }
-        return i;
+    public cz2(gl2 gl2Var) {
     }
 
-    public final void i(ot3 ot3Var) {
-        synchronized (this.a) {
-            Integer num = (Integer) this.b.get(ot3Var);
-            if (num == null) {
-                return;
+    public static String a(String str, Attributes attributes) {
+        int length = attributes.getLength();
+        for (int i = 0; i < length; i++) {
+            if (str.equals(attributes.getLocalName(i))) {
+                return attributes.getValue(i);
             }
-            ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(ot3Var);
-            this.d = DesugarCollections.unmodifiableList(arrayList);
-            int intValue = num.intValue();
-            HashMap hashMap = this.b;
-            if (intValue == 1) {
-                hashMap.remove(ot3Var);
-                HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(ot3Var);
-                this.c = DesugarCollections.unmodifiableSet(hashSet);
-            } else {
-                hashMap.put(ot3Var, Integer.valueOf(num.intValue() - 1));
-            }
+        }
+        return null;
+    }
+
+    @Override
+    public final void characters(char[] cArr, int i, int i2) {
+        this.a.characters(cArr, i, i2);
+    }
+
+    @Override
+    public final void endDocument() {
+        this.a.endDocument();
+    }
+
+    @Override
+    public final void endElement(String str, String str2, String str3) {
+        if (!((Boolean) this.c.removeLast()).booleanValue()) {
+            this.a.endElement(str, str2, str3);
+        }
+        gl2.Y1(false, str2, this.b, null);
+    }
+
+    @Override
+    public final void endPrefixMapping(String str) {
+        this.a.endPrefixMapping(str);
+    }
+
+    @Override
+    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
+        if (this.a == null) {
+            this.b = editable;
+            this.a = xMLReader.getContentHandler();
+            xMLReader.setContentHandler(this);
+            this.c.addLast(Boolean.FALSE);
         }
     }
 
     @Override
-    public final Iterator iterator() {
-        Iterator it;
-        synchronized (this.a) {
-            it = this.d.iterator();
+    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
+        this.a.ignorableWhitespace(cArr, i, i2);
+    }
+
+    @Override
+    public final void processingInstruction(String str, String str2) {
+        this.a.processingInstruction(str, str2);
+    }
+
+    @Override
+    public final void setDocumentLocator(Locator locator) {
+        this.a.setDocumentLocator(locator);
+    }
+
+    @Override
+    public final void skippedEntity(String str) {
+        this.a.skippedEntity(str);
+    }
+
+    @Override
+    public final void startDocument() {
+        this.a.startDocument();
+    }
+
+    @Override
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        boolean Y1 = gl2.Y1(true, str2, this.b, attributes);
+        this.c.addLast(Boolean.valueOf(Y1));
+        if (!Y1) {
+            this.a.startElement(str, str2, str3, attributes);
         }
-        return it;
+    }
+
+    @Override
+    public final void startPrefixMapping(String str, String str2) {
+        this.a.startPrefixMapping(str, str2);
     }
 }

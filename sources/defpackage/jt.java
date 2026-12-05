@@ -179,11 +179,11 @@ public final class jt implements View.OnClickListener {
                 if (owVar != null) {
                     pl.g(owVar.d.getText());
                     if (pl.E3()) {
-                        Toast.makeText(oVar.M, qf6.M0(2131743830, null), 0).show();
+                        Toast.makeText(oVar.M, ag6.M0(2131743788, null), 0).show();
                     }
                 }
-                m8 m8Var = oVar.I;
-                if (m8Var != null && m8Var.isShowing()) {
+                n8 n8Var = oVar.I;
+                if (n8Var != null && n8Var.isShowing()) {
                     oVar.I.d(true);
                     return;
                 }

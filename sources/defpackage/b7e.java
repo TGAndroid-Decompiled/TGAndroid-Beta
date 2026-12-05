@@ -1,17 +1,9 @@
 package defpackage;
-public final class b7e implements xv7 {
-    public static final b7e a = new Object();
-
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class b7e {
+    public static final Object a(Object obj) {
+        if (obj instanceof pr2) {
+            return e6f.a(((pr2) obj).a);
         }
-        throw new ClassCastException();
+        return obj;
     }
 }

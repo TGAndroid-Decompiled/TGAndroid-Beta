@@ -1,33 +1,37 @@
 package defpackage;
 
-import android.os.Looper;
-public final class sl8 {
-    public final rl8 a;
-    public final e94 b;
-    public byte c;
-    public Object d;
-    public final Looper e;
-    public boolean f;
+import java.lang.reflect.Method;
+public abstract class sl8 {
+    public static final Method a;
 
-    public sl8(e94 e94Var, rl8 rl8Var, wxb wxbVar, int i, Looper looper) {
-        this.b = e94Var;
-        this.a = rl8Var;
-        this.e = looper;
-    }
-
-    public final synchronized void a(boolean z) {
-        notifyAll();
-    }
-
-    public final void b() {
-        v2f.p(!this.f);
-        this.f = true;
-        e94 e94Var = this.b;
-        if (!e94Var.a0 && e94Var.r.getThread().isAlive()) {
-            e94Var.h.c(14, this).b();
-            return;
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (yv5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (parameterTypes.length == 1) {
+                    method = parameterTypes[0];
+                }
+                if (yv5.a(method, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
         }
-        amd.f("ExoPlayerImplInternal", "Ignoring messages sent after release.");
-        a(false);
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !yv5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+        }
     }
 }

@@ -8,7 +8,7 @@ public final class ya0 {
         if (str2 != null) {
             this.b = str2;
         } else {
-            h7d.j("Null version");
+            b8d.i("Null version");
             throw null;
         }
     }

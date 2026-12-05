@@ -1,24 +1,35 @@
 package defpackage;
 
-import java.security.SecureRandom;
-import java.util.List;
-public abstract class kx9 {
-    public static final int a = 0;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+public final class kx9 implements TextView.OnEditorActionListener {
+    public final byte a;
+    public final qd b;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = nk7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    public kx9(qd qdVar, byte b) {
+        this.a = b;
+        this.b = qdVar;
+    }
+
+    @Override
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        qd qdVar = this.b;
+        switch (b) {
+            case 0:
+                pl.v1(textView);
+                View c = qdVar.c(-1);
+                if (c != null) {
+                    c.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                qdVar.c(-1).callOnClick();
+                return true;
         }
     }
 }

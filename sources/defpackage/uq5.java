@@ -1,59 +1,29 @@
 package defpackage;
 
-import android.os.AsyncTask;
 import android.os.SystemClock;
-import java.io.File;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-public final class uq5 extends AsyncTask {
-    public final String a;
-    public final File b;
-    public final String c;
-    public int d;
-    public RandomAccessFile e = null;
-    public boolean f = true;
-    public long g;
-    public final int h;
-    public final dr5 i;
+public final class uq5 {
+    public final int a;
+    public final kr5 b;
 
-    public uq5(dr5 dr5Var, String str, File file, String str2, int i) {
-        this.i = dr5Var;
-        this.a = str;
-        this.b = file;
-        this.c = str2;
-        this.h = i;
+    public uq5(kr5 kr5Var, int i) {
+        this.b = kr5Var;
+        this.a = i;
     }
 
-    public final void a(long j, long j2) {
+    public final void a(qg4 qg4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (j != j2) {
-            long j3 = this.g;
-            if (j3 != 0 && j3 >= elapsedRealtime - 100) {
-                return;
+        long j3 = qg4Var.S;
+        if (j3 != 0 && j3 >= elapsedRealtime - 100 && j != j2) {
+            return;
+        }
+        qg4Var.S = elapsedRealtime;
+        final int i = this.a;
+        pl.e3(new Runnable() {
+            @Override
+            public final void run() {
+                rt7.f(i).k(rt7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
             }
-        }
-        this.g = elapsedRealtime;
-        Utilities.d.b(new tq5(this, j, j2, (byte) 0));
-    }
-
-    @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uq5.doInBackground(java.lang.Object[]):java.lang.Object");
-    }
-
-    @Override
-    public final void onCancelled() {
-        pl.e3(new le4(this.i, this, 2, (byte) 4));
-    }
-
-    @Override
-    public final void onPostExecute(Object obj) {
-        int i;
-        if (((Boolean) obj).booleanValue()) {
-            i = 2;
-        } else {
-            i = 1;
-        }
-        pl.e3(new le4(this.i, this, i, (byte) 4));
+        });
     }
 }

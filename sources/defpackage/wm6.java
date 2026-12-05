@@ -1,14 +1,40 @@
 package defpackage;
+public abstract class wm6 {
+    public final int a;
+    public final int b;
 
-import java.util.logging.Logger;
-public final class wm6 extends f10 {
-    public static final Logger r = Logger.getLogger(wm6.class.getName());
-
-    public wm6(java.io.BufferedInputStream r28, long r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wm6.<init>(java.io.BufferedInputStream, long):void");
+    public wm6(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public static long b(defpackage.xm6 r29, long r30, defpackage.u21 r32) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wm6.b(xm6, long, u21):long");
+    public abstract byte[] a();
+
+    public abstract byte[] b(int i, byte[] bArr);
+
+    public final String toString() {
+        char c;
+        int i = this.a;
+        byte[] bArr = new byte[i];
+        int i2 = this.b;
+        StringBuilder sb = new StringBuilder((i + 1) * i2);
+        for (int i3 = 0; i3 < i2; i3++) {
+            bArr = b(i3, bArr);
+            for (int i4 = 0; i4 < i; i4++) {
+                int i5 = bArr[i4] & 255;
+                if (i5 < 64) {
+                    c = '#';
+                } else if (i5 < 128) {
+                    c = '+';
+                } else if (i5 < 192) {
+                    c = '.';
+                } else {
+                    c = ' ';
+                }
+                sb.append(c);
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
     }
 }

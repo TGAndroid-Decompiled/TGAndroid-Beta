@@ -1,39 +1,27 @@
 package defpackage;
-public final class o05 implements Runnable {
-    public final byte a;
-    public final i15 b;
-    public final qic c;
 
-    public o05(i15 i15Var, qic qicVar, byte b) {
-        this.a = b;
-        this.b = i15Var;
-        this.c = qicVar;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+public final class o05 extends qfc {
+    public static final int b = 0;
+
+    static {
+        qfc.h(new qfc());
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qic qicVar = this.c;
-        i15 i15Var = this.b;
-        switch (b) {
-            case 0:
-                if (qicVar != null) {
-                    qicVar.a(Boolean.FALSE);
-                }
-                i15Var.dismiss();
-                return;
-            case 1:
-                if (qicVar != null) {
-                    qicVar.a(Boolean.FALSE);
-                }
-                i15Var.dismiss();
-                return;
-            default:
-                if (qicVar != null) {
-                    qicVar.a(Boolean.FALSE);
-                }
-                i15Var.dismiss();
-                return;
-        }
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        w9a w9aVar = (w9a) view;
+        w9aVar.setUser((TLRPC.User) rfcVar.H);
+        w9aVar.c(rfcVar.e, false);
+        w9aVar.setDivider(z);
+    }
+
+    @Override
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        w9a w9aVar = new w9a(context, false, true, hvbVar, false);
+        w9aVar.setCellBackgroundVisible(false);
+        return w9aVar;
     }
 }

@@ -1,37 +1,37 @@
 package defpackage;
-public final class vb1 implements dv4 {
+public final class vb1 implements lv4 {
     public final byte a;
     public final Object b;
 
-    public vb1(zn7 zn7Var, yn7 yn7Var) {
+    public vb1(ko7 ko7Var, jo7 jo7Var) {
         this.a = (byte) 1;
-        this.b = zn7Var;
+        this.b = ko7Var;
     }
 
     @Override
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        vgc vgcVar = vgc.a;
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                kz2 kz2Var = (kz2) obj3;
+                jz2 jz2Var = (jz2) obj3;
                 ((a2) obj4).invoke((Throwable) obj);
-                return gfcVar;
+                return vgcVar;
             case 1:
-                zn7 zn7Var = (zn7) obj4;
+                ko7 ko7Var = (ko7) obj4;
                 Throwable th = (Throwable) obj;
-                gfc gfcVar2 = (gfc) obj2;
-                kz2 kz2Var2 = (kz2) obj3;
-                zn7.h.set(zn7Var, null);
-                zn7Var.f(null);
-                return gfcVar;
+                vgc vgcVar2 = (vgc) obj2;
+                jz2 jz2Var2 = (jz2) obj3;
+                ko7.h.set(ko7Var, null);
+                ko7Var.f(null);
+                return vgcVar;
             default:
                 Throwable th2 = (Throwable) obj;
-                gfc gfcVar3 = (gfc) obj2;
-                kz2 kz2Var3 = (kz2) obj3;
-                ((v9a) obj4).b();
-                return gfcVar;
+                vgc vgcVar3 = (vgc) obj2;
+                jz2 jz2Var3 = (jz2) obj3;
+                ((dba) obj4).b();
+                return vgcVar;
         }
     }
 

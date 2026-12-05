@@ -1,10 +1,50 @@
 package defpackage;
-public final class mkf extends lad {
-    public final ybe b;
 
-    public mkf(ybe ybeVar) {
-        super((byte) 11, false);
-        this.b = ybeVar;
-        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class mkf extends w35 {
+    @Override
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+        if (queryLocalInterface instanceof mpf) {
+            return (mpf) queryLocalInterface;
+        }
+        return new mpf(iBinder, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService");
+    }
+
+    @Override
+    public final ab4[] f() {
+        return new ab4[]{frd.b, frd.a};
+    }
+
+    @Override
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        bundle.putString("FIDO2_ACTION_START_SERVICE", "com.google.android.gms.fido.fido2.regular.START");
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 13000000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.fido.fido2.internal.regular.IFido2AppService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.fido.fido2.regular.START";
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
     }
 }

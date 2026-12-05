@@ -1,36 +1,17 @@
 package defpackage;
+public final class vhe implements gx7 {
+    public static final vhe a = new Object();
 
-import java.util.Iterator;
-public final class vhe extends yfe {
-    public final transient hie s;
-    public final transient bie w;
-
-    public vhe(hie hieVar, bie bieVar) {
-        super((byte) 5);
-        this.s = hieVar;
-        this.w = bieVar;
+    static {
+        wub.z(wub.o(fkd.class, new cjd(1)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (this.s.get(obj) != null) {
-            return true;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return false;
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return this.w.listIterator(0);
-    }
-
-    @Override
-    public final int p(Object[] objArr) {
-        return this.w.p(objArr);
-    }
-
-    @Override
-    public final int size() {
-        return this.s.h;
+        throw new ClassCastException();
     }
 }

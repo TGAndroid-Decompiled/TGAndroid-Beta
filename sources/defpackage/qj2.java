@@ -1,41 +1,48 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.view.View;
-public final class qj2 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.animation.Animator;
+public final class qj2 implements Animator.AnimatorListener {
+    public final rj2 a;
+    public final tj2 b;
 
-    public qj2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public qj2(tj2 tj2Var, rj2 rj2Var) {
+        this.b = tj2Var;
+        this.a = rj2Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                uj2 uj2Var = (uj2) obj2;
-                sj2 sj2Var = (sj2) obj;
-                uj2.b(floatValue, sj2Var);
-                uj2Var.a(floatValue, sj2Var, false);
-                uj2Var.invalidateSelf();
+    public final void onAnimationRepeat(Animator animator) {
+        tj2 tj2Var = this.b;
+        rj2 rj2Var = this.a;
+        tj2Var.a(1.0f, rj2Var, true);
+        rj2Var.k = rj2Var.e;
+        rj2Var.l = rj2Var.f;
+        rj2Var.m = rj2Var.g;
+        rj2Var.a((rj2Var.j + 1) % rj2Var.i.length);
+        if (tj2Var.f) {
+            tj2Var.f = false;
+            animator.cancel();
+            animator.setDuration(1332L);
+            animator.start();
+            if (rj2Var.n) {
+                rj2Var.n = false;
                 return;
-            case 1:
-                p9b p9bVar = (p9b) obj2;
-                p9bVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                p9bVar.invalidate();
-                ((h0a) obj).invalidate();
-                return;
-            default:
-                ((woc) obj2).E((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                return;
+            }
+            return;
         }
+        tj2Var.e += 1.0f;
+    }
+
+    @Override
+    public final void onAnimationStart(Animator animator) {
+        this.b.e = 0.0f;
+    }
+
+    @Override
+    public final void onAnimationCancel(Animator animator) {
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class t7e implements xv7 {
-    public static final t7e a = new Object();
+public interface t7e {
+    Object a();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
-    }
+    void b(Object obj);
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, tnd tndVar);
+
+    void d(uvd uvdVar, uvd uvdVar2);
+
+    int e(uvd uvdVar);
+
+    boolean f(uvd uvdVar, uvd uvdVar2);
+
+    boolean g(Object obj);
 }

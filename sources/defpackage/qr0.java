@@ -37,23 +37,23 @@ public final class qr0 extends Drawable implements zy {
         paint2.setColor(-1);
         Drawable mutate = context.getResources().getDrawable(2131231134).mutate();
         this.f = mutate;
-        int w0 = wtb.w0(null, wtb.L5, false);
+        int w0 = lvb.w0(null, lvb.L5, false);
         this.h = w0;
         mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-        pc0 pc0Var = new pc0((stb) null);
+        pc0 pc0Var = new pc0((hvb) null);
         pc0Var.q(user);
         imageReceiver.U(user, pc0Var, null);
         imageReceiver.q0(pl.M(25.0f));
-        pc0 pc0Var2 = new pc0((stb) null);
+        pc0 pc0Var2 = new pc0((hvb) null);
         pc0Var2.q(user2);
         imageReceiver2.U(user2, pc0Var2, null);
         imageReceiver2.q0(pl.M(25.0f));
     }
 
     @Override
-    public final void a(o79 o79Var) {
-        this.e.p0(o79Var);
-        this.d.p0(o79Var);
+    public final void a(x89 x89Var) {
+        this.e.p0(x89Var);
+        this.d.p0(x89Var);
     }
 
     @Override
@@ -71,8 +71,8 @@ public final class qr0 extends Drawable implements zy {
     @Override
     public final void draw(Canvas canvas) {
         Rect bounds = getBounds();
-        int i = wtb.L5;
-        int w0 = wtb.w0(null, i, false);
+        int i = lvb.L5;
+        int w0 = lvb.w0(null, i, false);
         Paint paint = this.b;
         paint.setColor(w0);
         float M = pl.M(136.0f) / 2.0f;
@@ -83,7 +83,7 @@ public final class qr0 extends Drawable implements zy {
         float M2 = pl.M(16.0f) + bounds.centerY();
         canvas.drawCircle(centerX, M2, pl.M(14.0f), paint);
         canvas.drawCircle(centerX, M2, pl.M(12.0f), this.c);
-        int w02 = wtb.w0(null, i, false);
+        int w02 = lvb.w0(null, i, false);
         int i2 = this.h;
         Drawable drawable = this.f;
         if (w02 != i2) {

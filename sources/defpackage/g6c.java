@@ -1,48 +1,54 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class g6c extends lc9 {
-    public final ArrayList c = new ArrayList();
-    public String d;
-    public final l6c e;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+public final class g6c implements p02, wg7, ux7, kd9 {
+    public final f7c a;
 
-    public g6c(l6c l6cVar) {
-        this.e = l6cVar;
+    public g6c(f7c f7cVar) {
+        this.a = f7cVar;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        return true;
-    }
-
-    public final void E(ArrayList arrayList, boolean z) {
-        mc9 mc9Var = this.e.r;
-        if (!z) {
-            f();
-            return;
+    public final tad A0(View view, tad tadVar) {
+        int i = tadVar.a.f(519).d;
+        f7c f7cVar = this.a;
+        f7cVar.h1 = i;
+        b7c b7cVar = f7cVar.s0;
+        if (b7cVar != null) {
+            b7cVar.setPadding(0, 0, 0, i);
         }
-        boolean canScrollVertically = mc9Var.canScrollVertically(-1);
-        b38.a(new v62(this, arrayList, (byte) 6), true).c(this);
-        if (!canScrollVertically) {
-            mc9Var.z0(0);
+        i5c i5cVar = f7cVar.n;
+        if (i5cVar != null) {
+            ((TextView) i5cVar.d).setTranslationY((-f7cVar.h1) - f7cVar.g1);
         }
+        f7cVar.h.setTranslationY(((-f7cVar.Y0) - f7cVar.h1) - f7cVar.g1);
+        f7cVar.C0();
+        return tad.b;
     }
 
     @Override
-    public final int b() {
-        return this.c.size();
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.K0(tL_error);
     }
 
     @Override
-    public final void t(defpackage.pd9 r34, int r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g6c.t(pd9, int):void");
+    public final void d(boolean z, boolean z2) {
+        f7c f7cVar = this.a;
+        f7cVar.V0.j(f7cVar.S0.b(), z, z2);
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        k6c k6cVar = new k6c(this.e, viewGroup.getContext());
-        k6cVar.setLayoutParams(new bd9(-1, -2));
-        return new pd9(k6cVar);
+    public final boolean mo11f(float f, float f2, int i, View view) {
+        return this.a.J0(view, f);
+    }
+
+    @Override
+    public final void k() {
+    }
+
+    @Override
+    public final void l(float f) {
     }
 }

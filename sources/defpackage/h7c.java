@@ -1,51 +1,24 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
 import org.telegram.tgnet.TLRPC;
-public final class h7c extends bec {
-    public static final int b = 0;
+public final class h7c implements q19 {
+    public final TLRPC.TL_forumTopic a;
+    public final i7c b;
 
-    static {
-        bec.h(new bec());
+    public h7c(i7c i7cVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = i7cVar;
+        this.a = tL_forumTopic;
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        boolean z2;
-        i7c i7cVar = (i7c) view;
-        boolean z3 = false;
-        if (cecVar.s) {
-            i7cVar.e();
-        } else {
-            Object obj = cecVar.H;
-            if (obj == null) {
-                if (cecVar.C == -2) {
-                    i7cVar.b(cecVar.r, cecVar.e);
-                } else {
-                    if ((cecVar.z & 1) != 0) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    i7cVar.c(z2, cecVar.r, cecVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (!cecVar.J) {
-                    i7cVar.f((TLRPC.TL_forumTopic) obj, cecVar.e);
-                } else {
-                    i7cVar.a(cecVar.y, (TLRPC.TL_forumTopic) obj, cecVar.e);
-                }
-            }
-        }
-        if (qfcVar != null && qfcVar.k3 && i7cVar.F) {
-            z3 = true;
-        }
-        i7cVar.setReorder(z3);
+    public final void d() {
+        l7c l7cVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        l7cVar.Z(tL_forumTopic.id);
+        pl.f3(new q0c(this, tL_forumTopic, (byte) 4), 300L);
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new i7c(i, stbVar, context);
+    public final void b(dw7 dw7Var) {
     }
 }

@@ -1,56 +1,53 @@
 package defpackage;
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-public class gec extends URLSpan {
-    public final boolean a;
-    public final psb b;
-    public TLObject c;
-    public String d;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+public final class gec extends qs2 {
+    public final byte d;
 
-    public gec(String str, psb psbVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = psbVar;
+    public gec(byte b) {
+        super((byte) 2);
+        this.d = b;
     }
 
     @Override
-    public void onClick(View view) {
-        String url = getURL();
-        if (url.startsWith("@")) {
-            l11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-            return;
+    public final void D(Canvas canvas, j3d j3dVar) {
+        byte b = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bitmap a = j3dVar.a();
+                Paint paint = (Paint) this.a;
+                paint.setAlpha(j3dVar.a);
+                canvas.save();
+                canvas.concat(j3dVar.c);
+                canvas.drawBitmap(a, 0.0f, 0.0f, paint);
+                canvas.restore();
+                b(canvas, j3dVar.c(), j3dVar);
+                return;
+            case 1:
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(j3dVar.b());
+                paint2.setAlpha(j3dVar.a);
+                canvas.drawRect(j3dVar.b, paint2);
+                b(canvas, j3dVar.c(), j3dVar);
+                return;
+            default:
+                Paint paint3 = (Paint) obj;
+                paint3.setColor(j3dVar.j);
+                paint3.setAlpha(j3dVar.a);
+                canvas.drawRect(j3dVar.b, paint3);
+                Paint paint4 = (Paint) this.c;
+                paint4.setShader(null);
+                paint4.setColor(j3dVar.e());
+                Bitmap bitmap = j3dVar.k;
+                paint4.setAlpha(j3dVar.a);
+                canvas.save();
+                canvas.concat(j3dVar.d);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint4);
+                canvas.restore();
+                return;
         }
-        l11.u(view.getContext(), url);
-    }
-
-    @Override
-    public void updateDrawState(TextPaint textPaint) {
-        boolean z;
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        psb psbVar = this.b;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        }
-        if (i == color && !this.a) {
-            z = true;
-        } else {
-            z = false;
-        }
-        textPaint.setUnderlineText(z);
-    }
-
-    public gec(String str, int i) {
-        this(str, (psb) null);
-        this.a = true;
-    }
-
-    public gec(String str) {
-        this(str, (psb) null);
     }
 }

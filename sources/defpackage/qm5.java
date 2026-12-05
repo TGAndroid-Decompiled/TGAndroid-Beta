@@ -1,22 +1,13 @@
 package defpackage;
 
-import android.view.TextureView;
-public abstract class qm5 extends TextureView {
-    @Override
-    public void invalidate() {
-        if (om5.c) {
-            om5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
+import java.util.Map;
+public final class qm5 extends om5 {
+    public final int c;
+    public final Map d;
 
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (om5.c) {
-            om5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
+    public qm5(int i, j93 j93Var, Map map) {
+        super(io9.j(i, "Response code: "), j93Var, 2004);
+        this.c = i;
+        this.d = map;
     }
 }

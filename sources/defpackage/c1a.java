@@ -1,183 +1,95 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public class c1a {
-    public b1a a;
-    public ArrayList k;
-    public ArrayList l;
-    public String n;
-    public final boolean o;
-    public ArrayList q;
-    public HashMap r;
-    public final ArrayList b = new ArrayList();
-    public String c = null;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final bm6 f = new bm6();
-    public final ArrayList g = new ArrayList();
-    public final bm6 h = new bm6();
-    public final bm6 i = new bm6();
-    public final ArrayList j = new ArrayList();
-    public final int m = ygc.t0;
-    public boolean p = true;
-    public boolean s = false;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
+public final class c1a extends Drawable {
+    public int a = 255;
+    public final oa6 b;
+    public final int[] c;
+    public final ld2 d;
+    public final int[] e;
+    public final Bitmap f;
+    public final RectF g;
+    public final Paint h;
+    public final Paint i;
+    public final StaticLayout j;
 
-    public c1a(boolean z) {
-        this.o = z;
+    public c1a(oa6 oa6Var, int[] iArr, ld2 ld2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
+        this.b = oa6Var;
+        this.c = iArr;
+        this.d = ld2Var;
+        this.e = iArr2;
+        this.f = bitmap;
+        this.g = rectF;
+        this.h = paint;
+        this.i = paint2;
+        this.j = staticLayout;
     }
 
-    public final void a(CharSequence charSequence) {
-        if (charSequence != null) {
-            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
-            boolean z = false;
-            while (matcher.find()) {
-                int start = matcher.start();
-                int end = matcher.end();
-                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
-                    start++;
-                }
-                String charSequence2 = charSequence.subSequence(start, end).toString();
-                if (this.r == null) {
-                    this.r = new HashMap();
-                    this.q = new ArrayList();
-                }
-                a1a a1aVar = (a1a) this.r.get(charSequence2);
-                if (a1aVar == 0) {
-                    a1aVar = new Object();
-                    a1aVar.a = charSequence2;
-                    this.r.put(charSequence2, a1aVar);
-                } else {
-                    this.q.remove((Object) a1aVar);
-                }
-                a1aVar.b = (int) (System.currentTimeMillis() / 1000);
-                this.q.add(0, a1aVar);
-                z = true;
-            }
-            if (z) {
-                pj7.a0(this.m).a.b(new zo9(this, this.q, (byte) 18));
-            }
+    @Override
+    public final void draw(Canvas canvas) {
+        if (this.a <= 0) {
+            return;
         }
-    }
-
-    public final void b() {
-        this.e.clear();
-        this.f.b();
-        this.d.clear();
-    }
-
-    public final void c() {
-        this.q = new ArrayList();
-        this.r = new HashMap();
-        pj7.a0(this.m).a.b(new z0a(this, (byte) 1));
-    }
-
-    public boolean d(TLObject tLObject) {
-        return true;
-    }
-
-    public final boolean e() {
-        if (this.b.size() > 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public final void f(ArrayList arrayList, ArrayList arrayList2) {
-        int size;
-        int size2;
-        Object obj;
-        TLRPC.Chat chat;
-        this.k = arrayList;
-        this.l = arrayList2;
-        bm6 bm6Var = this.f;
-        if (bm6Var.m() != 0) {
-            if (arrayList == null) {
-                if (arrayList2 != null) {
-                    size = 0;
-                } else {
-                    return;
-                }
+        RectF rectF = pl.P;
+        rectF.set(getBounds());
+        float f = rectF.left;
+        CornerPathEffect cornerPathEffect = oa6.w;
+        rectF.left = f - (pl.M(5.0f) / 2.0f);
+        canvas.save();
+        canvas.saveLayerAlpha(rectF, this.a, 31);
+        int[] iArr = this.c;
+        canvas.translate(iArr[0], iArr[1]);
+        oa6 oa6Var = this.b;
+        ld2 ld2Var = this.d;
+        if (ld2Var != null && ld2Var.L0()) {
+            d87 d87Var = ld2Var.O6;
+            if (d87Var != null && d87Var.c != null) {
+                canvas.save();
+                ld2Var.setBackgroundTopY(true);
+                canvas.translate(0.0f, -ld2Var.O6.r);
+                canvas.drawPaint(ld2Var.O6.c);
+                canvas.restore();
             } else {
-                size = arrayList.size();
+                canvas.translate(-iArr[0], -iArr[1]);
+                int[] iArr2 = this.e;
+                canvas.translate(iArr2[0], ld2Var.getPaddingTop() + iArr2[1]);
+                ld2Var.M0(canvas, true, false);
+                canvas.translate(-iArr2[0], (-iArr2[1]) - ld2Var.getPaddingTop());
+                canvas.translate(iArr[0], iArr[1]);
             }
-            if (arrayList2 == null) {
-                size2 = 0;
-            } else {
-                size2 = arrayList2.size();
+            Bitmap bitmap = this.f;
+            if (bitmap != null) {
+                canvas.save();
+                RectF rectF2 = this.g;
+                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
+                canvas.restore();
             }
-            int i = size2 + size;
-            for (int i2 = 0; i2 < i; i2++) {
-                if (i2 < size) {
-                    obj = arrayList.get(i2);
-                } else {
-                    obj = arrayList2.get(i2 - size);
-                }
-                if (obj instanceof qn3) {
-                    obj = ((qn3) obj).a;
-                }
-                if (obj instanceof oja) {
-                    obj = ((oja) obj).b;
-                }
-                boolean z = obj instanceof TLRPC.User;
-                ArrayList arrayList3 = this.d;
-                ArrayList arrayList4 = this.e;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) obj;
-                    TLRPC.User user2 = (TLRPC.User) bm6Var.f(user.id);
-                    if (user2 != null) {
-                        arrayList4.remove(user2);
-                        arrayList3.remove(user2);
-                        bm6Var.l(user2.id);
-                    }
-                    long j = user.id;
-                    bm6 bm6Var2 = this.h;
-                    TLObject tLObject = (TLObject) bm6Var2.f(j);
-                    if (tLObject != null) {
-                        this.g.remove(tLObject);
-                        bm6Var2.l(user.id);
-                    }
-                    long j2 = user.id;
-                    bm6 bm6Var3 = this.i;
-                    Object f = bm6Var3.f(j2);
-                    if (f != null) {
-                        this.j.remove(f);
-                        bm6Var3.l(user.id);
-                    }
-                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) bm6Var.f(-((TLRPC.Chat) obj).id)) != null) {
-                    arrayList4.remove(chat);
-                    arrayList3.remove(chat);
-                    bm6Var.l(-chat.id);
-                }
-            }
+        } else {
+            canvas.drawPath(oa6Var, this.i);
         }
+        canvas.clipPath(oa6Var);
+        this.j.draw(canvas);
+        canvas.restore();
     }
 
-    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
-        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    @Override
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c1a.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    @Override
+    public final void setAlpha(int i) {
+        this.a = i;
     }
 
-    public final void i() {
-        bm6 bm6Var = this.f;
-        if (bm6Var.m() != 0) {
-            bm6 bm6Var2 = this.h;
-            int m = bm6Var2.m();
-            for (int i = 0; i < m; i++) {
-                TLRPC.User user = (TLRPC.User) bm6Var.f(bm6Var2.j(i));
-                if (user != null) {
-                    this.e.remove(user);
-                    this.d.remove(user);
-                    bm6Var.l(user.id);
-                }
-            }
-        }
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

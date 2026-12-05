@@ -1,33 +1,17 @@
 package defpackage;
-public enum l2c extends q2c {
+public enum l2c extends f4c {
     public l2c() {
-        super("CdataSection", 66);
+        super("CharacterReferenceInData", 1);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        String c;
-        StringBuilder sb = a0cVar.h;
-        String[] strArr = kl1Var.h;
-        char[] cArr = kl1Var.a;
-        int p = kl1Var.p("]]>");
-        if (p != -1) {
-            c = kl1.c(cArr, strArr, kl1Var.e, p);
-            kl1Var.e += p;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        int[] c = p1cVar.c(null, false);
+        if (c == null) {
+            p1cVar.f('&');
         } else {
-            kl1Var.b();
-            int i = kl1Var.e;
-            c = kl1.c(cArr, strArr, i, kl1Var.c - i);
-            kl1Var.e = kl1Var.c;
+            p1cVar.h(new String(c, 0, c.length));
         }
-        sb.append(c);
-        if (!kl1Var.k("]]>") && !kl1Var.j()) {
-            return;
-        }
-        String sb2 = sb.toString();
-        ?? gy5Var = new gy5(5, (byte) 2);
-        gy5Var.e = sb2;
-        a0cVar.g(gy5Var);
-        a0cVar.c = q2c.a;
+        p1cVar.c = f4c.a;
     }
 }

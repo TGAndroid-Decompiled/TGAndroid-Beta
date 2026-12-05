@@ -1,189 +1,249 @@
 package defpackage;
 
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.SystemClock;
+import android.text.TextPaint;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class m72 extends bi8 {
-    public ArrayList a = new ArrayList();
-    public final p72 b;
+public final class m72 {
+    public TextPaint B;
+    public TextPaint C;
+    public final n72 O;
+    public n72 a;
+    public ws6 b;
+    public ImageReceiver c;
+    public ImageReceiver d;
+    public boolean e;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public rwa s;
+    public Bitmap v;
+    public RectF f = null;
+    public final RectF g = new RectF();
+    public long h = 0;
+    public int i = 0;
+    public float j = 1.0f;
+    public float k = 0.0f;
+    public RectF p = null;
+    public final RectF q = new RectF();
+    public String r = null;
+    private Path t = new Path();
+    public final float[] u = new float[8];
+    public float w = 1.0f;
+    public final Paint x = new Paint(1);
+    public final RectF y = new RectF();
+    public final Paint z = new Paint(1);
+    public final Paint A = new Paint(1);
+    public final Paint D = new Paint(1);
+    public Bitmap E = null;
+    public String F = null;
+    public Bitmap G = null;
+    public String H = null;
+    public final Rect I = new Rect();
+    public final Rect J = new Rect();
+    public final Rect K = new Rect();
+    public final Rect L = new Rect();
+    public float M = 1.0f;
+    public long N = 0;
 
-    public m72(p72 p72Var) {
-        this.b = p72Var;
+    public m72(n72 n72Var) {
+        this.O = n72Var;
+        this.a = n72Var;
     }
 
-    @Override
-    public final void C() {
-        p72 p72Var = this.b;
-        p72Var.c();
-        p72Var.i(p72Var.Q.e0, false);
+    public final boolean a(android.graphics.Canvas r35, boolean r36) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m72.a(android.graphics.Canvas, boolean):boolean");
     }
 
-    @Override
-    public final int D(int i, pkc pkcVar) {
-        if (i >= 0 && i < this.a.size()) {
-            Integer valueOf = Integer.valueOf(((ms6) this.a.get(i)).C);
-            p72 p72Var = this.b;
-            int indexOf = p72Var.h.indexOf(valueOf);
-            ArrayList arrayList = p72Var.h;
-            if (indexOf >= 0) {
-                if (arrayList.size() > 1) {
-                    p72Var.h.remove(indexOf);
-                    p72Var.c();
-                    return indexOf;
+    public final RectF b() {
+        float f = 0.0f;
+        if (this.g != null && this.c != null) {
+            o72 o72Var = this.O.z;
+            m72 m72Var = o72Var.Q.V;
+            if (m72Var != null && m72Var.b == this.b) {
+                f = o72Var.H;
+            }
+            float T1 = (((1.0f - f) * 0.2f) + 0.8f) * pl.T1(this.j, this.k, c());
+            RectF e = e(c());
+            float f2 = 1.0f - T1;
+            float f3 = T1 + 1.0f;
+            e.set(wx6.d(e.width(), f2, 2.0f, e.left), ((e.height() * f2) / 2.0f) + e.top, wx6.d(e.width(), f3, 2.0f, e.left), ((e.height() * f3) / 2.0f) + e.top);
+            return e;
+        }
+        RectF rectF = this.y;
+        rectF.set(0.0f, 0.0f, 0.0f, 0.0f);
+        return rectF;
+    }
+
+    public final float c() {
+        return this.O.j.getInterpolation(Math.min(1.0f, ((float) (SystemClock.elapsedRealtime() - this.h)) / 200.0f));
+    }
+
+    public final Object clone() {
+        m72 m72Var = new m72(this.O);
+        m72Var.g.set(this.g);
+        m72Var.c = this.c;
+        m72Var.b = this.b;
+        return m72Var;
+    }
+
+    public final void d(j72 j72Var, w87 w87Var, boolean z) {
+        float f;
+        float f2;
+        float f3;
+        RectF rectF = this.g;
+        if (j72Var != null && w87Var != null) {
+            this.i = w87Var.l;
+            RectF rectF2 = this.q;
+            if (z) {
+                float c = c();
+                RectF rectF3 = this.f;
+                if (rectF3 != null) {
+                    pl.X1(c, rectF3, rectF, rectF3);
                 }
-                return -1;
-            }
-            arrayList.add(valueOf);
-            p72Var.c();
-            return p72Var.h.size() - 1;
-        }
-        return -1;
-    }
-
-    @Override
-    public final int G() {
-        return this.b.h.size();
-    }
-
-    @Override
-    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ms6 ms6Var;
-        ArrayList arrayList;
-        p72 p72Var = this.b;
-        q72 q72Var = p72Var.Q;
-        ArrayList arrayList2 = p72Var.b;
-        if (i >= 0 && i < this.a.size() && w(i) && (ms6Var = (ms6) this.a.get(i)) != null) {
-            int size = arrayList2.size();
-            o72 o72Var = null;
-            n72 n72Var = null;
-            for (int i2 = 0; i2 < size; i2++) {
-                o72Var = (o72) arrayList2.get(i2);
-                if (o72Var != null && (arrayList = o72Var.h) != null) {
-                    int size2 = arrayList.size();
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= size2) {
-                            break;
-                        }
-                        n72 n72Var2 = (n72) arrayList.get(i3);
-                        if (n72Var2 != null && n72Var2.b == ms6Var && n72Var2.k > 0.5d) {
-                            n72Var = (n72) arrayList.get(i3);
-                            break;
-                        }
-                        i3++;
-                    }
-                    if (n72Var != null) {
-                        break;
-                    }
+                RectF rectF4 = this.p;
+                if (rectF4 != null) {
+                    pl.X1(c, rectF4, rectF2, rectF4);
                 }
+                this.j = pl.T1(this.j, this.k, c);
+                this.h = SystemClock.elapsedRealtime();
             }
-            if (o72Var != null && n72Var != null) {
-                ii8 ii8Var = new ii8();
-                int[] iArr = new int[2];
-                p72Var.getLocationInWindow(iArr);
-                ii8Var.b = iArr[0];
-                ii8Var.c = iArr[1] + ((int) o72Var.a);
-                ii8Var.k = 1.0f;
-                ii8Var.d = p72Var;
-                ImageReceiver imageReceiver = n72Var.c;
-                ii8Var.a = imageReceiver;
-                ii8Var.e = imageReceiver.p();
-                ii8Var.h = r4;
-                RectF rectF = n72Var.q;
-                int[] iArr2 = {(int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom};
-                ii8Var.j = (int) (-p72Var.getY());
-                ii8Var.i = p72Var.getHeight() - ((int) (((-p72Var.getY()) + q72Var.K.getHeight()) - q72Var.d.i0()));
-                return ii8Var;
+            float f4 = w87Var.o;
+            float f5 = j72Var.b;
+            float f6 = f4 / f5;
+            float f7 = w87Var.n;
+            float f8 = j72Var.a;
+            float f9 = f7 / f8;
+            this.k = 1.0f;
+            rectF.set(f6, f9, (w87Var.e / f5) + f6, (w87Var.f / f8) + f9);
+            float M = pl.M(2.0f);
+            float M2 = pl.M(tla.T0 - 1);
+            int i = this.i;
+            if ((i & 5) == 5) {
+                f = M2;
+            } else {
+                f = M;
             }
-        }
-        return null;
-    }
-
-    @Override
-    public final int R(Object obj) {
-        int indexOf;
-        Integer valueOf = Integer.valueOf(((ms6) obj).C);
-        p72 p72Var = this.b;
-        if (p72Var.h.size() > 1 && (indexOf = p72Var.h.indexOf(valueOf)) >= 0) {
-            p72Var.h.remove(indexOf);
-            p72Var.c();
-            return indexOf;
-        }
-        return -1;
-    }
-
-    @Override
-    public final int S(int i) {
-        ms6 ms6Var;
-        if (i >= 0 && i < this.a.size() && (ms6Var = (ms6) this.a.get(i)) != null) {
-            return this.b.h.indexOf(Integer.valueOf(ms6Var.C));
-        }
-        return -1;
-    }
-
-    @Override
-    public final void X(int i) {
-        ms6 ms6Var;
-        ArrayList arrayList;
-        boolean z;
-        p72 p72Var = this.b;
-        ArrayList arrayList2 = p72Var.b;
-        if (i >= 0 && i < this.a.size() && (ms6Var = (ms6) this.a.get(i)) != null) {
-            int i2 = ms6Var.C;
-            p72Var.invalidate();
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                o72 o72Var = (o72) arrayList2.get(i3);
-                if (o72Var != null && (arrayList = o72Var.h) != null) {
-                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                        n72 n72Var = (n72) arrayList.get(i4);
-                        if (n72Var != null && n72Var.b.C == i2) {
-                            n72Var.f(ms6Var);
-                        }
-                    }
-                    k72 k72Var = o72Var.k;
-                    if (k72Var != null && ((ArrayList) k72Var.f) != null) {
-                        z = false;
-                        for (int i5 = 0; i5 < ((ArrayList) o72Var.k.f).size(); i5++) {
-                            if (((ms6) ((ArrayList) o72Var.k.f).get(i5)).C == i2) {
-                                ((ArrayList) o72Var.k.f).set(i5, ms6Var);
-                                z = true;
-                            }
-                        }
-                    } else {
-                        z = false;
-                    }
-                    if (z) {
-                        o72Var.b(o72Var.k, true);
-                    }
-                }
+            if ((i & 6) == 6) {
+                f2 = M2;
+            } else {
+                f2 = M;
             }
-            p72Var.g();
-            p72Var.invalidate();
+            if ((i & 10) == 10) {
+                f3 = M2;
+            } else {
+                f3 = M;
+            }
+            if ((i & 9) == 9) {
+                M = M2;
+            }
+            rectF2.set(f, f2, f3, M);
+            if (this.f == null) {
+                RectF rectF5 = new RectF();
+                this.f = rectF5;
+                rectF5.set(rectF);
+            }
+            if (this.p == null) {
+                RectF rectF6 = new RectF();
+                this.p = rectF6;
+                rectF6.set(rectF2);
+            }
+        } else if (z) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            this.j = pl.T1(this.j, this.k, c());
+            RectF rectF7 = this.f;
+            if (rectF7 != null) {
+                pl.X1(c(), rectF7, rectF, this.f);
+            }
+            this.k = 0.0f;
+            this.h = elapsedRealtime;
+        } else {
+            this.j = 0.0f;
+            this.k = 0.0f;
         }
     }
 
-    @Override
-    public final ArrayList d() {
-        return this.b.h;
-    }
-
-    @Override
-    public final boolean t() {
-        return false;
-    }
-
-    @Override
-    public final HashMap u() {
-        return this.b.d;
-    }
-
-    @Override
-    public final boolean w(int i) {
-        if (i >= 0 && i < this.a.size()) {
-            return this.b.h.contains(Integer.valueOf(((ms6) this.a.get(i)).C));
+    public final RectF e(float f) {
+        RectF rectF;
+        n72 n72Var = this.O;
+        int i = n72Var.m;
+        RectF rectF2 = this.y;
+        RectF rectF3 = this.g;
+        if (rectF3 != null && this.c != null) {
+            float f2 = (rectF3.left * n72Var.r) + n72Var.n;
+            float f3 = (rectF3.top * n72Var.s) + n72Var.p;
+            float width = rectF3.width() * n72Var.r;
+            float height = rectF3.height() * n72Var.s;
+            if (f < 1.0f && (rectF = this.f) != null) {
+                f2 = pl.T1((rectF.left * n72Var.r) + n72Var.n, f2, f);
+                f3 = pl.T1((this.f.top * n72Var.s) + n72Var.p, f3, f);
+                width = pl.T1(this.f.width() * n72Var.r, width, f);
+                height = pl.T1(this.f.height() * n72Var.s, height, f);
+            }
+            int i2 = this.i;
+            if ((i2 & 4) == 0) {
+                float f4 = i;
+                f3 += f4;
+                height -= f4;
+            }
+            if ((i2 & 8) == 0) {
+                height -= i;
+            }
+            if ((i2 & 1) == 0) {
+                float f5 = i;
+                f2 += f5;
+                width -= f5;
+            }
+            if ((i2 & 2) == 0) {
+                width -= i;
+            }
+            rectF2.set(f2, f3, width + f2, height + f3);
+            return rectF2;
         }
-        return false;
+        rectF2.set(0.0f, 0.0f, 0.0f, 0.0f);
+        return rectF2;
+    }
+
+    public final void f(ws6 ws6Var) {
+        o72 o72Var = this.O.z;
+        this.b = ws6Var;
+        if (ws6Var.b) {
+            this.r = pl.h0(ws6Var.E, false, false);
+        } else {
+            this.r = null;
+        }
+        ImageReceiver imageReceiver = this.c;
+        if (imageReceiver == null) {
+            this.c = new ImageReceiver(o72Var);
+            this.d = new ImageReceiver(o72Var);
+            imageReceiver = this.c;
+            imageReceiver.h1 = new g11(this, ws6Var, (byte) 27);
+        }
+        ImageReceiver imageReceiver2 = imageReceiver;
+        int i = ws6Var.C;
+        String str = ws6Var.c;
+        if (str != null) {
+            imageReceiver2.Z(lr5.g(str), null, null, null, lvb.R4, 0L, null, null, 0);
+        } else if (ws6Var.I != null) {
+            if (ws6Var.b) {
+                StringBuilder l = io9.l(i, "vthumb://", ":");
+                l.append(ws6Var.I);
+                imageReceiver2.Z(lr5.g(l.toString()), null, null, null, lvb.R4, 0L, null, null, 0);
+                this.c.u0 = true;
+                return;
+            }
+            imageReceiver2.o0(ws6Var.J, 0, true);
+            ImageReceiver imageReceiver3 = this.c;
+            StringBuilder l2 = io9.l(i, "thumb://", ":");
+            l2.append(ws6Var.I);
+            imageReceiver3.Z(lr5.g(l2.toString()), null, null, null, lvb.R4, 0L, null, null, 0);
+        } else {
+            imageReceiver2.g0(lvb.R4);
+        }
     }
 }

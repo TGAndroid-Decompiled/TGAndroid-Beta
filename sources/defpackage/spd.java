@@ -1,6 +1,3 @@
 package defpackage;
-public abstract class spd {
-    public static final Object a = new Object();
-    public static boolean b;
-    public static int c;
+public final class spd extends du9 {
 }

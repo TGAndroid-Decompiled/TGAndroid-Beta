@@ -1,15 +1,13 @@
 package defpackage;
+public final class g5d extends j5d {
+    public final ju d;
 
-import java.net.Socket;
-public final class g5d {
-    public final int a;
-    public final Socket b;
-    public long c = 4194304;
-    public long d = 4194304;
-    public boolean e;
+    public g5d(ju juVar) {
+        this.d = juVar;
+    }
 
-    public g5d(int i, Socket socket) {
-        this.a = i;
-        this.b = socket;
+    public final void a() {
+        invalidateSelf();
+        this.d.P.setContentDescription(ag6.M0(2131750539, null));
     }
 }

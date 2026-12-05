@@ -1,17 +1,42 @@
 package defpackage;
+public final class ude {
+    public final byte a;
 
-import com.google.android.gms.common.api.Status;
-public final class ude implements tj9 {
-    public final Status a;
-    public final int b;
-
-    public ude(Status status, int i) {
-        this.a = status;
-        this.b = i;
+    public static int a(long j, byte[] bArr, int i, int i2) {
+        int i3;
+        if (i2 != 0) {
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    byte a = sce.a(j, bArr);
+                    byte a2 = sce.a(j + 1, bArr);
+                    ude udeVar = jde.a;
+                    if (i > -12 || a > -65 || a2 > -65) {
+                        return -1;
+                    }
+                    i ^= a << 8;
+                    i3 = a2 << 16;
+                } else {
+                    ea5.h();
+                    return 0;
+                }
+            } else {
+                byte a3 = sce.a(j, bArr);
+                ude udeVar2 = jde.a;
+                if (i > -12 || a3 > -65) {
+                    return -1;
+                }
+                i3 = a3 << 8;
+            }
+            return i ^ i3;
+        }
+        ude udeVar3 = jde.a;
+        if (i > -12) {
+            return -1;
+        }
+        return i;
     }
 
-    @Override
-    public final Status a() {
-        return this.a;
+    public final boolean b(byte[] r22, int r23, int r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ude.b(byte[], int, int):boolean");
     }
 }

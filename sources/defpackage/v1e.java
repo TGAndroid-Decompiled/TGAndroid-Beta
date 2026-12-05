@@ -1,33 +1,32 @@
 package defpackage;
-public final class v1e extends kde {
-    private static final v1e zzb;
-    private int zzd;
-    private String zze = "";
+public final class v1e implements n3e {
+    public n3e[] a;
 
-    static {
-        v1e v1eVar = new v1e();
-        zzb = v1eVar;
-        kde.k(v1e.class, v1eVar);
+    @Override
+    public final boolean zza(Class cls) {
+        for (n3e n3eVar : this.a) {
+            if (n3eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new mbe(zzb);
-                }
-                return new v1e();
+    public final d7e zzb(Class cls) {
+        n3e[] n3eVarArr;
+        String str;
+        for (n3e n3eVar : this.a) {
+            if (n3eVar.zza(cls)) {
+                return n3eVar.zzb(cls);
             }
-            return new cme(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
-        return (byte) 1;
+        String name = cls.getName();
+        if (name.length() != 0) {
+            str = "No factory is available for message type: ".concat(name);
+        } else {
+            str = new String("No factory is available for message type: ");
+        }
+        throw new UnsupportedOperationException(str);
     }
 }

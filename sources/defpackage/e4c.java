@@ -1,28 +1,26 @@
 package defpackage;
-public final class e4c implements Runnable {
-    public final byte a;
-    public final q4c b;
-    public final long c;
-
-    public e4c(q4c q4cVar, long j, byte b) {
-        this.a = b;
-        this.b = q4cVar;
-        this.c = j;
+public enum e4c extends f4c {
+    public e4c() {
+        super("EndTagOpen", 8);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        q4c q4cVar = this.b;
-        switch (b) {
-            case 0:
-                q4cVar.c.put(j, 0);
-                q4cVar.getNotificationCenter().k(323, Long.valueOf(j), Boolean.FALSE);
-                return;
-            default:
-                q4cVar.n(0, j, false);
-                return;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        boolean j = jl1Var.j();
+        a2c a2cVar = f4c.a;
+        if (j) {
+            p1cVar.l(this);
+            p1cVar.h("</");
+            p1cVar.c = a2cVar;
+        } else if (jl1Var.o()) {
+            p1cVar.d(false);
+            p1cVar.c = f4c.r;
+        } else if (jl1Var.m('>')) {
+            p1cVar.m(this);
+            p1cVar.a(a2cVar);
+        } else {
+            p1cVar.m(this);
+            p1cVar.a(f4c.g0);
         }
     }
 }

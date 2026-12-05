@@ -1,29 +1,27 @@
 package defpackage;
 
-import android.view.View;
-public final class dl6 implements View.OnClickListener {
-    public final byte a = 0;
-    public final gl6 b;
+import android.content.Context;
+public final class dl6 extends ql2 {
+    public final byte h;
+    public final gl6 n;
 
-    public dl6(gl6 gl6Var) {
-        this.b = gl6Var;
+    public dl6(gl6 gl6Var, Context context, byte b) {
+        super(context);
+        this.h = b;
+        this.n = gl6Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        gl6 gl6Var = this.b;
+    public final void a() {
+        byte b = this.h;
+        gl6 gl6Var = this.n;
         switch (b) {
             case 0:
-                gl6Var.a();
+                gl6Var.h(null);
                 return;
             default:
-                gl6Var.a();
+                gl6Var.h(null);
                 return;
         }
-    }
-
-    public dl6(gl6 gl6Var, oz3 oz3Var) {
-        this.b = gl6Var;
     }
 }

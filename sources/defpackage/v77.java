@@ -1,44 +1,64 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class v77 extends View {
-    public final ArrayList a;
-    public final int b;
-    public final ViewGroup c;
-    public final rc6 d;
-
-    public v77(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.a = new ArrayList();
-        this.d = new rc6(this, (byte) 25);
-        this.c = viewGroup;
-        this.b = i;
-    }
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class v77 extends Drawable {
+    public Paint a;
+    public Paint b;
+    public long c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public long l;
+    public ld2 m;
 
     public final void a() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        rc6 rc6Var = this.d;
-        int i = this.b;
-        if (isEmpty && getVisibility() != 8) {
-            es7.f(i).e.remove(rc6Var);
-            es7.f(i).d(rc6Var);
-        } else if (!arrayList.isEmpty() && getVisibility() != 0) {
-            es7.f(i).e.remove(rc6Var);
-            setVisibility(0);
-        }
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        float centerX = bounds.centerX();
+        float centerY = bounds.centerY();
+        float f = bounds.left - centerX;
+        float f2 = bounds.top - centerY;
+        this.g = (float) Math.ceil(Math.sqrt(tg4.A(i2, centerY, f2, f * (i - centerX))));
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((u77) arrayList.get(i)).a(canvas);
-            }
-        }
+    public final void draw(android.graphics.Canvas r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.v77.draw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        a();
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+    }
+
+    @Override
+    public final void setBounds(Rect rect) {
+        super.setBounds(rect);
+        a();
     }
 }

@@ -42,11 +42,11 @@ public final class wj {
     public static wj k(double d, xj xjVar) {
         xj xjVar2 = xj.b;
         if (xjVar == xjVar2) {
-            return new wj((long) ((d / ah7.s1(ygc.t0).n4.k.i) * 1.0E9d), xjVar2).o(2);
+            return new wj((long) ((d / kh7.s1(nic.t0).n4.k.i) * 1.0E9d), xjVar2).o(2);
         }
         xj xjVar3 = xj.a;
         if (xjVar == xjVar3) {
-            return new wj((long) (((d * 100000.0d) / ah7.s1(ygc.t0).n4.B3.i) * 1.0E9d), xjVar3).o(0);
+            return new wj((long) (((d * 100000.0d) / kh7.s1(nic.t0).n4.C3.i) * 1.0E9d), xjVar3).o(0);
         }
         return h(0L, xjVar);
     }
@@ -89,7 +89,7 @@ public final class wj {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(qf6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(ag6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -129,10 +129,10 @@ public final class wj {
     public final double f() {
         xj xjVar = this.a;
         if (xjVar == xj.a) {
-            return ((c() / 1000.0d) * ah7.s1(ygc.t0).n4.B3.i) / 100.0d;
+            return ((c() / 1000.0d) * kh7.s1(nic.t0).n4.C3.i) / 100.0d;
         }
         if (xjVar == xj.b) {
-            return c() * ah7.s1(ygc.t0).n4.k.i;
+            return c() * kh7.s1(nic.t0).n4.k.i;
         }
         return 0.0d;
     }
@@ -144,20 +144,20 @@ public final class wj {
             int ordinal = xjVar.ordinal();
             if (ordinal != 0) {
                 if (ordinal == 1) {
-                    return qf6.H(' ', "TonCount", (int) a());
+                    return ag6.H(' ', "TonCount", (int) a());
                 }
                 return "";
             }
-            return qf6.H(' ', "StarsCount", (int) a());
+            return ag6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = xjVar.ordinal();
         if (ordinal2 != 0) {
             if (ordinal2 != 1) {
                 return "";
             }
-            return qf6.a0(null, null, 2131743686, b());
+            return ag6.a0(null, null, 2131743644, b());
         }
-        return qf6.a0(null, null, 2131744753, b());
+        return ag6.a0(null, null, 2131744711, b());
     }
 
     public final boolean l() {

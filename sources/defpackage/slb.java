@@ -1,3 +1,4 @@
 package defpackage;
-public final class slb extends IllegalArgumentException {
+public interface slb extends mb3 {
+    void b(long j);
 }

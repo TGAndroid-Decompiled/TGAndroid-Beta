@@ -55,7 +55,7 @@ public class em extends Drawable {
     }
 
     public static int f() {
-        if (mka.o() == 0) {
+        if (tla.o() == 0) {
             return 0;
         }
         return 2;
@@ -152,7 +152,7 @@ public class em extends Drawable {
                                 }
                                 m.start();
                             } else {
-                                l79 y = vlVar.y();
+                                u89 y = vlVar.y();
                                 if (y != null) {
                                     y.start();
                                 }
@@ -188,8 +188,8 @@ public class em extends Drawable {
     }
 
     public static void w() {
-        t = hc6.e(16388);
-        u = hc6.e(8200);
+        t = rc6.e(16388);
+        u = rc6.e(8200);
     }
 
     public final void a(mm mmVar) {
@@ -206,7 +206,7 @@ public class em extends Drawable {
     }
 
     public final void b(View view) {
-        if (!(view instanceof a6a)) {
+        if (!(view instanceof i7a)) {
             this.m = false;
             ArrayList arrayList = this.b;
             if (arrayList == null) {
@@ -234,7 +234,7 @@ public class em extends Drawable {
         if (this.e == null) {
             return false;
         }
-        if (!k() && !u87.C4(this.e)) {
+        if (!k() && !e97.C4(this.e)) {
             z = false;
         }
         this.n = Boolean.valueOf(z);
@@ -369,7 +369,7 @@ public class em extends Drawable {
             }
         }
         this.j = true;
-        vlVar.g0(tx3.g(str));
+        vlVar.g0(ux3.g(str));
         this.k.B0 = true;
     }
 
@@ -418,7 +418,7 @@ public class em extends Drawable {
         if (document == null) {
             V = "null";
         } else {
-            V = u87.V(document, null, null);
+            V = e97.V(document, null, null);
         }
         return a10.k(sb, V, "}");
     }
@@ -469,12 +469,12 @@ public class em extends Drawable {
     public final void x() {
         int i = this.g;
         if (i != 0 && i != 26) {
-            TextPaint[] textPaintArr = wtb.y2;
+            TextPaint[] textPaintArr = lvb.y2;
             if (textPaintArr != null && (i == 1 || i == 4 || i == 19 || i == 20)) {
-                this.d = (int) (((Math.abs(wtb.y2[2].descent()) + Math.abs(textPaintArr[2].ascent())) * 1.15f) / pl.p);
+                this.d = (int) (((Math.abs(lvb.y2[2].descent()) + Math.abs(textPaintArr[2].ascent())) * 1.15f) / pl.p);
                 return;
             } else if (textPaintArr != null && i == 8) {
-                this.d = (int) (((Math.abs(wtb.y2[0].descent()) + Math.abs(textPaintArr[0].ascent())) * 1.15f) / pl.p);
+                this.d = (int) (((Math.abs(lvb.y2[0].descent()) + Math.abs(textPaintArr[0].ascent())) * 1.15f) / pl.p);
                 return;
             } else if (i != 14 && i != 15 && i != 17) {
                 if (i != 11 && i != 22) {
@@ -502,7 +502,7 @@ public class em extends Drawable {
                 return;
             }
         }
-        this.d = (int) (((Math.abs(wtb.o2.descent()) + Math.abs(wtb.o2.ascent())) * 1.15f) / pl.p);
+        this.d = (int) (((Math.abs(lvb.o2.descent()) + Math.abs(lvb.o2.ascent())) * 1.15f) / pl.p);
     }
 
     public em(int i, int i2, TLRPC.Document document) {

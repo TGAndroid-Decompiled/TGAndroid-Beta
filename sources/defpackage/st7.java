@@ -1,291 +1,72 @@
 package defpackage;
 
-import android.media.SoundPool;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.util.Pair;
-import android.util.SparseArray;
+import android.app.PendingIntent;
+import android.os.Bundle;
+import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-public final class st7 implements Runnable {
-    public final byte a;
-    public final fu7 b;
+public final class st7 {
+    public final IconCompat a;
+    public final CharSequence b;
+    public final PendingIntent c;
+    public boolean d;
+    public final Bundle e;
+    public ArrayList f;
+    public byte g;
+    public boolean h;
 
-    public st7(fu7 fu7Var, byte b) {
-        this.a = b;
-        this.b = fu7Var;
+    public st7(int i, PendingIntent pendingIntent, String str) {
+        IconCompat e;
+        if (i == 0) {
+            e = null;
+        } else {
+            e = IconCompat.e(null, "", i);
+        }
+        Bundle bundle = new Bundle();
+        this.d = true;
+        this.h = true;
+        this.a = e;
+        this.b = eu7.c(str);
+        this.c = pendingIntent;
+        this.e = bundle;
+        this.f = null;
+        this.d = true;
+        this.g = (byte) 0;
+        this.h = true;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        fu7 fu7Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = fu7Var.a;
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    u87 u87Var = (u87) arrayList.get(i);
-                    long B0 = u87.B0(u87Var.k);
-                    TLRPC.Message message = u87Var.k;
-                    if ((!message.mentioned || !(message.action instanceof TLRPC.TL_messageActionPinMessage)) && !vh3.B(B0) && (u87Var.k.peer_id.channel_id == 0 || u87Var.A4())) {
-                        arrayList2.add(0, u87Var);
-                    }
-                }
-                if (!arrayList2.isEmpty() && !pl.p2(false) && !mka.A) {
-                    pl.e3(new ut7(fu7Var, arrayList2, (byte) 0));
-                    return;
-                }
-                return;
-            case 1:
-                int i2 = Calendar.getInstance().get(11);
-                if (i2 >= 11 && i2 <= 22) {
-                    fu7.m0.b(fu7Var.e0, null);
-                    fu7Var.Z(true);
-                    return;
-                }
-                fu7Var.R();
-                return;
-            case 2:
-                fu7Var.z();
-                return;
-            case 3:
-                try {
-                    if (Math.abs(SystemClock.elapsedRealtime() - fu7Var.X) > 100) {
-                        fu7Var.X = SystemClock.elapsedRealtime();
-                        if (fu7Var.Y == null) {
-                            SoundPool soundPool = new SoundPool(3, 1, 0);
-                            fu7Var.Y = soundPool;
-                            soundPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() {
-                                @Override
-                                public final void onLoadComplete(SoundPool soundPool2, int i3, int i4) {
-                                    switch (r1) {
-                                        case 0:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    return;
-                                                } catch (Exception e) {
-                                                    ve4.g(e, true);
-                                                    return;
-                                                }
-                                            }
-                                            return;
-                                        default:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    return;
-                                                } catch (Exception e2) {
-                                                    ve4.g(e2, true);
-                                                    return;
-                                                }
-                                            }
-                                            return;
-                                    }
-                                }
-                            });
-                        }
-                        int i3 = fu7Var.a0;
-                        if (i3 == 0 && !fu7Var.c0) {
-                            fu7Var.c0 = true;
-                            i3 = fu7Var.Y.load(a.b, 2131624200, 1);
-                            fu7Var.a0 = i3;
-                        }
-                        int i4 = i3;
-                        if (i4 != 0) {
-                            try {
-                                fu7Var.Y.play(i4, 1.0f, 1.0f, 1, 0, 1.0f);
-                                return;
-                            } catch (Exception e) {
-                                ve4.g(e, true);
-                                return;
-                            }
-                        }
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
-            case 4:
-                fu7Var.Z(false);
-                return;
-            case 5:
-                fu7Var.getClass();
-                if (Math.abs(SystemClock.elapsedRealtime()) > 500) {
-                    try {
-                        if (fu7Var.Y == null) {
-                            SoundPool soundPool2 = new SoundPool(3, 1, 0);
-                            fu7Var.Y = soundPool2;
-                            soundPool2.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() {
-                                @Override
-                                public final void onLoadComplete(SoundPool soundPool22, int i32, int i42) {
-                                    switch (r1) {
-                                        case 0:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    return;
-                                                } catch (Exception e3) {
-                                                    ve4.g(e3, true);
-                                                    return;
-                                                }
-                                            }
-                                            return;
-                                        default:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    return;
-                                                } catch (Exception e22) {
-                                                    ve4.g(e22, true);
-                                                    return;
-                                                }
-                                            }
-                                            return;
-                                    }
-                                }
-                            });
-                        }
-                        int i5 = fu7Var.Z;
-                        if (i5 == 0 && !fu7Var.b0) {
-                            fu7Var.b0 = true;
-                            i5 = fu7Var.Y.load(a.b, 2131624197, 1);
-                            fu7Var.Z = i5;
-                        }
-                        int i6 = i5;
-                        if (i6 != 0) {
-                            try {
-                                fu7Var.Y.play(i6, 1.0f, 1.0f, 1, 0, 1.0f);
-                                return;
-                            } catch (Exception e3) {
-                                ve4.g(e3, true);
-                                return;
-                            }
-                        }
-                        return;
-                    } catch (Exception e4) {
-                        ve4.g(e4, true);
-                        return;
-                    }
-                }
-                return;
-            case 6:
-                bm6 bm6Var = fu7Var.c;
-                ArrayList arrayList3 = fu7Var.a;
-                int i7 = 0;
-                boolean z = false;
-                while (i7 < arrayList3.size()) {
-                    u87 u87Var2 = (u87) arrayList3.get(i7);
-                    if (u87Var2 != null && u87Var2.J) {
-                        arrayList3.remove(i7);
-                        i7--;
-                        SparseArray sparseArray = (SparseArray) bm6Var.f(u87.B0(u87Var2.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(u87Var2.f1());
-                            if (sparseArray.size() <= 0) {
-                                bm6Var.l(u87.B0(u87Var2.k));
-                            }
-                        }
-                        z = true;
-                    }
-                    i7++;
-                }
-                pj7 messagesStorage = fu7Var.getMessagesStorage();
-                messagesStorage.a.b(new mh7(messagesStorage, (byte) 17));
-                if (z) {
-                    fu7Var.Z(false);
-                    return;
-                }
-                return;
-            case 7:
-                fu7Var.A();
-                return;
-            case 8:
-                ArrayList arrayList4 = fu7Var.E;
-                boolean isEmpty = arrayList4.isEmpty();
-                arrayList4.clear();
-                fu7Var.F.b();
-                pj7 messagesStorage2 = fu7Var.getMessagesStorage();
-                messagesStorage2.a.b(new mh7(messagesStorage2, (byte) 16));
-                if (!isEmpty) {
-                    fu7Var.Z(false);
-                    return;
-                }
-                return;
-            case 9:
-                bm6 bm6Var2 = fu7Var.h;
-                fu7.m0.b(fu7Var.e0, null);
-                fu7Var.n.b();
-                for (int i8 = 0; i8 < bm6Var2.m(); i8++) {
-                    fu7.m0.b(((Integer) bm6Var2.n(i8)).intValue(), null);
-                }
-                bm6Var2.b();
-                return;
-            case 10:
-                fu7Var.S(fu7Var.t());
-                return;
-            case 11:
-                ArrayList arrayList5 = fu7Var.E;
-                long currentTimeMillis = System.currentTimeMillis();
-                int i9 = 0;
-                boolean z2 = false;
-                while (i9 < arrayList5.size()) {
-                    eu7 eu7Var = (eu7) arrayList5.get(i9);
-                    Iterator it = eu7Var.c.entrySet().iterator();
-                    while (it.hasNext()) {
-                        if (currentTimeMillis >= ((Long) ((Pair) ((Map.Entry) it.next()).getValue()).second).longValue()) {
-                            it.remove();
-                            z2 = true;
-                        }
-                    }
-                    if (z2) {
-                        if (eu7Var.c.isEmpty()) {
-                            pj7 messagesStorage3 = fu7Var.getMessagesStorage();
-                            messagesStorage3.a.b(new ri7(messagesStorage3, eu7Var.a, (byte) 2));
-                            arrayList5.remove(i9);
-                            i9--;
-                        } else {
-                            pj7 messagesStorage4 = fu7Var.getMessagesStorage();
-                            messagesStorage4.a.b(new hd7(messagesStorage4, eu7Var, (byte) 26));
-                        }
-                    }
-                    i9++;
-                }
-                if (z2) {
-                    fu7Var.Z(false);
-                }
-                fu7Var.d0();
-                return;
-            case 12:
-                PowerManager.WakeLock wakeLock = fu7Var.W;
-                ArrayList arrayList6 = fu7Var.b;
-                if (e21.a) {
-                    ve4.b("delay reached");
-                }
-                if (!arrayList6.isEmpty()) {
-                    fu7Var.Z(true);
-                    arrayList6.clear();
-                }
-                try {
-                    if (wakeLock.isHeld()) {
-                        wakeLock.release();
-                        return;
-                    }
-                    return;
-                } catch (Exception e5) {
-                    ve4.g(e5, true);
-                    return;
-                }
-            default:
-                fu7Var.getNotificationCenter().a(fu7Var, 143);
-                return;
+    public final void a(ig9 ig9Var) {
+        ArrayList arrayList = this.f;
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.f = arrayList;
         }
+        arrayList.add(ig9Var);
+    }
+
+    public final tt7 b() {
+        ig9[] ig9VarArr;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = this.f;
+        if (arrayList3 != null) {
+            int size = arrayList3.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList3.get(i);
+                i++;
+                ig9 ig9Var = (ig9) obj;
+                ig9Var.getClass();
+                arrayList2.add(ig9Var);
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            ig9[] ig9VarArr2 = (ig9[]) arrayList.toArray(new ig9[arrayList.size()]);
+        }
+        if (arrayList2.isEmpty()) {
+            ig9VarArr = null;
+        } else {
+            ig9VarArr = (ig9[]) arrayList2.toArray(new ig9[arrayList2.size()]);
+        }
+        return new tt7(this.a, this.b, this.c, this.e, ig9VarArr, this.d, this.g, this.h);
     }
 }

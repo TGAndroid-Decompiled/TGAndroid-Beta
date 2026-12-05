@@ -1,24 +1,82 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Rect;
 import android.view.View;
-public final class y32 extends x86 {
-    public final z32 r;
+import androidx.recyclerview.widget.RecyclerView;
+public final class y32 extends wg4 {
+    public final byte U;
+    public final k22 V;
 
-    public y32(z32 z32Var, Context context) {
-        super(context);
-        this.r = z32Var;
+    public y32(c62 c62Var, su suVar) {
+        super(0, 0, suVar);
+        this.U = (byte) 2;
+        this.V = c62Var;
     }
 
     @Override
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        k42 k42Var = (k42) this.r.V;
-        return ep9.f(8.0f, k42Var.L.getPaddingTop() - k42Var.d.T.c, k);
+    public final int[] t(View view, Rect rect) {
+        switch (this.U) {
+            case 3:
+                int B = this.n - B();
+                int top = (view.getTop() + rect.top) - view.getScrollY();
+                int min = Math.min(0, top);
+                int max = Math.max(0, (rect.height() + top) - B);
+                if (min == 0) {
+                    min = Math.min(top, max);
+                }
+                return new int[]{0, min};
+            default:
+                return super.t(view, rect);
+        }
     }
 
     @Override
-    public final int m(int i) {
-        return super.m(i) << 1;
+    public final void u0(RecyclerView recyclerView, re9 re9Var, int i) {
+        switch (this.U) {
+            case 0:
+                x32 x32Var = new x32(this, recyclerView.getContext());
+                x32Var.a = i;
+                v0(x32Var);
+                return;
+            case 1:
+                r42 r42Var = new r42(this, recyclerView.getContext());
+                r42Var.a = i;
+                v0(r42Var);
+                return;
+            case 2:
+                x52 x52Var = new x52(this, recyclerView.getContext());
+                x52Var.a = i;
+                v0(x52Var);
+                return;
+            case 3:
+                f82 f82Var = new f82(this, recyclerView.getContext());
+                f82Var.a = i;
+                v0(f82Var);
+                return;
+            default:
+                p82 p82Var = new p82(this, recyclerView.getContext());
+                p82Var.a = i;
+                v0(p82Var);
+                return;
+        }
+    }
+
+    @Override
+    public final void y0(re9 re9Var, int[] iArr) {
+        switch (this.U) {
+            case 2:
+                super.y0(re9Var, iArr);
+                iArr[1] = Math.max(iArr[1], ((c62) this.V).g0.getHeight());
+                return;
+            default:
+                super.y0(re9Var, iArr);
+                return;
+        }
+    }
+
+    public y32(k22 k22Var, int i, td9 td9Var, byte b) {
+        super(i, 0, td9Var);
+        this.U = b;
+        this.V = k22Var;
     }
 }

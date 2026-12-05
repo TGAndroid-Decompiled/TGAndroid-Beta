@@ -1,4 +1,14 @@
 package defpackage;
-public interface ric {
-    Object a(Object obj);
+
+import java.util.ArrayList;
+public final class ric {
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+
+    public ric(int i) {
+        this.a = i;
+    }
 }

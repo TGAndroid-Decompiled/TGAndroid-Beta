@@ -1,103 +1,79 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
+import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-public final class wh1 implements RequestDelegate {
-    public final byte a;
-    public final qic b;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+public final class wh1 implements Runnable {
+    public final byte a = 1;
+    public final TLObject b;
+    public final TLRPC.TL_error c;
+    public final fkc d;
 
-    public wh1(qic qicVar, byte b) {
-        this.a = b;
-        this.b = qicVar;
+    public wh1(o4b o4bVar, TLObject tLObject, TLRPC.TL_error tL_error, fkc fkcVar) {
+        this.b = tLObject;
+        this.c = tL_error;
+        this.d = fkcVar;
     }
 
     @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        TLRPC.ChannelParticipant channelParticipant;
+    public final void run() {
+        String str;
         byte b = this.a;
-        final qic qicVar = this.b;
+        fkc fkcVar = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.b;
         switch (b) {
             case 0:
-                pl.e3(new xh1(tLObject, qicVar, tL_error));
-                return;
-            case 1:
-                if (tLObject instanceof TLRPC.TL_channels_channelParticipant) {
-                    channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject).participant;
-                } else {
-                    channelParticipant = null;
+                if (tLObject != null) {
+                    fkcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
+                    return;
                 }
-                qicVar.a(channelParticipant);
-                return;
-            case 2:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        boolean z;
-                        byte b2 = r3;
-                        qic qicVar2 = qicVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
-                                    qicVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
-                                    return;
-                                } else {
-                                    qicVar2.a(0L);
-                                    return;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    iw6.d0(ygc.t0).M1(tL_messages_stickerSet, true);
-                                    if (!iw6.d0(ygc.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        iw6.d0(ygc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                qicVar2.a(Boolean.valueOf(z));
-                                return;
-                        }
+                e Q = LaunchActivity.Q();
+                if (tL_error != null && Q != null && "CHANNEL_PRIVATE".equals(tL_error.text)) {
+                    LaunchActivity launchActivity = LaunchActivity.H1;
+                    if (launchActivity == null || !launchActivity.isFinishing()) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
+                        String M0 = ag6.M0(2131689472, null);
+                        qd qdVar = alertDialog$Builder.a;
+                        qdVar.S = M0;
+                        HashMap hashMap = new HashMap();
+                        int i = lvb.L5;
+                        hashMap.put("info1", Integer.valueOf(lvb.w0(null, i, false)));
+                        hashMap.put("info2", Integer.valueOf(lvb.w0(null, i, false)));
+                        alertDialog$Builder.l(2131624110, 52, lvb.w0(null, i, false), hashMap);
+                        qdVar.X = true;
+                        qdVar.S = ag6.M0(2131752291, null);
+                        qdVar.U = ag6.M0(2131752407, null);
+                        a10.u(null, 2131751998, alertDialog$Builder, null);
                     }
-                });
+                } else {
+                    c41.Y().g0(tL_error, false);
+                }
+                fkcVar.a(null);
                 return;
             default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        boolean z;
-                        byte b2 = r3;
-                        qic qicVar2 = qicVar;
-                        TLObject tLObject2 = tLObject;
-                        switch (b2) {
-                            case 0:
-                                if (tLObject2 instanceof TL_account.paidMessagesRevenue) {
-                                    qicVar2.a(Long.valueOf(((TL_account.paidMessagesRevenue) tLObject2).stars_amount));
-                                    return;
-                                } else {
-                                    qicVar2.a(0L);
-                                    return;
-                                }
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
-                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
-                                    z = true;
-                                    iw6.d0(ygc.t0).M1(tL_messages_stickerSet, true);
-                                    if (!iw6.d0(ygc.t0).D0(tL_messages_stickerSet.set.id, true)) {
-                                        iw6.d0(ygc.t0).i2(null, tL_messages_stickerSet, 2, null, false, false);
-                                    }
-                                } else {
-                                    z = false;
-                                }
-                                qicVar2.a(Boolean.valueOf(z));
-                                return;
-                        }
+                if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
+                    if (tL_error == null) {
+                        str = "NO_PAYMENT_FORM";
+                    } else {
+                        str = tL_error.text;
                     }
-                });
+                    o4b.c(str);
+                    fkcVar.a(null);
+                    return;
+                }
+                fkcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
                 return;
         }
+    }
+
+    public wh1(TLObject tLObject, fkc fkcVar, TLRPC.TL_error tL_error) {
+        this.b = tLObject;
+        this.d = fkcVar;
+        this.c = tL_error;
     }
 }

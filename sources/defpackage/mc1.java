@@ -8,12 +8,12 @@ import android.graphics.RectF;
 import android.view.KeyEvent;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-public final class mc1 extends a67 {
+public final class mc1 extends k67 {
     public final byte W;
     public final KeyEvent.Callback a0;
 
-    public mc1(KeyEvent.Callback callback, Context context, long j, e eVar, stb stbVar, byte b) {
-        super(context, j, 0L, eVar, stbVar);
+    public mc1(KeyEvent.Callback callback, Context context, long j, e eVar, hvb hvbVar, byte b) {
+        super(context, j, 0L, eVar, hvbVar);
         this.W = b;
         this.a0 = callback;
     }
@@ -62,7 +62,7 @@ public final class mc1 extends a67 {
     public final void i() {
         switch (this.W) {
             case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((x22) this.a0).p1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
                 if (chatAttachAlertPhotoLayout != null) {
                     chatAttachAlertPhotoLayout.k0();
                     return;
@@ -77,7 +77,7 @@ public final class mc1 extends a67 {
     public final void n(boolean z) {
         switch (this.W) {
             case 1:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((x22) this.a0).p1;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((w22) this.a0).p1;
                 if (chatAttachAlertPhotoLayout != null) {
                     chatAttachAlertPhotoLayout.k0();
                     return;

@@ -1,222 +1,241 @@
 package defpackage;
 
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.Rect;
+import android.os.RemoteException;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-public final class c5c extends d6 {
-    public final Context a;
-    public final r5c b;
+import java.util.LinkedList;
+import java.util.concurrent.Executor;
+public final class c5c implements l39 {
+    public final Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public c5c(r5c r5cVar, Context context) {
-        this.b = r5cVar;
+    public c5c(Context context) {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        this.d = layoutParams;
+        this.e = new Rect();
+        this.f = new int[2];
+        this.h = new int[2];
         this.a = context;
+        View inflate = LayoutInflater.from(context).inflate(2131492891, (ViewGroup) null);
+        this.b = inflate;
+        this.c = (TextView) inflate.findViewById(2131296515);
+        layoutParams.setTitle(c5c.class.getSimpleName());
+        layoutParams.packageName = context.getPackageName();
+        layoutParams.type = 1002;
+        layoutParams.width = -2;
+        layoutParams.height = -2;
+        layoutParams.format = -3;
+        layoutParams.windowAnimations = 2131755014;
+        layoutParams.flags = 24;
+    }
+
+    public static void d(FrameLayout frameLayout) {
+        b45 b45Var = b45.e;
+        Context context = frameLayout.getContext();
+        int c = b45Var.c(context, c45.a);
+        String b = mfd.b(context, c);
+        String c2 = mfd.c(context, c);
+        LinearLayout linearLayout = new LinearLayout(frameLayout.getContext());
+        linearLayout.setOrientation(1);
+        linearLayout.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
+        frameLayout.addView(linearLayout);
+        TextView textView = new TextView(frameLayout.getContext());
+        textView.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
+        textView.setText(b);
+        linearLayout.addView(textView);
+        Intent a = b45Var.a(c, context, null);
+        if (a != null) {
+            Button button = new Button(context);
+            button.setId(16908313);
+            button.setLayoutParams(new FrameLayout.LayoutParams(-2, -2));
+            button.setText(c2);
+            linearLayout.addView(button);
+            button.setOnClickListener(new xe3(context, a));
+        }
+    }
+
+    public final void a() {
+        c(null);
+        ny5 ny5Var = (ny5) this.c;
+        if (ny5Var != null) {
+            ny5Var.v();
+            this.c = null;
+        }
+        this.d = null;
+        this.e = null;
+        this.f = null;
+    }
+
+    public final void b(zs9 zs9Var, ArrayList arrayList) {
+        hvb hvbVar = (hvb) this.b;
+        LinearLayout linearLayout = (LinearLayout) this.d;
+        if (linearLayout != null) {
+            linearLayout.removeAllViews();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                bm9 bm9Var = (bm9) obj;
+                w79 w79Var = new w79(zs9Var.getContext(), bm9Var, hvbVar);
+                w79Var.setPadding(pl.M(8.0f), 0, pl.M(12.0f), 0);
+                w79Var.setBackground(lvb.Y(lvb.v0(lvb.i6, hvbVar), 0, 0));
+                w79Var.setOnClickListener(new d05(this, zs9Var, bm9Var, (byte) 18));
+                ((LinearLayout) this.d).addView(w79Var, j0f.o(-1, 48));
+            }
+        }
+    }
+
+    public final void c(zs9 zs9Var) {
+        zs9 zs9Var2 = (zs9) this.h;
+        if (zs9Var2 != zs9Var) {
+            if (zs9Var2 != null) {
+                zs9Var2.setShowCommandBackground(false);
+            }
+            this.h = zs9Var;
+            if (zs9Var != null) {
+                zs9Var.setShowCommandBackground(true);
+            }
+        }
+    }
+
+    public final void e(zs9 zs9Var, String str) {
+        ny5 ny5Var;
+        ny5 ny5Var2;
+        if (str == null) {
+            a();
+            return;
+        }
+        ArrayList a = bm9.a(str);
+        if (a.isEmpty()) {
+            a();
+            return;
+        }
+        c(zs9Var);
+        if (((zs9) this.f) == zs9Var && a.equals((ArrayList) this.e) && (ny5Var2 = (ny5) this.c) != null && ny5Var2.G()) {
+            return;
+        }
+        if (((zs9) this.f) == zs9Var && (ny5Var = (ny5) this.c) != null && ny5Var.G() && ((LinearLayout) this.d) != null) {
+            this.e = a;
+            b(zs9Var, a);
+            ((ny5) this.c).R();
+            return;
+        }
+        a();
+        c(zs9Var);
+        this.f = zs9Var;
+        this.e = a;
+        LinearLayout linearLayout = new LinearLayout(zs9Var.getContext());
+        this.d = linearLayout;
+        linearLayout.setOrientation(1);
+        b(zs9Var, a);
+        ny5 d = ((cm9) this.a).d(zs9Var.getEditText());
+        d.g0 = true;
+        d.s = (short) 0;
+        d.t = false;
+        d.r((LinearLayout) this.d, j0f.o(220, -2));
+        d.o0 = pl.M(240.0f);
+        d.i = (byte) 3;
+        d.d0(-pl.M(12.0f), 0.0f);
+        d.p = new l79(this, (byte) 15);
+        d.v0 = true;
+        if (d.G()) {
+            d.F();
+        }
+        d.c0();
+        this.c = d;
+    }
+
+    public final void f(afd afdVar) {
+        if (((du9) this.b) != null) {
+            afdVar.b();
+            return;
+        }
+        LinkedList linkedList = (LinkedList) this.c;
+        if (linkedList == null) {
+            linkedList = new LinkedList();
+            this.c = linkedList;
+        }
+        linkedList.add(afdVar);
+        e59 e59Var = (e59) this.d;
+        this.f = e59Var;
+        ArrayList arrayList = (ArrayList) this.h;
+        Context context = (Context) this.a;
+        if (e59Var != null && ((du9) this.b) == null) {
+            try {
+                synchronized (ep6.class) {
+                    ep6.a(context);
+                }
+                h9f a0 = bef.a(context).a0(new ix7(context));
+                if (a0 != null) {
+                    ((e59) this.f).N(new du9((fu) this.e, a0));
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((du9) this.b).r((s45) obj);
+                    }
+                    arrayList.clear();
+                }
+            } catch (RemoteException e) {
+                b8d.j(e);
+            } catch (u45 unused) {
+            }
+        }
     }
 
     @Override
-    public final void b(int i) {
-        int i2;
-        TLRPC.ChatParticipants chatParticipants;
-        q4c q4cVar;
-        int i3;
-        boolean z;
-        int i4;
-        boolean z2;
-        o5c o5cVar;
-        TLRPC.TL_forumTopic tL_forumTopic;
-        r5c r5cVar = this.b;
-        q4c q4cVar2 = r5cVar.s;
-        ArrayList arrayList = r5cVar.b;
-        HashSet hashSet = r5cVar.b0;
-        long j = r5cVar.a;
-        if (i == -1) {
-            if (hashSet.size() > 0) {
-                r5cVar.D0();
-                return;
-            } else {
-                r5cVar.finishFragment();
-                return;
-            }
-        }
-        TLRPC.TL_forumTopic tL_forumTopic2 = null;
-        int i5 = 0;
-        switch (i) {
-            case 1:
-                q4c q4cVar3 = r5cVar.getMessagesController().j4;
-                q4cVar3.getClass();
-                TLRPC.TL_channels_toggleViewForumAsMessages tL_channels_toggleViewForumAsMessages = new TLRPC.TL_channels_toggleViewForumAsMessages();
-                tL_channels_toggleViewForumAsMessages.channel_id = q4cVar3.getMessagesController().h1(j);
-                tL_channels_toggleViewForumAsMessages.enabled = true;
-                q4cVar3.getConnectionsManager().sendRequest(tL_channels_toggleViewForumAsMessages, new iv9(q4cVar3, (byte) 15));
-                r5cVar.J = true;
-                cw1 cw1Var = new cw1(x07.k(j, "chat_id"));
-                cw1Var.Ia = true;
-                r5cVar.presentFragment(cw1Var);
-                return;
-            case 2:
-                TLRPC.ChatFull N0 = r5cVar.getMessagesController().N0(j);
-                TLRPC.ChatFull chatFull = r5cVar.K;
-                if (chatFull != null && (chatParticipants = chatFull.participants) != null) {
-                    N0.participants = chatParticipants;
-                }
-                if (N0 != null) {
-                    bm6 bm6Var = new bm6();
-                    if (N0.participants != null) {
-                        while (i5 < N0.participants.participants.size()) {
-                            bm6Var.k(N0.participants.participants.get(i5).user_id, null);
-                            i5++;
-                        }
-                    }
-                    long j2 = N0.id;
-                    i2 = ((e) r5cVar).currentAccount;
-                    a5c a5cVar = new a5c(this, this.a, i2, bm6Var, N0.id, r5cVar, j2);
-                    a5cVar.b2 = new i12(this, j2, (byte) 12);
-                    a5cVar.show();
-                    return;
-                }
-                return;
-            case 3:
-                w3c f0 = w3c.f0(j, 0L);
-                r5cVar.presentFragment(f0);
-                pl.f3(new r3c(f0, (byte) 1), 200L);
-                return;
-            case 4:
-            case 5:
-                if (hashSet.size() > 0) {
-                    r5cVar.D0 = true;
-                    r5cVar.O0 = true;
-                    q4c q4cVar4 = r5cVar.s;
-                    long j3 = r5cVar.a;
-                    int intValue = ((Integer) hashSet.iterator().next()).intValue();
-                    if (i == 4) {
-                        q4cVar = q4cVar4;
-                        i3 = intValue;
-                        z = true;
-                    } else {
-                        q4cVar = q4cVar4;
-                        i3 = intValue;
-                        z = false;
-                    }
-                    q4cVar.t(j3, i3, z, r5cVar);
-                }
-                r5cVar.D0();
-                return;
-            case 6:
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    r5cVar.getNotificationsController().G(-j, ((Integer) it.next()).intValue(), r5cVar.C0);
-                }
-                r5cVar.D0();
-                return;
-            case 7:
-                r5cVar.E0(hashSet, new byb(this, (byte) 5));
-                return;
-            case 8:
-                ArrayList arrayList2 = new ArrayList(hashSet);
-                for (int i6 = 0; i6 < arrayList2.size(); i6++) {
-                    TLRPC.TL_forumTopic f = q4cVar2.f(j, ((Integer) arrayList2.get(i6)).intValue());
-                    if (f != null) {
-                        r5cVar.getMessagesController().w3(-j, f.id);
-                        ah7 messagesController = r5cVar.getMessagesController();
-                        long j4 = -j;
-                        int i7 = f.top_message;
-                        TLRPC.Message message = f.topMessage;
-                        if (message != null) {
-                            i4 = message.date;
-                        } else {
-                            i4 = 0;
-                        }
-                        messagesController.r3(j4, i7, 0, i4, false, f.id, 0, true, 0);
-                        r5cVar.getMessagesStorage().g2(f.top_message, 0, r5cVar.a, f.id);
-                    }
-                }
-                r5cVar.D0();
-                return;
-            case 9:
-            case 10:
-                r5cVar.O0 = true;
-                ArrayList arrayList3 = new ArrayList(hashSet);
-                for (int i8 = 0; i8 < arrayList3.size(); i8++) {
-                    int intValue2 = ((Integer) arrayList3.get(i8)).intValue();
-                    if (i == 9) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    q4cVar2.z(intValue2, j, z2);
-                }
-                r5cVar.D0();
-                return;
-            case 11:
-                TLRPC.Chat M0 = r5cVar.getMessagesController().M0(Long.valueOf(j));
-                rj.r(r5cVar, false, M0, null, false, true, false, false, new k2a(this, M0, (byte) 14));
-                return;
-            case 12:
-            case 13:
-                int i9 = 0;
-                while (true) {
-                    if (i9 < r5cVar.O.getChildCount()) {
-                        View childAt = r5cVar.O.getChildAt(i9);
-                        if ((childAt instanceof o5c) && (tL_forumTopic = (o5cVar = (o5c) childAt).O) != null && tL_forumTopic.id == 1) {
-                            tL_forumTopic2 = tL_forumTopic;
-                        } else {
-                            i9++;
-                        }
-                    } else {
-                        o5cVar = null;
-                    }
-                }
-                if (tL_forumTopic2 == null) {
-                    while (true) {
-                        if (i5 < arrayList.size()) {
-                            if (arrayList.get(i5) != null && ((j5c) arrayList.get(i5)).c != null && ((j5c) arrayList.get(i5)).c.id == 1) {
-                                tL_forumTopic2 = ((j5c) arrayList.get(i5)).c;
-                            } else {
-                                i5++;
-                            }
-                        }
-                    }
-                }
-                if (tL_forumTopic2 != null) {
-                    if (r5cVar.y <= 0) {
-                        r5cVar.F = true;
-                        r5cVar.E = (byte) 2;
-                    }
-                    r5cVar.getMessagesController().j4.A(1, j, tL_forumTopic2.hidden);
-                    if (o5cVar != null) {
-                        r5cVar.d1 = o5cVar;
-                    }
-                    int i10 = p5c.o3;
-                    r5cVar.O.I1(!tL_forumTopic2.hidden, o5cVar);
-                    r5cVar.Z0(true, true);
-                    if (o5cVar != null) {
-                        o5cVar.setTopicIcon(o5cVar.d5);
-                    }
-                }
-                r5cVar.D0();
-                return;
-            case 14:
-                if (oe2.N(r5cVar.getMessagesController().M0(Long.valueOf(j)))) {
-                    jp0 jp0Var = new jp0(-j);
-                    TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = r5cVar.Y;
-                    jp0Var.U = tL_premium_boostsStatus;
-                    if (tL_premium_boostsStatus != null) {
-                        jp0Var.getMessagesController().G0().b(jp0Var.S, jp0Var.U, new ap0(jp0Var, (byte) 0));
-                    }
-                    r5cVar.presentFragment(jp0Var);
-                    return;
-                }
-                r5cVar.getNotificationCenter().k(es7.o3, Long.valueOf(-j));
-                return;
-            case 15:
-                yg9.A0(-j, r5cVar);
-                return;
-            default:
-                return;
-        }
+    public final Object mo4get() {
+        Object obj = new Object();
+        fff fffVar = new fff((byte) 28);
+        ?? obj2 = new Object();
+        obj2.a = (Context) ((su5) this.a).a;
+        obj2.b = (mk7) ((l39) this.b).mo4get();
+        obj2.c = (uy9) ((l39) this.c).mo4get();
+        obj2.d = (oo3) ((du9) this.d).mo4get();
+        obj2.e = (Executor) ((l39) this.e).mo4get();
+        obj2.f = (uy9) ((l39) this.f).mo4get();
+        obj2.g = obj;
+        obj2.h = fffVar;
+        obj2.i = (uy9) ((l39) this.h).mo4get();
+        return obj2;
+    }
+
+    public c5c(cm9 cm9Var, hvb hvbVar) {
+        this.a = cm9Var;
+        this.b = hvbVar;
+    }
+
+    public c5c(su5 su5Var, l39 l39Var, l39 l39Var2, du9 du9Var, l39 l39Var3, l39 l39Var4, l39 l39Var5) {
+        this.a = su5Var;
+        this.b = l39Var;
+        this.c = l39Var2;
+        this.d = du9Var;
+        this.e = l39Var3;
+        this.f = l39Var4;
+        this.h = l39Var5;
+    }
+
+    public c5c(fu fuVar, Context context) {
+        this.d = new e59(this, (byte) 24);
+        this.h = new ArrayList();
+        this.e = fuVar;
+        this.a = context;
     }
 }

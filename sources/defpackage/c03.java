@@ -1,51 +1,48 @@
 package defpackage;
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-public final class c03 extends View {
-    public final b03 a;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class c03 extends ReplacementSpan {
+    public final byte a;
 
-    public c03(Context context, stb stbVar) {
-        super(context);
-        setVisibility(8);
-        b03 b03Var = new b03(this, true, stbVar);
-        this.a = b03Var;
-        b03Var.F = true;
+    public c03(byte b) {
+        this.a = b;
     }
 
-    public float getEnterProgress() {
-        int i;
-        b03 b03Var = this.a;
-        float f = b03Var.l;
-        if (f != 1.0f && ((i = b03Var.c) == 0 || i == 1)) {
-            if (i == 0) {
-                return f;
-            }
-            return 1.0f - f;
-        } else if (b03Var.h != 0) {
-            return 1.0f;
-        } else {
-            return 0.0f;
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return pl.M(16.0f);
+            case 1:
+                return (int) paint.measureText(charSequence, i, i2);
+            case 2:
+                return pl.M(12.0f);
+            case 3:
+                return pl.M(12.0f);
+            default:
+                return pl.M(16.0f);
         }
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        this.a.a(canvas);
+    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.d(getMeasuredHeight(), getMeasuredWidth());
+    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    public void setGravity(int i) {
-        this.a.z = i;
+    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 
-    public void setReverse(boolean z) {
-        this.a.C = z;
+    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    }
+
+    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

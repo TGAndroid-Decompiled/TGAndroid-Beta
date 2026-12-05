@@ -31,11 +31,11 @@ public final class wg implements DialogInterface.OnClickListener {
         switch (b) {
             case 0:
                 Context context = (Context) obj3;
-                x73 x73Var = (x73) obj2;
+                w73 w73Var = (w73) obj2;
                 vg vgVar = (vg) obj;
                 int i3 = ((int[]) obj4)[i];
                 if (i3 == 100) {
-                    new fj(context, i3, x73Var, vgVar).show();
+                    new fj(context, i3, w73Var, vgVar).show();
                     return;
                 } else {
                     vgVar.a(Integer.valueOf(i3), "");
@@ -45,7 +45,7 @@ public final class wg implements DialogInterface.OnClickListener {
                 p pVar = (p) obj4;
                 ArrayList arrayList = (ArrayList) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                q78 q78Var = new q78(pVar, (Runnable) obj3);
+                y88 y88Var = new y88(pVar, (Runnable) obj3);
                 TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard = pVar.z0;
                 if (tL_paymentSavedCredentialsCard == null && pVar.y0 == null) {
                     i2 = 0;
@@ -56,21 +56,21 @@ public final class wg implements DialogInterface.OnClickListener {
                     if (i >= i2 && i < arrayList.size() + i2) {
                         TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard2 = (TLRPC.TL_paymentSavedCredentialsCard) arrayList.get(i - i2);
                         pVar.z0 = tL_paymentSavedCredentialsCard2;
-                        q78Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
+                        y88Var.c(null, tL_paymentSavedCredentialsCard2.title, true, null, tL_paymentSavedCredentialsCard2);
                         return;
                     } else if (i < arrayList2.size() - 1) {
                         p pVar2 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
                         pVar2.d1 = pVar.d1;
                         pVar2.e1 = pVar.e1;
                         pVar2.G0 = pVar.D0.additional_methods.get((i - arrayList.size()) - i2);
-                        pVar2.U = q78Var;
+                        pVar2.U = y88Var;
                         pVar.presentFragment(pVar2);
                         return;
                     } else if (i == arrayList2.size() - 1) {
                         p pVar3 = new p(pVar.c1, pVar.D0, pVar.O0, pVar.P0, 2, pVar.F0, pVar.H0, pVar.I0, null, pVar.y0, pVar.J0, pVar.V0, null, pVar.s0, pVar.X0);
                         pVar3.d1 = pVar.d1;
                         pVar3.e1 = pVar.e1;
-                        pVar3.U = q78Var;
+                        pVar3.U = y88Var;
                         pVar.presentFragment(pVar3);
                         return;
                     } else {

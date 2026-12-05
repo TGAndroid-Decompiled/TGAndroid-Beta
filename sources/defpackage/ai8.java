@@ -1,12 +1,18 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class ai8 {
-    public String a;
-    public String b;
-    public es6 c;
-    public os6 d;
-    public ArrayList e;
-    public ArrayList f;
-    public long g;
+import android.view.ContextThemeWrapper;
+import org.telegram.ui.PhotoViewer;
+public final class ai8 extends iab {
+    public final PhotoViewer c;
+
+    public ai8(PhotoViewer photoViewer, ContextThemeWrapper contextThemeWrapper) {
+        super(contextThemeWrapper);
+        this.c = photoViewer;
+    }
+
+    @Override
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.c.h0.invalidate();
+    }
 }

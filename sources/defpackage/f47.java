@@ -1,24 +1,31 @@
 package defpackage;
+public final class f47 implements kv2 {
+    public final byte a;
+    public final xp b;
+    public final ue6 c;
+    public final rx6 d;
 
-import java.util.ArrayList;
-public final class f47 implements y37 {
-    public final mp6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
-
-    public f47(qh0 qh0Var, boolean z) {
-        this.a = new mp6(qh0Var, z);
+    public f47(xp xpVar, ue6 ue6Var, rx6 rx6Var, byte b) {
+        this.a = b;
+        this.b = xpVar;
+        this.c = ue6Var;
+        this.d = rx6Var;
     }
 
     @Override
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override
-    public final wxb b() {
-        return this.a.o;
+    public final void accept(Object obj) {
+        byte b = this.a;
+        rx6 rx6Var = this.d;
+        ue6 ue6Var = this.c;
+        xp xpVar = this.b;
+        h47 h47Var = (h47) obj;
+        switch (b) {
+            case 0:
+                h47Var.u(xpVar.b, (d47) xpVar.c, ue6Var, rx6Var);
+                return;
+            default:
+                h47Var.s(xpVar.b, (d47) xpVar.c, ue6Var, rx6Var);
+                return;
+        }
     }
 }

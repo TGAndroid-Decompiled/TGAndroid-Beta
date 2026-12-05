@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class qo0 implements pj, rsa, x92, a64 {
+public final class qo0 implements pj, dua, w92, a64 {
     public final yo0 a;
 
     public qo0(yo0 yo0Var) {
@@ -9,7 +9,7 @@ public final class qo0 implements pj, rsa, x92, a64 {
     }
 
     @Override
-    public final void k(int i) {
+    public final void l(int i) {
         String str;
         int i2;
         String M0;
@@ -33,44 +33,44 @@ public final class qo0 implements pj, rsa, x92, a64 {
         int V0 = yo0Var.V0();
         for (int i5 = 0; i5 < in0Var.f.getChildCount(); i5++) {
             View childAt = in0Var.f.getChildAt(i5);
-            if (childAt instanceof qkb) {
-                vn vnVar = ((qkb) childAt).r;
+            if (childAt instanceof dmb) {
+                vn vnVar = ((dmb) childAt).r;
                 if (V0 <= 0) {
                     G = "";
                 } else {
-                    G = qf6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
+                    G = ag6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
                 }
                 vnVar.a();
                 vnVar.c(G, true, true);
             }
-            if (childAt instanceof y92) {
-                y92 y92Var = (y92) childAt;
-                int F = in0Var.F(y92Var.getChat());
-                boolean V = oe2.V(y92Var.x);
-                if (y92Var.y) {
+            if (childAt instanceof x92) {
+                x92 x92Var = (x92) childAt;
+                int F = in0Var.F(x92Var.getChat());
+                boolean V = ne2.V(x92Var.x);
+                if (x92Var.y) {
                     if (F >= 1) {
                         if (V) {
                             str2 = "Subscribers";
                         } else {
                             str2 = "Members";
                         }
-                        M0 = qf6.G(F, str2, new Object[0]);
+                        M0 = ag6.G(F, str2, new Object[0]);
                     } else {
                         if (V) {
                             i2 = 2131751347;
                         } else {
                             i2 = 2131754872;
                         }
-                        M0 = qf6.M0(i2, null);
+                        M0 = ag6.M0(i2, null);
                     }
-                    y92Var.setSubtitle(M0);
+                    x92Var.setSubtitle(M0);
                 } else {
                     if (V) {
                         str = "BoostingChannelWillReceiveBoost";
                     } else {
                         str = "BoostingGroupWillReceiveBoost";
                     }
-                    y92Var.setSubtitle(qf6.G(V0, str, new Object[0]));
+                    x92Var.setSubtitle(ag6.G(V0, str, new Object[0]));
                 }
             }
         }

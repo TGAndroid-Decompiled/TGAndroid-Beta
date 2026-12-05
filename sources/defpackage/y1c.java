@@ -1,40 +1,17 @@
 package defpackage;
-public enum y1c extends q2c {
+public enum y1c extends f4c {
     public y1c() {
-        super("AfterDoctypePublicKeyword", 54);
+        super("ScriptDataEndTagOpen", 17);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char d = kl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    l0c l0cVar = q2c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            a0cVar.m(this);
-                            a0cVar.c = q2c.D0;
-                            return;
-                        }
-                        a0cVar.l(this);
-                        a0cVar.j();
-                        a0cVar.c = l0cVar;
-                        return;
-                    }
-                    a0cVar.m(this);
-                    a0cVar.j();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.m(this);
-                a0cVar.c = q2c.v0;
-                return;
-            }
-            a0cVar.m(this);
-            a0cVar.c = q2c.u0;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (jl1Var.o()) {
+            p1cVar.d(false);
+            p1cVar.c = f4c.I;
             return;
         }
-        a0cVar.c = q2c.t0;
+        p1cVar.h("</");
+        p1cVar.c = f4c.f;
     }
 }

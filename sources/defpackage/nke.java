@@ -1,187 +1,129 @@
 package defpackage;
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import java.nio.charset.Charset;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.TreeMap;
-public abstract class nke {
-    public static final char[] a;
+import java.util.Set;
+public final class nke extends LinkedHashMap {
+    public static final nke b;
+    public boolean a = true;
 
     static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
+        nke nkeVar = new nke();
+        b = nkeVar;
+        nkeVar.a = false;
     }
 
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
+    public static int b(Object obj) {
+        if (obj instanceof byte[]) {
+            byte[] bArr = (byte[]) obj;
+            int length = bArr.length;
+            Charset charset = fge.a;
+            int i = length;
+            for (byte b2 : bArr) {
+                i = (i * 31) + b2;
             }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
+            if (i == 0) {
+                return 1;
             }
+            return i;
+        } else if (!(obj instanceof bxe)) {
+            return obj.hashCode();
         } else {
-            sb.append('\n');
-            b(i, sb);
-            if (!str.isEmpty()) {
-                StringBuilder sb2 = new StringBuilder();
-                sb2.append(Character.toLowerCase(str.charAt(0)));
-                for (int i2 = 1; i2 < str.length(); i2++) {
-                    char charAt = str.charAt(i2);
-                    if (Character.isUpperCase(charAt)) {
-                        sb2.append("_");
-                    }
-                    sb2.append(Character.toLowerCase(charAt));
-                }
-                str = sb2.toString();
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                h6e h6eVar = h6e.c;
-                sb.append(tdf.a(new h6e(((String) obj).getBytes(pee.a))));
-                sb.append('\"');
-            } else if (obj instanceof h6e) {
-                sb.append(": \"");
-                sb.append(tdf.a((h6e) obj));
-                sb.append('\"');
-            } else if (obj instanceof kde) {
-                sb.append(" {");
-                c((kde) obj, sb, i + 2);
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else if (obj instanceof Map.Entry) {
-                int i3 = i + 2;
-                sb.append(" {");
-                Map.Entry entry2 = (Map.Entry) obj;
-                a(sb, i3, "key", entry2.getKey());
-                a(sb, i3, "value", entry2.getValue());
-                sb.append("\n");
-                b(i, sb);
-                sb.append("}");
-            } else {
-                sb.append(": ");
-                sb.append(obj);
-            }
+            b8d.b();
+            return 0;
         }
     }
 
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        b8d.b();
     }
 
-    public static void c(kde kdeVar, StringBuilder sb, int i) {
-        int i2;
-        int i3;
+    @Override
+    public final void clear() {
+        c();
+        super.clear();
+    }
+
+    @Override
+    public final Set entrySet() {
+        if (isEmpty()) {
+            return Collections.EMPTY_SET;
+        }
+        return super.entrySet();
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
         boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = kdeVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i4 = 0;
-        while (true) {
-            i2 = 3;
-            if (i4 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i4];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
-                }
-            }
-            i4++;
-        }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null) {
-                i3 = i2;
-                if (method2.getReturnType().equals(List.class)) {
-                    a(sb, i, substring.substring(0, substring.length() - 4), kde.i(method2, kdeVar, new Object[0]));
-                    i2 = i3;
-                }
-            } else {
-                i3 = i2;
-            }
-            if (substring.endsWith("Map") && !substring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), kde.i(method, kdeVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object i5 = kde.i(method4, kdeVar, new Object[0]);
-                    if (method5 == null) {
-                        if (i5 instanceof Boolean) {
-                            if (!((Boolean) i5).booleanValue()) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Integer) {
-                            if (((Integer) i5).intValue() == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Float) {
-                            if (Float.floatToRawIntBits(((Float) i5).floatValue()) == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else if (i5 instanceof Double) {
-                            if (Double.doubleToRawLongBits(((Double) i5).doubleValue()) == 0) {
-                            }
-                            a(sb, i, substring, i5);
-                        } else {
-                            if (i5 instanceof String) {
-                                equals = i5.equals("");
-                            } else if (i5 instanceof h6e) {
-                                equals = i5.equals(h6e.c);
-                            } else if (i5 instanceof a3e) {
-                                if (i5 == ((kde) ((kde) ((a3e) i5)).d(6))) {
-                                }
-                                a(sb, i, substring, i5);
+        if (obj instanceof Map) {
+            Map map = (Map) obj;
+            if (this != map) {
+                if (size() == map.size()) {
+                    for (Map.Entry entry : entrySet()) {
+                        if (map.containsKey(entry.getKey())) {
+                            Object value = entry.getValue();
+                            Object obj2 = map.get(entry.getKey());
+                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
+                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
+                                continue;
                             } else {
-                                if ((i5 instanceof Enum) && ((Enum) i5).ordinal() == 0) {
-                                }
-                                a(sb, i, substring, i5);
+                                equals = value.equals(obj2);
+                                continue;
                             }
-                            if (equals) {
+                            if (!equals) {
+                                return false;
                             }
-                            a(sb, i, substring, i5);
+                        } else {
+                            return false;
                         }
-                    } else {
-                        if (!((Boolean) kde.i(method5, kdeVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, i5);
                     }
+                    return true;
                 }
+                return false;
             }
-            i2 = i3;
+            return true;
         }
-        ppe ppeVar = kdeVar.zzc;
-        if (ppeVar != null) {
-            for (int i6 = 0; i6 < ppeVar.a; i6++) {
-                a(sb, i, String.valueOf(ppeVar.b[i6] >>> 3), ppeVar.c[i6]);
-            }
+        return false;
+    }
+
+    @Override
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += b(entry.getKey()) ^ b(entry.getValue());
         }
+        return i;
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        c();
+        Charset charset = fge.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override
+    public final void putAll(Map map) {
+        c();
+        for (Object obj : map.keySet()) {
+            Charset charset = fge.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        c();
+        return super.remove(obj);
     }
 }

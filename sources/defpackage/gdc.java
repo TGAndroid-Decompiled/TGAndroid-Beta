@@ -1,35 +1,52 @@
 package defpackage;
-public final class gdc implements nd {
-    public final byte a;
-    public final pdc b;
 
-    public gdc(pdc pdcVar, byte b) {
-        this.a = b;
-        this.b = pdcVar;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class gdc extends td9 {
+    public final ndc f3;
+    public final qdc g3;
+
+    public gdc(qdc qdcVar, Context context, ndc ndcVar) {
+        super(context, null);
+        this.g3 = qdcVar;
+        this.f3 = ndcVar;
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        pdc pdcVar = this.b;
-        switch (b) {
-            case 0:
-                pdcVar.finishFragment();
-                return;
-            case 1:
-                pdcVar.G0();
-                pdcVar.finishFragment();
-                return;
-            case 2:
-                pdcVar.S = "";
-                pdcVar.J0(false);
-                return;
-            case 3:
-                pdcVar.o0();
-                return;
-            default:
-                pdcVar.u0();
-                return;
+    public final boolean I0(float f) {
+        if (f >= pl.M(58.0f) + this.g3.F) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.g3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean d = this.f3.d(this, motionEvent);
+        if (!super.onInterceptTouchEvent(motionEvent) && !d) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.g3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (!this.g3.I) {
+            super.requestLayout();
         }
     }
 }

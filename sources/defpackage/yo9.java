@@ -1,15 +1,8 @@
 package defpackage;
-public final class yo9 implements Runnable {
-    public final byte a;
-    public final bp9 b;
+public final class yo9 {
+    public final dp9 a;
 
-    public yo9(bp9 bp9Var, byte b) {
-        this.a = b;
-        this.b = bp9Var;
-    }
-
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.yo9.run():void");
+    public yo9(dp9 dp9Var) {
+        this.a = dp9Var;
     }
 }

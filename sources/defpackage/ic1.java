@@ -40,9 +40,9 @@ public final class ic1 implements Runnable {
                         valueAnimator.cancel();
                         qc1Var.q0 = null;
                     }
-                    qic qicVar = qc1Var.k0;
-                    if (qicVar != null) {
-                        qicVar.a(Boolean.valueOf(z));
+                    fkc fkcVar = qc1Var.k0;
+                    if (fkcVar != null) {
+                        fkcVar.a(Boolean.valueOf(z));
                     }
                     qc1Var.d(z);
                     if (z) {
@@ -66,17 +66,17 @@ public final class ic1 implements Runnable {
                     if (!z) {
                         kc1Var.getEditText().setAllowDrawCursor(false);
                     }
-                    qc1Var.q0.addListener(new y7((byte) 11, qc1Var, z));
+                    qc1Var.q0.addListener(new z7((byte) 11, qc1Var, z));
                     ValueAnimator valueAnimator2 = qc1Var.q0;
                     if (z) {
                         valueAnimator2.setInterpolator(hb.w);
                         qc1Var.q0.setDuration(250L);
                     } else {
-                        valueAnimator2.setInterpolator(new ya4((byte) 1));
+                        valueAnimator2.setInterpolator(new xa4((byte) 1));
                         qc1Var.q0.setDuration(420L);
                     }
                     qc1Var.q0.start();
-                    aw3 editText = kc1Var.getEditText();
+                    bw3 editText = kc1Var.getEditText();
                     if (editText != null && editText.getLayout() != null) {
                         ObjectAnimator objectAnimator = qc1Var.g0;
                         if (objectAnimator != null) {
@@ -100,14 +100,14 @@ public final class ic1 implements Runnable {
                         ObjectAnimator ofInt = ObjectAnimator.ofInt(editText, "scrollY", scrollY, i2);
                         qc1Var.g0 = ofInt;
                         ofInt.setDuration(360L);
-                        qc1Var.g0.setInterpolator(k63.h);
+                        qc1Var.g0.setInterpolator(j63.h);
                         qc1Var.g0.start();
                     }
                     kc1Var.setSuggestionsEnabled(z);
                     if (!z) {
                         kc1Var.getEditText().j(false, true);
                         return;
-                    } else if (mka.o() >= 1 && !hc6.f()) {
+                    } else if (tla.o() >= 1 && !rc6.f()) {
                         Bitmap bitmap = qc1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

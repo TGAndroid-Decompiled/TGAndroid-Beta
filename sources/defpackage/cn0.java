@@ -1,15 +1,15 @@
 package defpackage;
 
 import android.view.View;
-public final class cn0 implements ta4, oi0 {
+public final class cn0 implements sa4, oi0 {
     public final View a;
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void A(int i, float f, float f2, ta4 ta4Var) {
         this.a.invalidate();
     }
 
     @Override
-    public final void G(float f, int i) {
+    public final void J(float f, int i) {
     }
 }

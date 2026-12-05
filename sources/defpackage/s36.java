@@ -1,124 +1,50 @@
 package defpackage;
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class s36 implements Runnable {
-    public final byte a = 1;
-    public final LaunchActivity b;
-    public final TLObject c;
-    public final int d;
-    public final String e;
-    public final TLRPC.TL_error f;
-    public final pk5 h;
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$CC;
+import java.util.function.Predicate;
+public final class s36 implements Predicate {
+    public final byte a;
+    public final String b;
 
-    public s36(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, pk5 pk5Var) {
-        this.b = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.f = tL_error;
-        this.h = pk5Var;
+    public s36(String str, byte b) {
+        this.a = b;
+        this.b = str;
+    }
+
+    public final Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$and(this, predicate);
+    }
+
+    public final Predicate negate() {
+        byte b = this.a;
+        return Predicate$CC.$default$negate(this);
+    }
+
+    public final Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$CC.$default$or(this, predicate);
     }
 
     @Override
-    public final void run() {
-        c41 b0;
-        int i;
-        int i2;
-        String str;
+    public final boolean test(Object obj) {
         byte b = this.a;
-        pk5 pk5Var = this.h;
-        TLRPC.TL_error tL_error = this.f;
-        String str2 = this.e;
-        TLObject tLObject = this.c;
+        String str = this.b;
+        String str2 = (String) obj;
         switch (b) {
             case 0:
-                String str3 = LaunchActivity.C1;
-                if (tL_error != null) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                            b0 = c41.b0(S);
-                            i = 2131624021;
-                            i2 = 2131743518;
-                        } else {
-                            b0 = c41.b0(S);
-                            i = 2131624012;
-                            i2 = 2131743519;
-                        }
-                        zt2.v(null, i2, b0, i, 36);
-                    } else {
-                        return;
-                    }
-                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    LaunchActivity launchActivity = this.b;
-                    ah7.s1(launchActivity.P).k4(tL_payments_uniqueStarGift.users, false);
-                    ah7.s1(launchActivity.P).d4(tL_payments_uniqueStarGift.chats, false);
-                    e S2 = LaunchActivity.S();
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        q0b q0bVar = new q0b(launchActivity, this.d, 0L, null, null);
-                        q0bVar.h2(str2, (TL_stars.TL_starGiftUnique) starGift, null);
-                        if (S2 != null) {
-                            if (S2.getLastStoryViewer() != null && S2.getLastStoryViewer().K0) {
-                                S2.getLastStoryViewer().t(q0bVar);
-                            } else {
-                                S2.showDialog(q0bVar);
-                            }
-                        } else {
-                            q0bVar.show();
-                        }
-                    }
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-                try {
-                    pk5Var.run();
-                    return;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
+                return true;
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
             default:
-                String str4 = LaunchActivity.C1;
-                boolean z = tLObject instanceof TLRPC.User;
-                LaunchActivity launchActivity2 = this.b;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) tLObject;
-                    ah7.s1(this.d).j4(user, false, false);
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", user.id);
-                    launchActivity2.t0(new cw1(bundle));
-                } else {
-                    StringBuilder p = op8.p("cant import contact token. token=", str2, " err=");
-                    if (tL_error == null) {
-                        str = null;
-                    } else {
-                        str = tL_error.text;
-                    }
-                    p.append(str);
-                    ve4.d(p.toString());
-                    zzb.x(null, 2131747852, c41.b0((e) a10.g(1, launchActivity2.e0)), null);
+                if (str2 == null || !str2.equals(str)) {
+                    return false;
                 }
-                try {
-                    pk5Var.run();
-                    return;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
+                return true;
         }
-    }
-
-    public s36(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, pk5 pk5Var) {
-        this.b = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.h = pk5Var;
     }
 }

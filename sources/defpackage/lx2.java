@@ -1,62 +1,89 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPPendingCall;
-public final class lx2 implements as7 {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.RemoteViews;
+import android.widget.RemoteViewsService;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.a;
+public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
+    public ArrayList a;
+    public Context b;
+    public int c;
+    public k5 d;
+    public Paint e;
+    public RectF f;
+    public lm6 g;
+    public boolean h;
 
-    public lx2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final int getCount() {
+        if (this.h) {
+            return 1;
+        }
+        return ((int) Math.ceil(this.a.size() / 2.0f)) + 1;
     }
 
     @Override
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        wa waVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                a40 a40Var = (a40) obj;
-                if (i == 25) {
-                    a40Var.o(false);
-                    return;
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override
+    public final RemoteViews getLoadingView() {
+        return null;
+    }
+
+    @Override
+    public final android.widget.RemoteViews getViewAt(int r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lx2.getViewAt(int):android.widget.RemoteViews");
+    }
+
+    @Override
+    public final int getViewTypeCount() {
+        return 2;
+    }
+
+    @Override
+    public final boolean hasStableIds() {
+        return true;
+    }
+
+    @Override
+    public final void onCreate() {
+        a.v();
+    }
+
+    @Override
+    public final void onDataSetChanged() {
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        k5 k5Var = this.d;
+        if (k5Var != null) {
+            int i = k5Var.a;
+            if (nic.h(i).o()) {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                lm6 lm6Var = new lm6();
+                ak7 a0 = ak7.a0(i);
+                int i2 = this.c;
+                lm6 lm6Var2 = this.g;
+                CountDownLatch countDownLatch = new CountDownLatch(1);
+                a0.a.b(new ij7(a0, i2, arrayList, 1, lm6Var2, lm6Var, arrayList3, arrayList2, countDownLatch));
+                try {
+                    countDownLatch.await();
+                } catch (Exception e) {
+                    a0.p(e, true);
                 }
-                return;
-            case 1:
-                osb osbVar = (osb) obj;
-                if (i == 263) {
-                    osbVar.getTextView().invalidate();
-                    return;
-                }
-                return;
-            case 2:
-                ((dy0) obj).invalidate();
-                return;
-            case 3:
-                q59 q59Var = (q59) obj;
-                if (objArr.length > 1 && objArr[1] == q59Var.k2) {
-                    q59Var.y0();
-                    return;
-                }
-                return;
-            case 4:
-                bqb bqbVar = (bqb) obj;
-                if (i == 257) {
-                    pl.e3(new jcb(bqbVar, (byte) 18));
-                    return;
-                }
-                return;
-            case 5:
-                VoIPPendingCall.b((VoIPPendingCall) obj, i, i2, objArr);
-                return;
-            default:
-                s0d s0dVar = (s0d) obj;
-                if (!s0dVar.r && (waVar = s0dVar.a) != null) {
-                    waVar.g3.O(true);
-                    return;
-                }
-                return;
+                kh7.s1(i).k4(arrayList2, true);
+                kh7.s1(i).d4(arrayList3, true);
+            }
         }
+    }
+
+    @Override
+    public final void onDestroy() {
     }
 }

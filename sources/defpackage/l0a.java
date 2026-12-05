@@ -1,12 +1,6 @@
 package defpackage;
 
-import android.view.View;
+import android.os.Bundle;
 public interface l0a {
-    boolean B0(int i, View view);
-
-    void a(float f);
-
-    void c(int i, boolean z);
-
-    void e();
+    Bundle c();
 }

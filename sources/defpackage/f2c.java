@@ -1,40 +1,38 @@
 package defpackage;
-public enum f2c extends q2c {
+public enum f2c extends f4c {
     public f2c() {
-        super("AfterDoctypeSystemKeyword", 60);
+        super("ScriptDataEscapedDashDash", 23);
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        char d = kl1Var.d();
-        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
-            if (d != '\"') {
-                if (d != '\'') {
-                    l0c l0cVar = q2c.a;
-                    if (d != '>') {
-                        if (d != 65535) {
-                            a0cVar.m(this);
-                            a0cVar.j();
-                            return;
-                        }
-                        a0cVar.l(this);
-                        a0cVar.j();
-                        a0cVar.c = l0cVar;
-                        return;
-                    }
-                    a0cVar.m(this);
-                    a0cVar.j();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.m(this);
-                a0cVar.c = q2c.B0;
-                return;
-            }
-            a0cVar.m(this);
-            a0cVar.c = q2c.A0;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        if (jl1Var.j()) {
+            p1cVar.l(this);
+            p1cVar.c = f4c.a;
             return;
         }
-        a0cVar.c = q2c.z0;
+        char d = jl1Var.d();
+        d2c d2cVar = f4c.L;
+        if (d != 0) {
+            if (d != '-') {
+                if (d != '<') {
+                    if (d != '>') {
+                        p1cVar.f(d);
+                        p1cVar.c = d2cVar;
+                        return;
+                    }
+                    p1cVar.f(d);
+                    p1cVar.c = f4c.f;
+                    return;
+                }
+                p1cVar.c = f4c.O;
+                return;
+            }
+            p1cVar.f(d);
+            return;
+        }
+        p1cVar.m(this);
+        p1cVar.f((char) 65533);
+        p1cVar.c = d2cVar;
     }
 }

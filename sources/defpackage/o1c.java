@@ -1,38 +1,48 @@
 package defpackage;
-public enum o1c extends q2c {
-    public o1c() {
-        super("CommentStartDash", 45);
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+public final class o1c extends c4 {
+    public static final Parcelable.Creator<o1c> CREATOR = new kmd((byte) 9);
+    public final m1c a;
+    public final String b;
+
+    static {
+        new o1c("supported", null);
+        new o1c("not-supported", null);
+    }
+
+    public o1c(String str, String str2) {
+        n4f.h(str);
+        try {
+            this.a = m1c.a(str);
+            this.b = str2;
+        } catch (n1c e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof o1c)) {
+            return false;
+        }
+        o1c o1cVar = (o1c) obj;
+        if (!ldf.a(this.a, o1cVar.a) || !ldf.a(this.b, o1cVar.b)) {
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        pzb pzbVar = a0cVar.n;
-        char d = kl1Var.d();
-        p1c p1cVar = q2c.k0;
-        if (d != 0) {
-            if (d != '-') {
-                l0c l0cVar = q2c.a;
-                if (d != '>') {
-                    if (d != 65535) {
-                        pzbVar.e.append(d);
-                        a0cVar.c = p1cVar;
-                        return;
-                    }
-                    a0cVar.l(this);
-                    a0cVar.i();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                a0cVar.m(this);
-                a0cVar.i();
-                a0cVar.c = l0cVar;
-                return;
-            }
-            a0cVar.c = q2c.j0;
-            return;
-        }
-        a0cVar.m(this);
-        pzbVar.e.append((char) 65533);
-        a0cVar.c = p1cVar;
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a.a);
+        q6f.l(parcel, 3, this.b);
+        q6f.s(parcel, r);
     }
 }

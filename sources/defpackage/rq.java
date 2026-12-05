@@ -9,11 +9,11 @@ public interface rq {
 
     void c(int i);
 
-    CharSequence d();
-
     void dismiss();
 
-    Drawable f();
+    CharSequence f();
+
+    Drawable h();
 
     void i(CharSequence charSequence);
 

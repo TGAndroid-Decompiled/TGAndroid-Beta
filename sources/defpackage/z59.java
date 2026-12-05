@@ -1,120 +1,65 @@
 package defpackage;
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class z59 implements Closeable {
-    public static final Logger h = Logger.getLogger(z59.class.getName());
-    public final RandomAccessFile a;
-    public final int b;
-    public final int c;
-    public final w59 d;
-    public final w59 e;
-    public final byte[] f = new byte[16];
+import android.content.Context;
+import android.graphics.Bitmap;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+public final class z59 implements Runnable {
+    public final byte a;
+    public final d69 b;
 
-    public z59(File file) {
-        if (!file.exists()) {
-            File file2 = new File(file.getPath() + ".tmp");
-            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
-            try {
-                randomAccessFile.setLength(4096L);
-                randomAccessFile.seek(0L);
-                byte[] bArr = new byte[16];
-                int[] iArr = {4096, 0, 0, 0};
-                int i = 0;
-                for (int i2 = 0; i2 < 4; i2++) {
-                    int i3 = iArr[i2];
-                    bArr[i] = (byte) (i3 >> 24);
-                    bArr[i + 1] = (byte) (i3 >> 16);
-                    bArr[i + 2] = (byte) (i3 >> 8);
-                    bArr[i + 3] = (byte) i3;
-                    i += 4;
-                }
-                randomAccessFile.write(bArr);
-                randomAccessFile.close();
-                if (!file2.renameTo(file)) {
-                    yt3.e("Rename failed!");
-                    throw null;
-                }
-            } catch (Throwable th) {
-                randomAccessFile.close();
-                throw th;
-            }
-        }
-        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
-        this.a = randomAccessFile2;
-        randomAccessFile2.seek(0L);
-        byte[] bArr2 = this.f;
-        randomAccessFile2.readFully(bArr2);
-        int c = c(0, bArr2);
-        this.b = c;
-        if (c <= randomAccessFile2.length()) {
-            this.c = c(4, bArr2);
-            int c2 = c(8, bArr2);
-            int c3 = c(12, bArr2);
-            this.d = b(c2);
-            this.e = b(c3);
-            return;
-        }
-        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
-    }
-
-    public static int c(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
-    }
-
-    public final synchronized void a(y59 y59Var) {
-        int i = this.d.b;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            w59 b = b(i);
-            y59Var.a(new x59(this, b), b.c);
-            i = d(b.b + 4 + b.c);
-        }
-    }
-
-    public final w59 b(int i) {
-        if (i == 0) {
-            return w59.d;
-        }
-        RandomAccessFile randomAccessFile = this.a;
-        randomAccessFile.seek(i);
-        return new w59(i, randomAccessFile.readInt(), (byte) 0);
+    public z59(d69 d69Var, byte b) {
+        this.a = b;
+        this.b = d69Var;
     }
 
     @Override
-    public final synchronized void close() {
-        this.a.close();
-    }
-
-    public final int d(int i) {
-        int i2 = this.b;
-        if (i < i2) {
-            return i;
+    public final void run() {
+        byte b = this.a;
+        d69 d69Var = this.b;
+        switch (b) {
+            case 0:
+                d69Var.g();
+                d69Var.a.H(d69Var);
+                return;
+            case 1:
+                yf0 yf0Var = d69Var.j0;
+                if (yf0Var != null) {
+                    yf0Var.d();
+                    d69Var.j0 = null;
+                }
+                Bitmap bitmap = d69Var.l0;
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    d69Var.l0 = null;
+                }
+                d69Var.g0.quitSafely();
+                return;
+            case 2:
+                try {
+                    Context context = a.b;
+                    ?? obj = new Object();
+                    obj.a = 256;
+                    d69Var.j0 = new yf0(new kod(context, (x4f) obj));
+                } catch (Throwable th) {
+                    ef4.g(th, true);
+                }
+                d69Var.k0 = new e59((byte) 0);
+                return;
+            default:
+                if (!d69Var.W && !d69Var.V && d69Var.b == null && CameraView.isCameraAllowed()) {
+                    CameraController.getInstance().initCamera(null);
+                    CameraView cameraView = new CameraView(d69Var.getContext(), false);
+                    cameraView.setUseMaxPreview(true);
+                    cameraView.setOptimizeForBarcode(true);
+                    cameraView.setAlpha(0.0f);
+                    cameraView.setDelegate(new ue8(d69Var, cameraView, (byte) 17));
+                    d69Var.b = cameraView;
+                    d69Var.addView(cameraView, 0, j0f.c(-1.0f, -1));
+                    return;
+                }
+                return;
         }
-        return (i + 16) - i2;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(z59.class.getSimpleName());
-        sb.append("[fileLength=");
-        sb.append(this.b);
-        sb.append(", size=");
-        sb.append(this.c);
-        sb.append(", first=");
-        sb.append(this.d);
-        sb.append(", last=");
-        sb.append(this.e);
-        sb.append(", element lengths=[");
-        try {
-            a(new m41(sb, (byte) 10));
-        } catch (IOException e) {
-            h.log(Level.WARNING, "read error", (Throwable) e);
-        }
-        sb.append("]]");
-        return sb.toString();
     }
 }

@@ -1,5 +1,17 @@
 package defpackage;
+public final class h8e implements gx7 {
+    public static final h8e a = new Object();
 
-import java.util.RandomAccess;
-public abstract class h8e extends k3e implements RandomAccess {
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

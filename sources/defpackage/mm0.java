@@ -1,6 +1,6 @@
 package defpackage;
 public class mm0 implements zl0 {
-    public final stb a;
+    public final hvb a;
     public lm0 b;
     public lm0 c;
     public lm0 d;
@@ -10,8 +10,8 @@ public class mm0 implements zl0 {
     public float n;
     public float r;
 
-    public mm0(stb stbVar) {
-        this.a = stbVar;
+    public mm0(hvb hvbVar) {
+        this.a = hvbVar;
         float O = pl.O(1.0f);
         float O2 = pl.O(0.33333334f);
         this.n = O;
@@ -23,7 +23,7 @@ public class mm0 implements zl0 {
     }
 
     @Override
-    public final float B0() {
+    public final float C0() {
         return -1.0f;
     }
 
@@ -42,11 +42,11 @@ public class mm0 implements zl0 {
         if (lm0Var == null) {
             return 0;
         }
-        stb stbVar = this.a;
-        if ((stbVar instanceof x73) || (stbVar == null ? wtb.I.o() : stbVar.b())) {
+        hvb hvbVar = this.a;
+        if ((hvbVar instanceof w73) || (hvbVar == null ? lvb.I.o() : hvbVar.b())) {
             z = true;
         }
-        return lm0Var.l(stbVar, z);
+        return lm0Var.k(hvbVar, z);
     }
 
     public float b() {
@@ -75,27 +75,27 @@ public class mm0 implements zl0 {
     }
 
     @Override
-    public float m1() {
+    public float n1() {
         return 0.0f;
     }
 
     @Override
-    public int p1() {
+    public int q1() {
         return 0;
     }
 
     @Override
-    public int v0() {
+    public int t1() {
+        return a(this.b);
+    }
+
+    @Override
+    public int w0() {
         return a(this.d);
     }
 
     @Override
     public final float x0() {
         return -1.0f;
-    }
-
-    @Override
-    public int x1() {
-        return a(this.b);
     }
 }

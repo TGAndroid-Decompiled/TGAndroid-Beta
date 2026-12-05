@@ -39,7 +39,7 @@ public final class z14 implements Runnable {
                     n44Var.K = m44Var.n;
                     n44Var.L = new ArrayList(arrayList);
                     s44Var.H0.d(false);
-                    sc9 adapter = s44Var.E0.getAdapter();
+                    yd9 adapter = s44Var.E0.getAdapter();
                     n44 n44Var2 = s44Var.A0;
                     if (adapter != n44Var2) {
                         s44Var.E0.setAdapter(n44Var2);

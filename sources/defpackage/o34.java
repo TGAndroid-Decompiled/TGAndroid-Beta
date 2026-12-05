@@ -42,17 +42,17 @@ public final class o34 implements View.OnTouchListener {
                 }
                 return false;
             default:
-                rb6 rb6Var = (rb6) obj;
-                pb6 pb6Var = rb6Var.H;
-                Handler handler = rb6Var.L;
-                aq aqVar = rb6Var.P;
+                bc6 bc6Var = (bc6) obj;
+                zb6 zb6Var = bc6Var.H;
+                Handler handler = bc6Var.L;
+                aq aqVar = bc6Var.P;
                 int action = motionEvent.getAction();
                 int x = (int) motionEvent.getX();
                 int y = (int) motionEvent.getY();
                 if (action == 0 && aqVar != null && aqVar.isShowing() && x >= 0 && x < aqVar.getWidth() && y >= 0 && y < aqVar.getHeight()) {
-                    handler.postDelayed(pb6Var, 250L);
+                    handler.postDelayed(zb6Var, 250L);
                 } else if (action == 1) {
-                    handler.removeCallbacks(pb6Var);
+                    handler.removeCallbacks(zb6Var);
                 }
                 return false;
         }

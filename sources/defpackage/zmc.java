@@ -1,45 +1,22 @@
 package defpackage;
 
-import android.os.Build;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
-public final class zmc implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+import android.graphics.SurfaceTexture;
+public interface zmc {
+    void onError(bnc bncVar, Exception exc);
 
-    @Override
-    public final void onGlobalLayout() {
-        boolean z;
-        int i;
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                if (view.isShown() && view.getWindowVisibility() == 0) {
-                    z = true;
-                } else {
-                    z = false;
-                }
-                if (booleanValue != z) {
-                    if (z) {
-                        i = 16;
-                    } else {
-                        i = 32;
-                    }
-                    knc.h(i, view);
-                    entry.setValue(Boolean.valueOf(z));
-                }
-            }
-        }
-    }
+    void onRenderedFirstFrame();
 
-    @Override
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
+    void onRenderedFirstFrame(ck ckVar);
 
-    @Override
-    public final void onViewDetachedFromWindow(View view) {
-    }
+    void onSeekFinished(ck ckVar);
+
+    void onSeekStarted(ck ckVar);
+
+    void onStateChanged(boolean z, int i);
+
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
+
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
+
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

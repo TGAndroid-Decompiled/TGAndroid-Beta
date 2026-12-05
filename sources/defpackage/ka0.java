@@ -1,5 +1,5 @@
 package defpackage;
-public final class ka0 extends w13 {
+public final class ka0 extends v13 {
     public final int a;
     public final String b;
     public final String c;
@@ -16,8 +16,8 @@ public final class ka0 extends w13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof w13) {
-            ka0 ka0Var = (ka0) ((w13) obj);
+        if (obj instanceof v13) {
+            ka0 ka0Var = (ka0) ((v13) obj);
             if (this.a == ka0Var.a && this.b.equals(ka0Var.b) && this.c.equals(ka0Var.c) && this.d == ka0Var.d) {
                 return true;
             }

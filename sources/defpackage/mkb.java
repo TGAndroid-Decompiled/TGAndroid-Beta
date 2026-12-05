@@ -1,10 +1,10 @@
 package defpackage;
-public interface mkb {
-    public static final jqf B = new jqf((byte) 26);
 
-    int B(er4 er4Var);
+import java.util.regex.Pattern;
+public abstract class mkb {
+    public static final int a = 0;
 
-    boolean k(er4 er4Var);
-
-    okb w(er4 er4Var);
+    static {
+        Pattern.compile("\\$\\{(.*?)\\}");
+    }
 }

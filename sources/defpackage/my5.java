@@ -1,15 +1,11 @@
 package defpackage;
-public final class my5 extends v2 {
-    public static final my5 e = new my5(new Object[0]);
-    public final Object[] d;
 
-    public my5(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
-    }
+import android.graphics.Canvas;
+import android.graphics.RectF;
+public interface my5 {
+    void e(RectF rectF);
 
-    @Override
-    public final Object a(int i) {
-        return this.d[i];
-    }
+    void f(Canvas canvas, float f);
+
+    void setScrimHidden(boolean z);
 }

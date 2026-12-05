@@ -1,100 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
+import android.content.Context;
 import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
-public final class jqc extends tsc {
-    private final Path s;
-    public final RectF w;
-    public hp x;
-    public final qqc y;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class jqc extends View {
+    public iqc a;
+    public int b;
+    public final RectF c;
+    public CharSequence d;
+    public asb e;
+    public boolean f;
+    public nja h;
+    public final um n;
+    public final lqc r;
 
-    public jqc(Activity activity, boolean z, qqc qqcVar) {
-        super(activity);
-        this.y = qqcVar;
-        this.c = new co((int[]) null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        pl.g2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
-        }
-        this.s = new Path();
-        this.w = new RectF();
+    public jqc(lqc lqcVar, Context context) {
+        super(context);
+        this.r = lqcVar;
+        this.c = new RectF();
+        this.n = new um(360L, this, j63.h);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        qqc qqcVar = this.y;
-        if (qqcVar.E0 && getAlpha() != 0.0f) {
-            float scaleX = qqcVar.d0.getScaleX() * qqcVar.d0.getWidth();
-            float scaleY = qqcVar.d0.getScaleY() * qqcVar.d0.getHeight();
-            float x = qqcVar.d0.getX() + ((qqcVar.d0.getWidth() - scaleX) / 2.0f);
-            float y = qqcVar.d0.getY() + ((qqcVar.d0.getHeight() - scaleY) / 2.0f);
-            canvas.save();
-            this.s.rewind();
-            RectF rectF = this.w;
-            rectF.set(x, y, scaleX + x, scaleY + y);
-            float M = pl.M(4.0f);
-            this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
-            this.s.close();
-            canvas.clipPath(this.s);
-            super.dispatchDraw(canvas);
-            canvas.restore();
+    public int getId() {
+        return this.a.a;
+    }
+
+    @Override
+    public final void onDraw(android.graphics.Canvas r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.jqc.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        boolean z;
+        int i;
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        iqc iqcVar = this.a;
+        if (iqcVar != null && (i = this.r.H) != -1 && iqcVar.a == i) {
+            z = true;
+        } else {
+            z = false;
+        }
+        accessibilityNodeInfo.setSelected(z);
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        iqc iqcVar = this.a;
+        lqc lqcVar = this.r;
+        setMeasuredDimension(pl.M(lqcVar.r << 1) + iqcVar.a(lqcVar.c) + lqcVar.J, View.MeasureSpec.getSize(i2));
+    }
+
+    public void setReordering(boolean z) {
+        if (this.f == z) {
             return;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        qqc qqcVar = this.y;
-        if (!qqcVar.G0 && !qqcVar.E0) {
-            int keyCode = keyEvent.getKeyCode();
-            if (keyCode == 4 && keyEvent.getAction() == 1) {
-                qqcVar.g();
-                return true;
-            } else if ((keyCode == 25 || keyCode == 24) && qqcVar.p0 == 15 && (sharedState = VoIPService.getSharedState()) != null) {
-                sharedState.stopRinging();
-                return true;
-            } else {
-                return super.dispatchKeyEvent(keyEvent);
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        if (this.y.l1) {
-            return;
-        }
-        super.draw(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT >= 33 && this.x == null) {
-            this.x = t4.j(this, new aqc(this.y, (byte) 14));
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        hp hpVar;
-        if (Build.VERSION.SDK_INT >= 33 && (hpVar = this.x) != null) {
-            t4.l(this, hpVar);
-            this.x = null;
-        }
-        super.onDetachedFromWindow();
+        this.f = z;
+        invalidate();
     }
 }

@@ -1,29 +1,52 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class mm8 extends fm8 {
-    public final TLRPC.MessageMedia b;
+import android.os.Bundle;
+import java.util.ArrayList;
+public final class mm8 {
+    public static final mm8 b = new lm8().b();
+    public static final String c;
+    public final nn4 a;
 
-    public mm8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.q0(pl.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
-        }
-        int min = Math.min(2, (int) Math.ceil(pl.p));
-        int i = b4d.i;
-        imageReceiver.a0(er5.p(b4d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
+    static {
+        String str = wjc.a;
+        c = "0";
     }
 
-    @Override
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    public mm8(nn4 nn4Var) {
+        this.a = nn4Var;
+    }
+
+    public final boolean a(int i) {
+        return this.a.a.get(i);
+    }
+
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        int i = 0;
+        while (true) {
+            nn4 nn4Var = this.a;
+            if (i < nn4Var.a.size()) {
+                arrayList.add(Integer.valueOf(nn4Var.a(i)));
+                i++;
+            } else {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
+            }
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof mm8)) {
+            return false;
+        }
+        return this.a.equals(((mm8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

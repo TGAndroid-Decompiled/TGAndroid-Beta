@@ -10,15 +10,15 @@ public final class h11 {
     public final int c;
     public final boolean d;
     public final Executor e;
-    public final jk9 f;
+    public final pl9 f;
 
-    public h11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, jk9 jk9Var) {
+    public h11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, pl9 pl9Var) {
         this.a = i;
         this.b = inputGroupCall;
         this.c = i2;
         this.d = z;
         this.e = executor;
-        this.f = jk9Var;
+        this.f = pl9Var;
     }
 
     public final eh a(p01 p01Var, o01 o01Var) {

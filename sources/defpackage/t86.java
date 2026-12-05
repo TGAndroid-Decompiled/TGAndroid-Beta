@@ -1,7 +1,9 @@
 package defpackage;
 public final class t86 {
     public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+    public String b;
+    public String c;
+    public String d;
+    public int e;
+    public int f;
 }

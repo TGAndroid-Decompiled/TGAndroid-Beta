@@ -1,16 +1,16 @@
 package defpackage;
 
 import java.util.regex.Pattern;
-public final class ye0 extends rt5 {
-    public static final Pattern e = gp6.m;
+public final class ye0 extends yt5 {
+    public static final Pattern e = qp6.m;
 
     @Override
-    public final zm6 b() {
+    public final jn6 b() {
         int i = this.d + 1;
         this.d = i;
-        gp6 gp6Var = this.a;
-        gp6Var.g = i;
-        if (gp6Var.d() == '\n') {
+        qp6 qp6Var = this.a;
+        qp6Var.g = i;
+        if (qp6Var.d() == '\n') {
             t44 t44Var = new t44((byte) 1);
             this.d++;
             return t44Var;
@@ -22,9 +22,9 @@ public final class ye0 extends rt5 {
                 String str2 = this.c;
                 int i3 = this.d;
                 this.a.getClass();
-                oqb oqbVar = new oqb(str2.substring(i3, i3 + 1));
+                bsb bsbVar = new bsb(str2.substring(i3, i3 + 1));
                 this.d++;
-                return oqbVar;
+                return bsbVar;
             }
         }
         return e("\\");

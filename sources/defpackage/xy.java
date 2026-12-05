@@ -33,7 +33,7 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.a;
 public abstract class xy extends Dialog {
     public static final DecelerateInterpolator q0 = new DecelerateInterpolator(1.5f);
-    public static final ya4 r0 = new ya4((byte) 0);
+    public static final xa4 r0 = new xa4((byte) 0);
     public byte E;
     public Interpolator F;
     public boolean G;
@@ -48,7 +48,7 @@ public abstract class xy extends Dialog {
     public boolean P;
     public int Q;
     public DialogInterface.OnDismissListener R;
-    public djc S;
+    public skc S;
     public wy T;
     public boolean U;
     public final oy V;
@@ -56,15 +56,15 @@ public abstract class xy extends Dialog {
     public float X;
     public float Y;
     public TimeAnimator Z;
-    public final stb a;
+    public final hvb a;
     public float a0;
     public final uy b;
     public int b0;
     public final View c;
     public int c0;
-    public g22 d;
+    public f22 d;
     public boolean d0;
-    public final f25 e;
+    public final n25 e;
     public final oy e0;
     public final y9 f;
     public boolean f0;
@@ -83,17 +83,17 @@ public abstract class xy extends Dialog {
     public final Drawable r;
     public final int s;
     public final int w;
-    public x22 x;
+    public w22 x;
     public AnimatorSet y;
 
-    public xy(Context context, stb stbVar) {
+    public xy(Context context, hvb hvbVar) {
         super(context, 2131755352);
-        this.e = new f25();
+        this.e = new n25();
         y9 y9Var = new y9(new oy(this, (byte) 0));
         this.f = y9Var;
         this.h = true;
         this.n = (byte) 51;
-        this.F = k63.h;
+        this.F = j63.h;
         py pyVar = new py(this, new oy(this, (byte) 1), (byte) 0);
         this.H = pyVar;
         this.J = true;
@@ -106,7 +106,7 @@ public abstract class xy extends Dialog {
         this.j0 = new Rect();
         this.n0 = -1;
         this.p0 = new int[2];
-        this.a = stbVar;
+        this.a = hvbVar;
         Window window = getWindow();
         pl.T(window);
         int i = Build.VERSION.SDK_INT;
@@ -116,9 +116,9 @@ public abstract class xy extends Dialog {
             window.addFlags(-2147417856);
         }
         Rect rect = new Rect();
-        Drawable e = a10.e(context, 2131232748);
+        Drawable e = a10.e(context, 2131232752);
         this.r = e;
-        e.setColorFilter(new PorterDuffColorFilter(wtb.v0(wtb.h5, stbVar), PorterDuff.Mode.MULTIPLY));
+        e.setColorFilter(new PorterDuffColorFilter(lvb.v0(lvb.h5, hvbVar), PorterDuff.Mode.MULTIPLY));
         e.getPadding(rect);
         this.w = rect.left;
         this.s = rect.top;
@@ -134,8 +134,8 @@ public abstract class xy extends Dialog {
         }
         y9Var.setAlpha(0);
         m0 m0Var = new m0(this, (byte) 22);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(uyVar, m0Var);
+        WeakHashMap weakHashMap = zoc.a;
+        roc.i(uyVar, m0Var);
         qy qyVar = new qy(this, uyVar);
         this.I = qyVar;
         pyVar.E = qyVar;
@@ -150,7 +150,7 @@ public abstract class xy extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
     }
 
@@ -248,13 +248,13 @@ public abstract class xy extends Dialog {
 
     public abstract ArrayList h();
 
-    public final boolean i(d9d d9dVar) {
+    public final boolean i(tad tadVar) {
         if (this.L) {
             if (Build.VERSION.SDK_INT < 30) {
-                a9d a9dVar = d9dVar.a;
-                int i = a9dVar.f(8).d;
-                gu5 g = a9dVar.g(2);
-                gu5 f = a9dVar.f(519);
+                qad qadVar = tadVar.a;
+                int i = qadVar.f(8).d;
+                nu5 g = qadVar.g(2);
+                nu5 f = qadVar.f(519);
                 if (i <= Math.max(Math.max(g.a, g.c), Math.max(g.d, Math.max(f.d, Math.max(f.a, f.c))))) {
                     return false;
                 }
@@ -281,7 +281,7 @@ public abstract class xy extends Dialog {
                     inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
     }
@@ -318,16 +318,16 @@ public abstract class xy extends Dialog {
     }
 
     public final boolean n(float f, float f2) {
-        g22 g22Var = this.d;
-        if (g22Var != null) {
+        f22 f22Var = this.d;
+        if (f22Var != null) {
             if (this.N || (this.O == null && !this.P && this.E != 1)) {
-                int left = g22Var.getLeft();
+                int left = f22Var.getLeft();
                 int i = this.w;
                 if (f >= left + i && f <= this.d.getRight() - i) {
                     float y = this.d.getY();
-                    x22 x22Var = (x22) this;
-                    x22Var.T();
-                    if (f2 >= y + x22Var.f3.u) {
+                    w22 w22Var = (w22) this;
+                    w22Var.T();
+                    if (f2 >= y + w22Var.f3.u) {
                         return false;
                     }
                 }
@@ -353,11 +353,11 @@ public abstract class xy extends Dialog {
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
         uy uyVar = this.b;
         setContentView(uyVar, layoutParams);
-        if (wtb.w0(null, wtb.s8, true) == -1) {
+        if (lvb.w0(null, lvb.s8, true) == -1) {
             uyVar.setSystemUiVisibility(uyVar.getSystemUiVisibility() | 8192);
         }
         this.d.setVisibility(4);
-        uyVar.addView(this.d, 0, sye.e(-1, -2, 80));
+        uyVar.addView(this.d, 0, j0f.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -378,11 +378,11 @@ public abstract class xy extends Dialog {
     public abstract void q();
 
     public final boolean r(boolean z) {
-        x22 x22Var;
-        l22 l22Var;
-        l22 l22Var2;
+        w22 w22Var;
+        k22 k22Var;
+        k22 k22Var2;
         long j;
-        if (Build.VERSION.SDK_INT >= 30 || this.b0 >= 0 || this.T.g <= 0 || !this.L || (((l22Var = (x22Var = (x22) this).H1) != null && !l22Var.b()) || ((l22Var2 = x22Var.I1) != null && !l22Var2.b()))) {
+        if (Build.VERSION.SDK_INT >= 30 || this.b0 >= 0 || this.T.g <= 0 || !this.L || (((k22Var = (w22Var = (w22) this).H1) != null && !k22Var.b()) || ((k22Var2 = w22Var.I1) != null && !k22Var2.b()))) {
             return false;
         }
         this.b0 = 0;
@@ -397,16 +397,16 @@ public abstract class xy extends Dialog {
         oy oyVar = this.e0;
         pl.r(oyVar);
         pl.f3(oyVar, j);
-        if (x22Var.d == null) {
+        if (w22Var.d == null) {
             return true;
         }
-        l22 l22Var3 = x22Var.H1;
-        if (l22Var3 != null && l22Var3.getImeMode() == 1) {
-            x22Var.v3 = true;
-            x22Var.d.requestLayout();
+        k22 k22Var3 = w22Var.H1;
+        if (k22Var3 != null && k22Var3.getImeMode() == 1) {
+            w22Var.v3 = true;
+            w22Var.d.requestLayout();
             return true;
         }
-        x22Var.h1(false);
+        w22Var.h1(false);
         return true;
     }
 
@@ -438,7 +438,7 @@ public abstract class xy extends Dialog {
         pyVar.G = 0;
         pyVar.r = null;
         pyVar.k(null, false);
-        ((x22) this).Q0();
+        ((w22) this).Q0();
         if (uyVar.isAttachedToWindow()) {
             uyVar.requestApplyInsets();
         }
@@ -455,8 +455,8 @@ public abstract class xy extends Dialog {
         this.N = false;
         c();
         this.f.setAlpha(0);
-        g22 g22Var = this.d;
-        g22Var.setTranslationY(Math.max(g22Var.getHeight(), this.b.getHeight()));
+        f22 f22Var = this.d;
+        f22Var.setTranslationY(Math.max(f22Var.getHeight(), this.b.getHeight()));
         p1 p1Var = this.O;
         if (p1Var != null) {
             pl.r(p1Var);
@@ -471,17 +471,17 @@ public abstract class xy extends Dialog {
         if (this.b0 >= 0) {
             f();
             w(true, false);
-            x22 x22Var = (x22) this;
-            if (x22Var.d == null) {
+            w22 w22Var = (w22) this;
+            if (w22Var.d == null) {
                 return;
             }
-            l22 l22Var = x22Var.H1;
-            if (l22Var != null && l22Var.getImeMode() == 1) {
-                x22Var.v3 = true;
-                x22Var.d.requestLayout();
+            k22 k22Var = w22Var.H1;
+            if (k22Var != null && k22Var.getImeMode() == 1) {
+                w22Var.v3 = true;
+                w22Var.d.requestLayout();
                 return;
             }
-            x22Var.h1(true);
+            w22Var.h1(true);
         }
     }
 
@@ -617,7 +617,7 @@ public abstract class xy extends Dialog {
                 float f8 = this.c;
                 float min = Math.min(f8, Math.min((float) j6, this.d) + f7);
                 fArr2[0] = min;
-                xyVar.Y = this.g.getInterpolation(yze.a((((min / f8) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
+                xyVar.Y = this.g.getInterpolation(p1f.a((((min / f8) * ((float) (j7 + j8))) - ((float) j7)) / ((float) j8), 0.0f, 1.0f));
                 if (fArr2[0] >= f8) {
                     xyVar.Z = null;
                     xyVar.W = false;

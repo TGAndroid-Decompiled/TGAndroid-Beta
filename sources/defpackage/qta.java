@@ -1,24 +1,50 @@
 package defpackage;
+public final class qta extends dt5 {
+    public final transient Object d;
 
-import java.net.Socket;
-import javax.net.SocketFactory;
-import javax.net.ssl.SSLSocketFactory;
-public final class qta {
-    public final SocketFactory a;
-    public final ra b;
-    public final short c;
-    public int d = 1;
-    public short e = 250;
-    public boolean f;
-    public Socket g;
-
-    public qta(SocketFactory socketFactory, ra raVar, int i, c3f c3fVar, SSLSocketFactory sSLSocketFactory) {
-        this.a = socketFactory;
-        this.b = raVar;
-        this.c = i;
+    public qta(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    public final void a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qta.a():void");
+    @Override
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
+    }
+
+    @Override
+    public final rs5 h() {
+        return rs5.u(this.d);
+    }
+
+    @Override
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override
+    public final boolean m() {
+        return false;
+    }
+
+    @Override
+    public final khc iterator() {
+        return new yy5(this.d);
+    }
+
+    @Override
+    public final int size() {
+        return 1;
+    }
+
+    @Override
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

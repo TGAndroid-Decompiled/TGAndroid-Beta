@@ -1,32 +1,32 @@
 package defpackage;
 public final class k40 implements Runnable {
     public final byte a;
-    public final bj2 b;
-    public final lj5 c;
+    public final aj2 b;
+    public final tj5 c;
 
-    public k40(bj2 bj2Var, lj5 lj5Var, byte b) {
+    public k40(aj2 aj2Var, tj5 tj5Var, byte b) {
         this.a = b;
-        this.b = bj2Var;
-        this.c = lj5Var;
+        this.b = aj2Var;
+        this.c = tj5Var;
     }
 
     @Override
     public final void run() {
         byte b = this.a;
-        lj5 lj5Var = this.c;
-        bj2 bj2Var = this.b;
+        tj5 tj5Var = this.c;
+        aj2 aj2Var = this.b;
         switch (b) {
             case 0:
-                String str = hic.a;
-                ec3 ec3Var = ((p84) ((m40) bj2Var.c)).a.s;
-                ck U = ec3Var.U();
-                ec3Var.V(U, 1032, new dc3(U, lj5Var, (byte) 7));
+                String str = wjc.a;
+                dc3 dc3Var = ((o84) ((m40) aj2Var.c)).a.s;
+                ck U = dc3Var.U();
+                dc3Var.V(U, 1032, new cc3(U, tj5Var, (byte) 7));
                 return;
             default:
-                String str2 = hic.a;
-                ec3 ec3Var2 = ((p84) ((m40) bj2Var.c)).a.s;
-                ck U2 = ec3Var2.U();
-                ec3Var2.V(U2, 1031, new ac3(U2, lj5Var, (byte) 20));
+                String str2 = wjc.a;
+                dc3 dc3Var2 = ((o84) ((m40) aj2Var.c)).a.s;
+                ck U2 = dc3Var2.U();
+                dc3Var2.V(U2, 1031, new zb3(U2, tj5Var, (byte) 20));
                 return;
         }
     }

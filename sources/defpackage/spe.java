@@ -1,41 +1,17 @@
 package defpackage;
-public abstract class spe {
-    public static final void a(wb1 wb1Var, xy2 xy2Var, boolean z) {
-        Object g;
-        yec yecVar;
-        Object r = wb1Var.r();
-        Throwable f = wb1Var.f(r);
-        if (f != null) {
-            g = new rj9(f);
-        } else {
-            g = wb1Var.g(r);
+public final class spe implements gx7 {
+    public static final spe a = new Object();
+
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        if (z) {
-            xy2Var.getClass();
-            ar3 ar3Var = (ar3) xy2Var;
-            yy2 yy2Var = ar3Var.e;
-            Object obj = ar3Var.h;
-            kz2 context = yy2Var.getContext();
-            Object c = wod.c(context, obj);
-            if (c != wod.a) {
-                yecVar = oke.c(yy2Var, context, c);
-            } else {
-                yecVar = null;
-            }
-            try {
-                yy2Var.resumeWith(g);
-                if (yecVar != null && !yecVar.S()) {
-                    return;
-                }
-                wod.a(context, c);
-                return;
-            } catch (Throwable th) {
-                if (yecVar == null || yecVar.S()) {
-                    wod.a(context, c);
-                }
-                throw th;
-            }
-        }
-        xy2Var.resumeWith(g);
+        throw new ClassCastException();
     }
 }

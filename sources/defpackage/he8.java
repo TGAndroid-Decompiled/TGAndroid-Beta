@@ -1,65 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class he8 implements cd8 {
-    public final q30 a;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+public final class he8 extends bf0 {
+    public final Paint H;
+    public long I;
+    public Drawable J;
+    public Drawable K;
+    public final le8 L;
 
-    public he8(q30 q30Var) {
-        this.a = q30Var;
-    }
-
-    public final void a() {
-        cw1 cw1Var;
-        TLRPC.Chat chat;
-        ke8 ke8Var = (ke8) this.a.e;
-        if (ke8Var.J && (cw1Var = ke8Var.V) != null && (chat = cw1Var.e) != null && !oe2.N(chat) && chat.slowmode_enabled && ke8Var.X != 2) {
-            rj.r0(ke8Var, qf6.M0(2131745022, null), qf6.M0(2131745015, null), null);
-            if (ke8Var.X == 1) {
-                ke8Var.X = (byte) 2;
-            }
-        }
+    public he8(le8 le8Var, Context context) {
+        super(context);
+        this.L = le8Var;
+        this.H = new Paint(1);
     }
 
     @Override
-    public final void d(dd8 dd8Var) {
+    public final void onDraw(android.graphics.Canvas r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.he8.onDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
         boolean z;
-        int intValue = ((Integer) dd8Var.getTag()).intValue();
-        ke8 ke8Var = (ke8) this.a.e;
-        cs6 cs6Var = ke8Var.K;
-        int i = -1;
-        int i2 = 1;
-        if (cs6Var != null) {
-            ms6 ms6Var = (ms6) cs6Var.e.get(intValue);
-            boolean containsKey = ke8Var.b.containsKey(Integer.valueOf(ms6Var.C));
-            z = !containsKey;
-            if (!containsKey && ke8Var.I > 0 && ke8Var.b.size() >= ke8Var.I) {
-                a();
-                return;
-            }
-            if (ke8Var.e && !containsKey) {
-                i = ke8Var.c.size();
-            }
-            dd8Var.c(i, z, true);
-            ke8Var.b0(intValue, ms6Var);
+        super.onMeasure(i, i2);
+        le8 le8Var = this.L;
+        ws6 ws6Var = le8Var.I;
+        if (ws6Var != null && ws6Var.M) {
+            z = true;
         } else {
-            pl.v1(ke8Var.getParentActivity().getCurrentFocus());
-            qs6 qs6Var = (qs6) ke8Var.f.get(intValue);
-            boolean containsKey2 = ke8Var.b.containsKey(qs6Var.B);
-            z = !containsKey2;
-            if (!containsKey2 && ke8Var.I > 0 && ke8Var.b.size() >= ke8Var.I) {
-                a();
-                return;
-            }
-            if (ke8Var.e && !containsKey2) {
-                i = ke8Var.c.size();
-            }
-            dd8Var.c(i, z, true);
-            ke8Var.b0(intValue, qs6Var);
+            z = false;
         }
-        if (!z) {
-            i2 = 2;
-        }
-        ke8Var.n0(i2);
-        ke8Var.t0.b();
+        le8Var.i(z);
     }
 }

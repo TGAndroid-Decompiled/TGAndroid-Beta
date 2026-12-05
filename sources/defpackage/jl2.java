@@ -1,4 +1,5 @@
 package defpackage;
-public interface jl2 {
-    void close();
+
+import java.util.NoSuchElementException;
+public final class jl2 extends NoSuchElementException {
 }

@@ -1,31 +1,42 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class mwc extends lxc {
-    public final ywc m0;
+public final class mwc implements uu3 {
+    public final byte a;
+    public final twc b;
 
-    public mwc(ywc ywcVar, Context context) {
-        super(context);
-        this.m0 = ywcVar;
+    public mwc(twc twcVar, byte b) {
+        this.a = b;
+        this.b = twcVar;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        ywc ywcVar = this.m0;
-        if (ywcVar.r > 0 && getMeasuredHeight() > ywcVar.r) {
-            int paddingRight = getPaddingRight() + getPaddingLeft();
-            int paddingBottom = getPaddingBottom() + getPaddingTop();
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, ywcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), 1073741824), 0);
+    public final void a(axa axaVar, float f, float f2) {
+        byte b = this.a;
+        twc twcVar = this.b;
+        switch (b) {
+            case 0:
+                twcVar.C = f;
+                twcVar.a.invalidate();
+                return;
+            case 1:
+                twcVar.c0 = f;
+                em1 em1Var = twcVar.a;
+                em1Var.invalidate();
+                if (em1Var.getParent() instanceof View) {
+                    ((View) em1Var.getParent()).invalidate();
+                    return;
+                }
+                return;
+            default:
+                twcVar.a0 = f;
+                em1 em1Var2 = twcVar.a;
+                em1Var2.invalidate();
+                if (em1Var2.getParent() instanceof View) {
+                    ((View) em1Var2.getParent()).invalidate();
+                    return;
+                }
+                return;
         }
-    }
-
-    @Override
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        ywc ywcVar = this.m0;
-        ywcVar.c1(ywcVar.F0);
-        ywcVar.d1(fArr);
     }
 }

@@ -1,112 +1,209 @@
 package defpackage;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class ju6 implements Runnable {
+public final class ju6 implements RequestDelegate {
     public final byte a;
-    public final iw6 b;
-    public final long c;
+    public final sw6 b;
+    public final String c;
 
-    public ju6(iw6 iw6Var, long j, byte b) {
+    public ju6(sw6 sw6Var, String str, byte b) {
         this.a = b;
-        this.b = iw6Var;
-        this.c = j;
+        this.b = sw6Var;
+        this.c = str;
     }
 
     @Override
-    public final void run() {
-        int i;
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        iw6 iw6Var = this.b;
-        long j = this.c;
+        final String str = this.c;
+        final sw6 sw6Var = this.b;
         switch (b) {
             case 0:
-                bm6 bm6Var = iw6Var.z1;
-                ArrayList arrayList = (ArrayList) bm6Var.f(j);
-                if (arrayList != null) {
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        int i3 = iw6Var.currentAccount;
-                        oj7 a = oj7.a(j, u87.c2(i3, (TLRPC.Message) arrayList.get(i2), oe2.b0(i3, j), false));
-                        iw6Var.A1.remove(a);
-                        iw6Var.getNotificationCenter().k(70, null, a);
-                    }
-                }
-                bm6Var.l(j);
-                return;
-            case 1:
-                iw6 iw6Var2 = this.b;
-                ArrayList[] arrayListArr = iw6Var2.v0;
-                arrayListArr[0].remove(Long.valueOf(j));
-                iw6Var2.w0[0].remove(Long.valueOf(j));
-                long[] jArr = iw6Var2.q0;
-                ArrayList[] arrayListArr2 = iw6Var2.t0;
-                jArr[0] = iw6Var2.q(arrayListArr2[0], false);
-                iw6Var2.getNotificationCenter().k(63, new Object[0]);
-                iw6Var2.K1(false, arrayListArr2[0], arrayListArr[0], iw6Var2.r0[0], jArr[0], iw6Var2.s0);
-                return;
-            case 2:
-                final long j2 = this.c;
-                int i4 = 0;
-                final iw6 iw6Var3 = this.b;
-                iw6Var3.getClass();
-                double d = 0.0d;
-                try {
-                    SQLiteCursor queryFinalized = iw6Var3.getMessagesStorage().b.queryFinalized(String.format(Locale.US, "SELECT (SELECT mid FROM messages_v2 WHERE uid = %1$d AND out = 1 ORDER BY mid DESC LIMIT 1), (SELECT MAX(+date) FROM messages_v2 WHERE uid = %1$d AND out = 1)", Long.valueOf(j2)), new Object[0]);
-                    if (queryFinalized.next()) {
-                        i4 = queryFinalized.intValue(0);
-                        i = queryFinalized.intValue(1);
-                    } else {
-                        i = 0;
-                    }
-                    queryFinalized.dispose();
-                    if (i4 > 0 && iw6Var3.getUserConfig().E != 0) {
-                        d = i - iw6Var3.getUserConfig().E;
-                    }
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-                final double d2 = d;
                 pl.e3(new Runnable() {
                     @Override
                     public final void run() {
-                        iw6 iw6Var4;
-                        long j3;
-                        TLRPC.TL_topPeer tL_topPeer;
-                        int i5 = 0;
-                        while (true) {
-                            iw6Var4 = iw6.this;
-                            int size = iw6Var4.j1.size();
-                            j3 = j2;
-                            if (i5 < size) {
-                                tL_topPeer = (TLRPC.TL_topPeer) iw6Var4.j1.get(i5);
-                                if (tL_topPeer.peer.user_id == j3) {
-                                    break;
+                        char c;
+                        ArrayList arrayList;
+                        switch (r4) {
+                            case 0:
+                                sw6 sw6Var2 = sw6Var;
+                                String str2 = str;
+                                TLObject tLObject2 = tLObject;
+                                ArrayList arrayList2 = (ArrayList) sw6Var2.b0.get(str2);
+                                if (tLObject2 != null) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                                    if (stickerSet != null) {
+                                        sw6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
+                                        String str3 = tL_messages_stickerSet.set.short_name;
+                                        if (str3 != null) {
+                                            sw6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
+                                        }
+                                    }
+                                    int size = arrayList2.size();
+                                    int i = 0;
+                                    while (i < size) {
+                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
+                                        TLRPC.Document G0 = e97.G0(message);
+                                        int size2 = tL_messages_stickerSet.documents.size();
+                                        int i2 = 0;
+                                        while (true) {
+                                            if (i2 < size2) {
+                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
+                                                arrayList = arrayList2;
+                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
+                                                    message.stickerVerified = 1;
+                                                } else {
+                                                    i2++;
+                                                    arrayList2 = arrayList;
+                                                }
+                                            } else {
+                                                arrayList = arrayList2;
+                                            }
+                                        }
+                                        if (message.stickerVerified == 0) {
+                                            message.stickerVerified = 2;
+                                        }
+                                        i++;
+                                        arrayList2 = arrayList;
+                                    }
+                                    c = 0;
+                                } else {
+                                    c = 0;
+                                    int size3 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (true) {
+                                        arrayList2 = arrayList2;
+                                        if (i3 < size3) {
+                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
+                                            i3++;
+                                        }
+                                    }
                                 }
-                                i5++;
-                            } else {
-                                tL_topPeer = null;
-                                break;
-                            }
+                                rt7 notificationCenter = sw6Var2.getNotificationCenter();
+                                Object[] objArr = new Object[1];
+                                objArr[c] = arrayList2;
+                                notificationCenter.k(108, objArr);
+                                ak7 messagesStorage = sw6Var2.getMessagesStorage();
+                                messagesStorage.getClass();
+                                Utilities.d.b(new p51(messagesStorage, arrayList2, (byte) 16));
+                                return;
+                            default:
+                                sw6 sw6Var3 = sw6Var;
+                                String str4 = str;
+                                TLObject tLObject3 = tLObject;
+                                HashMap hashMap = sw6Var3.L0;
+                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
+                                if (arrayList3 != null) {
+                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                                        if (tLObject3 != null) {
+                                            ((yjc) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
+                                        } else {
+                                            ((yjc) arrayList3.get(i4)).a(Boolean.FALSE, null);
+                                        }
+                                    }
+                                }
+                                hashMap.remove(str4);
+                                return;
                         }
-                        if (tL_topPeer == null) {
-                            tL_topPeer = new TLRPC.TL_topPeer();
-                            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                            tL_topPeer.peer = tL_peerUser;
-                            tL_peerUser.user_id = j3;
-                            iw6Var4.j1.add(tL_topPeer);
-                        }
-                        tL_topPeer.rating = Math.exp(d2 / iw6Var4.getMessagesController().U2) + tL_topPeer.rating;
-                        Collections.sort(iw6Var4.j1, new ed6((byte) 6));
-                        iw6Var4.getMessagesStorage().a.b(new av6(iw6Var4, j3, 0, tL_topPeer.rating));
-                        iw6Var4.getNotificationCenter().k(es7.S0, new Object[0]);
                     }
                 });
                 return;
             default:
-                iw6Var.q1.l(j);
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        char c;
+                        ArrayList arrayList;
+                        switch (r4) {
+                            case 0:
+                                sw6 sw6Var2 = sw6Var;
+                                String str2 = str;
+                                TLObject tLObject2 = tLObject;
+                                ArrayList arrayList2 = (ArrayList) sw6Var2.b0.get(str2);
+                                if (tLObject2 != null) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                                    if (stickerSet != null) {
+                                        sw6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
+                                        String str3 = tL_messages_stickerSet.set.short_name;
+                                        if (str3 != null) {
+                                            sw6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
+                                        }
+                                    }
+                                    int size = arrayList2.size();
+                                    int i = 0;
+                                    while (i < size) {
+                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
+                                        TLRPC.Document G0 = e97.G0(message);
+                                        int size2 = tL_messages_stickerSet.documents.size();
+                                        int i2 = 0;
+                                        while (true) {
+                                            if (i2 < size2) {
+                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
+                                                arrayList = arrayList2;
+                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
+                                                    message.stickerVerified = 1;
+                                                } else {
+                                                    i2++;
+                                                    arrayList2 = arrayList;
+                                                }
+                                            } else {
+                                                arrayList = arrayList2;
+                                            }
+                                        }
+                                        if (message.stickerVerified == 0) {
+                                            message.stickerVerified = 2;
+                                        }
+                                        i++;
+                                        arrayList2 = arrayList;
+                                    }
+                                    c = 0;
+                                } else {
+                                    c = 0;
+                                    int size3 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (true) {
+                                        arrayList2 = arrayList2;
+                                        if (i3 < size3) {
+                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
+                                            i3++;
+                                        }
+                                    }
+                                }
+                                rt7 notificationCenter = sw6Var2.getNotificationCenter();
+                                Object[] objArr = new Object[1];
+                                objArr[c] = arrayList2;
+                                notificationCenter.k(108, objArr);
+                                ak7 messagesStorage = sw6Var2.getMessagesStorage();
+                                messagesStorage.getClass();
+                                Utilities.d.b(new p51(messagesStorage, arrayList2, (byte) 16));
+                                return;
+                            default:
+                                sw6 sw6Var3 = sw6Var;
+                                String str4 = str;
+                                TLObject tLObject3 = tLObject;
+                                HashMap hashMap = sw6Var3.L0;
+                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
+                                if (arrayList3 != null) {
+                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                                        if (tLObject3 != null) {
+                                            ((yjc) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
+                                        } else {
+                                            ((yjc) arrayList3.get(i4)).a(Boolean.FALSE, null);
+                                        }
+                                    }
+                                }
+                                hashMap.remove(str4);
+                                return;
+                        }
+                    }
+                });
                 return;
         }
     }

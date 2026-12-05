@@ -1,13 +1,20 @@
 package defpackage;
-public final class r3d extends t3d {
-    public final ju d;
 
-    public r3d(ju juVar) {
-        this.d = juVar;
-    }
+import android.graphics.Bitmap;
+public final class r3d {
+    public final skc a;
+    public int b;
+    public Bitmap c;
 
-    public final void a() {
-        invalidateSelf();
-        this.d.P.setContentDescription(qf6.M0(2131750539, null));
+    public r3d(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new Object();
+                return;
+            default:
+                this.a = new Object();
+                this.b = -1;
+                return;
+        }
     }
 }

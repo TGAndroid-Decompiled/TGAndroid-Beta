@@ -1,17 +1,17 @@
 package defpackage;
-public abstract class gpf {
-    public static faf a;
-
-    public static synchronized oof a(rnf rnfVar) {
-        oof oofVar;
-        synchronized (gpf.class) {
-            faf fafVar = a;
-            if (fafVar == null) {
-                fafVar = new faf((byte) 3);
-                a = fafVar;
-            }
-            oofVar = (oof) fafVar.c(rnfVar);
+public final class gpf {
+    public final boolean equals(Object obj) {
+        if (obj == this || (obj instanceof gpf)) {
+            return true;
         }
-        return oofVar;
+        return false;
+    }
+
+    public final int hashCode() {
+        return -228219804;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
     }
 }

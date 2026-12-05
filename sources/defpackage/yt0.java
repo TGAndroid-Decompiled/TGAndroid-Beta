@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 public final class yt0 extends FrameLayout {
     public final int a;
     public final ArrayList b;
-    public final qfc c;
+    public final fhc c;
     public String d;
     public boolean e;
     public boolean f;
@@ -20,8 +20,8 @@ public final class yt0 extends FrameLayout {
     public yt0(zt0 zt0Var, Context context, int i) {
         super(context);
         int i2;
-        stb stbVar;
-        f25 f25Var;
+        hvb hvbVar;
+        n25 n25Var;
         this.r = zt0Var;
         this.b = new ArrayList();
         this.d = "";
@@ -33,18 +33,18 @@ public final class yt0 extends FrameLayout {
         int classGuid = zt0Var.getClassGuid();
         c cVar = new c(this, (byte) 18);
         bh0 bh0Var = new bh0(this, (byte) 13);
-        stbVar = ((e) zt0Var).resourceProvider;
-        qfc qfcVar = new qfc(context, i2, classGuid, true, cVar, bh0Var, null, stbVar);
-        this.c = qfcVar;
-        qfcVar.z1(pl.M(12.0f), pl.M(16.0f), false);
-        qfcVar.g3.r = false;
-        qfcVar.setCaptureSectionsDecoratorAllowed(true);
-        qfcVar.setClipToPadding(false);
-        qfcVar.setOverScrollMode(0);
-        addView(qfcVar, sye.c(-1.0f, -1));
-        f25Var = ((e) zt0Var).glassEngine;
-        f25Var.b(qfcVar);
-        qfcVar.j(new y(this, (byte) 8));
+        hvbVar = ((e) zt0Var).resourceProvider;
+        fhc fhcVar = new fhc(context, i2, classGuid, true, cVar, bh0Var, null, hvbVar);
+        this.c = fhcVar;
+        fhcVar.y1(pl.M(12.0f), pl.M(16.0f), false);
+        fhcVar.g3.r = false;
+        fhcVar.setCaptureSectionsDecoratorAllowed(true);
+        fhcVar.setClipToPadding(false);
+        fhcVar.setOverScrollMode(0);
+        addView(fhcVar, j0f.c(-1.0f, -1));
+        n25Var = ((e) zt0Var).glassEngine;
+        n25Var.b(fhcVar);
+        fhcVar.j(new y(this, (byte) 8));
     }
 
     public final void a() {
@@ -70,7 +70,7 @@ public final class yt0 extends FrameLayout {
             }
             tL_payments_getStarsTransactions.outbound = z2;
             i = ((e) zt0Var).currentAccount;
-            tL_payments_getStarsTransactions.peer = ah7.s1(i).j1(zt0Var.b);
+            tL_payments_getStarsTransactions.peer = kh7.s1(i).j1(zt0Var.b);
             String str = this.d;
             tL_payments_getStarsTransactions.offset = str;
             tL_payments_getStarsTransactions.limit = 20;

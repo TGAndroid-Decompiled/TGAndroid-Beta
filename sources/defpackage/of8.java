@@ -1,18 +1,7 @@
 package defpackage;
-
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
-public final class of8 implements View.OnClickListener {
-    public final byte a;
-    public final PhotoViewer b;
-
-    public of8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
-    }
-
+public final class of8 extends v95 {
     @Override
-    public final void onClick(android.view.View r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.of8.onClick(android.view.View):void");
+    public final boolean x0() {
+        return false;
     }
 }

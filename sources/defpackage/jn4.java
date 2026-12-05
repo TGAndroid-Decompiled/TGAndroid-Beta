@@ -1,6 +1,3 @@
 package defpackage;
-public interface jn4 {
-    void invalidate();
-
-    void setInvert(float f);
+public final class jn4 extends kn4 {
 }

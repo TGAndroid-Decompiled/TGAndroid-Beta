@@ -10,15 +10,15 @@ public final class en {
     public static final dn h = new dn("progress", (byte) 0);
     public final TextPaint c;
     public ObjectAnimator d;
-    public final md2 g;
+    public final ld2 g;
     public final ArrayList a = new ArrayList();
     public final ArrayList b = new ArrayList();
     public float e = 0.0f;
     public int f = 1;
 
-    public en(md2 md2Var, TextPaint textPaint) {
+    public en(ld2 ld2Var, TextPaint textPaint) {
         this.c = textPaint;
-        this.g = md2Var;
+        this.g = ld2Var;
     }
 
     public final int a() {

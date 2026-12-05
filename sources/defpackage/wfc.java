@@ -1,12 +1,15 @@
 package defpackage;
 
-import android.text.PrecomputedText;
-public final class wfc extends xk7 {
+import android.text.TextPaint;
+public final class wfc extends vfc {
+    public wfc(String str) {
+        super(str.replace((char) 8238, ' '), (cub) null);
+    }
+
     @Override
-    public final boolean c(CharSequence charSequence) {
-        if (!(charSequence instanceof PrecomputedText)) {
-            return false;
-        }
-        return true;
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setTypeface(pl.o());
+        textPaint.setUnderlineText(false);
     }
 }

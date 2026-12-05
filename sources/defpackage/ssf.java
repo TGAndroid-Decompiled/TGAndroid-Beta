@@ -1,88 +1,28 @@
 package defpackage;
-
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
-import com.google.android.gms.cast.CastDevice;
-public final class ssf extends o35 {
-    public static final ki6 I = new ki6("CastClientImplCxless", null);
-    public final CastDevice F;
-    public final Bundle G;
-    public final String H;
-
-    public ssf(Context context, Looper looper, ag4 ag4Var, CastDevice castDevice, Bundle bundle, String str, v35 v35Var, w35 w35Var) {
-        super(10, ag4Var, v35Var, w35Var, context, looper);
-        this.F = castDevice;
-        this.G = bundle;
-        this.H = str;
+public final class ssf extends usf {
+    @Override
+    public final void a(long j, Object obj) {
+        hqf hqfVar = (hqf) ((zrf) cuf.g(obj, j));
+        if (hqfVar.a) {
+            hqfVar.a = false;
+        }
     }
 
     @Override
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        if (queryLocalInterface instanceof hid) {
-            return (hid) queryLocalInterface;
-        }
-        return new hid(iBinder);
-    }
-
-    @Override
-    public final void c() {
-        try {
-            try {
-                ((hid) k()).Z();
-            } finally {
-                super.c();
+    public final void b(long j, Object obj, Object obj2) {
+        zrf zrfVar = (zrf) cuf.g(obj, j);
+        zrf zrfVar2 = (zrf) cuf.g(obj2, j);
+        int size = zrfVar.size();
+        int size2 = zrfVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((hqf) zrfVar).a) {
+                zrfVar = zrfVar.zzg(size2 + size);
             }
-        } catch (RemoteException | IllegalStateException e) {
-            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+            zrfVar.addAll(zrfVar2);
         }
-    }
-
-    @Override
-    public final bb4[] f() {
-        return vpd.e;
-    }
-
-    @Override
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        I.b("getRemoteService()", new Object[0]);
-        CastDevice castDevice = this.F;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        bundle.putString("connectionless_client_record_id", this.H);
-        Bundle bundle2 = this.G;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+        if (size > 0) {
+            zrfVar2 = zrfVar;
         }
-        return bundle;
-    }
-
-    @Override
-    public final int i() {
-        return 19390000;
-    }
-
-    @Override
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override
-    public final boolean x() {
-        return true;
+        cuf.i(obj, j, zrfVar2);
     }
 }

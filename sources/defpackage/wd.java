@@ -24,8 +24,8 @@ public final class wd extends qd {
     public short t1;
     public final c1 u1;
 
-    public wd(int i, stb stbVar, Context context) {
-        super(i, stbVar, context);
+    public wd(int i, hvb hvbVar, Context context) {
+        super(i, hvbVar, context);
         this.s1 = false;
         this.t1 = (short) 0;
         this.u1 = new c1(this, (byte) 9);
@@ -90,7 +90,7 @@ public final class wd extends qd {
         frameLayout.setOnClickListener(new k1(this, (byte) 7));
         View view = new View(getContext());
         this.p1 = view;
-        view.setBackgroundColor(wtb.p1(attributes.dimAmount, -16777216));
+        view.setBackgroundColor(lvb.p1(attributes.dimAmount, -16777216));
         frameLayout.addView(this.p1, new FrameLayout.LayoutParams(-1, -1));
         FrameLayout frameLayout2 = new FrameLayout(getContext());
         frameLayout2.addView(this.o1, new FrameLayout.LayoutParams(-1, -2, 17));
@@ -98,9 +98,9 @@ public final class wd extends qd {
         this.n1 = frameLayout;
         t().addView(this.n1);
         FrameLayout frameLayout3 = this.n1;
-        WeakHashMap weakHashMap = knc.a;
-        anc.c(frameLayout3);
-        cnc.i(this.n1, new sd(frameLayout2, (byte) 0));
+        WeakHashMap weakHashMap = zoc.a;
+        poc.c(frameLayout3);
+        roc.i(this.n1, new sd(frameLayout2, (byte) 0));
         this.n1.setVisibility(4);
         long j = this.t1;
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));

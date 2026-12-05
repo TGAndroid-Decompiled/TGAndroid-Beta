@@ -70,12 +70,12 @@ public final class af implements Runnable {
                         xq3Var.g++;
                         xq3Var.c.add(wq3Var);
                         xq3Var.b.put(wq3Var.index, xq3Var.b.get(wq3Var.index, 0) + 1);
-                        if (nm5.b) {
+                        if (um5.b) {
                             wq3Var.setPriority(1);
                         } else if (wq3Var.getPriority() != 10) {
                             wq3Var.setPriority(10);
                         }
-                        wq3Var.postRunnable(new ex2(xq3Var, runnable, wq3Var, (byte) 12));
+                        wq3Var.postRunnable(new dx2(xq3Var, runnable, wq3Var, (byte) 12));
                     }
                 }
                 arrayList.clear();
@@ -92,19 +92,19 @@ public final class af implements Runnable {
                 }
                 return;
             case 7:
-                es7.e().k(259, arrayList);
+                rt7.e().k(261, arrayList);
                 return;
             case 8:
-                u08.h = arrayList;
-                u08.i = false;
-                es7.e().k(335, new Object[0]);
+                b28.h = arrayList;
+                b28.i = false;
+                rt7.e().k(337, new Object[0]);
                 return;
             default:
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
                     ((View) arrayList.get(i3)).setVisibility(8);
-                    if (arrayList.get(i3) instanceof md2) {
-                        ((md2) arrayList.get(i3)).m3(false, false);
-                        ((md2) arrayList.get(i3)).o3(false, false, false);
+                    if (arrayList.get(i3) instanceof ld2) {
+                        ((ld2) arrayList.get(i3)).m3(false, false);
+                        ((ld2) arrayList.get(i3)).o3(false, false, false);
                     }
                 }
                 return;
@@ -116,7 +116,7 @@ public final class af implements Runnable {
                 try {
                     bitmap.recycle();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                 }
             }
             i++;

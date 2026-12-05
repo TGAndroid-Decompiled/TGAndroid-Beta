@@ -8,14 +8,14 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
-public final class fq2 implements jic {
+public final class fq2 implements yjc {
     public final byte a;
     public final boolean b;
-    public final as7 c;
+    public final nt7 c;
 
-    public fq2(as7 as7Var, boolean z, byte b) {
+    public fq2(nt7 nt7Var, boolean z, byte b) {
         this.a = b;
-        this.c = as7Var;
+        this.c = nt7Var;
         this.b = z;
     }
 
@@ -23,15 +23,15 @@ public final class fq2 implements jic {
     public final void a(Object obj, Object obj2) {
         boolean z;
         float f;
-        gsa gsaVar;
+        sta staVar;
         TLRPC.PhotoSize x;
         byte b = this.a;
         int i = 0;
         boolean z2 = this.b;
-        as7 as7Var = this.c;
+        nt7 nt7Var = this.c;
         switch (b) {
             case 0:
-                oq2 oq2Var = (oq2) as7Var;
+                oq2 oq2Var = (oq2) nt7Var;
                 TLRPC.Bool bool = (TLRPC.Bool) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error != null) {
@@ -42,14 +42,14 @@ public final class fq2 implements jic {
                         oq2Var.j1.D(0);
                         return;
                     }
-                    op8.u((FrameLayout) viewGroup, oq2Var.H0, tL_error, false);
+                    xq8.u((FrameLayout) viewGroup, oq2Var.H0, tL_error, false);
                     return;
                 }
                 xq2.f(new c41((FrameLayout) oq2Var.b, oq2Var.H0), 1, z2);
                 oq2Var.j1.D(0);
                 return;
             case 1:
-                ProfileActivity profileActivity = (ProfileActivity) as7Var;
+                ProfileActivity profileActivity = (ProfileActivity) nt7Var;
                 Integer num = (Integer) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 RectF rectF = ProfileActivity.a7;
@@ -58,7 +58,7 @@ public final class fq2 implements jic {
                         if (num.intValue() == 1) {
                             c41.l(null, profileActivity, z2).j();
                         } else if (num.intValue() == 2) {
-                            c41.l(vh3.s(profileActivity.e1), profileActivity, z2).j();
+                            c41.l(uh3.s(profileActivity.e1), profileActivity, z2).j();
                         } else if (tL_error2 != null) {
                             c41.e0(tL_error2);
                         }
@@ -72,111 +72,111 @@ public final class fq2 implements jic {
                 }
                 return;
             default:
-                ohb ohbVar = (ohb) as7Var;
+                bjb bjbVar = (bjb) nt7Var;
                 Bitmap bitmap = (Bitmap) obj2;
-                int i2 = ohbVar.c;
-                if (obj != null && ohbVar.q2 == null && !ohbVar.X && ohbVar.I()) {
+                int i2 = bjbVar.c;
+                if (obj != null && bjbVar.q2 == null && !bjbVar.X && bjbVar.I()) {
                     if (z2) {
-                        if (ohbVar.L1 != null) {
-                            ohbVar.t();
-                            ohbVar.L1.j = true;
-                            if (obj instanceof ms6) {
-                                sgb sgbVar = ohbVar.w1;
-                                sgbVar.c0(sgbVar.j0(((ms6) obj).I, false));
+                        if (bjbVar.L1 != null) {
+                            bjbVar.t();
+                            bjbVar.L1.j = true;
+                            if (obj instanceof ws6) {
+                                fib fibVar = bjbVar.w1;
+                                fibVar.c0(fibVar.j0(((ws6) obj).I, false));
                             } else if (obj instanceof TLObject) {
-                                sgb sgbVar2 = ohbVar.w1;
+                                fib fibVar2 = bjbVar.w1;
                                 TLObject tLObject = (TLObject) obj;
-                                sgbVar2.j2 = true;
-                                x18 x18Var = sgbVar2.L0;
-                                if ((tLObject instanceof TLRPC.Photo) && (x = qe4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) != null) {
+                                fibVar2.j2 = true;
+                                e38 e38Var = fibVar2.L0;
+                                if ((tLObject instanceof TLRPC.Photo) && (x = ze4.x(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false)) != null) {
                                     f = x.w / x.h;
                                 } else {
                                     f = 1.0f;
                                 }
                                 if (f > 1.0f) {
-                                    float floor = (float) Math.floor(Math.max(sgbVar2.L1, x18Var.getMeasuredWidth()) * 0.5d);
-                                    gsaVar = new gsa(floor, floor / f);
+                                    float floor = (float) Math.floor(Math.max(fibVar2.L1, e38Var.getMeasuredWidth()) * 0.5d);
+                                    staVar = new sta(floor, floor / f);
                                 } else {
-                                    float floor2 = (float) Math.floor(Math.max(sgbVar2.M1, x18Var.getMeasuredHeight()) * 0.5d);
-                                    gsaVar = new gsa(f * floor2, floor2);
+                                    float floor2 = (float) Math.floor(Math.max(fibVar2.M1, e38Var.getMeasuredHeight()) * 0.5d);
+                                    staVar = new sta(f * floor2, floor2);
                                 }
-                                we8 we8Var = new we8(sgbVar2.getContext(), sgbVar2.d0(), gsaVar, tLObject);
-                                we8Var.setDelegate(sgbVar2);
-                                x18Var.addView(we8Var);
-                                sgbVar2.e0();
-                                sgbVar2.c0(we8Var);
+                                eg8 eg8Var = new eg8(fibVar2.getContext(), fibVar2.d0(), staVar, tLObject);
+                                eg8Var.setDelegate(fibVar2);
+                                e38Var.addView(eg8Var);
+                                fibVar2.e0();
+                                fibVar2.c0(eg8Var);
                             }
-                            ohbVar.d(false);
+                            bjbVar.d(false);
                         } else {
                             return;
                         }
                     } else {
-                        ohbVar.i0(false, true);
-                        ohbVar.R0.a(ohbVar.P1);
-                        eb9 eb9Var = ohbVar.P0;
-                        if (ohbVar.P1 == 1) {
+                        bjbVar.i0(false, true);
+                        bjbVar.R0.a(bjbVar.P1);
+                        lc9 lc9Var = bjbVar.P0;
+                        if (bjbVar.P1 == 1) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        eb9Var.o0 = -1.0f;
-                        eb9Var.p0 = z;
-                        eb9Var.invalidate();
-                        ohbVar.d(false);
-                        boolean z3 = obj instanceof ms6;
+                        lc9Var.o0 = -1.0f;
+                        lc9Var.p0 = z;
+                        lc9Var.invalidate();
+                        bjbVar.d(false);
+                        boolean z3 = obj instanceof ws6;
                         if (z3) {
-                            ms6 ms6Var = (ms6) obj;
-                            if (ms6Var.b && !ms6Var.d()) {
+                            ws6 ws6Var = (ws6) obj;
+                            if (ws6Var.b && !ws6Var.d()) {
                                 i = 1;
                             }
-                            ohbVar.P1 = i;
-                            wdb l = wdb.l(ms6Var);
+                            bjbVar.P1 = i;
+                            lfb l = lfb.l(ws6Var);
                             l.M0 = bitmap;
-                            l.J0 = ohbVar.w0;
-                            l.K0 = ohbVar.x0;
+                            l.J0 = bjbVar.w0;
+                            l.K0 = bjbVar.x0;
                             l.z();
-                            ohbVar.M1 = true;
-                            if (ohbVar.B0.i()) {
-                                ohbVar.H1 = null;
+                            bjbVar.M1 = true;
+                            if (bjbVar.B0.i()) {
+                                bjbVar.H1 = null;
                                 l.P = 1.0f;
-                                if (ohbVar.B0.l(l)) {
-                                    ohbVar.L1 = wdb.a(ohbVar.B0.getLayout(), ohbVar.B0.getContent());
+                                if (bjbVar.B0.l(l)) {
+                                    bjbVar.L1 = lfb.a(bjbVar.B0.getLayout(), bjbVar.B0.getContent());
                                 }
-                                ohbVar.m0(true);
+                                bjbVar.m0(true);
                             } else {
                                 l.A();
-                                ohbVar.L1 = l;
+                                bjbVar.L1 = l;
                                 if (z3) {
-                                    ufb.a(i2, l);
+                                    hhb.a(i2, l);
                                 }
-                                ohbVar.J(1, true);
+                                bjbVar.J(1, true);
                             }
-                        } else if (obj instanceof wdb) {
-                            wdb wdbVar = (wdb) obj;
-                            if (wdbVar.L == null && !wdbVar.v()) {
-                                ohbVar.f1.c("Failed to load draft");
-                                ah7.s1(i2).O1().w.b(wdbVar);
+                        } else if (obj instanceof lfb) {
+                            lfb lfbVar = (lfb) obj;
+                            if (lfbVar.L == null && !lfbVar.v()) {
+                                bjbVar.f1.c("Failed to load draft");
+                                kh7.s1(i2).O1().w.b(lfbVar);
                                 return;
                             }
-                            wdbVar.J0 = ohbVar.w0;
-                            wdbVar.K0 = ohbVar.x0;
-                            ohbVar.P1 = wdbVar.K ? 1 : 0;
-                            wdbVar.M0 = bitmap;
-                            ohbVar.M1 = false;
-                            ohbVar.B0.n(wdbVar);
-                            ohbVar.L1 = wdbVar;
+                            lfbVar.J0 = bjbVar.w0;
+                            lfbVar.K0 = bjbVar.x0;
+                            bjbVar.P1 = lfbVar.K ? 1 : 0;
+                            lfbVar.M0 = bitmap;
+                            bjbVar.M1 = false;
+                            bjbVar.B0.n(lfbVar);
+                            bjbVar.L1 = lfbVar;
                             if (z3) {
-                                ufb.a(i2, wdbVar);
+                                hhb.a(i2, lfbVar);
                             }
-                            ohbVar.J(1, true);
+                            bjbVar.J(1, true);
                         } else {
                             return;
                         }
                     }
-                    bx4 bx4Var = ohbVar.N0;
-                    if (bx4Var != null) {
-                        ohbVar.m2 = bx4Var.e.d0();
-                        ohbVar.n2 = ohbVar.N0.getSelectedAlbum();
+                    jx4 jx4Var = bjbVar.N0;
+                    if (jx4Var != null) {
+                        bjbVar.m2 = jx4Var.e.d0();
+                        bjbVar.n2 = bjbVar.N0.getSelectedAlbum();
                         return;
                     }
                     return;

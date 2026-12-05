@@ -1,33 +1,29 @@
 package defpackage;
-public final class w1a extends rpe {
-    public final a2a a;
 
-    public w1a(a2a a2aVar) {
-        this.a = a2aVar;
+import j$.util.Objects;
+public final class w1a {
+    public static final w1a b;
+    public final dt5 a;
+
+    static {
+        ct8 ct8Var = new ct8((byte) 11);
+        ct8Var.b = dt5.p(2, 1, 5);
+        b = new w1a(ct8Var);
     }
 
-    @Override
-    public final boolean a(int i, int i2) {
-        a2a a2aVar = this.a;
-        return ((x1a) a2aVar.n.get(i)).equals(a2aVar.r.get(i2));
+    public w1a(ct8 ct8Var) {
+        this.a = (dt5) ct8Var.b;
     }
 
-    @Override
-    public final boolean b(int i, int i2) {
-        a2a a2aVar = this.a;
-        if (((x1a) a2aVar.n.get(i)).a.h == ((x1a) a2aVar.r.get(i2)).a.h) {
+    public final boolean equals(Object obj) {
+        if ((obj instanceof w1a) && this.a.equals(((w1a) obj).a)) {
             return true;
         }
         return false;
     }
 
-    @Override
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override
-    public final int d() {
-        return this.a.n.size();
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

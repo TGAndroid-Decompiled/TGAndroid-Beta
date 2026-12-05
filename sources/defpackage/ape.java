@@ -1,17 +1,10 @@
 package defpackage;
-public final class ape implements xv7 {
-    public static final ape a = new Object();
+
+import java.util.logging.Logger;
+public abstract class ape {
+    public static final int a = 0;
 
     static {
-        zzb.y(zzb.q(tvd.class, new lud(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        Logger.getLogger(ape.class.getName());
     }
 }

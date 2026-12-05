@@ -1,19 +1,18 @@
 package defpackage;
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-public final class ya9 extends bec {
-    public static final int b = 0;
+public interface ya9 {
+    void j(View view, nb9 nb9Var, boolean z, boolean z2);
 
-    static {
-        bec.h(new bec());
-    }
+    boolean k();
 
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        mn4 mn4Var = new mn4(context, null);
-        mn4Var.setViewType(16);
-        mn4Var.setMinimumHeight(pl.M(48.0f));
-        return mn4Var;
-    }
+    boolean m();
+
+    void q(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+
+    void s();
+
+    boolean u();
 }

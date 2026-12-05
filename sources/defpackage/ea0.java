@@ -1,5 +1,5 @@
 package defpackage;
-public final class ea0 extends r13 {
+public final class ea0 extends q13 {
     public final String a;
 
     public ea0(String str) {
@@ -10,8 +10,8 @@ public final class ea0 extends r13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof r13) {
-            return this.a.equals(((ea0) ((r13) obj)).a);
+        if (obj instanceof q13) {
+            return this.a.equals(((ea0) ((q13) obj)).a);
         }
         return false;
     }

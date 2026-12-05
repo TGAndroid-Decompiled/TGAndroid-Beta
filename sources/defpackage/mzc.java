@@ -1,61 +1,111 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-public final class mzc extends LinearLayout implements ptb {
-    public final stb a;
-    public final TextView b;
-    public final TextView c;
-    public final ImageView d;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class mzc {
+    public final Context a;
+    public final Handler b;
+    public final int c;
+    public final byte d;
+    public final ArrayList e = new ArrayList();
+    public volatile ozc[] f = new ozc[0];
+    public final AtomicBoolean g = new AtomicBoolean();
+    public final int[] h = new int[2];
+    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
+    public EGLContext j = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface k = EGL14.EGL_NO_SURFACE;
+    public EGLConfig l;
+    public rn3 m;
+    public rn3 n;
+    public rn3 o;
+    public long p;
+    public long q;
+    public int r;
 
-    public mzc(Context context, stb stbVar) {
-        super(context);
-        setOrientation(0);
-        this.a = stbVar;
-        setPadding(pl.M(20.0f), 0, pl.M(13.0f), 0);
-        LinearLayout i = ep9.i(context, 1);
-        i.setPadding(0, pl.M(10.0f), 0, pl.M(10.0f));
-        addView(i, sye.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(pl.p1("fonts/rmono.ttf"));
-        TextView m = op8.m(i, textView, sye.t(-1, -2, 55, 0, 0, 0, 2), context);
-        this.c = m;
-        m.setTextSize(1, 14.0f);
-        i.addView(m, sye.t(-1, -2, 55, 0, 0, 0, 0));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(2131230878);
-        addView(imageView, sye.t(21, 21, 21, 9, 0, 0, 0));
-        updateColors();
+    public mzc(Context context, int i) {
+        this.a = context;
+        this.d = i;
+        this.c = Math.max(1, Math.min(192, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
+        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper());
     }
 
-    @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.G6));
-        hashSet.add(Integer.valueOf(wtb.z6));
+    public final void a() {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.i = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            EGLConfig[] eGLConfigArr = new EGLConfig[1];
+            int[] iArr2 = new int[1];
+            if (EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) && iArr2[0] != 0) {
+                EGLConfig eGLConfig = eGLConfigArr[0];
+                this.l = eGLConfig;
+                this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
+                EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
+                this.k = eglCreatePbufferSurface;
+                if (EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
+                    Context context = this.a;
+                    rn3 rn3Var = new rn3(context, 2);
+                    byte b = this.d;
+                    rn3Var.C = b;
+                    this.m = rn3Var;
+                    rn3 rn3Var2 = new rn3(context, 2);
+                    rn3Var2.C = b;
+                    this.n = rn3Var2;
+                    this.q = 0L;
+                    this.p = 0L;
+                    this.r = 0;
+                    return;
+                }
+                xob.c("Wallet EGL context failed");
+                return;
+            }
+            xob.c("Wallet EGL config failed");
+            return;
+        }
+        xob.c("Wallet EGL initialize failed");
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
+    public final void b() {
+        rn3 rn3Var = this.m;
+        if (rn3Var != null) {
+            rn3Var.b();
+        }
+        rn3 rn3Var2 = this.n;
+        if (rn3Var2 != null) {
+            rn3Var2.b();
+        }
+        rn3 rn3Var3 = this.o;
+        if (rn3Var3 != null) {
+            rn3Var3.b();
+        }
+        this.o = null;
+        this.n = null;
+        this.m = null;
+        EGLDisplay eGLDisplay = this.i;
+        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
+        EGL14.eglDestroySurface(this.i, this.k);
+        EGL14.eglDestroyContext(this.i, this.j);
+        EGL14.eglTerminate(this.i);
+        EGL14.eglReleaseThread();
+        this.i = EGL14.EGL_NO_DISPLAY;
+        this.j = EGL14.EGL_NO_CONTEXT;
+        this.k = EGL14.EGL_NO_SURFACE;
     }
 
-    @Override
-    public final void updateColors() {
-        int i = wtb.G6;
-        stb stbVar = this.a;
-        this.b.setTextColor(wtb.v0(i, stbVar));
-        int i2 = wtb.z6;
-        this.c.setTextColor(wtb.v0(i2, stbVar));
-        this.d.setColorFilter(new PorterDuffColorFilter(wtb.v0(i2, stbVar), PorterDuff.Mode.SRC_IN));
+    public final void c() {
+        if (this.g.compareAndSet(false, true)) {
+            this.b.post(new nnc(this, (byte) 21));
+        }
     }
 }

@@ -37,10 +37,10 @@ public final class q14 implements Runnable {
                 ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
                 return;
             case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((jic) obj, z2, z);
+                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((yjc) obj, z2, z);
                 return;
             default:
-                ((jpb) ((uuc) obj).c).e(z2, z);
+                ((wqb) ((jwc) obj).c).e(z2, z);
                 return;
         }
     }

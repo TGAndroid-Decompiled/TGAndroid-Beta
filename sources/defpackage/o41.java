@@ -1,5 +1,5 @@
 package defpackage;
-public final class o41 implements xu4 {
+public final class o41 implements fv4 {
     public final byte a;
 
     public o41(byte b) {

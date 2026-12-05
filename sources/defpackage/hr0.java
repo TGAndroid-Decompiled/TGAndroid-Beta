@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
-public final class hr0 implements qic {
+public final class hr0 implements fkc {
     public final byte a;
     public final int b;
     public final Object c;
@@ -48,7 +48,7 @@ public final class hr0 implements qic {
                 TLRPC.User user2 = (TLRPC.User) obj2;
                 ArrayList arrayList = (ArrayList) obj;
                 if (arrayList != null && !arrayList.isEmpty()) {
-                    ah7 s1 = ah7.s1(i3);
+                    kh7 s1 = kh7.s1(i3);
                     TLRPC.TL_messages_inviteUsersToBot tL_messages_inviteUsersToBot = new TLRPC.TL_messages_inviteUsersToBot();
                     tL_messages_inviteUsersToBot.bot = s1.q1(user2);
                     int size = arrayList.size();
@@ -57,39 +57,39 @@ public final class hr0 implements qic {
                         i2++;
                         tL_messages_inviteUsersToBot.users.add(s1.q1((TLRPC.User) obj3));
                     }
-                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_inviteUsersToBot, new yl(mhc.r(user2), arrayList));
+                    ConnectionsManager.getInstance(i3).sendRequest(tL_messages_inviteUsersToBot, new yl(bjc.r(user2), arrayList));
                     return;
                 }
                 return;
             case 1:
-                d62 d62Var = (d62) obj2;
-                d62Var.getClass();
+                c62 c62Var = (c62) obj2;
+                c62Var.getClass();
                 TLRPC.TL_messageMediaGeoLive tL_messageMediaGeoLive = new TLRPC.TL_messageMediaGeoLive();
                 TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
                 tL_messageMediaGeoLive.geo = tL_geoPoint;
-                tL_geoPoint.lat = pl.c0(d62Var.z0.getLatitude());
-                tL_messageMediaGeoLive.geo._long = pl.c0(d62Var.z0.getLongitude());
+                tL_geoPoint.lat = pl.c0(c62Var.z0.getLatitude());
+                tL_messageMediaGeoLive.geo._long = pl.c0(c62Var.z0.getLongitude());
                 tL_messageMediaGeoLive.period = i3;
-                d62Var.F0.b(tL_messageMediaGeoLive, d62Var.G0, true, 0, ((Long) obj).longValue());
-                d62Var.d.W(true);
+                c62Var.F0.b(tL_messageMediaGeoLive, c62Var.G0, true, 0, ((Long) obj).longValue());
+                c62Var.d.W(true);
                 return;
             case 2:
-                on7 on7Var = (on7) obj2;
+                zn7 zn7Var = (zn7) obj2;
                 View view = (View) obj;
-                wa waVar = on7Var.b;
-                if (view instanceof nn7) {
+                wa waVar = zn7Var.b;
+                if (view instanceof yn7) {
                     waVar.getClass();
                     int S = RecyclerView.S(view);
-                    cec G = waVar.g3.G(S);
+                    rfc G = waVar.g3.G(S);
                     if (G != null) {
-                        nn7 nn7Var = (nn7) view;
-                        nn7Var.setPosition(on7Var.c(S));
+                        yn7 yn7Var = (yn7) view;
+                        yn7Var.setPosition(zn7Var.c(S));
                         if (i3 == G.d) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        nn7Var.b(z, true);
+                        yn7Var.b(z, true);
                         view.setPressed(false);
                         return;
                     }
@@ -97,129 +97,129 @@ public final class hr0 implements qic {
                 }
                 return;
             case 3:
-                tr8 tr8Var = (tr8) obj2;
+                dt8 dt8Var = (dt8) obj2;
                 int[] iArr = (int[]) obj;
-                wdb wdbVar = tr8Var.d;
+                lfb lfbVar = dt8Var.d;
                 int i4 = iArr[0];
-                tr8Var.V = i4;
-                wdbVar.A0 = i4;
+                dt8Var.V = i4;
+                lfbVar.A0 = i4;
                 int i5 = iArr[1];
-                tr8Var.W = i5;
-                wdbVar.B0 = i5;
-                tr8Var.U.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i3, iArr, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-                tr8Var.invalidate();
-                lkc lkcVar = tr8Var.n;
-                if (lkcVar != null) {
-                    int i6 = tr8Var.V;
-                    int i7 = tr8Var.W;
-                    mi4 mi4Var = lkcVar.b;
-                    if (mi4Var == null) {
-                        lkcVar.n = i6;
-                        lkcVar.r = i7;
+                dt8Var.W = i5;
+                lfbVar.B0 = i5;
+                dt8Var.U.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i3, iArr, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                dt8Var.invalidate();
+                amc amcVar = dt8Var.n;
+                if (amcVar != null) {
+                    int i6 = dt8Var.V;
+                    int i7 = dt8Var.W;
+                    vi4 vi4Var = amcVar.b;
+                    if (vi4Var == null) {
+                        amcVar.n = i6;
+                        amcVar.r = i7;
                     } else {
-                        mi4Var.f(i6, i7);
+                        vi4Var.f(i6, i7);
                     }
                 }
-                ce8 ce8Var = tr8Var.s;
-                if (ce8Var != null) {
-                    int i8 = tr8Var.V;
-                    int i9 = tr8Var.W;
-                    mi4 mi4Var2 = ce8Var.m0;
-                    if (mi4Var2 != null) {
-                        mi4Var2.f(i8, i9);
+                kf8 kf8Var = dt8Var.s;
+                if (kf8Var != null) {
+                    int i8 = dt8Var.V;
+                    int i9 = dt8Var.W;
+                    vi4 vi4Var2 = kf8Var.m0;
+                    if (vi4Var2 != null) {
+                        vi4Var2.f(i8, i9);
                         return;
                     }
-                    ce8Var.K0 = i8;
-                    ce8Var.L0 = i9;
+                    kf8Var.K0 = i8;
+                    kf8Var.L0 = i9;
                     return;
                 }
                 return;
             case 4:
-                h69 h69Var = (h69) ((bt8) obj2).b;
-                h69Var.e0();
-                i = ((e) h69Var).currentAccount;
-                l69.f(i).k(i3, (String) obj);
+                q79 q79Var = (q79) ((ku8) obj2).b;
+                q79Var.e0();
+                i = ((e) q79Var).currentAccount;
+                u79.f(i).k(i3, (String) obj);
                 return;
             case 5:
-                xec xecVar = (xec) obj2;
+                mgc mgcVar = (mgc) obj2;
                 ArrayList arrayList2 = (ArrayList) obj;
-                xecVar.getClass();
+                mgcVar.getClass();
                 if (LaunchActivity.E1) {
                     if (arrayList2 != null && arrayList2.size() != 0) {
-                        LinearLayout linearLayout = new LinearLayout(xecVar.getContext());
+                        LinearLayout linearLayout = new LinearLayout(mgcVar.getContext());
                         linearLayout.setOrientation(1);
-                        ?? imageView = new ImageView(xecVar.getContext());
+                        ?? imageView = new ImageView(mgcVar.getContext());
                         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
                         imageView.f(2131624050, 50, 50, null);
                         imageView.d();
                         imageView.setScaleType(ImageView.ScaleType.CENTER);
                         int M = pl.M(80.0f);
-                        int i10 = wtb.I6;
-                        ShapeDrawable K = wtb.K(M, wtb.w0(null, i10, false));
-                        qub M2 = uub.M(i10);
+                        int i10 = lvb.I6;
+                        ShapeDrawable K = lvb.K(M, lvb.w0(null, i10, false));
+                        fwb M2 = jwb.M(i10);
                         imageView.setBackground(K);
-                        uub.j(imageView, K, M2, null, null);
-                        linearLayout.addView((View) imageView, sye.t(80, 80, 17, 0, 14, 0, 0));
-                        TextView textView = new TextView(xecVar.getContext());
+                        jwb.j(imageView, K, M2, null, null);
+                        linearLayout.addView((View) imageView, j0f.t(80, 80, 17, 0, 14, 0, 0));
+                        TextView textView = new TextView(mgcVar.getContext());
                         textView.setTypeface(pl.o());
                         textView.setTextSize(1, 20.0f);
                         textView.setGravity(17);
-                        textView.setText(qf6.G(arrayList2.size(), "UnconfirmedAuthDeniedTitle", new Object[0]));
-                        uub.X(textView, wtb.j5, null);
-                        linearLayout.addView(textView, sye.k(28.0f, 14.0f, 28.0f, 0.0f, -1, -2));
-                        TextView textView2 = new TextView(xecVar.getContext());
+                        textView.setText(ag6.G(arrayList2.size(), "UnconfirmedAuthDeniedTitle", new Object[0]));
+                        jwb.X(textView, lvb.j5, null);
+                        linearLayout.addView(textView, j0f.k(28.0f, 14.0f, 28.0f, 0.0f, -1, -2));
+                        TextView textView2 = new TextView(mgcVar.getContext());
                         textView2.setTextSize(1, 14.0f);
                         textView2.setGravity(17);
                         if (arrayList2.size() == 1) {
-                            textView2.setText(qf6.a0(null, null, 2131743543, xec.a((uec) arrayList2.get(0))));
+                            textView2.setText(ag6.a0(null, null, 2131743501, mgc.a((jgc) arrayList2.get(0))));
                         } else {
                             String str2 = "\n";
                             for (int i11 = 0; i11 < Math.min(arrayList2.size(), 10); i11++) {
                                 StringBuilder l = a10.l(str2, "• ");
-                                l.append(xec.a((uec) arrayList2.get(i11)));
+                                l.append(mgc.a((jgc) arrayList2.get(i11)));
                                 l.append("\n");
                                 str2 = l.toString();
                             }
-                            textView2.setText(qf6.a0(null, null, 2131743544, str2));
+                            textView2.setText(ag6.a0(null, null, 2131743502, str2));
                         }
-                        uub.X(textView2, wtb.j5, null);
-                        linearLayout.addView(textView2, sye.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
-                        FrameLayout frameLayout = new FrameLayout(xecVar.getContext());
+                        jwb.X(textView2, lvb.j5, null);
+                        linearLayout.addView(textView2, j0f.k(40.0f, 9.0f, 40.0f, 0.0f, -1, -2));
+                        FrameLayout frameLayout = new FrameLayout(mgcVar.getContext());
                         frameLayout.setPadding(pl.M(24.0f), pl.M(10.0f), pl.M(24.0f), pl.M(10.0f));
                         int M3 = pl.M(12.0f);
-                        int i12 = wtb.q7;
-                        int w0 = wtb.w0(null, i12, false);
+                        int i12 = lvb.q7;
+                        int w0 = lvb.w0(null, i12, false);
                         float f2 = 0.15f;
-                        if (wtb.I.o()) {
+                        if (lvb.I.o()) {
                             f = 0.2f;
                         } else {
                             f = 0.15f;
                         }
-                        Drawable b0 = wtb.b0(M3, wtb.p1(f, w0));
-                        if (wtb.I.o()) {
+                        Drawable b0 = lvb.b0(M3, lvb.p1(f, w0));
+                        if (lvb.I.o()) {
                             f2 = 0.2f;
                         }
-                        qub K2 = uub.K(f2, i12);
+                        fwb K2 = jwb.K(f2, i12);
                         frameLayout.setBackground(b0);
-                        uub.j(frameLayout, b0, K2, null, null);
-                        TextView textView3 = new TextView(xecVar.getContext());
+                        jwb.j(frameLayout, b0, K2, null, null);
+                        TextView textView3 = new TextView(mgcVar.getContext());
                         textView3.setTypeface(pl.o());
                         textView3.setTextSize(1, 14.0f);
                         textView3.setGravity(17);
-                        op8.x(textView3, i12, null, null, 2131743539);
-                        frameLayout.addView(textView3, sye.e(-1, -1, 119));
-                        linearLayout.addView(frameLayout, sye.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
-                        b61 b61Var = new b61(null, xecVar.getContext(), true);
+                        xq8.x(textView3, i12, null, null, 2131743497);
+                        frameLayout.addView(textView3, j0f.e(-1, -1, 119));
+                        linearLayout.addView(frameLayout, j0f.k(14.0f, 19.0f, 14.0f, 0.0f, -1, -2));
+                        b61 b61Var = new b61(null, mgcVar.getContext(), true);
                         b61Var.setRoundRadius(24);
-                        d5f.b(b61Var, 0.02f, 1.5f);
-                        b61Var.i(qf6.M0(2131749294, null), false, true);
-                        linearLayout.addView(b61Var, sye.k(14.0f, 20.0f, 14.0f, 4.0f, -1, 48));
-                        ly0 g = ep9.g(1, null, xecVar.getContext(), false);
-                        g.N = linearLayout;
-                        g.show();
-                        g.b0 = false;
-                        g.c0 = false;
-                        yx0 yx0Var = new yx0(g, (byte) 5);
+                        x6f.b(b61Var, 0.02f, 1.5f);
+                        b61Var.i(ag6.M0(2131749294, null), false, true);
+                        linearLayout.addView(b61Var, j0f.k(14.0f, 20.0f, 14.0f, 4.0f, -1, 48));
+                        ly0 h = io9.h(1, null, mgcVar.getContext(), false);
+                        h.N = linearLayout;
+                        h.show();
+                        h.b0 = false;
+                        h.c0 = false;
+                        yx0 yx0Var = new yx0(h, (byte) 5);
                         pl.r(b61Var.K);
                         b61Var.setCountFilled(false);
                         b61Var.J = 5;
@@ -228,40 +228,40 @@ public final class hr0 implements qic {
                         y31 y31Var = new y31(b61Var, yx0Var, (byte) 2);
                         b61Var.K = y31Var;
                         pl.f3(y31Var, 1000L);
-                        b61Var.setOnClickListener(new aob(b61Var, g, (byte) 8));
+                        b61Var.setOnClickListener(new npb(b61Var, h, (byte) 9));
                     } else {
-                        zzb.x(null, 2131743517, new c41(n21.a(xecVar.getContext()), null), null);
+                        wub.y(null, 2131743475, new c41(n21.a(mgcVar.getContext()), null), null);
                     }
                 }
-                xecVar.e.a(false, true);
-                ah7.s1(i3).R1().a();
+                mgcVar.e.a(false, true);
+                kh7.s1(i3).R1().a();
                 return;
             case 6:
-                qic qicVar = (qic) obj2;
+                fkc fkcVar = (fkc) obj2;
                 Long l2 = (Long) obj;
                 if (l2 != null && l2.longValue() > 0 && l2.longValue() != Long.MAX_VALUE) {
-                    user = ah7.s1(i3).X1(l2);
+                    user = kh7.s1(i3).X1(l2);
                 }
-                qicVar.a(user);
+                fkcVar.a(user);
                 return;
             default:
-                s0d s0dVar = (s0d) obj2;
+                f2d f2dVar = (f2d) obj2;
                 String str3 = (String) obj;
-                if (!s0dVar.r && i3 == s0dVar.K) {
-                    s0dVar.F = 0;
-                    s0dVar.M = false;
+                if (!f2dVar.r && i3 == f2dVar.K) {
+                    f2dVar.F = 0;
+                    f2dVar.M = false;
                     if (WalletEngine2.isValidRecipientAddress(str3)) {
                         str = WalletEngine2.toUserFriendlyAddress(str3);
                     }
-                    s0dVar.y = str;
-                    b61 b61Var2 = s0dVar.a0;
+                    f2dVar.y = str;
+                    b61 b61Var2 = f2dVar.a0;
                     if (b61Var2 != null) {
                         if (str != null) {
                             z2 = true;
                         }
                         b61Var2.setEnabled(z2);
                     }
-                    s0dVar.a.g3.O(true);
+                    f2dVar.a.g3.O(true);
                     return;
                 }
                 return;

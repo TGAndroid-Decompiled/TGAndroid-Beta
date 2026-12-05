@@ -1,47 +1,16 @@
 package defpackage;
+public final class e82 extends yd3 {
+    public final o82 F;
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class e82 implements t42 {
-    public final qic a;
-    public final e51 b;
-    public final e c;
-
-    public e82(e51 e51Var, qic qicVar, e eVar) {
-        this.a = qicVar;
-        this.b = e51Var;
-        this.c = eVar;
+    public e82(o82 o82Var) {
+        this.F = o82Var;
     }
 
     @Override
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new im8((String) arrayList.get(0)));
+    public final void P(ue9 ue9Var) {
+        if (ue9Var.b() == 0) {
+            o82 o82Var = this.F;
+            o82Var.d.q1(o82Var, 0);
         }
-        this.b.W(true);
-    }
-
-    @Override
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
-        if (!arrayList.isEmpty()) {
-            this.a.a(new jm8((cda) arrayList.get(0)));
-        }
-        this.b.W(true);
-    }
-
-    @Override
-    public final void z() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.c.getParentActivity().startActivityForResult(intent, 28);
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void T() {
     }
 }

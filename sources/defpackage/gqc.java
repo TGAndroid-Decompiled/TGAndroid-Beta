@@ -1,19 +1,16 @@
 package defpackage;
 
-import org.webrtc.RendererCommon;
-public final class gqc implements RendererCommon.RendererEvents {
-    public final qqc a;
+import android.content.Context;
+public final class gqc extends h96 {
+    public final eh2 r;
 
-    public gqc(qqc qqcVar) {
-        this.a = qqcVar;
+    public gqc(eh2 eh2Var, Context context) {
+        super(context);
+        this.r = eh2Var;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        pl.e3(new byb(this, (byte) 29));
-    }
-
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    public final void g(android.view.View r6, defpackage.pe9 r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.gqc.g(android.view.View, pe9):void");
     }
 }

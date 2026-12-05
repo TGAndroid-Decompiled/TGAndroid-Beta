@@ -1,67 +1,50 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class bb9 extends FrameLayout {
-    public final jd0 a;
-    public final TextView b;
-    public wa9 c;
+public final class bb9 extends g8a {
+    public final db9 f2;
+    public final w7a[] g2;
+    public final eb9 h2;
 
-    public bb9(int i, stb stbVar, Context context) {
-        super(context);
-        this.a = new jd0(i, this, pl.M(24.0f), pl.M(10.0f), pl.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        uub.X(textView, wtb.E8, stbVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(pl.M(16.0f), 0, pl.M(68.0f), 0);
-        addView(textView, sye.g());
+    public bb9(eb9 eb9Var, eb9 eb9Var2, Activity activity, Integer num, db9 db9Var, w7a[] w7aVarArr) {
+        super(eb9Var2, activity, false, num, 2, null);
+        this.h2 = eb9Var;
+        this.f2 = db9Var;
+        this.g2 = w7aVarArr;
     }
 
-    public final qfc a(e eVar, long j, int i, byte[] bArr, int i2, qic qicVar) {
-        wa9 wa9Var = this.c;
-        if (wa9Var != null) {
-            return wa9Var;
+    @Override
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        int i;
+        if (l != null) {
+            eb9 eb9Var = this.h2;
+            i = ((e) eb9Var).currentAccount;
+            sw6 d0 = sw6.d0(i);
+            d0.d2("animated_" + l);
+            this.f2.a(true);
+            w7a w7aVar = this.g2[0];
+            if (w7aVar != null) {
+                eb9Var.n = null;
+                w7aVar.dismiss();
+            }
         }
-        ab9 ab9Var = new ab9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new n99(this, (byte) 1), qicVar);
-        pl.f3(new n99(ab9Var, (byte) 2), 1000L);
-        wa9 wa9Var2 = new wa9(eVar, new va9(ab9Var, (byte) 0), i2);
-        this.c = wa9Var2;
-        wa9Var2.g3.r = false;
-        wa9Var2.j(new dk1(this, ab9Var, (byte) 10));
-        return this.c;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - pl.M(11.0f);
-        jd0 jd0Var = this.a;
-        jd0Var.setBounds(width - ((int) jd0Var.c.d.f.a), pl.M(12.0f), getWidth() - pl.M(11.0f), pl.M(24.0f) + pl.M(12.0f));
-        jd0Var.c(canvas);
-    }
-
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
+    public final void q(p7a p7aVar, nb9 nb9Var) {
+        int i;
+        eb9 eb9Var = this.h2;
+        i = ((e) eb9Var).currentAccount;
+        sw6.d0(i).d2(nb9Var.f);
+        this.f2.a(true);
+        w7a w7aVar = this.g2[0];
+        if (w7aVar != null) {
+            eb9Var.n = null;
+            w7aVar.dismiss();
+        }
     }
 }

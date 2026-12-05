@@ -1,12 +1,17 @@
 package defpackage;
+public final class qle implements gx7 {
+    public static final qle a = new Object();
 
-import j$.util.concurrent.ConcurrentHashMap;
-public final class qle {
-    public static final qle c = new qle();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final vu2 a = new vu2((byte) 1);
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
 
-    public final defpackage.ime a(java.lang.Class r39) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qle.a(java.lang.Class):ime");
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

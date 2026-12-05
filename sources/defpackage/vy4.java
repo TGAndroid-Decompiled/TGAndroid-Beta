@@ -1,16 +1,25 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class vy4 {
-    public final long a;
-    public uy4 b;
-    public ArrayList c;
-    public lg2 d;
-    public boolean e;
-    public boolean f;
-    public ArrayList g;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class vy4 implements s7b {
+    public final TaskCompletionSource a;
 
-    public vy4(long j) {
-        this.a = j;
+    public vy4(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override
+    public final boolean b(gb0 gb0Var) {
+        int i = gb0Var.b;
+        if (i == 3 || i == 4 || i == 5) {
+            this.a.trySetResult(gb0Var.a);
+            return true;
+        }
+        return false;
     }
 }

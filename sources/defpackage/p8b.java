@@ -1,141 +1,197 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
-import android.text.SpannableStringBuilder;
-import android.view.ContextThemeWrapper;
+import android.util.SparseIntArray;
 import android.view.View;
-public abstract class p8b extends b61 {
-    public final vm0 m0;
-    public final RectF n0;
-    public byte o0;
-    public final f9b p0;
-    public final stb q0;
-    public int r0;
-    public boolean s0;
+public final class p8b extends hre {
+    public int a;
+    public final h8b b;
+    public final g96 c;
+    public final SparseIntArray d = new SparseIntArray();
+    public int e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public int j = -1;
+    public int k = -1;
+    public int l = -1;
+    public int m = -1;
+    public int n = -1;
+    public int o = -1;
+    public int p = -1;
+    public int q = -1;
+    public int r = -1;
+    public int s = -1;
+    public int t = -1;
+    public int u = -1;
+    public int v = -1;
+    public int w = -1;
+    public int x = -1;
 
-    public p8b(f9b f9bVar, ContextThemeWrapper contextThemeWrapper, stb stbVar, rm0 rm0Var) {
-        super(stbVar, contextThemeWrapper, false);
-        this.n0 = new RectF();
-        this.r0 = 8;
-        this.q0 = stbVar;
-        this.p0 = f9bVar;
-        this.m0 = new vm0(rm0Var, this, 0, true);
-        setWillNotDraw(false);
-        setTextColor(-1);
-        setFlickeringLoading(true);
-        this.d.x(pl.o());
-        removeView(this.r);
-        setForeground(wtb.Y(wtb.p1(0.08f, -1), 8, 8));
-        setPadding(pl.M(24.0f), 0, pl.M(24.0f), 0);
+    public p8b(h8b h8bVar, g96 g96Var) {
+        this.b = h8bVar;
+        this.c = g96Var;
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        boolean z = this.i0;
-        RectF rectF = this.n0;
-        if (z) {
-            float c = this.d.c() + getPaddingLeft() + getPaddingRight();
-            rectF.set((getMeasuredWidth() - c) / 2.0f, 0.0f, (getMeasuredWidth() + c) / 2.0f, getMeasuredHeight());
-        } else {
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    public final boolean a(int i, int i2) {
+        if (this.d.get(i) == this.b.d(i2)) {
+            return true;
         }
-        super.onDraw(canvas);
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        if (this.s0) {
-            i = View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.d.c()), 1073741824);
+    public final boolean b(int i, int i2) {
+        SparseIntArray sparseIntArray = this.d;
+        int i3 = sparseIntArray.get(i);
+        h8b h8bVar = this.b;
+        if (i3 == 13 && h8bVar.d(i2) == 13) {
+            return true;
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override
-    public void setAlpha(float f) {
-        c9b[] c9bVarArr;
-        f9b f9bVar = this.p0;
-        super.setAlpha((!f9bVar.E || (c9bVarArr = f9bVar.I) == null || c9bVarArr.length <= 0) ? 0.0f : 0.0f);
-    }
-
-    public void setCancelState(boolean z) {
-        this.o0 = (byte) 2;
-        i(qf6.M0(2131752562, null), z, true);
-    }
-
-    public void setCutOutState(boolean z) {
-        this.o0 = (byte) 0;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(2131231755, 0);
-        no2Var.c(pl.M(22.0f));
-        no2Var.r = pl.M(1.0f);
-        no2Var.s = pl.M(2.0f);
-        no2Var.H = 1.2f;
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745392, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setEraseState(boolean z) {
-        this.o0 = (byte) 3;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(2131231734, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745390, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setOutlineState(boolean z) {
-        this.o0 = (byte) 6;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(2131231765, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745389, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setRad(int i) {
-        this.r0 = i;
-        setForeground(wtb.Y(wtb.v0(wtb.i6, this.q0), i, i));
-    }
-
-    public void setRestoreState(boolean z) {
-        this.o0 = (byte) 4;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(2131231735, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745388, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    public void setUndoCutState(boolean z) {
-        this.o0 = (byte) 1;
-    }
-
-    public void setUndoState(boolean z) {
-        this.o0 = (byte) 5;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("d");
-        no2 no2Var = new no2(2131232551, 0);
-        no2Var.c(pl.M(20.0f));
-        no2Var.r = pl.M(-3.0f);
-        spannableStringBuilder.setSpan(no2Var, 0, 1, 0);
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) qf6.M0(2131745386, null));
-        i(spannableStringBuilder, z, true);
-    }
-
-    @Override
-    public void setVisibility(int i) {
-        if (Build.VERSION.SDK_INT < 24) {
-            super.setVisibility(8);
+        if (sparseIntArray.get(i) == 10 && h8bVar.d(i2) == 10) {
+            return true;
+        }
+        int i4 = this.w;
+        if (i >= i4 && i <= this.x) {
+            if (i - i4 == i2 - h8bVar.J) {
+                return true;
+            }
+            return false;
+        } else if (i == this.e && i2 == h8bVar.e) {
+            return true;
         } else {
-            super.setVisibility(i);
+            if (i == this.f && i2 == h8bVar.h) {
+                return true;
+            }
+            if (i == this.g && i2 == h8bVar.r) {
+                return true;
+            }
+            if (i == this.h && i2 == h8bVar.s) {
+                return true;
+            }
+            if (i == this.i && i2 == h8bVar.w) {
+                return true;
+            }
+            if (i == this.j && i2 == h8bVar.x) {
+                return true;
+            }
+            if (i == this.k && i2 == h8bVar.y) {
+                return true;
+            }
+            if (i == this.l && i2 == h8bVar.n) {
+                return true;
+            }
+            if (i == this.m && i2 == h8bVar.E) {
+                return true;
+            }
+            if (i == this.q && i2 == h8bVar.L) {
+                return true;
+            }
+            if (i == this.r && i2 == h8bVar.M) {
+                return true;
+            }
+            if (i == this.s && i2 == h8bVar.N) {
+                return true;
+            }
+            if (i == this.t && i2 == h8bVar.O) {
+                return true;
+            }
+            if (i == this.u && i2 == h8bVar.P) {
+                return true;
+            }
+            if (i == this.v && i2 == h8bVar.Q) {
+                return true;
+            }
+            if (i == this.n && i2 == h8bVar.F) {
+                return true;
+            }
+            if (i == this.o && i2 == h8bVar.G) {
+                return true;
+            }
+            if (i == this.p && i2 == h8bVar.H) {
+                return true;
+            }
+            return false;
+        }
+    }
+
+    @Override
+    public final int c() {
+        return this.b.d0;
+    }
+
+    @Override
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e() {
+        int i;
+        long j;
+        View m;
+        SparseIntArray sparseIntArray = this.d;
+        sparseIntArray.clear();
+        h8b h8bVar = this.b;
+        this.a = h8bVar.d0;
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            sparseIntArray.put(i3, h8bVar.d(i3));
+        }
+        this.e = h8bVar.e;
+        this.f = h8bVar.h;
+        this.g = h8bVar.r;
+        this.h = h8bVar.s;
+        this.i = h8bVar.w;
+        this.j = h8bVar.x;
+        this.k = h8bVar.y;
+        this.l = h8bVar.n;
+        this.m = h8bVar.E;
+        this.w = h8bVar.J;
+        this.x = h8bVar.K;
+        this.n = h8bVar.F;
+        this.o = h8bVar.G;
+        this.p = h8bVar.H;
+        this.q = h8bVar.L;
+        this.r = h8bVar.M;
+        this.s = h8bVar.N;
+        this.t = h8bVar.O;
+        this.u = h8bVar.P;
+        this.v = h8bVar.Q;
+        h8bVar.E();
+        g96 g96Var = this.c;
+        int K0 = g96Var.K0();
+        int M0 = g96Var.M0();
+        while (true) {
+            if (K0 <= M0) {
+                if (h8bVar.c(K0) != -1 && (m = g96Var.m(K0)) != null) {
+                    j = h8bVar.c(K0);
+                    i = m.getTop();
+                    break;
+                }
+                K0++;
+            } else {
+                i = 0;
+                j = -1;
+                break;
+            }
+        }
+        j48.a(this, true).c(h8bVar);
+        if (j != -1) {
+            while (true) {
+                if (i2 < h8bVar.d0) {
+                    if (h8bVar.c(i2) == j) {
+                        break;
+                    }
+                    i2++;
+                } else {
+                    i2 = -1;
+                    break;
+                }
+            }
+            if (i2 > 0) {
+                g96Var.g1(i2, i);
+            }
         }
     }
 }

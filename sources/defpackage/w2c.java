@@ -1,31 +1,31 @@
 package defpackage;
-
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class w2c extends AnimatorListenerAdapter {
-    public final byte a;
-    public final a3c b;
-
-    public w2c(a3c a3cVar, byte b) {
-        this.a = b;
-        this.b = a3cVar;
+public enum w2c extends f4c {
+    public w2c() {
+        super("Rcdata", 2);
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        a3c a3cVar = this.b;
-        switch (b) {
-            case 0:
-                a3cVar.w = 0;
-                a3cVar.n.setVisibility(8);
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char i = jl1Var.i();
+        if (i != 0) {
+            if (i != '&') {
+                if (i != '<') {
+                    if (i != 65535) {
+                        p1cVar.h(jl1Var.g('&', '<', 0));
+                        return;
+                    } else {
+                        p1cVar.g(new h1c());
+                        return;
+                    }
+                }
+                p1cVar.a(f4c.s);
                 return;
-            case 1:
-                a3cVar.w = 0;
-                return;
-            default:
-                a3cVar.G.setVisibility(8);
-                return;
+            }
+            p1cVar.a(f4c.d);
+            return;
         }
+        p1cVar.m(this);
+        jl1Var.a();
+        p1cVar.f((char) 65533);
     }
 }

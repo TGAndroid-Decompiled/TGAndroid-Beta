@@ -25,7 +25,7 @@ import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.m;
-public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7, bdc, k01, o01, RequestDelegateTimestamp {
+public final class o implements nd, RequestTimeDelegate, qs, id9, nqc, i98, rj7, qec, k01, o01, RequestDelegateTimestamp {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -105,13 +105,13 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                     return;
                 }
             default:
-                qic qicVar = (qic) obj2;
-                qic qicVar2 = (qic) obj;
+                fkc fkcVar = (fkc) obj2;
+                fkc fkcVar2 = (fkc) obj;
                 if (i == 1) {
-                    qicVar.a(null);
+                    fkcVar.a(null);
                     return;
                 } else if (i != 3) {
-                    qicVar2.a(null);
+                    fkcVar2.a(null);
                     return;
                 } else {
                     return;
@@ -125,42 +125,37 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
     }
 
     @Override
-    public final boolean f0(View view) {
+    public final boolean e0(View view) {
         return false;
     }
 
     @Override
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((zt0) this.b).p0(false, 0L, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.c);
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
+    public final void f(float f, float f2, int i, View view) {
         float f3;
         org.telegram.ui.o oVar = (org.telegram.ui.o) this.b;
         m mVar = (m) this.c;
         if (oVar.L == null || i - 1 >= 0) {
-            zrb zrbVar = oVar.Q0;
-            if (zrbVar != null) {
-                boolean w = zrbVar.w();
-                zrb zrbVar2 = oVar.Q0;
+            mtb mtbVar = oVar.Q0;
+            if (mtbVar != null) {
+                boolean w = mtbVar.w();
+                mtb mtbVar2 = oVar.Q0;
                 if (w) {
-                    zrbVar2.e(false);
+                    mtbVar2.e(false);
                     return;
                 }
-                zrbVar2.e(false);
+                mtbVar2.e(false);
             }
             qx adapter = mVar.getAdapter();
             if ((view instanceof zw) && adapter.F != null) {
                 zw zwVar = (zw) view;
                 if (oVar.I0 == 0) {
                     if ((!zwVar.c || f >= view.getMeasuredWidth() / 2) && !zwVar.d) {
-                        TLObject c2 = ah7.s1(oVar.Y).c2("previews");
+                        TLObject c2 = kh7.s1(oVar.Y).c2("previews");
                         if (c2 instanceof TLRPC.TL_user) {
                             oVar.N(adapter.F.id, (TLRPC.User) c2);
                             return;
                         }
-                        int i2 = ygc.t0;
+                        int i2 = nic.t0;
                         long j = adapter.F.id;
                         oVar.Z(true);
                         TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
@@ -175,7 +170,7 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                     w2 = ((gx) w2).b;
                 }
                 if (w2 instanceof TL_iv.pageBlockChannel) {
-                    ah7.s1(oVar.Y).I3(oe2.K(((TL_iv.pageBlockChannel) w2).channel, false), oVar.N, 2, null);
+                    kh7.s1(oVar.Y).I3(ne2.K(((TL_iv.pageBlockChannel) w2).channel, false), oVar.N, 2, null);
                     oVar.l(false, true);
                 } else if (w2 instanceof mx) {
                     mx mxVar = (mx) w2;
@@ -216,15 +211,20 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
     }
 
     @Override
-    public final void i(boolean z) {
+    public final void g(boolean z) {
         ps0 ps0Var = (ps0) this.b;
         TLRPC.User user = (TLRPC.User) this.c;
-        cw1 j0 = ps0Var.j0();
+        bw1 j0 = ps0Var.j0();
         if (j0 != null) {
             j0.removeSelfFromStack();
         }
         ps0Var.finishFragment();
-        ps0Var.getNotificationCenter().k(es7.J2, Long.valueOf(ps0Var.a), user, null, Boolean.valueOf(z));
+        ps0Var.getNotificationCenter().k(rt7.L2, Long.valueOf(ps0Var.a), user, null, Boolean.valueOf(z));
+    }
+
+    @Override
+    public final void j(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        ((zt0) this.b).p0(false, 0L, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.c);
     }
 
     @Override
@@ -246,7 +246,7 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                 ConnectionsManager.getInstance(b1Var.a).sendRequestTyped(deletetone, new qc((byte) 0), new p(b1Var, g, tL_aiComposeTone, (byte) 0));
                 return;
             case 1:
-                ((nn) obj2).i(((boolean[]) obj)[0]);
+                ((nn) obj2).g(((boolean[]) obj)[0]);
                 return;
             case 2:
                 TLRPC.TL_langPackLanguage tL_langPackLanguage = (TLRPC.TL_langPackLanguage) obj2;
@@ -258,8 +258,8 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                 } else {
                     str = "unofficial_";
                 }
-                nf6 F0 = qf6.D0().F0(a10.i(str, str2));
-                nf6 nf6Var = F0;
+                xf6 F0 = ag6.D0().F0(a10.i(str, str2));
+                xf6 xf6Var = F0;
                 if (F0 == null) {
                     ?? obj3 = new Object();
                     obj3.a = tL_langPackLanguage.native_name;
@@ -270,52 +270,52 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                     obj3.g = tL_langPackLanguage.rtl;
                     if (tL_langPackLanguage.official) {
                         obj3.d = "remote";
-                        nf6Var = obj3;
+                        xf6Var = obj3;
                     } else {
                         obj3.d = "unofficial";
-                        nf6Var = obj3;
+                        xf6Var = obj3;
                     }
                 }
-                qf6.D0().c(nf6Var, true, false, false, true, ygc.t0, null);
+                ag6.D0().c(xf6Var, true, false, false, true, nic.t0, null);
                 launchActivity.y0(true);
                 return;
             case 3:
-                f92 f92Var = (f92) obj2;
+                e92 e92Var = (e92) obj2;
                 boolean[] zArr = (boolean[]) obj;
                 boolean z3 = zArr[0];
                 boolean z4 = zArr[1];
-                sl3 sl3Var = (sl3) f92Var.b;
-                ArrayList arrayList = (ArrayList) f92Var.c;
+                rl3 rl3Var = (rl3) e92Var.b;
+                ArrayList arrayList = (ArrayList) e92Var.c;
                 int size = arrayList.size();
                 for (int i3 = 0; i3 < size; i3++) {
                     Long l = (Long) arrayList.get(i3);
                     long longValue = l.longValue();
                     if (z3) {
-                        sl3Var.getMessagesController().A4(longValue, sl3Var.getMessagesController().X1(l), null, null, false);
+                        rl3Var.getMessagesController().A4(longValue, rl3Var.getMessagesController().X1(l), null, null, false);
                     }
                     if (z4) {
-                        sl3Var.getMessagesController().V(0, longValue, true);
+                        rl3Var.getMessagesController().V(0, longValue, true);
                     }
-                    sl3Var.getMessagesController().u(longValue);
+                    rl3Var.getMessagesController().u(longValue);
                 }
-                sl3Var.A3(false);
+                rl3Var.A3(false);
                 return;
             case 4:
                 qdVar.dismiss();
                 ((y0) obj2).a(((EditText) obj).getText().toString());
                 return;
             case 5:
-                SharedPreferences.Editor edit = ah7.s1(ygc.t0).Z3.edit();
+                SharedPreferences.Editor edit = kh7.s1(nic.t0).Z3.edit();
                 edit.remove("color_" + ((String) obj2));
                 edit.commit();
                 ((Runnable) obj).run();
                 return;
             case 6:
                 ((AtomicBoolean) obj2).set(true);
-                ((mv2) obj).accept(Boolean.FALSE);
+                ((lv2) obj).accept(Boolean.FALSE);
                 return;
             case 7:
-                ij7 ij7Var = (ij7) obj;
+                tj7 tj7Var = (tj7) obj;
                 int i4 = ((int[]) obj2)[0];
                 if (i4 == 0) {
                     i2 = 900;
@@ -326,11 +326,11 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                         i2 = Integer.MAX_VALUE;
                     }
                 }
-                ij7Var.a(i2);
+                tj7Var.a(i2);
                 return;
             case 8:
                 vi viVar = (vi) obj2;
-                qic qicVar = (qic) obj;
+                fkc fkcVar = (fkc) obj;
                 String trim = viVar.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim)) {
                     z = rj.a.matcher(trim.trim()).matches();
@@ -339,13 +339,13 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                     pl.B3(viVar);
                     return;
                 }
-                qicVar.a(trim);
+                fkcVar.a(trim);
                 qdVar.dismiss();
                 return;
             case 9:
                 TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) obj2;
                 int i5 = encryptedChat.ttl;
-                int value = ((fv7) obj).getValue();
+                int value = ((pw7) obj).getValue();
                 if (value >= 0 && value < 16) {
                     encryptedChat.ttl = value;
                 } else if (value == 16) {
@@ -360,18 +360,18 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                     encryptedChat.ttl = 604800;
                 }
                 if (i5 != encryptedChat.ttl) {
-                    h3a.i(ygc.t0).z(encryptedChat, null);
-                    pj7 a0 = pj7.a0(ygc.t0);
-                    a0.a.b(new oh7(a0, encryptedChat, (byte) 0));
+                    p4a.i(nic.t0).z(encryptedChat, null);
+                    ak7 a0 = ak7.a0(nic.t0);
+                    a0.a.b(new zh7(a0, encryptedChat, (byte) 0));
                     return;
                 }
                 return;
             case 10:
-                ((gj7) obj2).i(((boolean[]) obj)[0]);
+                ((rj7) obj2).g(((boolean[]) obj)[0]);
                 return;
             case 11:
                 ((SharedPreferences) obj2).edit().putBoolean("proxycheckstatusip", true).apply();
-                ((bw6) obj).run();
+                ((lw6) obj).run();
                 return;
             case 12:
             case 13:
@@ -401,7 +401,7 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                     return;
                 } catch (Throwable th) {
                     pl.B3(pzVar);
-                    ve4.g(th, true);
+                    ef4.g(th, true);
                     return;
                 }
             case 16:
@@ -413,7 +413,7 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
                 return;
             case 19:
                 ((AtomicBoolean) obj2).set(true);
-                ((z7a) obj).run();
+                ((g9a) obj).run();
                 return;
             case 20:
                 ((ro0) obj2).a((TLRPC.TL_premiumGiftCodeOption) obj);
@@ -421,7 +421,7 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
             case 25:
                 pw0 pw0Var = (pw0) obj2;
                 TL_bots.allowSendMessage allowsendmessage = new TL_bots.allowSendMessage();
-                allowsendmessage.bot = ah7.s1(pw0Var.N).q1(pw0Var.V);
+                allowsendmessage.bot = kh7.s1(pw0Var.N).q1(pw0Var.V);
                 ConnectionsManager.getInstance(pw0Var.N).sendRequest(allowsendmessage, new do0(pw0Var, (String[]) obj, qdVar, (byte) 8));
                 return;
         }
@@ -441,15 +441,15 @@ public final class o implements nd, RequestTimeDelegate, qs, bc9, xoc, a88, gj7,
         } else {
             arrayList = null;
         }
-        h11Var.e.execute(new ae7(h11Var, arrayList, c01Var, j2, (byte) 3));
+        h11Var.e.execute(new ke7(h11Var, arrayList, c01Var, j2, (byte) 3));
     }
 
     @Override
     public final void run(long j) {
-        pl.e3(new lg2((boolean[]) this.b, j, (x51[]) this.c, (byte) 10));
+        pl.e3(new kg2((boolean[]) this.b, j, (x51[]) this.c, (byte) 10));
     }
 
     @Override
-    public final void J(View view, float f, float f2) {
+    public final void H(View view, float f, float f2) {
     }
 }

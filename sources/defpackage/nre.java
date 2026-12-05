@@ -1,17 +1,12 @@
 package defpackage;
-public final class nre implements xv7 {
-    public static final nre a = new Object();
-
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class nre {
+    public static Exception a(i1 i1Var, String str, Exception exc) {
+        if (exc instanceof p33) {
+            return new p33(i1Var, str);
         }
-        throw new ClassCastException();
+        if (exc instanceof wy4) {
+            return new wy4(i1Var, str);
+        }
+        throw new Exception();
     }
 }

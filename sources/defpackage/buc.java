@@ -1,32 +1,29 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class buc extends AnimatorListenerAdapter {
-    public final md2 a;
-    public final v77 b;
-    public final cuc c;
+import android.animation.ValueAnimator;
+public final class buc implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final cuc b;
 
-    public buc(cuc cucVar, md2 md2Var, v77 v77Var) {
-        this.c = cucVar;
-        this.a = md2Var;
-        this.b = v77Var;
+    public buc(cuc cucVar, byte b) {
+        this.a = b;
+        this.b = cucVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        v77 v77Var = this.b;
-        ArrayList arrayList = v77Var.a;
-        cuc cucVar = this.c;
-        arrayList.remove(cucVar);
-        v77Var.a();
-        v77Var.c.invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = cucVar.g;
-        if (recordCircle != null) {
-            recordCircle.O = false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        cuc cucVar = this.b;
+        switch (b) {
+            case 0:
+                cucVar.getClass();
+                cucVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cucVar.a(cucVar.S, cucVar.T);
+                return;
+            default:
+                cucVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cucVar.invalidate();
+                return;
         }
     }
 }

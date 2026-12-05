@@ -30,12 +30,12 @@ public final class rt implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.rt.run():void");
     }
 
-    public rt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, u87 u87Var, boolean z, String str) {
+    public rt(o oVar, TLObject tLObject, int i, TLRPC.WebPage webPage, e97 e97Var, boolean z, String str) {
         this.e = oVar;
         this.b = tLObject;
         this.c = i;
         this.f = webPage;
-        this.h = u87Var;
+        this.h = e97Var;
         this.d = z;
         this.n = str;
     }

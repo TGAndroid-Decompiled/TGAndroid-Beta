@@ -28,7 +28,7 @@ public final class q90 {
         if (this.d == null) {
             sb.append(" device");
         }
-        knb.g(zt2.n("Missing required properties:", sb));
+        xob.c(zt2.n("Missing required properties:", sb));
         return null;
     }
 }

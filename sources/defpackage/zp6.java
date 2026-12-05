@@ -1,37 +1,25 @@
 package defpackage;
+public final class zp6 {
+    public long a;
+    public int b;
+    public int c;
+    public Object d;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-public final class zp6 implements Runnable {
-    public final byte a;
-    public final eq6 b;
-
-    public zp6(eq6 eq6Var, byte b) {
-        this.a = b;
-        this.b = eq6Var;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        eq6 eq6Var = this.b;
-        switch (b) {
-            case 0:
-                eq6Var.b0();
-                return;
-            default:
-                Activity parentActivity = eq6Var.getParentActivity();
-                Activity parentActivity2 = eq6Var.getParentActivity();
-                wq3 wq3Var = lia.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
-                return;
+    public final long a() {
+        int i;
+        long j = this.a;
+        if (j != -1 && j != 0) {
+            qm7 qm7Var = (qm7) this.d;
+            long j2 = j * qm7Var.g;
+            int i2 = this.b;
+            if (i2 != -1 && (i = this.c) != -1) {
+                j2 -= i2 + i;
+            }
+            if (j2 > 0) {
+                return wjc.Z(qm7Var.d, j2 - 1);
+            }
+            return -9223372036854775807L;
         }
+        return -9223372036854775807L;
     }
 }

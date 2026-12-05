@@ -1,79 +1,183 @@
 package defpackage;
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.TouchDelegate;
-import android.view.View;
-import android.view.ViewConfiguration;
-public final class j2a extends TouchDelegate {
-    public final View a;
-    public final Rect b;
-    public final Rect c;
-    public final Rect d;
-    public final int e;
-    public boolean f;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public class j2a {
+    public i2a a;
+    public ArrayList k;
+    public ArrayList l;
+    public String n;
+    public final boolean o;
+    public ArrayList q;
+    public HashMap r;
+    public final ArrayList b = new ArrayList();
+    public String c = null;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final lm6 f = new lm6();
+    public final ArrayList g = new ArrayList();
+    public final lm6 h = new lm6();
+    public final lm6 i = new lm6();
+    public final ArrayList j = new ArrayList();
+    public final int m = nic.t0;
+    public boolean p = true;
+    public boolean s = false;
 
-    public j2a(Rect rect, Rect rect2, View view) {
-        super(rect, view);
-        int scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.e = scaledTouchSlop;
-        Rect rect3 = new Rect();
-        this.b = rect3;
-        Rect rect4 = new Rect();
-        this.d = rect4;
-        Rect rect5 = new Rect();
-        this.c = rect5;
-        rect3.set(rect);
-        rect4.set(rect);
-        int i = -scaledTouchSlop;
-        rect4.inset(i, i);
-        rect5.set(rect2);
-        this.a = view;
+    public j2a(boolean z) {
+        this.o = z;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        boolean z;
-        boolean z2;
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        int action = motionEvent.getAction();
-        boolean z3 = true;
-        if (action != 0) {
-            if (action != 1 && action != 2) {
-                if (action == 3) {
-                    z2 = this.f;
-                    this.f = false;
+    public final void a(CharSequence charSequence) {
+        if (charSequence != null) {
+            Matcher matcher = Pattern.compile("(^|\\s)#[^0-9][\\w@.]+").matcher(charSequence);
+            boolean z = false;
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+                if (charSequence.charAt(start) != '@' && charSequence.charAt(start) != '#') {
+                    start++;
                 }
+                String charSequence2 = charSequence.subSequence(start, end).toString();
+                if (this.r == null) {
+                    this.r = new HashMap();
+                    this.q = new ArrayList();
+                }
+                h2a h2aVar = (h2a) this.r.get(charSequence2);
+                if (h2aVar == 0) {
+                    h2aVar = new Object();
+                    h2aVar.a = charSequence2;
+                    this.r.put(charSequence2, h2aVar);
+                } else {
+                    this.q.remove((Object) h2aVar);
+                }
+                h2aVar.b = (int) (System.currentTimeMillis() / 1000);
+                this.q.add(0, h2aVar);
                 z = true;
-                z3 = false;
+            }
+            if (z) {
+                ak7.a0(this.m).a.b(new hi9(this, this.q, (byte) 28));
+            }
+        }
+    }
+
+    public final void b() {
+        this.e.clear();
+        this.f.b();
+        this.d.clear();
+    }
+
+    public final void c() {
+        this.q = new ArrayList();
+        this.r = new HashMap();
+        ak7.a0(this.m).a.b(new g2a(this, (byte) 1));
+    }
+
+    public boolean d(TLObject tLObject) {
+        return true;
+    }
+
+    public final boolean e() {
+        if (this.b.size() > 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void f(ArrayList arrayList, ArrayList arrayList2) {
+        int size;
+        int size2;
+        Object obj;
+        TLRPC.Chat chat;
+        this.k = arrayList;
+        this.l = arrayList2;
+        lm6 lm6Var = this.f;
+        if (lm6Var.m() != 0) {
+            if (arrayList == null) {
+                if (arrayList2 != null) {
+                    size = 0;
+                } else {
+                    return;
+                }
             } else {
-                z2 = this.f;
-                if (z2 && !this.d.contains(x, y)) {
-                    z3 = z2;
-                    z = false;
+                size = arrayList.size();
+            }
+            if (arrayList2 == null) {
+                size2 = 0;
+            } else {
+                size2 = arrayList2.size();
+            }
+            int i = size2 + size;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (i2 < size) {
+                    obj = arrayList.get(i2);
+                } else {
+                    obj = arrayList2.get(i2 - size);
+                }
+                if (obj instanceof pn3) {
+                    obj = ((pn3) obj).a;
+                }
+                if (obj instanceof uka) {
+                    obj = ((uka) obj).b;
+                }
+                boolean z = obj instanceof TLRPC.User;
+                ArrayList arrayList3 = this.d;
+                ArrayList arrayList4 = this.e;
+                if (z) {
+                    TLRPC.User user = (TLRPC.User) obj;
+                    TLRPC.User user2 = (TLRPC.User) lm6Var.f(user.id);
+                    if (user2 != null) {
+                        arrayList4.remove(user2);
+                        arrayList3.remove(user2);
+                        lm6Var.l(user2.id);
+                    }
+                    long j = user.id;
+                    lm6 lm6Var2 = this.h;
+                    TLObject tLObject = (TLObject) lm6Var2.f(j);
+                    if (tLObject != null) {
+                        this.g.remove(tLObject);
+                        lm6Var2.l(user.id);
+                    }
+                    long j2 = user.id;
+                    lm6 lm6Var3 = this.i;
+                    Object f = lm6Var3.f(j2);
+                    if (f != null) {
+                        this.j.remove(f);
+                        lm6Var3.l(user.id);
+                    }
+                } else if ((obj instanceof TLRPC.Chat) && (chat = (TLRPC.Chat) lm6Var.f(-((TLRPC.Chat) obj).id)) != null) {
+                    arrayList4.remove(chat);
+                    arrayList3.remove(chat);
+                    lm6Var.l(-chat.id);
                 }
             }
-            z3 = z2;
-            z = true;
-        } else {
-            if (this.b.contains(x, y)) {
-                this.f = true;
-                z = true;
+        }
+    }
+
+    public final void g(String str, boolean z, boolean z2, boolean z3, boolean z4, long j, boolean z5, int i, int i2) {
+        h(str, z, z2, z3, z4, false, j, z5, i, i2, 0L, null);
+    }
+
+    public final void h(final java.lang.String r22, boolean r23, final boolean r24, final boolean r25, boolean r26, final boolean r27, long r28, boolean r30, int r31, final int r32, final long r33, final java.lang.Runnable r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.j2a.h(java.lang.String, boolean, boolean, boolean, boolean, boolean, long, boolean, int, int, long, java.lang.Runnable):void");
+    }
+
+    public final void i() {
+        lm6 lm6Var = this.f;
+        if (lm6Var.m() != 0) {
+            lm6 lm6Var2 = this.h;
+            int m = lm6Var2.m();
+            for (int i = 0; i < m; i++) {
+                TLRPC.User user = (TLRPC.User) lm6Var.f(lm6Var2.j(i));
+                if (user != null) {
+                    this.e.remove(user);
+                    this.d.remove(user);
+                    lm6Var.l(user.id);
+                }
             }
-            z = true;
-            z3 = false;
         }
-        if (!z3) {
-            return false;
-        }
-        Rect rect = this.c;
-        View view = this.a;
-        if (z && !rect.contains(x, y)) {
-            motionEvent.setLocation(view.getWidth() / 2, view.getHeight() / 2);
-        } else {
-            motionEvent.setLocation(x - rect.left, y - rect.top);
-        }
-        return view.dispatchTouchEvent(motionEvent);
     }
 }

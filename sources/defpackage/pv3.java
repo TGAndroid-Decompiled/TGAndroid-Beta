@@ -1,57 +1,104 @@
 package defpackage;
 
-import android.text.Editable;
-import android.text.TextWatcher;
-public final class pv3 implements TextWatcher {
-    public final int a;
-    public final aw3 b;
-    public final boolean c;
-    public final rv3 d;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+public final class pv3 extends pw3 {
+    public final hvb d0;
+    public final boolean e0;
+    public final sv3 f0;
 
-    public pv3(rv3 rv3Var, int i, aw3 aw3Var, boolean z) {
-        this.d = rv3Var;
-        this.a = i;
-        this.b = aw3Var;
-        this.c = z;
+    public pv3(sv3 sv3Var, Context context, bua buaVar, hvb hvbVar, boolean z) {
+        super(context, buaVar, null, 4, true, null);
+        this.f0 = sv3Var;
+        this.d0 = hvbVar;
+        this.e0 = z;
     }
 
     @Override
-    public final void afterTextChanged(Editable editable) {
-        rv3 rv3Var = this.d;
-        boolean z = rv3Var.a;
-        int i = this.a;
+    public final boolean a() {
+        if (this.f0.r && super.a()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        return this.f0.s;
+    }
+
+    @Override
+    public final int i() {
+        return this.f0.a();
+    }
+
+    @Override
+    public final void j(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(2131296493) != null) {
+            return;
+        }
+        menu.removeItem(16908341);
+        menu.add(2131296498, 2131296510, 6, ag6.M0(2131744860, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ag6.M0(2131753656, null));
+        spannableStringBuilder.setSpan(new ofc(pl.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(2131296498, 2131296493, 7, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(ag6.M0(2131748833, null));
+        spannableStringBuilder2.setSpan(new ofc(pl.p1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(2131296498, 2131296499, 8, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(ag6.M0(2131744031, null));
+        ?? obj = new Object();
+        obj.a |= 8;
+        spannableStringBuilder3.setSpan(new dub(obj, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(2131296498, 2131296511, 9, spannableStringBuilder3);
+        menu.add(2131296498, 2131296505, 10, ag6.M0(2131746011, null));
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        float f;
+        int i;
+        canvas.save();
+        int i2 = 0;
+        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
+        super.onDraw(canvas);
+        canvas.restore();
+        sv3 sv3Var = this.f0;
+        un unVar = sv3Var.y;
+        tl tlVar = sv3Var.w;
+        if (tlVar != null) {
+            if (sv3Var.x <= 0) {
+                i = lvb.p7;
+            } else {
+                i = lvb.P5;
+            }
+            unVar.u(tlVar.a(lvb.v0(i, this.d0), false));
+        }
+        int min = Math.min(pl.M(48.0f), getHeight());
+        boolean z = this.e0;
+        if (z) {
+            f = 0.0f;
+        } else {
+            f = -pl.M(1.0f);
+        }
+        float scrollX = getScrollX();
+        float height = (getHeight() + f) - min;
+        int width = getWidth() + getScrollX();
         if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                rv3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                aw3 aw3Var = this.b;
-                aw3Var.setText(subSequence);
-                aw3Var.setSelection(aw3Var.length());
-                rv3Var.a = false;
-            }
-            rv3Var.b(editable);
+            i2 = 44;
         }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                }
-                editable.delete(indexOf, indexOf + 1);
-            }
-        }
-        un unVar = rv3Var.y;
-        if (unVar != null && i > 0) {
-            unVar.a();
-            rv3Var.c();
-        }
+        unVar.o(scrollX, height, width - pl.M(i2 + 12), f + getHeight());
+        unVar.draw(canvas);
     }
 
     @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final boolean verifyDrawable(Drawable drawable) {
+        if (drawable != this.f0.y && !super.verifyDrawable(drawable)) {
+            return false;
+        }
+        return true;
     }
 }

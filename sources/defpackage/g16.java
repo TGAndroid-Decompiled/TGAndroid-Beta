@@ -1,13 +1,13 @@
 package defpackage;
-public final class g16 {
-    public static final g16[] a = {new Enum("PUBLIC", 0), new Enum("PROTECTED", 1), new Enum("INTERNAL", 2), new Enum("PRIVATE", 3)};
-    g16 EF5;
 
-    public static g16 valueOf(String str) {
-        return (g16) Enum.valueOf(g16.class, str);
+import java.util.regex.Pattern;
+public abstract class g16 {
+    static {
+        Pattern.compile("\\\\.");
+        Pattern.compile("[\\\\\"/\b\f\n\r\t]");
     }
 
-    public static g16[] values() {
-        return (g16[]) a.clone();
+    public static boolean a(java.lang.Object r4, java.lang.Object r5) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g16.a(java.lang.Object, java.lang.Object):boolean");
     }
 }

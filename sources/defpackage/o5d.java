@@ -1,55 +1,82 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class o5d extends Thread {
-    public final i5d a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class o5d extends FrameLayout implements evb {
+    public final ImageView a;
+    public final TextView b;
+    public final dy0 c;
+    public em d;
+    public String e;
+    public boolean f;
+    public ShapeDrawable h;
 
-    public o5d(String str, i5d i5dVar, int i) {
-        super(str);
-        this.a = i5dVar;
+    public o5d(Context context) {
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        addView(imageView, j0f.d(32, 32.0f, 19, 16.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        jwb.X(textView, lvb.G6, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setMaxLines(1);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        addView(textView, j0f.d(-1, -2.0f, 55, 68.0f, 7.0f, 54.0f, 0.0f));
+        dy0 dy0Var = new dy0((byte) 12, context, this);
+        this.c = dy0Var;
+        jwb.X(dy0Var, lvb.y6, null);
+        dy0Var.setTextSize(1, 13.0f);
+        dy0Var.setMaxLines(1);
+        dy0Var.setEllipsize(truncateAt);
+        dy0Var.setPivotX(0.0f);
+        addView(dy0Var, j0f.d(-1, -2.0f, 55, 68.0f, 30.0f, 54.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(2131231250);
+        jwb.s(imageView2, lvb.A6, null, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, j0f.d(32, 32.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    public abstract void a();
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.f) {
+            canvas.drawRect(pl.M(64.0f), getHeight() - 1, getWidth(), getHeight(), lvb.j0);
+        }
+    }
 
     @Override
-    public final void run() {
-        qk4 qk4Var = this.a.d;
-        int i = 0;
-        if (qk4Var != null) {
-            ArrayList arrayList = (ArrayList) qk4Var.u();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                m75 m75Var = (m75) obj;
-                try {
-                    try {
-                        m75Var.getClass();
-                    } catch (Throwable unused) {
-                        m75Var.getClass();
-                    }
-                } catch (Throwable unused2) {
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(56.0f), 1073741824));
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.h;
+            if (shapeDrawable != null) {
+                lvb.A1(lvb.p1(0.1f, lvb.w0(null, lvb.G6, false)), shapeDrawable);
+                ImageView imageView = this.a;
+                if (imageView != null) {
+                    imageView.invalidate();
                 }
             }
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
-        a();
-        if (qk4Var != null) {
-            ArrayList arrayList2 = (ArrayList) qk4Var.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                m75 m75Var2 = (m75) obj2;
-                try {
-                    try {
-                        m75Var2.getClass();
-                    } catch (Throwable unused3) {
-                        m75Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
-                }
-            }
-        }
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

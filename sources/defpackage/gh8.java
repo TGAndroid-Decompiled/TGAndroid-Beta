@@ -1,97 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.SurfaceView;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
-public final class gh8 extends vx {
-    public final byte h;
-    public final Object n;
+import android.net.Uri;
+public final class gh8 implements fkc {
+    public final byte a;
+    public final ph8 b;
 
-    public gh8(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public gh8(ph8 ph8Var, byte b) {
+        this.a = b;
+        this.b = ph8Var;
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        switch (this.h) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                super.draw(canvas);
-                return;
-            default:
-                super.draw(canvas);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.h) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) this.n;
-                if (view == photoViewer.E3 && photoViewer.g4) {
-                    return true;
-                }
-                return super.drawChild(canvas, view, j);
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        byte b = this.h;
-        Object obj = this.n;
+    public final void a(Object obj) {
+        byte b = this.a;
+        ph8 ph8Var = this.b;
+        Uri uri = (Uri) obj;
         switch (b) {
             case 0:
-                super.onMeasure(i, i2);
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                ImageView imageView = photoViewer.x3;
-                if (imageView != null) {
-                    ViewGroup.LayoutParams layoutParams = imageView.getLayoutParams();
-                    layoutParams.width = getMeasuredWidth();
-                    layoutParams.height = getMeasuredHeight();
-                }
-                TextureView textureView = photoViewer.C2;
-                if (textureView instanceof lkc) {
-                    textureView.setPivotX(textureView.getMeasuredWidth() / 2);
-                    photoViewer.F2.setPivotX(photoViewer.C2.getMeasuredWidth() / 2);
-                } else {
-                    if (textureView != null) {
-                        textureView.setPivotX(0.0f);
-                    }
-                    SurfaceView surfaceView = photoViewer.D2;
-                    if (surfaceView != null) {
-                        surfaceView.setPivotX(0.0f);
-                    }
-                    photoViewer.F2.setPivotX(0.0f);
-                }
-                photoViewer.s();
+                new c41(ph8Var.b.f0, null).m(b41.r, 1, -115203550, -1, null).j();
                 return;
             default:
-                super.onMeasure(i, i2);
-                z4d z4dVar = (z4d) obj;
-                if (z4dVar.f != null) {
-                    ViewGroup.LayoutParams layoutParams2 = z4dVar.d.getLayoutParams();
-                    layoutParams2.width = getMeasuredWidth();
-                    layoutParams2.height = getMeasuredHeight();
-                    ImageView imageView2 = z4dVar.e;
-                    if (imageView2 != null) {
-                        ViewGroup.LayoutParams layoutParams3 = imageView2.getLayoutParams();
-                        layoutParams3.width = getMeasuredWidth();
-                        layoutParams3.height = getMeasuredHeight();
-                        return;
-                    }
-                    return;
-                }
+                new c41(ph8Var.b.f0, null).m(b41.r, 1, -115203550, -1, null).j();
                 return;
         }
     }

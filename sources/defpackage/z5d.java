@@ -1,15 +1,30 @@
 package defpackage;
 
-import android.webkit.JavascriptInterface;
-public final class z5d {
-    public final a6d a;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+public final class z5d implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
 
-    public z5d(a6d a6dVar) {
-        this.a = a6dVar;
+    public z5d(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        pl.e3(new qzc(this, str, (byte) 15));
+    @Override
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
+    }
+
+    @Override
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
+    }
+
+    @Override
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override
+    public final int getType() {
+        return 1;
     }
 }

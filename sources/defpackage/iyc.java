@@ -1,38 +1,57 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.WalletEngine2;
-public final class iyc implements Runnable {
-    public final byte a;
-    public final WalletEngine2 b;
-    public final byte[] c;
-    public final s85 d;
-    public final String e;
-    public final jic f;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+public final class iyc extends FrameLayout implements evb {
+    public final hvb a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public iyc(WalletEngine2 walletEngine2, byte[] bArr, s85 s85Var, String str, jic jicVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = s85Var;
-        this.e = str;
-        this.f = jicVar;
+    public iyc(Context context, hvb hvbVar) {
+        super(context);
+        this.a = hvbVar;
+        setPadding(pl.M(36.0f), pl.M(8.0f), pl.M(36.0f), pl.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, j0f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, j0f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        zt2.s(textView, 1, 14.0f);
+        TextView m = xq8.m(linearLayout, textView, j0f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = m;
+        m.setTextSize(1, 14.0f);
+        linearLayout.addView(m, j0f.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
+    }
+
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        jic jicVar = this.f;
-        String str = this.e;
-        s85 s85Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$signMessage$14(bArr, s85Var, str, jicVar);
-                return;
-            default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, s85Var, str, jicVar);
-                return;
-        }
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(lvb.G6));
+        hashSet.add(Integer.valueOf(lvb.z6));
+    }
+
+    @Override
+    public final void updateColors() {
+        int i = lvb.G6;
+        hvb hvbVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(lvb.v0(i, hvbVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(lvb.v0(i, hvbVar));
+        this.d.setTextColor(lvb.v0(lvb.z6, hvbVar));
     }
 }

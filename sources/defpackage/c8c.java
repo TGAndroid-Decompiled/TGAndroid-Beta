@@ -1,61 +1,66 @@
 package defpackage;
 
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 public final class c8c {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final r7c b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+    public final Context a;
+    public final kk7 b;
+    public final du9 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final a8c g;
+    public final ct d = new xsa(0);
+    public boolean f = false;
 
-    static {
-        String str = hic.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    public c8c(kk7 kk7Var, a8c a8cVar, du9 du9Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = kk7Var;
+        this.g = a8cVar;
+        this.c = du9Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    public c8c(r7c r7cVar, boolean z, int[] iArr, boolean[] zArr) {
-        boolean z2;
-        int i2 = r7cVar.a;
-        this.a = i2;
-        boolean z3 = false;
-        if (i2 == iArr.length && i2 == zArr.length) {
-            z2 = true;
-        } else {
-            z2 = false;
-        }
-        v2f.f(z2);
-        this.b = r7cVar;
-        if (z && i2 > 1) {
-            z3 = true;
-        }
-        this.c = z3;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && c8c.class == obj.getClass()) {
-                c8c c8cVar = (c8c) obj;
-                if (this.c == c8cVar.c && this.b.equals(c8cVar.b) && Arrays.equals(this.d, c8cVar.d) && Arrays.equals(this.e, c8cVar.e)) {
-                    return true;
-                }
+    public static boolean a() {
+        if (!Log.isLoggable("FirebaseMessaging", 3)) {
+            if (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("FirebaseMessaging", 3)) {
                 return false;
             }
-            return false;
+            return true;
         }
         return true;
     }
 
-    public final int hashCode() {
-        int hashCode = Arrays.hashCode(this.d);
-        return Arrays.hashCode(this.e) + ((hashCode + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    public final void b(m5c m5cVar) {
+        synchronized (this.d) {
+            String str = m5cVar.c;
+            if (!this.d.containsKey(str)) {
+                return;
+            }
+            ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(null);
+            }
+            if (arrayDeque.isEmpty()) {
+                this.d.remove(str);
+            }
+        }
+    }
+
+    public final synchronized void c(boolean z) {
+        this.f = z;
+    }
+
+    public final boolean d() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c8c.d():boolean");
+    }
+
+    public final void e(long j) {
+        this.e.schedule(new e8c(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

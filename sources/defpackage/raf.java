@@ -1,7 +1,13 @@
 package defpackage;
-
-import java.io.Closeable;
-public abstract class raf implements Closeable {
-    public static final int a = 0;
-    public static final int b = 0;
+public abstract class raf {
+    public static byte a(long j) {
+        boolean z;
+        if ((j >> 8) == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        q4f.d(j, "out of range: %s", z);
+        return (byte) j;
+    }
 }

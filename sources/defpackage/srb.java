@@ -1,101 +1,78 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-public final class srb extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class srb implements vv9, nt7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
 
-    public srb(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        op8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        if (qf6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i | 16);
-        if (qf6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(textView, sye.d(-2, -1.0f, i2 | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 16.0f);
-        textView2.setTypeface(pl.o());
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(truncateAt);
-        if (qf6.a0) {
-            i3 = 3;
-        } else {
-            i3 = 5;
-        }
-        textView2.setGravity(i3 | 16);
-        addView(textView2, sye.d(-2, -1.0f, (qf6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    public srb(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        rt7.f(i).a(this, rt7.W1);
     }
 
-    public final void a(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        if (str2 != null) {
-            textView2.setText(str2);
-            textView2.setVisibility(0);
-        } else {
-            textView2.setVisibility(4);
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        qrb qrbVar = (qrb) this.c.get(Long.valueOf(j));
+        if (!this.d && qrbVar != null && !qrbVar.e) {
+            e(qrbVar);
+            qrbVar.b = Math.max(qrbVar.b, j2 + j3);
+            ze4.H(this.a).o(file.getAbsolutePath(), this.b, qrbVar.b, 0L, null);
         }
+    }
+
+    public final synchronized void b(long j, long j2, File file) {
+        qrb qrbVar = (qrb) this.c.get(Long.valueOf(j));
+        if (!this.d && qrbVar != null && !qrbVar.e) {
+            e(qrbVar);
+            qrbVar.b = Math.max(qrbVar.b, j2);
+            qrbVar.c = j2;
+            ze4.H(this.a).o(file.getAbsolutePath(), this.b, qrbVar.b, j2, null);
+        }
+    }
+
+    public final synchronized void c(long j) {
+        qrb qrbVar = (qrb) this.c.remove(Long.valueOf(j));
+        if (qrbVar == null) {
+            return;
+        }
+        qrbVar.e = true;
+        if (qrbVar.d) {
+            ze4.H(this.a).b(qrbVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        rt7.f(this.a).n(this, rt7.W1);
         if (z) {
-            int i = wtb.G6;
-            setTag(Integer.valueOf(i));
-            uub.X(textView, i, null);
-            uub.X(textView2, i, null);
-            textView.setTypeface(pl.o());
-            textView2.setTypeface(pl.o());
-        } else {
-            int i2 = wtb.z6;
-            setTag(Integer.valueOf(i2));
-            uub.X(textView, i2, null);
-            uub.X(textView2, i2, null);
-            Typeface typeface = Typeface.DEFAULT;
-            textView.setTypeface(typeface);
-            textView2.setTypeface(typeface);
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                qrb qrbVar = (qrb) it.next();
+                if (qrbVar.d && !qrbVar.e) {
+                    ze4.H(this.a).b(qrbVar.a.getAbsolutePath(), this.b);
+                }
+                it.remove();
+            }
         }
-        requestLayout();
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), pl.M(40.0f));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - pl.M(34.0f);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, Integer.MIN_VALUE);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
-        TextView textView = this.b;
-        textView.measure(makeMeasureSpec, makeMeasureSpec2);
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - pl.M(8.0f), Integer.MIN_VALUE), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824));
+    public final synchronized void didReceivedNotification(int r4, int r5, java.lang.Object... r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.srb.didReceivedNotification(int, int, java.lang.Object[]):void");
     }
 
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextValueColor(int i) {
-        this.b.setTextColor(i);
+    public final void e(qrb qrbVar) {
+        if (qrbVar.d) {
+            return;
+        }
+        qrbVar.d = true;
+        ze4.H(this.a).i0(qrbVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

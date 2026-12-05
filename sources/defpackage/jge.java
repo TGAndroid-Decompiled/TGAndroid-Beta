@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class jge {
-    public static final int a = 0;
+public final class jge implements gx7 {
+    public static final jge a = new Object();
 
     static {
-        System.currentTimeMillis();
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

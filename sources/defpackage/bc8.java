@@ -1,78 +1,78 @@
 package defpackage;
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
-public final class bc8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+public final class bc8 implements Runnable {
+    public final byte a;
+    public final Object b;
+    public final Object c;
+    public final Object d;
 
-    public static bc8 a(Bundle bundle) {
-        IconCompat iconCompat;
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        if (bundle2 != null) {
-            iconCompat = IconCompat.a(bundle2);
-        } else {
-            iconCompat = null;
-        }
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        ?? obj = new Object();
-        obj.a = charSequence;
-        obj.b = iconCompat;
-        obj.c = string;
-        obj.d = string2;
-        obj.e = z;
-        obj.f = z2;
-        return obj;
+    public bc8(ed8 ed8Var, TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        this.a = (byte) 3;
+        this.b = ed8Var;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 
-    public final Bundle b() {
-        Bundle bundle;
-        Bundle bundle2 = new Bundle();
-        bundle2.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null) {
-            bundle = iconCompat.l();
-        } else {
-            bundle = null;
+    private final void a() {
+        float[] fArr = (float[]) this.c;
+        il9 il9Var = (il9) this.d;
+        td9 td9Var = ((ai5) this.b).j1;
+        float x = wx6.x((td9Var.computeVerticalScrollRange() - td9Var.computeVerticalScrollExtent()) - td9Var.computeVerticalScrollOffset(), pl.M(24.0f), 1.0f, 0.0f);
+        if (fArr[0] != x) {
+            fArr[0] = x;
+            il9Var.invalidate();
         }
-        bundle2.putBundle("icon", bundle);
-        bundle2.putString("uri", this.c);
-        bundle2.putString("key", this.d);
-        bundle2.putBoolean("isBot", this.e);
-        bundle2.putBoolean("isImportant", this.f);
-        return bundle2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof bc8)) {
-            return false;
-        }
-        bc8 bc8Var = (bc8) obj;
-        String str = this.d;
-        String str2 = bc8Var.d;
-        if (str == null && str2 == null) {
-            if (!Objects.equals(Objects.toString(this.a), Objects.toString(bc8Var.a)) || !Objects.equals(this.c, bc8Var.c) || !Boolean.valueOf(this.e).equals(Boolean.valueOf(bc8Var.e)) || !Boolean.valueOf(this.f).equals(Boolean.valueOf(bc8Var.f))) {
-                return false;
+    private final void b() {
+        dp9 dp9Var = (dp9) this.b;
+        ny5 ny5Var = (ny5) this.c;
+        ls9 ls9Var = (ls9) this.d;
+        if (dp9Var.r4 == ny5Var) {
+            dp9Var.r4 = null;
+            if (dp9Var.K3 && dp9Var.q4 == ls9Var && !ls9Var.I.isEmpty()) {
+                dp9Var.O2();
             }
-            return true;
         }
-        return Objects.equals(str, str2);
     }
 
-    public final int hashCode() {
-        String str = this.d;
-        if (str != null) {
-            return str.hashCode();
+    private final void c() {
+        dp9 dp9Var = (dp9) this.b;
+        kl0 kl0Var = (kl0) this.c;
+        kl0 kl0Var2 = (kl0) this.d;
+        ArrayList arrayList = dp9Var.x4;
+        ro9 ro9Var = dp9Var.v3;
+        if (ro9Var != null && kl0Var != null && kl0Var2 != null) {
+            int indexOf = arrayList.indexOf(kl0Var);
+            int indexOf2 = arrayList.indexOf(kl0Var2);
+            if (indexOf >= 0 && indexOf2 >= 0) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    kl0 kl0Var3 = (kl0) arrayList.get(i);
+                    long j = kl0Var3.t;
+                    if (j != 0) {
+                        ro9Var.W(i, bt9.l((TL_iv.RichText) dp9Var.u3.get(Long.valueOf(j))));
+                    } else {
+                        ro9Var.W(i, zs9.y(kl0Var3.b));
+                    }
+                }
+                ro9Var.h0(Math.min(indexOf, indexOf2), Math.max(indexOf, indexOf2));
+            }
         }
-        return Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
+    }
+
+    @Override
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bc8.run():void");
+    }
+
+    public bc8(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

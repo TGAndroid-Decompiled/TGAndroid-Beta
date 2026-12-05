@@ -1,29 +1,18 @@
 package defpackage;
+public final class mq8 implements n93 {
+    public final n93 a;
 
-import android.animation.ValueAnimator;
-public final class mq8 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final qq8 b;
-
-    public mq8(qq8 qq8Var, byte b) {
-        this.a = b;
-        this.b = qq8Var;
+    public mq8(n93 n93Var) {
+        this.a = n93Var;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qq8 qq8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq8Var.E2.getLayoutParams().height = pl.W1(floatValue, qq8Var.F2[0].getHeight(), qq8Var.F2[1].getHeight());
-                qq8Var.E2.requestLayout();
-                return;
-            default:
-                qq8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq8Var.c.invalidate();
-                return;
-        }
+    public final Object a(jv4 jv4Var, xy2 xy2Var) {
+        return this.a.a(new lq8(jv4Var, null, (byte) 0), xy2Var);
+    }
+
+    @Override
+    public final op4 getData() {
+        return this.a.getData();
     }
 }

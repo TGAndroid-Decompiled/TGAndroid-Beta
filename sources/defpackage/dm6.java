@@ -1,20 +1,1619 @@
 package defpackage;
 
-import java.util.Arrays;
-public abstract class dm6 {
-    public static final byte[] a;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.TimeInterpolator;
+import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Looper;
+import android.telephony.SubscriptionInfo;
+import android.telephony.SubscriptionManager;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.util.Property;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewPropertyAnimator;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.play.core.integrity.IntegrityManager;
+import com.google.android.play.core.integrity.IntegrityManagerFactory;
+import com.google.android.play.core.integrity.IntegrityTokenRequest;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.BackupAgent;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
+public final class dm6 extends e implements nt7 {
+    public static final short A0;
+    public boolean E;
+    public boolean F;
+    public byte G;
+    public String H;
+    public Bundle I;
+    public TLRPC.TL_auth_sentCode J;
+    public boolean K;
+    public final AnimatorSet[] L;
+    public AnimatorSet M;
+    public iac N;
+    public at4 O;
+    public du9 P;
+    public int Q;
+    public final boolean[] R;
+    public qd S;
+    public x91 T;
+    public sl6 U;
+    public ImageView V;
+    public RadialProgressView W;
+    public ImageView X;
+    public u39 Y;
+    public LinearLayout Z;
+    public int a;
+    public k66 a0;
+    public final hua[] b;
+    public boolean b0;
+    public j73 c;
+    public rl6 c0;
+    public ValueAnimator d;
+    public boolean d0;
+    public boolean e;
+    public Runnable e0;
+    public boolean f;
+    public aj3 f0;
+    public TextView g0;
+    public Dialog h;
+    public boolean h0;
+    public boolean i0;
+    public final boolean[] j0;
+    public final Runnable[] k0;
+    public final boolean[] l0;
+    public boolean m0;
+    public Dialog n;
+    public Space n0;
+    public View o0;
+    public boolean p0;
+    public yw5 q0;
+    public final ArrayList r;
+    public boolean r0;
+    public final ArrayList s;
+    public TLRPC.TL_help_termsOfService s0;
+    public int t0;
+    public int u0;
+    public int v0;
+    public boolean w;
+    public int w0;
+    public boolean x;
+    public int x0;
+    public boolean y;
+    public boolean y0;
+    public vi6 z0;
 
     static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
+        short s;
+        if (tla.o() <= 1) {
+            s = 150;
+        } else {
+            s = 100;
         }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
+        A0 = s;
+    }
+
+    public dm6(int i) {
+        super(null);
+        this.b = new hua[19];
+        this.r = new ArrayList();
+        this.s = new ArrayList();
+        this.w = true;
+        this.x = true;
+        this.E = true;
+        this.F = false;
+        this.G = (byte) 0;
+        this.L = new AnimatorSet[2];
+        this.R = new boolean[]{true, false};
+        this.b0 = false;
+        this.j0 = new boolean[2];
+        this.k0 = new Runnable[2];
+        this.l0 = new boolean[2];
+        this.currentAccount = i;
+        this.y = true;
+    }
+
+    public static void A1(e eVar, String str, oo3 oo3Var, boolean z) {
+        List list;
+        if (eVar != null && eVar.getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
+            qd qdVar = alertDialog$Builder.a;
+            if (z) {
+                qdVar.S = ag6.M0(2131745742, null);
+                qdVar.U = ag6.M0(2131753710, "BannedPhoneNumber");
+            } else if (oo3Var != null && (list = (List) oo3Var.d) != null && !list.isEmpty() && ((d03) oo3Var.b) != null) {
+                int i = Integer.MAX_VALUE;
+                for (String str2 : (List) oo3Var.d) {
+                    int length = str2.replace(" ", "").length();
+                    if (length < i) {
+                        i = length;
+                    }
+                }
+                if (nd8.i(str, false).length() - ((d03) oo3Var.b).c.length() < i) {
+                    qdVar.S = ag6.M0(2131742356, null);
+                    qdVar.U = pl.U2(ag6.a0("ShortNumberInfo", null, 2131745028, ((d03) oo3Var.b).a, (String) oo3Var.c));
+                } else {
+                    qdVar.S = ag6.M0(2131745742, null);
+                    qdVar.U = ag6.M0(2131748925, null);
+                }
+            } else {
+                qdVar.S = ag6.M0(2131745742, null);
+                qdVar.U = ag6.M0(2131748925, null);
+            }
+            alertDialog$Builder.h(ag6.M0(2131753046, "BotHelp"), new jh(str, eVar, z));
+            alertDialog$Builder.j(ag6.M0(2131747505, "OK"), null);
+            eVar.showDialog(qdVar);
         }
-        a = bArr;
+    }
+
+    public static void E1(View view, boolean z) {
+        try {
+            view.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        pl.C3(3.5f, view, null);
+        if (z && (view instanceof q08)) {
+            Runnable runnable = (Runnable) view.getTag(2131296715);
+            if (runnable != null) {
+                view.removeCallbacks(runnable);
+            }
+            q08 q08Var = (q08) view;
+            AtomicReference atomicReference = new AtomicReference();
+            EditText attachedEditText = q08Var.getAttachedEditText();
+            qz qzVar = new qz(attachedEditText, atomicReference, false, (byte) 5);
+            q08Var.a(1.0f);
+            ia5 ia5Var = new ia5(q08Var, view, attachedEditText, qzVar, (byte) 15);
+            atomicReference.set(ia5Var);
+            view.postDelayed(ia5Var, 2000L);
+            view.setTag(2131296715, ia5Var);
+            if (attachedEditText != null) {
+                attachedEditText.addTextChangedListener(qzVar);
+            }
+        }
+    }
+
+    public static void G1(Bundle bundle, SharedPreferences.Editor editor, String str) {
+        for (String str2 : bundle.keySet()) {
+            Object obj = bundle.get(str2);
+            if (obj instanceof String) {
+                if (str != null) {
+                    editor.putString(wx6.o(str, "_|_", str2), (String) obj);
+                } else {
+                    editor.putString(str2, (String) obj);
+                }
+            } else if (obj instanceof Integer) {
+                if (str != null) {
+                    editor.putInt(wx6.o(str, "_|_", str2), ((Integer) obj).intValue());
+                } else {
+                    editor.putInt(str2, ((Integer) obj).intValue());
+                }
+            } else if (obj instanceof Boolean) {
+                if (str != null) {
+                    editor.putBoolean(wx6.o(str, "_|_", str2), ((Boolean) obj).booleanValue());
+                } else {
+                    editor.putBoolean(str2, ((Boolean) obj).booleanValue());
+                }
+            } else if (obj instanceof Bundle) {
+                G1((Bundle) obj, editor, str2);
+            }
+        }
+    }
+
+    public static void m1(ImageView imageView, int i, int i2, PorterDuff.Mode mode) {
+        if (imageView != null) {
+            if (i != i2 || imageView.getColorFilter() == null) {
+                imageView.setColorFilter(new PorterDuffColorFilter(i, mode));
+            }
+        }
+    }
+
+    public static void n1(ImageView imageView, int i, int i2) {
+        if (imageView != null) {
+            Drawable background = imageView.getBackground();
+            if (background == null) {
+                imageView.setBackground(lvb.f0(i, 1, -1));
+            } else if (i != i2) {
+                lvb.F1(background, i, true);
+            }
+        }
+    }
+
+    public static String p1(Exception exc) {
+        if (exc == null) {
+            return "NULL";
+        }
+        String simpleName = exc.getClass().getSimpleName();
+        if (exc.getMessage() != null) {
+            if (simpleName.length() > 0) {
+                simpleName = simpleName.concat(" ");
+            }
+            simpleName = simpleName + exc.getMessage();
+        }
+        return simpleName.toUpperCase().replaceAll(" ", "_");
+    }
+
+    public static Bundle x1(int i, boolean z) {
+        String str;
+        try {
+            Bundle bundle = new Bundle();
+            Context context = a.b;
+            if (z) {
+                str = "_" + i;
+            } else {
+                str = "";
+            }
+            for (Map.Entry<String, ?> entry : context.getSharedPreferences("logininfo2".concat(str), 0).getAll().entrySet()) {
+                String key = entry.getKey();
+                Object value = entry.getValue();
+                String[] split = key.split("_\\|_");
+                if (split.length == 1) {
+                    if (value instanceof String) {
+                        bundle.putString(key, (String) value);
+                    } else if (value instanceof Integer) {
+                        bundle.putInt(key, ((Integer) value).intValue());
+                    } else if (value instanceof Boolean) {
+                        bundle.putBoolean(key, ((Boolean) value).booleanValue());
+                    }
+                } else if (split.length == 2) {
+                    Bundle bundle2 = bundle.getBundle(split[0]);
+                    if (bundle2 == null) {
+                        bundle2 = new Bundle();
+                        bundle.putBundle(split[0], bundle2);
+                    }
+                    if (value instanceof String) {
+                        bundle2.putString(split[1], (String) value);
+                    } else if (value instanceof Integer) {
+                        bundle2.putInt(split[1], ((Integer) value).intValue());
+                    } else if (value instanceof Boolean) {
+                        bundle2.putBoolean(split[1], ((Boolean) value).booleanValue());
+                    }
+                }
+            }
+            return bundle;
+        } catch (Exception e) {
+            ef4.g(e, true);
+            return null;
+        }
+    }
+
+    public static int y0(dm6 dm6Var) {
+        return dm6Var.currentAccount;
+    }
+
+    public final void B1(int i, boolean z) {
+        if (this.G == 1 && i == 0) {
+            if (this.S == null && getParentActivity() != null && !getParentActivity().isFinishing()) {
+                qd qdVar = new qd(3, null, getParentActivity());
+                this.S = qdVar;
+                qdVar.j0 = false;
+                qdVar.show();
+                return;
+            }
+            return;
+        }
+        this.Q = i;
+        L1(true, z, false);
+    }
+
+    public final void C1(TLRPC.TL_auth_authorization tL_auth_authorization, boolean z) {
+        kh7.s1(this.currentAccount).O();
+        ConnectionsManager.getInstance(this.currentAccount).setUserId(tL_auth_authorization.user.id);
+        nic.h(this.currentAccount).b();
+        kh7.s1(this.currentAccount).O();
+        nic.h(this.currentAccount).V = this.E;
+        nic.h(this.currentAccount).v(tL_auth_authorization.user);
+        nic.h(this.currentAccount).u(true);
+        ak7 a0 = ak7.a0(this.currentAccount);
+        a0.a.b(new zi7(a0, true, (byte) 1));
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(tL_auth_authorization.user);
+        ak7.a0(this.currentAccount).o1(arrayList, null, true, true);
+        kh7.s1(this.currentAccount).j4(tL_auth_authorization.user, false, false);
+        ix2 r = ix2.r(this.currentAccount);
+        r.a = null;
+        Utilities.e.b(new mw2(r, (byte) 0));
+        Utilities.d.b(new ye7(kh7.s1(this.currentAccount), (byte) 11));
+        ConnectionsManager.getInstance(this.currentAccount).updateDcSettings();
+        Utilities.d.b(new csa(esa.b(this.currentAccount), (byte) 3));
+        kh7.s1(this.currentAccount).a3(true);
+        kh7.s1(this.currentAccount).p3();
+        kh7.s1(this.currentAccount).K(false);
+        byte[] bArr = tL_auth_authorization.future_auth_token;
+        if (bArr != null) {
+            boolean z2 = e21.a;
+            ef4.b("saveLogInToken ".concat(new String(bArr, StandardCharsets.UTF_8)));
+            ArrayList b = o50.b();
+            if (b == null) {
+                b = new ArrayList();
+            }
+            b.add(0, tL_auth_authorization);
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
+            ArrayList arrayList2 = new ArrayList();
+            sharedPreferences.edit().clear().apply();
+            for (int i = 0; i < Math.min(20, b.size()); i++) {
+                arrayList2.add((TLRPC.TL_auth_authorization) b.get(i));
+            }
+            if (arrayList2.size() > 0) {
+                SharedPreferences.Editor edit = sharedPreferences.edit();
+                edit.putInt("count", arrayList2.size());
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    SerializedData serializedData = new SerializedData(((TLRPC.TL_auth_authorization) arrayList2.get(i2)).getObjectSize());
+                    ((TLRPC.TL_auth_authorization) arrayList2.get(i2)).serializeToStream(serializedData);
+                    edit.putString("log_in_token_" + i2, Utilities.f(serializedData.toByteArray()));
+                }
+                edit.apply();
+                BackupAgent.a();
+            }
+        } else {
+            ef4.b("onAuthSuccess future_auth_token is empty");
+        }
+        if (z) {
+            kh7 s1 = kh7.s1(this.currentAccount);
+            s1.W1.put(0, true);
+            s1.X1.put(0, true);
+        }
+        sw6.d0(this.currentAccount).e1("tg_placeholders_android", false, true);
+        boolean z3 = tL_auth_authorization.setup_password_required;
+        int i3 = tL_auth_authorization.otherwise_relogin_days;
+        if (getParentActivity() != null) {
+            pl.m3(getParentActivity(), false);
+        }
+        o1();
+        if (getParentActivity() instanceof LaunchActivity) {
+            if (this.y) {
+                this.y = false;
+                this.p0 = true;
+                ((LaunchActivity) getParentActivity()).O0(this.currentAccount, new l84((byte) 2, z));
+                this.p0 = false;
+                finishFragment();
+                return;
+            }
+            if (z && z3) {
+                efc efcVar = new efc(6, null);
+                efcVar.H = i3;
+                efcVar.I = true;
+                presentFragment(efcVar, true);
+            } else {
+                Bundle l = zt2.l("afterSignup", z);
+                qn6 qn6Var = new qn6();
+                qn6Var.t0(l);
+                presentFragment(qn6Var, true);
+            }
+            rt7.f(this.currentAccount).k(rt7.l0, new Object[0]);
+            ag6.D0().V0(this.currentAccount, true);
+            vk9.Z(true);
+        } else if (getParentActivity() instanceof ExternalActionActivity) {
+            ExternalActionActivity externalActionActivity = (ExternalActionActivity) getParentActivity();
+            externalActionActivity.d(externalActionActivity.h, externalActionActivity.n, externalActionActivity.w, true, externalActionActivity.r, externalActionActivity.s ? 1 : 0);
+            externalActionActivity.c.Z();
+            ActionBarLayout actionBarLayout = externalActionActivity.d;
+            if (actionBarLayout != null) {
+                actionBarLayout.Z();
+            }
+            bua buaVar = externalActionActivity.e;
+            if (buaVar != null) {
+                buaVar.setVisibility(0);
+            }
+        }
+    }
+
+    public final void D1() {
+        if (this.R[this.K ? 1 : 0]) {
+            if (this.W.getTag() != null) {
+                if (getParentActivity() == null) {
+                    return;
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+                String M0 = ag6.M0(2131744430, "StopLoadingTitle");
+                qd qdVar = alertDialog$Builder.a;
+                qdVar.S = M0;
+                qdVar.U = ag6.M0(2131744431, "StopLoading");
+                alertDialog$Builder.j(ag6.M0(2131742806, "WaitMore"), null);
+                alertDialog$Builder.g(ag6.M0(2131744439, "Stop"), new xi6(this, (byte) 0));
+                showDialog(qdVar);
+                return;
+            }
+            this.b[this.a].h(null);
+        }
+    }
+
+    public final void F1(String str, TLRPC.auth_SentCode auth_sentcode) {
+        if (this.fragmentView == null) {
+            this.q0 = new yw5(this, str, auth_sentcode, (byte) 21);
+            return;
+        }
+        this.e = true;
+        Bundle bundle = new Bundle();
+        bundle.putString("phone", "+" + str);
+        bundle.putString("ephone", "+" + str);
+        bundle.putString("phoneFormated", str);
+        q1(bundle, auth_sentcode, true);
+    }
+
+    public final void H1(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str) {
+        if (!this.r0) {
+            return;
+        }
+        y1(false, true);
+        this.r0 = false;
+        TLRPC.TL_auth_resendCode tL_auth_resendCode = new TLRPC.TL_auth_resendCode();
+        tL_auth_resendCode.phone_number = bundle.getString("phoneFormated");
+        tL_auth_resendCode.phone_code_hash = auth_sentcode.phone_code_hash;
+        tL_auth_resendCode.flags |= 1;
+        tL_auth_resendCode.reason = str;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_resendCode, new ry3(this, bundle, (byte) 19), 10);
+    }
+
+    public final void I1(boolean z, boolean z2) {
+        if (this.b0 == z && z2) {
+            return;
+        }
+        this.b0 = z;
+        if (pl.C1()) {
+            z = false;
+        }
+        if (z) {
+            pl.v1(this.fragmentView);
+            pl.Y2(getParentActivity(), this.classGuid);
+            if (z2) {
+                ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(300L);
+                this.d = duration;
+                duration.setInterpolator(j63.f);
+                this.d.addUpdateListener(new wi6(this, (byte) 0));
+                this.d.addListener(new fj6(this, (byte) 0));
+                this.d.start();
+                return;
+            }
+            this.c.setVisibility(0);
+            return;
+        }
+        pl.B2(getParentActivity(), this.classGuid);
+        if (z2) {
+            ValueAnimator duration2 = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(300L);
+            this.d = duration2;
+            duration2.setInterpolator(hv3.e);
+            this.d.addUpdateListener(new wi6(this, (byte) 1));
+            this.d.addListener(new fj6(this, (byte) 1));
+            this.d.start();
+            return;
+        }
+        this.c.setVisibility(8);
+    }
+
+    public final void J1(int i, boolean z, Bundle bundle, boolean z2) {
+        boolean z3;
+        int i2;
+        if (i != 0 && i != 5 && i != 6 && i != 9 && i != 10 && i != 12 && i != 17 && i != 16) {
+            z3 = false;
+        } else {
+            z3 = true;
+        }
+        if (i == this.a) {
+            z = false;
+        }
+        int i3 = 8;
+        if (z3) {
+            if (i == 0) {
+                this.w = true;
+                this.x = true;
+            }
+            this.K = true;
+            K1(false, z);
+            L1(false, z, false);
+            this.K = false;
+            L1(false, z, false);
+            if (!z) {
+                K1(true, false);
+            }
+        } else {
+            this.K = false;
+            K1(false, z);
+            L1(false, z, false);
+            if (i != 8) {
+                this.K = true;
+            }
+        }
+        hua[] huaVarArr = this.b;
+        if (z) {
+            hua huaVar = huaVarArr[this.a];
+            hua huaVar2 = huaVarArr[i];
+            this.a = i;
+            ImageView imageView = this.V;
+            if (huaVar2.b() || this.y) {
+                i3 = 0;
+            }
+            imageView.setVisibility(i3);
+            huaVar2.m(bundle, false);
+            setParentActivityTitle(huaVar2.getHeaderName());
+            huaVar2.j();
+            Point point = pl.q;
+            int i4 = point.x;
+            if (z2) {
+                i4 = -i4;
+            }
+            huaVar2.setX(i4);
+            huaVar2.setVisibility(0);
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.addListener(new dx(this, z3, huaVar, (byte) 6));
+            Property property = View.TRANSLATION_X;
+            int i5 = point.x;
+            if (!z2) {
+                i5 = -i5;
+            }
+            animatorSet.playTogether(ObjectAnimator.ofFloat(huaVar, property, i5), ObjectAnimator.ofFloat(huaVar2, property, 0.0f));
+            animatorSet.setDuration(300L);
+            animatorSet.setInterpolator(new AccelerateDecelerateInterpolator());
+            animatorSet.start();
+            I1(huaVar2.a(), true);
+            return;
+        }
+        ImageView imageView2 = this.V;
+        if (!huaVarArr[i].b() && !this.y) {
+            i2 = 8;
+        } else {
+            i2 = 0;
+        }
+        imageView2.setVisibility(i2);
+        huaVarArr[this.a].setVisibility(8);
+        huaVarArr[this.a].g();
+        this.a = i;
+        huaVarArr[i].m(bundle, false);
+        huaVarArr[i].setVisibility(0);
+        setParentActivityTitle(huaVarArr[i].getHeaderName());
+        huaVarArr[i].j();
+        I1(huaVarArr[i].a(), false);
+    }
+
+    public final void K1(boolean z, boolean z2) {
+        TimeInterpolator timeInterpolator;
+        boolean z3 = this.K;
+        boolean z4 = !z3 ? 1 : 0;
+        boolean[] zArr = this.R;
+        if (zArr[z3 ? 1 : 0] != z) {
+            AnimatorSet[] animatorSetArr = this.L;
+            AnimatorSet animatorSet = animatorSetArr[z3 ? 1 : 0];
+            if (animatorSet != null) {
+                if (z2) {
+                    animatorSet.removeAllListeners();
+                }
+                animatorSetArr[this.K ? 1 : 0].cancel();
+            }
+            boolean z5 = this.K;
+            zArr[z5 ? 1 : 0] = z;
+            if (z2) {
+                animatorSetArr[z5 ? 1 : 0] = new AnimatorSet();
+                if (!z3) {
+                    this.O.e(z, z2);
+                }
+                animatorSetArr[this.K ? 1 : 0].addListener(new y5(this, z4, z, (byte) 4));
+                int i = 150;
+                if (!z3) {
+                    if (z) {
+                        timeInterpolator = pl.F;
+                        i = 200;
+                    } else {
+                        timeInterpolator = pl.G;
+                    }
+                } else {
+                    timeInterpolator = null;
+                }
+                animatorSetArr[this.K ? 1 : 0].setDuration(i);
+                animatorSetArr[this.K ? 1 : 0].setInterpolator(timeInterpolator);
+                animatorSetArr[this.K ? 1 : 0].start();
+            } else if (!z3) {
+                this.O.e(z, z2);
+            }
+        }
+    }
+
+    public final void L1(boolean z, boolean z2, boolean z3) {
+        boolean[] zArr = this.j0;
+        if (z2 && zArr[this.K ? 1 : 0] == z && !z3) {
+            return;
+        }
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            pl.e3(new aj6(this, z, z2, z3));
+            return;
+        }
+        boolean z4 = this.K;
+        boolean[] zArr2 = this.l0;
+        if (!z3 && z4) {
+            zArr[z4 ? 1 : 0] = z;
+            if (z2) {
+                boolean z5 = zArr2[z4 ? 1 : 0];
+                Runnable[] runnableArr = this.k0;
+                if (z5) {
+                    pl.r(runnableArr[z4 ? 1 : 0]);
+                    zArr2[this.K ? 1 : 0] = false;
+                    return;
+                } else if (z) {
+                    aj6 aj6Var = new aj6(this, z4 ? 1 : 0, z, z2);
+                    runnableArr[z4 ? 1 : 0] = aj6Var;
+                    pl.f3(aj6Var, 2000L);
+                    zArr2[this.K ? 1 : 0] = true;
+                    return;
+                }
+            }
+        } else {
+            zArr2[z4 ? 1 : 0] = false;
+            zArr[z4 ? 1 : 0] = z;
+        }
+        AnimatorSet animatorSet = this.M;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        if (!z4) {
+            this.O.f(z, z2);
+            return;
+        }
+        float f = 0.0f;
+        float f2 = 1.0f;
+        if (z2) {
+            this.M = new AnimatorSet();
+            if (z) {
+                f2 = 0.0f;
+                f = 1.0f;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(f2, f);
+            ofFloat.addListener(new ki4((byte) 12, this, z));
+            ofFloat.addUpdateListener(new wi6(this, (byte) 2));
+            this.M.playTogether(ofFloat);
+            this.M.setDuration(150L);
+            this.M.start();
+            return;
+        }
+        RadialProgressView radialProgressView = this.W;
+        if (z) {
+            radialProgressView.setVisibility(0);
+            this.W.setScaleX(1.0f);
+            this.W.setScaleY(1.0f);
+            this.W.setAlpha(1.0f);
+            return;
+        }
+        radialProgressView.setTag(null);
+        this.W.setVisibility(4);
+        this.W.setScaleX(0.1f);
+        this.W.setScaleY(0.1f);
+        this.W.setAlpha(0.0f);
+    }
+
+    public final boolean M1(View view) {
+        if (!s1()) {
+            return pl.G3(view);
+        }
+        return true;
+    }
+
+    public final void N1(boolean z, boolean z2) {
+        if (z == this.y0) {
+            return;
+        }
+        vi6 vi6Var = this.z0;
+        if (vi6Var != null) {
+            pl.r(vi6Var);
+            this.z0 = null;
+        }
+        this.y0 = z;
+        this.X.clearAnimation();
+        ImageView imageView = this.X;
+        float f = 0.0f;
+        int i = 0;
+        if (z2) {
+            imageView.setVisibility(0);
+            ViewPropertyAnimator animate = this.X.animate();
+            if (z) {
+                f = 1.0f;
+            }
+            animate.alpha(f).withEndAction(new mic((byte) 26, this, z)).start();
+            return;
+        }
+        if (!z) {
+            i = 8;
+        }
+        imageView.setVisibility(i);
+        ImageView imageView2 = this.X;
+        if (z) {
+            f = 1.0f;
+        }
+        imageView2.setAlpha(f);
+    }
+
+    public final void O1(String str, String str2, String str3) {
+        if (this.W.getTag() != null) {
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+        String M0 = ag6.M0(2131745768, "ResetMyAccountWarningText");
+        qd qdVar = alertDialog$Builder.a;
+        qdVar.U = M0;
+        qdVar.S = ag6.M0(2131745770, "ResetMyAccountWarning");
+        alertDialog$Builder.j(ag6.M0(2131745769, "ResetMyAccountWarningReset"), new bu((Object) this, (Object) str, (Object) str2, (Object) str3, (byte) 14));
+        alertDialog$Builder.g(ag6.M0(2131752562, "Cancel"), null);
+        showDialog(qdVar);
+    }
+
+    public final void P1() {
+        boolean z;
+        this.fragmentView.setBackgroundColor(lvb.w0(null, lvb.d6, false));
+        ImageView imageView = this.V;
+        int i = lvb.G6;
+        int w0 = lvb.w0(null, i, false);
+        m1(imageView, w0, this.t0, PorterDuff.Mode.SRC_ATOP);
+        this.t0 = w0;
+        ImageView imageView2 = this.V;
+        int i2 = lvb.i6;
+        int w02 = lvb.w0(null, i2, false);
+        n1(imageView2, w02, this.u0);
+        this.u0 = w02;
+        int w03 = lvb.w0(null, i, false);
+        if (w03 != this.v0 || this.Y.getColorFilter() == null) {
+            this.Y.setColorFilter(new PorterDuffColorFilter(w03, PorterDuff.Mode.SRC_IN));
+            this.v0 = w03;
+        }
+        ImageView imageView3 = this.X;
+        int w04 = lvb.w0(null, i2, false);
+        n1(imageView3, w04, this.w0);
+        this.w0 = w04;
+        RadialProgressView radialProgressView = this.W;
+        int i3 = lvb.P9;
+        radialProgressView.setProgressColor(lvb.w0(null, i3, false));
+        this.O.updateColors();
+        this.N.setColor(lvb.w0(null, lvb.O9, false));
+        this.N.setBackgroundColor(lvb.w0(null, i3, false));
+        for (hua huaVar : this.b) {
+            huaVar.updateColors();
+        }
+        j73 j73Var = this.c;
+        h73 h73Var = j73Var.a;
+        int w05 = lvb.w0(null, lvb.G6, false);
+        if (w05 != j73Var.s || h73Var.getColorFilter() == null) {
+            j73Var.s = w05;
+            h73Var.setColorFilter(w05, PorterDuff.Mode.SRC_ATOP);
+        }
+        int w06 = lvb.w0(null, lvb.i6, false);
+        int o = mo2.o(w06, 30);
+        if (w06 != j73Var.w) {
+            z = true;
+        } else {
+            z = false;
+        }
+        j73Var.w = w06;
+        int i4 = 0;
+        while (true) {
+            View[] viewArr = j73Var.c;
+            if (i4 >= viewArr.length) {
+                break;
+            }
+            View view = viewArr[i4];
+            if (view != null) {
+                if (view.getBackground() != null) {
+                    if (z) {
+                        lvb.F1(view.getBackground(), w06, false);
+                        lvb.F1(view.getBackground(), o, true);
+                    }
+                } else {
+                    j73.a(i4, view);
+                }
+                if (view instanceof i73) {
+                    ((i73) view).updateColors();
+                }
+            }
+            i4++;
+        }
+        rl6 rl6Var = this.c0;
+        if (rl6Var != null) {
+            int i5 = rl6.G;
+            rl6Var.b();
+        }
+    }
+
+    public final void Q1(boolean z, boolean z2) {
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        if (this.Y != null) {
+            int connectionState = getConnectionsManager().getConnectionState();
+            if (this.x0 != connectionState || z2) {
+                this.x0 = connectionState;
+                SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+                String string = sharedPreferences.getString("proxy_ip", "");
+                if (sharedPreferences.getBoolean("proxy_enabled", false) && !TextUtils.isEmpty(string)) {
+                    z3 = true;
+                } else {
+                    z3 = false;
+                }
+                int i = this.x0;
+                if (i != 3 && i != 5) {
+                    z4 = false;
+                } else {
+                    z4 = true;
+                }
+                if (i != 1 && i != 2 && i != 4) {
+                    z5 = false;
+                } else {
+                    z5 = true;
+                }
+                if (z3) {
+                    this.Y.b(true, z4, z);
+                    N1(true, z);
+                } else if ((getMessagesController().n3 && !tla.u1.isEmpty()) || z5) {
+                    this.Y.b(true, z4, z);
+                    if (this.y0) {
+                        return;
+                    }
+                    vi6 vi6Var = this.z0;
+                    if (vi6Var != null) {
+                        pl.r(vi6Var);
+                    }
+                    this.y0 = true;
+                    vi6 vi6Var2 = new vi6(this, (byte) 1);
+                    this.z0 = vi6Var2;
+                    pl.f3(vi6Var2, 5000L);
+                } else {
+                    N1(false, z);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void clearViews() {
+        View view = this.fragmentView;
+        if (view != null) {
+            ViewGroup viewGroup = (ViewGroup) view.getParent();
+            if (viewGroup != null) {
+                try {
+                    onRemoveFromParent();
+                    viewGroup.removeViewInLayout(this.fragmentView);
+                } catch (Exception e) {
+                    ef4.g(e, true);
+                }
+            }
+            if (this.p0) {
+                this.o0 = this.fragmentView;
+            }
+            this.fragmentView = null;
+        }
+        org.telegram.ui.ActionBar.a aVar = this.actionBar;
+        if (aVar != null && !this.p0) {
+            ViewGroup viewGroup2 = (ViewGroup) aVar.getParent();
+            if (viewGroup2 != null) {
+                try {
+                    viewGroup2.removeViewInLayout(this.actionBar);
+                } catch (Exception e2) {
+                    ef4.g(e2, true);
+                }
+            }
+            this.actionBar = null;
+        }
+        clearSheets();
+        this.parentLayout = null;
+    }
+
+    @Override
+    public final android.view.View createView(android.content.Context r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dm6.createView(android.content.Context):android.view.View");
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == rt7.V1) {
+            Q1(true, false);
+        } else if (i == rt7.u1 && this.i0) {
+            kh7 messagesController = getMessagesController();
+            if (!messagesController.x3.contains("SETUP_LOGIN_EMAIL") && !messagesController.x3.contains("SETUP_LOGIN_EMAIL_NOSKIP")) {
+                finishFragment();
+            }
+        }
+    }
+
+    @Override
+    public final ArrayList getThemeDescriptions() {
+        return m7f.a(new s10(this, (byte) 9), lvb.G6, lvb.D6, lvb.H6, lvb.i6, lvb.P9, lvb.O9, lvb.k6, lvb.l6, lvb.I6, lvb.q7, lvb.y6, lvb.i7, lvb.q6, lvb.Ni, lvb.Q9, lvb.p7, lvb.J6, lvb.Y6, lvb.W6, lvb.X6, lvb.h5, lvb.q5, lvb.j5);
+    }
+
+    @Override
+    public final boolean isLightStatusBar() {
+        if (mo2.h(lvb.w0(null, lvb.d6, true)) > 0.699999988079071d) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return !this.i0;
+    }
+
+    public final void o1() {
+        String str;
+        Context context = a.b;
+        if (this.y) {
+            str = "_" + this.currentAccount;
+        } else {
+            str = "";
+        }
+        SharedPreferences.Editor edit = context.getSharedPreferences("logininfo2".concat(str), 0).edit();
+        edit.clear();
+        edit.commit();
+    }
+
+    @Override
+    public final void onActivityResultFragment(int i, int i2, Intent intent) {
+        pk6 pk6Var = (pk6) this.b[5];
+        if (pk6Var != null) {
+            pk6Var.N.h(i, i2, intent);
+        }
+    }
+
+    @Override
+    public final boolean onBackPressed(boolean z) {
+        if (!this.i0 || this.a != 12) {
+            int i = this.a;
+            hua[] huaVarArr = this.b;
+            if (i == 0 || (this.G == 3 && i == 12)) {
+                if (z) {
+                    for (hua huaVar : huaVarArr) {
+                        if (huaVar != null) {
+                            huaVar.f();
+                        }
+                    }
+                    o1();
+                }
+                return true;
+            } else if (i == 6) {
+                if (z) {
+                    huaVarArr[i].c(true);
+                    J1(0, true, null, true);
+                    return false;
+                }
+            } else if (i != 7 && i != 8) {
+                if ((i < 1 || i > 4) && i != 11 && i != 15) {
+                    if (i == 5) {
+                        if (z) {
+                            ((pk6) huaVarArr[i]).x.callOnClick();
+                            return false;
+                        }
+                    } else if (i == 9) {
+                        if (z) {
+                            huaVarArr[i].c(true);
+                            J1(7, true, null, true);
+                            return false;
+                        }
+                    } else if (i == 10) {
+                        if (z) {
+                            huaVarArr[i].c(true);
+                            J1(9, true, null, true);
+                            return false;
+                        }
+                    } else if (i == 13) {
+                        if (z) {
+                            huaVarArr[i].c(true);
+                            J1(12, true, null, true);
+                            return false;
+                        }
+                    } else if (z && huaVarArr[i].c(true)) {
+                        J1(0, true, null, true);
+                        return false;
+                    }
+                } else if (z && huaVarArr[i].c(false)) {
+                    J1(0, true, null, true);
+                    return false;
+                }
+            } else if (z) {
+                huaVarArr[i].c(true);
+                J1(6, true, null, true);
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final void onConfigurationChanged(Configuration configuration) {
+        I1(this.b[this.a].a(), false);
+        rl6 rl6Var = this.c0;
+        if (rl6Var != null) {
+            int i = rl6.G;
+            rl6Var.a();
+        }
+    }
+
+    @Override
+    public final AnimatorSet onCustomTransitionAnimation(boolean z, Runnable runnable) {
+        return null;
+    }
+
+    @Override
+    public final void onDialogDismiss(Dialog dialog) {
+        try {
+            if (dialog == this.h) {
+                ArrayList arrayList = this.r;
+                if (!arrayList.isEmpty() && getParentActivity() != null) {
+                    getParentActivity().requestPermissions((String[]) arrayList.toArray(new String[0]), 6);
+                    return;
+                }
+            }
+            if (dialog == this.n) {
+                ArrayList arrayList2 = this.s;
+                if (!arrayList2.isEmpty() && getParentActivity() != null) {
+                    pl.f3(new vi6(this, (byte) 0), 200L);
+                    getParentActivity().requestPermissions((String[]) arrayList2.toArray(new String[0]), 7);
+                }
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+    @Override
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, rt7.V1);
+        getNotificationCenter().b(this, rt7.u1);
+        return super.onFragmentCreate();
+    }
+
+    @Override
+    public final void onFragmentDestroy() {
+        Runnable[] runnableArr;
+        super.onFragmentDestroy();
+        int i = 0;
+        while (true) {
+            hua[] huaVarArr = this.b;
+            if (i >= huaVarArr.length) {
+                break;
+            }
+            hua huaVar = huaVarArr[i];
+            if (huaVar != null) {
+                huaVar.f();
+            }
+            i++;
+        }
+        qd qdVar = this.S;
+        if (qdVar != null) {
+            qdVar.dismiss();
+            this.S = null;
+        }
+        for (Runnable runnable : this.k0) {
+            if (runnable != null) {
+                pl.r(runnable);
+            }
+        }
+        getNotificationCenter().n(this, rt7.V1);
+        getNotificationCenter().n(this, rt7.u1);
+    }
+
+    @Override
+    public final void onPause() {
+        super.onPause();
+        if (this.y) {
+            ConnectionsManager.getInstance(this.currentAccount).setAppPaused(true, false);
+        }
+        pl.B2(getParentActivity(), this.classGuid);
+    }
+
+    @Override
+    public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
+        boolean z;
+        if (strArr.length != 0 && iArr.length != 0) {
+            if (iArr[0] == 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            hua[] huaVarArr = this.b;
+            if (i == 6) {
+                this.w = false;
+                int i2 = this.a;
+                if (i2 == 0) {
+                    hua huaVar = huaVarArr[i2];
+                    ((cm6) huaVar).O = true;
+                    huaVar.h(null);
+                }
+            } else if (i == 7) {
+                this.x = false;
+                int i3 = this.a;
+                if (i3 == 0) {
+                    ((cm6) huaVarArr[i3]).p();
+                }
+            } else if (i == 20) {
+                if (z) {
+                    ((pk6) huaVarArr[5]).N.l();
+                }
+            } else if (i == 151 && z) {
+                pk6 pk6Var = (pk6) huaVarArr[5];
+                pk6Var.post(new ej6(pk6Var, (byte) 0));
+            }
+        }
+    }
+
+    @Override
+    public final void onResume() {
+        hua huaVar;
+        int i;
+        hua[] huaVarArr = this.b;
+        super.onResume();
+        if (this.y) {
+            ConnectionsManager.getInstance(this.currentAccount).setAppPaused(false, false);
+        }
+        pl.X2(getParentActivity(), this.classGuid);
+        View view = this.fragmentView;
+        if (view != null) {
+            view.requestLayout();
+        }
+        try {
+            int i2 = this.a;
+            if (i2 >= 1 && i2 <= 4) {
+                hua huaVar2 = huaVarArr[i2];
+                if ((huaVar2 instanceof gl6) && (i = ((gl6) huaVar2).W) != 0 && Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
+                    huaVarArr[this.a].c(true);
+                    J1(0, false, null, true);
+                }
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+        int i3 = this.a;
+        if (i3 == 0 && !this.d0 && (huaVar = huaVarArr[i3]) != null) {
+            huaVar.j();
+        }
+        if (s1()) {
+            pl.v1(this.fragmentView);
+            pl.Y2(getParentActivity(), this.classGuid);
+        }
+        int i4 = this.a;
+        if (i4 >= 0 && i4 < huaVarArr.length) {
+            huaVarArr[i4].i();
+        }
+    }
+
+    @Override
+    public final void onThemeColorsChanged() {
+        try {
+            if (this.fragmentView != null && this.V != null && this.Y != null && this.X != null && this.W != null && this.O != null && this.N != null && this.c != null) {
+                for (hua huaVar : this.b) {
+                    if (huaVar == null) {
+                        return;
+                    }
+                }
+                P1();
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+    }
+
+    public final void q1(final Bundle bundle, final TLRPC.auth_SentCode auth_sentcode, boolean z) {
+        if (auth_sentcode instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
+            TLRPC.TL_auth_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLRPC.TL_auth_sentCodePaymentRequired) auth_sentcode;
+            bundle.putString("product", tL_auth_sentCodePaymentRequired.store_product);
+            bundle.putString("phoneHash", tL_auth_sentCodePaymentRequired.phone_code_hash);
+            bundle.putString("support_email_address", tL_auth_sentCodePaymentRequired.support_email_address);
+            bundle.putString("support_email_subject", tL_auth_sentCodePaymentRequired.support_email_subject);
+            bundle.putString("currency", tL_auth_sentCodePaymentRequired.currency);
+            bundle.putInt("premium_days", tL_auth_sentCodePaymentRequired.premium_days);
+            bundle.putLong("amount", tL_auth_sentCodePaymentRequired.amount);
+            J1(18, true, bundle, true);
+            return;
+        }
+        TLRPC.auth_SentCodeType auth_sentcodetype = auth_sentcode.type;
+        if ((auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms) && !auth_sentcodetype.verifiedFirebase && !this.r0) {
+            if (b.b.hasServices()) {
+                TLRPC.TL_auth_sentCodeTypeFirebaseSms tL_auth_sentCodeTypeFirebaseSms = (TLRPC.TL_auth_sentCodeTypeFirebaseSms) auth_sentcode.type;
+                B1(0, true);
+                this.r0 = true;
+                String string = bundle.getString("phoneFormated");
+                if (tL_auth_sentCodeTypeFirebaseSms.play_integrity_nonce != null) {
+                    IntegrityManager create = IntegrityManagerFactory.create(getParentActivity());
+                    String str = new String(Base64.encode(tL_auth_sentCodeTypeFirebaseSms.play_integrity_nonce, 8));
+                    ef4.b("getting classic integrity with nonce = ".concat(str));
+                    create.requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str).setCloudProjectNumber(tL_auth_sentCodeTypeFirebaseSms.play_integrity_project_id).build()).addOnSuccessListener(new yi6(this, bundle, auth_sentcode, string, z)).addOnFailureListener(new OnFailureListener(this) {
+                        public final dm6 b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override
+                        public final void onFailure(Exception exc) {
+                            byte b = r4;
+                            TLRPC.auth_SentCode auth_sentcode2 = auth_sentcode;
+                            Bundle bundle2 = bundle;
+                            dm6 dm6Var = this.b;
+                            switch (b) {
+                                case 0:
+                                    String str2 = "PLAYINTEGRITY_EXCEPTION_" + dm6.p1(exc);
+                                    ef4.e("{" + str2 + "} Resend firebase sms because integrity threw error", exc);
+                                    dm6Var.H1(bundle2, auth_sentcode2, str2);
+                                    return;
+                                default:
+                                    ef4.g(exc, true);
+                                    String str3 = "SAFETYNET_EXCEPTION_" + dm6.p1(exc);
+                                    ef4.b("{" + str3 + "} Resend firebase sms because of safetynet exception");
+                                    dm6Var.H1(bundle2, auth_sentcode2, str3);
+                                    return;
+                            }
+                        }
+                    });
+                    return;
+                }
+                a45 a45Var = new a45(a.b, jz9.a, (ko) null, new arf((byte) 13));
+                byte[] bArr = auth_sentcode.type.nonce;
+                String str2 = e21.f;
+                ued uedVar = a45Var.i;
+                ode odeVar = new ode(uedVar, bArr, str2);
+                uedVar.b.d(0, odeVar);
+                bpd.a(odeVar, new e59(new Object(), (byte) 26)).addOnSuccessListener(new yi6(this, string, auth_sentcode, bundle, z)).addOnFailureListener(new OnFailureListener(this) {
+                    public final dm6 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override
+                    public final void onFailure(Exception exc) {
+                        byte b = r4;
+                        TLRPC.auth_SentCode auth_sentcode2 = auth_sentcode;
+                        Bundle bundle2 = bundle;
+                        dm6 dm6Var = this.b;
+                        switch (b) {
+                            case 0:
+                                String str22 = "PLAYINTEGRITY_EXCEPTION_" + dm6.p1(exc);
+                                ef4.e("{" + str22 + "} Resend firebase sms because integrity threw error", exc);
+                                dm6Var.H1(bundle2, auth_sentcode2, str22);
+                                return;
+                            default:
+                                ef4.g(exc, true);
+                                String str3 = "SAFETYNET_EXCEPTION_" + dm6.p1(exc);
+                                ef4.b("{" + str3 + "} Resend firebase sms because of safetynet exception");
+                                dm6Var.H1(bundle2, auth_sentcode2, str3);
+                                return;
+                        }
+                    }
+                });
+                return;
+            }
+            ef4.b("{GOOGLE_PLAY_SERVICES_NOT_AVAILABLE} Resend firebase sms because firebase is not available");
+            H1(bundle, auth_sentcode, "GOOGLE_PLAY_SERVICES_NOT_AVAILABLE");
+            return;
+        }
+        bundle.putString("phoneHash", auth_sentcode.phone_code_hash);
+        TLRPC.auth_CodeType auth_codetype = auth_sentcode.next_type;
+        if (auth_codetype instanceof TLRPC.TL_auth_codeTypeCall) {
+            bundle.putInt("nextType", 4);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeFlashCall) {
+            bundle.putInt("nextType", 3);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeSms) {
+            bundle.putInt("nextType", 2);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeMissedCall) {
+            bundle.putInt("nextType", 11);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeFragmentSms) {
+            bundle.putInt("nextType", 15);
+        }
+        if (auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeApp) {
+            bundle.putInt("type", 1);
+            bundle.putInt("length", auth_sentcode.type.length);
+            J1(1, z, bundle, false);
+            return;
+        }
+        int i = auth_sentcode.timeout;
+        if (i == 0) {
+            boolean z2 = e21.a;
+            i = 60;
+            auth_sentcode.timeout = 60;
+        }
+        bundle.putInt("timeout", i * 1000);
+        TLRPC.auth_SentCodeType auth_sentcodetype2 = auth_sentcode.type;
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeCall) {
+            bundle.putInt("type", 4);
+            bundle.putInt("length", auth_sentcode.type.length);
+            J1(4, z, bundle, false);
+        } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFlashCall) {
+            bundle.putInt("type", 3);
+            bundle.putString("pattern", auth_sentcode.type.pattern);
+            J1(3, z, bundle, false);
+        } else if (!(auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSms) && !(auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+            if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFragmentSms) {
+                bundle.putInt("type", 15);
+                bundle.putString("url", auth_sentcode.type.url);
+                bundle.putInt("length", auth_sentcode.type.length);
+                J1(15, z, bundle, false);
+            } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeMissedCall) {
+                bundle.putInt("type", 11);
+                bundle.putInt("length", auth_sentcode.type.length);
+                bundle.putString("prefix", auth_sentcode.type.prefix);
+                J1(11, z, bundle, false);
+            } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSetUpEmailRequired) {
+                bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
+                J1(12, z, bundle, false);
+            } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+                bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
+                bundle.putString("emailPattern", auth_sentcode.type.email_pattern);
+                bundle.putInt("length", auth_sentcode.type.length);
+                bundle.putInt("nextPhoneLoginDate", auth_sentcode.type.next_phone_login_date);
+                bundle.putInt("resetAvailablePeriod", auth_sentcode.type.reset_available_period);
+                bundle.putInt("resetPendingDate", auth_sentcode.type.reset_pending_date);
+                J1(14, z, bundle, false);
+            } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+                String str3 = auth_sentcodetype2.beginning;
+                if (str3 != null) {
+                    bundle.putString("beginning", str3);
+                }
+                J1(16, z, bundle, false);
+            } else if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+                String str4 = auth_sentcodetype2.beginning;
+                if (str4 != null) {
+                    bundle.putString("beginning", str4);
+                }
+                J1(17, z, bundle, false);
+            }
+        } else {
+            bundle.putInt("type", 2);
+            bundle.putInt("length", auth_sentcode.type.length);
+            bundle.putBoolean("firebase", auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms);
+            J1(2, z, bundle, false);
+        }
+    }
+
+    public final HashSet r1() {
+        List<SubscriptionInfo> list;
+        HashSet hashSet = new HashSet();
+        try {
+            String line1Number = ((TelephonyManager) a.b.getSystemService("phone")).getLine1Number();
+            if (!TextUtils.isEmpty(line1Number)) {
+                hashSet.add(line1Number);
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+        try {
+            SubscriptionManager from = SubscriptionManager.from(getParentActivity());
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30) {
+                list = from.getCompleteActiveSubscriptionInfoList();
+            } else {
+                list = null;
+            }
+            if ((list == null || list.isEmpty()) && i >= 28) {
+                list = from.getAccessibleSubscriptionInfoList();
+            }
+            if (list == null || list.isEmpty()) {
+                list = from.getActiveSubscriptionInfoList();
+            }
+            if (list != null) {
+                for (int i2 = 0; i2 < list.size(); i2++) {
+                    String number = list.get(i2).getNumber();
+                    if (!TextUtils.isEmpty(number)) {
+                        hashSet.add(number);
+                    }
+                }
+            }
+        } catch (Exception e2) {
+            ef4.g(e2, true);
+        }
+        return hashSet;
+    }
+
+    public final boolean s1() {
+        if (this.b[this.a].a() && !pl.C1()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void saveSelfArgs(Bundle bundle) {
+        String str;
+        try {
+            Bundle bundle2 = new Bundle();
+            bundle2.putInt("currentViewNum", this.a);
+            bundle2.putInt("syncContacts", this.E ? 1 : 0);
+            for (int i = 0; i <= this.a; i++) {
+                hua huaVar = this.b[i];
+                if (huaVar != null) {
+                    huaVar.l(bundle2);
+                }
+            }
+            Context context = a.b;
+            StringBuilder sb = new StringBuilder();
+            sb.append("logininfo2");
+            if (this.y) {
+                str = "_" + this.currentAccount;
+            } else {
+                str = "";
+            }
+            sb.append(str);
+            SharedPreferences.Editor edit = context.getSharedPreferences(sb.toString(), 0).edit();
+            edit.clear();
+            G1(bundle2, edit, null);
+            edit.commit();
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
+    }
+
+    public final void t1(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z, IntegrityTokenResponse integrityTokenResponse) {
+        String str2 = integrityTokenResponse.token();
+        if (str2 == null) {
+            ef4.b("Resend firebase sms because integrity token = null");
+            H1(bundle, auth_sentcode, "PLAYINTEGRITY_TOKEN_NULL");
+            return;
+        }
+        TLRPC.TL_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLRPC.TL_auth_requestFirebaseSms();
+        tL_auth_requestFirebaseSms.phone_number = str;
+        tL_auth_requestFirebaseSms.phone_code_hash = auth_sentcode.phone_code_hash;
+        tL_auth_requestFirebaseSms.play_integrity_token = str2;
+        tL_auth_requestFirebaseSms.flags |= 4;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_requestFirebaseSms, new bj6((byte) 1, this, bundle, auth_sentcode, z), 10);
+    }
+
+    public final void u1(String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z, kz9 kz9Var) {
+        String str2;
+        rhd rhdVar = ((fkf) ((zk9) kz9Var.a)).b;
+        if (rhdVar == null) {
+            str2 = null;
+        } else {
+            str2 = rhdVar.a;
+        }
+        if (str2 != null) {
+            TLRPC.TL_auth_requestFirebaseSms tL_auth_requestFirebaseSms = new TLRPC.TL_auth_requestFirebaseSms();
+            tL_auth_requestFirebaseSms.phone_number = str;
+            tL_auth_requestFirebaseSms.phone_code_hash = auth_sentcode.phone_code_hash;
+            tL_auth_requestFirebaseSms.safety_net_token = str2;
+            tL_auth_requestFirebaseSms.flags |= 1;
+            String[] split = str2.split("\\.");
+            if (split.length > 0) {
+                try {
+                    JSONObject jSONObject = new JSONObject(new String(Base64.decode(split[1].getBytes(StandardCharsets.UTF_8), 0)));
+                    boolean optBoolean = jSONObject.optBoolean("basicIntegrity");
+                    boolean optBoolean2 = jSONObject.optBoolean("ctsProfileMatch");
+                    try {
+                        if (optBoolean) {
+                            if (optBoolean2) {
+                                ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_auth_requestFirebaseSms, new bj6((byte) 0, this, bundle, auth_sentcode, z), 10);
+                            } else if (!optBoolean2) {
+                                ef4.b("{SAFETYNET_CTSPROFILEMATCH_FALSE} Resend firebase sms because ctsProfileMatch = false");
+                                H1(bundle, auth_sentcode, "SAFETYNET_CTSPROFILEMATCH_FALSE");
+                            }
+                        } else if (!optBoolean2) {
+                            ef4.b("{SAFETYNET_BASICINTEGRITY_CTSPROFILEMATCH_FALSE} Resend firebase sms because ctsProfileMatch = false and basicIntegrity = false");
+                            H1(bundle, auth_sentcode, "SAFETYNET_BASICINTEGRITY_CTSPROFILEMATCH_FALSE");
+                        } else {
+                            ef4.b("{SAFETYNET_BASICINTEGRITY_FALSE} Resend firebase sms because basicIntegrity = false");
+                            H1(bundle, auth_sentcode, "SAFETYNET_BASICINTEGRITY_FALSE");
+                        }
+                    } catch (JSONException e) {
+                        e = e;
+                        ef4.g(e, true);
+                        ef4.b("{SAFETYNET_JSON_EXCEPTION} Resend firebase sms because of exception");
+                        H1(bundle, auth_sentcode, "SAFETYNET_JSON_EXCEPTION");
+                    }
+                } catch (JSONException e2) {
+                    e = e2;
+                }
+            } else {
+                ef4.b("{SAFETYNET_CANT_SPLIT} Resend firebase sms because can't split JWS token");
+                H1(bundle, auth_sentcode, "SAFETYNET_CANT_SPLIT");
+            }
+        } else {
+            ef4.b("{SAFETYNET_NULL_JWS} Resend firebase sms because JWS = null");
+            H1(bundle, auth_sentcode, "SAFETYNET_NULL_JWS");
+        }
+    }
+
+    public final void v1(TLRPC.TL_error tL_error, String str, String str2, String str3) {
+        y1(false, true);
+        if (tL_error == null) {
+            if (str != null && str2 != null && str3 != null) {
+                Bundle bundle = new Bundle();
+                bundle.putString("phoneFormated", str);
+                bundle.putString("phoneHash", str2);
+                bundle.putString("code", str3);
+                J1(5, true, bundle, false);
+                return;
+            }
+            J1(0, true, null, true);
+        } else if (tL_error.text.equals("2FA_RECENT_CONFIRM")) {
+            z1(ag6.M0(2131745742, null), ag6.M0(2131745786, "ResetAccountCancelledAlert"));
+        } else if (tL_error.text.startsWith("2FA_CONFIRM_WAIT_")) {
+            Bundle bundle2 = new Bundle();
+            bundle2.putString("phoneFormated", str);
+            bundle2.putString("phoneHash", str2);
+            bundle2.putString("code", str3);
+            bundle2.putInt("startTime", ConnectionsManager.getInstance(this.currentAccount).getCurrentTime());
+            bundle2.putInt("waitTime", Utilities.z(tL_error.text.replace("2FA_CONFIRM_WAIT_", "")).intValue());
+            J1(8, true, bundle2, false);
+        } else {
+            z1(ag6.M0(2131745742, null), tL_error.text);
+        }
+    }
+
+    public final void w1(String str, String str2, String str3) {
+        B1(0, true);
+        TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+        deleteaccount.reason = "Forgot password";
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(deleteaccount, new zu0(this, str, str2, str3), 10);
+    }
+
+    public final void y1(boolean z, boolean z2) {
+        qd qdVar;
+        if (this.Q != 0) {
+            if (z) {
+                ConnectionsManager.getInstance(this.currentAccount).cancelRequest(this.Q, true);
+            }
+            this.Q = 0;
+        }
+        if (this.G == 1 && (qdVar = this.S) != null) {
+            qdVar.dismiss();
+            this.S = null;
+        }
+        L1(false, z2, false);
+    }
+
+    public final void z1(String str, String str2) {
+        if (str2 != null && getParentActivity() != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            qd qdVar = alertDialog$Builder.a;
+            qdVar.S = str;
+            qdVar.U = str2;
+            alertDialog$Builder.j(ag6.M0(2131747505, "OK"), null);
+            showDialog(qdVar);
+        }
+    }
+
+    public dm6() {
+        super(null);
+        this.b = new hua[19];
+        this.r = new ArrayList();
+        this.s = new ArrayList();
+        this.w = true;
+        this.x = true;
+        this.E = true;
+        this.F = false;
+        this.G = (byte) 0;
+        this.L = new AnimatorSet[2];
+        this.R = new boolean[]{true, false};
+        this.b0 = false;
+        this.j0 = new boolean[2];
+        this.k0 = new Runnable[2];
+        this.l0 = new boolean[2];
     }
 }

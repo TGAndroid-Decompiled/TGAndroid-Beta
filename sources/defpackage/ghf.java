@@ -1,4 +1,3 @@
 package defpackage;
-public abstract class ghf extends lad implements ihf {
-    public static final int b = 0;
+public final class ghf extends qrf {
 }

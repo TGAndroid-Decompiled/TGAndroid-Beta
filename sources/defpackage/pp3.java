@@ -3,7 +3,7 @@ package defpackage;
 import android.os.SystemClock;
 import java.io.File;
 import java.util.concurrent.CountDownLatch;
-public final class pp3 implements as7 {
+public final class pp3 implements nt7 {
     public final String a;
     public final long[] b;
     public final qp3 c;
@@ -29,11 +29,15 @@ public final class pp3 implements as7 {
             String str = this.a;
             if (str.equals(obj2)) {
                 this.b[0] = SystemClock.elapsedRealtime();
-                if (i == es7.X1) {
-                    this.c.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
+                if (i == rt7.Z1) {
+                    qp3 qp3Var = this.c;
+                    if (qp3Var != null) {
+                        qp3Var.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
+                        return;
+                    }
                     return;
                 }
-                if (i == es7.Y1) {
+                if (i == rt7.a2) {
                     if (objArr.length > 1) {
                         Object obj3 = objArr[1];
                         if (obj3 instanceof File) {
@@ -43,8 +47,8 @@ public final class pp3 implements as7 {
                     }
                     file = this.e;
                     this.d[0] = file;
-                } else if (i == es7.Z1) {
-                    StringBuilder p = op8.p("Dictation: speech models: ", str, " download failed (");
+                } else if (i == rt7.b2) {
+                    StringBuilder p = xq8.p("Dictation: speech models: ", str, " download failed (");
                     if (objArr.length > 1) {
                         obj = objArr[1];
                     } else {
@@ -52,8 +56,8 @@ public final class pp3 implements as7 {
                     }
                     p.append(obj);
                     p.append(")");
-                    ve4.b(p.toString());
-                    ah7.e1().edit().remove("speech_models_checked").apply();
+                    ef4.b(p.toString());
+                    kh7.e1().edit().remove("speech_models_checked").apply();
                 } else {
                     return;
                 }

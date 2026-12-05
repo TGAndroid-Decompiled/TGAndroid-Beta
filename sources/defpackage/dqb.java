@@ -1,19 +1,32 @@
 package defpackage;
-
-import java.io.File;
-import org.telegram.tgnet.TLRPC;
 public final class dqb {
-    public final File a;
-    public long b;
-    public long c;
-    public boolean d;
-    public boolean e;
-    public TLRPC.InputFile f;
-    public TLRPC.InputEncryptedFile g;
-    public byte[] h;
-    public byte[] i;
+    public final int a;
+    public final int b;
 
-    public dqb(File file) {
-        this.a = file;
+    public dqb(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final int a() {
+        return this.b - this.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || dqb.class != obj.getClass()) {
+            return false;
+        }
+        dqb dqbVar = (dqb) obj;
+        if (this.b == dqbVar.b && this.a == dqbVar.a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
     }
 }

@@ -1,25 +1,30 @@
 package defpackage;
 
-import org.telegram.ui.Wallet.c;
-public final class uy1 implements qic {
-    public final byte a;
-    public final Object b;
-    public final Object c;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.ui.Components.ChatActivityEnterView;
+public final class uy1 implements hd9 {
+    public final ChatActivityEnterView a;
 
-    public uy1(c cVar, k65 k65Var, jzc jzcVar) {
-        this.a = (byte) 28;
-        this.b = k65Var;
-        this.c = jzcVar;
+    public uy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
     @Override
-    public final void a(java.lang.Object r25) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uy1.a(java.lang.Object):void");
-    }
-
-    public uy1(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public final void c(int i, View view) {
+        if (view instanceof aq0) {
+            String command = ((aq0) view).getCommand();
+            if (!TextUtils.isEmpty(command)) {
+                ChatActivityEnterView chatActivityEnterView = this.a;
+                if (chatActivityEnterView.c()) {
+                    rj.I(chatActivityEnterView.D3, chatActivityEnterView.F3, new g11(this, command, (byte) 21), chatActivityEnterView.K4);
+                    return;
+                }
+                bw1 bw1Var = chatActivityEnterView.E3;
+                if (bw1Var == null || !bw1Var.q5(view)) {
+                    rj.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new ty1(this, command, (byte) 0));
+                }
+            }
+        }
     }
 }

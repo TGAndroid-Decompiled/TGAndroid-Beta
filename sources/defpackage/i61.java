@@ -47,7 +47,7 @@ public abstract class i61 {
             } else {
                 i = 2;
             }
-            i2 = twe.d(i2 * i);
+            i2 = kye.d(i2 * i);
         }
         if (inputStream.read() == -1) {
             return a(arrayDeque, 2147483639);

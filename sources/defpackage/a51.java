@@ -1,5 +1,5 @@
 package defpackage;
-public final class a51 extends ob2 {
+public final class a51 extends nb2 {
     @Override
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);

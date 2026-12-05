@@ -1,59 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLitePreparedStatement;
 public final class ti7 implements Runnable {
-    public final int E;
-    public final boolean F;
-    public final int G;
-    public final long H;
-    public final int I;
-    public final boolean J;
-    public final int K;
-    public final boolean L;
-    public final boolean M;
-    public final nyb N;
-    public final pj7 a;
-    public final TLRPC.TL_messages_messages b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+    public final byte a;
+    public final ak7 b;
+    public final ArrayList c;
+    public final ArrayList d;
 
-    public ti7(pj7 pj7Var, TLRPC.TL_messages_messages tL_messages_messages, int i, long j, long j2, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, boolean z, int i11, long j3, int i12, boolean z2, int i13, boolean z3, boolean z4, nyb nybVar) {
-        this.a = pj7Var;
-        this.b = tL_messages_messages;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = i5;
-        this.s = i6;
-        this.w = i7;
-        this.x = i8;
-        this.y = i9;
-        this.E = i10;
-        this.F = z;
-        this.G = i11;
-        this.H = j3;
-        this.I = i12;
-        this.J = z2;
-        this.K = i13;
-        this.L = z3;
-        this.M = z4;
-        this.N = nybVar;
+    public ti7(ak7 ak7Var, ArrayList arrayList, ArrayList arrayList2, byte b) {
+        this.a = b;
+        this.b = ak7Var;
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
     @Override
     public final void run() {
-        this.a.getMessagesController().V3(this.b, this.c, this.d, this.e, this.f, this.h, this.n, true, this.r, this.s, this.w, this.x, this.y, this.E, this.F, this.G, this.H, this.I, this.J, this.K, this.L, this.M, this.N);
+        byte b = this.a;
+        ArrayList arrayList = this.d;
+        ArrayList arrayList2 = this.c;
+        ak7 ak7Var = this.b;
+        switch (b) {
+            case 0:
+                if (!arrayList2.isEmpty()) {
+                    ak7Var.getMessagesController().k4(arrayList2, true);
+                }
+                if (!arrayList.isEmpty()) {
+                    ak7Var.getMessagesController().d4(arrayList, true);
+                    return;
+                }
+                return;
+            default:
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = ak7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                        int size = arrayList2.size();
+                        for (int i = 0; i < size; i++) {
+                            sQLitePreparedStatement.requery();
+                            sQLitePreparedStatement.bindInteger(1, ((Integer) arrayList.get(i)).intValue());
+                            sQLitePreparedStatement.bindLong(2, ((Long) arrayList2.get(i)).longValue());
+                            sQLitePreparedStatement.step();
+                        }
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    } catch (Exception e) {
+                        ak7Var.p(e, true);
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    }
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+        }
     }
 }

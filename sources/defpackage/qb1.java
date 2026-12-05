@@ -21,17 +21,17 @@ public final class qb1 implements SurfaceTexture.OnFrameAvailableListener {
                 ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
                 return;
             case 1:
-                ((mi4) obj).b(false, true, true);
+                ((vi4) obj).b(false, true, true);
                 return;
             case 2:
-                xu9 xu9Var = (xu9) obj;
-                synchronized (xu9Var.b) {
-                    xu9Var.m = true;
-                    xu9Var.b.notifyAll();
+                ew9 ew9Var = (ew9) obj;
+                synchronized (ew9Var.b) {
+                    ew9Var.m = true;
+                    ew9Var.b.notifyAll();
                 }
                 return;
             default:
-                SurfaceTextureHelper.d((SurfaceTextureHelper) obj, surfaceTexture);
+                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
                 return;
         }
     }

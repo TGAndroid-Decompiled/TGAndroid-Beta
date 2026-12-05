@@ -6,7 +6,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import java.util.ArrayList;
 import java.util.regex.Pattern;
-public final class g04 extends ht3 {
+public final class g04 extends it3 {
     public int N;
     public ArrayList O;
     public final ArrayList P = new ArrayList();
@@ -24,7 +24,7 @@ public final class g04 extends ht3 {
             return;
         }
         boolean z2 = true;
-        if (arrayList.size() > 3 && mka.o() != 0) {
+        if (arrayList.size() > 3 && tla.o() != 0) {
             z = false;
         } else {
             z = true;
@@ -114,19 +114,19 @@ public final class g04 extends ht3 {
         for (int i = 0; i < this.O.size(); i++) {
             i04 i04Var = (i04) this.O.get(i);
             pm pmVar = i04Var.c;
-            gr5[] gr5VarArr = i04Var.a;
+            nr5[] nr5VarArr = i04Var.a;
             if (pmVar != null && (emVar = (em) p04Var.h1.get(pmVar.getDocumentId())) != null && emVar.k != null) {
                 emVar.s(j);
                 vl vlVar = emVar.k;
                 int i2 = this.L;
-                gr5 Q = vlVar.Q(gr5VarArr[i2], i2);
-                gr5VarArr[i2] = Q;
+                nr5 Q = vlVar.Q(nr5VarArr[i2], i2);
+                nr5VarArr[i2] = Q;
                 Q.c = j;
                 emVar.setAlpha(255);
                 Rect rect = pl.Q;
                 rect.set(i04Var.getPaddingLeft() + i04Var.getLeft(), i04Var.getPaddingTop(), i04Var.getRight() - i04Var.getPaddingRight(), i04Var.getMeasuredHeight() - i04Var.getPaddingBottom());
-                gr5VarArr[i2].d(rect);
-                int v0 = wtb.v0(wtb.G6, p04Var.H0);
+                nr5VarArr[i2].d(rect);
+                int v0 = lvb.v0(lvb.G6, p04Var.H0);
                 if (v0 != p04Var.K1 || (porterDuffColorFilter = p04Var.J1) == null) {
                     p04Var.K1 = v0;
                     porterDuffColorFilter = new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN);

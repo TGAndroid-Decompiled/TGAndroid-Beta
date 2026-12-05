@@ -7,5 +7,12 @@ public final class bva {
     public float e;
     public float f;
     public float g;
-    public int h;
+    public float h;
+    public float i;
+    public int j;
+    public final cva k;
+
+    public bva(cva cvaVar) {
+        this.k = cvaVar;
+    }
 }

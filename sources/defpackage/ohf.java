@@ -1,6 +1,13 @@
 package defpackage;
+
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 public abstract class ohf {
-    public static int a(int i) {
-        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
+    public static boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, rof rofVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(rofVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(rofVar) != obj && atomicReferenceFieldUpdater.get(rofVar) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

@@ -1,3 +1,5 @@
 package defpackage;
-public final class od4 extends k93 {
+public final class od4 {
+    public String a;
+    public long b;
 }

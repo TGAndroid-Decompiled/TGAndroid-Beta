@@ -1,13 +1,9 @@
 package defpackage;
-public final class p2a extends zd3 {
-    public final zk3 F;
 
-    public p2a(zk3 zk3Var) {
-        this.F = zk3Var;
-    }
-
+import org.telegram.messenger.MediaController;
+public final class p2a extends qla {
     @Override
-    public final void P(pd9 pd9Var) {
-        this.F.invalidate();
+    public final boolean d(e97 e97Var) {
+        return MediaController.z().V(e97Var);
     }
 }

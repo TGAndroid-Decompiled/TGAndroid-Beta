@@ -1,45 +1,31 @@
 package defpackage;
-public final class hl4 {
-    public final String a;
-    public final String b;
 
-    public hl4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hl4)) {
+import android.content.Context;
+import android.hardware.fingerprint.FingerprintManager;
+public abstract class hl4 {
+    public static boolean a(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.hasEnrolledFingerprints();
+        } catch (Exception e) {
+            ef4.g(e, true);
             return false;
         }
-        hl4 hl4Var = (hl4) obj;
-        if (qv5.a(this.a, hl4Var.a) && qv5.a(this.b, hl4Var.b)) {
-            return true;
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        int i = 0;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
+    public static boolean b(Context context) {
+        try {
+            FingerprintManager fingerprintManager = (FingerprintManager) context.getSystemService("fingerprint");
+            if (fingerprintManager == null) {
+                return false;
+            }
+            return fingerprintManager.isHardwareDetected();
+        } catch (Exception e) {
+            ef4.g(e, true);
+            return false;
         }
-        int i2 = hashCode * 31;
-        String str2 = this.b;
-        if (str2 != null) {
-            i = str2.hashCode();
-        }
-        return i2 + i;
-    }
-
-    public final String toString() {
-        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

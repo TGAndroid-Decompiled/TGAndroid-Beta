@@ -1,41 +1,6 @@
 package defpackage;
+public interface gmd {
+    void f(String str, long j, int i, rld rldVar, long j2, long j3);
 
-import java.util.Set;
-public abstract class gmd extends ikd implements Set {
-    public transient lld f;
-
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
-                    }
-                    return false;
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
-        }
-        return i2;
-    }
+    void i(String str, long j, long j2, long j3);
 }

@@ -1,12 +1,18 @@
 package defpackage;
 
-import android.app.AlertDialog;
-public final class med extends kaf {
-    public final AlertDialog a;
-    public final ppa b;
+import android.os.Bundle;
+public interface med {
+    void G0(int i);
 
-    public med(ppa ppaVar, AlertDialog alertDialog) {
-        this.a = alertDialog;
-        this.b = ppaVar;
-    }
+    void I1();
+
+    void J(Bundle bundle);
+
+    void a();
+
+    ih0 c(ih0 ih0Var);
+
+    boolean n1();
+
+    void y1(su2 su2Var, no noVar, boolean z);
 }

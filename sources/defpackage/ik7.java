@@ -1,3 +1,3 @@
 package defpackage;
-public abstract class ik7 {
+public final class ik7 {
 }

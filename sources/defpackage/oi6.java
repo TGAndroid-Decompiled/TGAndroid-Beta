@@ -1,42 +1,21 @@
 package defpackage;
+public enum oi6 implements c39 {
+    REASON_UNKNOWN(0),
+    MESSAGE_TOO_OLD(1),
+    CACHE_FULL(2),
+    PAYLOAD_TOO_BIG(3),
+    MAX_RETRIES_REACHED(4),
+    INVALID_PAYLOD(5),
+    SERVER_ERROR(6);
+    
+    public final byte a;
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import org.telegram.tgnet.TLRPC;
-public final class oi6 implements OnSuccessListener {
-    public final byte a = 0;
-    public final tl6 b;
-    public final String c;
-    public final TLRPC.auth_SentCode d;
-    public final Bundle e;
-    public final boolean f;
-
-    public oi6(tl6 tl6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
-        this.b = tl6Var;
-        this.e = bundle;
-        this.d = auth_sentcode;
-        this.c = str;
-        this.f = z;
+    oi6(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.t1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                return;
-            default:
-                this.b.u1(this.c, this.d, this.e, this.f, (dy9) obj);
-                return;
-        }
-    }
-
-    public oi6(tl6 tl6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
-        this.b = tl6Var;
-        this.c = str;
-        this.d = auth_sentcode;
-        this.e = bundle;
-        this.f = z;
+    public final int a() {
+        return this.a;
     }
 }

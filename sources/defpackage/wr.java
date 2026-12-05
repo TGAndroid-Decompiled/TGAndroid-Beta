@@ -10,7 +10,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.ArrayList;
-public final class wr extends sc9 {
+public final class wr extends yd9 {
     public final byte c;
     public final Object d;
 
@@ -19,35 +19,35 @@ public final class wr extends sc9 {
         this.d = obj;
     }
 
-    public static int D(md2 md2Var, int i, boolean z) {
+    public static int D(ld2 ld2Var, int i, boolean z) {
         int i2;
         ArrayList arrayList;
         CharSequence charSequence;
         int lineTop;
         float r;
-        s87 s87Var;
+        c97 c97Var;
         int lineTop2;
-        if (md2Var != null) {
-            td2 td2Var = md2Var.yb;
-            u87 messageObject = md2Var.getMessageObject();
+        if (ld2Var != null) {
+            sd2 sd2Var = ld2Var.yb;
+            e97 messageObject = ld2Var.getMessageObject();
             if (messageObject != null) {
                 if (messageObject.y2 != null) {
-                    md2Var.V2(true);
-                    rq9 rq9Var = messageObject.y2;
-                    ArrayList arrayList2 = rq9Var.n;
+                    ld2Var.V2(true);
+                    vr9 vr9Var = messageObject.y2;
+                    ArrayList arrayList2 = vr9Var.n;
                     int size = arrayList2.size() - 1;
                     while (true) {
                         if (size < 0) {
                             break;
                         }
-                        int intValue = ((Integer) rq9Var.o.get(size)).intValue();
+                        int intValue = ((Integer) vr9Var.o.get(size)).intValue();
                         if (i < intValue) {
                             size--;
                         } else {
-                            Layout a = ((jsb) arrayList2.get(size)).a();
+                            Layout a = ((wtb) arrayList2.get(size)).a();
                             if (a != null) {
                                 int lineForOffset = a.getLineForOffset(Math.min(i - intValue, a.getText().length()));
-                                int y = ((jsb) arrayList2.get(size)).getY() + md2Var.u0;
+                                int y = ((wtb) arrayList2.get(size)).getY() + ld2Var.u0;
                                 if (z) {
                                     lineTop2 = a.getLineBottom(lineForOffset);
                                 } else {
@@ -58,17 +58,17 @@ public final class wr extends sc9 {
                         }
                     }
                 } else if (messageObject.d1() == 0) {
-                    if (!TextUtils.isEmpty(messageObject.z) && (s87Var = md2Var.p3) != null) {
-                        i2 = (int) md2Var.w3;
+                    if (!TextUtils.isEmpty(messageObject.z) && (c97Var = ld2Var.p3) != null) {
+                        i2 = (int) ld2Var.w3;
                         charSequence = messageObject.z;
-                        arrayList = s87Var.f;
+                        arrayList = c97Var.f;
                     } else {
-                        md2Var.V2(true);
-                        int i3 = md2Var.u0;
+                        ld2Var.V2(true);
+                        int i3 = ld2Var.u0;
                         CharSequence charSequence2 = messageObject.v;
                         ArrayList arrayList3 = messageObject.B2;
-                        if (md2Var.v1) {
-                            i2 = ep9.v(10.0f, md2Var.W1, i3);
+                        if (ld2Var.v1) {
+                            i2 = io9.v(10.0f, ld2Var.W1, i3);
                         } else {
                             i2 = i3;
                         }
@@ -77,21 +77,21 @@ public final class wr extends sc9 {
                     }
                     if (arrayList != null && charSequence != null) {
                         for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                            r87 r87Var = (r87) arrayList.get(i4);
-                            StaticLayout staticLayout = r87Var.e;
+                            b97 b97Var = (b97) arrayList.get(i4);
+                            StaticLayout staticLayout = b97Var.e;
                             String charSequence3 = staticLayout.getText().toString();
-                            int i5 = r87Var.n;
+                            int i5 = b97Var.n;
                             if (i > i5) {
                                 if (i - i5 > charSequence3.length() - 1) {
-                                    r = i2 + ((int) (r87Var.r(arrayList, td2Var) + r87Var.f + r87Var.w));
+                                    r = i2 + ((int) (b97Var.r(arrayList, sd2Var) + b97Var.f + b97Var.w));
                                 } else {
-                                    int lineForOffset2 = staticLayout.getLineForOffset(i - r87Var.n);
+                                    int lineForOffset2 = staticLayout.getLineForOffset(i - b97Var.n);
                                     if (z) {
                                         lineTop = staticLayout.getLineBottom(lineForOffset2);
                                     } else {
                                         lineTop = staticLayout.getLineTop(lineForOffset2);
                                     }
-                                    r = lineTop + r87Var.r(arrayList, td2Var) + i2 + r87Var.f;
+                                    r = lineTop + b97Var.r(arrayList, sd2Var) + i2 + b97Var.f;
                                 }
                                 return (int) r;
                             }
@@ -118,13 +118,13 @@ public final class wr extends sc9 {
             case 4:
                 return 1;
             case 5:
-                w87 w87Var = ((q97) obj).r;
-                if (w87Var == null) {
+                g97 g97Var = ((aa7) obj).r;
+                if (g97Var == null) {
                     return 0;
                 }
-                return w87Var.f.size();
+                return g97Var.f.size();
             default:
-                return ((g98) obj).f.size();
+                return ((oa8) obj).f.size();
         }
     }
 
@@ -163,12 +163,12 @@ public final class wr extends sc9 {
     }
 
     @Override
-    public final void t(defpackage.pd9 r25, int r26) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wr.t(pd9, int):void");
+    public final void t(defpackage.ue9 r25, int r26) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wr.t(ue9, int):void");
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    public final ue9 x(ViewGroup viewGroup, int i) {
         byte b = this.c;
         Object obj = this.d;
         switch (b) {
@@ -184,52 +184,52 @@ public final class wr extends sc9 {
                 zr zrVar = new zr(context);
                 linearLayout.c = zrVar;
                 zrVar.setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
-                linearLayout.addView(zrVar, sye.r(58, 58, 1));
+                linearLayout.addView(zrVar, j0f.r(58, 58, 1));
                 TextView textView = new TextView(context);
                 linearLayout.d = textView;
                 textView.setSingleLine();
                 textView.setTextSize(1, 13.0f);
-                textView.setTextColor(wtb.w0(null, wtb.G6, false));
-                linearLayout.addView(textView, sye.t(-2, -2, 1, 0, 4, 0, 0));
+                textView.setTextColor(lvb.w0(null, lvb.G6, false));
+                linearLayout.addView(textView, j0f.t(-2, -2, 1, 0, 4, 0, 0));
                 paint.setStyle(Paint.Style.STROKE);
                 paint.setStrokeWidth(Math.max(2, pl.M(0.5f)));
                 paint2.setColor(-1);
-                return new pd9(linearLayout);
+                return new ue9(linearLayout);
             case 1:
                 ic0 ic0Var = (ic0) obj;
-                return new pd9(new jc0(ic0Var.k3, ic0Var.getContext()));
+                return new ue9(new jc0(ic0Var.k3, ic0Var.getContext()));
             case 2:
-                return new pd9(new h91((k91) obj, viewGroup.getContext()));
+                return new ue9(new h91((k91) obj, viewGroup.getContext()));
             case 3:
-                return new pd9(((q72) obj).M);
+                return new ue9(((p72) obj).M);
             case 4:
-                return new pd9(new tb((byte) 7, ((l92) obj).getContext(), this));
+                return new ue9(new tb((byte) 7, ((k92) obj).getContext(), this));
             case 5:
                 Context context2 = viewGroup.getContext();
-                q97 q97Var = (q97) obj;
-                w97 w97Var = q97Var.d0;
-                o97 o97Var = new o97(this, context2, w97Var.x, q97Var.K, w97Var.G);
-                o97Var.setClipChildren(false);
-                o97Var.setClipToPadding(false);
-                o97Var.setDelegate(new p97(this));
-                return new pd9(o97Var);
+                aa7 aa7Var = (aa7) obj;
+                ga7 ga7Var = aa7Var.d0;
+                y97 y97Var = new y97(this, context2, ga7Var.x, aa7Var.K, ga7Var.G);
+                y97Var.setClipChildren(false);
+                y97Var.setClipToPadding(false);
+                y97Var.setDelegate(new z97(this));
+                return new ue9(y97Var);
             default:
-                oa6 oa6Var = new oa6(viewGroup.getContext(), null);
-                oa6Var.setGravity(17);
-                oa6Var.setTypeface(pl.o());
-                oa6Var.setTextSize(1, 14.0f);
-                oa6Var.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
-                oa6Var.setEllipsize(TextUtils.TruncateAt.END);
-                oa6Var.setSingleLine();
-                oa6Var.setMaxLines(1);
-                oa6Var.setLayoutParams(new bd9(-2, pl.M(28.0f)));
-                d5f.b(oa6Var, 0.075f, 1.4f);
-                return new pd9(oa6Var);
+                ya6 ya6Var = new ya6(viewGroup.getContext(), null);
+                ya6Var.setGravity(17);
+                ya6Var.setTypeface(pl.o());
+                ya6Var.setTextSize(1, 14.0f);
+                ya6Var.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
+                ya6Var.setEllipsize(TextUtils.TruncateAt.END);
+                ya6Var.setSingleLine();
+                ya6Var.setMaxLines(1);
+                ya6Var.setLayoutParams(new ge9(-2, pl.M(28.0f)));
+                x6f.b(ya6Var, 0.075f, 1.4f);
+                return new ue9(ya6Var);
         }
     }
 
     @Override
-    public final void y(pd9 pd9Var) {
+    public final void y(ue9 ue9Var) {
         int i;
         boolean z;
         boolean z2;
@@ -237,65 +237,65 @@ public final class wr extends sc9 {
         int[] f;
         switch (this.c) {
             case 5:
-                q97 q97Var = (q97) this.d;
-                k97 k97Var = q97Var.e;
-                w97 w97Var = q97Var.d0;
-                if (q97Var.r != null && (i = q97Var.a) != 1) {
-                    View view = pd9Var.a;
-                    if (view instanceof md2) {
-                        md2 md2Var = (md2) view;
+                aa7 aa7Var = (aa7) this.d;
+                u97 u97Var = aa7Var.e;
+                ga7 ga7Var = aa7Var.d0;
+                if (aa7Var.r != null && (i = aa7Var.a) != 1) {
+                    View view = ue9Var.a;
+                    if (view instanceof ld2) {
+                        ld2 ld2Var = (ld2) view;
                         if (i == 0) {
-                            p87 c = q97Var.c(md2Var.getMessageObject());
+                            z87 c = aa7Var.c(ld2Var.getMessageObject());
                             if (c == null) {
                                 z = true;
                             } else {
                                 z = false;
                             }
-                            md2Var.setDrawSelectionBackground(z);
+                            ld2Var.setDrawSelectionBackground(z);
                             if (c == null) {
                                 z2 = true;
                             } else {
                                 z2 = false;
                             }
-                            md2Var.o3(true, z2, false);
-                            y87 y87Var = w97Var.d;
-                            if (!y87Var.i && y87Var.d != null && q97Var.d(md2Var)) {
-                                u87 messageObject = md2Var.getMessageObject();
-                                y87 y87Var2 = w97Var.d;
-                                rv1 rv1Var = y87Var2.d;
-                                if (rv1Var.m && messageObject != null && messageObject.y2 != null && ((i2 = y87Var2.e) < 0 || y87Var2.f <= i2)) {
-                                    String str = rv1Var.i;
+                            ld2Var.o3(true, z2, false);
+                            i97 i97Var = ga7Var.d;
+                            if (!i97Var.i && i97Var.d != null && aa7Var.d(ld2Var)) {
+                                e97 messageObject = ld2Var.getMessageObject();
+                                i97 i97Var2 = ga7Var.d;
+                                qv1 qv1Var = i97Var2.d;
+                                if (qv1Var.m && messageObject != null && messageObject.y2 != null && ((i2 = i97Var2.e) < 0 || i97Var2.f <= i2)) {
+                                    String str = qv1Var.i;
                                     if (str == null) {
                                         f = null;
                                     } else {
-                                        f = vq9.f(messageObject, str, rv1Var.o);
+                                        f = zr9.f(messageObject, str, qv1Var.o);
                                     }
-                                    y87 y87Var3 = w97Var.d;
+                                    i97 i97Var3 = ga7Var.d;
                                     if (f != null) {
-                                        y87Var3.e = f[0];
-                                        y87Var3.f = f[1];
+                                        i97Var3.e = f[0];
+                                        i97Var3.f = f[1];
                                     } else {
-                                        y87Var3.e = 0;
-                                        y87Var3.f = Math.min(ah7.s1(w97Var.x).n4.X1.f(), rv1.d(messageObject));
+                                        i97Var3.e = 0;
+                                        i97Var3.f = Math.min(kh7.s1(ga7Var.x).n4.Y1.f(), qv1.d(messageObject));
                                     }
                                 }
                             }
-                            y87 y87Var4 = w97Var.d;
-                            if (!y87Var4.i && y87Var4.d != null && y87Var4.e >= 0 && q97Var.d(md2Var) && !k97Var.w()) {
-                                y87 y87Var5 = w97Var.d;
-                                k97Var.Z(md2Var, y87Var5.e, y87Var5.f);
-                                if (q97Var.c0) {
-                                    q97Var.M = D(md2Var, w97Var.d.e, false);
-                                    q97Var.N = D(md2Var, w97Var.d.f, true);
-                                    q97Var.O = true;
-                                    q97Var.c0 = false;
+                            i97 i97Var4 = ga7Var.d;
+                            if (!i97Var4.i && i97Var4.d != null && i97Var4.e >= 0 && aa7Var.d(ld2Var) && !u97Var.w()) {
+                                i97 i97Var5 = ga7Var.d;
+                                u97Var.Z(ld2Var, i97Var5.e, i97Var5.f);
+                                if (aa7Var.c0) {
+                                    aa7Var.M = D(ld2Var, ga7Var.d.e, false);
+                                    aa7Var.N = D(ld2Var, ga7Var.d.f, true);
+                                    aa7Var.O = true;
+                                    aa7Var.c0 = false;
                                     return;
                                 }
                                 return;
                             }
                             return;
                         }
-                        md2Var.setDrawSelectionBackground(false);
+                        ld2Var.setDrawSelectionBackground(false);
                         return;
                     }
                     return;
@@ -306,9 +306,9 @@ public final class wr extends sc9 {
         }
     }
 
-    private final void E(pd9 pd9Var, int i) {
+    private final void E(ue9 ue9Var, int i) {
     }
 
-    private final void F(pd9 pd9Var, int i) {
+    private final void F(ue9 ue9Var, int i) {
     }
 }

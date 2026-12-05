@@ -1,113 +1,44 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
-public final class f7d implements ServiceConnection, IBinder.DeathRecipient {
-    public final x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile fp5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final y6d y = new y6d(this, (byte) 2);
+import android.content.pm.PackageInfo;
+import android.net.Uri;
+import android.webkit.WebView;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class f7d {
+    public static final boolean a;
+    public static final WeakHashMap b;
 
-    public f7d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        Uri.parse("*");
+        Uri.parse("");
+        a = true;
+        b = new WeakHashMap();
     }
 
-    @Override
-    public final void binderDied() {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.r(this, "died");
-    }
-
-    @Override
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.r(this, "no binding");
-    }
-
-    @Override
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        fp5 fp5Var;
-        String str;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface != null && (queryLocalInterface instanceof fp5)) {
-                    fp5Var = (fp5) queryLocalInterface;
-                } else {
-                    ?? obj = new Object();
-                    obj.a = iBinder;
-                    fp5Var = obj;
-                }
-                try {
-                    try {
-                        fp5Var.v(o.b());
-                        this.d = fp5Var;
-                        if (e21.a) {
-                            StringBuilder sb = new StringBuilder("process ");
-                            sb.append(this.a);
-                            sb.append(" up in ");
-                            sb.append(SystemClock.uptimeMillis() - this.x);
-                            sb.append(" ms");
-                            if (this.b) {
-                                str = " (app zygote)";
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            Log.d("WidgetEngine", sb.toString());
-                        }
-                        if (this.r) {
-                            try {
-                                fp5Var.L();
-                            } catch (RemoteException unused) {
-                            }
-                        }
-                        this.E.a.notifyAll();
-                    } catch (RuntimeException e) {
-                        String message = e.getMessage();
-                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
-                            this.E.t("Widget engine: libtwidget did not load", message);
-                        }
-                        this.E.p(this);
-                    }
-                } catch (RemoteException unused2) {
-                }
-            } catch (RemoteException unused3) {
-            }
+    public static void a(WebView webView, String str, Set set, e7d e7dVar) {
+        if (i7d.c.b()) {
+            c(webView).a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new nz0(new vp8(e7dVar, (byte) 28)));
+            return;
         }
+        ucc.f("This method is not supported by the current version of the framework and the current WebView APK");
     }
 
-    @Override
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.r(this, "died");
+    public static PackageInfo b() {
+        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
+    }
+
+    public static k7d c(WebView webView) {
+        if (i7d.e.b() && a) {
+            WeakHashMap weakHashMap = b;
+            k7d k7dVar = (k7d) weakHashMap.get(webView);
+            if (k7dVar == null) {
+                k7d k7dVar2 = new k7d(j7d.a.createWebView(webView));
+                weakHashMap.put(webView, k7dVar2);
+                return k7dVar2;
+            }
+            return k7dVar;
+        }
+        return new k7d(j7d.a.createWebView(webView));
     }
 }

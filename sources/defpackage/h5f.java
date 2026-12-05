@@ -1,24 +1,17 @@
 package defpackage;
-public abstract class h5f {
-    public final byte a = 1;
+public final class h5f implements gx7 {
+    public static final h5f a = new Object();
 
-    public final int hashCode() {
-        switch (this.a) {
-            case 1:
-                return toString().hashCode();
-            default:
-                return super.hashCode();
-        }
+    static {
+        wub.z(wub.q(fvd.class, new atd(1)));
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                String b = ce9.a(getClass()).b();
-                b.getClass();
-                return b;
-            default:
-                return super.toString();
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

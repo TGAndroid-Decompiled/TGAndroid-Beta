@@ -1,111 +1,82 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-public final class mra extends View {
-    public final ImageReceiver a;
-    public final pc0 b;
-    public final Paint c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+import java.util.Arrays;
+import java.util.Random;
+public final class mra {
+    public final Random a;
+    public final int[] b;
+    public final int[] c;
 
-    public mra(Context context) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        this.b = new pc0((stb) null);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        imageReceiver.q0(pl.M(28.0f));
-        paint.setStrokeWidth(pl.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
+    public mra(int[] iArr, Random random) {
+        this.b = iArr;
+        this.a = random;
+        this.c = new int[iArr.length];
+        for (int i = 0; i < iArr.length; i++) {
+            this.c[iArr[i]] = i;
+        }
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        float f = 0.0f;
-        if (z2) {
-            if (z) {
-                f = 1.0f;
+    public final mra a() {
+        return new mra(new Random(this.a.nextLong()));
+    }
+
+    public final mra b(int i, int i2) {
+        int[] iArr;
+        Random random;
+        int[] iArr2 = new int[i2];
+        int[] iArr3 = new int[i2];
+        int i3 = 0;
+        while (true) {
+            iArr = this.b;
+            random = this.a;
+            if (i3 >= i2) {
+                break;
             }
-            ValueAnimator duration = ValueAnimator.ofFloat(this.d, f).setDuration(200L);
-            duration.setInterpolator(k63.f);
-            duration.addUpdateListener(new dja(this, (byte) 4));
-            duration.addListener(new rb9(this, (byte) 18));
-            duration.start();
-            this.f = duration;
-            return;
+            iArr2[i3] = random.nextInt(iArr.length + 1);
+            int i4 = i3 + 1;
+            int nextInt = random.nextInt(i4);
+            iArr3[i3] = iArr3[nextInt];
+            iArr3[nextInt] = i3 + i;
+            i3 = i4;
         }
-        if (z) {
-            f = 1.0f;
+        Arrays.sort(iArr2);
+        int[] iArr4 = new int[iArr.length + i2];
+        int i5 = 0;
+        int i6 = 0;
+        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
+            if (i5 < i2 && i6 == iArr2[i5]) {
+                iArr4[i7] = iArr3[i5];
+                i5++;
+            } else {
+                int i8 = i6 + 1;
+                int i9 = iArr[i6];
+                iArr4[i7] = i9;
+                if (i9 >= i) {
+                    iArr4[i7] = i9 + i2;
+                }
+                i6 = i8;
+            }
         }
-        this.d = f;
-        invalidate();
+        return new mra(iArr4, new Random(random.nextLong()));
     }
 
-    @Override
-    public final boolean isSelected() {
-        if (this.d == 1.0f) {
-            return true;
+    public final int c() {
+        return this.b.length;
+    }
+
+    public final int d(int i) {
+        int i2 = this.c[i] - 1;
+        if (i2 < 0) {
+            return -1;
         }
-        return false;
+        return this.b[i2];
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.I();
+    public mra() {
+        this(new Random());
     }
 
-    @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.K();
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        float f = (this.d * 0.1f) + 0.9f;
-        canvas.scale(f, f);
-        int w0 = wtb.w0(null, wtb.m5, false);
-        Paint paint = this.c;
-        paint.setColor(w0);
-        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
-        float strokeWidth = paint.getStrokeWidth();
-        RectF rectF = pl.P;
-        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
-        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
-        canvas.restore();
-        if (!this.e) {
-            float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
-            float f2 = 2.0f * strokeWidth2;
-            ImageReceiver imageReceiver = this.a;
-            imageReceiver.i0(strokeWidth2, strokeWidth2, getWidth() - f2, getHeight() - f2);
-            imageReceiver.h(canvas, null);
-        }
-    }
-
-    public void setAvatar(TLObject tLObject) {
-        pc0 pc0Var = this.b;
-        pc0Var.k(tLObject);
-        this.a.U(tLObject, pc0Var, null);
-    }
-
-    public void setHideAvatar(boolean z) {
-        this.e = z;
-        invalidate();
+    public mra(Random random) {
+        this(new int[0], random);
     }
 }

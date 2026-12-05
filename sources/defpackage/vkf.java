@@ -1,20 +1,34 @@
 package defpackage;
-
-import java.util.HashMap;
-public abstract class vkf {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class vkf extends rrf {
+    private static final vkf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
     static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i < 10) {
-                b.put(strArr[i], Integer.valueOf(i));
-                i++;
-            } else {
-                return;
+        ?? rrfVar = new rrf();
+        zzb = rrfVar;
+        rrf.e(vkf.class, rrfVar);
+    }
+
+    @Override
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new qrf(zzb);
+                }
+                return new rrf();
             }
+            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", yrf.s, "zzf"});
         }
+        return (byte) 1;
     }
 }

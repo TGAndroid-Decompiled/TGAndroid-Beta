@@ -1,23 +1,33 @@
 package defpackage;
+public final class jze extends afe {
+    private static final jze zzb;
+    private int zzd;
+    private int zze;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-public abstract class jze {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        e3e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(twe.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    static {
+        ?? afeVar = new afe();
+        zzb = afeVar;
+        afe.k(jze.class, afeVar);
     }
 
-    public static AbstractList b(List list, xu4 xu4Var) {
-        if (list instanceof RandomAccess) {
-            return new fc6(list, xu4Var);
+    @Override
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new cde(zzb);
+                }
+                return new afe();
+            }
+            return new rne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", w3e.g});
         }
-        return new gc6(list, xu4Var);
+        return (byte) 1;
     }
 }

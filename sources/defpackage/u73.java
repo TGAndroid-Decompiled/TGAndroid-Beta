@@ -1,16 +1,13 @@
 package defpackage;
-
-import java.io.Closeable;
-public final class u73 implements Closeable {
-    public e29 a;
-    public oz3 b;
-    public e29 c;
-    public yc9 d;
-    public e29 e;
-    public e29 f;
-
+public final class u73 extends qd {
     @Override
-    public final void close() {
-        ((nx9) this.e.mo11get()).close();
+    public final int e(int i) {
+        if (i == lvb.h5) {
+            return -14277082;
+        }
+        if (i != lvb.j5 && i != lvb.H5 && i != lvb.A5) {
+            return lvb.v0(i, this.S0);
+        }
+        return -1;
     }
 }

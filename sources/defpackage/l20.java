@@ -2,7 +2,7 @@ package defpackage;
 
 import android.app.Activity;
 import android.view.accessibility.AccessibilityNodeInfo;
-public final class l20 extends o79 {
+public final class l20 extends x89 {
     public final k20 E;
     public final k20 F;
     public long G;

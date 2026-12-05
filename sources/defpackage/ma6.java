@@ -1,31 +1,26 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-public final class ma6 extends ura {
-    public final stb N0;
-    public final la6 O0;
-    public pa6 P0;
+import android.os.Bundle;
+import org.telegram.tgnet.TLRPC;
+public final class ma6 extends bw1 {
+    public boolean Vd;
+    public final TLRPC.User Wd;
+    public final TLRPC.User[] Xd;
+    public final long Yd;
 
-    public ma6(Context context, stb stbVar) {
-        super(context);
-        this.O0 = new la6(this);
-        this.N0 = stbVar;
+    public ma6(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
+        super(bundle);
+        this.Wd = user;
+        this.Xd = userArr;
+        this.Yd = j;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getLayoutX(), getLayoutY());
-        if (this.O0.g(canvas)) {
-            invalidate();
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (!this.Vd) {
+            this.Vd = true;
+            c41.b0(this).I(2131623990, ag6.a0(null, null, 2131751696, bjc.r(this.Wd)), pl.P2(ag6.a0(null, null, 2131751697, bjc.r(this.Xd[0])), -1, 0, new wt(this, this.Yd, (byte) 18), null)).j();
         }
-        canvas.restore();
-    }
-
-    @Override
-    public final boolean onTouchEvent(android.view.MotionEvent r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ma6.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

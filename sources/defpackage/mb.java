@@ -2,24 +2,24 @@ package defpackage;
 
 import java.util.Arrays;
 import java.util.Collections;
-public final class mb implements ex3 {
+public final class mb implements fx3 {
     public static final byte[] x = {73, 68, 51};
     public final boolean a;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public v7c h;
-    public v7c i;
+    public j9c h;
+    public j9c i;
     public boolean m;
     public boolean n;
     public int q;
     public boolean r;
     public int t;
-    public v7c v;
+    public j9c v;
     public long w;
     public final af1 b = new af1(7, new byte[7]);
-    public final d38 c = new d38(Arrays.copyOf(x, 10));
+    public final l48 c = new l48(Arrays.copyOf(x, 10));
     public int o = -1;
     public int p = -1;
     public long s = -9223372036854775807L;
@@ -36,7 +36,7 @@ public final class mb implements ex3 {
     }
 
     @Override
-    public final void b(d38 d38Var) {
+    public final void b(l48 l48Var) {
         int i;
         int i2;
         byte b;
@@ -47,10 +47,10 @@ public final class mb implements ex3 {
         boolean z;
         int i4;
         this.h.getClass();
-        String str = hic.a;
-        while (d38Var.a() > 0) {
+        String str = wjc.a;
+        while (l48Var.a() > 0) {
             byte b4 = this.j;
-            d38 d38Var2 = this.c;
+            l48 l48Var2 = this.c;
             byte b5 = 3;
             af1 af1Var = this.b;
             int i5 = 0;
@@ -62,15 +62,15 @@ public final class mb implements ex3 {
                     if (b4 != 2) {
                         if (b4 != 3) {
                             if (b4 == 4) {
-                                int min = Math.min(d38Var.a(), this.t - this.k);
-                                this.v.e(min, d38Var);
+                                int min = Math.min(l48Var.a(), this.t - this.k);
+                                this.v.e(min, l48Var);
                                 int i8 = this.k + min;
                                 this.k = i8;
                                 if (i8 == this.t) {
                                     if (this.u == -9223372036854775807L) {
                                         z2 = false;
                                     }
-                                    v2f.p(z2);
+                                    q4f.p(z2);
                                     this.v.a(this.u, 1, this.t, 0, null);
                                     this.u += this.w;
                                     this.j = (byte) 0;
@@ -78,7 +78,7 @@ public final class mb implements ex3 {
                                     this.l = (short) 256;
                                 }
                             } else {
-                                knb.c();
+                                xob.b();
                                 return;
                             }
                         } else {
@@ -88,8 +88,8 @@ public final class mb implements ex3 {
                                 i = 5;
                             }
                             byte[] bArr = af1Var.b;
-                            int min2 = Math.min(d38Var.a(), i - this.k);
-                            d38Var.k(this.k, min2, bArr);
+                            int min2 = Math.min(l48Var.a(), i - this.k);
+                            l48Var.k(this.k, min2, bArr);
                             int i9 = this.k + min2;
                             this.k = i9;
                             if (i9 == i) {
@@ -97,7 +97,7 @@ public final class mb implements ex3 {
                                 if (!this.r) {
                                     int f = af1Var.f(2) + 1;
                                     if (f != 2) {
-                                        amd.f("AdtsReader", "Detected audio object type: " + f + ", but assuming AAC LC.");
+                                        qnd.f("AdtsReader", "Detected audio object type: " + f + ", but assuming AAC LC.");
                                         f = 2;
                                     }
                                     af1Var.n(5);
@@ -105,19 +105,19 @@ public final class mb implements ex3 {
                                     int i10 = this.p;
                                     byte[] bArr2 = {(byte) (((f << 3) & 248) | ((i10 >> 1) & 7)), (byte) (((i10 << 7) & 128) | ((f2 << 3) & 120))};
                                     h1 j = zo2.j(new af1(2, bArr2), false);
-                                    dr4 dr4Var = new dr4();
-                                    dr4Var.a = this.g;
-                                    dr4Var.r = jk7.n(this.f);
-                                    dr4Var.s = jk7.n("audio/mp4a-latm");
-                                    dr4Var.k = j.c;
-                                    dr4Var.M = j.b;
-                                    dr4Var.O = j.a;
-                                    dr4Var.v = Collections.singletonList(bArr2);
-                                    dr4Var.d = this.d;
-                                    dr4Var.f = this.e;
-                                    er4 er4Var = new er4(dr4Var);
-                                    this.s = 1024000000 / er4Var.P;
-                                    this.h.g(er4Var);
+                                    lr4 lr4Var = new lr4();
+                                    lr4Var.a = this.g;
+                                    lr4Var.r = uk7.n(this.f);
+                                    lr4Var.s = uk7.n("audio/mp4a-latm");
+                                    lr4Var.k = j.c;
+                                    lr4Var.M = j.b;
+                                    lr4Var.O = j.a;
+                                    lr4Var.v = Collections.singletonList(bArr2);
+                                    lr4Var.d = this.d;
+                                    lr4Var.f = this.e;
+                                    mr4 mr4Var = new mr4(lr4Var);
+                                    this.s = 1024000000 / mr4Var.P;
+                                    this.h.g(mr4Var);
                                     this.r = true;
                                 } else {
                                     af1Var.n(10);
@@ -128,34 +128,34 @@ public final class mb implements ex3 {
                                 if (this.m) {
                                     i11 = f3 - 9;
                                 }
-                                v7c v7cVar = this.h;
+                                j9c j9cVar = this.h;
                                 long j2 = this.s;
                                 this.j = (byte) 4;
                                 this.k = 0;
-                                this.v = v7cVar;
+                                this.v = j9cVar;
                                 this.w = j2;
                                 this.t = i11;
                             }
                         }
                     } else {
-                        byte[] bArr3 = d38Var2.a;
-                        int min3 = Math.min(d38Var.a(), 10 - this.k);
-                        d38Var.k(this.k, min3, bArr3);
+                        byte[] bArr3 = l48Var2.a;
+                        int min3 = Math.min(l48Var.a(), 10 - this.k);
+                        l48Var.k(this.k, min3, bArr3);
                         int i12 = this.k + min3;
                         this.k = i12;
                         if (i12 == 10) {
-                            this.i.e(10, d38Var2);
-                            d38Var2.N(6);
-                            v7c v7cVar2 = this.i;
+                            this.i.e(10, l48Var2);
+                            l48Var2.N(6);
+                            j9c j9cVar2 = this.i;
                             this.j = (byte) 4;
                             this.k = 10;
-                            this.v = v7cVar2;
+                            this.v = j9cVar2;
                             this.w = 0L;
-                            this.t = d38Var2.z() + 10;
+                            this.t = l48Var2.z() + 10;
                         }
                     }
-                } else if (d38Var.a() != 0) {
-                    af1Var.b[0] = d38Var.a[d38Var.b];
+                } else if (l48Var.a() != 0) {
+                    af1Var.b[0] = l48Var.a[l48Var.b];
                     af1Var.l(2);
                     int f4 = af1Var.f(4);
                     int i13 = this.p;
@@ -175,9 +175,9 @@ public final class mb implements ex3 {
                     }
                 }
             } else {
-                byte[] bArr4 = d38Var.a;
-                int i14 = d38Var.b;
-                int i15 = d38Var.c;
+                byte[] bArr4 = l48Var.a;
+                int i14 = l48Var.b;
+                int i15 = l48Var.c;
                 while (true) {
                     if (i14 < i15) {
                         i2 = i14 + 1;
@@ -189,38 +189,38 @@ public final class mb implements ex3 {
                                 break;
                             }
                             int i17 = i14 - 1;
-                            d38Var.N(i14);
+                            l48Var.N(i14);
                             byte[] bArr5 = af1Var.b;
-                            if (d38Var.a() >= i7) {
-                                d38Var.k(i5, i7, bArr5);
+                            if (l48Var.a() >= i7) {
+                                l48Var.k(i5, i7, bArr5);
                                 af1Var.l(i6);
                                 int f5 = af1Var.f(i7);
                                 int i18 = this.o;
                                 if (i18 == -1 || f5 == i18) {
                                     if (this.p != -1) {
                                         byte[] bArr6 = af1Var.b;
-                                        if (d38Var.a() < i7) {
+                                        if (l48Var.a() < i7) {
                                             break;
                                         }
-                                        d38Var.k(i5, i7, bArr6);
+                                        l48Var.k(i5, i7, bArr6);
                                         af1Var.l(2);
                                         i4 = 4;
                                         if (af1Var.f(4) == this.p) {
-                                            d38Var.N(i2);
+                                            l48Var.N(i2);
                                         }
                                     } else {
                                         i4 = 4;
                                     }
                                     byte[] bArr7 = af1Var.b;
-                                    if (d38Var.a() < i4) {
+                                    if (l48Var.a() < i4) {
                                         break;
                                     }
-                                    d38Var.k(i5, i4, bArr7);
+                                    l48Var.k(i5, i4, bArr7);
                                     af1Var.l(14);
                                     int f6 = af1Var.f(13);
                                     if (f6 >= 7) {
-                                        byte[] bArr8 = d38Var.a;
-                                        int i19 = d38Var.c;
+                                        byte[] bArr8 = l48Var.a;
+                                        int i19 = l48Var.c;
                                         int i20 = i17 + f6;
                                         if (i20 < i19) {
                                             byte b6 = bArr8[i20];
@@ -278,8 +278,8 @@ public final class mb implements ex3 {
                                         this.j = (byte) 2;
                                         this.k = 3;
                                         this.t = 0;
-                                        d38Var2.N(0);
-                                        d38Var.N(i2);
+                                        l48Var2.N(0);
+                                        l48Var.N(i2);
                                         break;
                                     }
                                 } else {
@@ -303,7 +303,7 @@ public final class mb implements ex3 {
                         i5 = i3;
                         b5 = b3;
                     } else {
-                        d38Var.N(i14);
+                        l48Var.N(i14);
                         break;
                     }
                 }
@@ -321,7 +321,7 @@ public final class mb implements ex3 {
                     this.j = b;
                     this.k = 0;
                 }
-                d38Var.N(i2);
+                l48Var.N(i2);
             }
         }
     }
@@ -341,25 +341,25 @@ public final class mb implements ex3 {
     }
 
     @Override
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.g = jccVar.e;
-        jccVar.b();
-        v7c e0 = ha4Var.e0(jccVar.d, 1);
+    public final void h(ga4 ga4Var, ydc ydcVar) {
+        ydcVar.a();
+        ydcVar.b();
+        this.g = ydcVar.e;
+        ydcVar.b();
+        j9c e0 = ga4Var.e0(ydcVar.d, 1);
         this.h = e0;
         this.v = e0;
         if (this.a) {
-            jccVar.a();
-            jccVar.b();
-            v7c e02 = ha4Var.e0(jccVar.d, 5);
+            ydcVar.a();
+            ydcVar.b();
+            j9c e02 = ga4Var.e0(ydcVar.d, 5);
             this.i = e02;
-            dr4 dr4Var = new dr4();
-            jccVar.b();
-            dr4Var.a = jccVar.e;
-            dr4Var.r = jk7.n(this.f);
-            dr4Var.s = jk7.n("application/id3");
-            zzb.v(dr4Var, e02);
+            lr4 lr4Var = new lr4();
+            ydcVar.b();
+            lr4Var.a = ydcVar.e;
+            lr4Var.r = uk7.n(this.f);
+            lr4Var.s = uk7.n("application/id3");
+            wub.w(lr4Var, e02);
             return;
         }
         this.i = new rq3();

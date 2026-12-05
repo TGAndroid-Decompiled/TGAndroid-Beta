@@ -1,24 +1,46 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class t5c implements j09 {
-    public final TLRPC.TL_forumTopic a;
-    public final u5c b;
+import android.content.SharedPreferences;
+public final class t5c implements Runnable {
+    public final byte a;
+    public final e6c b;
 
-    public t5c(u5c u5cVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = u5cVar;
-        this.a = tL_forumTopic;
+    public t5c(e6c e6cVar, byte b) {
+        this.a = b;
+        this.b = e6cVar;
     }
 
     @Override
-    public final void f() {
-        x5c x5cVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        x5cVar.Z(tL_forumTopic.id);
-        pl.f3(new ieb(this, tL_forumTopic, (byte) 23), 300L);
-    }
-
-    @Override
-    public final void e(tu7 tu7Var) {
+    public final void run() {
+        byte b = this.a;
+        e6c e6cVar = this.b;
+        switch (b) {
+            case 0:
+                rt7 f = rt7.f(e6cVar.currentAccount);
+                int i = kh7.u5;
+                f.k(2, 512);
+                return;
+            default:
+                e6cVar.a.b();
+                e6cVar.b.b();
+                e6cVar.d.clear();
+                SharedPreferences.Editor edit = e6cVar.getUserConfig().j().edit();
+                for (String str : e6cVar.getUserConfig().j().getAll().keySet()) {
+                    if (str.startsWith("topics_load_offset_message_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_date_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_topic_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_end_reached_")) {
+                        edit.remove(str);
+                    }
+                }
+                edit.apply();
+                return;
+        }
     }
 }

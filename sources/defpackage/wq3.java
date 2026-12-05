@@ -31,7 +31,7 @@ public class wq3 extends Thread {
             this.syncLatch.await();
             this.handler.removeCallbacks(runnable);
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
     }
 
@@ -42,7 +42,7 @@ public class wq3 extends Thread {
                 this.handler.removeCallbacks(runnable);
             }
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
     }
 
@@ -51,7 +51,7 @@ public class wq3 extends Thread {
             this.syncLatch.await();
             this.handler.removeCallbacksAndMessages(null);
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
     }
 
@@ -74,7 +74,7 @@ public class wq3 extends Thread {
         try {
             this.syncLatch.await();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
         int i = (j > 0L ? 1 : (j == 0L ? 0 : -1));
         Handler handler = this.handler;
@@ -88,7 +88,7 @@ public class wq3 extends Thread {
         try {
             this.syncLatch.await();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ef4.g(e, false);
         }
         return this.handler.postAtFrontOfQueue(runnable);
     }

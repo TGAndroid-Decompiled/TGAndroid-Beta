@@ -34,35 +34,35 @@ public final class qt0 implements RequestDelegate {
                 pl.e3(new rt0((zt0) obj3, tL_error, (TwoStepVerificationActivity) obj2, (Activity) obj, this.c, this.b, tLObject));
                 return;
             case 1:
-                pl.e3(new ig2((rg2) obj3, tLObject, this.b, this.c, (String) obj2, (sc) obj));
+                pl.e3(new hg2((qg2) obj3, tLObject, this.b, this.c, (String) obj2, (sc) obj));
                 return;
             case 2:
-                t47 t47Var = (t47) obj3;
-                t47Var.getClass();
-                pl.e3(new rt0(t47Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (v47) obj));
+                d57 d57Var = (d57) obj3;
+                d57Var.getClass();
+                pl.e3(new rt0(d57Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (f57) obj));
                 return;
             case 3:
-                ah7 ah7Var = (ah7) obj3;
-                bm6 bm6Var = (bm6) obj2;
-                wg7 wg7Var = (wg7) obj;
+                kh7 kh7Var = (kh7) obj3;
+                lm6 lm6Var = (lm6) obj2;
+                gh7 gh7Var = (gh7) obj;
                 TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = null;
                 if (tLObject != null) {
                     TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers2 = (TLRPC.TL_channels_sendAsPeers) tLObject;
                     if (!tL_channels_sendAsPeers2.peers.isEmpty()) {
-                        pl.e3(new hd7(ah7Var, tL_channels_sendAsPeers2, (byte) 3));
+                        pl.e3(new fd7(kh7Var, tL_channels_sendAsPeers2, (byte) 8));
                         tL_channels_sendAsPeers = tL_channels_sendAsPeers2;
                     }
                 }
-                pl.e3(new tt0(ah7Var, tL_channels_sendAsPeers, bm6Var, this.b, wg7Var, this.c, (byte) 4));
+                pl.e3(new tt0(kh7Var, tL_channels_sendAsPeers, lm6Var, this.b, gh7Var, this.c, (byte) 4));
                 return;
             case 4:
-                pl.e3(new tt0((xbb) obj3, tL_error, this.c, this.b, (qic) obj2, (stb) obj));
+                pl.e3(new tt0((mdb) obj3, tL_error, this.c, this.b, (fkc) obj2, (hvb) obj));
                 return;
             case 5:
-                pl.e3(new tt0((q4c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (l40) obj));
+                pl.e3(new tt0((e6c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (l40) obj));
                 return;
             default:
-                pl.e3(new rt0((zac) obj3, (vac) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
+                pl.e3(new rt0((ncc) obj3, (jcc) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
                 return;
         }
     }
@@ -76,21 +76,21 @@ public final class qt0 implements RequestDelegate {
         this.f = obj2;
     }
 
-    public qt0(rg2 rg2Var, long j, boolean z, String str, sc scVar) {
+    public qt0(qg2 qg2Var, long j, boolean z, String str, sc scVar) {
         this.a = (byte) 1;
-        this.d = rg2Var;
+        this.d = qg2Var;
         this.b = j;
         this.c = z;
         this.e = str;
         this.f = scVar;
     }
 
-    public qt0(ah7 ah7Var, bm6 bm6Var, long j, wg7 wg7Var, boolean z) {
+    public qt0(kh7 kh7Var, lm6 lm6Var, long j, gh7 gh7Var, boolean z) {
         this.a = (byte) 3;
-        this.d = ah7Var;
-        this.e = bm6Var;
+        this.d = kh7Var;
+        this.e = lm6Var;
         this.b = j;
-        this.f = wg7Var;
+        this.f = gh7Var;
         this.c = z;
     }
 

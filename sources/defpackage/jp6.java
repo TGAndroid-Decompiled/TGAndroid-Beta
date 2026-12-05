@@ -1,170 +1,202 @@
 package defpackage;
-public final class jp6 implements vx6, ux6 {
-    public final t37 a;
-    public final long b;
-    public final p17 c;
-    public qh0 d;
-    public vx6 e;
-    public ux6 f;
-    public long h = -9223372036854775807L;
-    public boolean n;
 
-    public jp6(t37 t37Var, p17 p17Var, long j) {
-        this.a = t37Var;
-        this.c = p17Var;
-        this.b = j;
+import org.telegram.tgnet.tl.TL_iv;
+public final class jp6 extends qyd {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
+
+    public jp6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
     }
 
-    @Override
-    public final void a(vx6 vx6Var) {
-        ux6 ux6Var = this.f;
-        String str = hic.a;
-        ux6Var.a(this);
-    }
-
-    public final void b(t37 t37Var) {
-        long j = this.h;
-        if (j == -9223372036854775807L) {
-            j = this.b;
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        if (textconcat.texts.isEmpty()) {
+            return new TL_iv.textEmpty();
         }
-        qh0 qh0Var = this.d;
-        qh0Var.getClass();
-        vx6 c = qh0Var.c(t37Var, this.c, j);
-        this.e = c;
-        if (this.n) {
-            c.d();
+        if (textconcat.texts.size() == 1) {
+            return textconcat.texts.get(0);
         }
-        if (this.f != null) {
-            this.e.o(this, j);
-        }
+        return textconcat;
     }
 
     @Override
-    public final long c(g94[] g94VarArr, boolean[] zArr, ky9[] ky9VarArr, boolean[] zArr2, long j) {
-        long j2 = this.h;
-        if (j2 != -9223372036854775807L && j == this.b) {
-            j = j2;
-        }
-        this.h = -9223372036854775807L;
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        return vx6Var.c(g94VarArr, zArr, ky9VarArr, zArr2, j);
-    }
-
-    @Override
-    public final void d() {
-        this.n = true;
-        vx6 vx6Var = this.e;
-        if (vx6Var != null) {
-            vx6Var.d();
-        }
-    }
-
-    @Override
-    public final long e() {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        return vx6Var.e();
-    }
-
-    @Override
-    public final boolean f() {
-        vx6 vx6Var = this.e;
-        if (vx6Var != null && vx6Var.f()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final long h(long j, l4a l4aVar) {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        return vx6Var.h(j, l4aVar);
-    }
-
-    @Override
-    public final void j() {
-        vx6 vx6Var = this.e;
-        if (vx6Var != null) {
-            vx6Var.j();
+    public final void a(hl0 hl0Var) {
+        int i = this.a;
+        if (i >= 64) {
             return;
         }
-        qh0 qh0Var = this.d;
-        if (qh0Var != null) {
-            qh0Var.k();
+        this.a = i + 1;
+        try {
+            v(hl0Var);
+        } finally {
+            this.a--;
         }
     }
 
     @Override
-    public final long k(long j) {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        return vx6Var.k(j);
+    public final void b(f21 f21Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(f21Var);
+        } finally {
+            this.a--;
+        }
     }
 
     @Override
-    public final void l(long j) {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        vx6Var.l(j);
+    public final void c(nl2 nl2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = mp6.l(nl2Var.h);
+        w(textfixed);
     }
 
     @Override
-    public final long n() {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        return vx6Var.n();
+    public final void d(f73 f73Var) {
+        if (f73Var instanceof fkb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(f73Var);
+            w(textstrike);
+        } else if (f73Var instanceof ez5) {
+            w(mp6.h(((ez5) f73Var).g));
+        } else {
+            v(f73Var);
+        }
     }
 
     @Override
-    public final void o(ux6 ux6Var, long j) {
-        this.f = ux6Var;
-        vx6 vx6Var = this.e;
-        if (vx6Var != null) {
-            long j2 = this.h;
-            if (j2 == -9223372036854775807L) {
-                j2 = this.b;
+    public final void e(t44 t44Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(t44Var);
+        w(textitalic);
+    }
+
+    @Override
+    public final void i(gq5 gq5Var) {
+        w(y(gq5Var));
+    }
+
+    @Override
+    public final void k(lb6 lb6Var) {
+        if (lb6Var instanceof bz5) {
+            if (!this.c.texts.isEmpty()) {
+                w(mp6.l("\n"));
             }
-            vx6Var.o(this, j2);
+            w(mp6.h(((bz5) lb6Var).g));
+            w(mp6.l("\n"));
+            return;
+        }
+        v(lb6Var);
+    }
+
+    @Override
+    public final void l(sb6 sb6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(sb6Var);
+        } finally {
+            this.a--;
         }
     }
 
     @Override
-    public final s7c q() {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        return vx6Var.q();
-    }
-
-    @Override
-    public final boolean r(ye6 ye6Var) {
-        vx6 vx6Var = this.e;
-        if (vx6Var != null && vx6Var.r(ye6Var)) {
-            return true;
+    public final void m(j08 j08Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
         }
-        return false;
+        this.a = i + 1;
+        try {
+            v(j08Var);
+        } finally {
+            this.a--;
+        }
     }
 
     @Override
-    public final long s() {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        return vx6Var.s();
+    public final void n(h48 h48Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(mp6.l("\n\n"));
+        }
+        v(h48Var);
     }
 
     @Override
-    public final void t(vda vdaVar) {
-        vx6 vx6Var = (vx6) vdaVar;
-        ux6 ux6Var = this.f;
-        String str = hic.a;
-        ux6Var.t(this);
+    public final void o(bsb bsbVar) {
+        w(mp6.l(bsbVar.g));
     }
 
     @Override
-    public final void u(long j) {
-        vx6 vx6Var = this.e;
-        String str = hic.a;
-        vx6Var.u(j);
+    public final void q(nl2 nl2Var) {
+        w(mp6.l(nl2Var.h));
+    }
+
+    @Override
+    public final void r(t44 t44Var) {
+        w(mp6.l("\n"));
+    }
+
+    @Override
+    public final void s(gq5 gq5Var) {
+        String str = gq5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(gq5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+        } else if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(gq5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+        } else {
+            TL_iv.RichText texturl = new TL_iv.textUrl();
+            texturl.text = y(gq5Var);
+            texturl.url = trim;
+            w(texturl);
+        }
+    }
+
+    @Override
+    public final void t(t44 t44Var) {
+        String str;
+        if (this.b instanceof TL_iv.pageBlockBlockquote) {
+            str = "\n";
+        } else {
+            str = " ";
+        }
+        w(mp6.l(str));
+    }
+
+    @Override
+    public final void u(t44 t44Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(t44Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(jn6 jn6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(jn6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

@@ -1,3 +1,3 @@
 package defpackage;
-public interface eee extends iee {
+public final class eee extends h0f {
 }

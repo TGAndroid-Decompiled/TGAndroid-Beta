@@ -1,14 +1,14 @@
 package defpackage;
-public final class n60 implements xv7 {
+public final class n60 implements gx7 {
     public static final n60 a = new Object();
-    public static final ld4 b = ld4.c("networkType");
-    public static final ld4 c = ld4.c("mobileSubtype");
+    public static final ud4 b = ud4.c("networkType");
+    public static final ud4 c = ud4.c("mobileSubtype");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        jp7 jp7Var = (jp7) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ((db0) jp7Var).a);
-        yv7Var.a(c, ((db0) jp7Var).b);
+        up7 up7Var = (up7) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, ((db0) up7Var).a);
+        hx7Var.a(c, ((db0) up7Var).b);
     }
 }

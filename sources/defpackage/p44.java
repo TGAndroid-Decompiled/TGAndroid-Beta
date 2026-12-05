@@ -18,7 +18,7 @@ public final class p44 extends bf0 {
         s44 s44Var = q44Var.d;
         boolean z = q44Var.c;
         if (!z) {
-            if (iw6.d0(s44Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && s44Var.t1 != null) {
+            if (sw6.d0(s44Var.d1).v0[z ? 1 : 0].contains(Long.valueOf(((TLRPC.StickerSetCovered) getTag()).set.id)) && s44Var.t1 != null) {
                 canvas.drawCircle(canvas.getWidth() - pl.M(8.0f), pl.M(14.0f), pl.M(3.0f), s44Var.t1);
             }
         }

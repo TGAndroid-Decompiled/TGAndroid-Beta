@@ -11,9 +11,9 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-public final class oq2 extends ly0 implements as7, ta4, jh3 {
+public final class oq2 extends ly0 implements nt7, sa4, ih3 {
     public static final int L1 = 0;
-    public final y45 A1;
+    public final g55 A1;
     public final View B1;
     public final wq2 C1;
     public final boolean D1;
@@ -22,11 +22,11 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
     public ArrayList G1;
     public String H1;
     public String I1;
-    public gu5 J1;
-    public gu5 K1;
+    public nu5 J1;
+    public nu5 K1;
     public final dn0 h1;
     public final dn0 i1;
-    public final js1 j1;
+    public final is1 j1;
     public final long k1;
     public TLRPC.Chat l1;
     public boolean m1;
@@ -36,28 +36,28 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
     public final jq2 q1;
     public final iq2 r1;
     public final iq2 s1;
-    public final kt4 t1;
-    public final kt4 u1;
-    public final uj4 v1;
-    public final qfc w1;
+    public final st4 t1;
+    public final st4 u1;
+    public final ek4 v1;
+    public final fhc w1;
     public final tb x1;
     public final tb y1;
-    public final y45 z1;
+    public final g55 z1;
 
     public oq2(e eVar, long j, ArrayList arrayList, h71 h71Var) {
         super(eVar.getResourceProvider(), eVar.getContext(), true, true);
         boolean z;
         boolean z2;
-        k63 k63Var = k63.h;
-        this.h1 = new dn0(1, this, k63Var, 350L, false);
-        this.i1 = new dn0(2, this, k63Var, 350L, false);
-        this.z1 = new y45(2);
-        this.A1 = new y45(8);
+        j63 j63Var = j63.h;
+        this.h1 = new dn0(1, this, j63Var, 350L, false);
+        this.i1 = new dn0(2, this, j63Var, 350L, false);
+        this.z1 = new g55(2);
+        this.A1 = new g55(8);
         Paint paint = new Paint(1);
         this.F1 = paint;
-        gu5 gu5Var = gu5.e;
-        this.J1 = gu5Var;
-        this.K1 = gu5Var;
+        nu5 nu5Var = nu5.e;
+        this.J1 = nu5Var;
+        this.K1 = nu5Var;
         pl.T(getWindow());
         this.p1 = eVar;
         if (arrayList != null) {
@@ -69,63 +69,63 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
         this.G1 = arrayList;
         this.E1 = h71Var;
         Context context = eVar.getContext();
-        es7.f(this.a).b(this, es7.T);
-        es7.f(this.a).b(this, 2);
-        int i = wtb.a7;
-        paint.setColor(wtb.v0(i, this.H0));
-        I(i);
+        rt7.f(this.a).b(this, rt7.V);
+        rt7.f(this.a).b(this, 2);
+        int i = lvb.a7;
+        paint.setColor(lvb.v0(i, this.H0));
+        H(i);
         this.b = new kq2(this, context);
-        js1 js1Var = new js1((byte) 1, context, this);
-        this.j1 = js1Var;
+        is1 is1Var = new is1((byte) 1, context, this);
+        this.j1 = is1Var;
         int i2 = this.s0;
-        js1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(this.j1, sye.e(-1, -1, 119));
+        is1Var.setPadding(i2, 0, i2, 0);
+        this.b.addView(this.j1, j0f.e(-1, -1, 119));
         this.x1 = new tb((byte) 9, context, this);
         this.y1 = new tb((byte) 9, context, this);
-        kt4 kt4Var = new kt4(context, this.H0);
-        this.t1 = kt4Var;
-        kt4Var.setCloseButtonVisible(true);
-        kt4Var.y = true;
-        kt4Var.updateColors();
-        String M0 = qf6.M0(2131745548, null);
-        l7 l7Var = kt4Var.r;
-        l7Var.setHint(M0);
-        l7Var.addTextChangedListener(new gq2(this, (byte) 0));
-        kt4Var.setVisibility(8);
-        kt4 kt4Var2 = new kt4(context, this.H0);
-        this.u1 = kt4Var2;
-        kt4Var2.setCloseButtonVisible(true);
-        kt4Var2.y = true;
-        kt4Var2.updateColors();
-        String M02 = qf6.M0(2131745548, null);
-        l7 l7Var2 = kt4Var2.r;
-        l7Var2.setHint(M02);
-        l7Var2.addTextChangedListener(new gq2(this, (byte) 1));
-        kt4Var2.setVisibility(8);
-        qfc qfcVar = new qfc(context, this.a, 0, false, new cq2(this, (byte) 0), new dq2(this, (byte) 0), null, this.H0);
-        this.w1 = qfcVar;
-        qfcVar.j(new hq2(this, (byte) 0));
-        qfcVar.setClipToPadding(false);
-        qfcVar.setVisibility(8);
-        qfcVar.y1();
-        qfcVar.g3.r = false;
-        qfcVar.setPadding(0, pl.M(52.0f) + pl.m, 0, pl.n);
-        uj4 uj4Var = new uj4(eVar);
-        this.v1 = uj4Var;
-        uj4Var.setVisibility(8);
-        uj4Var.setBackground(null);
-        uj4Var.setChatPreviewDelegate(new qdf((byte) 15));
-        uj4Var.setUiCallback(new rfd(this));
-        uj4Var.b.setClipToPadding(false);
+        st4 st4Var = new st4(context, this.H0);
+        this.t1 = st4Var;
+        st4Var.setCloseButtonVisible(true);
+        st4Var.y = true;
+        st4Var.updateColors();
+        String M0 = ag6.M0(2131745508, null);
+        m7 m7Var = st4Var.r;
+        m7Var.setHint(M0);
+        m7Var.addTextChangedListener(new gq2(this, (byte) 0));
+        st4Var.setVisibility(8);
+        st4 st4Var2 = new st4(context, this.H0);
+        this.u1 = st4Var2;
+        st4Var2.setCloseButtonVisible(true);
+        st4Var2.y = true;
+        st4Var2.updateColors();
+        String M02 = ag6.M0(2131745508, null);
+        m7 m7Var2 = st4Var2.r;
+        m7Var2.setHint(M02);
+        m7Var2.addTextChangedListener(new gq2(this, (byte) 1));
+        st4Var2.setVisibility(8);
+        fhc fhcVar = new fhc(context, this.a, 0, false, new cq2(this, (byte) 0), new dq2(this, (byte) 0), null, this.H0);
+        this.w1 = fhcVar;
+        fhcVar.j(new hq2(this, (byte) 0));
+        fhcVar.setClipToPadding(false);
+        fhcVar.setVisibility(8);
+        fhcVar.x1();
+        fhcVar.g3.r = false;
+        fhcVar.setPadding(0, pl.M(52.0f) + pl.m, 0, pl.n);
+        ek4 ek4Var = new ek4(eVar);
+        this.v1 = ek4Var;
+        ek4Var.setVisibility(8);
+        ek4Var.setBackground(null);
+        ek4Var.setChatPreviewDelegate(new fff((byte) 15));
+        ek4Var.setUiCallback(new ghd(this));
+        ek4Var.b.setClipToPadding(false);
         this.B1 = new View(getContext());
         Context context2 = getContext();
-        stb stbVar = this.H0;
-        wq2 wq2Var = new wq2(context2, stbVar, new c41((FrameLayout) this.b, stbVar), this.a, j);
+        hvb hvbVar = this.H0;
+        wq2 wq2Var = new wq2(context2, hvbVar, new c41((FrameLayout) this.b, hvbVar), this.a, j);
         this.C1 = wq2Var;
-        wq2Var.h = new bj2(this, eVar, false, (byte) 17);
+        wq2Var.h = new aj2(this, eVar, false, (byte) 17);
         this.k1 = j;
-        this.l1 = ah7.s1(this.a).M0(Long.valueOf(j));
-        ah7.s1(this.a).N0(j);
+        this.l1 = kh7.s1(this.a).M0(Long.valueOf(j));
+        kh7.s1(this.a).N0(j);
         TLRPC.Chat chat = this.l1;
         if (chat != null && chat.collapsed_in_dialogs) {
             z2 = true;
@@ -133,56 +133,31 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
             z2 = false;
         }
         this.m1 = z2;
-        kk4 kk4Var = new kk4(2131232710, 4, vh3.t(chat));
-        kk4Var.f = this.l1;
-        kk4Var.h = false;
-        ArrayList arrayList2 = kt4Var.H;
-        arrayList2.add(kk4Var);
-        kt4Var.K = arrayList2.size() - 1;
-        kt4Var.f();
-        o0(wtb.v0(i, this.H0));
+        vk4 vk4Var = new vk4(2131232714, 4, uh3.t(chat));
+        vk4Var.f = this.l1;
+        vk4Var.h = false;
+        ArrayList arrayList2 = st4Var.H;
+        arrayList2.add(vk4Var);
+        st4Var.K = arrayList2.size() - 1;
+        st4Var.f();
+        o0(lvb.v0(i, this.H0));
         this.r1 = new iq2(this, context, (byte) 1);
         this.q1 = new jq2(this, context);
         this.s1 = new iq2(this, context, (byte) 0);
-        this.j1.setAdapter(new eo2(this, (byte) 1));
-        kt4Var.setCloseButtonOnClickListener(new eq2(this, (byte) 0));
-        kt4Var2.setCloseButtonOnClickListener(new eq2(this, (byte) 1));
+        this.j1.setAdapter(new do2(this, (byte) 1));
+        st4Var.setCloseButtonOnClickListener(new eq2(this, (byte) 0));
+        st4Var2.setCloseButtonOnClickListener(new eq2(this, (byte) 1));
         wq2Var.d();
-        ah7.s1(this.a).e3(0, j, true);
+        kh7.s1(this.a).e3(0, j, true);
         u31.a((FrameLayout) this.b, new oz((byte) 7));
         ViewGroup viewGroup = this.b;
         dq2 dq2Var = new dq2(this, (byte) 1);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(viewGroup, dq2Var);
-    }
-
-    public final void A0(TLRPC.Chat chat, long j, boolean z) {
-        long j2 = -chat.id;
-        boolean V = oe2.V(chat);
-        if (!oe2.T(chat)) {
-            qd qdVar = new qd(3, null, getContext());
-            qdVar.q(250L);
-            ah7.s1(this.a).R(getContext(), -j2, null, new ep2(this, qdVar, j, z, (byte) 1), null);
-            return;
-        }
-        ah7.s1(this.a).Z2(j2, j, false, z, new fq2(this, V, (byte) 0));
-    }
-
-    public final void B0(cec cecVar) {
-        Object obj = cecVar.H;
-        if (obj instanceof TLRPC.Chat) {
-            TLRPC.Chat chat = (TLRPC.Chat) obj;
-            if (this.D1) {
-                this.E1.a(chat);
-                dismiss();
-                return;
-            }
-            new ap2(getContext(), this.l1, -chat.id, new uy1(this, chat, (byte) 10)).show();
-        }
+        WeakHashMap weakHashMap = zoc.a;
+        roc.i(viewGroup, dq2Var);
     }
 
     @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    public final void A(int i, float f, float f2, ta4 ta4Var) {
         int i2;
         int i3;
         int i4;
@@ -194,7 +169,7 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
         int i10;
         int i11 = 8;
         if (i == 1) {
-            float a = ure.a(f);
+            float a = kte.a(f);
             float T1 = pl.T1(0.9f, 1.0f, a);
             jq2 jq2Var = this.q1;
             jq2Var.a.setAlpha(a);
@@ -209,25 +184,25 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
             }
             aVar.setVisibility(i6);
             float T12 = pl.T1(0.9f, 1.0f, f);
-            kt4 kt4Var = this.t1;
-            kt4Var.setAlpha(f);
-            kt4Var.setScaleX(T12);
-            kt4Var.setScaleY(T12);
+            st4 st4Var = this.t1;
+            st4Var.setAlpha(f);
+            st4Var.setScaleX(T12);
+            st4Var.setScaleY(T12);
             int i13 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
             if (i13 > 0) {
                 i7 = 0;
             } else {
                 i7 = 8;
             }
-            kt4Var.setVisibility(i7);
+            st4Var.setVisibility(i7);
             jq2Var.d.setAlpha(a);
-            qfc qfcVar = jq2Var.d;
+            fhc fhcVar = jq2Var.d;
             if (i12 > 0) {
                 i8 = 0;
             } else {
                 i8 = 8;
             }
-            qfcVar.setVisibility(i8);
+            fhcVar.setVisibility(i8);
             this.n1.setAlpha(a);
             this.n1.setScaleX(pl.T1(0.95f, 1.0f, a));
             this.n1.setScaleY(pl.T1(0.95f, 1.0f, a));
@@ -238,19 +213,19 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
                 i9 = 8;
             }
             b61Var.setVisibility(i9);
-            uj4 uj4Var = this.v1;
-            uj4Var.setAlpha(f);
+            ek4 ek4Var = this.v1;
+            ek4Var.setAlpha(f);
             if (i13 > 0) {
                 i10 = 0;
             } else {
                 i10 = 8;
             }
-            uj4Var.setVisibility(i10);
+            ek4Var.setVisibility(i10);
             this.b.invalidate();
             this.x1.invalidate();
         }
         if (i == 2) {
-            float a2 = ure.a(f);
+            float a2 = kte.a(f);
             float T13 = pl.T1(0.9f, 1.0f, a2);
             iq2 iq2Var = this.s1;
             iq2Var.a.setAlpha(a2);
@@ -265,25 +240,25 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
             }
             aVar2.setVisibility(i2);
             float T14 = pl.T1(0.9f, 1.0f, f);
-            kt4 kt4Var2 = this.u1;
-            kt4Var2.setAlpha(f);
-            kt4Var2.setScaleX(T14);
-            kt4Var2.setScaleY(T14);
+            st4 st4Var2 = this.u1;
+            st4Var2.setAlpha(f);
+            st4Var2.setScaleX(T14);
+            st4Var2.setScaleY(T14);
             int i15 = (f > 0.0f ? 1 : (f == 0.0f ? 0 : -1));
             if (i15 > 0) {
                 i3 = 0;
             } else {
                 i3 = 8;
             }
-            kt4Var2.setVisibility(i3);
+            st4Var2.setVisibility(i3);
             iq2Var.d.setAlpha(a2);
-            qfc qfcVar2 = iq2Var.d;
+            fhc fhcVar2 = iq2Var.d;
             if (i14 > 0) {
                 i4 = 0;
             } else {
                 i4 = 8;
             }
-            qfcVar2.setVisibility(i4);
+            fhcVar2.setVisibility(i4);
             if (!this.D1) {
                 this.o1.setAlpha(a2);
                 this.o1.setScaleX(pl.T1(0.95f, 1.0f, a2));
@@ -296,27 +271,52 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
                 }
                 b61Var2.setVisibility(i5);
             }
-            qfc qfcVar3 = this.w1;
-            qfcVar3.setAlpha(f);
+            fhc fhcVar3 = this.w1;
+            fhcVar3.setAlpha(f);
             if (i15 > 0) {
                 i11 = 0;
             }
-            qfcVar3.setVisibility(i11);
+            fhcVar3.setVisibility(i11);
             this.b.invalidate();
             this.y1.invalidate();
         }
     }
 
+    public final void A0(TLRPC.Chat chat, long j, boolean z) {
+        long j2 = -chat.id;
+        boolean V = ne2.V(chat);
+        if (!ne2.T(chat)) {
+            qd qdVar = new qd(3, null, getContext());
+            qdVar.q(250L);
+            kh7.s1(this.a).R(getContext(), -j2, null, new ep2(this, qdVar, j, z, (byte) 1), null);
+            return;
+        }
+        kh7.s1(this.a).Z2(j2, j, false, z, new fq2(this, V, (byte) 0));
+    }
+
+    public final void B0(rfc rfcVar) {
+        Object obj = rfcVar.H;
+        if (obj instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            if (this.D1) {
+                this.E1.a(chat);
+                dismiss();
+                return;
+            }
+            new ap2(getContext(), this.l1, -chat.id, new ty1(this, chat, (byte) 10)).show();
+        }
+    }
+
     @Override
     public final void E() {
-        es7.f(this.a).n(this, es7.T);
-        es7.f(this.a).n(this, 2);
+        rt7.f(this.a).n(this, rt7.V);
+        rt7.f(this.a).n(this, 2);
         super.E();
     }
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = es7.T;
+        int i3 = rt7.V;
         long j = this.k1;
         jq2 jq2Var = this.q1;
         if (i == i3) {
@@ -326,22 +326,22 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
         } else if (i == 2) {
             Integer num = (Integer) objArr[0];
             int intValue = num.intValue();
-            int i4 = ah7.u5;
+            int i4 = kh7.u5;
             if ((intValue & 8192) != 0 || (num.intValue() & 2) != 0 || (num.intValue() & 8) != 0 || (num.intValue() & 16) != 0) {
-                TLRPC.Chat M0 = ah7.s1(this.a).M0(Long.valueOf(j));
+                TLRPC.Chat M0 = kh7.s1(this.a).M0(Long.valueOf(j));
                 this.l1 = M0;
-                jq2Var.a.setTitle(vh3.l(M0));
+                jq2Var.a.setTitle(uh3.l(M0));
                 jq2Var.h.g(this.l1, jq2Var.n);
             }
         }
     }
 
     @Override
-    public final void k(nh3 nh3Var) {
-        if (ah7.s1(this.a).O1().J(nh3Var.getDialogId())) {
+    public final void k(mh3 mh3Var) {
+        if (kh7.s1(this.a).O1().J(mh3Var.getDialogId())) {
             e eVar = this.p1;
             eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), nh3Var.getDialogId(), fcb.a((mc9) nh3Var.getParent()));
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), mh3Var.getDialogId(), udb.a((td9) mh3Var.getParent()));
         }
     }
 
@@ -355,7 +355,7 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
         Paint paint = this.F1;
         try {
             super.l0();
-            int v0 = wtb.v0(wtb.a7, this.H0);
+            int v0 = lvb.v0(lvb.a7, this.H0);
             if (paint.getColor() != v0) {
                 o0(v0);
                 paint.setColor(v0);
@@ -365,56 +365,56 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
                 }
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 
     @Override
-    public final void o(nh3 nh3Var) {
+    public final void o(mh3 mh3Var) {
         TLRPC.TL_forumTopic f;
-        if (nh3Var.getMessage() != null && (f = ah7.s1(this.a).j4.f(-nh3Var.getDialogId(), u87.c2(this.a, nh3Var.getMessage().k, true, false))) != null) {
-            lr4.n(this.p1, -nh3Var.getDialogId(), f, 0);
+        if (mh3Var.getMessage() != null && (f = kh7.s1(this.a).j4.f(-mh3Var.getDialogId(), e97.c2(this.a, mh3Var.getMessage().k, true, false))) != null) {
+            tr4.n(this.p1, -mh3Var.getDialogId(), f, 0);
         }
     }
 
     @Override
     public final void onBackPressed() {
-        js1 js1Var = this.j1;
-        if (js1Var.getCurrentPosition() > 0) {
-            if (js1Var.getCurrentPosition() == 2) {
+        is1 is1Var = this.j1;
+        if (is1Var.getCurrentPosition() > 0) {
+            if (is1Var.getCurrentPosition() == 2) {
                 dn0 dn0Var = this.i1;
                 if (dn0Var.f) {
                     this.s1.d.f3.g1(1, this.K1.b);
                     dn0Var.a(false, true);
                     this.p0 = true;
-                    kt4 kt4Var = this.u1;
-                    pl.v1(kt4Var.r);
-                    kt4Var.r.clearFocus();
+                    st4 st4Var = this.u1;
+                    pl.v1(st4Var.r);
+                    st4Var.r.clearFocus();
                     return;
                 }
             }
-            js1Var.D(0);
+            is1Var.D(0);
             return;
         }
         super.onBackPressed();
     }
 
-    public final boolean y0(cec cecVar) {
-        Object obj = cecVar.H;
+    public final boolean y0(rfc rfcVar) {
+        Object obj = rfcVar.H;
         if (obj instanceof up2) {
             up2 up2Var = (up2) obj;
             long j = up2Var.a;
-            TLRPC.Chat M0 = ah7.s1(this.a).M0(Long.valueOf(-j));
-            TLRPC.User X1 = ah7.s1(this.a).X1(Long.valueOf(j));
+            TLRPC.Chat M0 = kh7.s1(this.a).M0(Long.valueOf(-j));
+            TLRPC.User X1 = kh7.s1(this.a).X1(Long.valueOf(j));
             e eVar = this.p1;
             if (X1 != null) {
-                eVar.presentFragment(cw1.ga(X1.id));
+                eVar.presentFragment(bw1.ga(X1.id));
                 return true;
-            } else if (!oe2.t0(M0) && !oe2.j0(M0)) {
-                new pp2(getContext(), M0, new yb2(this, up2Var, (byte) 21)).show();
+            } else if (!ne2.t0(M0) && !ne2.j0(M0)) {
+                new pp2(getContext(), M0, new xb2(this, up2Var, (byte) 21)).show();
                 return true;
             } else {
-                eVar.presentFragment(cw1.ga(-M0.id));
+                eVar.presentFragment(bw1.ga(-M0.id));
                 return true;
             }
         }
@@ -438,8 +438,8 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
         String str2;
         int i = 0;
         if (!z) {
-            arrayList.add(cec.F(99, (int) (pl.q.y * 0.35f)));
-            arrayList.add(cec.F(0, pl.M(56.0f)));
+            arrayList.add(rfc.F(99, (int) (pl.q.y * 0.35f)));
+            arrayList.add(rfc.F(0, pl.M(56.0f)));
         }
         if (this.G1 != null) {
             if (z && (str2 = this.I1) != null) {
@@ -456,10 +456,10 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
                 if (z && !TextUtils.isEmpty(str)) {
                     String str3 = chat.title;
                     if (str3 != null && str3.toLowerCase().contains(str)) {
-                        arrayList.add(cec.x(chat));
+                        arrayList.add(rfc.x(chat));
                     }
                 } else {
-                    arrayList.add(cec.x(chat));
+                    arrayList.add(rfc.x(chat));
                 }
             }
         }
@@ -470,15 +470,15 @@ public final class oq2 extends ly0 implements as7, ta4, jh3 {
     }
 
     @Override
-    public final void u(nh3 nh3Var) {
+    public final void u(mh3 mh3Var) {
     }
 
     @Override
-    public final void v(nh3 nh3Var) {
+    public final void v(mh3 mh3Var) {
     }
 
     @Override
-    public final void G(float f, int i) {
+    public final void J(float f, int i) {
     }
 
     public oq2(e eVar, long j) {

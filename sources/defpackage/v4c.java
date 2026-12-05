@@ -1,15 +1,28 @@
 package defpackage;
-public final class v4c extends fd9 {
-    public int a;
-    public int b;
-    public final r5c c;
 
-    public v4c(r5c r5cVar) {
-        this.c = r5cVar;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class v4c extends x1 {
+    public static final Parcelable.Creator<v4c> CREATOR = new w1((byte) 3);
+    public int c;
+    public boolean d;
+
+    public v4c(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        boolean z;
+        this.c = parcel.readInt();
+        if (parcel.readInt() != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        this.d = z;
     }
 
     @Override
-    public final void b(androidx.recyclerview.widget.RecyclerView r5, int r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.v4c.b(androidx.recyclerview.widget.RecyclerView, int, int):void");
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

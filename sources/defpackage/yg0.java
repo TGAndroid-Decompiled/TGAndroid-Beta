@@ -17,7 +17,7 @@ public interface yg0 {
 
     void g(int i);
 
-    boolean i();
+    boolean h();
 
     c41 j();
 

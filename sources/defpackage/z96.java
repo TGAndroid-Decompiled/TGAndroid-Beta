@@ -1,24 +1,29 @@
 package defpackage;
-public final class z96 implements Runnable {
-    public final byte a;
-    public final da6 b;
 
-    public z96(da6 da6Var, byte b) {
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.EditText;
+public final class z96 extends EditText {
+    public final byte a;
+
+    public z96(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = da6Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        da6 da6Var = this.b;
-        switch (b) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                da6Var.b();
-                return;
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
             default:
-                da6Var.c();
-                return;
+                if (motionEvent.getAction() == 1) {
+                    setCursorVisible(true);
+                }
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

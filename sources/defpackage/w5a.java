@@ -1,12 +1,22 @@
 package defpackage;
-
-import android.view.View;
-public final class w5a extends zd3 {
+public final class w5a extends od0 implements x5a {
     @Override
-    public final float A(View view) {
-        if (view instanceof c6a) {
-            return 0.6f;
-        }
-        return 0.0f;
+    public final long a() {
+        return -1L;
+    }
+
+    @Override
+    public final long b() {
+        return 0L;
+    }
+
+    @Override
+    public final long f(long j) {
+        return 0L;
+    }
+
+    @Override
+    public final int g() {
+        return -2147483647;
     }
 }

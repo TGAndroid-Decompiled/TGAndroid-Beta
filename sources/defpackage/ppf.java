@@ -1,55 +1,41 @@
 package defpackage;
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-public final class ppf implements hyd {
-    public final WeakReference a;
-    public final bof b = new bof(this);
-
-    public ppf(pif pifVar) {
-        this.a = new WeakReference(pifVar);
-    }
+import java.util.Set;
+public abstract class ppf extends yld implements Set {
+    public transient ckf f;
 
     @Override
-    public final void c(Runnable runnable, Executor executor) {
-        this.b.c(runnable, executor);
-    }
-
-    @Override
-    public final boolean cancel(boolean z) {
-        pif pifVar = (pif) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && pifVar != null) {
-            pifVar.a = null;
-            pifVar.b = null;
-            pifVar.c.i(null);
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
             return true;
         }
-        return cancel;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    if (containsAll(set)) {
+                        return true;
+                    }
+                    return false;
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
     @Override
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override
-    public final boolean isCancelled() {
-        return this.b.a instanceof p4e;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    public final String toString() {
-        return this.b.toString();
-    }
-
-    @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        for (Object obj : this) {
+            if (obj != null) {
+                i = obj.hashCode();
+            } else {
+                i = 0;
+            }
+            i2 += i;
+        }
+        return i2;
     }
 }

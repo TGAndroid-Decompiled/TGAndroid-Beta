@@ -1,33 +1,8 @@
 package defpackage;
-
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class m89 extends bf0 {
-    public final boolean H;
-    public final n89 I;
-
-    public m89(n89 n89Var, Context context, int i) {
-        super(context);
-        this.I = n89Var;
-        this.H = i;
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        n89 n89Var = this.I;
-        p92 p92Var = n89Var.F;
-        aa7 aa7Var = n89.I;
-        if (this.H) {
-            p92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            ocb.h(n89Var.E, canvas, getImageReceiver(), p92Var);
-            return;
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.I.F.a(this, motionEvent);
-    }
+public abstract class m89 {
+    public static final int[] a = {16843173, 16843551, 16844359, 2130968618, 2130968825};
+    public static final int[] b = {2130968787, 2130968788, 2130968789, 2130968790, 2130968791, 2130968792, 2130968793, 2130968794};
+    public static final int[] c = {16844082, 16844083, 16844095, 16844143, 16844144, 2130968785, 2130968795, 2130968796, 2130968797, 2130968997};
+    public static final int[] d = {16843165, 16843166, 16843169, 16843170, 16843171, 16843172, 16843265, 16843275, 16844048, 16844049, 16844050, 16844051};
+    public static final int[] e = {16843173, 16844052};
 }

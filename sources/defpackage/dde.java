@@ -1,54 +1,37 @@
 package defpackage;
-public final class dde extends uye {
-    private static final dde zzh;
-    private static volatile k7f zzi;
-    private int zzc;
-    private kce zzd;
-    private int zze;
-    private uce zzf;
-    private jce zzg;
+
+import java.io.PrintStream;
+public abstract class dde {
+    public static final xef a;
 
     static {
-        ?? uyeVar = new uye();
-        zzh = uyeVar;
-        uye.g(dde.class, uyeVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        k7f k7fVar;
-        switch (tde.a[i - 1]) {
-            case 1:
-                return new uye();
-            case 2:
-                return new qye(zzh);
-            case 3:
-                return new z7f(zzh, "\u0001\u0004\u0000\u0001\u0001\u0011\u0004\u0000\u0000\u0000\u0001ဉ\u0000\u0002င\u0001\u0010ဉ\u0002\u0011ဉ\u0003", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg"});
-            case 4:
-                return zzh;
-            case 5:
-                k7f k7fVar2 = zzi;
-                if (k7fVar2 == null) {
-                    synchronized (dde.class) {
-                        k7f k7fVar3 = zzi;
-                        k7fVar = k7fVar3;
-                        if (k7fVar3 == null) {
-                            ?? obj = new Object();
-                            zzi = obj;
-                            k7fVar = obj;
-                        }
-                    }
-                    return k7fVar;
-                }
-                return k7fVar2;
-            case 6:
-                return (byte) 1;
-            case 7:
-                break;
-            default:
-                h7d.b();
-                break;
+        xef xceVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
+            }
+            if (num != null && num.intValue() >= 19) {
+                xceVar = new xce((byte) 1);
+            } else if (!Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic")) {
+                xceVar = new tde();
+            } else {
+                xceVar = new xce((byte) 0);
+            }
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = xce.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + 133);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            xceVar = new xce((byte) 0);
         }
-        return null;
+        a = xceVar;
     }
 }

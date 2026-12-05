@@ -1,17 +1,17 @@
 package defpackage;
-public final class kfe implements xv7 {
-    public static final kfe a = new Object();
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)));
+import com.google.android.gms.common.api.Status;
+public final class kfe implements zk9 {
+    public final Status a;
+    public final int b;
+
+    public kfe(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Status a() {
+        return this.a;
     }
 }

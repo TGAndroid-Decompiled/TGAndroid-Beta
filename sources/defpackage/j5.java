@@ -8,8 +8,8 @@ public final class j5 {
     public String a;
     public String b;
 
-    public j5(bj2 bj2Var) {
-        Context context = (Context) bj2Var.b;
+    public j5(aj2 aj2Var) {
+        Context context = (Context) aj2Var.b;
         int e = zo2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
         if (e != 0) {
             this.a = "Unity";
@@ -42,19 +42,19 @@ public final class j5 {
         this.b = null;
     }
 
-    public final u59 a() {
+    public final d79 a() {
         if (!"first_party".equals(this.b)) {
             if (this.a != null) {
                 if (this.b != null) {
-                    return new u59(this);
+                    return new d79(this);
                 }
-                pf6.i("Product type must be provided.");
+                zf6.i("Product type must be provided.");
                 return null;
             }
-            pf6.i("Product id must be provided.");
+            zf6.i("Product id must be provided.");
             return null;
         }
-        pf6.i("Serialized doc id must be provided for first party products.");
+        zf6.i("Serialized doc id must be provided for first party products.");
         return null;
     }
 

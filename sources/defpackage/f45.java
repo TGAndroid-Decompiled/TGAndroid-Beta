@@ -1,8 +1,16 @@
 package defpackage;
-public final class f45 implements on5 {
-    public final vu2 a;
 
-    public f45(vu2 vu2Var) {
-        this.a = vu2Var;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+public abstract class f45 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
+
+    public boolean a(tgd tgdVar) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void b() {
+        throw new UnsupportedOperationException();
     }
 }

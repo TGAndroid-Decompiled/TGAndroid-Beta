@@ -1,17 +1,23 @@
 package defpackage;
-public final class xge implements xv7 {
-    public static final xge a = new Object();
+public enum xge {
+    VOID(Void.class),
+    INT(Integer.class),
+    LONG(Long.class),
+    FLOAT(Float.class),
+    DOUBLE(Double.class),
+    BOOLEAN(Boolean.class),
+    STRING(String.class),
+    BYTE_STRING(x7e.class),
+    ENUM(Integer.class),
+    MESSAGE(Object.class);
+    
+    public final Class a;
 
     static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)));
+        x7e x7eVar = x7e.c;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    xge(Class cls) {
+        this.a = cls;
     }
 }

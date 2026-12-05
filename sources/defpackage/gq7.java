@@ -1,30 +1,16 @@
 package defpackage;
+public abstract class gq7 {
+    public static final fq7 a;
+    public static final fq7 b;
 
-import java.util.ArrayList;
-public final class gq7 implements Runnable {
-    public final byte a;
-    public final xq7 b;
-    public final int c;
-    public final u87 d;
-    public final ArrayList e;
-
-    public gq7(xq7 xq7Var, int i, u87 u87Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = xq7Var;
-        this.c = i;
-        this.d = u87Var;
-        this.e = arrayList;
-    }
-
-    @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.w0(this.c, this.d, this.e);
-                return;
-            default:
-                this.b.w0(this.c, this.d, this.e);
-                return;
+    static {
+        f39 f39Var = f39.c;
+        fq7 fq7Var = null;
+        try {
+            fq7Var = (fq7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
+        a = fq7Var;
+        b = new Object();
     }
 }

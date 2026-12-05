@@ -1,25 +1,42 @@
 package defpackage;
+
+import org.telegram.messenger.voip.OpusDred;
 public final class lc7 implements Runnable {
     public final byte a;
-    public final ah7 b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-    public final int f;
-    public final int h;
+    public final boolean[] b;
+    public final Runnable[] c;
 
-    public lc7(ah7 ah7Var, long j, int i, boolean z, int i2, int i3, byte b) {
+    public lc7(boolean[] zArr, Runnable[] runnableArr, byte b) {
         this.a = b;
-        this.b = ah7Var;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = i2;
-        this.h = i3;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lc7.run():void");
+        byte b = this.a;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            case 1:
+                OpusDred.f(zArr, runnableArr);
+                return;
+            default:
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    return;
+                }
+                return;
+        }
     }
 }

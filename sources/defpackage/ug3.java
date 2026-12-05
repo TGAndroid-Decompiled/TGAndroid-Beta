@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class ug3 {
+public interface ug3 {
+    void a();
 }

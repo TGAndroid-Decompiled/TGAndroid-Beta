@@ -1,64 +1,67 @@
 package defpackage;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.nio.charset.Charset;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public abstract class zl5 {
-    public static final Map a;
-    public static final Pattern b;
+import android.text.TextUtils;
+public final class zl5 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    static {
-        HashMap hashMap = new HashMap();
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(zl5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
-            while (true) {
-                String readLine = bufferedReader.readLine();
-                if (readLine != null) {
-                    if (readLine.length() != 0) {
-                        int indexOf = readLine.indexOf("=");
-                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
-                    }
-                } else {
-                    bufferedReader.close();
-                    hashMap.put("NewLine", "\n");
-                    a = hashMap;
-                    b = Pattern.compile("^&#[Xx]?");
-                    return;
-                }
-            }
-        } catch (IOException e) {
-            yt3.f("Failed reading data for HTML named character references", e);
-        }
+    public zl5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    public static String a(String str) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && zl5.class == obj.getClass()) {
+            zl5 zl5Var = (zl5) obj;
+            if (this.a == zl5Var.a && this.b == zl5Var.b && TextUtils.equals(this.c, zl5Var.c) && TextUtils.equals(this.d, zl5Var.d) && TextUtils.equals(this.e, zl5Var.e) && TextUtils.equals(this.f, zl5Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
         int i;
-        Matcher matcher = b.matcher(str);
-        if (matcher.find()) {
-            if (matcher.end() == 2) {
-                i = 10;
-            } else {
-                i = 16;
-            }
-            try {
-                int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), i);
-                if (parseInt == 0) {
-                    return "�";
-                }
-                return new String(Character.toChars(parseInt));
-            } catch (IllegalArgumentException unused) {
-                return "�";
-            }
+        int i2;
+        int i3;
+        int i4 = ((this.a * 31) + this.b) * 31;
+        int i5 = 0;
+        String str = this.c;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
-        String str2 = (String) a.get(zt2.m(1, 1, str));
+        int i6 = (i4 + i) * 31;
+        String str2 = this.d;
         if (str2 != null) {
-            return str2;
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
         }
-        return str;
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.e;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.f;
+        if (str4 != null) {
+            i5 = str4.hashCode();
+        }
+        return i8 + i5;
     }
 }

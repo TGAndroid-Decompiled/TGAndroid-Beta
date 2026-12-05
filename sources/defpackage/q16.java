@@ -1,13 +1,19 @@
 package defpackage;
 
-import android.app.KeyguardManager;
-import android.content.Context;
-public abstract class q16 {
-    public static KeyguardManager a(Context context) {
-        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
+import android.os.Bundle;
+public final class q16 extends c71 {
+    public final rl3 f;
+
+    public q16(Bundle bundle, rl3 rl3Var) {
+        super(bundle);
+        this.f = rl3Var;
     }
 
-    public static boolean b(KeyguardManager keyguardManager) {
-        return keyguardManager.isDeviceSecure();
+    @Override
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (z && !z2) {
+            this.f.removeSelfFromStack();
+        }
     }
 }

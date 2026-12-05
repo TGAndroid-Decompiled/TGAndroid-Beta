@@ -1,10 +1,17 @@
 package defpackage;
-public final class psd {
-    public final t4e a;
-    public final s74 b;
+public final class psd implements gx7 {
+    public static final psd a = new Object();
 
-    public psd(t4e t4eVar, s74 s74Var) {
-        this.a = t4eVar;
-        this.b = s74Var;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

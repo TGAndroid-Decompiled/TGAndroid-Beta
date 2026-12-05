@@ -1,54 +1,58 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.Map;
-public final class csf extends aof {
-    public final transient pid h;
-    public final transient Object[] n;
-    public final transient boolean r;
+import java.util.List;
+import java.util.ListIterator;
+public final class csf extends d3 implements ListIterator {
+    public final m3 e;
 
-    public csf(pid pidVar, Object[] objArr) {
-        super((byte) 2);
-        this.h = pidVar;
-        this.n = objArr;
-        this.r = true;
+    public csf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
         }
-        return false;
     }
 
     @Override
-    public final int h(Object[] objArr) {
-        nif nifVar = this.f;
-        if (nifVar == null) {
-            nifVar = new qrf(this);
-            this.f = nifVar;
-        }
-        return nifVar.h(objArr);
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
     @Override
-    public final Iterator iterator() {
-        nif nifVar = this.f;
-        if (nifVar == null) {
-            nifVar = new qrf(this);
-            this.f = nifVar;
-        }
-        return nifVar.listIterator(0);
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
     }
 
     @Override
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    public csf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

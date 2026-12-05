@@ -51,13 +51,13 @@ public final class xk implements PixelCopy.OnPixelCopyFinishedListener {
                 }
                 return;
             default:
-                ko6 ko6Var = (ko6) this.b;
+                uo6 uo6Var = (uo6) this.b;
                 Bitmap bitmap2 = (Bitmap) this.c;
-                ko6Var.h = false;
-                if (!ko6Var.i && i == 0) {
-                    ko6Var.f = ko6Var.e;
-                    ko6Var.e = bitmap2;
-                    ko6Var.a.run();
+                uo6Var.h = false;
+                if (!uo6Var.i && i == 0) {
+                    uo6Var.f = uo6Var.e;
+                    uo6Var.e = bitmap2;
+                    uo6Var.a.run();
                     return;
                 }
                 return;

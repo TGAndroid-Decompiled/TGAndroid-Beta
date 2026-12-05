@@ -1,57 +1,21 @@
 package defpackage;
+public final class ru5 implements k39, v8a {
+    public final Object a;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.r;
-public final class ru5 extends vu5 {
-    public ImageReceiver a;
-    public float b;
-    public final r c;
+    public ru5(Object obj) {
+        this.a = obj;
+    }
 
-    public ru5(r rVar, Context context) {
-        super(context);
-        this.c = rVar;
-        setWillNotDraw(false);
+    public static ru5 a(Object obj) {
+        if (obj != null) {
+            return new ru5(obj);
+        }
+        b8d.i("instance cannot be null");
+        return null;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        r rVar = this.c;
-        FrameLayout frameLayout = rVar.y;
-        wt9 wt9Var = rVar.x;
-        qu5 qu5Var = rVar.E;
-        super.dispatchDraw(canvas);
-        if (this.a == null) {
-            return;
-        }
-        float f = this.b;
-        if (f < 1.0f) {
-            this.b = Math.min(1.0f, f + 0.064f);
-            invalidate();
-        }
-        canvas.save();
-        canvas.translate(qu5Var.getLeft() + frameLayout.getLeft() + wt9Var.getLeft(), qu5Var.getTop() + frameLayout.getTop() + wt9Var.getTop());
-        if (this.a.N0 != qu5Var.getWidth()) {
-            float width = qu5Var.getWidth() / this.a.N0;
-            canvas.scale(width, width);
-        }
-        ImageReceiver imageReceiver = this.a;
-        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
-        float alpha = this.a.getAlpha();
-        this.a.setAlpha(this.b);
-        this.a.h(canvas, null);
-        this.a.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    @Override
-    public final void setImageReceiver(ImageReceiver imageReceiver) {
-        if (this.a == null) {
-            this.b = 0.0f;
-        }
-        this.a = imageReceiver;
-        invalidate();
+    public final Object mo4get() {
+        return this.a;
     }
 }

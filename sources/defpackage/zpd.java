@@ -1,76 +1,98 @@
 package defpackage;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ResolveInfo;
+import android.content.res.XmlResourceParser;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 public abstract class zpd {
-    public static final void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            for (Object obj2 : (List) obj) {
-                a(sb, i, str, obj2);
-            }
-        } else if (obj instanceof Map) {
-            for (Map.Entry entry : ((Map) obj).entrySet()) {
-                a(sb, i, str, entry);
-            }
-        } else {
-            sb.append('\n');
-            int i2 = 0;
-            for (int i3 = 0; i3 < i; i3++) {
-                sb.append(' ');
-            }
-            sb.append(str);
-            if (obj instanceof String) {
-                sb.append(": \"");
-                ood oodVar = ood.c;
-                sb.append(adf.a(new ood(((String) obj).getBytes(nud.a))));
-                sb.append('\"');
-            } else if (obj instanceof ood) {
-                sb.append(": \"");
-                sb.append(adf.a((ood) obj));
-                sb.append('\"');
-            } else {
-                if (obj instanceof eud) {
-                    sb.append(" {");
-                    b((eud) obj, sb, i + 2);
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
+    public static volatile ArrayList a;
+    public static final Object b = new Object();
+
+    public static String a(XmlResourceParser xmlResourceParser, String str) {
+        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
+        if (attributeValue == null) {
+            return xmlResourceParser.getAttributeValue(null, str);
+        }
+        return attributeValue;
+    }
+
+    public static lla b(XmlResourceParser xmlResourceParser) {
+        String a2 = a(xmlResourceParser, "targetClass");
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        while (true) {
+            int next = xmlResourceParser.next();
+            if (next != 1) {
+                if (next == 2) {
+                    String name = xmlResourceParser.getName();
+                    name.getClass();
+                    if (!name.equals("data")) {
+                        if (name.equals("category")) {
+                            arrayList2.add(a(xmlResourceParser, "name"));
+                        }
+                    } else {
+                        a(xmlResourceParser, "scheme");
+                        a(xmlResourceParser, "host");
+                        a(xmlResourceParser, "port");
+                        a(xmlResourceParser, "path");
+                        a(xmlResourceParser, "pathPattern");
+                        a(xmlResourceParser, "pathPrefix");
+                        arrayList.add(new kla(a(xmlResourceParser, "mimeType")));
                     }
-                } else if (obj instanceof Map.Entry) {
-                    sb.append(" {");
-                    Map.Entry entry2 = (Map.Entry) obj;
-                    int i4 = i + 2;
-                    a(sb, i4, "key", entry2.getKey());
-                    a(sb, i4, "value", entry2.getValue());
-                    sb.append("\n");
-                    while (i2 < i) {
-                        sb.append(' ');
-                        i2++;
-                    }
-                } else {
-                    sb.append(": ");
-                    sb.append(obj.toString());
-                    return;
+                } else if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
+                    break;
                 }
-                sb.append("}");
+            } else {
+                break;
             }
         }
-    }
-
-    public static void b(defpackage.eud r17, java.lang.StringBuilder r18, int r19) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zpd.b(eud, java.lang.StringBuilder, int):void");
-    }
-
-    public static final String c(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < str.length(); i++) {
-            char charAt = str.charAt(i);
-            if (Character.isUpperCase(charAt)) {
-                sb.append("_");
-            }
-            sb.append(Character.toLowerCase(charAt));
+        if (!arrayList.isEmpty() && a2 != null && !arrayList2.isEmpty()) {
+            return new lla((kla[]) arrayList.toArray(new kla[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
         }
-        return sb.toString();
+        return null;
+    }
+
+    public static ArrayList c(Context context) {
+        lla b2;
+        ArrayList arrayList = new ArrayList();
+        Intent intent = new Intent("android.intent.action.MAIN");
+        intent.addCategory("android.intent.category.LAUNCHER");
+        intent.setPackage(context.getPackageName());
+        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
+        if (queryIntentActivities != null) {
+            for (ResolveInfo resolveInfo : queryIntentActivities) {
+                ActivityInfo activityInfo = resolveInfo.activityInfo;
+                Bundle bundle = activityInfo.metaData;
+                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
+                    if (loadXmlMetaData != null) {
+                        while (true) {
+                            try {
+                                int next = loadXmlMetaData.next();
+                                if (next == 1) {
+                                    break;
+                                } else if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
+                                    arrayList2.add(b2);
+                                }
+                            } catch (Exception e) {
+                                Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
+                            }
+                        }
+                        loadXmlMetaData.close();
+                        arrayList.addAll(arrayList2);
+                    } else {
+                        k32.b(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
+                        return null;
+                    }
+                }
+            }
+        }
+        return arrayList;
     }
 }

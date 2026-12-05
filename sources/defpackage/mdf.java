@@ -1,4 +1,4 @@
 package defpackage;
-public abstract class mdf {
-    public static final int a = 0;
+public interface mdf {
+    void a(dkb dkbVar);
 }

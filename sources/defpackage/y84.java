@@ -1,20 +1,16 @@
 package defpackage;
+
+import java.util.ArrayList;
 public final class y84 {
-    public final e94 a;
+    public final ArrayList a;
+    public final mra b;
+    public final int c;
+    public final long d;
 
-    public y84(e94 e94Var) {
-        this.a = e94Var;
-    }
-
-    public final void a() {
-        e94 e94Var = this.a;
-        if (!e94Var.M) {
-            if (e94Var.U) {
-                e94Var.T.getClass();
-            } else if (!e94Var.k0) {
-                return;
-            }
-        }
-        e94Var.h.h(2);
+    public y84(ArrayList arrayList, mra mraVar, int i, long j) {
+        this.a = arrayList;
+        this.b = mraVar;
+        this.c = i;
+        this.d = j;
     }
 }

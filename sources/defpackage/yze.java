@@ -1,22 +1,22 @@
 package defpackage;
-public abstract class yze {
-    public static float a(float f, float f2, float f3) {
-        if (f < f2) {
-            return f2;
-        }
-        if (f > f3) {
-            return f3;
-        }
-        return f;
+
+import android.os.Parcel;
+public abstract class yze extends acd implements e5f {
+    public yze() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    public static int b(int i, int i2, int i3) {
-        if (i < i2) {
-            return i2;
+    @Override
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        if (i > i3) {
-            return i3;
-        }
-        return i;
+        qtd.b(parcel);
+        t((uie) qtd.a(parcel, uie.CREATOR));
+        return true;
     }
 }

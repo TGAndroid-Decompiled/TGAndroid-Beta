@@ -1,15 +1,20 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-public interface g25 {
-    int a();
+import android.view.View;
+public final class g25 implements he9 {
+    public final n25 a;
 
-    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
+    public g25(n25 n25Var) {
+        this.a = n25Var;
+    }
 
-    int f();
+    @Override
+    public final void b(View view) {
+        this.a.i++;
+    }
 
-    int g();
-
-    boolean h();
+    @Override
+    public final void c() {
+        this.a.i++;
+    }
 }

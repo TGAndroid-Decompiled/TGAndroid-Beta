@@ -1,32 +1,25 @@
 package defpackage;
 
-import java.util.List;
+import android.os.Bundle;
 public final class v07 {
-    public final ks5 a;
-    public final int b;
-    public final long c;
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    public v07(List list, int i, long j) {
-        this.a = ks5.q(list);
-        this.b = i;
-        this.c = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public v07(u07 u07Var) {
+        Bundle bundle;
+        this.a = u07Var.a;
+        this.b = u07Var.b;
+        this.c = u07Var.c;
+        this.d = u07Var.d;
+        Bundle bundle2 = u07Var.e;
+        if (bundle2 == null) {
+            bundle = Bundle.EMPTY;
+        } else {
+            bundle = new Bundle(bundle2);
         }
-        if (!(obj instanceof v07)) {
-            return false;
-        }
-        v07 v07Var = (v07) obj;
-        if (this.a.equals(v07Var.a) && this.b == v07Var.b && this.c == v07Var.c) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return qze.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+        this.e = bundle;
     }
 }

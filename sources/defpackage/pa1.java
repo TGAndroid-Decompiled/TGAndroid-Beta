@@ -11,7 +11,7 @@ import org.webrtc.RendererCommon;
 public final class pa1 extends ViewGroup {
     public final oa1 E;
     public final FrameLayout a;
-    public final ksc b;
+    public final ztc b;
     public final int c;
     public final int d;
     public boolean e;
@@ -37,19 +37,19 @@ public final class pa1 extends ViewGroup {
         frameLayout.setOutlineProvider(new bm0(this, (byte) 2));
         frameLayout.setClipToOutline(true);
         frameLayout.setElevation(pl.M(2.0f));
-        ksc kscVar = new ksc(launchActivity, false, true, false, false);
-        this.b = kscVar;
+        ztc ztcVar = new ztc(launchActivity, false, true, false, false);
+        this.b = ztcVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        jsc jscVar = kscVar.d;
-        jscVar.setScalingType(scalingType);
-        jscVar.setEnableHardwareScaler(true);
-        jscVar.setMirror(true);
-        kscVar.b0 = (byte) 0;
-        View view = kscVar.h;
+        ytc ytcVar = ztcVar.d;
+        ytcVar.setScalingType(scalingType);
+        ytcVar.setEnableHardwareScaler(true);
+        ytcVar.setMirror(true);
+        ztcVar.b0 = (byte) 0;
+        View view = ztcVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        frameLayout.addView(kscVar);
+        frameLayout.addView(ztcVar);
         frameLayout.setAlpha(0.0f);
         frameLayout.setScaleX(0.6f);
         frameLayout.setScaleY(0.6f);
@@ -130,10 +130,10 @@ public final class pa1 extends ViewGroup {
             frameLayout.animate().cancel();
             if (z3) {
                 frameLayout.setVisibility(0);
-                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(k63.h).withEndAction(null).start();
+                frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(220L).setInterpolator(j63.h).withEndAction(null).start();
                 return;
             }
-            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(k63.g).withEndAction(new na1(this, (byte) 1)).start();
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(180L).setInterpolator(j63.g).withEndAction(new na1(this, (byte) 1)).start();
         }
     }
 

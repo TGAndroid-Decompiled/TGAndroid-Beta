@@ -1,6 +1,6 @@
 package defpackage;
 public interface dr {
-    void c(int i);
+    void a(int i);
 
-    void e(int i);
+    void p0(int i);
 }

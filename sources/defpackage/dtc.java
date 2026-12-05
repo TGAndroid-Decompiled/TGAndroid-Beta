@@ -1,35 +1,32 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class dtc implements ValueAnimator.AnimatorUpdateListener {
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+public final class dtc implements Runnable {
     public final byte a;
-    public final gtc b;
+    public final VoIPService b;
+    public final TLRPC.TL_error c;
 
-    public dtc(gtc gtcVar, byte b) {
+    public dtc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = gtcVar;
+        this.b = voIPService;
+        this.c = tL_error;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void run() {
         byte b = this.a;
-        gtc gtcVar = this.b;
+        TLRPC.TL_error tL_error = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                gtcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gtcVar.invalidate();
+                voIPService.lambda$startGroupCall$31(tL_error);
                 return;
             case 1:
-                gtcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gtcVar.invalidate();
-                return;
-            case 2:
-                gtcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gtcVar.invalidate();
+                voIPService.lambda$startScreenCapture$62(tL_error);
                 return;
             default:
-                gtcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gtcVar.invalidate();
+                voIPService.lambda$startGroupCall$25(tL_error);
                 return;
         }
     }

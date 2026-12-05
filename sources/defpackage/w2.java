@@ -47,7 +47,7 @@ public class w2 implements Iterator {
                     this.b = i + 1;
                     return ((z2) obj).get(i);
                 }
-                w95.o();
+                ea5.o();
                 return null;
             case 1:
                 try {
@@ -76,10 +76,10 @@ public class w2 implements Iterator {
                         this.b++;
                         return obj2;
                     }
-                    pf6.i("String must not be empty");
+                    zf6.i("String must not be empty");
                     return null;
                 }
-                pf6.i("Object must not be null");
+                zf6.i("Object must not be null");
                 return null;
         }
     }
@@ -111,7 +111,7 @@ public class w2 implements Iterator {
                     fzVar.c[i5] = null;
                     return;
                 }
-                pf6.i("Must be false");
+                zf6.i("Must be false");
                 return;
         }
     }

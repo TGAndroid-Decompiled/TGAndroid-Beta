@@ -1,35 +1,51 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 public final class tq5 implements Runnable {
-    public final byte a;
-    public final uq5 b;
-    public final long c;
-    public final long d;
+    public final byte a = 0;
+    public final String b;
+    public final int c;
+    public final boolean d;
 
-    public tq5(uq5 uq5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = uq5Var;
-        this.c = j;
-        this.d = j2;
+    public tq5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
     @Override
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
             case 0:
-                uq5 uq5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = uq5Var.i.u;
-                String str = uq5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                pl.e3(new tq5(uq5Var, j, j2, (byte) 1));
+                rt7.f(i).k(142, str, Boolean.valueOf(z));
                 return;
             default:
-                uq5 uq5Var2 = this.b;
-                es7.f(uq5Var2.h).k(142, uq5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                q8d q8dVar = (q8d) t8d.a.get(str);
+                if (q8dVar != null && q8dVar.v != null) {
+                    if (t8d.g.contains(q8dVar)) {
+                        q8dVar.M = i;
+                        q8dVar.v.m(i);
+                        return;
+                    }
+                    q8dVar.M = i;
+                    q8dVar.N = z;
+                    ArrayList arrayList = t8d.f;
+                    arrayList.remove(q8dVar);
+                    arrayList.add(q8dVar);
+                    t8d.o();
+                    return;
+                }
                 return;
         }
+    }
+
+    public tq5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

@@ -1,40 +1,45 @@
 package defpackage;
-public final class ze9 extends us5 {
-    public static final ze9 n;
-    public final transient uv7 e;
-    public final transient int f;
-    public transient ts5 h;
 
-    static {
-        ?? obj = new Object();
-        obj.d(3);
-        n = new ze9(obj);
-    }
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ze9 extends FrameLayout {
+    public View a;
 
-    public ze9(uv7 uv7Var) {
-        this.e = uv7Var;
-        long j = 0;
-        int i = 0;
-        while (true) {
-            int i2 = uv7Var.c;
-            if (i < i2) {
-                v2f.j(i, i2);
-                j += uv7Var.b[i];
-                i++;
-            } else {
-                this.f = twe.d(j);
-                return;
+    @Override
+    public final void onMeasure(int i, int i2) {
+        View view = this.a;
+        if (view == null) {
+            ViewParent parent = getParent();
+            while (true) {
+                if (parent instanceof View) {
+                    if (parent instanceof RecyclerView) {
+                        view = (RecyclerView) parent;
+                        break;
+                    }
+                    parent = parent.getParent();
+                } else {
+                    view = null;
+                    break;
+                }
             }
         }
+        int i3 = 0;
+        if (view != null) {
+            i3 = Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom());
+        }
+        if (i3 > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(i3, 1073741824);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), i2);
     }
 
-    @Override
-    public final boolean m() {
-        throw null;
-    }
-
-    @Override
-    public final int size() {
-        return this.f;
+    public void setViewportView(View view) {
+        if (this.a == view) {
+            return;
+        }
+        this.a = view;
+        requestLayout();
     }
 }

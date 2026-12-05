@@ -1,21 +1,8 @@
 package defpackage;
+public final class ued extends f45 {
+    public final a45 b;
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
-public final class ued implements rb8 {
-    public final BasePendingResult a;
-    public final qib b;
-
-    public ued(qib qibVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(qibVar);
-        this.b = qibVar;
-    }
-
-    @Override
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    public ued(a45 a45Var) {
+        this.b = a45Var;
     }
 }

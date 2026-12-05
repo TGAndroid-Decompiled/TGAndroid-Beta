@@ -8,15 +8,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.window.OnBackInvokedDispatcher;
-public class is2 extends Dialog implements g76, fz9 {
-    public i76 a;
+public class is2 extends Dialog implements p76, m0a {
+    public r76 a;
     public final ey b;
-    public final tw7 c;
+    public final cy7 c;
 
     public is2(Context context, int i) {
         super(context, i);
         this.b = new ey(this);
-        this.c = new tw7(new ce2(this, (byte) 13));
+        this.c = new cy7(new be2(this, (byte) 13));
     }
 
     public static final void b(is2 is2Var) {
@@ -54,14 +54,14 @@ public class is2 extends Dialog implements g76, fz9 {
     }
 
     @Override
-    public final i76 m() {
-        i76 i76Var = this.a;
-        if (i76Var == null) {
-            i76 i76Var2 = new i76(this);
-            this.a = i76Var2;
-            return i76Var2;
+    public final r76 m() {
+        r76 r76Var = this.a;
+        if (r76Var == null) {
+            r76 r76Var2 = new r76(this);
+            this.a = r76Var2;
+            return r76Var2;
         }
-        return i76Var;
+        return r76Var;
     }
 
     @Override
@@ -75,18 +75,18 @@ public class is2 extends Dialog implements g76, fz9 {
         if (Build.VERSION.SDK_INT >= 33) {
             OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
             onBackInvokedDispatcher.getClass();
-            tw7 tw7Var = this.c;
-            tw7Var.getClass();
-            tw7Var.e = onBackInvokedDispatcher;
-            tw7Var.b(tw7Var.g);
+            cy7 cy7Var = this.c;
+            cy7Var.getClass();
+            cy7Var.e = onBackInvokedDispatcher;
+            cy7Var.b(cy7Var.g);
         }
         this.b.g(bundle);
-        i76 i76Var = this.a;
-        if (i76Var == null) {
-            i76Var = new i76(this);
-            this.a = i76Var;
+        r76 r76Var = this.a;
+        if (r76Var == null) {
+            r76Var = new r76(this);
+            this.a = r76Var;
         }
-        i76Var.e(w66.ON_CREATE);
+        r76Var.e(f76.ON_CREATE);
     }
 
     @Override
@@ -100,22 +100,22 @@ public class is2 extends Dialog implements g76, fz9 {
     @Override
     public final void onStart() {
         super.onStart();
-        i76 i76Var = this.a;
-        if (i76Var == null) {
-            i76Var = new i76(this);
-            this.a = i76Var;
+        r76 r76Var = this.a;
+        if (r76Var == null) {
+            r76Var = new r76(this);
+            this.a = r76Var;
         }
-        i76Var.e(w66.ON_RESUME);
+        r76Var.e(f76.ON_RESUME);
     }
 
     @Override
     public void onStop() {
-        i76 i76Var = this.a;
-        if (i76Var == null) {
-            i76Var = new i76(this);
-            this.a = i76Var;
+        r76 r76Var = this.a;
+        if (r76Var == null) {
+            r76Var = new r76(this);
+            this.a = r76Var;
         }
-        i76Var.e(w66.ON_DESTROY);
+        r76Var.e(f76.ON_DESTROY);
         this.a = null;
         super.onStop();
     }

@@ -1,27 +1,32 @@
 package defpackage;
-public final class u47 implements Runnable {
-    public final byte a;
-    public final d57 b;
 
-    public u47(d57 d57Var, byte b) {
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
+public final class u47 implements NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+    public final MediaStream b;
+    public final long c;
+    public final VideoTrack d;
+
+    public u47(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
         this.a = b;
-        this.b = d57Var;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        d57 d57Var = this.b;
-        switch (b) {
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
             case 0:
-                d57Var.e();
-                return;
-            case 1:
-                d57.k(d57Var.q, true, true);
-                return;
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
             default:
-                d57Var.e();
-                return;
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
     }
 }

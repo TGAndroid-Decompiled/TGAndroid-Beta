@@ -1,93 +1,44 @@
 package defpackage;
-
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Intent;
-import android.graphics.RectF;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
-public final class nu8 implements Runnable {
+public final class nu8 extends hwa {
     public final byte a;
-    public final ProfileActivity b;
-    public final TLRPC.User c;
+    public final long b;
+    public final long c;
 
-    public nu8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
+    public nu8(long j, long j2, byte b) {
         this.a = b;
-        this.b = profileActivity;
-        this.c = user;
+        switch (b) {
+            case 1:
+                this.b = j;
+                this.c = j2;
+                return;
+            default:
+                this.b = j2;
+                this.c = j;
+                return;
+        }
+    }
+
+    public static long d(long j, l48 l48Var) {
+        long A = l48Var.A();
+        if ((128 & A) != 0) {
+            return ((((A & 1) << 32) | l48Var.C()) + j) & 8589934591L;
+        }
+        return -9223372036854775807L;
     }
 
     @Override
-    public final void run() {
-        boolean z;
-        boolean z2;
+    public final String toString() {
         switch (this.a) {
             case 0:
-                ProfileActivity profileActivity = this.b;
-                TLRPC.User user = this.c;
-                RectF rectF = ProfileActivity.a7;
-                profileActivity.presentFragment(cw1.ga(user.id));
-                return;
-            case 1:
-                ProfileActivity profileActivity2 = this.b;
-                TLRPC.User user2 = this.c;
-                RectF rectF2 = ProfileActivity.a7;
-                if (profileActivity2.getParentActivity() != null) {
-                    TLRPC.UserFull userFull = profileActivity2.w2;
-                    if (userFull != null && userFull.video_calls_available) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    brc.m(user2, false, z, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
-                    return;
-                }
-                return;
-            case 2:
-                ProfileActivity profileActivity3 = this.b;
-                TLRPC.User user3 = this.c;
-                RectF rectF3 = ProfileActivity.a7;
-                if (profileActivity3.getParentActivity() != null) {
-                    TLRPC.UserFull userFull2 = profileActivity3.w2;
-                    if (userFull2 != null && userFull2.video_calls_available) {
-                        z2 = true;
-                    } else {
-                        z2 = false;
-                    }
-                    brc.m(user3, true, z2, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
-                    return;
-                }
-                return;
-            case 3:
-                ProfileActivity profileActivity4 = this.b;
-                TLRPC.User user4 = this.c;
-                RectF rectF4 = ProfileActivity.a7;
-                try {
-                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
-                    intent.addFlags(268435456);
-                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
-                    return;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                    return;
-                }
+                StringBuilder sb = new StringBuilder("SCTE-35 PrivateCommand { ptsAdjustment=");
+                sb.append(this.b);
+                sb.append(", identifier= ");
+                return wx6.q(sb, this.c, " }");
             default:
-                ProfileActivity profileActivity5 = this.b;
-                TLRPC.User user5 = this.c;
-                RectF rectF5 = ProfileActivity.a7;
-                try {
-                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
-                    if (pl.E3()) {
-                        c41.b0(profileActivity5).i(qf6.M0(2131747009, null)).j();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
+                StringBuilder sb2 = new StringBuilder("SCTE-35 TimeSignalCommand { ptsTime=");
+                sb2.append(this.b);
+                sb2.append(", playbackPositionUs= ");
+                return wx6.q(sb2, this.c, " }");
         }
     }
 }

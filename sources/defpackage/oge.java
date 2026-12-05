@@ -1,6 +1,17 @@
 package defpackage;
+public final class oge implements gx7 {
+    public static final oge a = new Object();
 
-import java.util.List;
-public interface oge extends List {
-    Object zza();
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

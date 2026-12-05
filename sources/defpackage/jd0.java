@@ -19,7 +19,7 @@ public final class jd0 extends Drawable {
     public final int e;
     public final int f;
     public final float g;
-    public final ab6 c = new ab6(new vu2(this), k63.h, 380);
+    public final kb6 c = new kb6(new p35(this), j63.h, 380);
     public final ArrayList h = new ArrayList();
     public int i = 255;
 
@@ -72,10 +72,10 @@ public final class jd0 extends Drawable {
         if (!bounds.isEmpty() && this.i != 0) {
             float f = bounds.left;
             float f2 = bounds.top;
-            ab6 ab6Var = this.c;
-            canvas.saveLayer(f, f2, f + ab6Var.d.f.a, f2 + this.e, null);
-            for (int size = ab6Var.b.size() - 1; size >= 0; size--) {
-                xa6 i = ab6Var.i(size);
+            kb6 kb6Var = this.c;
+            canvas.saveLayer(f, f2, f + kb6Var.d.f.a, f2 + this.e, null);
+            for (int size = kb6Var.b.size() - 1; size >= 0; size--) {
+                hb6 i = kb6Var.i(size);
                 RectF b = i.b();
                 Object obj = i.a;
                 float f3 = i.f.a;
@@ -87,7 +87,7 @@ public final class jd0 extends Drawable {
                 float f7 = f2 + f5;
                 canvas.save();
                 canvas.scale(c, c, f6, f7);
-                canvas.drawCircle(f6, f7, f5 + this.g, wtb.Gm);
+                canvas.drawCircle(f6, f7, f5 + this.g, lvb.Gm);
                 id0 id0Var = (id0) obj;
                 id0Var.a.i0(f4, f2, width, width);
                 id0Var.a.setAlpha((this.i / 255.0f) * i.c());
@@ -100,15 +100,15 @@ public final class jd0 extends Drawable {
 
     public final void d(List list, boolean z) {
         id0 id0Var;
-        ab6 ab6Var = this.c;
+        kb6 kb6Var = this.c;
         if (list != null && !list.isEmpty()) {
             if (!z) {
-                ab6Var.m(null, false);
+                kb6Var.m(null, false);
             }
             ArrayList arrayList = new ArrayList(list.size());
             Iterator it = list.iterator();
             while (it.hasNext()) {
-                long n = vh3.n((TLRPC.Peer) it.next());
+                long n = uh3.n((TLRPC.Peer) it.next());
                 ArrayList arrayList2 = this.h;
                 int size = arrayList2.size();
                 int i = 0;
@@ -151,7 +151,7 @@ public final class jd0 extends Drawable {
                 pc0 pc0Var = id0Var2.b;
                 if (id0Var2.c != n) {
                     id0Var2.c = n;
-                    TLObject b2 = ah7.s1(this.b).b2(n);
+                    TLObject b2 = kh7.s1(this.b).b2(n);
                     if (b2 != null) {
                         pc0Var.o(b2);
                         imageReceiver.U(b2, pc0Var, null);
@@ -166,10 +166,10 @@ public final class jd0 extends Drawable {
                     imageReceiver.I();
                 }
             }
-            ab6Var.m(arrayList, z);
+            kb6Var.m(arrayList, z);
             return;
         }
-        ab6Var.m(null, z);
+        kb6Var.m(null, z);
     }
 
     @Override

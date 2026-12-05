@@ -1,19 +1,151 @@
 package defpackage;
-public final class cc3 implements ac6 {
-    public final byte a = 0;
-    public final imc b;
+
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.lang.reflect.Constructor;
+import java.util.Set;
+import org.scilab.forge.jlatexmath.XMLResourceParseException;
+import org.webrtc.DtmfSender;
+import org.webrtc.NativeLifecycleLock;
+public final class cc3 implements kc6, ks2, nd, gwb, hwb, rt3, NativeLifecycleLock.NativePointerCallable {
+    public final byte a;
+
+    public static void b(String str, String str2, String str3, String str4) {
+        throw new XMLResourceParseException(str, str2, str3, str4);
+    }
+
+    @Override
+    public final Object X(rn2 rn2Var) {
+        Set G = rn2Var.G(ya0.class);
+        p35 p35Var = p35.b;
+        if (p35Var == null) {
+            synchronized (p35.class) {
+                p35Var = p35.b;
+                if (p35Var == null) {
+                    p35Var = new p35((byte) 0);
+                    p35.b = p35Var;
+                }
+            }
+        }
+        return new mf3(G, p35Var);
+    }
+
+    public final Constructor a() {
+        switch (this.a) {
+            case 12:
+                if (!Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
+                    return null;
+                }
+                return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(ea4.class).getConstructor(Integer.TYPE);
+            default:
+                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(ea4.class).getConstructor(null);
+        }
+    }
+
+    @Override
+    public final Object call(long j) {
+        Boolean lambda$canInsertDtmf$0;
+        String lambda$tones$2;
+        Integer lambda$duration$3;
+        switch (this.a) {
+            case 27:
+                lambda$canInsertDtmf$0 = DtmfSender.lambda$canInsertDtmf$0(j);
+                return lambda$canInsertDtmf$0;
+            case 28:
+                lambda$tones$2 = DtmfSender.lambda$tones$2(j);
+                return lambda$tones$2;
+            default:
+                lambda$duration$3 = DtmfSender.lambda$duration$3(j);
+                return lambda$duration$3;
+        }
+    }
+
+    @Override
+    public final void e(int i, View view) {
+        Drawable background = view.getBackground();
+        if (background instanceof qo2) {
+            Drawable drawable = ((qo2) background).a;
+            if (drawable instanceof ColorDrawable) {
+                ((ColorDrawable) drawable).setColor(i);
+                view.invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final int f(View view) {
+        Drawable background = view.getBackground();
+        if (background instanceof qo2) {
+            Drawable drawable = ((qo2) background).a;
+            if (drawable instanceof ColorDrawable) {
+                return ((ColorDrawable) drawable).getColor();
+            }
+            return 0;
+        }
+        return 0;
+    }
 
     @Override
     public final void invoke(Object obj) {
+        dk dkVar = (dk) obj;
         switch (this.a) {
             case 0:
-                imc imcVar = this.b;
-                ((dk) obj).s(imcVar);
-                int i = imcVar.a;
+                dkVar.getClass();
+                return;
+            case 1:
+                dkVar.getClass();
+                return;
+            case 2:
+                dkVar.getClass();
+                return;
+            case 3:
+                dkVar.getClass();
+                return;
+            case 4:
+                dkVar.getClass();
+                return;
+            case 5:
+                dkVar.getClass();
+                return;
+            case 6:
+                dkVar.getClass();
+                return;
+            case 7:
+                dkVar.getClass();
+                return;
+            case 8:
+                dkVar.getClass();
+                return;
+            case 9:
+                dkVar.getClass();
+                return;
+            case 10:
+                dkVar.getClass();
                 return;
             default:
-                ((hl8) obj).a(this.b);
+                dkVar.getClass();
                 return;
         }
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        switch (this.a) {
+            case 17:
+                kh7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
+                return;
+            default:
+                kh7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
+                return;
+        }
+    }
+
+    public cc3(byte b) {
+        this.a = b;
+    }
+
+    @Override
+    public final void release() {
     }
 }

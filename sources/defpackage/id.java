@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class id extends vsb {
+public final class id extends iub {
     public final byte d;
 
     public id(Context context, byte b) {
@@ -60,19 +60,19 @@ public final class id extends vsb {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(wtb.H0(pl.M(20.0f), i));
+                setBackground(lvb.H0(pl.M(20.0f), i));
                 return;
             case 1:
                 super.setTextColor(i);
-                setBackground(wtb.H0(pl.M(20.0f), i));
+                setBackground(lvb.H0(pl.M(20.0f), i));
                 return;
             case 2:
                 super.setTextColor(i);
-                setBackground(wtb.H0(pl.M(20.0f), i));
+                setBackground(lvb.H0(pl.M(20.0f), i));
                 return;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(wtb.H0(pl.M(20.0f), i));
+                setBackgroundDrawable(lvb.H0(pl.M(20.0f), i));
                 return;
         }
     }

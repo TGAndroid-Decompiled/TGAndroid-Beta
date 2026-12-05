@@ -1,96 +1,56 @@
 package defpackage;
 
-import android.content.Context;
+import android.view.View;
+import android.widget.ScrollView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-public final class gb2 extends l06 {
-    public final Context x;
-    public final kb2 y;
+public final class gb2 implements hd9 {
+    public final ib2 a;
 
-    public gb2(kb2 kb2Var, Context context, TLRPC.Chat chat, Context context2) {
-        super(context, chat);
-        this.y = kb2Var;
-        this.x = context2;
+    public gb2(ib2 ib2Var) {
+        this.a = ib2Var;
     }
 
     @Override
-    public final boolean a(final boolean z, j06 j06Var) {
-        TLRPC.ChatFull chatFull;
-        int i;
-        String str;
-        stb stbVar;
-        kb2 kb2Var = this.y;
-        if (!kb2Var.W || (chatFull = kb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
-            return true;
-        }
-        if (kb2Var.b0) {
-            if (z) {
-                str = "ApproveNewMembersEnableForLinksChannel";
+    public final void c(int i, View view) {
+        TLRPC.TL_username tL_username;
+        int i2;
+        int i3;
+        int i4;
+        ib2 ib2Var = this.a;
+        jb2 jb2Var = ib2Var.i3;
+        if ((view instanceof sf1) && (tL_username = ((sf1) view).w) != null) {
+            if (tL_username.editable) {
+                if (jb2Var.fragmentView instanceof ScrollView) {
+                    jb2Var.a.smoothScrollTo(0, jb2Var.E.getTop() - pl.M(128.0f));
+                }
+                jb2Var.b.requestFocus();
+                pl.G3(jb2Var.b);
+                return;
+            }
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, jb2Var.getResourceProvider(), ib2Var.getContext());
+            if (tL_username.active) {
+                i2 = 2131743260;
             } else {
-                str = "ApproveNewMembersDisableForLinksChannel";
+                i2 = 2131743267;
             }
-        } else if (z) {
-            str = "ApproveNewMembersEnableForLinks";
-        } else {
-            str = "ApproveNewMembersDisableForLinks";
+            String M0 = ag6.M0(i2, null);
+            qd qdVar = alertDialog$Builder.a;
+            qdVar.S = M0;
+            if (tL_username.active) {
+                i3 = 2131743259;
+            } else {
+                i3 = 2131743266;
+            }
+            qdVar.U = ag6.M0(i3, null);
+            if (tL_username.active) {
+                i4 = 2131749071;
+            } else {
+                i4 = 2131745025;
+            }
+            alertDialog$Builder.j(ag6.M0(i4, null), new qe(this, tL_username, view, (byte) 27));
+            alertDialog$Builder.g(ag6.M0(2131752562, null), new k32((byte) 9));
+            alertDialog$Builder.o();
         }
-        Context context = this.x;
-        stbVar = ((e) kb2Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String M0 = qf6.M0(2131754189, null);
-        qd qdVar = alertDialog$Builder.a;
-        qdVar.S = M0;
-        qdVar.U = pl.U2(qf6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(qf6.M0(2131754191, null), new nd(this) {
-            public final gb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void n(qd qdVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                gb2 gb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = true;
-                        return;
-                    default:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        alertDialog$Builder.g(qf6.M0(2131754190, null), new nd(this) {
-            public final gb2 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final void n(qd qdVar2, int i2) {
-                byte b = r3;
-                boolean z2 = z;
-                gb2 gb2Var = this.b;
-                switch (b) {
-                    case 0:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = true;
-                        return;
-                    default:
-                        gb2Var.setJoinRequest(z2);
-                        gb2Var.y.X = false;
-                        return;
-                }
-            }
-        });
-        kb2Var.showDialog(qdVar);
-        return false;
     }
 }

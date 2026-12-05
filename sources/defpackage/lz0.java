@@ -6,7 +6,7 @@ public final class lz0 {
     public boolean d;
     public boolean e;
     public int f;
-    public stb g;
+    public hvb g;
 
     public lz0(lz0 lz0Var) {
         this.a = lz0Var.a;

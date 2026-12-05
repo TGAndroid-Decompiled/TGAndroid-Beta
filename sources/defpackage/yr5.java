@@ -1,56 +1,37 @@
 package defpackage;
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-public final class yr5 implements wb6 {
-    public static final yr5 b = new yr5(null);
-    public static final h66 c = new h66(yr5.class, (byte) 0);
-    public final Object a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class yr5 extends ij8 {
+    public final ArrayList a;
+    public final bs5 b;
 
-    public yr5(Object obj) {
-        this.a = obj;
+    public yr5(bs5 bs5Var, ArrayList arrayList) {
+        this.b = bs5Var;
+        this.a = arrayList;
     }
 
     @Override
-    public final void b(Runnable runnable, Executor executor) {
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            Logger a = c.a();
-            Level level = Level.SEVERE;
-            a.log(level, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+    public final void L(int i, emc emcVar, boolean z, int i2, int i3, boolean z2) {
+        this.b.s((ws6) this.a.get(0));
+    }
+
+    @Override
+    public final pj8 M(e97 e97Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        as5 as5Var = this.b.b;
+        if (as5Var == null) {
+            return null;
         }
+        return as5Var.getCloseIntoObject();
     }
 
     @Override
-    public final boolean cancel(boolean z) {
+    public final boolean T() {
         return false;
     }
 
     @Override
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override
-    public final boolean isCancelled() {
+    public final boolean y() {
         return false;
-    }
-
-    @Override
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
-    }
-
-    @Override
-    public final Object get() {
-        return this.a;
     }
 }

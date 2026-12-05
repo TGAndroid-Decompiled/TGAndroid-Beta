@@ -1,34 +1,27 @@
 package defpackage;
-public enum p0c extends q2c {
-    public p0c() {
-        super("ScriptDataEscapedDash", 22);
+public final class p0c implements Runnable {
+    public final byte a;
+    public final y0c b;
+
+    public p0c(y0c y0cVar, byte b) {
+        this.a = b;
+        this.b = y0cVar;
     }
 
     @Override
-    public final void c(a0c a0cVar, kl1 kl1Var) {
-        if (kl1Var.j()) {
-            a0cVar.l(this);
-            a0cVar.c = q2c.a;
-            return;
-        }
-        char d = kl1Var.d();
-        o0c o0cVar = q2c.L;
-        if (d != 0) {
-            if (d != '-') {
-                if (d != '<') {
-                    a0cVar.f(d);
-                    a0cVar.c = o0cVar;
-                    return;
-                }
-                a0cVar.c = q2c.O;
+    public final void run() {
+        byte b = this.a;
+        y0c y0cVar = this.b;
+        switch (b) {
+            case 0:
+                y0cVar.b(false);
                 return;
-            }
-            a0cVar.f(d);
-            a0cVar.c = q2c.N;
-            return;
+            case 1:
+                y0cVar.c();
+                return;
+            default:
+                y0cVar.b(false);
+                return;
         }
-        a0cVar.m(this);
-        a0cVar.f((char) 65533);
-        a0cVar.c = o0cVar;
     }
 }

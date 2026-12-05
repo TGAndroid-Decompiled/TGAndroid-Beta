@@ -1,58 +1,17 @@
 package defpackage;
-public final class tsd extends gtd {
-    public final transient gtd r;
+public final class tsd implements gx7 {
+    public static final tsd a = new Object();
 
-    public tsd(gtd gtdVar) {
-        super((byte) 4);
-        this.r = gtdVar;
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)));
     }
 
     @Override
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override
-    public final Object get(int i) {
-        gtd gtdVar = this.r;
-        xbf.a(i, gtdVar.size());
-        return gtdVar.get((gtdVar.size() - 1) - i);
-    }
-
-    @Override
-    public final int indexOf(Object obj) {
-        gtd gtdVar = this.r;
-        int lastIndexOf = gtdVar.lastIndexOf(obj);
-        if (lastIndexOf < 0) {
-            return -1;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return (gtdVar.size() - 1) - lastIndexOf;
-    }
-
-    @Override
-    public final int lastIndexOf(Object obj) {
-        gtd gtdVar = this.r;
-        int indexOf = gtdVar.indexOf(obj);
-        if (indexOf < 0) {
-            return -1;
-        }
-        return (gtdVar.size() - 1) - indexOf;
-    }
-
-    @Override
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override
-    public final gtd y() {
-        return this.r;
-    }
-
-    @Override
-    public final gtd subList(int i, int i2) {
-        gtd gtdVar = this.r;
-        xbf.b(i, i2, gtdVar.size());
-        return gtdVar.subList(gtdVar.size() - i2, gtdVar.size() - i).y();
+        throw new ClassCastException();
     }
 }

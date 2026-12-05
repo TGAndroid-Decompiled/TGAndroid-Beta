@@ -1,45 +1,32 @@
 package defpackage;
 
-import android.app.Activity;
-public final class lf7 implements Runnable {
-    public final byte a;
-    public final Activity b;
-    public final qd c;
+import org.telegram.tgnet.TLRPC;
+public final class lf7 implements tj7 {
+    public final kh7 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
+    public final TLRPC.InputPeer e;
+    public final long f;
 
-    public lf7(Activity activity, qd qdVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = qdVar;
+    public lf7(kh7 kh7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = kh7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qd qdVar = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        qdVar.dismiss();
-                        return;
-                    } catch (Exception e) {
-                        ve4.g(e, true);
-                        return;
-                    }
-                }
-                return;
-            default:
-                try {
-                    if (!activity.isFinishing()) {
-                        qdVar.dismiss();
-                        return;
-                    }
-                    return;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
+    public final void a(int i) {
+        kh7 kh7Var = this.a;
+        long e = kh7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            kh7Var.F1().b();
         }
+        kh7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        kh7Var.H(1);
     }
 }

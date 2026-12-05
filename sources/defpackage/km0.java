@@ -2,7 +2,7 @@ package defpackage;
 
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
-public final class km0 implements lm0, ac6, v17, lv2, NativeLifecycleLock.NativePointerCallable {
+public final class km0 implements lm0, kc6, f27, kv2, NativeLifecycleLock.NativePointerCallable {
     public final byte a;
     public final int b;
     public final int c;
@@ -17,17 +17,17 @@ public final class km0 implements lm0, ac6, v17, lv2, NativeLifecycleLock.Native
     public final void accept(Object obj) {
         switch (this.a) {
             case 4:
-                ((ul8) obj).J(this.b, this.c);
+                ((bn8) obj).J(this.b, this.c);
                 return;
             default:
-                ((ul8) obj).s0(this.b, this.c);
+                ((bn8) obj).s0(this.b, this.c);
                 return;
         }
     }
 
     @Override
-    public final void b(t07 t07Var, int i) {
-        t07Var.c(i, this.b, this.c);
+    public final void b(e17 e17Var, int i) {
+        e17Var.c(i, this.b, this.c);
     }
 
     @Override
@@ -41,16 +41,16 @@ public final class km0 implements lm0, ac6, v17, lv2, NativeLifecycleLock.Native
     public final void invoke(Object obj) {
         switch (this.a) {
             case 1:
-                ((hl8) obj).M(this.b, this.c);
+                ((om8) obj).M(this.b, this.c);
                 return;
             default:
-                ((hl8) obj).M(this.b, this.c);
+                ((om8) obj).M(this.b, this.c);
                 return;
         }
     }
 
     @Override
-    public final int l(stb stbVar, boolean z) {
+    public final int k(hvb hvbVar, boolean z) {
         if (z) {
             return this.b;
         }

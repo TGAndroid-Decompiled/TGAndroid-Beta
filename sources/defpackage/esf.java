@@ -1,37 +1,37 @@
 package defpackage;
 
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.ArrayList;
-public abstract class esf {
-    public static final ki6 a = new ki6("MediaSessionUtils", null);
+import android.os.Parcelable;
+public final class esf extends c4 {
+    public static final Parcelable.Creator<esf> CREATOR = new tsf((byte) 5);
+    public final boolean a;
 
-    public static ArrayList a(m4e m4eVar) {
-        try {
-            Parcel T = m4eVar.T(m4eVar.R(), 3);
-            ArrayList createTypedArrayList = T.createTypedArrayList(qr7.CREATOR);
-            T.recycle();
-            return createTypedArrayList;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getNotificationActions", m4e.class.getSimpleName()};
-            ki6 ki6Var = a;
-            Log.e(ki6Var.a, ki6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
-        }
+    public esf(boolean z) {
+        this.a = z;
     }
 
-    public static int[] b(m4e m4eVar) {
-        try {
-            Parcel T = m4eVar.T(m4eVar.R(), 4);
-            int[] createIntArray = T.createIntArray();
-            T.recycle();
-            return createIntArray;
-        } catch (RemoteException e) {
-            Object[] objArr = {"getCompactViewActionIndices", m4e.class.getSimpleName()};
-            ki6 ki6Var = a;
-            Log.e(ki6Var.a, ki6Var.d("Unable to call %s on %s.", objArr), e);
-            return null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if ((obj instanceof esf) && this.a == ((esf) obj).a) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        if (this.a) {
+            return 1;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

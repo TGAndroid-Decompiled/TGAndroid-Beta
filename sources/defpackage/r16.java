@@ -1,3 +1,4 @@
 package defpackage;
-public final class r16 extends Exception {
+public interface r16 {
+    void a(int i);
 }

@@ -1,8 +1,18 @@
 package defpackage;
-public final class ck7 extends sb3 {
-    public long r;
+public enum ck7 implements c39 {
+    UNKNOWN(0),
+    DATA_MESSAGE(1),
+    TOPIC(2),
+    DISPLAY_NOTIFICATION(3);
+    
+    public final byte a;
 
-    public ck7() {
-        super(1, 0);
+    ck7(int i) {
+        this.a = i;
+    }
+
+    @Override
+    public final int a() {
+        return this.a;
     }
 }

@@ -1,20 +1,33 @@
 package defpackage;
-public final class ntc {
-    public String a;
-    public boolean b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public boolean m;
-    public float n;
-    public float o;
-    public int p;
-    public boolean q;
+
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
+public final class ntc implements Runnable {
+    public final byte a;
+    public final VoIPService b;
+    public final HashSet c;
+    public final String d;
+
+    public ntc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                return;
+            default:
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                return;
+        }
+    }
 }

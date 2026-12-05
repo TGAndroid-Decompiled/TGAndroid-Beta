@@ -22,7 +22,7 @@ public abstract class pe0 {
         synchronized (pe0.class) {
             executorService = a;
             if (executorService == null) {
-                String str = hic.a;
+                String str = wjc.a;
                 executorService = Executors.newSingleThreadExecutor(new ht2("ExoPlayer:BackgroundExecutor", (byte) 1));
                 a = executorService;
             }

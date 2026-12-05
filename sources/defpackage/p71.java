@@ -5,18 +5,18 @@ public final class p71 extends ly0 {
     public static final int i1 = 0;
     public final byte h1;
 
-    public p71(int i, stb stbVar, Context context, boolean z) {
-        super(i, stbVar, context, z);
+    public p71(int i, hvb hvbVar, Context context, boolean z) {
+        super(i, hvbVar, context, z);
         this.h1 = (byte) 2;
     }
 
     @Override
-    public final boolean A() {
+    public final boolean B() {
         switch (this.h1) {
             case 0:
                 return false;
             default:
-                return super.A();
+                return super.B();
         }
     }
 
@@ -26,14 +26,14 @@ public final class p71 extends ly0 {
             case 2:
                 super.l0();
                 try {
-                    int v0 = wtb.v0(wtb.h5, this.H0);
+                    int v0 = lvb.v0(lvb.h5, this.H0);
                     if (this.F0 != v0) {
-                        H(v0);
+                        G(v0);
                         return;
                     }
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             default:

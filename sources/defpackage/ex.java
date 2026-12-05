@@ -11,7 +11,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class ex extends psa implements dz0 {
+public final class ex extends bua implements dz0 {
     public boolean A0;
     public final fx B0;
     public final Paint q0;
@@ -33,7 +33,7 @@ public final class ex extends psa implements dz0 {
         this.s0 = new Paint(1);
         this.t0 = new Paint(1);
         new Paint(1);
-        this.u0 = new um(this, 0L, 420L, k63.h);
+        this.u0 = new um(this, 0L, 420L, j63.h);
         this.w0 = new Path();
         this.x0 = new RectF();
         this.y0 = new RectF();
@@ -104,7 +104,7 @@ public final class ex extends psa implements dz0 {
             i = 0;
             z3 = z;
             f = 0.0f;
-            paint2.setShadowLayer(pl.M(18.0f), 0.0f, -pl.M(3.0f), wtb.p1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(pl.M(18.0f), 0.0f, -pl.M(3.0f), lvb.p1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M, M, paint2);
         } else {
             z3 = z;
@@ -138,7 +138,7 @@ public final class ex extends psa implements dz0 {
             canvas.save();
             float W12 = pl.W1(d, pl.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, W12);
-            oVar.i0.a(ep9.v(20.0f, y, 1) - W12, d, canvas, true);
+            oVar.i0.a(io9.v(20.0f, y, 1) - W12, d, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -152,7 +152,7 @@ public final class ex extends psa implements dz0 {
             } else {
                 i2 = -16777216;
             }
-            int f4 = mo2.f(d, wtb.p1(0.15f, i2), -16777216);
+            int f4 = mo2.f(d, lvb.p1(0.15f, i2), -16777216);
             Paint paint4 = this.t0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -225,9 +225,9 @@ public final class ex extends psa implements dz0 {
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            zrb zrbVar = oVar.Q0;
-            pl.r(zrbVar.f0);
-            zrbVar.z = false;
+            mtb mtbVar = oVar.Q0;
+            pl.r(mtbVar.f0);
+            mtbVar.z = false;
         }
         this.A0 = true;
         return onNestedPreFling;
@@ -262,9 +262,9 @@ public final class ex extends psa implements dz0 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        zrb zrbVar = oVar.Q0;
-        pl.r(zrbVar.f0);
-        zrbVar.z = false;
+        mtb mtbVar = oVar.Q0;
+        pl.r(mtbVar.f0);
+        mtbVar.z = false;
     }
 
     @Override
@@ -312,7 +312,7 @@ public final class ex extends psa implements dz0 {
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float W1 = pl.W1(f, pl.M(16.0f), pl.M(18.0f));
         int i = 0;
-        int w0 = wtb.w0(null, wtb.d6, false);
+        int w0 = lvb.w0(null, lvb.d6, false);
         Paint paint2 = this.s0;
         paint2.setColor(w0);
         this.z0.rewind();

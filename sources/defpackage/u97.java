@@ -1,208 +1,87 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-public final class u97 extends View implements ptb {
-    public final ArrayList a;
-    public float b;
-    public final stb c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public Drawable h;
-    public float n;
-    public float r;
-    public final RectF s;
-    public qic w;
+import org.telegram.tgnet.TLRPC;
+public final class u97 extends ntb {
+    public final aa7 w0;
 
-    public u97(Context context, stb stbVar) {
-        super(context);
-        this.a = new ArrayList();
-        this.d = new Paint(1);
-        this.n = pl.M(14.0f);
-        this.r = pl.M(0.0f);
-        this.s = new RectF();
-        this.c = stbVar;
-        b();
-    }
-
-    public final void a(int i, String str) {
-        this.a.add(new t97(i, str));
+    public u97(aa7 aa7Var) {
+        this.w0 = aa7Var;
+        this.g0 = aa7Var.d0.G;
     }
 
     @Override
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.Ee));
-    }
-
-    public final void b() {
-        int[] iArr;
-        boolean o = wtb.I.o();
-        Paint paint = this.d;
-        if (o) {
-            this.e = -1862270977;
-            this.f = -1325400065;
-            paint.setColor(285212671);
+    public final void H(int i, int i2, e97 e97Var) {
+        qv1 qv1Var;
+        e97 e97Var2;
+        aa7 aa7Var = this.w0;
+        u97 u97Var = aa7Var.e;
+        int i3 = u97Var.v - u97Var.u;
+        ga7 ga7Var = aa7Var.d0;
+        if (i3 > kh7.s1(ga7Var.x).n4.Y1.f()) {
+            aa7Var.f();
             return;
         }
-        int i = wtb.Ee;
-        stb stbVar = this.c;
-        int v0 = wtb.v0(i, stbVar);
-        if ((stbVar instanceof aw1) && (((aw1) stbVar).l() instanceof nl7) && (iArr = ((nl7) ((aw1) stbVar).l()).a) != null) {
-            v0 = pl.x0(pl.x0(iArr[0], iArr[1]), pl.x0(iArr[2], iArr[3]));
+        i97 i97Var = ga7Var.d;
+        i97Var.e = u97Var.u;
+        i97Var.f = u97Var.v;
+        e97 a = aa7Var.a(e97Var);
+        if (a != null && ((qv1Var = ga7Var.d.d) == null || qv1Var.m || (e97Var2 = qv1Var.a) == null || e97Var2.f1() != a.f1())) {
+            ga7Var.d.d = qv1.b(i, i2, a);
         }
-        this.e = wtb.b(-1606201797, v0);
-        this.f = wtb.b(-448573893, v0);
-        paint.setColor(wtb.b(814980216, v0));
+        ga7Var.b();
+        ga7Var.a(true);
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        ArrayList arrayList = this.a;
-        boolean z2 = true;
-        if (arrayList.size() > 1) {
-            float f = this.b;
-            double d = f;
-            int floor = (int) Math.floor(d);
-            if (floor >= 0 && floor < arrayList.size()) {
-                z = true;
-            } else {
-                z = false;
-            }
-            int ceil = (int) Math.ceil(d);
-            z2 = (ceil < 0 || ceil >= arrayList.size()) ? false : false;
-            RectF rectF = this.s;
-            if (z) {
-                if (z2) {
-                    pl.X1(f - floor, ((t97) arrayList.get(floor)).c, ((t97) arrayList.get(ceil)).c, rectF);
-                } else {
-                    rectF.set(((t97) arrayList.get(floor)).c);
-                }
-            } else if (z2) {
-                rectF.set(((t97) arrayList.get(ceil)).c);
-            }
-            Drawable drawable = this.h;
-            if (drawable != null) {
-                drawable.draw(canvas);
-            }
-            if (z || z2) {
-                canvas.drawRoundRect(rectF, pl.M(13.0f), pl.M(13.0f), this.d);
-            }
-            for (int i = 0; i < arrayList.size(); i++) {
-                t97 t97Var = (t97) arrayList.get(i);
-                t97Var.b.c(t97Var.c.left + this.n, getMeasuredHeight() / 2.0f, 1.0f, mo2.f(1.0f - Math.abs(f - i), this.e, this.f), canvas);
-            }
+    public final boolean a() {
+        e97 a;
+        TLRPC.Message message;
+        aa7 aa7Var = this.w0;
+        if (aa7Var.a == 0 && (a = aa7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
+            return false;
         }
+        i97 i97Var = aa7Var.d0.d;
+        if (i97Var != null && i97Var.s) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b;
-        qic qicVar;
-        ArrayList arrayList = this.a;
-        if (arrayList.size() > 1) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            int i = 0;
-            while (true) {
-                if (i < arrayList.size()) {
-                    if (((t97) arrayList.get(i)).d.contains(x, y)) {
-                        b = ((t97) arrayList.get(i)).a;
-                        break;
-                    }
-                    i++;
-                } else {
-                    b = -1;
-                    break;
-                }
+    public final boolean d() {
+        e97 a;
+        TLRPC.Message message;
+        aa7 aa7Var = this.w0;
+        int i = aa7Var.a;
+        if (i == 0 && !aa7Var.d0.d.i) {
+            if (i != 0 || (a = aa7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || zr9.c(aa7Var.a(null))) {
+                return true;
             }
-            if (motionEvent.getAction() == 0) {
-                if (b != -1) {
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 && b != -1 && (qicVar = this.w) != null) {
-                qicVar.a(Integer.valueOf(b));
-            }
+            return false;
         }
         return false;
     }
 
-    public int getColor() {
-        return this.e;
+    @Override
+    public final hvb p() {
+        return this.g0;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        super.onMeasure(i, i2);
-        this.n = pl.M(14.0f);
-        float f = 0.0f;
-        this.r = pl.M(0.0f);
-        int i3 = 0;
-        while (true) {
-            arrayList = this.a;
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            if (i3 > 0) {
-                f += this.r;
-            }
-            f += ((t97) arrayList.get(i3)).b.j() + this.n + this.n;
-            i3++;
-        }
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        float M = (measuredHeight - pl.M(26.0f)) / 2.0f;
-        float M2 = (pl.M(26.0f) + measuredHeight) / 2.0f;
-        float f2 = measuredWidth;
-        float f3 = (f2 - f) / 2.0f;
-        float f4 = f3;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            float j = ((t97) arrayList.get(i4)).b.j() + this.n + this.n;
-            ((t97) arrayList.get(i4)).c.set(f4, M, f4 + j, M2);
-            ((t97) arrayList.get(i4)).d.set(((t97) arrayList.get(i4)).c);
-            ((t97) arrayList.get(i4)).d.inset((-this.r) / 2.0f, -M);
-            f4 += j + this.r;
-        }
-        Drawable drawable = this.h;
-        if (drawable != null) {
-            Rect rect = pl.Q;
-            drawable.getPadding(rect);
-            int i5 = measuredHeight / 2;
-            this.h.setBounds((((int) f3) - pl.M(3.0f)) - rect.left, (i5 - pl.M(16.0f)) - rect.top, pl.M(3.0f) + ((int) ((f2 + f) / 2.0f)) + rect.right, pl.M(16.0f) + i5 + rect.bottom);
+    public final void v() {
+        super.v();
+        su suVar = this.w0.f;
+        if (suVar != null) {
+            suVar.invalidate();
         }
     }
 
     @Override
-    public void setBackground(Drawable drawable) {
-        this.h = drawable;
-    }
-
-    public void setOnTabClick(qic qicVar) {
-        this.w = qicVar;
-    }
-
-    public void setSelectedTab(float f) {
-        this.b = f;
-        invalidate();
-    }
-
-    @Override
-    public final void updateColors() {
-        try {
-            b();
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
+    public final boolean y(e97 e97Var) {
+        aa7 aa7Var = this.w0;
+        if (aa7Var.a == 0 && !aa7Var.d0.d.i && w()) {
+            return true;
         }
+        return false;
     }
 }

@@ -1,68 +1,48 @@
 package defpackage;
 
-import java.util.Iterator;
-import java.util.ListIterator;
-public final class js5 extends ks5 {
-    public final transient int c;
-    public final transient int d;
-    public final ks5 e;
+import java.util.Arrays;
+import java.util.Collection;
+public abstract class js5 extends ks5 {
+    public Object[] a;
+    public int b;
+    public boolean c;
 
-    public js5(ks5 ks5Var, int i, int i2) {
-        this.e = ks5Var;
-        this.c = i;
-        this.d = i2;
+    public js5(int i) {
+        u4e.b(i, "initialCapacity");
+        this.a = new Object[i];
+        this.b = 0;
     }
 
-    @Override
-    public final Object get(int i) {
-        v2f.j(i, this.d);
-        return this.e.get(i + this.c);
+    public final void c(Object obj) {
+        obj.getClass();
+        e(1);
+        Object[] objArr = this.a;
+        int i = this.b;
+        this.b = i + 1;
+        objArr[i] = obj;
     }
 
-    @Override
-    public final Iterator iterator() {
-        return listIterator(0);
+    public final void d(Iterable iterable) {
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            e(collection.size());
+            if (collection instanceof ls5) {
+                this.b = ((ls5) collection).i(this.b, this.a);
+                return;
+            }
+        }
+        for (Object obj : iterable) {
+            a(obj);
+        }
     }
 
-    @Override
-    public final Object[] j() {
-        return this.e.j();
-    }
-
-    @Override
-    public final int k() {
-        return this.e.l() + this.c + this.d;
-    }
-
-    @Override
-    public final int l() {
-        return this.e.l() + this.c;
-    }
-
-    @Override
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override
-    public final boolean m() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.d;
-    }
-
-    @Override
-    public final ks5 subList(int i, int i2) {
-        v2f.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return listIterator(i);
+    public final void e(int i) {
+        Object[] objArr = this.a;
+        int b = ks5.b(objArr.length, this.b + i);
+        if (b <= objArr.length && !this.c) {
+            return;
+        }
+        this.a = Arrays.copyOf(this.a, b);
+        this.c = false;
     }
 }

@@ -1,64 +1,31 @@
 package defpackage;
-
-import android.view.ViewConfiguration;
 public final class ev7 implements Runnable {
-    public byte a;
-    public byte b;
-    public final fv7 c;
+    public final byte a;
+    public final qv7 b;
+    public final long c;
+    public final long d;
 
-    public ev7(fv7 fv7Var) {
-        this.c = fv7Var;
-    }
-
-    public final void a() {
-        this.b = (byte) 0;
-        this.a = (byte) 0;
-        fv7 fv7Var = this.c;
-        fv7Var.removeCallbacks(this);
-        if (fv7Var.p0) {
-            fv7Var.p0 = false;
-            fv7Var.invalidate(0, fv7Var.o0, fv7Var.getRight(), fv7Var.getBottom());
-        }
-        fv7Var.q0 = false;
+    public ev7(qv7 qv7Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = qv7Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override
     public final void run() {
-        byte b = this.b;
-        fv7 fv7Var = this.c;
-        if (b != 1) {
-            if (b == 2) {
-                byte b2 = this.a;
-                if (b2 != 1) {
-                    if (b2 == 2) {
-                        if (!fv7Var.q0) {
-                            fv7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                        }
-                        fv7Var.q0 = !fv7Var.q0;
-                        fv7Var.invalidate(0, 0, fv7Var.getRight(), fv7Var.n0);
-                        return;
-                    }
-                    return;
-                }
-                if (!fv7Var.p0) {
-                    fv7Var.postDelayed(this, ViewConfiguration.getPressedStateDuration());
-                }
-                fv7Var.p0 = !fv7Var.p0;
-                fv7Var.invalidate(0, fv7Var.o0, fv7Var.getRight(), fv7Var.getBottom());
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        qv7 qv7Var = this.b;
+        switch (b) {
+            case 0:
+                qv7Var.G = j2;
+                qv7Var.H = j;
                 return;
-            }
-            return;
-        }
-        byte b3 = this.a;
-        if (b3 != 1) {
-            if (b3 != 2) {
+            default:
+                qv7Var.i(j2, j);
                 return;
-            }
-            fv7Var.q0 = true;
-            fv7Var.invalidate(0, 0, fv7Var.getRight(), fv7Var.n0);
-            return;
         }
-        fv7Var.p0 = true;
-        fv7Var.invalidate(0, fv7Var.o0, fv7Var.getRight(), fv7Var.getBottom());
     }
 }

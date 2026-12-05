@@ -1,12 +1,12 @@
 package defpackage;
 public final class no {
-    public final nv5 a;
+    public final vv5 a;
     public final lo b;
     public final String c;
 
-    public no(String str, nv5 nv5Var, lo loVar) {
+    public no(String str, vv5 vv5Var, lo loVar) {
         this.c = str;
-        this.a = nv5Var;
+        this.a = vv5Var;
         this.b = loVar;
     }
 }

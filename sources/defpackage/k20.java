@@ -37,11 +37,11 @@ public final class k20 implements Runnable {
                 }
             default:
                 g30 g30Var2 = l20Var.I;
-                mlc mlcVar = MediaController.z().j0;
-                if (mlcVar == null) {
+                bnc bncVar = MediaController.z().j0;
+                if (bncVar == null) {
                     U = 0;
                 } else {
-                    U = mlcVar.U();
+                    U = bncVar.U();
                 }
                 if (U != 0 && U != -9223372036854775807L) {
                     float f2 = g30Var2.x2;
@@ -63,18 +63,18 @@ public final class k20 implements Runnable {
                         f3 = 0.0f;
                     }
                     g30Var2.x2 = f3;
-                    u87 u87Var = MediaController.z().v0;
-                    if (u87Var != null && u87Var.J3()) {
-                        g30Var2.R0(u87Var, false);
+                    e97 e97Var = MediaController.z().v0;
+                    if (e97Var != null && e97Var.J3()) {
+                        g30Var2.R0(e97Var, false);
                     }
                     if (g30Var2.w2 == -1 && l20Var.w > 0) {
                         if (j3 > 200 || g30Var2.x2 == 0.0f) {
                             l20Var.y = currentTimeMillis;
                             if (g30Var2.x2 == 0.0f) {
                                 MediaController.z().k0(MediaController.z().v0, 0.0f);
-                                mlc mlcVar2 = MediaController.z().j0;
-                                if (mlcVar2 != null) {
-                                    mlcVar2.f0();
+                                bnc bncVar2 = MediaController.z().j0;
+                                if (bncVar2 != null) {
+                                    bncVar2.f0();
                                 }
                             } else {
                                 MediaController.z().k0(MediaController.z().v0, f3);

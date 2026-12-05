@@ -1,70 +1,69 @@
 package defpackage;
-public enum scf {
-    DEVELOPER_FEATURE_FLAG_UNKNOWN(0),
-    CAF_CAST_BUTTON(1),
-    CAF_EXPANDED_CONTROLLER(2),
-    CAF_MINI_CONTROLLER(3),
-    CAF_CONTAINER_CONTROLLER(4),
-    CAST_CONTEXT(5),
-    IMAGE_CACHE(6),
-    IMAGE_PICKER(7),
-    AD_BREAK_PARSER(8),
-    UI_STYLE(9),
-    HARDWARE_VOLUME_BUTTON(10),
-    NON_CAST_DEVICE_PROVIDER(11),
-    PAUSE_CONTROLLER(12),
-    SEEK_CONTROLLER(13),
-    STREAM_VOLUME(14),
-    UI_MEDIA_CONTROLLER(15),
-    PLAYBACK_RATE_CONTROLLER(16),
-    PRECACHE(17),
-    INSTRUCTIONS_VIEW(18),
-    OPTION_SUSPEND_SESSIONS_WHEN_BACKGROUNDED(19),
-    OPTION_STOP_RECEIVER_APPLICATION_WHEN_ENDING_SESSION(20),
-    OPTION_DISABLE_DISCOVERY_AUTOSTART(21),
-    OPTION_DISABLE_ANALYTICS_LOGGING(22),
-    OPTION_PHYSICAL_VOLUME_BUTTONS_WILL_CONTROL_DEVICE_VOLUME(23),
-    CAF_EXPANDED_CONTROLLER_HIDE_STREAM_POSITION_CONTROLS_FOR_LIVE_CONTENT(24),
-    CAF_EXPANDED_CONTROLLER_WITH_LIVE_CONTENT(25),
-    REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_OPTIONS(26),
-    REMOTE_MEDIA_CLIENT_QUEUE_LOAD_ITEMS_WITH_OPTIONS(27),
-    REMOTE_MEDIA_CLIENT_LOAD_MEDIA_WITH_LOAD_REQUEST_DATA(28),
-    LAUNCH_OPTION_ANDROID_RECEIVER_COMPATIBLE(29),
-    CAST_CONTEXT_SET_LAUNCH_CREDENTIALS_DATA(30),
-    START_DISCOVERY_AFTER_FIRST_TAP_ON_CAST_BUTTON(31),
-    CAST_UNAVAILABLE_BUTTON_VISIBLE(32),
-    CAST_DEFAULT_MEDIA_ROUTER_DIALOG(33),
-    CAST_CUSTOM_MEDIA_ROUTER_DIALOG(34),
-    CAST_OUTPUT_SWITCHER_ENABLED(35),
-    CAST_TRANSFER_TO_LOCAL_ENABLED(36),
-    CAST_BUTTON_IS_TRIGGERED_DEFAULT_CAST_DIALOG_FALSE(37),
-    CAST_BUTTON_DELEGATE(38),
-    CAST_BUTTON_DELEGATE_PRESENT_LNA_PERMISSION_CUSTOM_DIALOG(39),
-    CAST_BUTTON_DELEGATE_PRESENT_CAST_STATE_CUSTOM_DIALOG(40),
-    CAST_TRANSFER_TO_LOCAL_USED(41),
-    MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_TO_STRING(42),
-    MEDIA_REQUEST_ITEM_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM(43),
-    HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_TO_STRING(44),
-    HLS_SEGMENT_MAP_HLS_SEGMENT_FORMAT_STRING_TO_ENUM(45),
-    HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_TO_STRING(46),
-    HLS_VIDEO_SEGMENT_MAP_HLS_VIDEO_SEGMENT_FORMAT_STRING_TO_ENUM(47),
-    CAST_SLIDER_SET_AD_BLOCK_POSITIONS(48),
-    CAF_NOTIFICATION_SERVICE(49),
-    HARDWARE_VOLUME_BUTTON_PRESS(50),
-    CAST_SDK_DEFAULT_DEVICE_DIALOG(51),
-    CAST_SDK_CUSTOM_DEVICE_DIALOG(52),
-    PERSISTENT_CAST_BUTTON_DISCOVERY_DISABLED_WITH_CONFLICT_TYPES(53),
-    CAST_DEVICE_DIALOG_FACTORY_INSTANTIATED(54),
-    CAF_MEDIA_NOTIFICATION_PROXY(55);
-    
-    public final byte a;
-
-    scf(int i) {
-        this.a = i;
+public abstract class scf {
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = edf.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                i3 = iArr[i2];
+                if ((i3 & i5) != i6 || !hhf.a(obj, objArr[i2]) || (objArr2 != null && !hhf.a(obj2, objArr2[i2]))) {
+                    int i8 = i3 & i;
+                    if (i8 == 0) {
+                        break;
+                    }
+                    i7 = i2;
+                    b = i8;
+                }
+            }
+            int i9 = i3 & i;
+            if (i7 == -1) {
+                d(i4, i9, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i9 & i);
+            return i2;
+        }
+        return -1;
     }
 
-    @Override
-    public final String toString() {
-        return Integer.toString(this.a);
+    public static int b(int i, Object obj) {
+        if (obj instanceof byte[]) {
+            return ((byte[]) obj)[i] & 255;
+        }
+        if (obj instanceof short[]) {
+            return (char) ((short[]) obj)[i];
+        }
+        return ((int[]) obj)[i];
+    }
+
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            if (i <= 256) {
+                return new byte[i];
+            }
+            if (i <= 65536) {
+                return new short[i];
+            }
+            return new int[i];
+        }
+        zf6.i(io9.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
+    }
+
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
+        }
     }
 }

@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class lpe {
-    public static int a(android.content.Context r15, java.lang.String r16, java.lang.String r17) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lpe.a(android.content.Context, java.lang.String, java.lang.String):int");
+public final class lpe implements gx7 {
+    public static final lpe a = new Object();
+
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

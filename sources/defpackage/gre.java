@@ -1,21 +1,34 @@
 package defpackage;
-
-import java.lang.reflect.Method;
 public abstract class gre {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = py5.a;
-            if (num != null && num.intValue() < 19) {
-                Method method = lk8.a;
-                if (method != null) {
-                    method.invoke(th, th2);
-                    return;
-                }
-                return;
-            }
-            th.addSuppressed(th2);
+    public static final Class a;
+    public static final boolean b;
+
+    static {
+        Class<?> cls;
+        boolean z;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
         }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        if (cls2 != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        b = z;
+    }
+
+    public static boolean a() {
+        if (a != null && !b) {
+            return true;
+        }
+        return false;
     }
 }

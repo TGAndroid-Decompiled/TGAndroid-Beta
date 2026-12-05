@@ -1,6 +1,19 @@
 package defpackage;
-public interface k5f {
-    boolean zza(Class cls);
 
-    z7f zzb(Class cls);
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
+public abstract class k5f {
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = n49.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() != 0) {
+            byte[] decode = Base64.decode(optString, 11);
+            decode.getClass();
+            return decode;
+        }
+        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+    }
 }

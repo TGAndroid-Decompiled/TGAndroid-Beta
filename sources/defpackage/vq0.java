@@ -22,7 +22,7 @@ public final class vq0 extends Drawable {
         Path path = new Path();
         this.d = path;
         this.e = false;
-        this.f = new um(new f00(this, (byte) 24), 420L, k63.h, 0);
+        this.f = new um(new f00(this, (byte) 24), 420L, j63.h, 0);
         this.a = System.currentTimeMillis();
         this.b = a10.e(context, 2131231250);
         paint.setPathEffect(new CornerPathEffect(pl.M(1.0f)));
@@ -50,7 +50,7 @@ public final class vq0 extends Drawable {
             canvas.translate(-pl.O(8.166f), pl.O(5.0f));
             float f = (d * 0.5f) + 0.5f;
             canvas.scale(f, f);
-            int p1 = wtb.p1(0.4f, -1);
+            int p1 = lvb.p1(0.4f, -1);
             Paint paint = this.c;
             paint.setColor(p1);
             canvas.drawPath(this.d, paint);
@@ -58,13 +58,13 @@ public final class vq0 extends Drawable {
             float f2 = 0.5f + currentTimeMillis;
             canvas.save();
             canvas.clipRect(-pl.M(5.0f), pl.T1(-pl.O(3.5f), pl.O(3.5f), currentTimeMillis), pl.M(5.0f), pl.T1(-pl.O(3.5f), pl.O(3.5f), f2));
-            paint.setColor(wtb.p1(1.0f, -1));
+            paint.setColor(lvb.p1(1.0f, -1));
             canvas.drawPath(this.d, paint);
             canvas.restore();
             if (f2 > 1.0f) {
                 canvas.save();
                 canvas.clipRect(-pl.M(5.0f), pl.T1(-pl.O(3.5f), pl.O(3.5f), 0.0f), pl.M(5.0f), pl.T1(-pl.O(3.5f), pl.O(3.5f), f2 - 1.0f));
-                paint.setColor(wtb.p1(1.0f, -1));
+                paint.setColor(lvb.p1(1.0f, -1));
                 canvas.drawPath(this.d, paint);
                 canvas.restore();
             }

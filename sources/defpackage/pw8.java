@@ -1,56 +1,135 @@
 package defpackage;
 
+import android.content.Context;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
-import android.view.ViewGroup;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
-public final class pw8 implements fhb {
-    public final ProfileActivity a;
+public final class pw8 extends td9 implements sdb {
+    public final ProfileActivity f3;
+    public VelocityTracker g3;
+    public final ProfileActivity h3;
 
-    public pw8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public pw8(ProfileActivity profileActivity, Context context, hvb hvbVar) {
+        super(context, hvbVar);
+        this.h3 = profileActivity;
+        this.f3 = profileActivity;
     }
 
     @Override
-    public final jhb b(long j) {
-        float f;
-        ProfileActivity profileActivity = this.a;
-        if (j == profileActivity.a()) {
-            profileActivity.f0.setRoundRadiusForExpand((int) pl.T1(profileActivity.m2(), 0.0f, profileActivity.l2));
-            rv8 rv8Var = profileActivity.f0;
-            boolean c0 = oe2.c0(profileActivity.F2);
-            if (rv8Var != null && rv8Var.getRootView() != null) {
-                float scaleX = ((View) rv8Var.getParent()).getScaleX();
-                float f2 = rv8Var.getImageReceiver().N0 * scaleX;
-                if (c0) {
-                    f = 0.32f * f2;
-                } else {
-                    f = f2;
-                }
-                hhb hhbVar = new hhb(rv8Var, (byte) 0);
-                int[] iArr = new int[2];
-                float[] fArr = new float[2];
-                rv8Var.getRootView().getLocationOnScreen(iArr);
-                pl.r1(rv8Var, (ViewGroup) rv8Var.getRootView(), fArr);
-                float f3 = (rv8Var.getImageReceiver().L0 * scaleX) + iArr[0] + fArr[0];
-                float f4 = (rv8Var.getImageReceiver().M0 * scaleX) + iArr[1] + fArr[1];
-                hhbVar.c.set(f3, f4, f3 + f2, f2 + f4);
-                hhbVar.e = rv8Var.getImageReceiver();
-                hhbVar.b = f;
-                return hhbVar;
+    public final boolean J0(View view) {
+        if (view != this.h3.O) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean L0(View view, float f, float f2) {
+        return !(view instanceof t1);
+    }
+
+    @Override
+    public final void b(int[] iArr) {
+        a aVar;
+        aVar = ((e) this.f3).actionBar;
+        iArr[0] = aVar.getMeasuredHeight();
+        iArr[1] = getMeasuredHeight() - getPaddingBottom();
+    }
+
+    @Override
+    public final void invalidate() {
+        super.invalidate();
+        View view = this.h3.fragmentView;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        wx8 wx8Var = this.h3.O;
+        if (wx8Var != null && wx8Var.r0()) {
+            return false;
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        RectF rectF = ProfileActivity.a7;
+        this.h3.J3();
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View m;
+        a aVar;
+        int i;
+        int X1;
+        int action = motionEvent.getAction();
+        ProfileActivity profileActivity = this.h3;
+        if (action == 0) {
+            VelocityTracker velocityTracker2 = this.g3;
+            if (velocityTracker2 == null) {
+                this.g3 = VelocityTracker.obtain();
+            } else {
+                velocityTracker2.clear();
             }
-            return null;
+            this.g3.addMovement(motionEvent);
+        } else if (action == 2) {
+            VelocityTracker velocityTracker3 = this.g3;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+                this.g3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+        } else if ((action == 1 || action == 3) && (velocityTracker = this.g3) != null) {
+            if (action == 1) {
+                velocityTracker.addMovement(motionEvent);
+                this.g3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.g3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+            this.g3.recycle();
+            this.g3 = null;
         }
-        return null;
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (action == 2) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight();
+            aVar = ((e) profileActivity).actionBar;
+            if (aVar.getOccupyStatusBar()) {
+                i = pl.m;
+            } else {
+                i = 0;
+            }
+            int i2 = currentActionBarHeight + i;
+            if (profileActivity.o2 && !profileActivity.J0) {
+                X1 = profileActivity.d2();
+            } else {
+                i2 = profileActivity.a.getMeasuredWidth();
+                X1 = profileActivity.X1();
+            }
+            if (profileActivity.Q1 >= (X1 + i2) - 1.0f) {
+                profileActivity.a3(true);
+                onTouchEvent = false;
+            }
+        }
+        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
+            if (profileActivity.O1) {
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+            }
+            profileActivity.A3(m, profileActivity.j2);
+        }
+        return onTouchEvent;
     }
 
     @Override
-    public final void c(long j, hwa hwaVar) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.f0.setHasStories(profileActivity.N2());
-        if (j == profileActivity.a() && profileActivity.p2 && profileActivity.l2 > 0.0f) {
-            profileActivity.c.g1(0, profileActivity.d2() - profileActivity.a.getPaddingTop());
-            profileActivity.a.post(new x96(profileActivity, (byte) 16));
-        }
-        pl.f3(hwaVar, 30L);
+    public final void v0(View view, View view2) {
     }
 }

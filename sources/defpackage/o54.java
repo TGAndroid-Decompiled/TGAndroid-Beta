@@ -6,16 +6,16 @@ public abstract class o54 {
     public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
     public static final Charset b = StandardCharsets.ISO_8859_1;
 
-    public static void a(java.lang.String r8, defpackage.vk7 r9, defpackage.pk0 r10, java.nio.charset.Charset r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o54.a(java.lang.String, vk7, pk0, java.nio.charset.Charset):void");
+    public static void a(java.lang.String r8, defpackage.gl7 r9, defpackage.pk0 r10, java.nio.charset.Charset r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o54.a(java.lang.String, gl7, pk0, java.nio.charset.Charset):void");
     }
 
-    public static defpackage.b8c b(java.lang.String r27, defpackage.u64 r28, java.util.AbstractMap r29) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o54.b(java.lang.String, u64, java.util.AbstractMap):b8c");
+    public static defpackage.p9c b(java.lang.String r27, defpackage.t64 r28, java.util.AbstractMap r29) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.o54.b(java.lang.String, t64, java.util.AbstractMap):p9c");
     }
 
     public static boolean c(String str) {
-        byte[] bytes = str.getBytes(yib.b);
+        byte[] bytes = str.getBytes(lkb.b);
         int length = bytes.length;
         if (length % 2 != 0) {
             return false;
@@ -29,13 +29,13 @@ public abstract class o54 {
         return true;
     }
 
-    public static boolean d(int i, yjc yjcVar, u64 u64Var) {
-        int i2 = yjcVar.d;
-        dj0 dj0Var = yjcVar.c[u64Var.ordinal()];
+    public static boolean d(int i, nlc nlcVar, t64 t64Var) {
+        int i2 = nlcVar.d;
+        dj0 dj0Var = nlcVar.c[t64Var.ordinal()];
         byte b2 = dj0Var.a;
         int i3 = 0;
-        for (xjc xjcVar : (xjc[]) dj0Var.b) {
-            i3 += xjcVar.a;
+        for (mlc mlcVar : (mlc[]) dj0Var.b) {
+            i3 += mlcVar.a;
         }
         if (i2 - (i3 * b2) < (i + 7) / 8) {
             return false;

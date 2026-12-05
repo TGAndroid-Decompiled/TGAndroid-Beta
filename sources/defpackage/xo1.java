@@ -1,87 +1,48 @@
 package defpackage;
+public final class xo1 implements yjc {
+    public final byte a;
+    public final bw1 b;
+    public final String c;
+    public final sv0 d;
 
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.l;
-public final class xo1 implements Runnable {
-    public final byte a = 0;
-    public final cw1 b;
-    public final boolean c;
-    public final long d;
-
-    public xo1(cw1 cw1Var, long j, boolean z) {
-        this.b = cw1Var;
-        this.d = j;
-        this.c = z;
+    public xo1(byte b, sv0 sv0Var, bw1 bw1Var, String str) {
+        this.a = b;
+        this.b = bw1Var;
+        this.c = str;
+        this.d = sv0Var;
     }
 
     @Override
-    public final void run() {
-        long j;
-        long j2;
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        long j3 = this.d;
-        boolean z = this.c;
-        cw1 cw1Var = this.b;
+        sv0 sv0Var = this.d;
+        String str = this.c;
+        bw1 bw1Var = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
+        bw1Var.getClass();
         switch (b) {
             case 0:
-                cw1Var.p9(j3, z);
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        bw1Var.getMessagesController().m(str, true);
+                    }
+                    sv0Var.run();
+                    l11.o(bw1Var.getParentActivity(), str, false, null);
+                    return;
+                }
                 return;
             default:
-                os1 os1Var = cw1Var.a0;
-                if (os1Var != null) {
-                    MediaController z2 = MediaController.z();
-                    if (!os1Var.N2 && !os1Var.u3 && z2.I() && !z2.J() && z2.h1 == os1Var.v3) {
-                        os1Var.d1 = false;
-                        cy1 cy1Var = os1Var.c1;
-                        if (cy1Var != null) {
-                            cy1Var.j(i02.a, false);
-                        }
-                        os1Var.x4 = true;
-                        os1Var.u3 = true;
-                        a02 a02Var = os1Var.O3;
-                        if (a02Var != null) {
-                            a02Var.z0(1);
-                        }
-                        os1Var.C2(0, true);
-                        if (z) {
-                            os1Var.P = true;
-                            l lVar = os1Var.D2;
-                            if (lVar != null) {
-                                lVar.E.f(1, true, false);
-                            }
-                            iw6 d0 = iw6.d0(os1Var.R);
-                            long j4 = os1Var.F3;
-                            cw1 cw1Var2 = os1Var.E3;
-                            if (cw1Var2 != null && cw1Var2.x4) {
-                                j2 = cw1Var2.c();
-                            } else {
-                                j2 = 0;
-                            }
-                            d0.h2(j4, j2, true);
-                        }
-                        if (j3 > 0) {
-                            j = System.currentTimeMillis() - j3;
-                        } else {
-                            j = z2.l1;
-                        }
-                        os1Var.X1 = j;
-                        g02 g02Var = os1Var.Z0;
-                        if (g02Var != null) {
-                            g02Var.a(j);
-                        }
-                        os1Var.j5 = true;
-                        os1Var.n2();
-                        return;
+                if (bool.booleanValue()) {
+                    if (bool2.booleanValue()) {
+                        bw1Var.getMessagesController().m(str, false);
                     }
+                    sv0Var.run();
+                    bw1Var.getParentActivity();
+                    l11.p(str);
                     return;
                 }
                 return;
         }
-    }
-
-    public xo1(cw1 cw1Var, boolean z, long j) {
-        this.b = cw1Var;
-        this.c = z;
-        this.d = j;
     }
 }

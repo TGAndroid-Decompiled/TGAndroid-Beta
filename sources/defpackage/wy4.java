@@ -1,6 +1,9 @@
 package defpackage;
+public final class wy4 extends qy4 {
+    public static final int b = 0;
+    public static final int c = 0;
 
-import java.util.ArrayList;
-public interface wy4 {
-    void c(ArrayList arrayList);
+    public wy4(defpackage.i1 r2, java.lang.String r3) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.wy4.<init>(i1, java.lang.String):void");
+    }
 }

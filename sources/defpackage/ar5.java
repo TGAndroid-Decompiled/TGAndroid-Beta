@@ -1,16 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class ar5 extends TLRPC.PhotoSize {
-    public final TLRPC.Photo a;
-    public final TLRPC.TL_inputPhoto b;
+import j$.util.concurrent.ConcurrentHashMap;
+public final class ar5 implements Runnable {
+    public final byte a;
+    public final br5 b;
+    public final long c;
+    public final long d;
 
-    public ar5(TLRPC.Photo photo) {
-        this.a = photo;
-        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
-        tL_inputPhoto.id = photo.id;
-        tL_inputPhoto.file_reference = photo.file_reference;
-        tL_inputPhoto.access_hash = photo.access_hash;
-        this.b = tL_inputPhoto;
+    public ar5(br5 br5Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = br5Var;
+        this.c = j;
+        this.d = j2;
+    }
+
+    @Override
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                br5 br5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = br5Var.i.u;
+                String str = br5Var.a;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                pl.e3(new ar5(br5Var, j, j2, (byte) 1));
+                return;
+            default:
+                br5 br5Var2 = this.b;
+                rt7.f(br5Var2.h).k(144, br5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
+                return;
+        }
     }
 }

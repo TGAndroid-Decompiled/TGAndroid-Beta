@@ -1,34 +1,22 @@
 package defpackage;
+public final class sx5 extends qz5 {
+    public static final long f = rx.a.objectFieldOffset(sx5.class.getDeclaredField("_invoked$volatile"));
+    private volatile int _invoked$volatile = 0;
+    public final vu4 e;
 
-import android.view.KeyEvent;
-public final class sx5 implements k8 {
-    public final byte a;
-    public final dy5 b;
-
-    public sx5(dy5 dy5Var, byte b) {
-        this.a = b;
-        this.b = dy5Var;
+    public sx5(vu4 vu4Var) {
+        this.e = vu4Var;
     }
 
     @Override
-    public final void j(KeyEvent keyEvent) {
-        xx5 xx5Var;
-        xx5 xx5Var2;
-        byte b = this.a;
-        dy5 dy5Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (xx5Var = dy5Var.m) != null && xx5Var.isShowing()) {
-                    dy5Var.v();
-                    return;
-                }
-                return;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (xx5Var2 = dy5Var.m) != null && xx5Var2.isShowing()) {
-                    dy5Var.v();
-                    return;
-                }
-                return;
+    public final boolean k() {
+        return true;
+    }
+
+    @Override
+    public final void l(Throwable th) {
+        if (rx.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
         }
     }
 }

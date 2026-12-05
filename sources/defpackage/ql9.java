@@ -1,60 +1,83 @@
 package defpackage;
-public final class ql9 implements Runnable {
-    public final byte a;
-    public final hm9 b;
 
-    public ql9(hm9 hm9Var, byte b) {
-        this.a = b;
-        this.b = hm9Var;
+import android.content.Context;
+import android.widget.FrameLayout;
+public abstract class ql9 extends FrameLayout {
+    public kl0 a;
+    public final te1 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+
+    public ql9(Context context) {
+        super(context);
+        ?? obj = new Object();
+        obj.b = Long.MIN_VALUE;
+        obj.a = -1;
+        this.b = obj;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        hm9 hm9Var = this.b;
-        switch (b) {
-            case 0:
-                hm9Var.G0();
-                return;
-            case 1:
-                if (hm9Var.L0 != 0) {
-                    hm9Var.b0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 2:
-                if (hm9Var.L0 != 1) {
-                    hm9Var.i0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 3:
-                if (hm9Var.L0 != 2) {
-                    hm9Var.w0.setVisibility(8);
-                    return;
-                }
-                return;
-            case 4:
-                hm9Var.n0();
-                return;
-            case 5:
-                hm9Var.w0(2147483646, 0, true);
-                ua7 ua7Var = hm9Var.P0;
-                if (ua7Var != null) {
-                    ua7Var.f(false);
-                    hm9Var.P0 = null;
-                    return;
-                }
-                return;
-            default:
-                hm9Var.w0(0, 0, false);
-                ua7 ua7Var2 = hm9Var.P0;
-                if (ua7Var2 != null) {
-                    ua7Var2.f(true);
-                    hm9Var.P0 = null;
-                    return;
-                }
-                return;
+    public final void c(kl0 kl0Var) {
+        this.b.a(kl0Var, new pl9(this, (byte) 0));
+    }
+
+    public int d() {
+        return 0;
+    }
+
+    public void e(int i) {
+        int d;
+        int i2;
+        int i3;
+        int i4;
+        int d2 = h6f.d(this.a);
+        int i5 = 0;
+        if (i <= 0 && d2 <= 0) {
+            d = 0;
+        } else {
+            d = d();
+        }
+        kl0 kl0Var = this.a;
+        if (kl0Var != null && kl0Var.n) {
+            if (kl0Var.l <= 0) {
+                i2 = 0;
+            } else {
+                i2 = pl.M(((i4 - 1) << 4) + 10);
+            }
+        } else {
+            i2 = this.e;
+        }
+        kl0 kl0Var2 = this.a;
+        if (kl0Var2 != null && kl0Var2.o) {
+            if (kl0Var2.m > 0) {
+                i5 = pl.M(((i3 - 1) << 4) + 10);
+            }
+        } else {
+            i5 = this.h;
+        }
+        int i6 = i + d;
+        int i7 = d2 + d;
+        int i8 = this.d;
+        int i9 = this.f;
+        if (ag6.a0) {
+            setPadding(i8 + i7, i2, i9 + i6, i5);
+        } else {
+            setPadding(i8 + i6, i2, i9 + i7, i5);
+        }
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.d = i;
+        this.e = i2;
+        this.f = i3;
+        this.h = i4;
+        int i5 = this.c;
+        if (ag6.a0) {
+            setPadding(i, i2, i3 + i5, i4);
+        } else {
+            setPadding(i + i5, i2, i3, i4);
         }
     }
 }

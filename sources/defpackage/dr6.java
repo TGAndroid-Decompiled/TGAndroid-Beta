@@ -1,52 +1,44 @@
 package defpackage;
 
-import android.media.AudioRecord;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-public final class dr6 implements Runnable {
-    public final byte a;
-    public final MediaController b;
+import android.text.TextUtils;
+public final class dr6 {
+    public final String a;
+    public final boolean b;
     public final boolean c;
 
-    public dr6(MediaController mediaController, boolean z, byte b) {
-        this.a = b;
-        this.b = mediaController;
-        this.c = z;
+    public dr6(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        MediaController mediaController = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                vq3 vq3Var = mediaController.N1;
-                if (mediaController.g1 != null && mediaController.k1 != null) {
-                    boolean z2 = mediaController.e1;
-                    mediaController.e1 = !z2;
-                    if (!z2) {
-                        AudioRecord audioRecord = mediaController.f1;
-                        if (audioRecord != null) {
-                            mediaController.C1 = (byte) 4;
-                            audioRecord.stop();
-                            mediaController.f1.release();
-                            mediaController.f1 = null;
-                            vq3Var.b(new dr6(mediaController, z, (byte) 1));
-                            return;
-                        }
-                        return;
-                    }
-                    vq3Var.a(mediaController.P1);
-                    vq3Var.b(new cr6(mediaController, (byte) 5));
-                    return;
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && obj.getClass() == dr6.class) {
+                dr6 dr6Var = (dr6) obj;
+                if (TextUtils.equals(this.a, dr6Var.a) && this.b == dr6Var.b && this.c == dr6Var.c) {
+                    return true;
                 }
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                mediaController.P(z);
-                return;
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int j = zt2.j(31, 31, this.a);
+        int i2 = 1237;
+        if (this.b) {
+            i = 1231;
+        } else {
+            i = 1237;
+        }
+        int i3 = (j + i) * 31;
+        if (this.c) {
+            i2 = 1231;
+        }
+        return i3 + i2;
     }
 }

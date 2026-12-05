@@ -36,7 +36,7 @@ public final class mh implements Predicate {
         boolean z2;
         switch (this.a) {
             case 0:
-                return !u87.d3(((u87) obj).k);
+                return !e97.d3(((e97) obj).k);
             case 1:
                 return Objects.nonNull((TLObject) obj);
             case 2:

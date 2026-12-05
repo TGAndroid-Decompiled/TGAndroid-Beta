@@ -1,205 +1,97 @@
 package defpackage;
-public final class wx4 {
-    public final vx4 a;
-    public final int[] b;
 
-    public wx4(vx4 vx4Var, int[] iArr) {
-        if (iArr.length != 0) {
-            this.a = vx4Var;
-            int length = iArr.length;
-            int i = 1;
-            if (length > 1 && iArr[0] == 0) {
-                while (i < length && iArr[i] == 0) {
-                    i++;
-                }
-                if (i == length) {
-                    this.b = new int[]{0};
-                    return;
-                }
-                int i2 = length - i;
-                int[] iArr2 = new int[i2];
-                this.b = iArr2;
-                System.arraycopy(iArr, i, iArr2, 0, i2);
-                return;
+import java.nio.ShortBuffer;
+import org.telegram.messenger.video.AudioBufferConverter;
+import org.telegram.messenger.video.AudioConversions;
+import org.telegram.messenger.video.AudioDecoder;
+public final class wx4 extends g10 {
+    public final AudioDecoder b;
+    public final AudioBufferConverter c = new AudioBufferConverter();
+    public long d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public ShortBuffer i;
+    public boolean j;
+
+    public wx4(String str) {
+        this.b = new AudioDecoder(str);
+    }
+
+    @Override
+    public final short a() {
+        short s;
+        if (this.j) {
+            int i = this.f;
+            if (i < this.e) {
+                this.f = i + 1;
+                return (short) 0;
             }
-            this.b = iArr;
+            f();
+            ShortBuffer shortBuffer = this.i;
+            if (shortBuffer != null && shortBuffer.remaining() > 0) {
+                s = this.i.get();
+            } else {
+                s = 0;
+            }
+            f();
+            ShortBuffer shortBuffer2 = this.i;
+            if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
+                return s;
+            }
+            this.j = false;
+            return s;
+        }
+        ol4.i("Audio input has no remaining value.");
+        return (short) 0;
+    }
+
+    @Override
+    public final int b() {
+        return this.b.getSampleRate();
+    }
+
+    @Override
+    public final boolean c() {
+        return this.j;
+    }
+
+    @Override
+    public final void d() {
+        this.i = null;
+        this.j = false;
+        AudioDecoder audioDecoder = this.b;
+        audioDecoder.stop();
+        audioDecoder.release();
+    }
+
+    @Override
+    public final void e(int i, int i2) {
+        this.g = i;
+        this.h = i2;
+        this.j = true;
+        this.b.start();
+        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
+        this.f = 0;
+    }
+
+    public final void f() {
+        ShortBuffer shortBuffer = this.i;
+        if (shortBuffer != null && shortBuffer.remaining() > 0) {
             return;
         }
-        zf8.d();
-        throw null;
+        AudioDecoder audioDecoder = this.b;
+        AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
+        if (decode.index >= 0) {
+            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
+            audioDecoder.releaseOutputBuffer(decode.index);
+            return;
+        }
+        this.i = null;
     }
 
-    public final wx4 a(wx4 wx4Var) {
-        vx4 vx4Var = wx4Var.a;
-        vx4 vx4Var2 = this.a;
-        if (vx4Var2.equals(vx4Var)) {
-            if (e()) {
-                return wx4Var;
-            }
-            if (wx4Var.e()) {
-                return this;
-            }
-            int[] iArr = wx4Var.b;
-            int[] iArr2 = this.b;
-            if (iArr2.length > iArr.length) {
-                iArr = iArr2;
-                iArr2 = iArr;
-            }
-            int[] iArr3 = new int[iArr.length];
-            int length = iArr.length - iArr2.length;
-            System.arraycopy(iArr, 0, iArr3, 0, length);
-            for (int i = length; i < iArr.length; i++) {
-                iArr3[i] = iArr2[i - length] ^ iArr[i];
-            }
-            return new wx4(vx4Var2, iArr3);
-        }
-        pf6.i("GenericGFPolys do not have same GenericGF field");
-        return null;
-    }
-
-    public final int b(int i) {
-        if (i == 0) {
-            return c(0);
-        }
-        int[] iArr = this.b;
-        if (i == 1) {
-            int i2 = 0;
-            for (int i3 : iArr) {
-                vx4 vx4Var = vx4.h;
-                i2 ^= i3;
-            }
-            return i2;
-        }
-        int i4 = iArr[0];
-        int length = iArr.length;
-        for (int i5 = 1; i5 < length; i5++) {
-            i4 = this.a.c(i, i4) ^ iArr[i5];
-        }
-        return i4;
-    }
-
-    public final int c(int i) {
-        int[] iArr = this.b;
-        return iArr[(iArr.length - 1) - i];
-    }
-
-    public final int d() {
-        return this.b.length - 1;
-    }
-
-    public final boolean e() {
-        if (this.b[0] != 0) {
-            return false;
-        }
-        return true;
-    }
-
-    public final wx4 f(int i) {
-        vx4 vx4Var = this.a;
-        if (i == 0) {
-            return vx4Var.c;
-        }
-        if (i == 1) {
-            return this;
-        }
-        int[] iArr = this.b;
-        int length = iArr.length;
-        int[] iArr2 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr2[i2] = vx4Var.c(iArr[i2], i);
-        }
-        return new wx4(vx4Var, iArr2);
-    }
-
-    public final wx4 g(wx4 wx4Var) {
-        vx4 vx4Var = wx4Var.a;
-        vx4 vx4Var2 = this.a;
-        if (vx4Var2.equals(vx4Var)) {
-            if (!e() && !wx4Var.e()) {
-                int[] iArr = this.b;
-                int length = iArr.length;
-                int[] iArr2 = wx4Var.b;
-                int length2 = iArr2.length;
-                int[] iArr3 = new int[(length + length2) - 1];
-                for (int i = 0; i < length; i++) {
-                    int i2 = iArr[i];
-                    for (int i3 = 0; i3 < length2; i3++) {
-                        int i4 = i + i3;
-                        iArr3[i4] = iArr3[i4] ^ vx4Var2.c(i2, iArr2[i3]);
-                    }
-                }
-                return new wx4(vx4Var2, iArr3);
-            }
-            return vx4Var2.c;
-        }
-        pf6.i("GenericGFPolys do not have same GenericGF field");
-        return null;
-    }
-
-    public final wx4 h(int i, int i2) {
-        if (i >= 0) {
-            vx4 vx4Var = this.a;
-            if (i2 == 0) {
-                return vx4Var.c;
-            }
-            int[] iArr = this.b;
-            int length = iArr.length;
-            int[] iArr2 = new int[i + length];
-            for (int i3 = 0; i3 < length; i3++) {
-                iArr2[i3] = vx4Var.c(iArr[i3], i2);
-            }
-            return new wx4(vx4Var, iArr2);
-        }
-        zf8.d();
-        return null;
-    }
-
-    public final String toString() {
-        if (e()) {
-            return "0";
-        }
-        StringBuilder sb = new StringBuilder(d() << 3);
-        for (int d = d(); d >= 0; d--) {
-            int c = c(d);
-            if (c != 0) {
-                if (c < 0) {
-                    if (d == d()) {
-                        sb.append("-");
-                    } else {
-                        sb.append(" - ");
-                    }
-                    c = -c;
-                } else if (sb.length() > 0) {
-                    sb.append(" + ");
-                }
-                if (d == 0 || c != 1) {
-                    vx4 vx4Var = this.a;
-                    if (c != 0) {
-                        int i = vx4Var.b[c];
-                        if (i == 0) {
-                            sb.append('1');
-                        } else if (i == 1) {
-                            sb.append('a');
-                        } else {
-                            sb.append("a^");
-                            sb.append(i);
-                        }
-                    } else {
-                        vx4Var.getClass();
-                        zf8.d();
-                        return null;
-                    }
-                }
-                if (d != 0) {
-                    if (d == 1) {
-                        sb.append('x');
-                    } else {
-                        sb.append("x^");
-                        sb.append(d);
-                    }
-                }
-            }
-        }
-        return sb.toString();
+    public wx4(String str, int i) {
+        this.b = new AudioDecoder(str, i);
     }
 }

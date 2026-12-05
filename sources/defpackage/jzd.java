@@ -1,8 +1,17 @@
 package defpackage;
-public abstract class jzd {
-    public void a() {
+public final class jzd implements gx7 {
+    public static final jzd a = new Object();
+
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)));
     }
 
-    public void b(int i, int i2) {
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

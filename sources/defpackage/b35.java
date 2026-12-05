@@ -1,10 +1,17 @@
 package defpackage;
 
-import android.graphics.Canvas;
-public final class b35 implements x25 {
-    public static final b35 a = new Object();
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
+public final class b35 {
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    @Override
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
+    public b35(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

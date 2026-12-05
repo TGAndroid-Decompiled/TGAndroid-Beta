@@ -5,16 +5,16 @@ import java.util.Set;
 import org.telegram.messenger.MediaController;
 public final class r30 implements Runnable {
     public final byte a;
-    public final bj2 b;
+    public final aj2 b;
     public final long c;
-    public final sr6 d;
+    public final cs6 d;
     public final File e;
 
-    public r30(bj2 bj2Var, long j, sr6 sr6Var, File file, byte b) {
+    public r30(aj2 aj2Var, long j, cs6 cs6Var, File file, byte b) {
         this.a = b;
-        this.b = bj2Var;
+        this.b = aj2Var;
         this.c = j;
-        this.d = sr6Var;
+        this.d = cs6Var;
         this.e = file;
     }
 
@@ -22,14 +22,14 @@ public final class r30 implements Runnable {
     public final void run() {
         byte b = this.a;
         File file = this.e;
-        sr6 sr6Var = this.d;
+        cs6 cs6Var = this.d;
         long j = this.c;
-        bj2 bj2Var = this.b;
+        aj2 aj2Var = this.b;
         switch (b) {
             case 0:
-                if (((s30) bj2Var.c).e.remove(Long.valueOf(j))) {
+                if (((s30) aj2Var.c).e.remove(Long.valueOf(j))) {
                     r70.b(file);
-                    MediaController mediaController = sr6Var.a;
+                    MediaController mediaController = cs6Var.a;
                     if (file.equals(mediaController.k1)) {
                         mediaController.k1 = null;
                         return;
@@ -38,7 +38,7 @@ public final class r30 implements Runnable {
                 }
                 return;
             default:
-                s30 s30Var = (s30) bj2Var.c;
+                s30 s30Var = (s30) aj2Var.c;
                 if (!s30Var.h) {
                     s30Var.e.add(Long.valueOf(j));
                     Set set = r70.a;
@@ -46,7 +46,7 @@ public final class r30 implements Runnable {
                     if (absolutePath != null) {
                         r70.a.add(absolutePath);
                     }
-                    sr6Var.a.k1 = file;
+                    cs6Var.a.k1 = file;
                     return;
                 }
                 return;

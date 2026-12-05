@@ -1,73 +1,73 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-public final class k29 extends AnimatorListenerAdapter {
-    public final byte a;
-    public final l29 b;
+import j$.util.Objects;
+public final class k29 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public k29(l29 l29Var, byte b) {
-        this.a = b;
-        this.b = l29Var;
+    public k29(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        l29 l29Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = l29Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    l29Var.s = null;
-                    l29Var.getClass();
-                    return;
-                }
-                return;
-            case 2:
-                AnimatorSet animatorSet2 = l29Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    l29Var.s = null;
-                    return;
-                }
-                return;
-            default:
-                super.onAnimationCancel(animator);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof k29)) {
+            return false;
+        }
+        k29 k29Var = (k29) obj;
+        if (Objects.equals(this.a, k29Var.a) && Objects.equals(this.b, k29Var.b) && Objects.equals(this.c, k29Var.c) && Objects.equals(this.d, k29Var.d) && Objects.equals(this.e, k29Var.e)) {
+            return true;
+        }
+        return false;
     }
 
-    @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l29 l29Var = this.b;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = l29Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    l29Var.h = null;
-                }
-                es7.e().k(100, 512);
-                return;
-            case 1:
-                AnimatorSet animatorSet2 = l29Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    l29Var.s = null;
-                    if (l29Var.x) {
-                        l29Var.setLayerType(0, null);
-                    }
-                }
-                es7.e().k(100, 512);
-                return;
-            default:
-                AnimatorSet animatorSet3 = l29Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    l29Var.s = null;
-                    pl.e3(new rj8(this, (byte) 23));
-                }
-                es7.e().k(100, 512);
-                return;
+    public final int hashCode() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
         }
+        int i6 = (527 + i) * 31;
+        String str2 = this.b;
+        if (str2 != null) {
+            i2 = str2.hashCode();
+        } else {
+            i2 = 0;
+        }
+        int i7 = (i6 + i2) * 31;
+        String str3 = this.c;
+        if (str3 != null) {
+            i3 = str3.hashCode();
+        } else {
+            i3 = 0;
+        }
+        int i8 = (i7 + i3) * 31;
+        String str4 = this.d;
+        if (str4 != null) {
+            i4 = str4.hashCode();
+        } else {
+            i4 = 0;
+        }
+        int i9 = (i8 + i4) * 31;
+        String str5 = this.e;
+        if (str5 != null) {
+            i5 = str5.hashCode();
+        }
+        return i9 + i5;
     }
 }

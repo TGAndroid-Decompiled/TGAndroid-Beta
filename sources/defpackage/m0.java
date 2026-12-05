@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.m;
-public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32, jr5, aic, pj {
+public final class m0 implements nd, ux7, l8, xz2, id9, mw7, nw7, gb6, j5a, p32, qr5, pjc, pj {
     public final byte a;
     public final Object b;
 
@@ -22,7 +22,37 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
     }
 
     @Override
-    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public final defpackage.tad A0(android.view.View r22, defpackage.tad r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.A0(android.view.View, tad):tad");
+    }
+
+    @Override
+    public final void E() {
+        xm xmVar = (xm) this.b;
+        xmVar.b();
+        xmVar.e();
+    }
+
+    @Override
+    public final void L(ImageReceiver imageReceiver) {
+        byte b = this.a;
+    }
+
+    @Override
+    public final void a(int i, ArrayList arrayList) {
+        pl.f3(new x30((p1) this.b, arrayList, (byte) 4), 100L);
+    }
+
+    @Override
+    public final void b(int i) {
+        fe feVar = (fe) this.b;
+        if (i == 0) {
+            feVar.run();
+        }
+    }
+
+    @Override
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -42,31 +72,6 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
     }
 
     @Override
-    public final void H(int i, Drawable drawable) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void K() {
-        xm xmVar = (xm) this.b;
-        xmVar.b();
-        xmVar.e();
-    }
-
-    @Override
-    public final void a(int i, ArrayList arrayList) {
-        pl.f3(new x30((p1) this.b, arrayList, (byte) 4), 100L);
-    }
-
-    @Override
-    public final void b(int i) {
-        fe feVar = (fe) this.b;
-        if (i == 0) {
-            feVar.run();
-        }
-    }
-
-    @Override
     public final void c(boolean z) {
         m mVar = (m) this.b;
         fx fxVar = mVar.M.L;
@@ -77,45 +82,36 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
     }
 
     @Override
-    public final void e(fv7 fv7Var, int i) {
-        aj ajVar = (aj) this.b;
-        try {
-            if (i == 0) {
-                ajVar.setText(qf6.M0(2131751391, null));
-            } else {
-                ajVar.setText(qf6.M0(2131745252, null));
-            }
-        } catch (Exception unused) {
-        }
+    public final boolean e0(View view) {
+        return false;
     }
 
     @Override
-    public final boolean f0(View view) {
-        return false;
+    public final void f(float r8, float r9, int r10, android.view.View r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.f(float, float, int, android.view.View):void");
     }
 
     @Override
     public final void g(float f) {
         ou ouVar = (ou) this.b;
-        u87 u87Var = ouVar.N;
-        if (u87Var == null) {
+        e97 e97Var = ouVar.N;
+        if (e97Var == null) {
             return;
         }
-        u87Var.b0 = f;
+        e97Var.b0 = f;
         MediaController.z().k0(ouVar.N, f);
     }
 
     @Override
-    public final void h(float r8, float r9, int r10, android.view.View r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.h(float, float, int, android.view.View):void");
-    }
-
-    @Override
-    public final void j(KeyEvent keyEvent) {
-        m8 m8Var;
-        r7 r7Var = (r7) this.b;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = r7Var.d) != null && m8Var.isShowing()) {
-            r7Var.d.d(true);
+    public final void i(pw7 pw7Var, int i) {
+        aj ajVar = (aj) this.b;
+        try {
+            if (i == 0) {
+                ajVar.setText(ag6.M0(2131751391, null));
+            } else {
+                ajVar.setText(ag6.M0(2131745212, null));
+            }
+        } catch (Exception unused) {
         }
     }
 
@@ -125,11 +121,20 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
         Object obj = this.b;
         switch (b) {
             case 3:
-                ((i9) obj).a(j, true);
+                ((j9) obj).a(j, true);
                 return;
             default:
-                ((k9) obj).b(j);
+                ((l9) obj).b(j);
                 return;
+        }
+    }
+
+    @Override
+    public final void m(KeyEvent keyEvent) {
+        n8 n8Var;
+        s7 s7Var = (s7) this.b;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (n8Var = s7Var.d) != null && n8Var.isShowing()) {
+            s7Var.d.d(true);
         }
     }
 
@@ -187,24 +192,19 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
                 ((cf) obj).run();
                 return;
             case 13:
-                ((gg3) obj).run();
+                ((fg3) obj).run();
                 return;
             case 14:
-                ((t72) obj).run();
+                ((s72) obj).run();
                 qdVar.dismiss();
                 return;
             case 16:
-                ((ig2) obj).run();
+                ((hg2) obj).run();
                 return;
             case 17:
-                ((dd7) obj).run();
+                ((ed7) obj).run();
                 return;
         }
-    }
-
-    @Override
-    public final defpackage.d9d p0(android.view.View r22, defpackage.d9d r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m0.p0(android.view.View, d9d):d9d");
     }
 
     @Override
@@ -218,11 +218,6 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
     }
 
     @Override
-    public final void w(ImageReceiver imageReceiver) {
-        byte b = this.a;
-    }
-
-    @Override
     public final void y(int i, int i2, boolean z) {
         int i3;
         x70 x70Var = (x70) this.b;
@@ -232,7 +227,12 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
         } else {
             i3 = 70;
         }
-        x70Var.N(i4, i3);
+        x70Var.x(i4, i3);
+    }
+
+    @Override
+    public final void z0(int i, Drawable drawable) {
+        byte b = this.a;
     }
 
     private final void o(ImageReceiver imageReceiver) {
@@ -246,7 +246,7 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
     }
 
     @Override
-    public final void i(float f) {
+    public final void h(float f) {
     }
 
     @Override
@@ -257,13 +257,13 @@ public final class m0 implements nd, lw7, k8, yz2, bc9, cv7, dv7, wa6, b4a, q32,
     public final void u() {
     }
 
-    private final void f(int i, Drawable drawable) {
+    private final void e(int i, Drawable drawable) {
     }
 
-    private final void m(int i, Drawable drawable) {
+    private final void j(int i, Drawable drawable) {
     }
 
     @Override
-    public final void J(View view, float f, float f2) {
+    public final void H(View view, float f, float f2) {
     }
 }

@@ -1,23 +1,26 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ozc extends c4 {
-    public static final Parcelable.Creator<ozc> CREATOR = new kbf((byte) 9);
-    public String a;
-    public String b;
-    public lxb c;
-    public rgc d;
-    public rgc e;
+import android.opengl.EGL14;
+import android.opengl.EGLSurface;
+import android.view.Surface;
+public final class ozc {
+    public final pzc a;
+    public final Surface b;
+    public volatile boolean d;
+    public volatile nzc e;
+    public int f;
+    public int g;
+    public boolean i;
+    public boolean j;
+    public volatile boolean c = true;
+    public EGLSurface h = EGL14.EGL_NO_SURFACE;
+    public int k = -1;
+    public float l = -1.0f;
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.k(parcel, 4, this.c, i);
-        v4f.k(parcel, 5, this.d, i);
-        v4f.k(parcel, 6, this.e, i);
-        v4f.s(parcel, r);
+    public ozc(pzc pzcVar, Surface surface, int i) {
+        this.a = pzcVar;
+        this.b = surface;
+        this.g = i;
+        this.f = i;
     }
 }

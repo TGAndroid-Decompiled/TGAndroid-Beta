@@ -1,37 +1,42 @@
 package defpackage;
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
 import java.util.HashMap;
-public final class pm6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+public final class pm6 extends pbd {
+    public final HashMap l;
+    public final HashMap m;
 
-    public final FilterInputStream a() {
-        String str;
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new om6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        qm6 qm6Var = (qm6) hashMap.get("content-transfer-encoding");
-        String str2 = null;
-        if (qm6Var == null) {
-            str = null;
-        } else {
-            str = qm6Var.a;
+    public pm6(qh0 qh0Var) {
+        super(new wp6(qh0Var, false));
+        this.l = new HashMap();
+        this.m = new HashMap();
+    }
+
+    @Override
+    public final gy6 c(d47 d47Var, z17 z17Var, long j) {
+        return this.k.c(d47Var, z17Var, j);
+    }
+
+    @Override
+    public final nzb h() {
+        return new om6(((wp6) this.k).o, (byte) 0);
+    }
+
+    @Override
+    public final boolean j() {
+        return false;
+    }
+
+    @Override
+    public final void o(gy6 gy6Var) {
+        this.k.o(gy6Var);
+        d47 d47Var = (d47) this.m.remove(gy6Var);
+        if (d47Var != null) {
+            this.l.remove(d47Var);
         }
-        if ("base64".equals(str)) {
-            return new Base64InputStream(bufferedInputStream, 0);
-        }
-        qm6 qm6Var2 = (qm6) hashMap.get("content-transfer-encoding");
-        if (qm6Var2 != null) {
-            str2 = qm6Var2.a;
-        }
-        if ("quoted-printable".equalsIgnoreCase(str2)) {
-            return new rm6(bufferedInputStream, (byte) 0);
-        }
-        return bufferedInputStream;
+    }
+
+    @Override
+    public final d47 z(d47 d47Var) {
+        return d47Var;
     }
 }

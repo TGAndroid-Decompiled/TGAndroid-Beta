@@ -1,46 +1,29 @@
 package defpackage;
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-public final class bja extends fd9 {
+import org.telegram.tgnet.TLRPC;
+public final class bja implements fkc {
     public final byte a;
-    public final zja b;
+    public final xu0 b;
+    public final TLRPC.Document c;
 
-    public bja(zja zjaVar, byte b) {
+    public bja(xu0 xu0Var, TLRPC.Document document, byte b) {
         this.a = b;
-        this.b = zjaVar;
+        this.b = xu0Var;
+        this.c = document;
     }
 
     @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        y21 y21Var;
+    public final void a(Object obj) {
         byte b = this.a;
-        zja zjaVar = this.b;
+        TLRPC.Document document = this.c;
+        xu0 xu0Var = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                if (i2 != 0) {
-                    zjaVar.P0();
-                    zjaVar.h2 = zjaVar.g2;
-                }
-                u31 u31Var = u31.x;
-                if (u31Var != null && (y21Var = u31Var.e) != null && (y21Var.getParent() instanceof View) && ((View) u31.x.e.getParent()).getParent() == zjaVar.s1) {
-                    u31.e();
-                    return;
-                }
-                return;
-            case 1:
-                if (i2 != 0) {
-                    zjaVar.P0();
-                    zjaVar.h2 = zjaVar.g2;
-                    return;
-                }
+                xu0Var.a(str, document);
                 return;
             default:
-                if (i2 != 0) {
-                    zjaVar.P0();
-                    zjaVar.h2 = zjaVar.g2;
-                    return;
-                }
+                xu0Var.a(str, document);
                 return;
         }
     }

@@ -1,23 +1,17 @@
 package defpackage;
+public final class cyd implements gx7 {
+    public static final cyd a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class cyd {
-    public static final fzd a = new Object();
-    public static final gzd b = new Object();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) cbe.l(j, obj);
-        if (list instanceof xxd) {
-            unmodifiableList = ((xxd) list).g();
-        } else if (fzd.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        cbe.d(j, obj, unmodifiableList);
+    static {
+        wub.z(wub.p(ild.class, new akd(1)));
     }
 
-    public abstract void b(eud eudVar, eud eudVar2, long j);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,23 +1,44 @@
 package defpackage;
-
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class ync extends ViewOutlineProvider {
+public final class ync {
+    public static final ync d = new ync(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
     public final int a;
-    public final float b;
+    public final int b;
+    public final float c;
 
-    public ync(int i, float f) {
-        this.a = i;
-        this.b = f;
+    static {
+        String str = wjc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, view.getHeight() - i, f);
+    public ync(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ync) {
+            ync yncVar = (ync) obj;
+            if (this.a == yncVar.a && this.b == yncVar.b && this.c == yncVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((217 + this.a) * 31) + this.b) * 31);
+    }
+
+    public ync(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

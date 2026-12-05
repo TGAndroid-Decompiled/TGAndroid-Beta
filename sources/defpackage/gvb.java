@@ -1,91 +1,74 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
-public final class gvb implements RequestDelegate {
-    public final byte a;
-    public final mwb b;
+public final class gvb {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public kvb p;
+    public jvb q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
 
-    public gvb(mwb mwbVar, byte b) {
-        this.a = b;
-        this.b = mwbVar;
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        i3d.e(this.a).delete();
+        i3d.e(this.b).delete();
     }
 
-    @Override
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final mwb mwbVar = this.b;
-        switch (b) {
-            case 0:
-                mwbVar.getClass();
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        mwb mwbVar2 = mwbVar;
-                        switch (b2) {
-                            case 0:
-                                mwbVar2.a1(tLObject2);
-                                return;
-                            default:
-                                mwbVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        mwbVar2.Y0 = tL_wallPaper;
-                                        mwbVar2.g1(false);
-                                        mwbVar2.o1();
-                                        mwbVar2.W0.add(0, mwbVar2.Y0);
-                                        kwb kwbVar = mwbVar2.S0;
-                                        if (kwbVar != null) {
-                                            kwbVar.f();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        TLObject tLObject2 = tLObject;
-                        mwb mwbVar2 = mwbVar;
-                        switch (b2) {
-                            case 0:
-                                mwbVar2.a1(tLObject2);
-                                return;
-                            default:
-                                mwbVar2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_wallPaper) {
-                                    TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject2;
-                                    if (tL_wallPaper.pattern) {
-                                        mwbVar2.Y0 = tL_wallPaper;
-                                        mwbVar2.g1(false);
-                                        mwbVar2.o1();
-                                        mwbVar2.W0.add(0, mwbVar2.Y0);
-                                        kwb kwbVar = mwbVar2.S0;
-                                        if (kwbVar != null) {
-                                            kwbVar.f();
-                                            return;
-                                        }
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-                return;
+    public final String b() {
+        jvb jvbVar = this.q;
+        kvb kvbVar = this.p;
+        if (jvbVar != null) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(kvbVar.a);
+            sb.append("_");
+            return io9.k(sb, this.q.a, "_owp");
+        }
+        return a10.k(new StringBuilder(), kvbVar.a, "_owp");
+    }
+
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
+            }
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            ef4.g(th, true);
         }
     }
 }

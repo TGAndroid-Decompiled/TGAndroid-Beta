@@ -1,21 +1,21 @@
 package defpackage;
-public final class m80 implements xv7 {
+public final class m80 implements gx7 {
     public static final m80 a = new Object();
-    public static final ld4 b = ld4.c("rolloutId");
-    public static final ld4 c = ld4.c("parameterKey");
-    public static final ld4 d = ld4.c("parameterValue");
-    public static final ld4 e = ld4.c("variantId");
-    public static final ld4 f = ld4.c("templateVersion");
+    public static final ud4 b = ud4.c("rolloutId");
+    public static final ud4 c = ud4.c("parameterKey");
+    public static final ud4 d = ud4.c("parameterValue");
+    public static final ud4 e = ud4.c("variantId");
+    public static final ud4 f = ud4.c("templateVersion");
 
     @Override
     public final void a(Object obj, Object obj2) {
-        ks9 ks9Var = (ks9) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ((ib0) ks9Var).b);
-        ib0 ib0Var = (ib0) ks9Var;
-        yv7Var.a(c, ib0Var.c);
-        yv7Var.a(d, ib0Var.d);
-        yv7Var.a(e, ib0Var.e);
-        yv7Var.g(f, ib0Var.f);
+        pt9 pt9Var = (pt9) obj;
+        hx7 hx7Var = (hx7) obj2;
+        hx7Var.a(b, ((ib0) pt9Var).b);
+        ib0 ib0Var = (ib0) pt9Var;
+        hx7Var.a(c, ib0Var.c);
+        hx7Var.a(d, ib0Var.d);
+        hx7Var.a(e, ib0Var.e);
+        hx7Var.g(f, ib0Var.f);
     }
 }

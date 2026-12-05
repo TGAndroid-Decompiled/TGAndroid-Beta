@@ -1,79 +1,39 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class lhd extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final bid d;
+import android.os.Bundle;
+public abstract class lhd {
+    public Boolean a;
+    public boolean b;
+    public final gh0 c;
+    public final int d;
+    public final Bundle e;
+    public final gh0 f;
 
-    public lhd(bid bidVar, int i) {
-        super((byte) 6);
-        int size = bidVar.size();
-        bgf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = bidVar;
+    public lhd(gh0 gh0Var, int i, Bundle bundle) {
+        this.f = gh0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = gh0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
+    public abstract boolean a();
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    public abstract void b(su2 su2Var);
 
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+    public final void c() {
+        d();
+        gh0 gh0Var = this.c;
+        synchronized (gh0Var.q) {
+            gh0Var.q.remove(this);
         }
-        return false;
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
         }
-        return false;
-    }
-
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

@@ -1,21 +1,44 @@
 package defpackage;
 
-import androidx.recyclerview.widget.RecyclerView;
-public final class m5c extends fd9 {
-    public final byte a;
+import android.util.Log;
+import j$.util.Objects;
+import java.util.regex.Pattern;
+public final class m5c {
+    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public m5c(byte b) {
-        this.a = b;
+    public m5c(String str, String str2) {
+        String str3;
+        if (str2 != null && str2.startsWith("/topics/")) {
+            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
+            str3 = str2.substring(8);
+        } else {
+            str3 = str2;
+        }
+        if (str3 != null && d.matcher(str3).matches()) {
+            this.a = str3;
+            this.b = str;
+            this.c = tg4.q(str, "!", str2);
+            return;
+        }
+        zf6.i(wx6.o("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
+        throw null;
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
+    public final boolean equals(Object obj) {
+        if (obj instanceof m5c) {
+            m5c m5cVar = (m5c) obj;
+            if (this.a.equals(m5cVar.a) && this.b.equals(m5cVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
-    private final void c(RecyclerView recyclerView, int i, int i2) {
-    }
-
-    private final void d(RecyclerView recyclerView, int i, int i2) {
+    public final int hashCode() {
+        return Objects.hash(this.b, this.a);
     }
 }

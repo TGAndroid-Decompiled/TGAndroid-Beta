@@ -1,34 +1,17 @@
 package defpackage;
+public final class dtd implements gx7 {
+    public static final dtd a = new Object();
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-public final class dtd extends oqd {
-    public final ktd c;
-
-    public dtd(ktd ktdVar) {
-        this.c = ktdVar;
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
     @Override
-    public final Object get(int i) {
-        ktd ktdVar = this.c;
-        qbf.a(i, ktdVar.e);
-        Object[] objArr = ktdVar.d;
-        int i2 = i << 1;
-        Object obj = objArr[i2];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + 1];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
-
-    @Override
-    public final boolean l() {
-        return true;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.e;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

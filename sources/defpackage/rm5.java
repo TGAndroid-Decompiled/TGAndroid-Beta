@@ -1,189 +1,122 @@
 package defpackage;
 
-import java.lang.reflect.Array;
-public final class rm5 extends p17 {
-    public qk0 F;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.AsyncTask;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+public final class rm5 extends AsyncTask {
+    public final byte a = 1;
+    public final HashMap b = new HashMap();
+    public Exception c;
+    public final fkc d;
+
+    public rm5(fkc fkcVar) {
+        this.d = fkcVar;
+    }
 
     @Override
-    public final qk0 J() {
-        int min;
-        int min2;
-        byte[] bArr;
-        qk0 qk0Var = this.F;
-        if (qk0Var != null) {
-            return qk0Var;
-        }
-        mm6 mm6Var = (mm6) this.b;
-        int i = mm6Var.a;
-        int i2 = mm6Var.b;
-        if (i >= 40 && i2 >= 40) {
-            byte[] a = mm6Var.a();
-            int i3 = i >> 3;
-            if ((i & 7) != 0) {
-                i3++;
-            }
-            int i4 = i2 >> 3;
-            if ((i2 & 7) != 0) {
-                i4++;
-            }
-            int i5 = i2 - 8;
-            int i6 = i - 8;
-            boolean z = true;
-            int i7 = 0;
-            int[][] iArr = (int[][]) Array.newInstance(Integer.TYPE, i4, i3);
-            int i8 = 0;
-            while (true) {
-                int i9 = 8;
-                if (i8 >= i4) {
-                    break;
-                }
-                int i10 = i8 << 3;
-                if (i10 > i5) {
-                    i10 = i5;
-                }
-                boolean z2 = z;
-                int i11 = i7;
-                while (i11 < i3) {
-                    int i12 = i11 << 3;
-                    if (i12 > i6) {
-                        i12 = i6;
-                    }
-                    int i13 = (i10 * i) + i12;
-                    int i14 = 255;
-                    int i15 = 0;
-                    int i16 = 0;
-                    int i17 = 0;
-                    while (true) {
-                        bArr = a;
-                        if (i15 >= i9) {
-                            break;
-                        }
-                        int i18 = i17;
-                        int i19 = 0;
-                        while (i19 < i9) {
-                            int i20 = i19;
-                            int i21 = bArr[i13 + i19] & 255;
-                            i16 += i21;
-                            if (i21 < i14) {
-                                i14 = i21;
-                            }
-                            if (i21 > i18) {
-                                i18 = i21;
-                            }
-                            i19 = i20 + 1;
-                            i9 = 8;
-                        }
-                        if (i18 - i14 <= 24) {
-                            i15++;
-                            i13 += i;
-                            i14 = i14;
-                            a = bArr;
-                            i9 = 8;
-                            i17 = i18;
-                        }
-                        while (true) {
-                            i15++;
-                            i13 += i;
-                            if (i15 < 8) {
-                                int i22 = 0;
-                                for (int i23 = 8; i22 < i23; i23 = 8) {
-                                    i16 += bArr[i13 + i22] & 255;
-                                    i22++;
-                                    i14 = i14;
-                                }
-                            }
-                        }
-                        i15++;
-                        i13 += i;
-                        i14 = i14;
-                        a = bArr;
-                        i9 = 8;
-                        i17 = i18;
-                    }
-                    int i24 = i16 >> 6;
-                    if (i17 - i14 <= 24) {
-                        i24 = i14 / 2;
-                        if (i8 > 0 && i11 > 0) {
-                            int[] iArr2 = iArr[i8 - 1];
-                            int i25 = i11 - 1;
-                            int i26 = ((iArr2[i11] + (iArr[i8][i25] << 1)) + iArr2[i25]) / 4;
-                            if (i14 < i26) {
-                                i24 = i26;
-                            }
+    public final Object doInBackground(Object[] objArr) {
+        BufferedReader bufferedReader;
+        byte b = this.a;
+        HashMap hashMap = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        if (entry.getKey() != null && entry.getValue() != null) {
+                            httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                         }
                     }
-                    iArr[i8][i11] = i24;
-                    i11++;
-                    a = bArr;
-                    i9 = 8;
-                }
-                i8++;
-                z = z2;
-                i7 = 0;
-            }
-            byte[] bArr2 = a;
-            qk0 qk0Var2 = new qk0(i, i2);
-            int i27 = 0;
-            while (i27 < i4) {
-                int i28 = i27 << 3;
-                if (i28 > i5) {
-                    i28 = i5;
-                }
-                int i29 = i4 - 3;
-                if (i27 < 2) {
-                    min = 2;
-                } else {
-                    min = Math.min(i27, i29);
-                }
-                int i30 = 0;
-                while (i30 < i3) {
-                    int i31 = i30 << 3;
-                    if (i31 > i6) {
-                        i31 = i6;
+                    httpURLConnection.setRequestMethod("GET");
+                    httpURLConnection.setDoInput(true);
+                    int responseCode = httpURLConnection.getResponseCode();
+                    if (responseCode >= 200 && responseCode < 300) {
+                        if (httpURLConnection.getContentType() != null && httpURLConnection.getContentType().contains("svg")) {
+                            return qnb.f(new BufferedInputStream(httpURLConnection.getInputStream()), 64, 64);
+                        }
+                        return BitmapFactory.decodeStream(new BufferedInputStream(httpURLConnection.getInputStream()));
                     }
-                    int i32 = i3 - 3;
-                    if (i30 < 2) {
-                        min2 = 2;
+                    httpURLConnection.disconnect();
+                    return null;
+                } catch (Exception e) {
+                    this.c = e;
+                    return null;
+                }
+            default:
+                try {
+                    HttpURLConnection httpURLConnection2 = (HttpURLConnection) new URL(((String[]) objArr)[0]).openConnection();
+                    for (Map.Entry entry2 : hashMap.entrySet()) {
+                        if (entry2.getKey() != null && entry2.getValue() != null) {
+                            httpURLConnection2.setRequestProperty((String) entry2.getKey(), (String) entry2.getValue());
+                        }
+                    }
+                    httpURLConnection2.setRequestMethod("GET");
+                    httpURLConnection2.setDoInput(true);
+                    int responseCode2 = httpURLConnection2.getResponseCode();
+                    if (responseCode2 >= 200 && responseCode2 < 300) {
+                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getInputStream()));
                     } else {
-                        min2 = Math.min(i30, i32);
+                        bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection2.getErrorStream()));
                     }
-                    int i33 = -2;
-                    int i34 = 0;
-                    for (int i35 = 2; i33 <= i35; i35 = 2) {
-                        int[] iArr3 = iArr[min + i33];
-                        i34 = iArr3[min2 - 2] + iArr3[min2 - 1] + iArr3[min2] + iArr3[min2 + 1] + iArr3[min2 + 2] + i34;
-                        i33++;
-                    }
-                    int i36 = i34 / 25;
-                    int i37 = (i28 * i) + i31;
-                    int i38 = i;
-                    int i39 = 0;
+                    StringBuilder sb = new StringBuilder();
                     while (true) {
-                        if (i39 < 8) {
-                            int i40 = i27;
-                            int i41 = 0;
-                            for (int i42 = 8; i41 < i42; i42 = 8) {
-                                int i43 = i41;
-                                if ((bArr2[i37 + i41] & 255) <= i36) {
-                                    qk0Var2.c(i31 + i43, i28 + i39);
-                                }
-                                i41 = i43 + 1;
-                            }
-                            i39++;
-                            i37 += i38;
-                            i27 = i40;
+                        String readLine = bufferedReader.readLine();
+                        if (readLine != null) {
+                            sb.append(readLine);
+                        } else {
+                            bufferedReader.close();
+                            return sb.toString();
                         }
                     }
-                    i30++;
-                    i = i38;
+                } catch (Exception e2) {
+                    this.c = e2;
+                    return null;
                 }
-                i27++;
-            }
-            this.F = qk0Var2;
-            return qk0Var2;
+                break;
         }
-        qk0 J = super.J();
-        this.F = J;
-        return J;
+    }
+
+    @Override
+    public final void onPostExecute(Object obj) {
+        byte b = this.a;
+        fkc fkcVar = this.d;
+        switch (b) {
+            case 0:
+                Bitmap bitmap = (Bitmap) obj;
+                xx9 xx9Var = (xx9) fkcVar;
+                if (xx9Var != null) {
+                    if (this.c == null) {
+                        xx9Var.a(bitmap);
+                        return;
+                    } else {
+                        xx9Var.a(null);
+                        return;
+                    }
+                }
+                return;
+            default:
+                String str = (String) obj;
+                if (fkcVar != null) {
+                    if (this.c == null) {
+                        fkcVar.a(str);
+                        return;
+                    } else {
+                        fkcVar.a(null);
+                        return;
+                    }
+                }
+                return;
+        }
+    }
+
+    public rm5(xx9 xx9Var) {
+        this.d = xx9Var;
     }
 }

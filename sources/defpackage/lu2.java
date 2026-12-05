@@ -9,10 +9,10 @@ public final class lu2 extends y11 {
             if (i >= 1) {
                 return;
             }
-            cqa.h(en4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            rla.j(tg4.o(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
             throw null;
         }
-        String b = ce9.a(y11.class).b();
+        String b = hf9.a(y11.class).b();
         throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + b + " instead").toString());
     }
 
@@ -21,9 +21,9 @@ public final class lu2 extends y11 {
     }
 
     @Override
-    public final Object a(xy2 xy2Var, Object obj) {
-        if (!(G(obj, true) instanceof pk1)) {
-            return gfc.a;
+    public final Object a(wy2 wy2Var, Object obj) {
+        if (!(G(obj, true) instanceof ok1)) {
+            return vgc.a;
         }
         throw n();
     }

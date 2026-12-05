@@ -1,25 +1,86 @@
 package defpackage;
 
 import java.util.ArrayList;
-import org.webrtc.RendererCommon;
-public final class de5 implements RendererCommon.RendererEvents {
-    public final ge5 a;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class de5 implements RequestDelegate {
+    public final byte a = 1;
+    public final long b;
+    public final long c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public de5(ge5 ge5Var) {
-        this.a = ge5Var;
+    public de5(d2b d2bVar, TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer, long j, long j2, fkc fkcVar) {
+        this.d = d2bVar;
+        this.e = tL_inputInvoiceStarGiftTransfer;
+        this.b = j;
+        this.c = j2;
+        this.f = fkcVar;
     }
 
     @Override
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.m0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            pl.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                ((GroupCallMessagesController) obj3).lambda$sendCallMessage$6((ce5) obj2, (GroupCallMessage) obj, this.b, this.c, tLObject, tL_error);
+                return;
+            default:
+                final d2b d2bVar = (d2b) obj3;
+                final TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer = (TLRPC.TL_inputInvoiceStarGiftTransfer) obj2;
+                final fkc fkcVar = (fkc) obj;
+                final long j = this.b;
+                final long j2 = this.c;
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        TLObject tLObject2 = tLObject;
+                        boolean z = tLObject2 instanceof TLRPC.PaymentForm;
+                        d2b d2bVar2 = d2b.this;
+                        fkc fkcVar2 = fkcVar;
+                        if (z) {
+                            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
+                            int i = 0;
+                            kh7.s1(d2bVar2.a).k4(paymentForm.users, false);
+                            TL_stars.TL_payments_sendStarsForm tL_payments_sendStarsForm = new TL_stars.TL_payments_sendStarsForm();
+                            tL_payments_sendStarsForm.form_id = paymentForm.form_id;
+                            tL_payments_sendStarsForm.invoice = tL_inputInvoiceStarGiftTransfer;
+                            ArrayList<TLRPC.TL_labeledPrice> arrayList = paymentForm.invoice.prices;
+                            int size = arrayList.size();
+                            long j3 = 0;
+                            while (i < size) {
+                                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
+                                i++;
+                                j3 += tL_labeledPrice.amount;
+                            }
+                            ConnectionsManager.getInstance(d2bVar2.a).sendRequest(tL_payments_sendStarsForm, new fza(d2bVar2, j, j2, fkcVar2, j3));
+                            return;
+                        }
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        fkcVar2.a(tL_error2);
+                        u31 Z = d2bVar2.j().Z(tL_error2);
+                        Z.u = true;
+                        Z.j();
+                    }
+                });
+                return;
         }
-        arrayList.clear();
     }
 
-    @Override
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    public de5(GroupCallMessagesController groupCallMessagesController, ce5 ce5Var, GroupCallMessage groupCallMessage, long j, long j2) {
+        this.d = groupCallMessagesController;
+        this.e = ce5Var;
+        this.f = groupCallMessage;
+        this.b = j;
+        this.c = j2;
     }
 }

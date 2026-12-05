@@ -1,36 +1,61 @@
 package defpackage;
-public final class mv5 extends sp5 {
-    public final String b;
-    public final String c;
-    public final String d;
 
-    public mv5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+import java.util.Iterator;
+public final class mv5 implements Iterable {
+    public static final mv5 d = new mv5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
+
+    public mv5(int i, int i2, int i3) {
+        if (i3 != 0) {
+            if (i3 != Integer.MIN_VALUE) {
+                this.a = i;
+                this.b = f5f.a(i, i2, i3);
+                this.c = i3;
+                return;
+            }
+            zf6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        zf6.i("Step must be non-zero.");
+        throw null;
     }
 
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && mv5.class == obj.getClass()) {
+        if (obj instanceof mv5) {
+            if (!isEmpty() || !((mv5) obj).isEmpty()) {
                 mv5 mv5Var = (mv5) obj;
-                if (this.c.equals(mv5Var.c) && this.b.equals(mv5Var.b) && this.d.equals(mv5Var.d)) {
+                if (this.a == mv5Var.a && this.b == mv5Var.b) {
                     return true;
                 }
                 return false;
             }
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
 
     public final int hashCode() {
-        return this.d.hashCode() + zt2.i(zt2.i(527, 31, this.b), 31, this.c);
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        if (this.a > this.b) {
+            return true;
+        }
+        return false;
     }
 
     @Override
+    public final Iterator iterator() {
+        return new lv5(this.a, this.b, this.c);
+    }
+
     public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+        return this.a + ".." + this.b;
     }
 }

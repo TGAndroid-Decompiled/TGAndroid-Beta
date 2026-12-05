@@ -71,7 +71,7 @@ public class un extends Drawable {
     public CharSequence u;
     public boolean v;
     public short w;
-    public k63 x;
+    public j63 x;
     public float y;
     public float z;
 
@@ -84,7 +84,7 @@ public class un extends Drawable {
         this.r = 0.0f;
         this.s = true;
         this.w = (short) 320;
-        this.x = k63.h;
+        this.x = j63.h;
         this.y = -1.0f;
         this.z = 0.3f;
         this.B = 0.0f;
@@ -215,23 +215,23 @@ public class un extends Drawable {
             int i3 = 0;
             while (i3 < charSequence.length()) {
                 int i4 = i3 + 1;
-                snVar.b(charSequence.subSequence(i3, i4));
+                snVar.e(charSequence.subSequence(i3, i4));
                 i3 = i4;
             }
             return;
         }
-        snVar.b(charSequence);
+        snVar.e(charSequence);
     }
 
-    public final void m(float f, long j, float f2, k63 k63Var) {
+    public final void m(float f, long j, float f2, j63 j63Var) {
         this.z = f;
         this.w = (int) j;
         this.y = f2;
-        this.x = k63Var;
+        this.x = j63Var;
     }
 
-    public final void n(float f, long j, k63 k63Var) {
-        m(f, j, 1.0f, k63Var);
+    public final void n(float f, long j, j63 j63Var) {
+        m(f, j, 1.0f, j63Var);
     }
 
     public final void o(float f, float f2, float f3, float f4) {
@@ -309,7 +309,7 @@ public class un extends Drawable {
         ofFloat.addUpdateListener(new pn(this, color, i, (byte) 0));
         this.Z.addListener(new qn(this, i, (byte) 0));
         this.Z.setDuration(240L);
-        this.Z.setInterpolator(k63.h);
+        this.Z.setInterpolator(j63.h);
         this.Z.start();
     }
 

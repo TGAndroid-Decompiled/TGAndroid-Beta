@@ -1,18 +1,28 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface uoc {
-    boolean B(int i);
+import android.view.View;
+public abstract class uoc {
+    public static CharSequence a(View view) {
+        return view.getAccessibilityPaneTitle();
+    }
 
-    void L(ArrayList arrayList);
+    public static boolean b(View view) {
+        return view.isAccessibilityHeading();
+    }
 
-    void U();
+    public static boolean c(View view) {
+        return view.isScreenReaderFocusable();
+    }
 
-    void a(float f);
+    public static void d(View view, boolean z) {
+        view.setAccessibilityHeading(z);
+    }
 
-    boolean b();
+    public static void e(View view, CharSequence charSequence) {
+        view.setAccessibilityPaneTitle(charSequence);
+    }
 
-    void c(int i, boolean z);
-
-    void d();
+    public static void f(View view, boolean z) {
+        view.setScreenReaderFocusable(z);
+    }
 }

@@ -1,18 +1,18 @@
 package defpackage;
-public final class blf extends cqf {
+public final class blf extends rrf {
     private static final blf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
+    private String zze = "";
+    private String zzf = "";
 
     static {
-        ?? cqfVar = new cqf();
-        zzb = cqfVar;
-        cqf.e(blf.class, cqfVar);
+        blf blfVar = new blf();
+        zzb = blfVar;
+        rrf.e(blf.class, blfVar);
     }
 
     @Override
-    public final Object h(int i, cqf cqfVar) {
+    public final Object h(int i, rrf rrfVar) {
         int i2 = i - 1;
         if (i2 != 0) {
             if (i2 != 2) {
@@ -23,12 +23,11 @@ public final class blf extends cqf {
                         }
                         return zzb;
                     }
-                    return new bqf(zzb);
+                    return new qrf(zzb);
                 }
-                return new cqf();
+                return new blf();
             }
-            lj5 lj5Var = lj5.w;
-            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", lj5Var, "zzf", lj5Var});
+            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
         return (byte) 1;
     }

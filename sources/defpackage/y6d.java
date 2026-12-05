@@ -1,15 +1,14 @@
 package defpackage;
-public final class y6d implements Runnable {
-    public final byte a;
-    public final Object b;
+public class y6d extends Exception {
+    public final int a;
 
-    public y6d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public y6d(int i, String str) {
+        super(str);
+        this.a = i;
     }
 
-    @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y6d.run():void");
+    public y6d(int i, String str, Throwable th) {
+        super(str, th);
+        this.a = i;
     }
 }

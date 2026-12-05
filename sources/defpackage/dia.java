@@ -1,79 +1,57 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.Build;
-import java.lang.ref.WeakReference;
-public final class dia {
-    public static final Matrix e = new Matrix();
-    public static final float[] f = new float[4];
-    public final Shader.TileMode a;
-    public WeakReference b;
-    public boolean c;
-    public BitmapShader d;
+import android.view.View;
+import android.widget.Toast;
+public final class dia implements View.OnClickListener {
+    public final byte a;
+    public final nia b;
 
-    public dia(Shader.TileMode tileMode) {
-        this.a = tileMode;
+    public dia(nia niaVar, byte b) {
+        this.a = b;
+        this.b = niaVar;
     }
 
-    public static boolean a(float f2) {
-        if (Math.abs(f2 - 1.0f) <= 1.0E-4f) {
-            return true;
-        }
-        return false;
-    }
-
-    public static void d(Matrix matrix, float[] fArr) {
-        Matrix matrix2 = e;
-        matrix.invert(matrix2);
-        float[] fArr2 = f;
-        fArr2[0] = 0.0f;
-        fArr2[1] = 0.0f;
-        fArr2[2] = 1.0f;
-        fArr2[3] = 1.0f;
-        matrix2.mapPoints(fArr2);
-        fArr[0] = fArr2[2] - fArr2[0];
-        fArr[1] = fArr2[3] - fArr2[1];
-        fArr[2] = fArr2[0];
-        fArr[3] = fArr2[1];
-    }
-
-    public final void b(boolean z) {
-        int i;
-        if (this.c != z) {
-            this.c = z;
-            BitmapShader bitmapShader = this.d;
-            if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
-                if (z) {
-                    i = 1;
-                } else {
-                    i = 2;
+    @Override
+    public final void onClick(View view) {
+        byte b = this.a;
+        nia niaVar = this.b;
+        switch (b) {
+            case 0:
+                l11.u(niaVar.getParentActivity(), niaVar.getMessagesController().n4.z2.f);
+                niaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                return;
+            case 1:
+                niaVar.getClass();
+                niaVar.presentFragment(new v8(3));
+                return;
+            case 2:
+                niaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
+                return;
+            case 3:
+                niaVar.getClass();
+                niaVar.presentFragment(new efc(8, null));
+                return;
+            case 4:
+                niaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                return;
+            case 5:
+                niaVar.d0();
+                return;
+            default:
+                int i = niaVar.R + 1;
+                niaVar.R = i;
+                if (i < 2) {
+                    boolean z = e21.a;
+                    try {
+                        Toast.makeText(niaVar.getParentActivity(), ag6.M0(2131751582, null), 0).show();
+                        return;
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        return;
+                    }
                 }
-                bitmapShader.setFilterMode(i);
-            }
+                niaVar.presentFragment(new chc());
+                return;
         }
-    }
-
-    public final boolean c(Bitmap bitmap) {
-        int i;
-        WeakReference weakReference;
-        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
-            return false;
-        }
-        this.b = new WeakReference(bitmap);
-        Shader.TileMode tileMode = this.a;
-        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
-        this.d = bitmapShader;
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (this.c) {
-                i = 1;
-            } else {
-                i = 2;
-            }
-            bitmapShader.setFilterMode(i);
-        }
-        return true;
     }
 }

@@ -1,20 +1,17 @@
 package defpackage;
-public enum vve implements gid {
-    SOURCE_UNKNOWN(0),
-    BITMAP(1),
-    BYTEARRAY(2),
-    BYTEBUFFER(3),
-    FILEPATH(4),
-    ANDROID_MEDIA_IMAGE(5);
-    
-    public final byte a;
+public final class vve implements gx7 {
+    public static final vve a = new Object();
 
-    vve(int i) {
-        this.a = i;
+    static {
+        wub.z(wub.r(jxd.class, new bwd(1)));
     }
 
     @Override
-    public final int zza() {
-        return this.a;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

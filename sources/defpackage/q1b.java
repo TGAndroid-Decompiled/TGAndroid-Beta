@@ -1,30 +1,41 @@
 package defpackage;
-public final class q1b implements Runnable {
-    public final byte a;
-    public final sy4 b;
 
-    public q1b(sy4 sy4Var, byte b) {
-        this.a = b;
-        this.b = sy4Var;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class q1b extends Drawable {
+    public final float a;
+    public final Paint b;
+
+    public q1b(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        sy4 sy4Var = this.b;
-        switch (b) {
-            case 0:
-                sy4Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                return;
-            case 1:
-                sy4Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                return;
-            case 2:
-                pl.e3(new q1b(sy4Var, (byte) 3));
-                return;
-            default:
-                sy4Var.a(Boolean.FALSE, null);
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        RectF rectF = pl.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        pl.Q(canvas, rectF, f);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

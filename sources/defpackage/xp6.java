@@ -1,170 +1,60 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-public final class xp6 implements yj7 {
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class xp6 extends ReplacementSpan {
+    public static final int h = 0;
     public final String a;
-    public final byte[] b;
+    public final Bitmap b;
     public final int c;
     public final int d;
+    public final int e;
+    public final Paint f;
 
-    public xp6(String str, byte[] bArr, int i, int i2) {
-        byte b;
-        str.getClass();
-        char c = 65535;
-        switch (str.hashCode()) {
-            case -1949883051:
-                if (str.equals("com.android.capture.fps")) {
-                    c = 0;
-                    break;
-                }
-                break;
-            case -269399509:
-                if (str.equals("auxiliary.tracks.interleaved")) {
-                    c = 1;
-                    break;
-                }
-                break;
-            case 1011693540:
-                if (str.equals("auxiliary.tracks.length")) {
-                    c = 2;
-                    break;
-                }
-                break;
-            case 1098277265:
-                if (str.equals("auxiliary.tracks.offset")) {
-                    c = 3;
-                    break;
-                }
-                break;
-            case 2002123038:
-                if (str.equals("auxiliary.tracks.map")) {
-                    c = 4;
-                    break;
-                }
-                break;
-        }
-        switch (c) {
-            case 0:
-                if (i2 == 23 && bArr.length == 4) {
-                    r2 = true;
-                }
-                v2f.f(r2);
-                break;
-            case 1:
-                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
-                    r2 = true;
-                }
-                v2f.f(r2);
-                break;
-            case 2:
-            case 3:
-                if (i2 == 78 && bArr.length == 8) {
-                    r2 = true;
-                }
-                v2f.f(r2);
-                break;
-            case 4:
-                v2f.f(i2 == 0);
-                break;
-        }
+    public xp6(String str, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        Paint paint = new Paint(3);
+        this.f = paint;
         this.a = str;
-        this.b = bArr;
+        this.b = bitmap;
         this.c = i;
         this.d = i2;
+        this.e = i4;
+        paint.setColor(i3);
     }
 
-    @Override
-    public final er4 a() {
+    public static xp6 a(String str, int i, float f) {
+        x36 a;
+        if (str != null && !str.isEmpty() && (a = x36.a(str, f, true)) != null) {
+            return new xp6(str, a.a, a.b, a.c, i, a.d);
+        }
         return null;
     }
 
     @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final ArrayList d() {
-        v2f.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
-        byte[] bArr = this.b;
-        byte b = bArr[1];
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < b; i = en4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Bitmap bitmap = this.b;
+        if (bitmap == null) {
+            return;
         }
-        return arrayList;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && xp6.class == obj.getClass()) {
-                xp6 xp6Var = (xp6) obj;
-                if (this.a.equals(xp6Var.a) && Arrays.equals(this.b, xp6Var.b) && this.c == xp6Var.c && this.d == xp6Var.d) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + zt2.i(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
-    }
-
-    public final String toString() {
-        String sb;
-        boolean z;
-        boolean z2;
-        String str = this.a;
-        byte[] bArr = this.b;
-        int i = this.d;
-        if (i != 0) {
-            if (i != 1) {
-                if (i != 23) {
-                    if (i != 67) {
-                        if (i != 75) {
-                            if (i == 78) {
-                                sb = String.valueOf(new d38(bArr).G());
-                            }
-                            sb = hic.g0(bArr);
-                        } else {
-                            sb = String.valueOf(bArr[0] & 255);
-                        }
-                    } else {
-                        if (bArr.length >= 4) {
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                        v2f.b(bArr.length, 4, "array too small: %s < %s", z2);
-                        sb = String.valueOf(twe.c(bArr[0], bArr[1], bArr[2], bArr[3]));
-                    }
-                } else {
-                    if (bArr.length >= 4) {
-                        z = true;
-                    } else {
-                        z = false;
-                    }
-                    v2f.b(bArr.length, 4, "array too small: %s < %s", z);
-                    sb = String.valueOf(Float.intBitsToFloat(twe.c(bArr[0], bArr[1], bArr[2], bArr[3])));
-                }
-            } else {
-                sb = hic.r(bArr);
-            }
-        } else {
-            if (str.equals("auxiliary.tracks.map")) {
-                ArrayList d = d();
-                StringBuilder r = en4.r("track types = ");
-                new se3(String.valueOf(',')).a(r, d.iterator());
-                sb = r.toString();
-            }
-            sb = hic.g0(bArr);
-        }
-        return en4.q("mdta: key=", str, ", value=", sb);
+        int color = paint.getColor();
+        Paint paint2 = this.f;
+        paint2.setColor(color);
+        canvas.drawBitmap(bitmap, f, i4 - (this.d - this.e), paint2);
     }
 
     @Override
-    public final void b(jx6 jx6Var) {
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            int i3 = this.d;
+            int i4 = this.e;
+            int i5 = -(i3 - i4);
+            fontMetricsInt.ascent = i5;
+            fontMetricsInt.top = i5;
+            fontMetricsInt.descent = i4;
+            fontMetricsInt.bottom = i4;
+        }
+        return this.c;
     }
 }

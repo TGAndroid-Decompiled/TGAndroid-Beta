@@ -1,36 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-public final class eg5 extends ot4 {
-    public final ng5 r;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+public final class eg5 implements ViewTreeObserver.OnGlobalLayoutListener {
+    public final FrameLayout a;
+    public final gg5 b;
 
-    public eg5(ng5 ng5Var, Context context, int i) {
-        super(context, i);
-        this.r = ng5Var;
+    public eg5(gg5 gg5Var, FrameLayout frameLayout) {
+        this.b = gg5Var;
+        this.a = frameLayout;
     }
 
     @Override
-    public final void a(vg5 vg5Var) {
-        super.a(vg5Var);
-        this.r.v0();
-    }
-
-    @Override
-    public final void b() {
-        super.b();
-        this.r.v0();
-    }
-
-    @Override
-    public final void c(vg5 vg5Var) {
-        ng5 ng5Var = this.r;
-        if (vg5Var == ng5Var.Y) {
-            ng5Var.Y = null;
+    public final void onGlobalLayout() {
+        this.a.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+        gg5 gg5Var = this.b;
+        qi1 qi1Var = gg5Var.A0;
+        if (qi1Var == null) {
+            qi1Var = (qi1) gg5Var.C0(gg5Var.a0);
+            gg5Var.A0 = qi1Var;
         }
-        if (vg5Var == ng5Var.Z) {
-            ng5Var.Z = null;
-        }
-        super.c(vg5Var);
-        ng5Var.v0();
+        qi1Var.f.setOnClickListener(new ve5(this, (byte) 4));
     }
 }

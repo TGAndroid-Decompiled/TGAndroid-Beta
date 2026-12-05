@@ -1,33 +1,28 @@
 package defpackage;
-
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class op1 implements RequestDelegate {
+public final class op1 implements Runnable {
     public final byte a;
-    public final cw1 b;
-    public final TLRPC.TL_attachMenuBot c;
-    public final TLRPC.User d;
+    public final pz b;
 
-    public op1(cw1 cw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+    public op1(pz pzVar, byte b) {
         this.a = b;
-        this.b = cw1Var;
-        this.c = tL_attachMenuBot;
-        this.d = user;
+        this.b = pzVar;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void run() {
         byte b = this.a;
-        TLRPC.User user = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        cw1 cw1Var = this.b;
+        pz pzVar = this.b;
         switch (b) {
             case 0:
-                pl.e3(new tp1(cw1Var, tL_error, tL_attachMenuBot, user));
+                pl.G3(pzVar);
                 return;
             default:
-                pl.e3(new tp1(cw1Var, tL_attachMenuBot, tL_error, user));
+                kn8 kn8Var = (kn8) pzVar.g2;
+                ld2 ld2Var = kn8Var.n;
+                if (ld2Var != null && ld2Var.getDelegate() != null) {
+                    kn8Var.n.getDelegate().m1(kn8Var.n, false);
+                    return;
+                }
                 return;
         }
     }

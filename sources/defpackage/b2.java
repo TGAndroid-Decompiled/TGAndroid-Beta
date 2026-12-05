@@ -42,7 +42,7 @@ public abstract class b2 extends xh0 implements pz0 {
     }
 
     @Override
-    public final ox2 getParent() {
+    public final nx2 getParent() {
         return this.d;
     }
 
@@ -64,7 +64,7 @@ public abstract class b2 extends xh0 implements pz0 {
     }
 
     @Override
-    public final void setParent(ox2 ox2Var) {
-        this.d = (xh0) ox2Var;
+    public final void setParent(nx2 nx2Var) {
+        this.d = (xh0) nx2Var;
     }
 }

@@ -6,7 +6,7 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
-public final class ns2 implements f29 {
+public final class ns2 implements m39 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -27,14 +27,14 @@ public final class ns2 implements f29 {
         switch (b) {
             case 0:
                 wr2 wr2Var = (wr2) obj;
-                return wr2Var.f.X(new sn2(wr2Var, (os2) obj2));
+                return wr2Var.f.X(new rn2(wr2Var, (os2) obj2));
             case 1:
-                return new pj5((Context) obj2, (String) obj);
+                return new xj5((Context) obj2, (String) obj);
             default:
-                cl4 cl4Var = (cl4) obj2;
+                ml4 ml4Var = (ml4) obj2;
                 Context context = (Context) obj;
-                String d = cl4Var.d();
-                n39 n39Var = (n39) cl4Var.d.b(n39.class);
+                String d = ml4Var.d();
+                v49 v49Var = (v49) ml4Var.d.a(v49.class);
                 ?? obj3 = new Object();
                 int i = Build.VERSION.SDK_INT;
                 if (i >= 24) {

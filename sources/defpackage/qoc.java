@@ -1,16 +1,37 @@
 package defpackage;
 
-import android.content.Context;
-public final class qoc extends x86 {
-    public final fh2 r;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import java.util.WeakHashMap;
+public final class qoc implements View.OnApplyWindowInsetsListener {
+    public tad a = null;
+    public final View b;
+    public final ux7 c;
 
-    public qoc(fh2 fh2Var, Context context) {
-        super(context);
-        this.r = fh2Var;
+    public qoc(View view, ux7 ux7Var) {
+        this.b = view;
+        this.c = ux7Var;
     }
 
     @Override
-    public final void g(android.view.View r6, defpackage.kd9 r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.qoc.g(android.view.View, kd9):void");
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        tad h = tad.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        ux7 ux7Var = this.c;
+        if (i < 30) {
+            roc.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return ux7Var.A0(view, h).g();
+            }
+        }
+        this.a = h;
+        tad A0 = ux7Var.A0(view, h);
+        if (i >= 30) {
+            return A0.g();
+        }
+        WeakHashMap weakHashMap = zoc.a;
+        poc.c(view);
+        return A0.g();
     }
 }

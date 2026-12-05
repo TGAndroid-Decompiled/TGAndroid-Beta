@@ -1,20 +1,11 @@
 package defpackage;
 
-import java.util.UUID;
-public interface lt3 {
-    UUID a();
+import java.io.IOException;
+public final class lt3 extends IOException {
+    public final int a;
 
-    boolean b();
-
-    void c(ot3 ot3Var);
-
-    void d(ot3 ot3Var);
-
-    int e();
-
-    boolean f(String str);
-
-    kt3 g();
-
-    hu4 h();
+    public lt3(int i, Throwable th) {
+        super(th);
+        this.a = i;
+    }
 }

@@ -1,228 +1,187 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewParent;
-import android.webkit.CookieManager;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.widget.FrameLayout;
-import java.net.URLEncoder;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
 import org.telegram.tgnet.SerializedData;
-import org.telegram.ui.ActionBar.e;
-public final class a6d extends e {
-    public WebView a;
-    public r7 b;
-    public uy2 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String h;
-    public final u87 n;
-    public final String r;
-    public ppa s;
+public final class a6d implements Runnable {
+    public final byte a;
+    public final ja4 b;
 
-    public a6d(String str, String str2, String str3, String str4, u87 u87Var) {
-        super(null);
-        String i;
-        this.s = new ppa(this, (byte) 19);
-        this.d = str;
-        this.e = str2;
-        this.f = str3;
-        this.n = u87Var;
-        this.r = str4;
-        StringBuilder sb = new StringBuilder("https://");
-        sb.append(ah7.s1(this.currentAccount).P2);
-        sb.append("/");
-        sb.append(str2);
-        if (TextUtils.isEmpty(str4)) {
-            i = "";
-        } else {
-            i = a10.i("?game=", str4);
-        }
-        sb.append(i);
-        this.h = sb.toString();
+    public a6d(ja4 ja4Var, byte b) {
+        this.a = b;
+        this.b = ja4Var;
     }
 
-    public static void a0(String str, u87 u87Var, Activity activity, String str2, String str3) {
-        String str4;
-        String str5;
-        try {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("botshare", 0);
-            String string = sharedPreferences.getString(String.valueOf(u87Var.f1()), null);
-            String str6 = "";
-            if (string == null) {
-                str4 = "";
-            } else {
-                str4 = string;
-            }
-            StringBuilder sb = new StringBuilder(str4);
-            StringBuilder sb2 = new StringBuilder("tgShareScoreUrl=" + URLEncoder.encode("tgb://share_game_score?hash=", "UTF-8"));
-            if (string == null) {
-                char[] cArr = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-                for (int i = 0; i < 20; i++) {
-                    sb.append(cArr[Utilities.b.nextInt(52)]);
-                }
-            }
-            sb2.append((CharSequence) sb);
-            int indexOf = str.indexOf(35);
-            if (indexOf < 0) {
-                str5 = str + "#" + ((Object) sb2);
-            } else {
-                String substring = str.substring(indexOf + 1);
-                if (substring.indexOf(61) < 0 && substring.indexOf(63) < 0) {
-                    if (substring.length() > 0) {
-                        str5 = str + "?" + ((Object) sb2);
-                    } else {
-                        str5 = str + ((Object) sb2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        final ja4 ja4Var = this.b;
+        switch (b) {
+            case 0:
+                if (!ja4Var.c) {
+                    ja4Var.c = true;
+                    long currentTimeMillis = System.currentTimeMillis();
+                    final ArrayList arrayList = new ArrayList();
+                    for (d6d d6dVar : ((HashMap) ja4Var.d).values()) {
+                        if (!TextUtils.isEmpty(d6dVar.b) && currentTimeMillis - d6dVar.a <= 604800000) {
+                            arrayList.add(0, d6dVar);
+                            if (arrayList.size() >= 100) {
+                                Utilities.e.b(new Runnable() {
+                                    @Override
+                                    public final void run() {
+                                        byte b2 = r3;
+                                        ArrayList arrayList2 = arrayList;
+                                        ja4 ja4Var2 = ja4Var;
+                                        switch (b2) {
+                                            case 0:
+                                                for (int i = 0; i < arrayList2.size(); i++) {
+                                                    d6d d6dVar2 = (d6d) arrayList2.get(i);
+                                                    ((HashMap) ja4Var2.d).put(d6dVar2.b, d6dVar2);
+                                                }
+                                                ja4Var2.a = true;
+                                                ja4Var2.b = false;
+                                                return;
+                                            default:
+                                                File file = new File(ze4.A(4), "webmetacache.dat");
+                                                if (!file.exists()) {
+                                                    try {
+                                                        file.createNewFile();
+                                                    } catch (Exception e) {
+                                                        ef4.g(e, true);
+                                                        ja4Var2.c = false;
+                                                        return;
+                                                    }
+                                                }
+                                                c6d c6dVar = new c6d();
+                                                c6dVar.a.addAll(arrayList2);
+                                                SerializedData serializedData = new SerializedData(c6dVar.getObjectSize());
+                                                c6dVar.serializeToStream(serializedData);
+                                                try {
+                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                                    fileOutputStream.write(serializedData.toByteArray());
+                                                    fileOutputStream.close();
+                                                } catch (Exception e2) {
+                                                    ef4.g(e2, true);
+                                                }
+                                                pl.e3(new a6d(ja4Var2, (byte) 2));
+                                                return;
+                                        }
+                                    }
+                                });
+                                return;
+                            }
+                        }
                     }
-                } else {
-                    str5 = str + "&" + ((Object) sb2);
+                    Utilities.e.b(new Runnable() {
+                        @Override
+                        public final void run() {
+                            byte b2 = r3;
+                            ArrayList arrayList2 = arrayList;
+                            ja4 ja4Var2 = ja4Var;
+                            switch (b2) {
+                                case 0:
+                                    for (int i = 0; i < arrayList2.size(); i++) {
+                                        d6d d6dVar2 = (d6d) arrayList2.get(i);
+                                        ((HashMap) ja4Var2.d).put(d6dVar2.b, d6dVar2);
+                                    }
+                                    ja4Var2.a = true;
+                                    ja4Var2.b = false;
+                                    return;
+                                default:
+                                    File file = new File(ze4.A(4), "webmetacache.dat");
+                                    if (!file.exists()) {
+                                        try {
+                                            file.createNewFile();
+                                        } catch (Exception e) {
+                                            ef4.g(e, true);
+                                            ja4Var2.c = false;
+                                            return;
+                                        }
+                                    }
+                                    c6d c6dVar = new c6d();
+                                    c6dVar.a.addAll(arrayList2);
+                                    SerializedData serializedData = new SerializedData(c6dVar.getObjectSize());
+                                    c6dVar.serializeToStream(serializedData);
+                                    try {
+                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
+                                        fileOutputStream.write(serializedData.toByteArray());
+                                        fileOutputStream.close();
+                                    } catch (Exception e2) {
+                                        ef4.g(e2, true);
+                                    }
+                                    pl.e3(new a6d(ja4Var2, (byte) 2));
+                                    return;
+                            }
+                        }
+                    });
+                    return;
                 }
-            }
-            SharedPreferences.Editor edit = sharedPreferences.edit();
-            edit.putInt(((Object) sb) + "_date", (int) (System.currentTimeMillis() / 1000));
-            SerializedData serializedData = new SerializedData(u87Var.k.getObjectSize());
-            u87Var.k.serializeToStream(serializedData);
-            edit.putString(((Object) sb) + "_m", Utilities.f(serializedData.toByteArray()));
-            String str7 = ((Object) sb) + "_link";
-            StringBuilder sb3 = new StringBuilder();
-            sb3.append("https://");
-            sb3.append(ah7.s1(u87Var.K1).P2);
-            sb3.append("/");
-            sb3.append(str3);
-            if (!TextUtils.isEmpty(str2)) {
-                str6 = "?game=" + str2;
-            }
-            sb3.append(str6);
-            edit.putString(str7, sb3.toString());
-            edit.commit();
-            l11.q(activity, str5, false);
-            serializedData.cleanup();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(wtb.I7));
-        hashSet.add(Integer.valueOf(wtb.H7));
-        hashSet.add(Integer.valueOf(wtb.d6));
-        hashSet.add(Integer.valueOf(wtb.E7));
-        hashSet.add(Integer.valueOf(wtb.D7));
-        hashSet.add(Integer.valueOf(wtb.t8));
-        hashSet.add(Integer.valueOf(wtb.A8));
-        hashSet.add(Integer.valueOf(wtb.v8));
-        hashSet.add(Integer.valueOf(wtb.s8));
-    }
-
-    @Override
-    public final View createView(Context context) {
-        this.actionBar.setBackButtonImage(2131231246);
-        this.actionBar.setAllowOverlayTitle(true);
-        this.actionBar.setActionBarMenuOnItemClick(new y5d(this));
-        r6 w = this.actionBar.w();
-        this.b = w.g(1, 2131232746, pl.M(54.0f));
-        w.a(0, 2131231250).e(2, 2131232273, qf6.M0(2131747510, null));
-        this.actionBar.setTitle(this.f);
-        org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        aVar.setSubtitle("@" + this.e);
-        uy2 uy2Var = new uy2(context, 1);
-        this.c = uy2Var;
-        this.b.addView(uy2Var, sye.c(-1.0f, -1));
-        this.c.setAlpha(0.0f);
-        this.c.setScaleX(0.1f);
-        this.c.setScaleY(0.1f);
-        this.c.setVisibility(4);
-        pl.u(context, true);
-        WebView webView = new WebView(context);
-        this.a = webView;
-        webView.getSettings().setJavaScriptEnabled(true);
-        this.a.getSettings().setDomStorageEnabled(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.a.setLayerType(2, null);
-        this.a.getSettings().setLayoutAlgorithm(WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING);
-        this.a.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        this.a.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(this.a, true);
-        this.a.addJavascriptInterface(new z5d(this), "TelegramWebviewProxy");
-        this.a.setWebViewClient(new fv(this, (byte) 4));
-        frameLayout.addView(this.a, sye.c(-1.0f, -1));
-        return this.fragmentView;
-    }
-
-    @Override
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new wub(this.actionBar, Integer.MIN_VALUE, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.G8));
-        arrayList.add(new wub(this.actionBar, 1073741824, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.E8));
-        arrayList.add(new wub(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.F8));
-        return arrayList;
-    }
-
-    @Override
-    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        pl.u(getParentActivity(), false);
-        pl.r(this.s);
-        this.a.setLayerType(0, null);
-        this.s = null;
-        try {
-            ViewParent parent = this.a.getParent();
-            if (parent != null) {
-                ((FrameLayout) parent).removeView(this.a);
-            }
-            this.a.stopLoading();
-            this.a.loadUrl("about:blank");
-            this.a.destroy();
-            this.a = null;
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onResume() {
-        super.onResume();
-        pl.r(this.s);
-        this.s.run();
-    }
-
-    @Override
-    public final void onThemeColorsChanged() {
-        try {
-            org.telegram.ui.ActionBar.a aVar = this.actionBar;
-            if (aVar != null) {
-                aVar.M(wtb.w0(null, wtb.G8, false), false);
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    @Override
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        WebView webView;
-        if (z && !z2 && (webView = this.a) != null) {
-            webView.loadUrl(this.d);
+                return;
+            case 1:
+                File file = new File(ze4.A(4), "webmetacache.dat");
+                if (!file.exists()) {
+                    ja4Var.a = true;
+                    return;
+                }
+                final ArrayList arrayList2 = new ArrayList();
+                try {
+                    SerializedData serializedData = new SerializedData(file);
+                    c6d c6dVar = new c6d();
+                    c6dVar.readParams(serializedData, true);
+                    arrayList2.addAll(c6dVar.a);
+                } catch (Exception e) {
+                    ef4.g(e, true);
+                }
+                pl.e3(new Runnable() {
+                    @Override
+                    public final void run() {
+                        byte b2 = r3;
+                        ArrayList arrayList22 = arrayList2;
+                        ja4 ja4Var2 = ja4Var;
+                        switch (b2) {
+                            case 0:
+                                for (int i = 0; i < arrayList22.size(); i++) {
+                                    d6d d6dVar2 = (d6d) arrayList22.get(i);
+                                    ((HashMap) ja4Var2.d).put(d6dVar2.b, d6dVar2);
+                                }
+                                ja4Var2.a = true;
+                                ja4Var2.b = false;
+                                return;
+                            default:
+                                File file2 = new File(ze4.A(4), "webmetacache.dat");
+                                if (!file2.exists()) {
+                                    try {
+                                        file2.createNewFile();
+                                    } catch (Exception e2) {
+                                        ef4.g(e2, true);
+                                        ja4Var2.c = false;
+                                        return;
+                                    }
+                                }
+                                c6d c6dVar2 = new c6d();
+                                c6dVar2.a.addAll(arrayList22);
+                                SerializedData serializedData2 = new SerializedData(c6dVar2.getObjectSize());
+                                c6dVar2.serializeToStream(serializedData2);
+                                try {
+                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                                    fileOutputStream.write(serializedData2.toByteArray());
+                                    fileOutputStream.close();
+                                } catch (Exception e22) {
+                                    ef4.g(e22, true);
+                                }
+                                pl.e3(new a6d(ja4Var2, (byte) 2));
+                                return;
+                        }
+                    }
+                });
+                return;
+            default:
+                ja4Var.c = false;
+                return;
         }
     }
 }

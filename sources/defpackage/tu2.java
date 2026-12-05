@@ -19,20 +19,20 @@ public final class tu2 {
     public static final String w;
     public static final String x;
     public static final String y;
-    public final q37 a;
-    public final vea b;
-    public final fl8 c;
-    public final fl8 d;
+    public final a47 a;
+    public final cga b;
+    public final mm8 c;
+    public final mm8 d;
     public final Bundle e;
     public final Bundle f;
-    public final ql8 g;
-    public final ks5 h;
-    public final ks5 i;
+    public final xm8 g;
+    public final rs5 h;
+    public final rs5 i;
     public final MediaSession.Token j;
-    public final te9 k;
+    public final yf9 k;
 
     static {
-        String str = hic.a;
+        String str = wjc.a;
         l = "0";
         m = "1";
         n = "2";
@@ -49,17 +49,17 @@ public final class tu2 {
         y = "c";
     }
 
-    public tu2(q37 q37Var, ks5 ks5Var, ks5 ks5Var2, te9 te9Var, vea veaVar, fl8 fl8Var, fl8 fl8Var2, Bundle bundle, Bundle bundle2, ql8 ql8Var, MediaSession.Token token) {
-        this.a = q37Var;
-        this.h = ks5Var;
-        this.i = ks5Var2;
-        this.k = te9Var;
-        this.b = veaVar;
-        this.c = fl8Var;
-        this.d = fl8Var2;
+    public tu2(a47 a47Var, rs5 rs5Var, rs5 rs5Var2, yf9 yf9Var, cga cgaVar, mm8 mm8Var, mm8 mm8Var2, Bundle bundle, Bundle bundle2, xm8 xm8Var, MediaSession.Token token) {
+        this.a = a47Var;
+        this.h = rs5Var;
+        this.i = rs5Var2;
+        this.k = yf9Var;
+        this.b = cgaVar;
+        this.c = mm8Var;
+        this.d = mm8Var2;
         this.e = bundle;
         this.f = bundle2;
-        this.g = ql8Var;
+        this.g = xm8Var;
         this.j = token;
     }
 
@@ -68,70 +68,70 @@ public final class tu2 {
         bundle.putInt(l, 1011001300);
         bundle.putBinder(m, this.a);
         bundle.putParcelable(n, null);
-        ks5 ks5Var = this.h;
-        boolean isEmpty = ks5Var.isEmpty();
+        rs5 rs5Var = this.h;
+        boolean isEmpty = rs5Var.isEmpty();
         String str = o;
         if (!isEmpty) {
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(ks5Var.size());
-            int size = ks5Var.size();
+            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(rs5Var.size());
+            int size = rs5Var.size();
             int i2 = 0;
             while (i2 < size) {
-                Object obj = ks5Var.get(i2);
+                Object obj = rs5Var.get(i2);
                 i2++;
                 arrayList.add(((so2) obj).j(i));
             }
             bundle.putParcelableArrayList(str, arrayList);
         }
-        ks5 ks5Var2 = this.i;
-        if (!ks5Var2.isEmpty()) {
+        rs5 rs5Var2 = this.i;
+        if (!rs5Var2.isEmpty()) {
             if (i >= 7) {
-                ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(ks5Var2.size());
-                int size2 = ks5Var2.size();
+                ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(rs5Var2.size());
+                int size2 = rs5Var2.size();
                 int i3 = 0;
                 while (i3 < size2) {
-                    Object obj2 = ks5Var2.get(i3);
+                    Object obj2 = rs5Var2.get(i3);
                     i3++;
                     arrayList2.add(((so2) obj2).j(i));
                 }
                 bundle.putParcelableArrayList(p, arrayList2);
             } else {
-                te9 f = so2.f(ks5Var2);
+                yf9 f = so2.f(rs5Var2);
                 ArrayList<? extends Parcelable> arrayList3 = new ArrayList<>(f.d);
-                is5 listIterator = f.listIterator(0);
+                ps5 listIterator = f.listIterator(0);
                 while (listIterator.hasNext()) {
                     arrayList3.add(((so2) listIterator.next()).j(i));
                 }
                 bundle.putParcelableArrayList(str, arrayList3);
             }
         }
-        te9 te9Var = this.k;
-        if (!te9Var.isEmpty()) {
-            ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>(te9Var.d);
-            is5 listIterator2 = te9Var.listIterator(0);
+        yf9 yf9Var = this.k;
+        if (!yf9Var.isEmpty()) {
+            ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>(yf9Var.d);
+            ps5 listIterator2 = yf9Var.listIterator(0);
             while (listIterator2.hasNext()) {
                 arrayList4.add(((so2) listIterator2.next()).j(i));
             }
             bundle.putParcelableArrayList(q, arrayList4);
         }
-        vea veaVar = this.b;
-        veaVar.getClass();
+        cga cgaVar = this.b;
+        cgaVar.getClass();
         Bundle bundle2 = new Bundle();
         ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
-        vfc n2 = veaVar.a.n();
+        khc n2 = cgaVar.a.n();
         while (n2.hasNext()) {
-            arrayList5.add(((uea) n2.next()).a());
+            arrayList5.add(((bga) n2.next()).a());
         }
-        bundle2.putParcelableArrayList(vea.c, arrayList5);
+        bundle2.putParcelableArrayList(cga.c, arrayList5);
         bundle.putBundle(r, bundle2);
         String str2 = s;
-        fl8 fl8Var = this.c;
-        bundle.putBundle(str2, fl8Var.b());
+        mm8 mm8Var = this.c;
+        bundle.putBundle(str2, mm8Var.b());
         String str3 = t;
-        fl8 fl8Var2 = this.d;
-        bundle.putBundle(str3, fl8Var2.b());
+        mm8 mm8Var2 = this.d;
+        bundle.putBundle(str3, mm8Var2.b());
         bundle.putBundle(u, this.e);
         bundle.putBundle(v, this.f);
-        bundle.putBundle(w, this.g.e(j0f.a(fl8Var, fl8Var2), false, false).f(i));
+        bundle.putBundle(w, this.g.e(a2f.a(mm8Var, mm8Var2), false, false).f(i));
         bundle.putInt(x, 10);
         MediaSession.Token token = this.j;
         if (token != null) {

@@ -1,5 +1,5 @@
 package defpackage;
-public final class a90 extends z13 {
+public final class a90 extends y13 {
     public final String b;
     public final String c;
     public final int d;
@@ -48,8 +48,8 @@ public final class a90 extends z13 {
 
     public final boolean equals(Object obj) {
         if (obj != this) {
-            if (obj instanceof z13) {
-                a90 a90Var = (a90) ((z13) obj);
+            if (obj instanceof y13) {
+                a90 a90Var = (a90) ((y13) obj);
                 if (this.b.equals(a90Var.b) && this.c.equals(a90Var.c) && this.d == a90Var.d && this.e.equals(a90Var.e)) {
                     String str = a90Var.f;
                     String str2 = this.f;

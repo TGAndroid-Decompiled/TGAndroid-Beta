@@ -20,11 +20,11 @@ public final class ko0 implements RequestDelegate {
     public final Object f;
     public final Object g;
 
-    public ko0(gu8 gu8Var, fj0 fj0Var, jic jicVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, byte b) {
+    public ko0(nv8 nv8Var, fj0 fj0Var, yjc yjcVar, Activity activity, TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, List list, byte b) {
         this.a = b;
-        this.e = gu8Var;
+        this.e = nv8Var;
         this.c = fj0Var;
-        this.f = jicVar;
+        this.f = yjcVar;
         this.d = activity;
         this.g = inputStorePaymentPurpose;
         this.b = list;
@@ -44,45 +44,45 @@ public final class ko0 implements RequestDelegate {
                 pl.e3(new lo0(tL_error, (ro0) obj6, tLObject, (List) obj5, (fj0) obj4, (ro0) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiveaway) obj, (byte) 0));
                 return;
             case 1:
-                pl.e3(new lo0(tL_error, (qic) obj6, tLObject, (List) obj5, (fj0) obj4, (qic) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj, (byte) 1));
+                pl.e3(new lo0(tL_error, (fkc) obj6, tLObject, (List) obj5, (fj0) obj4, (fkc) obj3, (e) obj2, (TLRPC.TL_inputStorePaymentPremiumGiftCode) obj, (byte) 1));
                 return;
             case 2:
-                ah7 ah7Var = (ah7) obj6;
+                kh7 kh7Var = (kh7) obj6;
                 Activity activity = (Activity) obj5;
                 qd qdVar = (qd) obj4;
-                gj7 gj7Var = (gj7) obj3;
+                rj7 rj7Var = (rj7) obj3;
                 e eVar = (e) obj2;
                 TLRPC.TL_channels_convertToGigagroup tL_channels_convertToGigagroup = (TLRPC.TL_channels_convertToGigagroup) obj;
-                ah7Var.getClass();
+                kh7Var.getClass();
                 if (tL_error == null) {
                     if (activity != null) {
-                        pl.e3(new lf7(activity, qdVar, (byte) 0));
+                        pl.e3(new wf7(activity, qdVar, (byte) 0));
                     }
-                    ah7Var.Z3((TLRPC.Updates) tLObject, false);
-                    pl.e3(new cf(gj7Var, (byte) 2));
+                    kh7Var.Z3((TLRPC.Updates) tLObject, false);
+                    pl.e3(new cf(rj7Var, (byte) 2));
                     return;
                 }
-                pl.e3(new we7(ah7Var, gj7Var, activity, qdVar, tL_error, eVar, tL_channels_convertToGigagroup, (byte) 1));
+                pl.e3(new gf7(kh7Var, rj7Var, activity, qdVar, tL_error, eVar, tL_channels_convertToGigagroup, (byte) 1));
                 return;
             case 3:
-                gr7 gr7Var = (gr7) obj6;
-                gr7Var.getClass();
-                pl.e3(new lo0((Object) gr7Var, tL_error, (TLObject) obj5, tLObject, (Object) ((rn1) obj4), (Object) ((String) obj3), (Object) ((ConnectionsManager) obj2), (Object) ((du1) obj), (byte) 8));
+                bs7 bs7Var = (bs7) obj6;
+                bs7Var.getClass();
+                pl.e3(new lo0((Object) bs7Var, tL_error, (TLObject) obj5, tLObject, (Object) ((qn1) obj4), (Object) ((String) obj3), (Object) ((ConnectionsManager) obj2), (Object) ((cu1) obj), (byte) 8));
                 return;
             case 4:
-                pl.e3(new lo0(tLObject, (gu8) obj6, (fj0) obj4, (jic) ((sy4) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGift) obj), (List) obj5, tL_error, (byte) 9));
+                pl.e3(new lo0(tLObject, (nv8) obj6, (fj0) obj4, (yjc) ((az4) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGift) obj), (List) obj5, tL_error, (byte) 9));
                 return;
             case 5:
-                pl.e3(new lo0(tLObject, (gu8) obj6, (fj0) obj4, (jic) ((hg2) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGiveaway) obj), (List) obj5, tL_error, (byte) 10));
+                pl.e3(new lo0(tLObject, (nv8) obj6, (fj0) obj4, (yjc) ((gg2) obj3), (Activity) obj2, (TLRPC.InputStorePaymentPurpose) ((TLRPC.TL_inputStorePaymentStarsGiveaway) obj), (List) obj5, tL_error, (byte) 10));
                 return;
             case 6:
-                final zac zacVar = (zac) obj6;
+                final ncc nccVar = (ncc) obj6;
                 final TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj5;
                 final String str = (String) obj4;
-                final xac xacVar = (xac) obj3;
+                final lcc lccVar = (lcc) obj3;
                 final wt wtVar = (wt) obj2;
                 TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                zacVar.getClass();
+                nccVar.getClass();
                 if (tLObject instanceof TLRPC.TL_messages_translateResult) {
                     ArrayList<TLRPC.TL_textWithEntities> arrayList = ((TLRPC.TL_messages_translateResult) tLObject).result;
                     if (arrayList.size() <= 0) {
@@ -91,24 +91,24 @@ public final class ko0 implements RequestDelegate {
                             public final void run() {
                                 byte b2 = r6;
                                 wt wtVar2 = wtVar;
-                                xac xacVar2 = xacVar;
+                                lcc lccVar2 = lccVar;
                                 String str2 = str;
                                 TL_stories.StoryItem storyItem2 = storyItem;
-                                zac zacVar2 = zacVar;
-                                zacVar2.getClass();
+                                ncc nccVar2 = nccVar;
+                                nccVar2.getClass();
                                 switch (b2) {
                                     case 0:
                                         storyItem2.translatedLng = str2;
                                         storyItem2.translatedText = null;
-                                        zacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                        zacVar2.K.remove(xacVar2);
+                                        nccVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
+                                        nccVar2.L.remove(lccVar2);
                                         wtVar2.run();
                                         return;
                                     default:
                                         storyItem2.translatedLng = str2;
                                         storyItem2.translatedText = null;
-                                        zacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                        zacVar2.K.remove(xacVar2);
+                                        nccVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
+                                        nccVar2.L.remove(lccVar2);
                                         wtVar2.run();
                                         return;
                                 }
@@ -116,7 +116,7 @@ public final class ko0 implements RequestDelegate {
                         });
                         return;
                     } else {
-                        pl.e3(new we7(zacVar, storyItem, str, tL_textWithEntities, arrayList.get(0), xacVar, wtVar, (byte) 22));
+                        pl.e3(new gf7(nccVar, storyItem, str, tL_textWithEntities, arrayList.get(0), lccVar, wtVar, (byte) 22));
                         return;
                     }
                 }
@@ -125,24 +125,24 @@ public final class ko0 implements RequestDelegate {
                     public final void run() {
                         byte b2 = r6;
                         wt wtVar2 = wtVar;
-                        xac xacVar2 = xacVar;
+                        lcc lccVar2 = lccVar;
                         String str2 = str;
                         TL_stories.StoryItem storyItem2 = storyItem;
-                        zac zacVar2 = zacVar;
-                        zacVar2.getClass();
+                        ncc nccVar2 = nccVar;
+                        nccVar2.getClass();
                         switch (b2) {
                             case 0:
                                 storyItem2.translatedLng = str2;
                                 storyItem2.translatedText = null;
-                                zacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                zacVar2.K.remove(xacVar2);
+                                nccVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
+                                nccVar2.L.remove(lccVar2);
                                 wtVar2.run();
                                 return;
                             default:
                                 storyItem2.translatedLng = str2;
                                 storyItem2.translatedText = null;
-                                zacVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
-                                zacVar2.K.remove(xacVar2);
+                                nccVar2.getMessagesController().O1().k.h(storyItem2.dialogId, storyItem2);
+                                nccVar2.L.remove(lccVar2);
                                 wtVar2.run();
                                 return;
                         }

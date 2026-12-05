@@ -1,113 +1,88 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.SaveToGallerySettingsActivity;
-public final class oy9 implements bc9, dc9, ml3 {
-    public final SaveToGallerySettingsActivity a;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+public final class oy9 {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    public oy9(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.a = saveToGallerySettingsActivity;
-    }
-
-    @Override
-    public final boolean F() {
-        return false;
-    }
-
-    @Override
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override
-    public final void h(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (i == saveToGallerySettingsActivity.e) {
-            ty9 c0 = saveToGallerySettingsActivity.c0();
-            c0.a = !c0.a;
-            saveToGallerySettingsActivity.d0();
-            saveToGallerySettingsActivity.e0();
-        } else if (i == saveToGallerySettingsActivity.f) {
-            ty9 c02 = saveToGallerySettingsActivity.c0();
-            c02.b = !c02.b;
-            saveToGallerySettingsActivity.d0();
-            saveToGallerySettingsActivity.e0();
-        } else if (((qy9) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putBoolean("onlySelect", true);
-            bundle.putBoolean("checkCanWrite", false);
-            int i2 = saveToGallerySettingsActivity.a;
-            if (i2 == 2) {
-                bundle.putInt("dialogsType", 6);
-            } else if (i2 == 4) {
-                bundle.putInt("dialogsType", 5);
+    public final String a(String str, String str2, String str3, boolean z) {
+        int i;
+        int length = str.length();
+        int i2 = this.a;
+        if (length >= i2) {
+            int i3 = 0;
+            Matcher matcher = c.matcher(str.substring(0, i2));
+            if (matcher.find()) {
+                i = Integer.parseInt(matcher.group(0));
             } else {
-                bundle.putInt("dialogsType", 4);
+                i = 0;
             }
-            bundle.putBoolean("allowGlobalSearch", false);
-            sl3 sl3Var = new sl3(bundle);
-            sl3Var.E2 = new oy9(saveToGallerySettingsActivity);
-            saveToGallerySettingsActivity.presentFragment(sl3Var);
-        } else if (((qy9) arrayList.get(i)).a == 2) {
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", ((qy9) arrayList.get(i)).c.d);
-            bundle2.putInt("type", saveToGallerySettingsActivity.a);
-            saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle2));
-        } else if (((qy9) arrayList.get(i)).a == 4) {
-            qd qdVar = rj.L(saveToGallerySettingsActivity.getParentActivity(), qf6.M0(2131747627, null), qf6.M0(2131747628, null), qf6.M0(2131751555, null), new n99(saveToGallerySettingsActivity, (byte) 28), null).a;
-            qdVar.show();
-            qdVar.h();
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = arrayList.get(i4);
+                i4++;
+                od8 od8Var = (od8) obj;
+                if (i >= od8Var.a && i <= od8Var.b && str.length() <= od8Var.c) {
+                    if (z) {
+                        int i5 = od8Var.d;
+                        if (((i5 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i5 & 1) != 0) || (str2 != null && (i5 & 2) != 0))) {
+                            return od8Var.a(str, str2, str3);
+                        }
+                    } else if (str3 == null) {
+                        if (str2 == null) {
+                            return od8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null && (od8Var.d & 2) != 0) {
+                            return od8Var.a(str, str2, str3);
+                        }
+                    } else {
+                        if ((od8Var.d & 1) != 0) {
+                            return od8Var.a(str, str2, str3);
+                        }
+                        if (str2 == null) {
+                            continue;
+                        } else {
+                            return od8Var.a(str, str2, str3);
+                        }
+                    }
+                }
+            }
+            if (!z) {
+                if (str2 != null) {
+                    ArrayList arrayList2 = this.b;
+                    int size2 = arrayList2.size();
+                    while (i3 < size2) {
+                        Object obj2 = arrayList2.get(i3);
+                        i3++;
+                        od8 od8Var2 = (od8) obj2;
+                        if (i >= od8Var2.a && i <= od8Var2.b && str.length() <= od8Var2.c && (str3 == null || (od8Var2.d & 1) != 0)) {
+                            return od8Var2.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else if (str3 != null) {
+                    ArrayList arrayList3 = this.b;
+                    int size3 = arrayList3.size();
+                    while (i3 < size3) {
+                        Object obj3 = arrayList3.get(i3);
+                        i3++;
+                        od8 od8Var3 = (od8) obj3;
+                        if (i >= od8Var3.a && i <= od8Var3.b && str.length() <= od8Var3.c && (str2 == null || (od8Var3.d & 2) != 0)) {
+                            return od8Var3.a(str, str2, str3);
+                        }
+                    }
+                    return null;
+                } else {
+                    return null;
+                }
+            }
+            return null;
         }
-    }
-
-    @Override
-    public final boolean r(sl3 sl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", ((oj7) arrayList.get(0)).a);
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        bundle.putInt("type", saveToGallerySettingsActivity.a);
-        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
-        return true;
-    }
-
-    @Override
-    public final boolean t(sl3 sl3Var) {
-        return false;
-    }
-
-    @Override
-    public final void g() {
-    }
-
-    @Override
-    public final void l(float f) {
-    }
-
-    @Override
-    public final void J(View view, float f, float f2) {
-    }
-
-    @Override
-    public final boolean mo17h(float f, float f2, int i, View view) {
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((qy9) arrayList.get(i)).a == 2) {
-            sy9 sy9Var = ((qy9) arrayList.get(i)).c;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
-            a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232114, qf6.M0(2131751237, null), false, null);
-            a8 c2 = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 2131232116, qf6.M0(2131751499, null), false, null);
-            int i2 = wtb.p7;
-            c2.d(wtb.w0(null, i2, false), wtb.w0(null, i2, false));
-            m8 N = rj.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
-            c.setOnClickListener(new ie(saveToGallerySettingsActivity, N, i, (byte) 14));
-            c2.setOnClickListener(new vz4(saveToGallerySettingsActivity, N, sy9Var, (byte) 19));
-            return true;
-        }
-        return false;
+        return null;
     }
 }

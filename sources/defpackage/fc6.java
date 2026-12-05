@@ -1,53 +1,130 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class fc6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final xu4 b;
+import android.content.res.Resources;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.AnimationUtils;
+public final class fc6 implements View.OnTouchListener {
+    public static final int H = ViewConfiguration.getTapTimeout();
+    public boolean E;
+    public boolean F;
+    public final yt3 G;
+    public final n80 a;
+    public final AccelerateInterpolator b;
+    public final yt3 c;
+    public p1 d;
+    public final float[] e;
+    public final float[] f;
+    public final int h;
+    public final float[] n;
+    public final float[] r;
+    public final float[] s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
 
-    public fc6(List list, xu4 xu4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = xu4Var;
+    public fc6(yt3 yt3Var) {
+        ?? obj = new Object();
+        obj.d = Long.MIN_VALUE;
+        obj.f = -1L;
+        obj.e = 0L;
+        this.a = obj;
+        this.b = new AccelerateInterpolator();
+        float[] fArr = {0.0f, 0.0f};
+        this.e = fArr;
+        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.f = fArr2;
+        float[] fArr3 = {0.0f, 0.0f};
+        this.n = fArr3;
+        float[] fArr4 = {0.0f, 0.0f};
+        this.r = fArr4;
+        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
+        this.s = fArr5;
+        this.c = yt3Var;
+        float f = Resources.getSystem().getDisplayMetrics().density;
+        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
+        fArr5[0] = f2;
+        fArr5[1] = f2;
+        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
+        fArr4[0] = f3;
+        fArr4[1] = f3;
+        fArr2[0] = Float.MAX_VALUE;
+        fArr2[1] = Float.MAX_VALUE;
+        fArr[0] = 0.2f;
+        fArr[1] = 0.2f;
+        fArr3[0] = 0.001f;
+        fArr3[1] = 0.001f;
+        this.h = H;
+        obj.a = (short) 500;
+        obj.b = (short) 500;
+        this.G = yt3Var;
+    }
+
+    public static float b(float f, float f2, float f3) {
+        if (f > f3) {
+            return f3;
+        }
+        if (f < f2) {
+            return f2;
+        }
+        return f;
+    }
+
+    public final float a(float r4, float r5, float r6, int r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fc6.a(float, float, float, int):float");
+    }
+
+    public final float c(float f, float f2) {
+        if (f2 != 0.0f && f < f2) {
+            if (f >= 0.0f) {
+                return 1.0f - (f / f2);
+            }
+            if (this.E) {
+                return 1.0f;
+            }
+        }
+        return 0.0f;
+    }
+
+    public final void d() {
+        short s = 0;
+        if (this.x) {
+            this.E = false;
+            return;
+        }
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        n80 n80Var = this.a;
+        int i = (int) (currentAnimationTimeMillis - n80Var.d);
+        short s2 = n80Var.b;
+        if (i > s2) {
+            s = s2;
+        } else if (i >= 0) {
+            s = i;
+        }
+        n80Var.h = s;
+        n80Var.g = n80Var.a(currentAnimationTimeMillis);
+        n80Var.f = currentAnimationTimeMillis;
+    }
+
+    public final boolean e() {
+        yt3 yt3Var;
+        int count;
+        float f = this.a.c;
+        int abs = (int) (f / Math.abs(f));
+        if (abs != 0 && (count = (yt3Var = this.G).getCount()) != 0) {
+            int childCount = yt3Var.getChildCount();
+            int firstVisiblePosition = yt3Var.getFirstVisiblePosition();
+            int i = firstVisiblePosition + childCount;
+            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && yt3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && yt3Var.getChildAt(childCount - 1).getBottom() <= yt3Var.getHeight())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
-    }
-
-    @Override
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override
-    public final Iterator iterator() {
-        return listIterator();
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        return new ec6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
-    }
-
-    @Override
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
+    public final boolean onTouch(android.view.View r8, android.view.MotionEvent r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.fc6.onTouch(android.view.View, android.view.MotionEvent):boolean");
     }
 }

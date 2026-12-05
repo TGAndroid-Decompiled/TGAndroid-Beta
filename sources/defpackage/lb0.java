@@ -36,6 +36,6 @@ public final class lb0 {
         sb.append(", elapsedRealtime=");
         sb.append(this.b);
         sb.append(", uptimeMillis=");
-        return x07.p(sb, this.c, "}");
+        return wx6.q(sb, this.c, "}");
     }
 }

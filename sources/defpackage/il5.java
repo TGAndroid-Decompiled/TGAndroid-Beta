@@ -1,236 +1,77 @@
 package defpackage;
 
-import android.util.Base64;
-import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-public final class il5 implements h38 {
-    public final fl5 a;
-    public final bl5 b;
-    public static final Pattern c = Pattern.compile("AVERAGE-BANDWIDTH=(\\d+)\\b");
-    public static final Pattern d = Pattern.compile("VIDEO=\"((?:.|\f)+?)\"");
-    public static final Pattern e = Pattern.compile("AUDIO=\"((?:.|\f)+?)\"");
-    public static final Pattern f = Pattern.compile("SUBTITLES=\"((?:.|\f)+?)\"");
-    public static final Pattern h = Pattern.compile("CLOSED-CAPTIONS=\"((?:.|\f)+?)\"");
-    public static final Pattern n = Pattern.compile("[^-]BANDWIDTH=(\\d+)\\b");
-    public static final Pattern r = Pattern.compile("CHANNELS=\"((?:.|\f)+?)\"");
-    public static final Pattern s = Pattern.compile("SAMPLE-RATE=(\\d+)\\b");
-    public static final Pattern w = Pattern.compile("VIDEO-RANGE=(SDR|PQ|HLG)");
-    public static final Pattern x = Pattern.compile("CODECS=\"((?:.|\f)+?)\"");
-    public static final Pattern y = Pattern.compile("SUPPLEMENTAL-CODECS=\"((?:.|\f)+?)\"");
-    public static final Pattern E = Pattern.compile("MIME=\"(.+?)\"");
-    public static final Pattern F = Pattern.compile("CACHED=\"(.+?)\"");
-    public static final Pattern G = Pattern.compile("DOCID=\"(.+?)\"");
-    public static final Pattern H = Pattern.compile("DOCFILENAME=\"(.+?)\"");
-    public static final Pattern I = Pattern.compile("ACCOUNT=\"(.+?)\"");
-    public static final Pattern J = Pattern.compile("RESOLUTION=(\\d+x\\d+)");
-    public static final Pattern K = Pattern.compile("FRAME-RATE=([\\d\\.]+)\\b");
-    public static final Pattern L = Pattern.compile("SCORE=([\\d\\.]+)\\b");
-    public static final Pattern M = Pattern.compile("SERVER-URI=\"((?:.|\f)+?)\"");
-    public static final Pattern N = Pattern.compile("PATHWAY-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern O = Pattern.compile("STABLE-VARIANT-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern P = Pattern.compile("STABLE-RENDITION-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern Q = Pattern.compile("#EXT-X-TARGETDURATION:(\\d+)\\b");
-    public static final Pattern R = Pattern.compile("DURATION=([\\d\\.]+)\\b");
-    public static final Pattern S = Pattern.compile("[:,]DURATION=([\\d\\.]+)\\b");
-    public static final Pattern T = Pattern.compile("PART-TARGET=([\\d\\.]+)\\b");
-    public static final Pattern U = Pattern.compile("#EXT-X-VERSION:(\\d+)\\b");
-    public static final Pattern V = Pattern.compile("#EXT-X-PLAYLIST-TYPE:(.+)\\b");
-    public static final Pattern W = Pattern.compile("CAN-SKIP-UNTIL=([\\d\\.]+)\\b");
-    public static final Pattern X = a("CAN-SKIP-DATERANGES");
-    public static final Pattern Y = Pattern.compile("SKIPPED-SEGMENTS=(\\d+)\\b");
-    public static final Pattern Z = Pattern.compile("[:|,]HOLD-BACK=([\\d\\.]+)\\b");
-    public static final Pattern a0 = Pattern.compile("PART-HOLD-BACK=([\\d\\.]+)\\b");
-    public static final Pattern b0 = a("CAN-BLOCK-RELOAD");
-    public static final Pattern c0 = Pattern.compile("#EXT-X-MEDIA-SEQUENCE:(\\d+)\\b");
-    public static final Pattern d0 = Pattern.compile("#EXTINF:([\\d\\.]+)\\b");
-    public static final Pattern e0 = Pattern.compile("#EXTINF:[\\d\\.]+\\b,(.+)");
-    public static final Pattern f0 = Pattern.compile("LAST-MSN=(\\d+)\\b");
-    public static final Pattern g0 = Pattern.compile("LAST-PART=(\\d+)\\b");
-    public static final Pattern h0 = Pattern.compile("TIME-OFFSET=(-?[\\d\\.]+)\\b");
-    public static final Pattern i0 = Pattern.compile("#EXT-X-BYTERANGE:(\\d+(?:@\\d+)?)\\b");
-    public static final Pattern j0 = Pattern.compile("BYTERANGE=\"(\\d+(?:@\\d+)?)\\b\"");
-    public static final Pattern k0 = Pattern.compile("BYTERANGE-START=(\\d+)\\b");
-    public static final Pattern l0 = Pattern.compile("BYTERANGE-LENGTH=(\\d+)\\b");
-    public static final Pattern m0 = Pattern.compile("METHOD=(NONE|AES-128|SAMPLE-AES|SAMPLE-AES-CENC|SAMPLE-AES-CTR)\\s*(?:,|$)");
-    public static final Pattern n0 = Pattern.compile("KEYFORMAT=\"((?:.|\f)+?)\"");
-    public static final Pattern o0 = Pattern.compile("KEYFORMATVERSIONS=\"((?:.|\f)+?)\"");
-    public static final Pattern p0 = Pattern.compile("URI=\"((?:.|\f)+?)\"");
-    public static final Pattern q0 = Pattern.compile("IV=([^,.*]+)");
-    public static final Pattern r0 = Pattern.compile("TYPE=(AUDIO|VIDEO|SUBTITLES|CLOSED-CAPTIONS)");
-    public static final Pattern s0 = Pattern.compile("TYPE=(PART|MAP)");
-    public static final Pattern t0 = Pattern.compile("LANGUAGE=\"((?:.|\f)+?)\"");
-    public static final Pattern u0 = Pattern.compile("NAME=\"((?:.|\f)+?)\"");
-    public static final Pattern v0 = Pattern.compile("QUERYPARAM=\"((?:.|\f)+?)\"");
-    public static final Pattern w0 = Pattern.compile("GROUP-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern x0 = Pattern.compile("CHARACTERISTICS=\"((?:.|\f)+?)\"");
-    public static final Pattern y0 = Pattern.compile("INSTREAM-ID=\"((?:CC|SERVICE)\\d+)\"");
-    public static final Pattern z0 = a("AUTOSELECT");
-    public static final Pattern A0 = a("DEFAULT");
-    public static final Pattern B0 = a("FORCED");
-    public static final Pattern C0 = a("INDEPENDENT");
-    public static final Pattern D0 = a("GAP");
-    public static final Pattern E0 = a("PRECISE");
-    public static final Pattern F0 = Pattern.compile("VALUE=\"((?:.|\f)+?)\"");
-    public static final Pattern G0 = Pattern.compile("IMPORT=\"((?:.|\f)+?)\"");
-    public static final Pattern H0 = Pattern.compile("[:,]ID=\"((?:.|\f)+?)\"");
-    public static final Pattern I0 = Pattern.compile("CLASS=\"((?:.|\f)+?)\"");
-    public static final Pattern J0 = Pattern.compile("START-DATE=\"((?:.|\f)+?)\"");
-    public static final Pattern K0 = Pattern.compile("CUE=\"((?:.|\f)+?)\"");
-    public static final Pattern L0 = Pattern.compile("END-DATE=\"((?:.|\f)+?)\"");
-    public static final Pattern M0 = Pattern.compile("PLANNED-DURATION=([\\d\\.]+)\\b");
-    public static final Pattern N0 = a("END-ON-NEXT");
-    public static final Pattern O0 = Pattern.compile("X-ASSET-URI=\"((?:.|\f)+?)\"");
-    public static final Pattern P0 = Pattern.compile("X-ASSET-LIST=\"((?:.|\f)+?)\"");
-    public static final Pattern Q0 = Pattern.compile("X-RESUME-OFFSET=(-?[\\d\\.]+)\\b");
-    public static final Pattern R0 = Pattern.compile("X-PLAYOUT-LIMIT=([\\d\\.]+)\\b");
-    public static final Pattern S0 = Pattern.compile("X-SNAP=\"((?:.|\f)+?)\"");
-    public static final Pattern T0 = Pattern.compile("X-RESTRICT=\"((?:.|\f)+?)\"");
-    public static final Pattern U0 = Pattern.compile("X-CONTENT-MAY-VARY=\"((?:.|\f)+?)\"");
-    public static final Pattern V0 = Pattern.compile("X-TIMELINE-OCCUPIES=\"((?:.|\f)+?)\"");
-    public static final Pattern W0 = Pattern.compile("X-TIMELINE-STYLE=\"((?:.|\f)+?)\"");
-    public static final Pattern X0 = Pattern.compile("X-SKIP-CONTROL-OFFSET=([\\d\\.]+)\\b");
-    public static final Pattern Y0 = Pattern.compile("X-SKIP-CONTROL-DURATION=([\\d\\.]+)\\b");
-    public static final Pattern Z0 = Pattern.compile("X-SKIP-CONTROL-LABEL-ID=\"((?:.|\f)+?)\"");
-    public static final Pattern a1 = Pattern.compile("\\{\\$([a-zA-Z0-9\\-_]+)\\}");
-    public static final Pattern b1 = Pattern.compile("\\b(X-[A-Z0-9-]+)=");
+public final class il5 extends nl5 {
+    public final byte d;
+    public final long e;
+    public final boolean f;
+    public final boolean g;
+    public final long h;
+    public final boolean i;
+    public final int j;
+    public final long k;
+    public final int l;
+    public final long m;
+    public final long n;
+    public final boolean o;
+    public final boolean p;
+    public final kt3 q;
+    public final rs5 r;
+    public final rs5 s;
+    public final vs5 t;
+    public final long u;
+    public final hl5 v;
+    public final rs5 w;
+    public final fl5 x;
 
-    public il5(fl5 fl5Var, bl5 bl5Var) {
-        this.a = fl5Var;
-        this.b = bl5Var;
-    }
-
-    public static Pattern a(String str) {
-        return Pattern.compile(str.concat("=(NO|YES)"));
-    }
-
-    public static jt3 b(String str, it3[] it3VarArr) {
-        it3[] it3VarArr2 = new it3[it3VarArr.length];
-        for (int i = 0; i < it3VarArr.length; i++) {
-            it3 it3Var = it3VarArr[i];
-            it3VarArr2[i] = new it3(it3Var.b, it3Var.c, it3Var.d, null);
-        }
-        return new jt3(str, true, it3VarArr2);
-    }
-
-    public static it3 c(String str, String str2, HashMap hashMap, ku4 ku4Var) {
-        String j = j(str, o0, "1", hashMap, ku4Var);
-        boolean equals = "urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed".equals(str2);
-        Pattern pattern = p0;
-        if (equals) {
-            String k = k(str, pattern, hashMap, ku4Var);
-            return new it3(n61.e, null, "video/mp4", Base64.decode(k.substring(k.indexOf(44)), 0));
-        } else if ("com.widevine".equals(str2)) {
-            UUID uuid = n61.e;
-            String str3 = hic.a;
-            return new it3(uuid, null, "hls", str.getBytes(StandardCharsets.UTF_8));
-        } else if (!"com.microsoft.playready".equals(str2) || !"1".equals(j)) {
-            return null;
+    public il5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, kt3 kt3Var, List list2, List list3, hl5 hl5Var, Map map, List list4, fl5 fl5Var) {
+        super(str, list, z3);
+        long j6;
+        this.d = i;
+        this.h = j2;
+        this.g = z;
+        this.i = z2;
+        this.j = i2;
+        this.k = j3;
+        this.l = i3;
+        this.m = j4;
+        this.n = j5;
+        this.o = z4;
+        this.p = z5;
+        this.q = kt3Var;
+        this.r = rs5.q(list2);
+        this.s = rs5.q(list3);
+        this.t = vs5.b(map);
+        this.w = rs5.q(list4);
+        this.x = fl5Var;
+        if (!list3.isEmpty()) {
+            dl5 dl5Var = (dl5) oye.b(list3);
+            j6 = dl5Var.e + dl5Var.c;
+            this.u = j6;
+        } else if (!list2.isEmpty()) {
+            fl5 fl5Var2 = (fl5) oye.b(list2);
+            j6 = fl5Var2.e + fl5Var2.c;
+            this.u = j6;
         } else {
-            String k2 = k(str, pattern, hashMap, ku4Var);
-            byte[] decode = Base64.decode(k2.substring(k2.indexOf(44)), 0);
-            UUID uuid2 = n61.f;
-            return new it3(uuid2, null, "video/mp4", p3f.a(uuid2, null, decode));
+            this.u = 0L;
+            j6 = 0;
         }
-    }
-
-    public static defpackage.bl5 d(defpackage.fl5 r140, defpackage.bl5 r141, defpackage.oo3 r142, android.net.Uri r143, defpackage.ku4 r144) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.il5.d(fl5, bl5, oo3, android.net.Uri, ku4):bl5");
-    }
-
-    public static defpackage.fl5 e(defpackage.oo3 r51, android.net.Uri r52, defpackage.ku4 r53) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.il5.e(oo3, android.net.Uri, ku4):fl5");
-    }
-
-    public static boolean f(String str, Pattern pattern, ku4 ku4Var) {
-        int i = ku4.b;
-        Matcher b = ku4Var.b(pattern, str);
-        if (b.find()) {
-            return "YES".equals(b.group(1));
-        }
-        return false;
-    }
-
-    public static double g(String str, Pattern pattern, double d2, ku4 ku4Var) {
-        int i = ku4.b;
-        Matcher b = ku4Var.b(pattern, str);
-        if (b.find()) {
-            String group = b.group(1);
-            group.getClass();
-            return Double.parseDouble(group);
-        }
-        return d2;
-    }
-
-    public static int h(String str, Pattern pattern, ku4 ku4Var) {
-        int i = ku4.b;
-        Matcher b = ku4Var.b(pattern, str);
-        if (b.find()) {
-            String group = b.group(1);
-            group.getClass();
-            return Integer.parseInt(group);
-        }
-        return -1;
-    }
-
-    public static long i(String str, Pattern pattern, ku4 ku4Var) {
-        int i = ku4.b;
-        Matcher b = ku4Var.b(pattern, str);
-        if (b.find()) {
-            String group = b.group(1);
-            group.getClass();
-            return Long.parseLong(group);
-        }
-        return -1L;
-    }
-
-    public static String j(String str, Pattern pattern, String str2, Map map, ku4 ku4Var) {
-        int i = ku4.b;
-        Matcher b = ku4Var.b(pattern, str);
-        if (b.find()) {
-            str2 = b.group(1);
-            str2.getClass();
-        }
-        if (!map.isEmpty() && str2 != null) {
-            return l(str2, map, ku4Var);
-        }
-        return str2;
-    }
-
-    public static String k(String str, Pattern pattern, Map map, ku4 ku4Var) {
-        String j = j(str, pattern, null, map, ku4Var);
-        if (j != null) {
-            return j;
-        }
-        throw g38.b("Couldn't match " + pattern.pattern() + " in " + str, null);
-    }
-
-    public static String l(String str, Map map, ku4 ku4Var) {
-        int i = ku4.b;
-        Matcher b = ku4Var.b(a1, str);
-        StringBuffer stringBuffer = new StringBuffer();
-        while (b.find()) {
-            String group = b.group(1);
-            if (map.containsKey(group)) {
-                b.appendReplacement(stringBuffer, Matcher.quoteReplacement((String) map.get(group)));
+        long j7 = -9223372036854775807L;
+        if (j != -9223372036854775807L) {
+            if (j >= 0) {
+                j7 = Math.min(j6, j);
+            } else {
+                j7 = Math.max(0L, j6 + j);
             }
         }
-        b.appendTail(stringBuffer);
-        return stringBuffer.toString();
-    }
-
-    public static void m(String str, HashMap hashMap) {
-        if (!hashMap.containsKey(str)) {
-            return;
-        }
-        throw g38.b("duplicate variable name \"" + str + "\"", null);
+        this.e = j7;
+        this.f = j >= 0;
+        this.v = hl5Var;
     }
 
     @Override
-    public final java.lang.Object y(android.net.Uri r8, defpackage.l93 r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.il5.y(android.net.Uri, l93):java.lang.Object");
+    public final Object a(List list) {
+        return this;
     }
 }

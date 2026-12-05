@@ -1,42 +1,100 @@
 package defpackage;
+public final class t5a {
+    public static final t5a c;
+    public static final t5a d;
+    public static final t5a e;
+    public static final t5a f;
+    public final long a;
+    public final long b;
 
-import android.graphics.Outline;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-public final class t5a extends ViewOutlineProvider {
-    public final Rect a = new Rect();
-    public final Integer b;
-    public final y6a c;
-
-    public t5a(y6a y6aVar, Integer num) {
-        this.c = y6aVar;
-        this.b = num;
+    static {
+        t5a t5aVar = new t5a(0L, 0L);
+        c = t5aVar;
+        d = new t5a(Long.MAX_VALUE, Long.MAX_VALUE);
+        e = new t5a(Long.MAX_VALUE, 0L);
+        new t5a(0L, Long.MAX_VALUE);
+        f = t5aVar;
     }
 
-    @Override
-    public final void getOutline(View view, Outline outline) {
-        float intValue;
-        y6a y6aVar = this.c;
-        byte b = y6aVar.e1;
-        Integer num = this.b;
-        if (num == null) {
-            intValue = view.getWidth() / 2.0f;
+    public t5a(long j, long j2) {
+        boolean z;
+        if (j >= 0) {
+            z = true;
         } else {
-            intValue = num.intValue();
+            z = false;
         }
-        float M = intValue + pl.M(20.0f);
-        float width = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
-        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
-        boolean m = y6aVar.m();
-        Rect rect = this.a;
-        if (m) {
-            int paddingLeft = (int) ((M - (y6aVar.b1 * M)) + view.getPaddingLeft());
-            float z = en4.z(1.0f, y6aVar.c1, height, view.getPaddingTop());
-            rect.set(paddingLeft, (int) en4.z(1.0f, y6aVar.c1, pl.M(b), z), (int) (((width - M) * y6aVar.b1) + view.getPaddingLeft() + M), (int) en4.z(1.0f, y6aVar.c1, pl.M(b), view.getPaddingTop() + height));
+        q4f.f(z);
+        q4f.f(j2 >= 0);
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final long a(long j, long j2, long j3) {
+        boolean z;
+        boolean z2;
+        long j4;
+        boolean z3;
+        long j5 = this.a;
+        int i = (j5 > 0L ? 1 : (j5 == 0L ? 0 : -1));
+        long j6 = this.b;
+        if (i == 0 && j6 == 0) {
+            return j;
+        }
+        String str = wjc.a;
+        long j7 = j - j5;
+        int i2 = ((j5 ^ j) > 0L ? 1 : ((j5 ^ j) == 0L ? 0 : -1));
+        boolean z4 = true;
+        if (i2 >= 0) {
+            z = true;
         } else {
-            rect.set((int) ((M - (y6aVar.b1 * M)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width - M) * y6aVar.b1) + view.getPaddingLeft() + M), (int) ((height * y6aVar.c1) + view.getPaddingTop()));
+            z = false;
         }
-        outline.setRoundRect(rect, pl.M(12.0f));
+        if ((j ^ j7) >= 0) {
+            z2 = true;
+        } else {
+            z2 = false;
+        }
+        if (z | z2) {
+            j4 = j7;
+        } else {
+            j4 = ((j7 >>> 63) ^ 1) + Long.MAX_VALUE;
+        }
+        if ((j4 == Long.MIN_VALUE && j7 != Long.MIN_VALUE) || (j4 == Long.MAX_VALUE && j7 != Long.MAX_VALUE)) {
+            j4 = Long.MIN_VALUE;
+        }
+        long a = wjc.a(j, j6);
+        if (j4 <= j2 && j2 <= a) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (j4 > j3 || j3 > a) {
+            z4 = false;
+        }
+        if (z3) {
+            if (!z4 || Math.abs(j2 - j) <= Math.abs(j3 - j)) {
+                return j2;
+            }
+        } else if (!z4) {
+            return j4;
+        }
+        return j3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && t5a.class == obj.getClass()) {
+            t5a t5aVar = (t5a) obj;
+            if (this.a == t5aVar.a && this.b == t5aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

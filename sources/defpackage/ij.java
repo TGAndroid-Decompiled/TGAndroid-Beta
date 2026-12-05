@@ -3,7 +3,7 @@ package defpackage;
 import android.content.Context;
 import android.os.Vibrator;
 import android.text.Spanned;
-public final class ij extends qm2 {
+public final class ij extends pm2 {
     public final Context b;
 
     public ij(Context context) {

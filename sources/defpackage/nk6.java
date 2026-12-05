@@ -1,36 +1,43 @@
 package defpackage;
-
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class nk6 implements RequestDelegate {
+public final class nk6 implements Runnable {
     public final byte a;
-    public final wk6 b;
-    public final Bundle c;
+    public final ok6 b;
 
-    public nk6(wk6 wk6Var, Bundle bundle, byte b) {
+    public nk6(ok6 ok6Var, byte b) {
         this.a = b;
-        this.b = wk6Var;
-        this.c = bundle;
+        this.b = ok6Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        ok6 ok6Var = this.b;
+        switch (b) {
             case 0:
-                wk6 wk6Var = this.b;
-                if (tLObject != null) {
-                    pl.e3(new qw5(wk6Var, this.c, tLObject, (byte) 27));
-                    return;
-                } else if (tL_error != null && tL_error.text != null) {
-                    pl.e3(new y96(wk6Var, tL_error, (byte) 19));
-                    return;
-                } else {
+                pk6 pk6Var = ok6Var.d;
+                if (ok6Var.b) {
+                    boolean z = pk6Var.M;
+                    u89 u89Var = pk6Var.L;
+                    ej1 ej1Var = pk6Var.n;
+                    if (z && System.currentTimeMillis() - ok6Var.a >= 10000) {
+                        ej1Var.setAnimation(u89Var);
+                        u89Var.J(0, false, false);
+                        u89Var.u0 = new nk6(ok6Var, (byte) 1);
+                        ej1Var.d();
+                        ok6Var.a = System.currentTimeMillis();
+                    }
+                    ej1Var.postDelayed(ok6Var.c, 1000L);
                     return;
                 }
+                return;
+            case 1:
+                pl.e3(new nk6(ok6Var, (byte) 2));
+                return;
             default:
-                pl.e3(new aa5(this.b, tL_error, this.c, tLObject, (byte) 18));
+                pk6 pk6Var2 = ok6Var.d;
+                u89 u89Var2 = pk6Var2.K;
+                u89Var2.J(0, false, false);
+                pk6Var2.n.setAnimation(u89Var2);
                 return;
         }
     }

@@ -1,13 +1,8 @@
 package defpackage;
-public final class ct1 extends va2 {
-    public boolean U0;
+public final class ct1 {
+    public final bw1 a;
 
-    @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (!this.U0) {
-            n0();
-            this.U0 = true;
-        }
+    public ct1(bw1 bw1Var) {
+        this.a = bw1Var;
     }
 }

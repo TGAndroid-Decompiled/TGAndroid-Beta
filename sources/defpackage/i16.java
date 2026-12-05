@@ -1,4 +1,6 @@
 package defpackage;
+
+import java.util.List;
 public interface i16 {
-    void a(int i);
+    List getAnnotations();
 }

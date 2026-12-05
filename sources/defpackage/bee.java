@@ -1,17 +1,18 @@
 package defpackage;
-public final class bee implements xv7 {
-    public static final bee a = new Object();
+public enum bee implements z0f {
+    REASON_UNKNOWN(0),
+    REASON_MISSING(1),
+    REASON_UPGRADE(2),
+    REASON_INVALID(3);
+    
+    public final byte a;
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)));
+    bee(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final String toString() {
+        return "<" + bee.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

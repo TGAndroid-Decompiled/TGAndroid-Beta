@@ -1,26 +1,17 @@
 package defpackage;
+public final class g8f implements gx7 {
+    public static final g8f a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class g8f implements x8f {
-    public final ArrayList a;
-
-    public g8f(Context context, o7f o7fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        o7fVar.getClass();
-        arrayList.add(new baf(context, o7fVar));
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)));
     }
 
     @Override
-    public final void a(ey eyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((x8f) obj).a(eyVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

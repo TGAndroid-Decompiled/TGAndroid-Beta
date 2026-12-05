@@ -90,11 +90,11 @@ public abstract class zo2 {
             if (af1Var.b() >= 24) {
                 return af1Var.f(24);
             }
-            throw g38.a("AAC header insufficient data", null);
+            throw o48.a("AAC header insufficient data", null);
         } else if (f < 13) {
             return b[f];
         } else {
-            throw g38.a("AAC header wrong Sampling Frequency Index", null);
+            throw o48.a("AAC header wrong Sampling Frequency Index", null);
         }
     }
 
@@ -124,7 +124,7 @@ public abstract class zo2 {
     public static boolean i() {
         boolean h = h();
         String str = Build.TAGS;
-        if ((!h && str != null && str.contains("test-keys")) || dq1.t("/system/app/Superuser.apk")) {
+        if ((!h && str != null && str.contains("test-keys")) || cq1.u("/system/app/Superuser.apk")) {
             return true;
         }
         File file = new File("/system/xbin/su");
@@ -141,7 +141,7 @@ public abstract class zo2 {
         }
         int f2 = f(af1Var);
         int f3 = af1Var.f(4);
-        String j = ep9.j(f, "mp4a.40.");
+        String j = io9.j(f, "mp4a.40.");
         if (f == 5 || f == 29) {
             f2 = f(af1Var);
             int f4 = af1Var.f(5);
@@ -163,11 +163,11 @@ public abstract class zo2 {
                     case 23:
                         break;
                     default:
-                        throw g38.d("Unsupported audio object type: " + f);
+                        throw o48.d("Unsupported audio object type: " + f);
                 }
             }
             if (af1Var.e()) {
-                amd.f("AacUtil", "Unexpected frameLengthFlag = 1");
+                qnd.f("AacUtil", "Unexpected frameLengthFlag = 1");
             }
             if (af1Var.e()) {
                 af1Var.n(14);
@@ -195,11 +195,11 @@ public abstract class zo2 {
                     case 23:
                         int f5 = af1Var.f(2);
                         if (f5 == 2 || f5 == 3) {
-                            throw g38.d("Unsupported epConfig: " + f5);
+                            throw o48.d("Unsupported epConfig: " + f5);
                         }
                 }
             } else {
-                h7d.b();
+                b8d.b();
                 return null;
             }
         }
@@ -211,7 +211,7 @@ public abstract class zo2 {
             obj.c = j;
             return obj;
         }
-        throw g38.a(null, null);
+        throw o48.a(null, null);
     }
 
     public static String k(String str) {

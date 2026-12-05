@@ -1,50 +1,20 @@
 package defpackage;
+public final class ewc {
+    public final short a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
-public final class ewc implements as7 {
-    public final int a;
-    public final TL_wallet.walletTransaction[] b;
-    public final xj5 c;
-
-    public ewc(int i, TL_wallet.walletTransaction[] wallettransactionArr, xj5 xj5Var) {
+    public ewc(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
         this.a = i;
-        this.b = wallettransactionArr;
-        this.c = xj5Var;
-    }
-
-    @Override
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == es7.c4 || i == es7.d4) {
-            ArrayList arrayList = c.D(this.a).H().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 < size) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                    if (wallettransaction != wallettransaction2) {
-                        if (c.z0(wallettransaction2, wallettransaction)) {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    wallettransaction = null;
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
-        }
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = bArr;
     }
 }

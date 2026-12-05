@@ -1,19 +1,13 @@
 package defpackage;
+public final class jg3 extends yd3 {
+    public final lg3 F;
 
-import android.view.View;
-public final class jg3 implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
-    public final Object c;
-
-    public jg3(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public jg3(lg3 lg3Var) {
+        this.F = lg3Var;
     }
 
     @Override
-    public final void onClick(android.view.View r30) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jg3.onClick(android.view.View):void");
+    public final void P(ue9 ue9Var) {
+        this.F.b.invalidate();
     }
 }

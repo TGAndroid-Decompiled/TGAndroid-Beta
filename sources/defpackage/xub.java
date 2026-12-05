@@ -1,35 +1,36 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.ThemeEditorView;
-import org.telegram.ui.Components.s;
-public final class xub extends AnimatorListenerAdapter {
-    public final byte a;
-    public final ThemeEditorView b;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class xub extends Drawable {
+    public final int a;
+    public final int b;
 
-    public xub(ThemeEditorView themeEditorView, byte b) {
-        this.a = b;
-        this.b = themeEditorView;
+    public xub(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ThemeEditorView themeEditorView = this.b;
-        switch (b) {
-            case 0:
-                s sVar = themeEditorView.c;
-                if (sVar != null) {
-                    sVar.setBackground(null);
-                    themeEditorView.j.removeView(themeEditorView.c);
-                    return;
-                }
-                return;
-            default:
-                wtb.v1(themeEditorView.o, true, false, false);
-                themeEditorView.a();
-                return;
-        }
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int i = this.a;
+        int i2 = this.b;
+        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), (Math.max(bounds.width(), bounds.height()) / 2) + i + i2, lvb.z);
+    }
+
+    @Override
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

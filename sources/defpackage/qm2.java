@@ -1,27 +1,20 @@
 package defpackage;
+public final class qm2 {
+    public final rm2 a;
+    public final int b;
+    public final int c;
 
-import android.text.InputFilter;
-import android.text.Spanned;
-public abstract class qm2 implements InputFilter {
-    public final short a;
-
-    public qm2(int i) {
-        this.a = i;
+    public qm2(rm2 rm2Var, int i, int i2) {
+        this.a = rm2Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
-        if (codePointCount > 0) {
-            if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
-                return null;
-            }
-            int i5 = codePointCount + i;
-            if (Character.isHighSurrogate(charSequence.charAt(i5 - 1)) && i5 - 1 == i) {
-                return "";
-            }
-            return charSequence.subSequence(i, i5);
-        }
-        return "";
+    public final float a(float f) {
+        return (f / this.a.d[this.c]) * this.b;
+    }
+
+    public final float b(float f) {
+        return (f / this.a.d[this.c]) * (this.b + 1);
     }
 }

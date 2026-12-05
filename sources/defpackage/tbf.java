@@ -1,57 +1,37 @@
 package defpackage;
-
-import java.util.logging.Level;
-import java.util.logging.Logger;
 public abstract class tbf {
-    public static String a(String str, Object... objArr) {
-        int length;
-        int length2;
-        int indexOf;
-        String j;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            length = objArr.length;
-            if (i2 >= length) {
-                break;
-            }
-            Object obj = objArr[i2];
-            if (obj == null) {
-                j = "null";
-            } else {
-                try {
-                    j = obj.toString();
-                } catch (Exception e) {
-                    String x = en4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
-                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
-                    j = a10.j("<", x, " threw ", e.getClass().getName(), ">");
-                }
-            }
-            objArr[i2] = j;
-            i2++;
+    public static final ifa a(ifa ifaVar, yrf yrfVar) {
+        ifaVar.getClass();
+        yrfVar.getClass();
+        if (yv5.a(ifaVar.e(), kfa.b)) {
+            oce.a(ifaVar);
+            return ifaVar;
+        } else if (ifaVar.isInline()) {
+            return a(ifaVar.i(0), yrfVar);
+        } else {
+            return ifaVar;
         }
-        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
-        int i3 = 0;
-        while (true) {
-            length2 = objArr.length;
-            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
-                break;
-            }
-            sb.append((CharSequence) str, i3, indexOf);
-            sb.append(objArr[i]);
-            i++;
-            i3 = indexOf + 2;
+    }
+
+    public static final rbd b(w06 w06Var, ifa ifaVar) {
+        ifaVar.getClass();
+        c7f e = ifaVar.e();
+        if (e instanceof kp8) {
+            return rbd.f;
         }
-        sb.append((CharSequence) str, i3, str.length());
-        if (i < length2) {
-            sb.append(" [");
-            sb.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb.append(", ");
-                sb.append(objArr[i4]);
-            }
-            sb.append(']');
+        if (yv5.a(e, dlb.c)) {
+            return rbd.d;
         }
-        return sb.toString();
+        if (yv5.a(e, dlb.d)) {
+            ifa a = a(ifaVar.i(0), w06Var.b);
+            c7f e2 = a.e();
+            if (!(e2 instanceof et8) && !yv5.a(e2, kfa.c)) {
+                String a2 = a.a();
+                c7f e3 = a.e();
+                throw new IllegalArgumentException("Value of type '" + a2 + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + e3 + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
+            }
+            return rbd.e;
+        }
+        return rbd.c;
     }
 }

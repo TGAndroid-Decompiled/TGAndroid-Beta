@@ -1,100 +1,161 @@
 package defpackage;
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Map;
-public final class ee3 {
-    public static final te9 q;
-    public final vxb a;
-    public final txb b;
-    public final ag0 c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final long m;
-    public final os5 n;
-    public final ConcurrentHashMap o;
-    public long p;
+import android.graphics.SurfaceTexture;
+import android.util.Log;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
+public final class ee3 implements sq6 {
+    public static ee3 h;
+    public boolean a;
+    public boolean b;
+    public final Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    static {
-        is5 is5Var = ks5.b;
-        Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        l1f.a(6, objArr);
-        q = ks5.o(6, objArr);
+    public ee3() {
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = new hob(this);
     }
 
-    public ee3(ag0 ag0Var, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z, Map map) {
-        a(i5, 0, "bufferForPlaybackMs", "0");
-        a(i6, 0, "bufferForPlaybackForLocalPlaybackMs", "0");
-        a(i7, 0, "bufferForPlaybackAfterRebufferMs", "0");
-        a(i8, 0, "bufferForPlaybackAfterRebufferForLocalPlaybackMs", "0");
-        a(i, i5, "minBufferMs", "bufferForPlaybackMs");
-        a(i2, i6, "minBufferForLocalPlaybackMs", "bufferForPlaybackForLocalPlaybackMs");
-        a(i, i7, "minBufferMs", "bufferForPlaybackAfterRebufferMs");
-        a(i2, i8, "minBufferForLocalPlaybackMs", "bufferForPlaybackAfterRebufferForLocalPlaybackMs");
-        a(i3, i, "maxBufferMs", "minBufferMs");
-        a(i4, i2, "maxBufferForLocalPlaybackMs", "minBufferForLocalPlaybackMs");
-        a(0, 0, "backBufferDurationMs", "0");
-        this.a = new vxb();
-        this.b = new txb();
-        this.c = ag0Var;
-        this.d = hic.T(i);
-        this.e = hic.T(i2);
-        this.f = hic.T(i3);
-        this.g = hic.T(i4);
-        this.h = hic.T(i5);
-        this.i = hic.T(i6);
-        this.j = hic.T(i7);
-        this.k = hic.T(i8);
-        this.l = z;
-        this.m = hic.T(0L);
-        this.o = new ConcurrentHashMap();
-        this.n = os5.b(map);
-        this.p = -1L;
-    }
-
-    public static void a(int i, int i2, String str, String str2) {
-        boolean z;
-        if (i >= i2) {
-            z = true;
-        } else {
-            z = false;
+    public static ee3 b() {
+        ee3 ee3Var = h;
+        if (ee3Var == null) {
+            ee3 ee3Var2 = new ee3();
+            h = ee3Var2;
+            return ee3Var2;
         }
-        v2f.i(z, "%s cannot be less than %s", str, str2);
+        return ee3Var;
     }
 
-    public final int b(ol8 ol8Var) {
-        int i;
-        de3 de3Var = (de3) this.o.get(ol8Var);
-        de3Var.getClass();
-        synchronized (de3Var) {
-            i = de3Var.d;
+    public static void e(String str) {
+        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
+    }
+
+    public final zk8 a() {
+        ArrayList arrayList = (ArrayList) this.c;
+        for (int i = 0; i < arrayList.size(); i++) {
+            zk8 zk8Var = (zk8) arrayList.get(i);
+            if (zk8Var.g()) {
+                return zk8Var;
+            }
         }
-        return i << 16;
+        return null;
     }
 
-    public final boolean c(defpackage.ge6 r15) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ee3.c(ge6):boolean");
+    @Override
+    public final void c(bm8 bm8Var) {
+        sq6 sq6Var = (sq6) this.f;
+        if (sq6Var != null) {
+            sq6Var.c(bm8Var);
+            bm8Var = ((sq6) this.f).i();
+        }
+        ((pg2) this.c).c(bm8Var);
     }
 
     public final void d() {
-        boolean isEmpty = this.o.isEmpty();
-        ag0 ag0Var = this.c;
-        int i = 0;
-        if (isEmpty) {
-            synchronized (ag0Var) {
-                ag0Var.C(0);
+        ((hob) this.e).j();
+    }
+
+    public final void f(th0 th0Var) {
+        sq6 sq6Var;
+        sq6 h2 = th0Var.h();
+        if (h2 != null && h2 != (sq6Var = (sq6) this.f)) {
+            if (sq6Var == null) {
+                this.f = h2;
+                this.e = th0Var;
+                h2.c((bm8) ((pg2) this.c).e);
+                return;
             }
-            return;
+            throw new f84(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
         }
-        for (de3 de3Var : this.o.values()) {
-            i += de3Var.c;
+    }
+
+    public final void g(zk8 zk8Var, int i) {
+        e("dismissed, prevState=" + i);
+        ((ArrayList) this.c).remove(zk8Var);
+        hob hobVar = (hob) this.e;
+        if (zk8Var == hobVar.e) {
+            hobVar.e = null;
         }
-        ag0Var.C(i);
+        if (zk8Var == hobVar.f) {
+            al8 al8Var = hobVar.g;
+            View view = hobVar.h;
+            hobVar.f = null;
+            hobVar.g = null;
+            hobVar.h = null;
+            kob kobVar = hobVar.c;
+            if (kobVar != null) {
+                kobVar.a(null, null);
+            }
+            if (al8Var != null) {
+                SurfaceTexture surfaceTexture = al8Var.a;
+                al8Var.a = null;
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                }
+            }
+            if (view != null) {
+                zk8Var.a.G(view);
+            }
+            LaunchActivity launchActivity = hobVar.b;
+            if (launchActivity != null && hobVar.i && pl.H1(launchActivity)) {
+                hobVar.b.moveTaskToBack(false);
+            }
+            hobVar.i = false;
+            l66 l66Var = hobVar.d;
+            if (l66Var != null) {
+                l66Var.b(false);
+            }
+        }
+        d();
+    }
+
+    public final zk8 h(wk8 wk8Var) {
+        zk8 zk8Var = new zk8(this, wk8Var);
+        ((ArrayList) this.c).add(zk8Var);
+        e("register " + wk8Var);
+        d();
+        return zk8Var;
+    }
+
+    @Override
+    public final bm8 i() {
+        sq6 sq6Var = (sq6) this.f;
+        if (sq6Var != null) {
+            return sq6Var.i();
+        }
+        return (bm8) ((pg2) this.c).e;
+    }
+
+    @Override
+    public final long j() {
+        if (this.a) {
+            return ((pg2) this.c).j();
+        }
+        sq6 sq6Var = (sq6) this.f;
+        sq6Var.getClass();
+        return sq6Var.j();
+    }
+
+    @Override
+    public final boolean k() {
+        if (this.a) {
+            return false;
+        }
+        sq6 sq6Var = (sq6) this.f;
+        sq6Var.getClass();
+        return sq6Var.k();
+    }
+
+    public ee3(d94 d94Var, eob eobVar) {
+        this.d = d94Var;
+        ?? obj = new Object();
+        obj.d = eobVar;
+        obj.e = bm8.d;
+        this.c = obj;
+        this.a = true;
     }
 }

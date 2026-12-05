@@ -1,138 +1,319 @@
 package defpackage;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.media.MediaMetadataRetriever;
+import android.os.AsyncTask;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class ioc extends woc {
-    public boolean W;
-    private final Path a0;
-    public final joc b0;
+import java.util.ArrayList;
+public final class ioc extends View {
+    public static final Object U = new Object();
+    public int E;
+    public int F;
+    public int G;
+    public float H;
+    public float I;
+    public boolean J;
+    public Rect K;
+    public Rect L;
+    public int M;
+    public Bitmap N;
+    public final ArrayList O;
+    public boolean P;
+    public goc Q;
+    Path R;
+    public final Paint S;
+    public boolean T;
+    public long a;
+    public float b;
+    public float c;
+    public final Paint d;
+    public final Paint e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public MediaMetadataRetriever r;
+    public hoc s;
+    public final ArrayList w;
+    public foc x;
+    public long y;
 
-    public ioc(joc jocVar, Context context) {
-        super(context, null);
-        this.b0 = jocVar;
-        this.a0 = new Path();
-    }
-
-    @Override
-    public final boolean d(MotionEvent motionEvent) {
-        e c0 = ((gn6) this.b0).c0();
-        if (!(c0 instanceof fn6)) {
-            return false;
+    public ioc(Context context) {
+        super(context);
+        this.c = 1.0f;
+        Paint paint = new Paint();
+        this.d = paint;
+        Paint paint2 = new Paint();
+        this.e = paint2;
+        this.w = new ArrayList();
+        this.H = 1.0f;
+        this.I = 0.0f;
+        this.O = new ArrayList();
+        Paint paint3 = new Paint(1);
+        this.S = paint3;
+        paint.setColor(2130706432);
+        paint3.setColor(-1);
+        paint3.setStrokeWidth(pl.O(2.0f));
+        paint3.setStyle(Paint.Style.STROKE);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(lvb.w0(null, lvb.a7, false));
+        this.M = 0;
+        goc gocVar = this.Q;
+        if (gocVar != null) {
+            gocVar.b();
         }
-        return ((fn6) c0).X(motionEvent, false);
+    }
+
+    public final void a(boolean z) {
+        synchronized (U) {
+            try {
+                MediaMetadataRetriever mediaMetadataRetriever = this.r;
+                if (mediaMetadataRetriever != null) {
+                    mediaMetadataRetriever.release();
+                    this.r = null;
+                }
+            } catch (Exception e) {
+                ef4.g(e, true);
+            }
+        }
+        if (z) {
+            int i = 0;
+            if (!this.O.isEmpty()) {
+                while (i < this.O.size()) {
+                    Bitmap bitmap = (Bitmap) this.O.get(i);
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                    }
+                    i++;
+                }
+            } else {
+                while (i < this.w.size()) {
+                    Bitmap bitmap2 = (Bitmap) this.w.get(i);
+                    if (bitmap2 != null) {
+                        bitmap2.recycle();
+                    }
+                    i++;
+                }
+            }
+        }
+        this.O.clear();
+        this.w.clear();
+        foc focVar = this.x;
+        if (focVar != null) {
+            focVar.cancel(true);
+            this.x = null;
+        }
+    }
+
+    public final void b(int i) {
+        if (this.r != null) {
+            if (i == 0) {
+                if (this.J) {
+                    int M = pl.M(56.0f);
+                    this.E = M;
+                    this.F = M;
+                    this.G = Math.max(1, (int) Math.ceil((getMeasuredWidth() - pl.M(16.0f)) / (this.F / 2.0f)));
+                } else {
+                    this.F = pl.M(40.0f);
+                    this.G = Math.max(1, (getMeasuredWidth() - pl.M(16.0f)) / this.F);
+                    this.E = (int) Math.ceil((getMeasuredWidth() - pl.M(16.0f)) / this.G);
+                }
+                this.y = this.a / this.G;
+                ArrayList arrayList = this.O;
+                if (!arrayList.isEmpty()) {
+                    float size = arrayList.size() / this.G;
+                    float f = 0.0f;
+                    for (int i2 = 0; i2 < this.G; i2++) {
+                        this.w.add((Bitmap) arrayList.get((int) f));
+                        f += size;
+                    }
+                    return;
+                }
+            }
+            this.P = false;
+            foc focVar = new foc(this);
+            this.x = focVar;
+            focVar.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, Integer.valueOf(i), null, null);
+        }
+    }
+
+    public float getLeftProgress() {
+        return this.b;
+    }
+
+    public float getRightProgress() {
+        return this.c;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.W) {
-            this.a0.rewind();
-            float O = pl.O(24.0f);
-            RectF rectF = pl.P;
-            rectF.set(0.0f, pl.m, getWidth(), getHeight());
-            this.a0.addRoundRect(rectF, O, O, Path.Direction.CW);
+    public final void onDraw(Canvas canvas) {
+        int i;
+        if (this.T) {
             canvas.save();
-            canvas.clipPath(this.a0);
+            Path path = this.R;
+            if (path != null) {
+                canvas.clipPath(path);
+            }
         }
-        super.dispatchDraw(canvas);
-        if (this.W) {
+        float measuredWidth = getMeasuredWidth() - pl.M(24.0f);
+        int M = pl.M(12.0f) + ((int) (this.b * measuredWidth));
+        int M2 = pl.M(12.0f) + ((int) (measuredWidth * this.c));
+        float f = 32.0f;
+        int measuredHeight = (getMeasuredHeight() - pl.M(32.0f)) >> 1;
+        ArrayList arrayList = this.w;
+        if (arrayList.isEmpty() && this.x == null) {
+            b(0);
+        }
+        if (!arrayList.isEmpty()) {
+            if (!this.P) {
+                canvas.drawRect(0.0f, measuredHeight, getMeasuredWidth(), getMeasuredHeight() - measuredHeight, this.e);
+            }
+            int i2 = 0;
+            int i3 = 0;
+            while (i2 < arrayList.size()) {
+                Bitmap bitmap = (Bitmap) arrayList.get(i2);
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    boolean z = this.J;
+                    int i4 = this.E;
+                    if (z) {
+                        i4 /= 2;
+                    }
+                    int i5 = i4 * i3;
+                    if (z) {
+                        this.L.set(i5, measuredHeight, pl.M(28.0f) + i5, pl.M(f) + measuredHeight);
+                        canvas.drawBitmap(bitmap, this.K, this.L, (Paint) null);
+                    } else {
+                        canvas.drawBitmap(bitmap, i5, measuredHeight, (Paint) null);
+                    }
+                }
+                i3++;
+                i2++;
+                f = 32.0f;
+            }
+            float f2 = measuredHeight;
+            Paint paint = this.d;
+            canvas.drawRect(0.0f, f2, M, getMeasuredHeight() - measuredHeight, paint);
+            canvas.drawRect(M2, f2, getMeasuredWidth(), getMeasuredHeight() - measuredHeight, paint);
+            Paint paint2 = this.S;
+            canvas.drawLine(M - pl.M(4.0f), pl.M(10.0f) + measuredHeight, M - pl.M(4.0f), wx6.y(10.0f, getMeasuredHeight(), measuredHeight), paint2);
+            canvas.drawLine(pl.M(4.0f) + M2, pl.M(10.0f) + measuredHeight, pl.M(4.0f) + M2, wx6.y(10.0f, getMeasuredHeight(), measuredHeight), paint2);
+            if (this.T) {
+                canvas.restore();
+                return;
+            }
+            int measuredHeight2 = getMeasuredHeight() - (measuredHeight << 1);
+            int measuredWidth2 = getMeasuredWidth();
+            if (pl.M(6.0f) != this.M) {
+                this.M = pl.M(6.0f);
+                this.N = Bitmap.createBitmap(pl.M(6.0f), pl.M(6.0f), Bitmap.Config.ARGB_8888);
+                Canvas canvas2 = new Canvas(this.N);
+                Paint paint3 = new Paint(1);
+                paint3.setColor(0);
+                paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                canvas2.drawColor(lvb.w0(null, lvb.Je, false));
+                float f3 = this.M;
+                canvas2.drawCircle(f3, f3, f3, paint3);
+            }
+            int i6 = this.M >> 1;
+            canvas.save();
+            canvas.drawBitmap(this.N, 0.0f, f2, (Paint) null);
+            float f4 = (measuredHeight2 + measuredHeight) - i6;
+            canvas.rotate(-90.0f, i6, f4);
+            canvas.drawBitmap(this.N, 0.0f, i - this.M, (Paint) null);
+            canvas.restore();
+            canvas.save();
+            float f5 = measuredWidth2 - i6;
+            canvas.rotate(180.0f, f5, f4);
+            Bitmap bitmap2 = this.N;
+            int i7 = this.M;
+            canvas.drawBitmap(bitmap2, measuredWidth2 - i7, i - i7, (Paint) null);
+            canvas.restore();
+            canvas.save();
+            canvas.rotate(90.0f, f5, measuredHeight + i6);
+            canvas.drawBitmap(this.N, measuredWidth2 - this.M, f2, (Paint) null);
+            canvas.restore();
+        } else if (this.T) {
             canvas.restore();
         }
     }
 
     @Override
-    public final boolean g(MotionEvent motionEvent) {
-        e c0 = ((gn6) this.b0).c0();
-        if (c0 instanceof fn6) {
-            return ((fn6) c0).X(motionEvent, true);
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.T) {
+            Path path = this.R;
+            if (path == null) {
+                path = new Path();
+                this.R = path;
+            }
+            path.rewind();
+            int measuredHeight = (getMeasuredHeight() - pl.M(32.0f)) >> 1;
+            RectF rectF = pl.P;
+            rectF.set(0.0f, measuredHeight, getMeasuredWidth(), getMeasuredHeight() - measuredHeight);
+            this.R.addRoundRect(rectF, pl.M(7.0f), pl.M(7.0f), Path.Direction.CCW);
         }
-        return false;
     }
 
     @Override
-    public float getAvailableTranslationX() {
-        return getMeasuredWidth();
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ioc.onTouchEvent(android.view.MotionEvent):boolean");
     }
 
-    @Override
-    public long getManualScrollDuration() {
-        return 320L;
+    public void setDelegate(hoc hocVar) {
+        this.s = hocVar;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
+    public void setKeyframes(ArrayList<Bitmap> arrayList) {
+        ArrayList arrayList2 = this.O;
+        arrayList2.clear();
+        arrayList2.addAll(arrayList);
     }
 
-    @Override
-    public final void r(View view, View view2, int i, int i2) {
-        this.b0.Z();
-    }
-
-    @Override
-    public void setLayoutParams(ViewGroup.LayoutParams layoutParams) {
-        super.setLayoutParams(layoutParams);
-    }
-
-    public void setTabletLayout(boolean z) {
-        if (this.W == z) {
-            return;
+    public void setMaxProgressDiff(float f) {
+        this.H = f;
+        float f2 = this.c;
+        float f3 = this.b;
+        if (f2 - f3 > f) {
+            this.c = f3 + f;
+            invalidate();
         }
-        this.W = z;
+    }
+
+    public void setMinProgressDiff(float f) {
+        this.I = f;
+    }
+
+    public void setRoundFrames(boolean z) {
+        this.J = z;
+        if (z) {
+            this.K = new Rect(pl.M(14.0f), pl.M(14.0f), pl.M(42.0f), pl.M(42.0f));
+            this.L = new Rect();
+        }
+    }
+
+    public void setTimeHintView(goc gocVar) {
+        this.Q = gocVar;
+    }
+
+    public void setVideoPath(String str) {
+        a(false);
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        this.b = 0.0f;
+        this.c = 1.0f;
+        try {
+            mediaMetadataRetriever.setDataSource(str);
+            this.a = Long.parseLong(this.r.extractMetadata(9));
+        } catch (Exception e) {
+            ef4.g(e, true);
+        }
         invalidate();
-    }
-
-    @Override
-    public final void t() {
-        sl3 sl3Var;
-        joc jocVar = this.b0;
-        gn6 gn6Var = (gn6) jocVar;
-        if (gn6Var.J != null) {
-            gn6Var.u0(gn6Var.c.getCurrentPosition(), true);
-            gn6Var.v0(false, 0.0f);
-        }
-        gn6Var.d0();
-        ioc iocVar = gn6Var.c;
-        if (iocVar != null) {
-            int currentPosition = iocVar.getCurrentPosition();
-            gn6Var.i0(true);
-            if (currentPosition != 3) {
-                gn6Var.b0(3);
-            }
-            Integer num = gn6Var.M;
-            if (num != null && currentPosition == gn6Var.w && (sl3Var = gn6Var.N) != null) {
-                sl3Var.Q4(num.intValue());
-                gn6Var.M = null;
-            }
-        }
-        if (gn6Var.y) {
-            gn6Var.y = false;
-            pl.e3(new bn6(gn6Var, (byte) 6));
-        }
-        jocVar.Z();
-    }
-
-    @Override
-    public final void v(boolean z) {
-        joc jocVar = this.b0;
-        gn6 gn6Var = (gn6) jocVar;
-        boolean z2 = !z;
-        if (gn6Var.J != null) {
-            float positionAnimated = gn6Var.c.getPositionAnimated();
-            gn6Var.v0(z2, positionAnimated);
-            if (!z) {
-                gn6Var.u0(Math.round(positionAnimated), true);
-            }
-        }
-        gn6Var.j0();
-        gn6Var.d0();
-        gn6Var.b.invalidate();
-        jocVar.Z();
-        jocVar.checkSystemBarColors();
     }
 }

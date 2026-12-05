@@ -1,21 +1,18 @@
 package defpackage;
+public abstract class g6a {
+    public final g99 a;
+    public final long b;
+    public final long c;
 
-import android.content.Context;
-import android.view.View;
-public final class g6a extends iq8 {
-    public final h6a N;
-
-    public g6a(h6a h6aVar, Context context) {
-        super(2, null, context);
-        this.N = h6aVar;
+    public g6a(g99 g99Var, long j, long j2) {
+        this.a = g99Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        h6a h6aVar = this.N;
-        if (h6aVar.getParent() instanceof View) {
-            ((View) h6aVar.getParent()).invalidate();
-        }
+    public abstract g6a a();
+
+    public g99 b(li9 li9Var) {
+        return this.a;
     }
 }

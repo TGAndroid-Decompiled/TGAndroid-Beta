@@ -25,7 +25,7 @@ public final class mg0 {
         this.d = unVar;
         un unVar2 = new un(true, true, true);
         this.e = unVar2;
-        this.f = new um(juVar, 0L, 300L, k63.h);
+        this.f = new um(juVar, 0L, 300L, j63.h);
         this.b = false;
         unVar.L = true;
         unVar.w(pl.M(18.33f));
@@ -39,7 +39,7 @@ public final class mg0 {
         unVar2.q(false);
         unVar2.setCallback(juVar);
         unVar2.N = 9999999;
-        this.g = juVar.getContext().getResources().getDrawable(2131232878).mutate();
+        this.g = juVar.getContext().getResources().getDrawable(2131232882).mutate();
     }
 
     public final void a(Canvas canvas, float f, float f2, float f3) {
@@ -56,7 +56,7 @@ public final class mg0 {
         float f4 = i2 * i;
         canvas.save();
         float f5 = 0.82f * f2;
-        canvas.translate(0.0f, en4.z(1.0f, juVar.H, f5, -pl.M(1.0f)));
+        canvas.translate(0.0f, tg4.A(1.0f, juVar.H, f5, -pl.M(1.0f)));
         canvas.translate(0.0f, (-pl.M(4.0f)) * f4);
         float T1 = pl.T1(1.0f, 0.86f, f4) * juVar.H;
         canvas.scale(T1, T1, 0.0f, 0.0f);
@@ -65,10 +65,10 @@ public final class mg0 {
         canvas.restore();
         float d = ((um) this.f).d(this.b);
         canvas.save();
-        canvas.translate(0.0f, x07.z(1.0f, f4, pl.M(4.0f), (pl.M(14.0f) * f4) + ((1.0f - juVar.H) * f5 * f4) + (-pl.M(1.0f))));
+        canvas.translate(0.0f, wx6.B(1.0f, f4, pl.M(4.0f), (pl.M(14.0f) * f4) + ((1.0f - juVar.H) * f5 * f4) + (-pl.M(1.0f))));
         float T12 = pl.T1(1.15f, 0.9f, f4) * juVar.H;
         canvas.scale(T12, T12, 0.0f, 0.0f);
-        unVar2.u(mo2.f(d, this.a, wtb.w0(null, wtb.q7, false)));
+        unVar2.u(mo2.f(d, this.a, lvb.w0(null, lvb.q7, false)));
         if (d > 0.0f) {
             if (this.c != textPaint.getColor()) {
                 int color = textPaint.getColor();
@@ -91,7 +91,7 @@ public final class mg0 {
         Canvas canvas;
         Paint paint = (Paint) this.g;
         RectF rectF = (RectF) this.f;
-        int v0 = wtb.v0(wtb.d6, (stb) this.h);
+        int v0 = lvb.v0(lvb.d6, (hvb) this.h);
         int i3 = (i + i2) << 10;
         if (i3 == this.a && !this.b) {
             if (v0 != this.c && (canvas = (Canvas) this.e) != null && ((Bitmap) this.d) != null) {
@@ -112,7 +112,7 @@ public final class mg0 {
         return (Bitmap) this.d;
     }
 
-    public mg0(stb stbVar) {
+    public mg0(hvb hvbVar) {
         this.f = new RectF();
         Paint paint = new Paint(1);
         this.g = paint;
@@ -120,6 +120,6 @@ public final class mg0 {
         this.b = true;
         paint.setColor(0);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = stbVar;
+        this.h = hvbVar;
     }
 }

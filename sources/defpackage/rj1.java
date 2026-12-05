@@ -1,32 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
-public final class rj1 implements bdc {
+public final class rj1 implements Runnable {
     public final byte a;
-    public final kk1 b;
-    public final TwoStepVerificationActivity c;
+    public final jk1 b;
+    public final c9b c;
+    public final TwoStepVerificationActivity d;
 
-    public rj1(kk1 kk1Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public rj1(jk1 jk1Var, c9b c9bVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = kk1Var;
-        this.c = twoStepVerificationActivity;
+        this.b = jk1Var;
+        this.c = c9bVar;
+        this.d = twoStepVerificationActivity;
     }
 
     @Override
-    public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+    public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        kk1 kk1Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        c9b c9bVar = this.c;
+        jk1 jk1Var = this.b;
         switch (b) {
             case 0:
-                kk1Var.G(false, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                jk1Var.A0.setLoading(false);
+                c9bVar.presentFragment(twoStepVerificationActivity);
                 return;
             case 1:
-                kk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                jk1Var.G0.setLoading(false);
+                c9bVar.presentFragment(twoStepVerificationActivity);
                 return;
             default:
-                kk1Var.G(true, tL_inputCheckPasswordSRP, twoStepVerificationActivity);
+                jk1Var.G0.setLoading(false);
+                c9bVar.presentFragment(twoStepVerificationActivity);
                 return;
         }
     }

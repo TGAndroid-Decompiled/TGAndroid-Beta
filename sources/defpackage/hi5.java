@@ -1,35 +1,36 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Choreographer;
-public abstract class hi5 {
-    private static volatile Choreographer choreographer;
+import android.util.SparseArray;
+public final class hi5 {
+    public final j9c a;
+    public final boolean b;
+    public final boolean c;
+    public final lw4 f;
+    public byte[] g;
+    public int h;
+    public int i;
+    public long j;
+    public long l;
+    public long p;
+    public long q;
+    public boolean r;
+    public boolean s;
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public gi5 m = new Object();
+    public gi5 n = new Object();
+    public boolean k = false;
+    public boolean o = false;
 
-    static {
-        Object rj9Var;
-        try {
-            rj9Var = new gi5(a(Looper.getMainLooper()), false);
-        } catch (Throwable th) {
-            rj9Var = new rj9(th);
-        }
-        if (rj9Var instanceof rj9) {
-            rj9Var = null;
-        }
-        gi5 gi5Var = (gi5) rj9Var;
-    }
-
-    public static final Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
-            invoke.getClass();
-            return (Handler) invoke;
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (NoSuchMethodException unused) {
-            return new Handler(looper);
-        }
+    public hi5(j9c j9cVar, boolean z, boolean z2) {
+        this.a = j9cVar;
+        this.b = z;
+        this.c = z2;
+        byte[] bArr = new byte[128];
+        this.g = bArr;
+        this.f = new lw4(bArr, 0, 0);
+        gi5 gi5Var = this.n;
+        gi5Var.b = false;
+        gi5Var.a = false;
     }
 }

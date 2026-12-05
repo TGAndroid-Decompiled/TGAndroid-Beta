@@ -1,46 +1,29 @@
 package defpackage;
-
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-public final class q38 implements ActionMode.Callback {
+public final class q38 implements Runnable {
     public final byte a;
+    public final u38 b;
 
-    @Override
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
+    public q38(u38 u38Var, byte b) {
+        this.a = b;
+        this.b = u38Var;
     }
 
     @Override
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+    public final void run() {
         byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+        u38 u38Var = this.b;
+        switch (b) {
+            case 0:
+                u38Var.c = null;
+                vp8 vp8Var = u38Var.a;
+                if (vp8Var != null) {
+                    vp8Var.c0();
+                    return;
+                }
+                return;
+            default:
+                u38Var.b();
+                return;
+        }
     }
 }

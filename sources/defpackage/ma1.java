@@ -27,7 +27,7 @@ public final class ma1 extends View {
         super(context);
         this.a = new ImageReceiver(this);
         this.b = new ImageReceiver(this);
-        this.c = new pc0((stb) null);
+        this.c = new pc0((hvb) null);
         el0 el0Var = new el0(9);
         this.d = el0Var;
         el0 el0Var2 = new el0(12);
@@ -37,7 +37,7 @@ public final class ma1 extends View {
         Paint paint2 = new Paint();
         this.h = paint2;
         paint2.setColor(Integer.MIN_VALUE);
-        paint.setColor(wtb.w0(null, wtb.hh, false));
+        paint.setColor(lvb.w0(null, lvb.hh, false));
         el0Var.a = 48.0f;
         el0Var.b = 58.999996f;
         el0Var2.a = 51.0f;
@@ -47,22 +47,22 @@ public final class ma1 extends View {
     }
 
     public final void a(TLObject tLObject) {
-        er5 er5Var;
-        er5 a;
+        lr5 lr5Var;
+        lr5 a;
         pc0 pc0Var = this.c;
         pc0Var.o(tLObject);
         this.a.U(tLObject, pc0Var, null);
         if (tLObject instanceof TLRPC.User) {
-            a = er5.l(ygc.t0, 1, (TLRPC.User) tLObject);
+            a = lr5.l(nic.t0, 1, (TLRPC.User) tLObject);
         } else if (tLObject instanceof TLRPC.Chat) {
-            a = er5.a(1, (TLRPC.Chat) tLObject);
+            a = lr5.a(1, (TLRPC.Chat) tLObject);
         } else {
-            er5Var = null;
-            this.b.d0(er5Var, "50_50_b", new ColorDrawable(wtb.w0(null, wtb.kh, false)), null, tLObject, 0);
+            lr5Var = null;
+            this.b.d0(lr5Var, "50_50_b", new ColorDrawable(lvb.w0(null, lvb.kh, false)), null, tLObject, 0);
             invalidate();
         }
-        er5Var = a;
-        this.b.d0(er5Var, "50_50_b", new ColorDrawable(wtb.w0(null, wtb.kh, false)), null, tLObject, 0);
+        lr5Var = a;
+        this.b.d0(lr5Var, "50_50_b", new ColorDrawable(lvb.w0(null, lvb.kh, false)), null, tLObject, 0);
         invalidate();
     }
 

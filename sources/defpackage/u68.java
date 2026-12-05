@@ -1,31 +1,49 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
-public final class u68 extends c4 {
-    public static final Parcelable.Creator<u68> CREATOR = new dgd((byte) 4);
-    public String a;
-    public ce1 b;
-    public UserAddress c;
-    public c88 d;
-    public String e;
-    public Bundle f;
-    public String h;
-    public Bundle n;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+public final class u68 implements Comparator {
+    public final int a(TLRPC.SecureValueError secureValueError) {
+        if (secureValueError instanceof TLRPC.TL_secureValueError) {
+            return 0;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFrontSide) {
+            return 1;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorReverseSide) {
+            return 2;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorSelfie) {
+            return 3;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFile) {
+            return 4;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorTranslationFiles) {
+            return 5;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFile) {
+            return 6;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorFiles) {
+            return 7;
+        }
+        if (secureValueError instanceof TLRPC.TL_secureValueErrorData) {
+            return k78.h1(((TLRPC.TL_secureValueErrorData) secureValueError).field);
+        }
+        return 100;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.k(parcel, 2, this.b, i);
-        v4f.k(parcel, 3, this.c, i);
-        v4f.k(parcel, 4, this.d, i);
-        v4f.l(parcel, 5, this.e);
-        v4f.b(parcel, 6, this.f);
-        v4f.l(parcel, 7, this.h);
-        v4f.b(parcel, 8, this.n);
-        v4f.s(parcel, r);
+    public final int compare(Object obj, Object obj2) {
+        int a = a((TLRPC.SecureValueError) obj);
+        int a2 = a((TLRPC.SecureValueError) obj2);
+        if (a < a2) {
+            return -1;
+        }
+        if (a > a2) {
+            return 1;
+        }
+        return 0;
     }
 }

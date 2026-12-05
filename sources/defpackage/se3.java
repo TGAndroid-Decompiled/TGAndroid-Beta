@@ -1,104 +1,206 @@
 package defpackage;
 
-import android.text.TextUtils;
 import android.util.Log;
-import j$.util.Objects;
-import java.io.IOException;
-import java.util.HashMap;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import org.json.JSONObject;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 public final class se3 {
-    public String a;
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public se3(String str) {
-        str.getClass();
-        this.a = str;
+    public se3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    public static void b(oo3 oo3Var, oha ohaVar) {
-        String str = ohaVar.a;
-        if (str != null) {
-            oo3Var.A("X-CRASHLYTICS-GOOGLE-APP-ID", str);
+    public final void a(ArrayList arrayList, boolean z) {
+        if (lt4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
         }
-        oo3Var.A("X-CRASHLYTICS-API-CLIENT-TYPE", "android");
-        oo3Var.A("X-CRASHLYTICS-API-CLIENT-VERSION", "20.1.1");
-        oo3Var.A("Accept", "application/json");
-        oo3Var.A("X-CRASHLYTICS-DEVICE-MODEL", ohaVar.b);
-        String str2 = ohaVar.c;
-        if (str2 != null) {
-            oo3Var.A("X-CRASHLYTICS-OS-BUILD-VERSION", str2);
+        Iterator it = arrayList.iterator();
+        if (!it.hasNext()) {
+            ListIterator listIterator = arrayList.listIterator(arrayList.size());
+            if (!listIterator.hasPrevious()) {
+                if (lt4.K(2)) {
+                    Log.v("FragmentManager", "Executing operations from null to null");
+                }
+                if (!arrayList.isEmpty()) {
+                    vva vvaVar = (vva) a10.g(1, arrayList);
+                    throw null;
+                }
+                throw new NoSuchElementException("List is empty.");
+            }
+            vva vvaVar2 = (vva) listIterator.previous();
+            throw null;
         }
-        String str3 = ohaVar.d;
-        if (str3 != null) {
-            oo3Var.A("X-CRASHLYTICS-OS-DISPLAY-VERSION", str3);
-        }
-        String str4 = ohaVar.e.c().a;
-        if (str4 != null) {
-            oo3Var.A("X-CRASHLYTICS-INSTALLATION-ID", str4);
-        }
+        vva vvaVar3 = (vva) it.next();
+        throw null;
     }
 
-    public static HashMap c(oha ohaVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put("build_version", ohaVar.h);
-        hashMap.put("display_version", ohaVar.g);
-        hashMap.put("source", Integer.toString(ohaVar.i));
-        String str = ohaVar.f;
-        if (!TextUtils.isEmpty(str)) {
-            hashMap.put("instance", str);
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
         }
-        return hashMap;
-    }
-
-    public static CharSequence f(Object obj) {
-        Objects.requireNonNull(obj);
-        if (obj instanceof CharSequence) {
-            return (CharSequence) obj;
-        }
-        return obj.toString();
-    }
-
-    public final void a(StringBuilder sb, Iterator it) {
-        try {
-            if (it.hasNext()) {
-                sb.append(f(it.next()));
-                while (it.hasNext()) {
-                    sb.append((CharSequence) this.a);
-                    sb.append(f(it.next()));
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                vva vvaVar = (vva) obj;
+                if (this.b.isEmpty()) {
+                    vvaVar.getClass();
+                } else {
+                    throw null;
                 }
             }
-        } catch (IOException e) {
-            c37.c(e);
-        }
-    }
-
-    public final JSONObject d(lm5 lm5Var) {
-        String str = this.a;
-        int i = lm5Var.b;
-        khe kheVar = khe.b;
-        kheVar.k("Settings response code was: " + i);
-        if (i != 200 && i != 201 && i != 202 && i != 203) {
-            String str2 = "Settings request failed; (status: " + i + ") from " + str;
-            if (kheVar.g(6)) {
-                Log.e("FirebaseCrashlytics", str2, null);
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                vva vvaVar2 = (vva) obj2;
+                if (this.d) {
+                    if (lt4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + vvaVar2);
+                    }
+                    vvaVar2.b();
+                    throw null;
+                }
+                if (lt4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + vvaVar2);
+                }
+                vvaVar2.a(this.a);
+                this.d = false;
+                this.c.add(vvaVar2);
             }
-            return null;
-        }
-        String str3 = lm5Var.c;
-        try {
-            return new JSONObject(str3);
-        } catch (Exception e) {
-            kheVar.l("Failed to parse settings JSON from ".concat(str), e);
-            kheVar.l("Settings response " + str3, null);
-            return null;
+            if (!this.b.isEmpty()) {
+                e();
+                ArrayList arrayList2 = new ArrayList(this.b);
+                if (arrayList2.isEmpty()) {
+                    return;
+                }
+                this.b.clear();
+                this.c.addAll(arrayList2);
+                if (lt4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+                }
+                a(arrayList2, this.e);
+                throw null;
+            }
         }
     }
 
-    public final String e(List list) {
-        Iterator it = list.iterator();
-        StringBuilder sb = new StringBuilder();
-        a(sb, it);
-        return sb.toString();
+    public final void c() {
+        String str;
+        String str2;
+        if (lt4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((vva) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                vva vvaVar = (vva) obj2;
+                if (lt4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + vvaVar);
+                }
+                vvaVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((vva) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                vva vvaVar2 = (vva) obj4;
+                if (lt4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + vvaVar2);
+                }
+                vvaVar2.a(this.a);
+            }
+        }
+    }
+
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() <= 0) {
+            ArrayList arrayList2 = new ArrayList();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((vva) obj).getClass();
+                pn2.d(null, arrayList2);
+            }
+            List k = jn2.k(jn2.m(arrayList2));
+            int size2 = k.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                uva uvaVar = (uva) k.get(i2);
+                uvaVar.getClass();
+                ViewGroup viewGroup = this.a;
+                viewGroup.getClass();
+                if (!uvaVar.a) {
+                    uvaVar.c(viewGroup);
+                }
+                uvaVar.a = true;
+            }
+            return;
+        }
+        vva vvaVar = (vva) arrayList.get(0);
+        throw null;
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((vva) obj).getClass();
+        }
     }
 }

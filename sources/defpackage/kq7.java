@@ -1,80 +1,45 @@
 package defpackage;
+public final class kq7 implements Runnable {
+    public final byte a;
+    public final lr7 b;
+    public final int c;
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class kq7 extends bi8 {
-    public final int a;
-    public final u87 b;
-    public final xq7 c;
-
-    public kq7(xq7 xq7Var, int i, u87 u87Var) {
-        this.c = xq7Var;
-        this.a = i;
-        this.b = u87Var;
+    public kq7(lr7 lr7Var, int i, byte b) {
+        this.a = b;
+        this.b = lr7Var;
+        this.c = i;
     }
 
     @Override
-    public final ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        bf0 bf0Var;
-        if (u87Var != null) {
-            xq7 xq7Var = this.c;
-            uq7[] uq7VarArr = xq7Var.b;
-            int length = uq7VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
+    public final void run() {
+        gr7 gr7Var;
+        byte b = this.a;
+        int i = this.c;
+        lr7 lr7Var = this.b;
+        switch (b) {
+            case 0:
+                lr7Var.R1(i);
+                return;
+            case 1:
+                if (!lr7Var.h && (gr7Var = lr7Var.b[i].g) != null) {
+                    gr7Var.post(new kq7(lr7Var, i, (byte) 2));
+                    return;
                 }
-                tq7 tq7Var = uq7VarArr[i2].g;
-                if (tq7Var != null && tq7Var.H) {
-                    for (int i3 = 0; i3 < tq7Var.getChildCount(); i3++) {
-                        View childAt = tq7Var.getChildAt(i3);
-                        if (childAt instanceof hc4) {
-                            hc4 hc4Var = (hc4) childAt;
-                            ArrayList<u87> media = hc4Var.getMedia();
-                            for (int i4 = 0; i4 < media.size(); i4++) {
-                                u87 u87Var2 = media.get(i4);
-                                if (u87Var2.f1() == u87Var.f1() && u87.B0(u87Var2.k) == u87.B0(u87Var.k)) {
-                                    ArrayList arrayList = hc4Var.G;
-                                    if (i4 >= 0 && i4 < arrayList.size()) {
-                                        bf0Var = (bf0) arrayList.get(i4);
-                                    } else {
-                                        bf0Var = null;
-                                    }
-                                    if (bf0Var != null && bf0Var.isAttachedToWindow() && bf0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        bf0Var.getLocationInWindow(iArr);
-                                        ii8 ii8Var = new ii8();
-                                        ii8Var.b = iArr[0];
-                                        ii8Var.c = iArr[1];
-                                        ii8Var.d = tq7Var;
-                                        tq7Var.getLocationInWindow(iArr);
-                                        ii8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = bf0Var.getImageReceiver();
-                                        ii8Var.a = imageReceiver;
-                                        ii8Var.e = imageReceiver.p();
-                                        ii8Var.h = ii8Var.a.z();
-                                        ii8Var.f = u87.B0(u87Var.k);
-                                        ii8Var.j = xq7Var.x0();
-                                        return ii8Var;
-                                    }
-                                }
-                            }
-                            continue;
-                        }
-                    }
-                    continue;
-                }
-                i2++;
-            }
+                return;
+            case 2:
+                lr7Var.v1(i);
+                return;
+            case 3:
+                lr7Var.x1(i);
+                lr7Var.v1(i);
+                lr7Var.R1(i);
+                return;
+            default:
+                lr7Var.x1(i);
+                lr7Var.v1(i);
+                lr7Var.Z1();
+                lr7Var.W1(i, false);
+                return;
         }
-        return null;
-    }
-
-    @Override
-    public final void Y(cw1 cw1Var) {
-        this.c.c1(cw1Var, this.a, this.b);
     }
 }

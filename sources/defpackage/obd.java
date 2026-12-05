@@ -1,43 +1,29 @@
 package defpackage;
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-public abstract class obd extends bbd {
-    @Override
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            if (i != 3) {
-                if (i != 4) {
-                    if (i != 5) {
-                        return false;
-                    }
-                    Parcelable.Creator creator = Bundle.CREATOR;
-                    gbd.b(parcel);
-                    b((Bundle) gbd.a(parcel));
-                    return true;
-                }
-                Parcelable.Creator creator2 = Bundle.CREATOR;
-                gbd.b(parcel);
-                d((Bundle) gbd.a(parcel));
-                return true;
-            }
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            gbd.b(parcel);
-            c((Bundle) gbd.a(parcel));
-            return true;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        gbd.b(parcel);
-        e((Bundle) gbd.a(parcel));
-        return true;
+import android.content.Context;
+public final class obd {
+    public static final obd b;
+    public uk0 a;
+
+    static {
+        ?? obj = new Object();
+        obj.a = null;
+        b = obj;
     }
 
-    public abstract void b(Bundle bundle);
-
-    public abstract void c(Bundle bundle);
-
-    public abstract void d(Bundle bundle);
-
-    public abstract void e(Bundle bundle);
+    public static uk0 a(Context context) {
+        uk0 uk0Var;
+        obd obdVar = b;
+        synchronized (obdVar) {
+            uk0Var = obdVar.a;
+            if (uk0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                uk0Var = new uk0(context, false);
+                obdVar.a = uk0Var;
+            }
+        }
+        return uk0Var;
+    }
 }

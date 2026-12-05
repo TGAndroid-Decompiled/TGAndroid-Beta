@@ -1,13 +1,10 @@
 package defpackage;
-public abstract class y9f {
-    public abstract void a();
+public final class y9f {
+    public final haf a;
+    public final hsd b;
 
-    public abstract void c(boolean z);
-
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b() {
+    public y9f(dkb dkbVar) {
+        this.a = (haf) dkbVar.b;
+        this.b = (hsd) dkbVar.c;
     }
 }

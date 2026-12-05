@@ -3,6 +3,6 @@ public class SymbolNotFoundException extends JMathTeXException {
     private static final long serialVersionUID = -3005021333407670912L;
 
     public SymbolNotFoundException(String str) {
-        super(en4.x("There's no symbol with the name '", str, "' defined in 'TeXSymbols.xml'!"));
+        super(wx6.o("There's no symbol with the name '", str, "' defined in 'TeXSymbols.xml'!"));
     }
 }

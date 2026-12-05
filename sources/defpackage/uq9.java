@@ -1,119 +1,139 @@
 package defpackage;
 
-import android.text.SpannableStringBuilder;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.text.Spanned;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.tgnet.TLObject;
+import android.text.style.ReplacementSpan;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
-public final class uq9 {
-    public final TL_iv.RichText a;
-    public final IdentityHashMap b;
-    public final int c;
-    public final int d;
+public final class uq9 extends ReplacementSpan {
+    public final sq9 a;
+    public final TL_iv.textButton b;
+    public final RectF c = new RectF();
+    public float d;
+    public boolean e;
+    public int f;
+    public View h;
 
-    public uq9(TL_iv.RichText richText, IdentityHashMap identityHashMap, int i, int i2) {
-        this.a = richText;
-        this.b = identityHashMap;
-        this.c = i;
-        this.d = i2;
+    public uq9(defpackage.vr9 r21, int r22, org.telegram.tgnet.tl.TL_iv.textButton r23, java.lang.Boolean r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uq9.<init>(vr9, int, org.telegram.tgnet.tl.TL_iv$textButton, java.lang.Boolean):void");
     }
 
-    public static uq9 a(rq9 rq9Var, vq vqVar) {
-        IdentityHashMap identityHashMap = new IdentityHashMap();
-        lp9 lp9Var = (lp9) vqVar.c;
-        SpannableStringBuilder o = rq9Var.o(lp9Var.a, lp9Var.b, identityHashMap);
-        Spanned spanned = (Spanned) vqVar.d;
-        int spanEnd = spanned.getSpanEnd(lp9Var);
-        int i = vqVar.b;
-        int i2 = spanEnd - i;
-        if (o.length() == i2 && TextUtils.regionMatches(o, 0, spanned, i, i2)) {
-            return new uq9(lp9Var.a, identityHashMap, o.length(), lp9Var.b);
-        }
-        ve4.d("RichQuote: laid out text doesn't match the formatted one");
-        return null;
+    public final void a(View view) {
+        this.h = view;
+        this.a.a.k(view);
     }
 
-    public final TL_iv.RichText b(int i, int i2) {
-        int max = Math.max(0, i);
-        int i3 = this.c;
-        int min = Math.min(i3, i2);
-        if (max >= min) {
-            return null;
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6;
+        float f2;
+        sq9 sq9Var = this.a;
+        int i7 = sq9Var.a.s;
+        int i8 = 0;
+        if (i7 > 0 && this.f > 0) {
+            i6 = 1;
+        } else {
+            i6 = 0;
         }
-        TL_iv.RichText richText = this.a;
-        if (max == 0 && min == i3) {
-            return richText;
-        }
-        return c(richText, max, min);
-    }
-
-    public final TL_iv.RichText c(TL_iv.RichText richText, int i, int i2) {
-        int[] iArr;
-        int i3;
-        int i4;
-        if (richText != null && (iArr = (int[]) this.b.get(richText)) != null && (i3 = iArr[0]) != (i4 = iArr[1]) && i4 > i && i3 < i2) {
-            if (i > i3 || i4 > i2) {
-                if (richText instanceof TL_iv.textPlain) {
-                    String str = ((TL_iv.textPlain) richText).text;
-                    if (str != null && str.length() == i4 - i3) {
-                        int max = Math.max(i, i3) - i3;
-                        int min = Math.min(i2, i4) - i3;
-                        if (max > 0 && max < str.length() && Character.isLowSurrogate(str.charAt(max))) {
-                            max--;
-                        }
-                        if (min > 0 && min < str.length() && Character.isLowSurrogate(str.charAt(min))) {
-                            min++;
-                        }
-                        TL_iv.textPlain textplain = new TL_iv.textPlain();
-                        textplain.text = str.substring(max, min);
-                        return textplain;
-                    }
-                } else if (richText instanceof TL_iv.textConcat) {
-                    ArrayList<TL_iv.RichText> arrayList = new ArrayList<>();
-                    ArrayList<TL_iv.RichText> arrayList2 = richText.texts;
-                    int size = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size) {
-                        TL_iv.RichText richText2 = arrayList2.get(i5);
-                        i5++;
-                        TL_iv.RichText c = c(richText2, i, i2);
-                        if (c != null) {
-                            arrayList.add(c);
-                        }
-                    }
-                    if (!arrayList.isEmpty()) {
-                        if (arrayList.size() == 1) {
-                            return arrayList.get(0);
-                        }
-                        TL_iv.textConcat textconcat = new TL_iv.textConcat();
-                        textconcat.texts = arrayList;
-                        return textconcat;
-                    }
+        if (i6 == 0 && i7 > 0 && (charSequence instanceof Spanned)) {
+            sr9[] sr9VarArr = (sr9[]) ((Spanned) charSequence).getSpans(i, i2, sr9.class);
+            int length = sr9VarArr.length;
+            int i9 = 0;
+            while (true) {
+                if (i9 >= length) {
+                    break;
+                } else if ((sr9VarArr[i9].b & 15) == 14) {
+                    i6 = 1;
+                    break;
                 } else {
-                    if (!(richText instanceof TL_iv.textMath) && !(richText instanceof TL_iv.textCustomEmoji) && !(richText instanceof TL_iv.textDate) && !(richText instanceof TL_iv.textDiff) && !(richText instanceof TL_iv.textButton)) {
-                        TL_iv.RichText richText3 = richText.text;
-                        if (richText3 != null) {
-                            TL_iv.RichText c2 = c(richText3, i, i2);
-                            if (c2 != null) {
-                                try {
-                                    richText = (TL_iv.RichText) TLObject.deepCopy(richText, new zf8((byte) 21));
-                                } catch (Exception e) {
-                                    ve4.g(e, true);
-                                    richText = null;
-                                }
-                                if (richText != null) {
-                                    richText.text = c2;
-                                }
-                            }
-                        }
-                    }
-                    return richText;
+                    i9++;
                 }
             }
-            return richText;
         }
-        return null;
+        if (i6 != 0) {
+            f2 = (i3 + i5) / 2.0f;
+        } else {
+            Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
+            f2 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + i4;
+        }
+        canvas.save();
+        if (!sq9Var.s) {
+            i8 = pl.M(1.0f);
+        }
+        int round = Math.round(f + i8);
+        int ceil = (int) Math.ceil((f2 - (sq9Var.c() / 2.0f)) + (i6 ^ 1));
+        float f3 = round;
+        float f4 = ceil;
+        this.c.set(f3, f4, round + sq9Var.e, sq9Var.c() + ceil);
+        canvas.translate(f3, f4);
+        sq9Var.a(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        boolean z;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8 = 0;
+        if (this.e && fontMetricsInt != null) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (z) {
+            i3 = fontMetricsInt.top;
+            i4 = fontMetricsInt.ascent;
+            i5 = fontMetricsInt.descent;
+            i6 = fontMetricsInt.bottom;
+            i7 = fontMetricsInt.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
+        }
+        int M = pl.M(8.0f);
+        int M2 = pl.M(10.0f);
+        sq9 sq9Var = this.a;
+        if (fontMetricsInt != null && sq9Var.s) {
+            float f = this.d;
+            int i9 = (int) (((-M2) - M) * f);
+            fontMetricsInt.top = i9;
+            int i10 = (int) ((M2 - M) * f);
+            fontMetricsInt.bottom = i10;
+            fontMetricsInt.ascent = i9;
+            fontMetricsInt.descent = i10;
+            fontMetricsInt.leading = 0;
+        }
+        if (z) {
+            fontMetricsInt.top = i3;
+            fontMetricsInt.ascent = i4;
+            fontMetricsInt.descent = i5;
+            fontMetricsInt.bottom = i6;
+            fontMetricsInt.leading = i7;
+            int i11 = this.f;
+            int i12 = i5 - i4;
+            if (i11 > i12) {
+                int i13 = i11 - i12;
+                int i14 = (i13 + 1) / 2;
+                int i15 = i4 - i14;
+                fontMetricsInt.ascent = i15;
+                fontMetricsInt.descent = i5 + (i13 - i14);
+                fontMetricsInt.top = Math.min(i3, i15);
+                fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+            }
+        }
+        int i16 = sq9Var.e;
+        if (!sq9Var.s) {
+            i8 = pl.M(1.0f) << 1;
+        }
+        return i16 + i8;
     }
 }

@@ -1,34 +1,48 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class u7c {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public final class u7c extends sd9 {
+    public final ArrayList c = new ArrayList();
+    public String d;
+    public final z7c e;
 
-    public u7c(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    public u7c(z7c z7cVar) {
+        this.e = z7cVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && u7c.class == obj.getClass()) {
-                u7c u7cVar = (u7c) obj;
-                if (this.a == u7cVar.a && this.c == u7cVar.c && this.d == u7cVar.d && Arrays.equals(this.b, u7cVar.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
+    @Override
+    public final boolean D(ue9 ue9Var) {
         return true;
     }
 
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    public final void E(ArrayList arrayList, boolean z) {
+        td9 td9Var = this.e.r;
+        if (!z) {
+            f();
+            return;
+        }
+        boolean canScrollVertically = td9Var.canScrollVertically(-1);
+        j48.a(new u62(this, arrayList, (byte) 6), true).c(this);
+        if (!canScrollVertically) {
+            td9Var.z0(0);
+        }
+    }
+
+    @Override
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override
+    public final void t(defpackage.ue9 r34, int r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.u7c.t(ue9, int):void");
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        y7c y7cVar = new y7c(this.e, viewGroup.getContext());
+        y7cVar.setLayoutParams(new ge9(-1, -2));
+        return new ue9(y7cVar);
     }
 }

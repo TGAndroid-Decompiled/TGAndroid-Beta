@@ -1,5 +1,5 @@
 package defpackage;
-public final class or2 implements xy2 {
+public final class or2 implements wy2 {
     public static final or2 b = new or2((byte) 0);
     public static final or2 c = new or2((byte) 1);
     public final byte a;
@@ -9,7 +9,7 @@ public final class or2 implements xy2 {
     }
 
     @Override
-    public final kz2 getContext() {
+    public final jz2 getContext() {
         switch (this.a) {
             case 0:
                 throw new IllegalStateException("This continuation is already complete");

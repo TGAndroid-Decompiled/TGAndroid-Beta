@@ -2,7 +2,7 @@ package defpackage;
 
 import android.util.Pair;
 import java.util.HashMap;
-public final class z71 implements nic {
+public final class z71 implements ckc {
     public final a81 a;
     public final Pair b;
     public final Object c;
@@ -31,7 +31,7 @@ public final class z71 implements nic {
             }
             long currentTimeMillis = System.currentTimeMillis();
             a81Var.d.put(pair, Long.valueOf(currentTimeMillis));
-            if (a81Var instanceof ag7) {
+            if (a81Var instanceof kg7) {
                 a81Var.h(pair.hashCode(), currentTimeMillis);
             }
         }

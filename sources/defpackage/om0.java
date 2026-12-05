@@ -2,18 +2,18 @@ package defpackage;
 
 import android.graphics.Color;
 public final class om0 extends mm0 {
-    public final stb s;
+    public final hvb s;
 
-    public om0(stb stbVar, stb stbVar2) {
-        super(stbVar);
-        this.s = stbVar2;
+    public om0(hvb hvbVar, hvb hvbVar2) {
+        super(hvbVar);
+        this.s = hvbVar2;
     }
 
     @Override
     public final int V() {
         int a = a(this.c);
-        stb stbVar = this.s;
-        if (wtb.g1(stbVar) && Color.alpha(wtb.v0(wtb.wa, stbVar)) != 0) {
+        hvb hvbVar = this.s;
+        if (lvb.g1(hvbVar) && Color.alpha(lvb.v0(lvb.wa, hvbVar)) != 0) {
             return 0;
         }
         return a;
@@ -21,7 +21,7 @@ public final class om0 extends mm0 {
 
     @Override
     public final float b() {
-        if (wtb.g1(this.s)) {
+        if (lvb.g1(this.s)) {
             return pl.O(1.0f);
         }
         return this.r;
@@ -29,7 +29,7 @@ public final class om0 extends mm0 {
 
     @Override
     public final float c() {
-        if (wtb.g1(this.s)) {
+        if (lvb.g1(this.s)) {
             return pl.O(2.25f);
         }
         return this.n;
@@ -37,43 +37,43 @@ public final class om0 extends mm0 {
 
     @Override
     public final int m0() {
-        stb stbVar = this.s;
-        if (wtb.g1(stbVar)) {
-            return wtb.v0(wtb.wa, stbVar);
+        hvb hvbVar = this.s;
+        if (lvb.g1(hvbVar)) {
+            return lvb.v0(lvb.wa, hvbVar);
         }
         return 0;
     }
 
     @Override
-    public final float m1() {
+    public final float n1() {
         return pl.O(0.6f);
     }
 
     @Override
-    public final int p1() {
-        stb stbVar = this.s;
-        if (wtb.g1(stbVar)) {
-            return wtb.v0(wtb.ya, stbVar);
+    public final int q1() {
+        hvb hvbVar = this.s;
+        if (lvb.g1(hvbVar)) {
+            return lvb.v0(lvb.ya, hvbVar);
         }
         return 0;
     }
 
     @Override
-    public final int v0() {
-        int a = a(this.d);
-        stb stbVar = this.s;
-        if (wtb.g1(stbVar) && Color.alpha(wtb.v0(wtb.wa, stbVar)) != 0) {
-            return 0;
+    public final int t1() {
+        hvb hvbVar = this.s;
+        if (lvb.g1(hvbVar)) {
+            return lvb.v0(lvb.xa, hvbVar);
         }
-        return a;
+        return a(this.b);
     }
 
     @Override
-    public final int x1() {
-        stb stbVar = this.s;
-        if (wtb.g1(stbVar)) {
-            return wtb.v0(wtb.xa, stbVar);
+    public final int w0() {
+        int a = a(this.d);
+        hvb hvbVar = this.s;
+        if (lvb.g1(hvbVar) && Color.alpha(lvb.v0(lvb.wa, hvbVar)) != 0) {
+            return 0;
         }
-        return a(this.b);
+        return a;
     }
 }

@@ -1,21 +1,38 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.ViewGroup;
-public final class y05 extends cm {
-    public final z05 N;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+public final class y05 implements fkc {
+    public final byte a;
+    public final e b;
 
-    public y05(z05 z05Var, ViewGroup viewGroup, int i) {
-        super(i, viewGroup);
-        this.N = z05Var;
+    public y05(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
     @Override
-    public final void invalidate() {
-        super.invalidate();
-        Drawable drawable = this.N;
-        if (drawable.getCallback() != null) {
-            drawable.getCallback().invalidateDrawable(drawable);
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                ?? obj2 = new Object();
+                obj2.a = true;
+                eVar.showAsSheet((e) obj, obj2);
+                return;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.Q2(l.longValue()), true);
+                        return;
+                    } else {
+                        pl.e3(new cl6((byte) 17));
+                        return;
+                    }
+                }
+                return;
         }
     }
 }

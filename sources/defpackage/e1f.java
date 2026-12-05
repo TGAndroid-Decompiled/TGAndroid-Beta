@@ -1,49 +1,44 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 public abstract class e1f {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
+
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length >= 0) {
+                if (length <= Integer.MAX_VALUE) {
+                    return;
+                }
+                throw d2f.a();
+            }
+            throw d2f.b();
+        } catch (d2f e) {
+            throw new IllegalArgumentException(e);
         }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        if (b(context, componentName2) == null) {
-            return Intent.makeMainActivity(componentName2);
-        }
-        return new Intent().setComponent(componentName2);
     }
 
-    public static String b(Context context, ComponentName componentName) {
-        int i;
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
-            i = 269222528;
-        } else if (i2 >= 24) {
-            i = 787072;
-        } else {
-            i = 640;
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static l0f b(Object obj, Object obj2) {
+        l0f l0fVar = (l0f) ((nqe) obj);
+        h0f h0fVar = (h0f) l0fVar.d(5);
+        h0fVar.a(l0fVar);
+        nqe nqeVar = (nqe) obj2;
+        if (h0fVar.a.getClass().isInstance(nqeVar)) {
+            h0fVar.a((l0f) nqeVar);
+            return h0fVar.e();
         }
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
-        String str = activityInfo.parentActivityName;
-        if (str != null) {
-            return str;
-        }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
-        }
-        if (string.charAt(0) == '.') {
-            return context.getPackageName() + string;
-        }
-        return string;
+        zf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

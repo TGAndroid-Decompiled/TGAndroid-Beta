@@ -1,77 +1,73 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
-public abstract class ja6 extends ura {
-    public final la6 N0;
-    public final Paint O0;
-    public pa6 P0;
-
-    public ja6(Context context) {
-        super(context);
-        this.N0 = new la6(this);
-        this.O0 = new Paint(1);
-    }
-
-    private int getLinkColor() {
-        return mo2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.LaunchActivity;
+public final class ja6 extends ug5 {
+    public ja6(na6 na6Var, Bundle bundle) {
+        super(bundle);
     }
 
     @Override
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = pl.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.O0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), paint);
-        }
-        super.onDraw(canvas);
-        if (isClickable() && this.N0.g(canvas)) {
-            invalidate();
-        }
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        la6 la6Var = this.N0;
-        if (la6Var != null) {
-            if (motionEvent.getAction() == 0) {
-                pa6 pa6Var = new pa6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                pa6Var.d(getLinkColor());
-                this.P0 = pa6Var;
-                la6Var.a(pa6Var, null);
-                ea6 b = this.P0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                pl.f3(new y96(this, pa6Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
-                return true;
-            } else if (motionEvent.getAction() == 1) {
-                la6Var.e(true);
-                if (this.P0 != null) {
-                    performClick();
-                }
-                this.P0 = null;
-                return true;
-            } else if (motionEvent.getAction() == 3) {
-                la6Var.e(true);
-                this.P0 = null;
-                return true;
+    public final void r0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            TLRPC.User X1 = getMessagesController().X1((Long) hashSet.iterator().next());
+            TLRPC.UserFull Y1 = getMessagesController().Y1(X1.id);
+            if (Y1 == null) {
+                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
+                tL_users_getFullUser.id = getMessagesController().o1(X1.id);
+                getConnectionsManager().sendRequest(tL_users_getFullUser, new ry3(this, X1, (byte) 17));
+                return;
             }
+            psc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, getAccountInstance());
+        } else {
+            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
+            createconferencecall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(createconferencecall, new ry3(this, hashSet, (byte) 18));
         }
-        if (this.P0 == null && !super.onTouchEvent(motionEvent)) {
-            return false;
+        finishFragment();
+    }
+
+    public final void z0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (tLObject instanceof TLRPC.Updates) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            kh7.s1(this.currentAccount).k4(updates.users, false);
+            kh7.s1(this.currentAccount).d4(updates.chats, false);
+            ArrayList z0 = kh7.z0(updates, TL_update.TL_updateGroupCall.class);
+            int size = z0.size();
+            TLRPC.GroupCall groupCall = null;
+            while (i < size) {
+                Object obj = z0.get(i);
+                i++;
+                groupCall = ((TL_update.TL_updateGroupCall) obj).call;
+            }
+            if (LaunchActivity.H1 != null && groupCall != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+                tL_inputGroupCall.id = groupCall.id;
+                tL_inputGroupCall.access_hash = groupCall.access_hash;
+                psc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall, false, groupCall, hashSet);
+            }
+        } else if (tLObject instanceof TL_phone.groupCall) {
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            kh7.s1(this.currentAccount).k4(groupcall.users, false);
+            kh7.s1(this.currentAccount).d4(groupcall.chats, false);
+            if (LaunchActivity.H1 != null) {
+                TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+                TLRPC.GroupCall groupCall2 = groupcall.call;
+                tL_inputGroupCall2.id = groupCall2.id;
+                tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+                psc.g(LaunchActivity.H1, this.currentAccount, tL_inputGroupCall2, false, groupCall2, hashSet);
+            }
+        } else if (tL_error != null) {
+            na6.d().g0(tL_error, false);
         }
-        return true;
     }
 }

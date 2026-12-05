@@ -45,8 +45,8 @@ public final class bi0 extends Drawable {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(this.g, max);
         this.i = ofFloat;
         ofFloat.addUpdateListener(new g0(this, (byte) 14));
-        this.i.addListener(new t7(this, max, (byte) 1));
-        this.i.setInterpolator(k63.h);
+        this.i.addListener(new u7(this, max, (byte) 1));
+        this.i.setInterpolator(j63.h);
         this.i.setDuration(200L);
         this.i.start();
     }

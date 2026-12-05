@@ -14,8 +14,8 @@ import java.util.ArrayList;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class tv extends FrameLayout implements yrb, qw {
-    public final tm5 a;
+public final class tv extends FrameLayout implements ltb, qw {
+    public final an5 a;
     public final qx b;
     public ow c;
     public final rv d;
@@ -26,16 +26,16 @@ public final class tv extends FrameLayout implements yrb, qw {
     public int r;
     public final Paint s;
 
-    public tv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public tv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
         this.s = new Paint();
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
-        rv rvVar = new rv(this, activity, tm5Var);
+        rv rvVar = new rv(this, activity, an5Var);
         this.d = rvVar;
         rvVar.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
-        addView(rvVar, sye.c(-2.0f, -1));
-        sv svVar = new sv(this, activity, tm5Var, qxVar);
+        addView(rvVar, j0f.c(-2.0f, -1));
+        sv svVar = new sv(this, activity, an5Var, qxVar);
         this.e = svVar;
         FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -1);
         int M = pl.M(16.0f);
@@ -44,9 +44,9 @@ public final class tv extends FrameLayout implements yrb, qw {
         int M2 = pl.M(12.0f);
         layoutParams.bottomMargin = M2;
         layoutParams.topMargin = M2;
-        es7.i(svVar);
+        rt7.i(svVar);
         rvVar.addView(svVar, layoutParams);
-        rvVar.setOnScrollChangeListener(new qv(tm5Var, (byte) 0));
+        rvVar.setOnScrollChangeListener(new qv(an5Var, (byte) 0));
         setWillNotDraw(false);
     }
 
@@ -57,17 +57,17 @@ public final class tv extends FrameLayout implements yrb, qw {
             if (indexOf < 0) {
                 indexOf = spannableString.length();
             }
-            int e = cp6.e(i, spannableString);
+            int e = mp6.e(i, spannableString);
             if (e != 1) {
                 if (e != 2) {
                     if (e == 3 && indexOf > i) {
-                        spannableString.setSpan(new wl2(6), i, indexOf, 33);
+                        spannableString.setSpan(new vl2(6), i, indexOf, 33);
                     }
                 } else {
-                    spannableString.setSpan(new wl2(20), i, i + 1, 33);
+                    spannableString.setSpan(new vl2(20), i, i + 1, 33);
                 }
             } else {
-                spannableString.setSpan(new wl2(19), i, i + 1, 33);
+                spannableString.setSpan(new vl2(19), i, i + 1, 33);
             }
             i = indexOf + 1;
         }
@@ -77,12 +77,12 @@ public final class tv extends FrameLayout implements yrb, qw {
         char c;
         SpannableString spannableString = new SpannableString(charSequence);
         setDiffMarkerSpans(spannableString);
-        Pattern pattern = cp6.a;
+        Pattern pattern = mp6.a;
         char[] cArr = new char[spannableString.length()];
         int i = 0;
         for (int i2 = 0; i2 <= spannableString.length(); i2++) {
             if (i2 >= spannableString.length() || spannableString.charAt(i2) == '\n') {
-                int e = cp6.e(i, spannableString);
+                int e = mp6.e(i, spannableString);
                 for (int i3 = i; i3 < i2; i3++) {
                     if (e != 3 && i3 != i) {
                         c = spannableString.charAt(i3);
@@ -98,12 +98,12 @@ public final class tv extends FrameLayout implements yrb, qw {
             }
         }
         String str2 = new String(cArr);
-        mg2 mg2Var = new mg2(this, spannableString, (byte) 27);
-        ds8 ds8Var = dm2.a;
+        lg2 lg2Var = new lg2(this, spannableString, (byte) 27);
+        nt8 nt8Var = cm2.a;
         if (str2.length() == spannableString.length()) {
-            String b = ds8.b(str);
+            String b = nt8.b(str);
             if (!b.isEmpty() && !str2.isEmpty()) {
-                dm2.a.d(str2, b, new f92(spannableString, mg2Var, (byte) 7));
+                cm2.a.d(str2, b, new e92(spannableString, lg2Var, (byte) 7));
             }
         }
         return spannableString;
@@ -123,7 +123,7 @@ public final class tv extends FrameLayout implements yrb, qw {
             return -1;
         }
         int M = pl.M(16.0f);
-        return op8.h(this.a, 18.0f, this.c.m() + M);
+        return xq8.h(this.a, 18.0f, this.c.m() + M);
     }
 
     @Override
@@ -132,7 +132,7 @@ public final class tv extends FrameLayout implements yrb, qw {
             return -1;
         }
         int M = pl.M(16.0f);
-        return op8.C(this.a, 18.0f, this.c.n() + M);
+        return xq8.C(this.a, 18.0f, this.c.n() + M);
     }
 
     @Override
@@ -141,11 +141,11 @@ public final class tv extends FrameLayout implements yrb, qw {
             return -1;
         }
         int M = pl.M(16.0f);
-        return op8.C(this.a, 18.0f, this.c.o() + M);
+        return xq8.C(this.a, 18.0f, this.c.o() + M);
     }
 
     public int getMinWidth() {
-        return op8.a(this);
+        return xq8.a(this);
     }
 
     @Override
@@ -195,7 +195,7 @@ public final class tv extends FrameLayout implements yrb, qw {
                     int top = this.e.getTop() + this.d.getTop();
                     int lineCount = staticLayout.getLineCount();
                     for (int i3 = 0; i3 < lineCount; i3++) {
-                        int e = cp6.e(staticLayout.getLineStart(i3), text);
+                        int e = mp6.e(staticLayout.getLineStart(i3), text);
                         Paint paint = this.s;
                         if (e == 1) {
                             paint.setColor(640993113);

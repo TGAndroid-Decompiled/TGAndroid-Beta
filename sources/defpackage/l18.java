@@ -3,86 +3,141 @@ package defpackage;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-public final class l18 extends FrameLayout {
-    public final byte a;
-    public final sgb b;
+import android.view.View;
+public abstract class l18 extends td9 {
+    public static final Paint k3;
+    public static final Paint l3;
+    private static Path m3;
+    public static final Paint n3;
+    public final Paint f3;
+    public final Paint g3;
+    public int h3;
+    public id8 i3;
+    public lv2 j3;
 
-    public l18(sgb sgbVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = sgbVar;
-                super(context);
-                return;
-            default:
-                this.b = sgbVar;
-                setWillNotDraw(false);
-                return;
+    static {
+        Paint paint = new Paint(1);
+        k3 = paint;
+        Paint paint2 = new Paint(1);
+        l3 = paint2;
+        paint.setColor(-2013265920);
+        paint2.setColor(-1996488705);
+        m3 = new Path();
+        n3 = new Paint(1);
+    }
+
+    public l18(Context context) {
+        super(context, null);
+        this.f3 = new Paint(1);
+        Paint paint = new Paint(1);
+        this.g3 = paint;
+        this.h3 = -1;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(pl.M(2.0f));
+        setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
+        setLayoutManager(new v95(7));
+        setAdapter(new j18(this, context));
+        setOverScrollMode(2);
+        setOnItemClickListener(new fk4(this, (byte) 14));
+    }
+
+    public static void F1(Canvas canvas, RectF rectF, int i) {
+        float f = rectF.left;
+        while (f <= rectF.right) {
+            float f2 = rectF.top;
+            while (f2 <= rectF.bottom) {
+                float f3 = i;
+                float f4 = f + f3;
+                float f5 = f2 + f3;
+                Paint paint = k3;
+                Canvas canvas2 = canvas;
+                canvas2.drawRect(f, f2, f4, f5, paint);
+                float f6 = i << 1;
+                float f7 = f + f6;
+                Paint paint2 = l3;
+                float f8 = f2;
+                canvas2.drawRect(f4, f8, f7, f5, paint2);
+                float f9 = f8 + f6;
+                canvas2.drawRect(f4, f5, f7, f9, paint);
+                canvas2.drawRect(f, f5, f4, f9, paint2);
+                canvas = canvas2;
+                f2 = f9;
+            }
+            f += i << 1;
+            canvas = canvas;
         }
     }
 
-    @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                if (this.b.k2) {
-                    return false;
+    public static void G1(float f, float f2, float f3, int i, Canvas canvas) {
+        Paint paint = n3;
+        paint.setColor(i);
+        if (paint.getAlpha() != 255) {
+            RectF rectF = pl.P;
+            rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
+            paint.setAlpha(255);
+            canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
+            m3.rewind();
+            m3.moveTo(rectF.centerX(), rectF.centerY());
+            m3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+            m3.moveTo(rectF.centerX(), rectF.centerY());
+            m3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
+            m3.addArc(rectF, -45.0f, 180.0f);
+            canvas.save();
+            canvas.clipPath(m3);
+            F1(canvas, rectF, pl.M(4.0f));
+            canvas.restore();
+            paint.setColor(i);
+            canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
+            return;
+        }
+        canvas.drawCircle(f, f2, f3, paint);
+    }
+
+    public final void H1(boolean z, float f) {
+        float interpolation;
+        float f2;
+        if (z) {
+            interpolation = j63.g.getInterpolation(f);
+        } else {
+            interpolation = j63.i.getInterpolation(f);
+        }
+        float childCount = 1.0f / (getChildCount() - 1);
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (i == 0) {
+                if (interpolation == 1.0f) {
+                    f2 = 1.0f;
+                } else {
+                    f2 = 0.0f;
                 }
-                return super.dispatchTouchEvent(motionEvent);
-            default:
-                return super.dispatchTouchEvent(motionEvent);
+                childAt.setAlpha(f2);
+            } else {
+                float f3 = i * childCount;
+                float min = Math.min(interpolation, f3) / f3;
+                childAt.setScaleX(min);
+                childAt.setScaleY(min);
+            }
         }
+        invalidate();
     }
 
-    @Override
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                super.onDraw(canvas);
-                sgb sgbVar = this.b;
-                Paint paint = sgbVar.l1;
-                l08 l08Var = sgbVar.f1;
-                paint.setAlpha((int) ((1.0f - sgbVar.n1) * l08Var.getAlpha() * 20.0f));
-                RectF rectF = pl.P;
-                l08Var.b(rectF);
-                y18 y18Var = sgbVar.N0;
-                int top = y18Var.getTop();
-                float translationY = l08Var.getTranslationY() + y18Var.getTranslationY() + l08Var.getTop() + top;
-                float f = rectF.left;
-                w08 w08Var = sgbVar.g1;
-                rectF.set(pl.T1(f, w08Var.getLeft(), sgbVar.n1), pl.T1(rectF.top + translationY, w08Var.getTop() - w08Var.getTranslationY(), sgbVar.n1), pl.T1(rectF.right, w08Var.getRight(), sgbVar.n1), pl.T1(translationY + rectF.bottom, w08Var.getBottom() - w08Var.getTranslationY(), sgbVar.n1));
-                float M = pl.M(pl.W1(sgbVar.n1, 32, 16));
-                Paint paint2 = sgbVar.m1;
-                int alpha = paint2.getAlpha();
-                paint2.setAlpha((int) (alpha * sgbVar.n1));
-                canvas.drawRoundRect(rectF, M, M, paint2);
-                paint2.setAlpha(alpha);
-                canvas.drawRoundRect(rectF, M, M, paint);
-                return;
-            default:
-                super.onDraw(canvas);
-                return;
-        }
+    public int getSelectedColorIndex() {
+        return this.h3;
     }
 
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getActionMasked() == 0) {
-                    sgb sgbVar = this.b;
-                    if (sgbVar.o1) {
-                        sgbVar.Q0(false);
-                        return true;
-                    }
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return false;
-        }
+    public void setColorListener(lv2 lv2Var) {
+        this.j3 = lv2Var;
+    }
+
+    public void setColorPalette(id8 id8Var) {
+        this.i3 = id8Var;
+        getAdapter().f();
+    }
+
+    public void setSelectedColorIndex(int i) {
+        this.h3 = i;
+        getAdapter().f();
     }
 }

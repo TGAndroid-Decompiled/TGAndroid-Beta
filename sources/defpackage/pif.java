@@ -1,41 +1,34 @@
 package defpackage;
-public final class pif {
-    public Object a;
-    public ppf b;
-    public mrf c;
-    public boolean d;
+public final class pif extends rrf {
+    private static final pif zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    public final void a(Object obj) {
-        this.d = true;
-        ppf ppfVar = this.b;
-        if (ppfVar != null) {
-            bof bofVar = ppfVar.b;
-            bofVar.getClass();
-            if (obj == null) {
-                obj = ggf.h;
-            }
-            if (ggf.f.d(bofVar, null, obj)) {
-                ggf.d(bofVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+    static {
+        ?? rrfVar = new rrf();
+        zzb = rrfVar;
+        rrf.e(pif.class, rrfVar);
     }
 
-    public final void finalize() {
-        mrf mrfVar;
-        ppf ppfVar = this.b;
-        if (ppfVar != null) {
-            bof bofVar = ppfVar.b;
-            if (!bofVar.isDone()) {
-                if (ggf.f.d(bofVar, null, new hhe(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    ggf.d(bofVar);
+    @Override
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new qrf(zzb);
                 }
+                return new rrf();
             }
+            return new otf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", fff.r, "zzf", aje.h});
         }
-        if (!this.d && (mrfVar = this.c) != null) {
-            mrfVar.i(null);
-        }
+        return (byte) 1;
     }
 }

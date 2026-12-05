@@ -1,10 +1,16 @@
 package defpackage;
-public final class odd {
-    public final pdd a;
-    public final jpb b;
 
-    public odd(pdd pddVar, jpb jpbVar) {
-        this.a = pddVar;
-        this.b = jpbVar;
+import android.os.IBinder;
+import android.os.IInterface;
+public final class odd implements sdd, IInterface {
+    public final IBinder a;
+
+    public odd(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

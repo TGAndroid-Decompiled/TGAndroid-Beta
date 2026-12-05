@@ -2,19 +2,19 @@ package defpackage;
 
 import android.content.Context;
 import android.view.View;
-public final class fs0 extends bec {
+public final class fs0 extends qfc {
     public static final int b = 0;
 
     static {
-        bec.h(new bec());
+        qfc.h(new qfc());
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
         gs0 gs0Var = (gs0) view;
-        sac sacVar = (sac) cecVar.H;
-        gs0Var.a.setText(sacVar.b);
-        gs0Var.b.setText(sacVar.c);
+        fcc fccVar = (fcc) rfcVar.H;
+        gs0Var.a.setText(fccVar.b);
+        gs0Var.b.setText(fccVar.c);
         if (gs0Var.c != z) {
             gs0Var.invalidate();
         }
@@ -23,7 +23,7 @@ public final class fs0 extends bec {
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
         return new gs0(context);
     }
 }

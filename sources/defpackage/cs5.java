@@ -1,48 +1,119 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.Collection;
-public abstract class cs5 extends ds5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+public final class cs5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final vvc f;
+    public final vvc g;
+    public ValueAnimator j;
+    public int k;
+    public float d = 0.0f;
+    public boolean h = false;
+    public float i = 1.0f;
 
-    public cs5(int i) {
-        e3e.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    public cs5(int i, int i2, int i3, int i4) {
+        ?? el0Var = new el0(i4 - 1);
+        this.f = el0Var;
+        ?? el0Var2 = new el0(i4);
+        this.g = el0Var2;
+        el0Var.a = i;
+        el0Var.b = i2;
+        el0Var2.a = i - i3;
+        el0Var2.b = i2 - i3;
+        el0Var.b();
+        el0Var2.b();
+        el0Var.d.setColor(-1);
+        el0Var.d.setAlpha(20);
+        el0Var2.d.setColor(-1);
+        el0Var2.d.setAlpha(36);
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        vvc vvcVar = this.f;
+        Paint paint = vvcVar.d;
+        float f3 = (this.a * 0.4f) + 0.8f;
+        if (this.e || this.d != 0.0f) {
+            canvas.save();
+            float interpolation = j63.f.getInterpolation(this.d) * f3;
+            canvas.scale(interpolation, interpolation, f, f2);
+            vvcVar.g(this.a, this.i);
+            vvcVar.a(f, f2, canvas, paint);
+            float f4 = this.a;
+            float f5 = this.i;
+            vvc vvcVar2 = this.g;
+            vvcVar2.g(f4, f5);
+            vvcVar2.a(f, f2, canvas, paint);
+            canvas.restore();
+        }
+        if (!this.h || this.k != 0) {
+            int i = this.k;
+            if (i != 0) {
+                this.k = i - 1;
+            }
+            if (this.d != 0.0f) {
+                view.invalidate();
+            }
+        }
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof es5) {
-                this.b = ((es5) collection).i(this.b, this.a);
+    public final void b(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void c() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        if (z) {
+            float f5 = this.d;
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                    return;
+                }
                 return;
             }
         }
-        for (Object obj : iterable) {
-            a(obj);
+        if (!z) {
+            float f7 = this.d;
+            if (f7 != 0.0f) {
+                float f8 = f7 - 0.045714285f;
+                this.d = f8;
+                if (f8 < 0.0f) {
+                    this.d = 0.0f;
+                }
+            }
         }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = ds5.b(objArr.length, this.b + i);
-        if (b <= objArr.length && !this.c) {
-            return;
-        }
-        this.a = Arrays.copyOf(this.a, b);
-        this.c = false;
     }
 }

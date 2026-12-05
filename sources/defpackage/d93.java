@@ -1,47 +1,49 @@
 package defpackage;
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.DataSettingsActivity;
-public final class d93 implements DialogInterface.OnClickListener {
-    public final DataSettingsActivity a;
-    public final SharedPreferences b;
-    public final int c;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class d93 implements View.OnClickListener {
+    public final byte a;
+    public final boolean b;
+    public final Object c;
+    public final Object d;
+    public final Object e;
 
-    public d93(DataSettingsActivity dataSettingsActivity, SharedPreferences sharedPreferences, int i) {
-        this.a = dataSettingsActivity;
-        this.b = sharedPreferences;
-        this.c = i;
+    public d93(ny5 ny5Var, boolean z, hs7 hs7Var, String str) {
+        this.a = (byte) 1;
+        this.d = ny5Var;
+        this.b = z;
+        this.e = hs7Var;
+        this.c = str;
     }
 
     @Override
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        int i2;
-        DataSettingsActivity dataSettingsActivity = this.a;
-        dataSettingsActivity.getClass();
-        if (i != 0) {
-            i2 = 3;
-            if (i != 1) {
-                if (i != 2) {
-                    if (i != 3) {
-                        i2 = -1;
-                    } else {
-                        i2 = 2;
-                    }
-                } else {
-                    i2 = 1;
-                }
-            }
-        } else {
-            i2 = 0;
-        }
-        if (i2 != -1) {
-            this.b.edit().putInt("VoipDataSaving", i2).commit();
-            dataSettingsActivity.V = true;
-        }
-        q30 q30Var = dataSettingsActivity.a;
-        if (q30Var != null) {
-            q30Var.g(this.c);
-        }
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.d93.onClick(android.view.View):void");
+    }
+
+    public d93(k78 k78Var, ArrayList arrayList, TLRPC.TL_secureRequiredType tL_secureRequiredType, boolean z) {
+        this.a = (byte) 2;
+        this.d = k78Var;
+        this.c = arrayList;
+        this.e = tL_secureRequiredType;
+        this.b = z;
+    }
+
+    public d93(m9b m9bVar, TLRPC.User user, int i, hvb hvbVar) {
+        this.a = (byte) 7;
+        this.d = m9bVar;
+        this.c = user;
+        this.b = i;
+        this.e = hvbVar;
+    }
+
+    public d93(Object obj, Object obj2, boolean z, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = obj2;
+        this.b = z;
+        this.e = obj3;
     }
 }

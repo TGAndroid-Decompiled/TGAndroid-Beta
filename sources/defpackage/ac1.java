@@ -14,7 +14,7 @@ import android.view.ViewConfiguration;
 import java.util.ArrayList;
 public final class ac1 {
     public static final int[] p = {16842910, 16842919};
-    public hz2 a;
+    public gz2 a;
     public final ArrayList b = new ArrayList();
     public int c;
     public boolean d;
@@ -46,7 +46,7 @@ public final class ac1 {
         Paint paint3 = new Paint(1);
         paint3.setFilterBitmap(true);
         paint3.setColor(-1);
-        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{wtb.w0(null, wtb.i6, false) & 436207615}), null, new zb1(this, paint3));
+        ?? rippleDrawable = new RippleDrawable(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{lvb.w0(null, lvb.i6, false) & 436207615}), null, new zb1(this, paint3));
         this.e = rippleDrawable;
         rippleDrawable.setCallback(view);
     }
@@ -116,11 +116,11 @@ public final class ac1 {
         ArrayList arrayList = this.b;
         if (i > 1) {
             if (!this.i) {
-                hz2 hz2Var = this.a;
-                if (hz2Var == null) {
-                    this.a = new hz2(2);
+                gz2 gz2Var = this.a;
+                if (gz2Var == null) {
+                    this.a = new gz2(2);
                 } else {
-                    hz2Var.rewind();
+                    gz2Var.rewind();
                 }
                 int i3 = 0;
                 int i4 = 0;
@@ -163,9 +163,9 @@ public final class ac1 {
                 this.i = true;
             }
             paint.setPathEffect(cornerPathEffect);
-            hz2 hz2Var2 = this.a;
-            if (hz2Var2 != null) {
-                canvas.drawPath(hz2Var2, paint);
+            gz2 gz2Var2 = this.a;
+            if (gz2Var2 != null) {
+                canvas.drawPath(gz2Var2, paint);
             }
         } else if (i == 1) {
             if (fg0Var != null) {

@@ -1,72 +1,87 @@
 package defpackage;
 
-import android.location.Location;
+import android.view.MotionEvent;
 import android.view.View;
-public final class s52 implements Runnable {
-    public final byte a;
-    public final d62 b;
+import org.telegram.messenger.a;
+public final class s52 implements n7, co5, eo5, nd, mh0 {
+    public final c62 a;
 
-    public s52(d62 d62Var, byte b) {
-        this.a = b;
-        this.b = d62Var;
+    public s52(c62 c62Var) {
+        this.a = c62Var;
     }
 
     @Override
-    public final void run() {
-        Location location;
-        byte b = this.a;
-        d62 d62Var = this.b;
-        switch (b) {
-            case 0:
-            case 3:
-                d62Var.d0();
-                return;
-            case 1:
-                d62Var.q0();
-                return;
-            case 2:
-                double[] dArr = d62Var.d.z4;
-                d62Var.v0(dArr[0], dArr[1]);
-                return;
-            case 4:
-                d62Var.getClass();
-                pl.e3(new s52(d62Var, (byte) 7));
-                return;
-            case 5:
-                xg6 xg6Var = d62Var.f0;
-                d62Var.r0();
-                if (d62Var.C0) {
-                    d62Var.C0 = false;
-                    return;
-                }
-                i45 i45Var = d62Var.V;
-                if (i45Var != null && (location = d62Var.A0) != null) {
-                    location.setLatitude(((wn5) i45Var.d().b).a);
-                    d62Var.A0.setLongitude(((wn5) d62Var.V.d().b).b);
-                }
-                xg6Var.L(d62Var.A0);
-                xg6Var.H();
-                return;
-            case 6:
-                View view = d62Var.d0;
-                if (view.getTag() == null) {
-                    view.animate().alpha(0.0f).setDuration(180L).start();
-                    return;
-                }
-                return;
-            case 7:
-                View view2 = d62Var.d0;
-                view2.setTag(1);
-                view2.animate().alpha(0.0f).setDuration(180L).start();
-                d62Var.r0();
-                return;
-            case 8:
-                d62Var.v0(0.0d, 0.0d);
-                return;
-            default:
-                d62Var.d.e.g();
-                d62Var.invalidate();
-                return;
+    public final boolean a(MotionEvent motionEvent, t45 t45Var) {
+        MotionEvent motionEvent2;
+        c62 c62Var = this.a;
+        if (c62Var.b0 != 0.0f) {
+            motionEvent = MotionEvent.obtain(motionEvent);
+            motionEvent.offsetLocation(0.0f, (-c62Var.b0) / 2.0f);
+            motionEvent2 = motionEvent;
+        } else {
+            motionEvent2 = null;
         }
+        boolean booleanValue = t45Var.a(motionEvent).booleanValue();
+        if (motionEvent2 != null) {
+            motionEvent2.recycle();
+        }
+        return booleanValue;
+    }
+
+    @Override
+    public final void b() {
+        c62 c62Var = this.a;
+        c62Var.w0 = false;
+        c62Var.x0();
+    }
+
+    @Override
+    public final void c(int i) {
+        View childAt;
+        ue9 U;
+        int M;
+        c62 c62Var = this.a;
+        su suVar = c62Var.g0;
+        c62Var.r0();
+        if (i == 1 && !c62Var.c0 && suVar.getChildCount() > 0 && (childAt = suVar.getChildAt(0)) != null) {
+            View G = suVar.G(childAt);
+            if (G == null) {
+                U = null;
+            } else {
+                U = suVar.U(G);
+            }
+            if (U != null && U.b() == 0) {
+                if (c62Var.G0 == 0) {
+                    M = 0;
+                } else {
+                    M = pl.M(66.0f);
+                }
+                int top = childAt.getTop();
+                if (top < (-M)) {
+                    q26 d = c62Var.V.d();
+                    c62Var.a0 = ((fcf) a.j()).newCameraUpdateLatLngZoom((do5) d.b, d.c);
+                    suVar.A0(0, top + M, null);
+                }
+            }
+        }
+    }
+
+    @Override
+    public final void h(int i) {
+        q45 q45Var = this.a.V;
+        if (q45Var != null) {
+            if (i == 2) {
+                q45Var.j(0);
+            } else if (i == 3) {
+                q45Var.j(1);
+            } else if (i == 4) {
+                q45Var.j(2);
+            }
+        }
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        this.a.p0();
     }
 }

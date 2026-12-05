@@ -1,34 +1,42 @@
 package defpackage;
 
-import android.text.TextPaint;
-public final class jec extends gec {
-    public final int e;
-    public final psb f;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+public final class jec implements Runnable {
+    public final byte a;
+    public final TwoStepVerificationActivity b;
 
-    public jec(String str, int i, psb psbVar) {
-        super(str, (psb) null);
-        this.e = i;
-        this.f = psbVar;
+    public jec(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 3) {
-            textPaint.setColor(wtb.w0(null, wtb.J6, false));
-        } else if (i == 2) {
-            textPaint.setColor(-1);
-        } else if (i == 1) {
-            textPaint.setColor(wtb.w0(null, wtb.Yc, false));
-        } else {
-            textPaint.setColor(wtb.w0(null, wtb.Xc, false));
-        }
-        psb psbVar = this.f;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.I && (editTextBoldCursor = twoStepVerificationActivity.s) != null) {
+                    editTextBoldCursor.requestFocus();
+                    pl.G3(twoStepVerificationActivity.s);
+                    return;
+                }
+                return;
+            case 1:
+                jec jecVar = twoStepVerificationActivity.W;
+                pl.r(jecVar);
+                pl.f3(jecVar, 1500L);
+                twoStepVerificationActivity.V = true;
+                return;
+            case 2:
+                twoStepVerificationActivity.V = false;
+                twoStepVerificationActivity.w.a(0.0f);
+                return;
+            default:
+                twoStepVerificationActivity.D0();
+                return;
         }
     }
 }

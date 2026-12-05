@@ -1,127 +1,37 @@
 package defpackage;
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.ParcelableVolumeInfo;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.text.TextUtils;
-import java.lang.ref.WeakReference;
-public final class vs6 extends Binder implements go5 {
-    public final WeakReference a;
+import java.util.ArrayList;
+public final class vs6 implements Runnable {
+    public final byte a;
+    public final ws6 b;
 
-    public vs6(vy6 vy6Var) {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(vy6Var);
+    public vs6(ws6 ws6Var, byte b) {
+        this.a = b;
+        this.b = ws6Var;
     }
 
     @Override
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var != null) {
-            vy6Var.e(2, playbackStateCompat, null);
-        }
-    }
-
-    @Override
-    public final void g(int i) {
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var != null) {
-            vy6Var.e(9, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final void i(int i) {
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var != null) {
-            vy6Var.e(12, Integer.valueOf(i), null);
-        }
-    }
-
-    @Override
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-        }
-        if (i == 1598968902) {
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        boolean z = false;
-        switch (i) {
-            case 1:
-                String readString = parcel.readString();
-                Bundle bundle = (Bundle) nve.a(parcel, Bundle.CREATOR);
-                vy6 vy6Var = (vy6) this.a.get();
-                if (vy6Var != null) {
-                    vy6Var.e(1, readString, bundle);
-                    break;
-                }
-                break;
-            case 2:
-                w95.h();
-                return false;
-            case 3:
-                N((PlaybackStateCompat) nve.a(parcel, PlaybackStateCompat.CREATOR));
-                break;
-            case 4:
-                MediaMetadataCompat mediaMetadataCompat = (MediaMetadataCompat) nve.a(parcel, MediaMetadataCompat.CREATOR);
-                w95.h();
-                return false;
-            case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
-                w95.h();
-                return false;
-            case 6:
-                CharSequence charSequence = (CharSequence) nve.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR);
-                w95.h();
-                return false;
-            case 7:
-                Bundle bundle2 = (Bundle) nve.a(parcel, Bundle.CREATOR);
-                w95.h();
-                return false;
-            case 8:
-                ParcelableVolumeInfo parcelableVolumeInfo = (ParcelableVolumeInfo) nve.a(parcel, ParcelableVolumeInfo.CREATOR);
-                w95.h();
-                return false;
-            case 9:
-                g(parcel.readInt());
-                break;
-            case 10:
-                parcel.readInt();
-                break;
-            case 11:
-                if (parcel.readInt() != 0) {
-                    z = true;
-                }
-                vy6 vy6Var2 = (vy6) this.a.get();
-                if (vy6Var2 != null) {
-                    vy6Var2.e(11, Boolean.valueOf(z), null);
-                    break;
-                }
-                break;
-            case 12:
-                i(parcel.readInt());
-                break;
-            case 13:
-                vy6 vy6Var3 = (vy6) this.a.get();
-                if (vy6Var3 != null) {
-                    vy6Var3.e(13, null, null);
-                    break;
-                }
-                break;
+    public final void run() {
+        byte b = this.a;
+        ws6 ws6Var = this.b;
+        switch (b) {
+            case 0:
+                ws6Var.d();
+                pl.e3(new vs6(ws6Var, (byte) 1));
+                return;
             default:
-                return super.onTransact(i, parcel, parcel2, i2);
+                ws6Var.X = false;
+                ws6Var.Y = false;
+                ws6Var.Z = null;
+                ArrayList arrayList = ws6Var.a0;
+                ws6Var.a0 = null;
+                if (arrayList != null) {
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((Runnable) arrayList.get(i)).run();
+                    }
+                    return;
+                }
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final IBinder asBinder() {
-        return this;
     }
 }

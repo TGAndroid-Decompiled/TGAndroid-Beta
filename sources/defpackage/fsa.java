@@ -1,12 +1,12 @@
 package defpackage;
-public final class fsa {
-    public static final fsa b;
-    public final oz3 a = new oz3((byte) 4);
 
-    static {
-        fsa fsaVar = new fsa();
-        synchronized (fsa.class) {
-            b = fsaVar;
-        }
+import org.telegram.tgnet.tl.TL_account;
+public final class fsa {
+    public final long a;
+    public final TL_account.inputSimBindDiagnosticEvent b;
+
+    public fsa(long j, TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent) {
+        this.a = j;
+        this.b = inputsimbinddiagnosticevent;
     }
 }

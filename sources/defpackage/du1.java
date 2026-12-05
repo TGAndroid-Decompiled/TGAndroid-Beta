@@ -1,61 +1,48 @@
 package defpackage;
 
-import android.text.style.CharacterStyle;
-import android.view.View;
-public final class du1 extends k11 {
-    public final byte d = 0;
-    public final View e;
-    public final Object f;
+import org.telegram.tgnet.TLRPC;
+public final class du1 implements Runnable {
+    public final byte a;
+    public final e97 b;
 
-    public du1(gu1 gu1Var, fm1 fm1Var) {
-        this.f = gu1Var;
-        this.e = fm1Var;
+    public du1(kea keaVar, e97 e97Var) {
+        this.a = (byte) 2;
+        this.b = e97Var;
     }
 
     @Override
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
+    public final void run() {
+        TLRPC.Message message;
+        byte b = this.a;
+        e97 e97Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    pl.f3(new lk1(this, (fm1) view, (byte) 21), 250L);
+                e97Var.q = false;
+                return;
+            case 1:
+                gac.f(e97Var);
+                return;
+            case 2:
+                if (e97Var != null && (message = e97Var.k) != null) {
+                    message.reqId = 0;
+                    return;
+                }
+                return;
+            case 3:
+                m50 m50Var = (m50) lvb.e5.remove(e97Var);
+                if (m50Var != null) {
+                    m50Var.i = null;
                     return;
                 }
                 return;
             default:
-                if (!z) {
-                    pl.f3(new pf7((oa6) view, (byte) 13), 240L);
-                    return;
-                }
+                rt7.f(e97Var.K1).k(118, e97Var);
                 return;
         }
     }
 
-    @Override
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                lu1 lu1Var = ((gu1) obj).a;
-                fm1 fm1Var = (fm1) view;
-                lu1Var.R.pc = fm1Var.getMessageObject().f1();
-                cw1 cw1Var = lu1Var.R;
-                cw1Var.qc = 4;
-                cw1Var.rc = null;
-                fm1Var.getMessageObject().r = true;
-                fm1Var.invalidate();
-                return;
-            default:
-                ((oa6) view).setLoading((CharacterStyle) obj);
-                return;
-        }
-    }
-
-    public du1(oa6 oa6Var, CharacterStyle characterStyle) {
-        this.e = oa6Var;
-        this.f = characterStyle;
+    public du1(e97 e97Var, byte b) {
+        this.a = b;
+        this.b = e97Var;
     }
 }

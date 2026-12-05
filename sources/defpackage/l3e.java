@@ -1,17 +1,33 @@
 package defpackage;
-public final class l3e implements xv7 {
-    public static final l3e a = new Object();
+public final class l3e extends afe {
+    private static final l3e zzb;
+    private int zzd;
+    private String zze = "";
 
     static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)));
+        l3e l3eVar = new l3e();
+        zzb = l3eVar;
+        afe.k(l3e.class, l3eVar);
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new cde(zzb);
+                }
+                return new l3e();
+            }
+            return new rne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
         }
-        throw new ClassCastException();
+        return (byte) 1;
     }
 }

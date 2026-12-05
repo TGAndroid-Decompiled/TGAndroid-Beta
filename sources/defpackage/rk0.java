@@ -8,20 +8,20 @@ public final class rk0 implements tz0 {
     public int c;
     public final Object d;
 
-    public rk0(yl7 yl7Var, er4 er4Var) {
-        d38 d38Var = yl7Var.e;
-        this.d = d38Var;
-        d38Var.N(12);
-        int E = d38Var.E();
-        if ("audio/raw".equals(er4Var.t)) {
-            int u = hic.u(er4Var.Q) * er4Var.N;
+    public rk0(jm7 jm7Var, mr4 mr4Var) {
+        l48 l48Var = jm7Var.e;
+        this.d = l48Var;
+        l48Var.N(12);
+        int E = l48Var.E();
+        if ("audio/raw".equals(mr4Var.t)) {
+            int u = wjc.u(mr4Var.Q) * mr4Var.N;
             if (E % u != 0) {
-                amd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
+                qnd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
                 E = u;
             }
         }
         this.b = E == 0 ? -1 : E;
-        this.c = d38Var.E();
+        this.c = l48Var.E();
     }
 
     @Override
@@ -38,7 +38,7 @@ public final class rk0 implements tz0 {
     public final int c() {
         int i = this.b;
         if (i == -1) {
-            return ((d38) this.d).E();
+            return ((l48) this.d).E();
         }
         return i;
     }
@@ -88,7 +88,7 @@ public final class rk0 implements tz0 {
             }
             return i2;
         }
-        pf6.i(String.valueOf(i));
+        zf6.i(String.valueOf(i));
         return 0;
     }
 

@@ -1,60 +1,48 @@
 package defpackage;
-
-import java.util.Map;
-public final class cjd implements xv7 {
-    public static final cjd b = new cjd((byte) 0);
-    public static final cjd c = new cjd((byte) 1);
-    public static final cjd d = new cjd((byte) 2);
-    public static final cjd e = new cjd((byte) 3);
-    public static final cjd f = new cjd((byte) 4);
-    public static final cjd g = new cjd((byte) 5);
-    public static final cjd h = new cjd((byte) 6);
-    public static final cjd i = new cjd((byte) 7);
+public final class cjd implements fkd {
     public final byte a;
 
-    public cjd(byte b2) {
-        this.a = b2;
+    public cjd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Map.Entry entry = (Map.Entry) obj;
-                yv7 yv7Var = (yv7) obj2;
-                yv7Var.a(ijd.f, entry.getKey());
-                yv7Var.a(ijd.g, entry.getValue());
-                return;
-            case 1:
-                yv7 yv7Var2 = (yv7) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 2:
-                Map.Entry entry2 = (Map.Entry) obj;
-                yv7 yv7Var3 = (yv7) obj2;
-                yv7Var3.a(yjd.f, entry2.getKey());
-                yv7Var3.a(yjd.g, entry2.getValue());
-                return;
-            case 3:
-                yv7 yv7Var4 = (yv7) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 4:
-                Map.Entry entry3 = (Map.Entry) obj;
-                yv7 yv7Var5 = (yv7) obj2;
-                yv7Var5.a(ytd.f, entry3.getKey());
-                yv7Var5.a(ytd.g, entry3.getValue());
-                return;
-            case 5:
-                yv7 yv7Var6 = (yv7) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 6:
-                Map.Entry entry4 = (Map.Entry) obj;
-                yv7 yv7Var7 = (yv7) obj2;
-                yv7Var7.a(cwd.f, entry4.getKey());
-                yv7Var7.a(cwd.g, entry4.getValue());
-                return;
-            default:
-                yv7 yv7Var8 = (yv7) obj2;
-                throw new RuntimeException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+    public final Class annotationType() {
+        return fkd.class;
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj instanceof fkd) {
+                fkd fkdVar = (fkd) obj;
+                if (this.a == fkdVar.zza() && xjd.a.equals(fkdVar.zzb())) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (xjd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + xjd.a + ')';
+    }
+
+    @Override
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override
+    public final xjd zzb() {
+        return xjd.a;
     }
 }

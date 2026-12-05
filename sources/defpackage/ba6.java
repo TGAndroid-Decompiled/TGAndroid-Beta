@@ -1,8 +1,12 @@
 package defpackage;
-public final class ba6 extends c59 {
+
+import android.graphics.Canvas;
+public final class ba6 extends hsb {
     @Override
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        pl.e3(new sc5(this, (byte) 29));
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(0, 0, getWidth(), getHeight());
+        super.onDraw(canvas);
+        canvas.restore();
     }
 }

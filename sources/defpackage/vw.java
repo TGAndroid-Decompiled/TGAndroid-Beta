@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.view.View;
-public final class vw extends r32 {
+public final class vw extends q32 {
     public boolean d0;
 
     @Override

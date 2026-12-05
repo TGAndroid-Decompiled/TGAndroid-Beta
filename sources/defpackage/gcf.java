@@ -1,28 +1,7 @@
 package defpackage;
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public abstract class gcf {
-    public static boolean a(sga sgaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof iqd) {
-            collection = ((iqd) collection).zza();
-        }
-        boolean z = false;
-        if ((collection instanceof Set) && collection.size() > sgaVar.size()) {
-            Iterator<E> it = sgaVar.iterator();
-            while (it.hasNext()) {
-                if (collection.contains(it.next())) {
-                    it.remove();
-                    z = true;
-                }
-            }
-            return z;
-        }
-        for (Object obj : collection) {
-            z |= sgaVar.remove(obj);
-        }
-        return z;
-    }
+import java.io.Closeable;
+public abstract class gcf implements Closeable {
+    public static final int a = 0;
+    public static final int b = 0;
 }

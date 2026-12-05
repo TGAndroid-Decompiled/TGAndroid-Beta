@@ -1,52 +1,46 @@
 package defpackage;
 
-import android.util.SparseIntArray;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-public final class dg4 implements Runnable {
-    public final byte a;
-    public final hg4 b;
+import java.io.File;
+public final class dg4 extends h36 implements tu4 {
+    public final byte b;
+    public final Object c;
 
-    public dg4(hg4 hg4Var, byte b) {
-        this.a = b;
-        this.b = hg4Var;
+    public dg4(Object obj, byte b) {
+        super(0);
+        this.b = b;
+        this.c = obj;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        int i2 = 1;
-        hg4 hg4Var = this.b;
-        switch (b) {
+    public final Object invoke() {
+        switch (this.b) {
             case 0:
-                hg4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
-                hg4Var.i = a.p();
-                if (e21.a) {
-                    ve4.b("start upload on slow network = " + hg4Var.i);
+                Object obj = eg4.e;
+                File file = (File) this.c;
+                synchronized (obj) {
+                    eg4.d.remove(file.getAbsolutePath());
                 }
-                if (!hg4Var.i) {
-                    i2 = 8;
-                }
-                while (i < i2) {
-                    hg4Var.d();
-                    i++;
-                }
-                hg4Var.e();
-                return;
+                return vgc.a;
             case 1:
-                SparseIntArray sparseIntArray = hg4Var.p;
-                while (i < sparseIntArray.size()) {
-                    ConnectionsManager.getInstance(hg4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
-                    i++;
-                }
-                return;
+                ((ni5) this.c).dispose();
+                return vgc.a;
             case 2:
-                hg4Var.q.clear();
-                return;
+                File file2 = (File) ((nq8) this.c).invoke();
+                String name = file2.getName();
+                name.getClass();
+                String str = "";
+                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
+                if (lastIndexOf != -1) {
+                    str = name.substring(lastIndexOf + 1, name.length());
+                }
+                if (str.equals("preferences_pb")) {
+                    File absoluteFile = file2.getAbsoluteFile();
+                    absoluteFile.getClass();
+                    return absoluteFile;
+                }
+                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
             default:
-                hg4Var.e();
-                return;
+                return upd.c((jpc) this.c);
         }
     }
 }

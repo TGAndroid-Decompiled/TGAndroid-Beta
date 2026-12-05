@@ -16,7 +16,7 @@ public final class b51 extends FrameLayout {
         this.d = f51Var;
         this.a = -1;
         this.b = new Rect();
-        this.c = new um(220L, this, k63.h);
+        this.c = new um(220L, this, j63.h);
     }
 
     @Override

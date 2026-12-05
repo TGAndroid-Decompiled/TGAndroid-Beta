@@ -1,77 +1,113 @@
 package defpackage;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Random;
 public final class me3 {
-    public final String a;
-    public int b;
-    public long c;
-    public final t37 d;
-    public boolean e;
-    public boolean f;
-    public final ne3 g;
+    public static final j50 h = new j50((byte) 2);
+    public static final Random i = new Random();
+    public ey6 d;
+    public String f;
+    public final mzb a = new mzb();
+    public final kzb b = new kzb();
+    public final HashMap c = new HashMap();
+    public nzb e = nzb.a;
+    public long g = -1;
 
-    public me3(ne3 ne3Var, String str, int i, t37 t37Var) {
-        long j;
-        this.g = ne3Var;
-        this.a = str;
-        this.b = i;
-        if (t37Var == null) {
-            j = -1;
-        } else {
-            j = t37Var.d;
+    public final void a(le3 le3Var) {
+        long j = le3Var.c;
+        if (j != -1 && le3Var.e) {
+            this.g = j;
         }
-        this.c = j;
-        if (t37Var != null && t37Var.c()) {
-            this.d = t37Var;
+        this.f = null;
+    }
+
+    public final synchronized void b(ck ckVar) {
+        ey6 ey6Var;
+        String str = this.f;
+        if (str != null) {
+            le3 le3Var = (le3) this.c.get(str);
+            le3Var.getClass();
+            a(le3Var);
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            le3 le3Var2 = (le3) it.next();
+            it.remove();
+            if (le3Var2.e && (ey6Var = this.d) != null) {
+                ey6Var.p(ckVar, le3Var2.a);
+            }
         }
     }
 
-    public final boolean a(ck ckVar) {
-        t37 t37Var = ckVar.d;
-        wxb wxbVar = ckVar.b;
-        if (t37Var == null) {
-            if (this.b != ckVar.c) {
-                return true;
+    public final defpackage.le3 c(int r19, defpackage.d47 r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.me3.c(int, d47):le3");
+    }
+
+    public final synchronized String d(nzb nzbVar, d47 d47Var) {
+        return c(nzbVar.g(d47Var.a, this.b).c, d47Var).a;
+    }
+
+    public final void e(ck ckVar) {
+        d47 d47Var;
+        nzb nzbVar = ckVar.b;
+        int i2 = ckVar.c;
+        d47 d47Var2 = ckVar.d;
+        boolean p = nzbVar.p();
+        String str = this.f;
+        HashMap hashMap = this.c;
+        if (p) {
+            if (str != null) {
+                le3 le3Var = (le3) hashMap.get(str);
+                le3Var.getClass();
+                a(le3Var);
+                return;
             }
-            return false;
+            return;
         }
-        long j = this.c;
-        if (j != -1) {
-            if (t37Var.d <= j) {
-                t37 t37Var2 = this.d;
-                if (t37Var2 != null) {
-                    int i = t37Var2.b;
-                    int b = wxbVar.b(t37Var.a);
-                    int b2 = wxbVar.b(t37Var2.a);
-                    if (t37Var.d >= t37Var2.d && b >= b2) {
-                        if (b <= b2) {
-                            if (t37Var.c()) {
-                                int i2 = t37Var.b;
-                                int i3 = t37Var.c;
-                                if (i2 <= i) {
-                                    if (i2 == i && i3 > t37Var2.c) {
-                                        return true;
-                                    }
-                                    return false;
-                                }
-                                return true;
-                            }
-                            int i4 = t37Var.e;
-                            if (i4 == -1 || i4 > i) {
-                                return true;
-                            }
-                            return false;
-                        }
-                        return true;
-                    }
-                    return false;
+        le3 le3Var2 = (le3) hashMap.get(str);
+        this.f = c(i2, d47Var2).a;
+        f(ckVar);
+        if (d47Var2 != null) {
+            long j = d47Var2.d;
+            if (d47Var2.c()) {
+                if (le3Var2 == null || le3Var2.c != j || (d47Var = le3Var2.d) == null || d47Var.b != d47Var2.b || d47Var.c != d47Var2.c) {
+                    c(i2, new d47(j, d47Var2.a));
+                    this.d.getClass();
                 }
-                return false;
             }
-            return true;
         }
-        return false;
     }
 
-    public final boolean b(defpackage.wxb r7, defpackage.wxb r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.me3.b(wxb, wxb):boolean");
+    public final synchronized void f(defpackage.ck r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.me3.f(ck):void");
+    }
+
+    public final synchronized void g(ck ckVar, int i2) {
+        boolean z;
+        this.d.getClass();
+        if (i2 == 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Iterator it = this.c.values().iterator();
+        while (it.hasNext()) {
+            le3 le3Var = (le3) it.next();
+            if (le3Var.a(ckVar)) {
+                it.remove();
+                boolean equals = le3Var.a.equals(this.f);
+                if (equals) {
+                    a(le3Var);
+                }
+                if (le3Var.e) {
+                    if (z && equals) {
+                        boolean z2 = le3Var.f;
+                    }
+                    this.d.p(ckVar, le3Var.a);
+                }
+            }
+        }
+        e(ckVar);
     }
 }

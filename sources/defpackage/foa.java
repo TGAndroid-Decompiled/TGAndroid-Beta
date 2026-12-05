@@ -1,199 +1,56 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-public final class foa extends lc9 {
-    public final Context c;
-    public final xy9 d;
-    public boolean h;
-    public zla s;
-    public final uoa y;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final doa n = new doa(this, (byte) 0);
-    public final hd9 r = new hd9();
-    public final jy5 w = new jy5(new q20(this, (byte) 7));
-    public final HashSet x = new HashSet();
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
+public final class foa implements ViewTreeObserver.OnPreDrawListener {
+    public final byte a;
+    public final int b;
+    public final KeyEvent.Callback c;
 
-    public foa(uoa uoaVar, Context context) {
-        this.y = uoaVar;
-        this.c = context;
-        xy9 F1 = uoaVar.y1.getMessagesController().F1();
-        this.d = F1;
-        if (uoaVar.k0()) {
-            F1.g(false);
-        }
-        C(true);
-        F(false);
+    public foa(KeyEvent.Callback callback, int i, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = i;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        return true;
-    }
-
-    public final void E(View view) {
-        ArrayList arrayList;
-        wy9 wy9Var;
-        boolean z;
-        int i;
-        if (view instanceof nh3) {
-            nh3 nh3Var = (nh3) view;
-            long dialogId = nh3Var.getDialogId();
-            int i2 = 0;
-            int i3 = 0;
-            while (true) {
-                arrayList = this.f;
-                if (i3 < arrayList.size()) {
-                    if (((wy9) arrayList.get(i3)).a == dialogId) {
-                        wy9Var = (wy9) arrayList.get(i3);
-                        break;
-                    }
-                    i3++;
-                } else {
-                    wy9Var = null;
-                    break;
-                }
-            }
-            if (wy9Var == null) {
-                return;
-            }
-            Long valueOf = Long.valueOf(wy9Var.a);
-            HashSet hashSet = this.x;
-            boolean contains = hashSet.contains(valueOf);
-            long j = wy9Var.a;
-            uoa uoaVar = this.y;
-            if (contains) {
-                hashSet.remove(Long.valueOf(j));
-                if (hashSet.size() <= 0 && uoaVar.F1) {
-                    uoaVar.p1(false);
-                }
-            } else {
-                hashSet.add(Long.valueOf(j));
-                if (hashSet.size() > 0 && !uoaVar.F1) {
-                    uoaVar.p1(true);
-                    r7 r7Var = uoaVar.x0;
-                    if (r7Var != null) {
-                        r7Var.setVisibility(8);
-                    }
-                    r7 r7Var2 = uoaVar.w0;
-                    if (r7Var2 != null) {
-                        r7Var2.setVisibility(8);
-                    }
-                }
-            }
-            uoaVar.n1(hashSet.size(), true);
-            if (hashSet.size() > 0) {
-                z = true;
-            } else {
-                z = false;
-            }
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                long longValue = ((Long) it.next()).longValue();
-                int i4 = 0;
-                while (true) {
-                    if (i4 < arrayList.size()) {
-                        wy9 wy9Var2 = (wy9) arrayList.get(i4);
-                        if (wy9Var2.a == longValue) {
-                            if (wy9Var2.b) {
-                                continue;
-                            } else {
-                                z = false;
-                                continue;
-                            }
-                        } else {
-                            i4++;
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                bqa bqaVar = (bqa) callback;
+                bqaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                bqaVar.P(i);
+                return true;
+            default:
+                njc njcVar = (njc) callback;
+                y2a y2aVar = njcVar.j1;
+                y2aVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = y2aVar.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = y2aVar.getChildAt(i2);
+                    y2aVar.getClass();
+                    int S = RecyclerView.S(childAt);
+                    if (S >= i) {
+                        if (S == 1 && y2aVar.getAdapter() == njcVar.k1 && (childAt instanceof q95)) {
+                            childAt = ((q95) childAt).getTextView();
                         }
+                        childAt.setAlpha(0.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay((int) ((Math.min(y2aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / y2aVar.getMeasuredHeight()) * 100.0f));
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
                     }
                 }
-                if (!z) {
-                    break;
-                }
-            }
-            r7 r7Var3 = uoaVar.y0;
-            if (r7Var3 != null) {
-                if (z) {
-                    i = 8;
-                } else {
-                    i = 0;
-                }
-                r7Var3.setVisibility(i);
-            }
-            r7 r7Var4 = uoaVar.z0;
-            if (r7Var4 != null) {
-                if (!z) {
-                    i2 = 8;
-                }
-                r7Var4.setVisibility(i2);
-            }
-            nh3Var.e0(hashSet.contains(Long.valueOf(wy9Var.a)), true);
+                animatorSet.start();
+                return true;
         }
-    }
-
-    public final void F(boolean z) {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        ArrayList arrayList2 = this.f;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.addAll(this.d.j);
-        if (z) {
-            f();
-        }
-    }
-
-    @Override
-    public final int b() {
-        return this.f.size();
-    }
-
-    @Override
-    public final long c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.f;
-            if (i < arrayList.size()) {
-                return ((wy9) arrayList.get(i)).a;
-            }
-        }
-        return i;
-    }
-
-    @Override
-    public final int d(int i) {
-        return 13;
-    }
-
-    @Override
-    public final void t(pd9 pd9Var, int i) {
-        View view = pd9Var.a;
-        if (!(view instanceof nh3)) {
-            return;
-        }
-        nh3 nh3Var = (nh3) view;
-        ArrayList arrayList = this.f;
-        wy9 wy9Var = (wy9) arrayList.get(i);
-        nh3Var.f0(wy9Var.a, wy9Var.d, wy9Var.c(), false, false);
-        boolean z = true;
-        nh3Var.t0 = true;
-        nh3Var.e0(this.x.contains(Long.valueOf(wy9Var.a)), false);
-        if (i + 1 >= arrayList.size()) {
-            z = false;
-        }
-        nh3Var.t2 = z;
-    }
-
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        eoa eoaVar = new eoa(this, this.c);
-        uoa uoaVar = this.y;
-        eoaVar.setDialogCellDelegate(uoaVar);
-        eoaVar.s0 = true;
-        uub.h(wtb.d6, uoaVar.I1, eoaVar);
-        return new pd9(eoaVar);
     }
 }

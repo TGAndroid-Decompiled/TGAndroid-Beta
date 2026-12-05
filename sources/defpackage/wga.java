@@ -1,57 +1,20 @@
 package defpackage;
+public interface wga {
+    void a(pfa pfaVar, int i);
 
-import android.view.View;
-import android.widget.Toast;
-public final class wga implements View.OnClickListener {
-    public final byte a;
-    public final gha b;
+    void b(pfa pfaVar);
 
-    public wga(gha ghaVar, byte b) {
-        this.a = b;
-        this.b = ghaVar;
-    }
+    void c(pfa pfaVar, int i);
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        gha ghaVar = this.b;
-        switch (b) {
-            case 0:
-                l11.u(ghaVar.getParentActivity(), ghaVar.getMessagesController().n4.y2.f);
-                ghaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
-                return;
-            case 1:
-                ghaVar.getClass();
-                ghaVar.presentFragment(new u8(3));
-                return;
-            case 2:
-                ghaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
-                return;
-            case 3:
-                ghaVar.getClass();
-                ghaVar.presentFragment(new pdc(8, null));
-                return;
-            case 4:
-                ghaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                return;
-            case 5:
-                ghaVar.d0();
-                return;
-            default:
-                int i = ghaVar.R + 1;
-                ghaVar.R = i;
-                if (i < 2) {
-                    boolean z = e21.a;
-                    try {
-                        Toast.makeText(ghaVar.getParentActivity(), qf6.M0(2131751582, null), 0).show();
-                        return;
-                    } catch (Exception e) {
-                        ve4.g(e, true);
-                        return;
-                    }
-                }
-                ghaVar.presentFragment(new nfc());
-                return;
-        }
-    }
+    void e(pfa pfaVar);
+
+    void h(pfa pfaVar, boolean z);
+
+    void j(pfa pfaVar, int i);
+
+    void m(pfa pfaVar, int i);
+
+    void o(pfa pfaVar, String str);
+
+    void p(pfa pfaVar, String str);
 }

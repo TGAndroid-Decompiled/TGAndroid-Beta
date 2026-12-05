@@ -1,4 +1,10 @@
 package defpackage;
-public interface cf9 {
-    void accept(Object obj, Object obj2);
+
+import java.io.Serializable;
+public final class cf9 implements Serializable {
+    public int a;
+
+    public final String toString() {
+        return String.valueOf(this.a);
+    }
 }

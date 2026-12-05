@@ -34,9 +34,9 @@ public final class x00 implements Function {
             case 0:
                 return Integer.valueOf(Integer.bitCount(((Integer) obj).intValue()));
             case 1:
-                return Long.valueOf(vh3.n((TLRPC.Peer) obj));
+                return Long.valueOf(uh3.n((TLRPC.Peer) obj));
             case 2:
-                return Long.valueOf(((u87) obj).a1());
+                return Long.valueOf(((e97) obj).a1());
             case 3:
                 lambda$poll$9 = ConferenceCall.lambda$poll$9((ConferenceCall.CallParticipant) obj);
                 return lambda$poll$9;
@@ -53,13 +53,13 @@ public final class x00 implements Function {
             case 5:
                 File file = (File) obj;
                 try {
-                    b23 b23Var = d23.g;
-                    String f = d23.f(file);
-                    b23Var.getClass();
+                    a23 a23Var = c23.g;
+                    String f = c23.f(file);
+                    a23Var.getClass();
                     try {
                         JsonReader jsonReader = new JsonReader(new StringReader(f));
                         try {
-                            i90 h = b23.h(jsonReader);
+                            i90 h = a23.h(jsonReader);
                             jsonReader.close();
                             return Optional.of(h);
                         } catch (Throwable th) {
@@ -78,7 +78,7 @@ public final class x00 implements Function {
                     return Optional.empty();
                 }
             case 6:
-                return Integer.valueOf(((u87) obj).f1());
+                return Integer.valueOf(((e97) obj).f1());
             case 7:
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) obj;
                 if (channelParticipant == null) {
@@ -86,11 +86,11 @@ public final class x00 implements Function {
                 }
                 return channelParticipant.banned_rights;
             case 8:
-                return Long.valueOf(vh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                return Long.valueOf(uh3.n(((TLRPC.GroupCallParticipant) obj).peer));
             case 9:
-                return Long.valueOf(vh3.n(((TLRPC.GroupCallParticipant) obj).peer));
+                return Long.valueOf(uh3.n(((TLRPC.GroupCallParticipant) obj).peer));
             case 10:
-                return ((e03) obj).a;
+                return ((d03) obj).a;
             case 11:
                 String str = (String) obj;
                 Pattern pattern = Utilities.a;
@@ -106,11 +106,11 @@ public final class x00 implements Function {
             case 13:
                 return String.valueOf((Long) obj);
             case 14:
-                return ah7.V2((int[]) obj);
+                return kh7.V2((int[]) obj);
             case 15:
-                return ((e03) obj).a;
+                return ((d03) obj).a;
             default:
-                return ((sac) obj).b;
+                return ((fcc) obj).b;
         }
     }
 

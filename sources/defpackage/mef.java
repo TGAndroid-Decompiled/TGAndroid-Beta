@@ -1,46 +1,47 @@
 package defpackage;
-public final class mef extends cqf {
-    private static final mef zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private kqf zzi;
-    private kqf zzj;
-    private String zzk;
-
-    static {
-        mef mefVar = new mef();
-        zzb = mefVar;
-        cqf.e(mef.class, mefVar);
-    }
-
-    public mef() {
-        yrf yrfVar = yrf.d;
-        this.zzi = yrfVar;
-        this.zzj = yrfVar;
-        this.zzk = "";
-    }
-
-    @Override
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new bqf(zzb);
-                }
-                return new mef();
-            }
-            return new zrf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", xk7.h, "zzf", "zzg", hl2.r, "zzh", "zzi", fkf.class, "zzj", fkf.class, "zzk"});
+public abstract class mef {
+    public static void a(int i, int i2) {
+        String a;
+        if (i >= 0 && i < i2) {
+            return;
         }
-        return (byte) 1;
+        if (i >= 0) {
+            if (i2 < 0) {
+                zf6.i(io9.j(i2, "negative size: "));
+                return;
+            }
+            a = nef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+        } else {
+            a = nef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+        }
+        throw new IndexOutOfBoundsException(a);
+    }
+
+    public static void b(int i, int i2, int i3) {
+        String c;
+        if (i >= 0 && i2 >= i && i2 <= i3) {
+            return;
+        }
+        if (i >= 0 && i <= i3) {
+            if (i2 >= 0 && i2 <= i3) {
+                c = nef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
+            } else {
+                c = c(i2, i3, "end index");
+            }
+        } else {
+            c = c(i, i3, "start index");
+        }
+        throw new IndexOutOfBoundsException(c);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return nef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return nef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        zf6.i(io9.j(i2, "negative size: "));
+        return null;
     }
 }

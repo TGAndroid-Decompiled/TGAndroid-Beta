@@ -6,16 +6,16 @@ import android.content.Intent;
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.util.Log;
-public class WearAuthListenerService extends Service implements qh1 {
+public class WearAuthListenerService extends Service implements ph1 {
     public static final int r = 0;
     public ComponentName a;
-    public cef b;
-    public ogd c;
+    public rff b;
+    public did c;
     public Intent d;
     public Looper e;
     public boolean h;
     public final Object f = new Object();
-    public final knd n = new knd(new Object());
+    public final apd n = new apd(new Object());
 
     @Override
     public final android.os.IBinder onBind(android.content.Intent r4) {
@@ -36,11 +36,11 @@ public class WearAuthListenerService extends Service implements qh1 {
             looper = handlerThread.getLooper();
             this.e = looper;
         }
-        this.b = new cef(this, looper);
+        this.b = new rff(this, looper);
         Intent intent = new Intent("com.google.android.gms.wearable.BIND_LISTENER");
         this.d = intent;
         intent.setComponent(this.a);
-        this.c = new ogd(this);
+        this.c = new did(this);
     }
 
     @Override
@@ -50,10 +50,10 @@ public class WearAuthListenerService extends Service implements qh1 {
         }
         synchronized (this.f) {
             this.h = true;
-            cef cefVar = this.b;
-            if (cefVar != null) {
-                cefVar.getLooper().quit();
-                cefVar.a("quit");
+            rff rffVar = this.b;
+            if (rffVar != null) {
+                rffVar.getLooper().quit();
+                rffVar.a("quit");
             } else {
                 throw new IllegalStateException("onDestroy: mServiceHandler not set, did you override onCreate() but forget to call super.onCreate()? component=".concat(String.valueOf(this.a)));
             }
@@ -62,18 +62,18 @@ public class WearAuthListenerService extends Service implements qh1 {
     }
 
     @Override
-    public final void a(ypd ypdVar) {
+    public final void a(ord ordVar) {
     }
 
     @Override
-    public final void b(ypd ypdVar) {
+    public final void b(ord ordVar) {
     }
 
     @Override
-    public final void c(ypd ypdVar) {
+    public final void c(ord ordVar) {
     }
 
     @Override
-    public final void d(ypd ypdVar) {
+    public final void d(ord ordVar) {
     }
 }

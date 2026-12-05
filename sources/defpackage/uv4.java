@@ -1,52 +1,92 @@
 package defpackage;
+public abstract class uv4 extends ta1 implements tv4, l16 {
+    private final int arity;
+    private final int flags;
 
-import android.animation.ValueAnimator;
-public final class uv4 implements ValueAnimator.AnimatorUpdateListener {
-    public final byte a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final Object e;
-
-    public uv4(Object obj, float f, float f2, float f3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = f;
-        this.c = f2;
-        this.d = f3;
+    public uv4(int r9, java.lang.Object r10, java.lang.Class r11, java.lang.String r12, java.lang.String r13, int r14) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.uv4.<init>(int, java.lang.Object, java.lang.Class, java.lang.String, java.lang.String, int):void");
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        float f3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rv4 rv4Var = ((bw4) obj).b;
-                rv4Var.d = f3 * floatValue;
-                rv4Var.e = f2 * floatValue;
-                rv4Var.i = floatValue * f;
-                return;
-            case 1:
-                if5 if5Var = (if5) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if5Var.z0 = en4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
-                if5Var.s0 = f2 * floatValue2;
-                if5Var.t0 = f * floatValue2;
-                if5Var.invalidate();
-                return;
-            default:
-                qqc qqcVar = (qqc) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qqcVar.f1 = en4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
-                qqcVar.Y0 = f2 * floatValue3;
-                qqcVar.Z0 = f * floatValue3;
-                qqcVar.s.invalidate();
-                return;
+    public j16 computeReflected() {
+        hf9.a.getClass();
+        return this;
+    }
+
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof uv4) {
+            uv4 uv4Var = (uv4) obj;
+            if (getName().equals(uv4Var.getName()) && getSignature().equals(uv4Var.getSignature()) && this.flags == uv4Var.flags && this.arity == uv4Var.arity && yv5.a(getBoundReceiver(), uv4Var.getBoundReceiver()) && yv5.a(getOwner(), uv4Var.getOwner())) {
+                return true;
+            }
+            return false;
+        } else if (!(obj instanceof l16)) {
+            return false;
+        } else {
+            return obj.equals(compute());
+        }
+    }
+
+    @Override
+    public int getArity() {
+        return this.arity;
+    }
+
+    @Override
+    public l16 getReflected() {
+        j16 compute = compute();
+        if (compute != this) {
+            return (l16) compute;
+        }
+        throw new Error("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
+    }
+
+    public int hashCode() {
+        int hashCode;
+        if (getOwner() == null) {
+            hashCode = 0;
+        } else {
+            hashCode = getOwner().hashCode() * 31;
+        }
+        return getSignature().hashCode() + ((getName().hashCode() + hashCode) * 31);
+    }
+
+    @Override
+    public boolean isExternal() {
+        return getReflected().isExternal();
+    }
+
+    @Override
+    public boolean isInfix() {
+        return getReflected().isInfix();
+    }
+
+    @Override
+    public boolean isInline() {
+        return getReflected().isInline();
+    }
+
+    @Override
+    public boolean isOperator() {
+        return getReflected().isOperator();
+    }
+
+    @Override
+    public boolean isSuspend() {
+        return getReflected().isSuspend();
+    }
+
+    public String toString() {
+        j16 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        if ("<init>".equals(getName())) {
+            return "constructor (Kotlin reflection is not available)";
+        }
+        return "function " + getName() + " (Kotlin reflection is not available)";
     }
 }

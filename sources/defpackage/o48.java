@@ -1,24 +1,45 @@
 package defpackage;
-public final class o48 implements xy2 {
-    public final oo1 a;
 
-    public o48(oo1 oo1Var) {
-        this.a = oo1Var;
+import java.io.IOException;
+public class o48 extends IOException {
+    public final boolean a;
+    public final byte b;
+
+    public o48(String str, Exception exc, boolean z, int i) {
+        super(str, exc);
+        this.a = z;
+        this.b = i;
+    }
+
+    public static o48 a(String str, Exception exc) {
+        return new o48(str, exc, true, 1);
+    }
+
+    public static o48 b(String str, Exception exc) {
+        return new o48(str, exc, true, 4);
+    }
+
+    public static o48 c(String str) {
+        return new o48(str, null, true, 8);
+    }
+
+    public static o48 d(String str) {
+        return new o48(str, null, false, 1);
     }
 
     @Override
-    public final kz2 getContext() {
-        return y44.a;
-    }
-
-    @Override
-    public final void resumeWith(Object obj) {
-        boolean z = obj instanceof rj9;
-        oo1 oo1Var = this.a;
-        if (z) {
-            oo1Var.a(null, ((rj9) obj).a);
+    public String getMessage() {
+        String str;
+        String message = super.getMessage();
+        if (message != null) {
+            str = message.concat(" ");
         } else {
-            oo1Var.a(obj, null);
+            str = "";
         }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append("{contentIsMalformed=");
+        sb.append(this.a);
+        sb.append(", dataType=");
+        return io9.k(sb, this.b, "}");
     }
 }

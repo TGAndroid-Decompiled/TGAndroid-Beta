@@ -1,3 +1,3 @@
 package defpackage;
-public final class k39 extends Exception {
+public interface k39 extends l39 {
 }

@@ -1,61 +1,28 @@
 package defpackage;
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
-public final class bi6 {
-    public final String a;
-    public final LocusId b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+public final class bi6 extends c4 implements zk9 {
+    public static final Parcelable.Creator<bi6> CREATOR = new shd((byte) 3);
+    public final Status a;
+    public final ci6 b;
 
-    public bi6(String str) {
-        if (!TextUtils.isEmpty(str)) {
-            this.a = str;
-            if (Build.VERSION.SDK_INT >= 29) {
-                this.b = es.c(str);
-                return;
-            } else {
-                this.b = null;
-                return;
-            }
-        }
-        pf6.i("id cannot be empty");
-        throw null;
+    public bi6(Status status, ci6 ci6Var) {
+        this.a = status;
+        this.b = ci6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || bi6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((bi6) obj).a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str == null) {
-                return true;
-            }
-            return false;
-        }
-        return str2.equals(str);
+    @Override
+    public final Status a() {
+        return this.a;
     }
 
-    public final int hashCode() {
-        int hashCode;
-        String str = this.a;
-        if (str == null) {
-            hashCode = 0;
-        } else {
-            hashCode = str.hashCode();
-        }
-        return 31 + hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        int length = this.a.length();
-        sb.append(length + "_chars");
-        sb.append("]");
-        return sb.toString();
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.k(parcel, 1, this.a, i);
+        q6f.k(parcel, 2, this.b, i);
+        q6f.s(parcel, r);
     }
 }

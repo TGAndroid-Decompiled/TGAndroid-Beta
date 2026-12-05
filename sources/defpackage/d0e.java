@@ -1,17 +1,20 @@
 package defpackage;
-public final class d0e implements xv7 {
-    public static final d0e a = new Object();
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class d0e {
+    public static final int a = 0;
 
     static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)));
+        d0e.class.getClassLoader();
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+            return;
         }
-        throw new ClassCastException();
+        parcel.writeInt(1);
+        parcelable.writeToParcel(parcel, 0);
     }
 }

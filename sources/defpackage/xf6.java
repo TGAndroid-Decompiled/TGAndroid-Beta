@@ -1,96 +1,141 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
-import android.util.SparseIntArray;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import org.telegram.tgnet.SerializedData;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 public final class xf6 {
-    public static SparseIntArray b;
-    public static final xf6 c = new xf6();
-    public final SparseArray a;
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public boolean g;
+    public int h;
+    public int i;
+    public boolean j;
+    public int k;
 
-    public xf6(wf6 wf6Var) {
-        SparseArray sparseArray = wf6Var.a;
-        this.a = sparseArray == null ? new SparseArray() : sparseArray;
-    }
-
-    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
-        try {
-            SerializedData serializedData = new SerializedData(bufferedInputStream);
-            int readInt32 = serializedData.readInt32(true);
-            int i = 0;
-            if (sparseArray == null) {
-                sparseArray = new SparseArray(readInt32);
-                while (i < readInt32) {
-                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
+    public static xf6 a(String str) {
+        String str2;
+        String str3;
+        xf6 xf6Var = null;
+        xf6Var = null;
+        xf6Var = null;
+        if (str != null && str.length() != 0) {
+            String[] split = str.split("\\|");
+            if (split.length >= 4) {
+                ?? obj = new Object();
+                boolean z = false;
+                obj.a = split[0];
+                obj.b = split[1];
+                obj.c = split[2].toLowerCase();
+                obj.d = split[3];
+                if (split.length >= 5) {
+                    obj.h = Utilities.z(split[4]).intValue();
                 }
-            } else {
-                while (i < readInt32) {
-                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
-                    i++;
+                if (split.length >= 6) {
+                    str2 = split[5];
+                } else {
+                    str2 = "";
+                }
+                obj.e = str2;
+                if (split.length >= 7) {
+                    str3 = split[6];
+                } else {
+                    str3 = obj.c;
+                }
+                obj.f = str3;
+                if (split.length >= 8) {
+                    if (Utilities.z(split[7]).intValue() == 1) {
+                        z = true;
+                    }
+                    obj.g = z;
+                }
+                if (split.length >= 9) {
+                    obj.i = Utilities.z(split[8]).intValue();
+                }
+                if (split.length >= 10) {
+                    obj.k = Utilities.z(split[9]).intValue();
+                } else {
+                    obj.k = Integer.MAX_VALUE;
+                }
+                boolean isEmpty = TextUtils.isEmpty(obj.e);
+                xf6Var = obj;
+                if (!isEmpty) {
+                    obj.e = obj.e.replace("-", "_");
+                    xf6Var = obj;
                 }
             }
-            bufferedInputStream.close();
-            return sparseArray;
-        } catch (Throwable th) {
-            try {
-                bufferedInputStream.close();
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-            }
-            throw th;
         }
+        return xf6Var;
     }
 
-    public final String a(String str) {
-        if (str != null) {
-            return (String) this.a.get(str.hashCode());
+    public final String b() {
+        if (this.d != null && !i() && !j()) {
+            return "local_" + this.c;
+        }
+        boolean j = j();
+        String str = this.c;
+        if (j) {
+            return a10.i("unofficial_", str);
+        }
+        return str;
+    }
+
+    public final String c() {
+        return this.c.replace("_", "-");
+    }
+
+    public final File d() {
+        if (j()) {
+            return new File(a.h(), a10.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
         }
         return null;
     }
 
-    public final String b(int i, Context context, String str) {
-        String str2;
-        if (str != null) {
-            str2 = a(str);
-        } else {
-            str2 = null;
+    public final File e() {
+        if (i()) {
+            return new File(a.h(), a10.k(new StringBuilder("remote_"), this.c, ".xml"));
         }
-        if (str2 == null && i != 0) {
-            if (context != null && i != 0) {
-                SparseIntArray sparseIntArray = b;
-                if (sparseIntArray == null) {
-                    try {
-                        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
-                        SerializedData serializedData = new SerializedData(bufferedInputStream);
-                        int readInt32 = serializedData.readInt32(true);
-                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
-                        for (int i2 = 0; i2 < readInt32; i2++) {
-                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
-                        }
-                        bufferedInputStream.close();
-                        b = sparseIntArray2;
-                        sparseIntArray = sparseIntArray2;
-                    } catch (IOException e) {
-                        knb.h(e);
-                        return null;
-                    }
-                }
-                int i3 = sparseIntArray.get(i);
-                if (i3 != 0) {
-                    return (String) this.a.get(i3);
-                }
-            }
-            return null;
+        if (j()) {
+            return new File(a.h(), a10.k(new StringBuilder("unofficial_"), this.c, ".xml"));
         }
-        return str2;
+        if (!TextUtils.isEmpty(this.d)) {
+            return new File(this.d);
+        }
+        return null;
     }
 
-    public xf6() {
-        this.a = new SparseArray();
+    public final String f() {
+        String str = this.e;
+        if (str == null) {
+            str = "";
+        }
+        TextUtils.isEmpty(this.f);
+        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
+    }
+
+    public final boolean g() {
+        if (j() && !TextUtils.isEmpty(this.e) && !this.e.equals(this.c)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean h() {
+        if (!TextUtils.isEmpty(this.d) && !i() && !j()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean i() {
+        return "remote".equals(this.d);
+    }
+
+    public final boolean j() {
+        return "unofficial".equals(this.d);
     }
 }

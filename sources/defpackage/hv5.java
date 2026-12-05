@@ -1,34 +1,24 @@
 package defpackage;
-public final class hv5 {
-    public final int a;
-    public final int b;
 
-    public hv5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class hv5 extends c4 {
+    public static final Parcelable.Creator<hv5> CREATOR = new zcf((byte) 8);
+    public String a;
+    public String b;
+    public int c;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.l(parcel, 3, this.b);
+        int i2 = this.c;
+        if (i2 != 1 && i2 != 2 && i2 != 3) {
+            i2 = 0;
         }
-        if (obj != null && hv5.class == obj.getClass()) {
-            hv5 hv5Var = (hv5) obj;
-            if (this.a == hv5Var.a && this.b == hv5Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return ep9.k(sb, this.b, ")");
+        q6f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        q6f.s(parcel, r);
     }
 }

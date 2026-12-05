@@ -1,21 +1,31 @@
 package defpackage;
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class z3a extends TLObject {
-    public final a4a a;
-    public final TLRPC.TL_secureFile b;
-    public final String c;
-    public TLRPC.TL_inputFile d;
-    public final byte[] e;
-    public final byte[] f;
-    public byte i;
+import android.app.Activity;
+public final class z3a extends qn3 {
+    public final rl3 J0;
+    public final Activity K0;
+    public final yk3 L0;
 
-    public z3a(a4a a4aVar, TLRPC.TL_secureFile tL_secureFile, String str, byte[] bArr, byte[] bArr2) {
-        this.a = a4aVar;
-        this.b = tL_secureFile;
-        this.c = str;
-        this.f = bArr;
-        this.e = bArr2;
+    public z3a(yk3 yk3Var, Activity activity, rl3 rl3Var, int i, int i2, yd3 yd3Var, boolean z, rl3 rl3Var2, Activity activity2) {
+        super(activity, rl3Var, i, i2, yd3Var, z);
+        this.L0 = yk3Var;
+        this.J0 = rl3Var2;
+        this.K0 = activity2;
+    }
+
+    @Override
+    public final void f() {
+        y2a y2aVar;
+        int i = this.C0;
+        super.f();
+        yk3 yk3Var = this.L0;
+        if (!yk3Var.L0 && (y2aVar = yk3Var.b0) != null) {
+            y2aVar.z0(0);
+            yk3Var.L0 = true;
+        }
+        if (b() != 0 || i == 0 || this.E0 > 0) {
+            return;
+        }
+        yk3Var.c0.e(false, false);
     }
 }

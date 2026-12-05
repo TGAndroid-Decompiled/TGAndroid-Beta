@@ -1,19 +1,17 @@
 package defpackage;
-public abstract class e3e {
-    public static void a(Object obj, Object obj2) {
-        if (obj != null) {
-            if (obj2 != null) {
-                return;
-            }
-            throw new NullPointerException("null value in entry: " + obj + "=null");
-        }
-        throw new NullPointerException("null key in entry: null=" + obj2);
+public final class e3e implements gx7 {
+    public static final e3e a = new Object();
+
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)));
     }
 
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
+        throw new ClassCastException();
     }
 }

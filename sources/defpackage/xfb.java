@@ -1,15 +1,13 @@
 package defpackage;
-public final class xfb implements Runnable {
-    public final byte a;
-    public final ohb b;
+public final class xfb extends yd3 {
+    public final agb F;
 
-    public xfb(ohb ohbVar, byte b) {
-        this.a = b;
-        this.b = ohbVar;
+    public xfb(agb agbVar) {
+        this.F = agbVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.xfb.run():void");
+    public final void P(ue9 ue9Var) {
+        this.F.b.invalidate();
     }
 }

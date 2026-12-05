@@ -1,4 +1,77 @@
 package defpackage;
-public abstract class pld {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+public final class pld extends c4 {
+    public static final Parcelable.Creator<pld> CREATOR = new shd((byte) 26);
+    public final String a;
+    public final ArrayList b;
+
+    public pld(String str, ArrayList arrayList) {
+        this.a = str;
+        this.b = arrayList;
+        n4f.h(str);
+        n4f.h(arrayList);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && pld.class == obj.getClass()) {
+                pld pldVar = (pld) obj;
+                String str = pldVar.a;
+                String str2 = this.a;
+                if (str2 != null) {
+                    if (!str2.equals(str)) {
+                        return false;
+                    }
+                } else if (str != null) {
+                    return false;
+                }
+                ArrayList arrayList = pldVar.b;
+                ArrayList arrayList2 = this.b;
+                if (arrayList2 != null) {
+                    if (arrayList2.equals(arrayList)) {
+                        return true;
+                    }
+                    return false;
+                } else if (arrayList == null) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        int i;
+        int i2 = 0;
+        String str = this.a;
+        if (str != null) {
+            i = str.hashCode();
+        } else {
+            i = 0;
+        }
+        int i3 = (i + 31) * 31;
+        ArrayList arrayList = this.b;
+        if (arrayList != null) {
+            i2 = arrayList.hashCode();
+        }
+        return i3 + i2;
+    }
+
+    public final String toString() {
+        return a10.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.p(parcel, 3, this.b);
+        q6f.s(parcel, r);
+    }
 }

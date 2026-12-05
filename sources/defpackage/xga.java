@@ -1,46 +1,204 @@
 package defpackage;
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
-public final class xga implements oic, pic, lw7 {
-    public final gha a;
+import android.os.Bundle;
+import j$.util.Objects;
+public final class xga {
+    public static final pm8 k;
+    public static final xga l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public static final String p;
+    public static final String q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public final pm8 a;
+    public final boolean b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final int f;
+    public final long g;
+    public final long h;
+    public final long i;
+    public final long j;
 
-    public xga(gha ghaVar) {
-        this.a = ghaVar;
+    static {
+        pm8 pm8Var = new pm8(null, 0, null, null, 0, 0L, 0L, -1, -1);
+        k = pm8Var;
+        l = new xga(pm8Var, false, -9223372036854775807L, -9223372036854775807L, 0L, 0, 0L, -9223372036854775807L, -9223372036854775807L, 0L);
+        String str = wjc.a;
+        m = "0";
+        n = "1";
+        o = "2";
+        p = "3";
+        q = "4";
+        r = "5";
+        s = "6";
+        t = "7";
+        u = "8";
+        v = "9";
     }
 
-    @Override
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.j0(cecVar, view));
-    }
-
-    @Override
-    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        Integer num = (Integer) number;
-        Float f = (Float) serializable;
-        Float f2 = (Float) serializable2;
-        this.a.i0((cec) obj);
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        gu5 I0 = pl.I0(d9dVar, false);
-        int i = I0.d;
-        gha ghaVar = this.a;
-        ghaVar.d0 = i;
-        int i2 = I0.b;
-        if (ghaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = ghaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                ghaVar.Q.setLayoutParams(layoutParams);
-            }
+    public xga(pm8 pm8Var, boolean z, long j, long j2, long j3, int i, long j4, long j5, long j6, long j7) {
+        boolean z2;
+        if (pm8Var.h != -1) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        dh0.i(ghaVar.c, i2, i, pl.M(12.0f), ghaVar.e0);
-        return d9d.b;
+        q4f.f(z == z2);
+        this.a = pm8Var;
+        this.b = z;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
+        this.f = i;
+        this.g = j4;
+        this.h = j5;
+        this.i = j6;
+        this.j = j7;
+    }
+
+    public final xga a(boolean z, boolean z2) {
+        boolean z3;
+        pm8 pm8Var;
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        long j5;
+        long j6;
+        if (z && z2) {
+            return this;
+        }
+        pm8 b = this.a.b(z, z2);
+        int i = 0;
+        if (z && this.b) {
+            z3 = true;
+        } else {
+            z3 = false;
+        }
+        if (z) {
+            j = this.d;
+            long j7 = this.e;
+            i = this.f;
+            j4 = this.g;
+            j2 = this.h;
+            j3 = this.i;
+            pm8Var = b;
+            j5 = this.j;
+            j6 = j7;
+        } else {
+            pm8Var = b;
+            j = -9223372036854775807L;
+            j2 = -9223372036854775807L;
+            j3 = -9223372036854775807L;
+            j4 = 0;
+            j5 = 0;
+            j6 = 0;
+        }
+        return new xga(pm8Var, z3, this.c, j, j6, i, j4, j2, j3, j5);
+    }
+
+    public final Bundle b(int i) {
+        Bundle bundle = new Bundle();
+        pm8 pm8Var = this.a;
+        if (i < 3 || !k.a(pm8Var)) {
+            bundle.putBundle(m, pm8Var.c(i));
+        }
+        boolean z = this.b;
+        if (z) {
+            bundle.putBoolean(n, z);
+        }
+        long j = this.c;
+        if (j != -9223372036854775807L) {
+            bundle.putLong(o, j);
+        }
+        long j2 = this.d;
+        if (j2 != -9223372036854775807L) {
+            bundle.putLong(p, j2);
+        }
+        long j3 = this.e;
+        if (i < 3 || j3 != 0) {
+            bundle.putLong(q, j3);
+        }
+        int i2 = this.f;
+        if (i2 != 0) {
+            bundle.putInt(r, i2);
+        }
+        long j4 = this.g;
+        if (j4 != 0) {
+            bundle.putLong(s, j4);
+        }
+        long j5 = this.h;
+        if (j5 != -9223372036854775807L) {
+            bundle.putLong(t, j5);
+        }
+        long j6 = this.i;
+        if (j6 != -9223372036854775807L) {
+            bundle.putLong(u, j6);
+        }
+        long j7 = this.j;
+        if (i >= 3 && j7 == 0) {
+            return bundle;
+        }
+        bundle.putLong(v, j7);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && xga.class == obj.getClass()) {
+                xga xgaVar = (xga) obj;
+                if (this.c == xgaVar.c && this.a.equals(xgaVar.a) && this.b == xgaVar.b && this.d == xgaVar.d && this.e == xgaVar.e && this.f == xgaVar.f && this.g == xgaVar.g && this.h == xgaVar.h && this.i == xgaVar.i && this.j == xgaVar.j) {
+                    return true;
+                }
+                return false;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, Boolean.valueOf(this.b));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("SessionPositionInfo {PositionInfo {mediaItemIndex=");
+        pm8 pm8Var = this.a;
+        sb.append(pm8Var.b);
+        sb.append(", periodIndex=");
+        sb.append(pm8Var.e);
+        sb.append(", positionMs=");
+        sb.append(pm8Var.f);
+        sb.append(", contentPositionMs=");
+        sb.append(pm8Var.g);
+        sb.append(", adGroupIndex=");
+        sb.append(pm8Var.h);
+        sb.append(", adIndexInAdGroup=");
+        sb.append(pm8Var.i);
+        sb.append("}, isPlayingAd=");
+        sb.append(this.b);
+        sb.append(", eventTimeMs=");
+        sb.append(this.c);
+        sb.append(", durationMs=");
+        sb.append(this.d);
+        sb.append(", bufferedPositionMs=");
+        sb.append(this.e);
+        sb.append(", bufferedPercentage=");
+        sb.append(this.f);
+        sb.append(", totalBufferedDurationMs=");
+        sb.append(this.g);
+        sb.append(", currentLiveOffsetMs=");
+        sb.append(this.h);
+        sb.append(", contentDurationMs=");
+        sb.append(this.i);
+        sb.append(", contentBufferedPositionMs=");
+        return wx6.q(sb, this.j, "}");
     }
 }

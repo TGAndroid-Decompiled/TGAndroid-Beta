@@ -1,40 +1,39 @@
 package defpackage;
 
+import android.view.View;
 import org.telegram.messenger.voip.VoIPService;
-public final class nrc implements Runnable {
+public final class nrc implements View.OnClickListener {
     public final byte a;
-    public final VoIPService b;
-    public final int c;
+    public final esc b;
+    public final VoIPService c;
 
-    public nrc(VoIPService voIPService, int i, byte b) {
+    public nrc(esc escVar, VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = i;
+        this.b = escVar;
+        this.c = voIPService;
     }
 
     @Override
-    public final void run() {
+    public final void onClick(View view) {
         byte b = this.a;
-        int i = this.c;
-        VoIPService voIPService = this.b;
+        VoIPService voIPService = this.c;
+        esc escVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$28(i);
-                return;
-            case 1:
-                voIPService.lambda$onSignalBarCountChanged$119(i);
-                return;
-            case 2:
-                voIPService.lambda$onConnectionStateChanged$116(i);
-                return;
-            case 3:
-                voIPService.lambda$startConferenceGroupCall$39(i);
-                return;
-            case 4:
-                voIPService.lambda$startScreenCapture$60(i);
+                pl.e3(new prc(escVar, (byte) 8));
+                int i = escVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    return;
+                }
                 return;
             default:
-                voIPService.lambda$updateConnectionState$78(i);
+                pl.e3(new prc(escVar, (byte) 10));
+                int i2 = escVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    return;
+                }
                 return;
         }
     }

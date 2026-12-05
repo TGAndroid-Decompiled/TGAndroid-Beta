@@ -1,17 +1,10 @@
 package defpackage;
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-public final class mo5 extends ActionBarLayout {
-    public final m0 z1;
+import android.os.IInterface;
+public interface mo5 extends IInterface {
+    void g(int i);
 
-    public mo5(Activity activity, m0 m0Var) {
-        super(activity, false);
-        this.z1 = m0Var;
-    }
+    void i(int i);
 
-    @Override
-    public final ly0 getBottomSheet() {
-        return ((ly0[]) this.z1.b)[0];
-    }
+    void j(fm8 fm8Var);
 }

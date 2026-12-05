@@ -1,19 +1,12 @@
 package defpackage;
-
-import android.content.Context;
-import android.content.SharedPreferences;
 public abstract class edf {
-    public static SharedPreferences a;
-
-    public static SharedPreferences a(Context context) {
-        SharedPreferences sharedPreferences;
-        synchronized (SharedPreferences.class) {
-            sharedPreferences = a;
-            if (sharedPreferences == null) {
-                sharedPreferences = (SharedPreferences) qcf.a(new yk7(context, (byte) 4));
-                a = sharedPreferences;
-            }
+    public static int a(Object obj) {
+        int hashCode;
+        if (obj == null) {
+            hashCode = 0;
+        } else {
+            hashCode = obj.hashCode();
         }
-        return sharedPreferences;
+        return (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
     }
 }

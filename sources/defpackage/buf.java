@@ -1,0 +1,121 @@
+package defpackage;
+
+import sun.misc.Unsafe;
+public final class buf extends rhc {
+    public final byte b;
+
+    public buf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+            default:
+                return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        }
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+            default:
+                return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        }
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (cuf.g) {
+                    cuf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    cuf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+            default:
+                if (cuf.g) {
+                    cuf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                } else {
+                    cuf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (cuf.g) {
+                    cuf.c(obj, j, b);
+                    return;
+                } else {
+                    cuf.d(obj, j, b);
+                    return;
+                }
+            default:
+                if (cuf.g) {
+                    cuf.c(obj, j, b);
+                    return;
+                } else {
+                    cuf.d(obj, j, b);
+                    return;
+                }
+        }
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                return;
+        }
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                return;
+        }
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (cuf.g) {
+                    return cuf.j(obj, j);
+                }
+                return cuf.k(obj, j);
+            default:
+                if (cuf.g) {
+                    return cuf.j(obj, j);
+                }
+                return cuf.k(obj, j);
+        }
+    }
+}

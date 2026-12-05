@@ -1,88 +1,49 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.ui.Components.r;
-public final class qu5 extends TextureView {
-    public final byte a;
-    public final Object b;
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
+public final class qu5 implements gld {
+    public String a;
 
-    public qu5(byte b, Context context, Object obj) {
-        super(context);
-        this.a = b;
-        this.b = obj;
+    public qu5(String str) {
+        this.a = str;
     }
 
     @Override
-    public final void invalidate() {
-        su9 su9Var;
-        switch (this.a) {
-            case 0:
-                r rVar = (r) this.b;
-                if (!rVar.K0 && (su9Var = rVar.S) != null && su9Var.a == 3) {
-                    rVar.K0 = true;
-                    try {
-                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        rVar.B();
-                    } finally {
-                        rVar.K0 = false;
-                    }
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.a;
+        ContentResolver contentResolver = fjd.g.getContentResolver();
+        Uri uri = nuf.a;
+        synchronized (nuf.class) {
+            nuf.c(contentResolver);
+            obj = nuf.k;
+        }
+        HashMap hashMap = nuf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) nuf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
+        } else {
+            String b = nuf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (nuf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!nuf.d.matcher(b).matches()) {
+                    Log.w("Gservices", a10.j("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
                 }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+                nuf.e(obj, hashMap, str, bool);
+                z = z2;
+            }
+            bool = bool2;
+            nuf.e(obj, hashMap, str, bool);
+            z = z2;
         }
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                return;
-            case 2:
-                eva evaVar = (eva) this.b;
-                setMeasuredDimension(evaVar.g, evaVar.h);
-                return;
-            default:
-                super.onMeasure(i, i2);
-                return;
-        }
-    }
-
-    @Override
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                mi4 mi4Var = ((ce8) this.b).m0;
-                if (mi4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    wm0 wm0Var = mi4Var.J;
-                    if (wm0Var != null) {
-                        Matrix matrix2 = wm0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        wm0Var.c(matrix2);
-                        mi4Var.b(false, false, false);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                super.setTransform(matrix);
-                return;
-        }
+        return Boolean.valueOf(z);
     }
 }

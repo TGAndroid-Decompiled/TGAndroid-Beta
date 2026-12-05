@@ -1,36 +1,29 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.Comparator;
-public final class xqd extends twd implements Serializable {
-    public final Comparator a;
+import java.util.AbstractMap;
+public final class xqd extends bnd {
+    public final crd h;
 
-    public xqd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    public xqd(crd crdVar) {
+        super((byte) 0);
+        this.h = crdVar;
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
+    public final Object get(int i) {
+        crd crdVar = this.h;
+        xff.a(i, crdVar.r ? 1 : 0);
+        Object[] objArr = crdVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof xqd) {
-            return this.a.equals(((xqd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

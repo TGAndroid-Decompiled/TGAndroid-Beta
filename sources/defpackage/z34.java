@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
-public final class z34 extends FrameLayout implements ptb {
+public final class z34 extends FrameLayout implements evb {
     public final ImageView a;
     public final TextView b;
     public final RadialProgressView c;
@@ -18,25 +18,25 @@ public final class z34 extends FrameLayout implements ptb {
     public z34(s44 s44Var, Context context) {
         super(context);
         this.e = s44Var;
-        tub tubVar = uub.a;
+        iwb iwbVar = jwb.a;
         ImageView imageView = new ImageView(getContext());
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
         imageView.setImageResource(2131231221);
-        int i = wtb.Df;
-        stb stbVar = s44Var.a2;
-        uub.s(imageView, i, stbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, sye.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        int i = lvb.Df;
+        hvb hvbVar = s44Var.a2;
+        jwb.s(imageView, i, hvbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, j0f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
         TextView textView = new TextView(getContext());
         this.b = textView;
-        en4.u(16.0f, 2131747925, 1, textView, null);
-        uub.X(textView, i, stbVar);
-        addView(textView, sye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
-        RadialProgressView radialProgressView = new RadialProgressView(context, stbVar);
+        tg4.v(16.0f, 2131747885, 1, textView, null);
+        jwb.X(textView, i, hvbVar);
+        addView(textView, j0f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, hvbVar);
         this.c = radialProgressView;
         radialProgressView.setVisibility(8);
-        radialProgressView.setProgressColor(s44Var.x(wtb.h6));
-        addView(radialProgressView, sye.e(-2, -2, 17));
+        radialProgressView.setProgressColor(s44Var.x(lvb.h6));
+        addView(radialProgressView, j0f.e(-2, -2, 17));
     }
 
     public final void a(boolean z) {
@@ -70,7 +70,7 @@ public final class z34 extends FrameLayout implements ptb {
         s44 s44Var = this.e;
         int measuredHeight = s44Var.i0.getMeasuredHeight();
         if (!this.d) {
-            M = (int) (op8.D(8.0f, measuredHeight - s44Var.c1, 3) * 1.7f);
+            M = (int) (xq8.D(8.0f, measuredHeight - s44Var.c1, 3) * 1.7f);
         } else {
             M = measuredHeight - pl.M(80.0f);
         }
@@ -80,10 +80,10 @@ public final class z34 extends FrameLayout implements ptb {
     @Override
     public final void updateColors() {
         try {
-            this.c.setProgressColor(this.e.x(wtb.h6));
+            this.c.setProgressColor(this.e.x(lvb.h6));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 

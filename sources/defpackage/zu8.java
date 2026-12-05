@@ -1,36 +1,44 @@
 package defpackage;
+public final class zu8 {
+    public static final yu8 Companion = new Object();
+    public final int a;
+    public final String b;
 
-import android.app.Activity;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
-public final class zu8 implements View.OnClickListener {
-    public final byte a;
-    public final ProfileActivity b;
-    public final String c;
-
-    public zu8(ProfileActivity profileActivity, String str, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+    public zu8(int i, int i2, String str) {
+        if (3 == (i & 3)) {
+            this.a = i2;
+            this.b = str;
+            return;
+        }
+        l4f.a(i, 3, xu8.a.d());
+        throw null;
     }
 
-    @Override
-    public final void onClick(View view) {
-        byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.a7;
-                Activity parentActivity = profileActivity.getParentActivity();
-                l11.u(parentActivity, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                return;
-            default:
-                RectF rectF2 = ProfileActivity.a7;
-                Activity parentActivity2 = profileActivity.getParentActivity();
-                l11.u(parentActivity2, "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof zu8)) {
+            return false;
+        }
+        zu8 zu8Var = (zu8) obj;
+        if (this.a == zu8Var.a && yv5.a(this.b, zu8Var.b)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public zu8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

@@ -8,9 +8,9 @@ public final class k71 extends v81 {
     public final byte I = 1;
     public final Object J;
 
-    public k71(ch3 ch3Var, Context context, e eVar) {
+    public k71(bh3 bh3Var, Context context, e eVar) {
         super(context, eVar, null, null);
-        this.J = ch3Var;
+        this.J = bh3Var;
     }
 
     public final void f(boolean z) {
@@ -30,7 +30,7 @@ public final class k71 extends v81 {
     public final void onMeasure(int i, int i2) {
         switch (this.I) {
             case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((ch3) this.J).m1 - a.getCurrentActionBarHeight()) - pl.m, 1073741824));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((bh3) this.J).m1 - a.getCurrentActionBarHeight()) - pl.m, 1073741824));
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -38,8 +38,8 @@ public final class k71 extends v81 {
         }
     }
 
-    public k71(y71 y71Var, Context context, y71 y71Var2, f25 f25Var, nqa nqaVar) {
-        super(context, y71Var2, f25Var, nqaVar);
+    public k71(y71 y71Var, Context context, y71 y71Var2, n25 n25Var, tra traVar) {
+        super(context, y71Var2, n25Var, traVar);
         this.J = y71Var;
     }
 }

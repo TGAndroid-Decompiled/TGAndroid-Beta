@@ -1,18 +1,12 @@
 package defpackage;
 
-import java.util.ArrayList;
-public abstract class kwe {
-    public static final Object a(Object obj, Object obj2) {
-        if (obj == null) {
-            return obj2;
-        }
-        if (obj instanceof ArrayList) {
-            ((ArrayList) obj).add(obj2);
-            return obj;
-        }
-        ArrayList arrayList = new ArrayList(4);
-        arrayList.add(obj);
-        arrayList.add(obj2);
-        return arrayList;
+import java.io.IOException;
+public final class kwe extends IOException {
+    public kwe(java.lang.String r3, java.lang.IndexOutOfBoundsException r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.kwe.<init>(java.lang.String, java.lang.IndexOutOfBoundsException):void");
+    }
+
+    public kwe(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 }

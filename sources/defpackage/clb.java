@@ -1,256 +1,78 @@
 package defpackage;
 
-import android.app.SearchableInfo;
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.database.Cursor;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import androidx.appcompat.widget.SearchView;
-import java.util.List;
-import java.util.WeakHashMap;
-public final class clb extends v63 implements View.OnClickListener {
-    public static final int O = 0;
-    public final WeakHashMap E;
-    public final int F;
-    public byte G;
-    public ColorStateList H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public final int n;
-    public final int r;
-    public final LayoutInflater s;
-    public final SearchView w;
-    public final SearchableInfo x;
-    public final Context y;
+import java.util.Arrays;
+public final class clb extends Drawable {
+    public am0 a;
+    public int b;
+    public int c;
+    public int f;
+    public a35 j;
+    public boolean l;
+    public float m;
+    public float d = 1.0f;
+    public final RectF e = new RectF();
+    public final Paint g = new Paint(1);
+    public final d35 h = new d35();
+    public final float[] i = new float[8];
+    public int k = jwb.b;
 
-    public clb(Context context, SearchView searchView, SearchableInfo searchableInfo, WeakHashMap weakHashMap) {
-        int suggestionRowLayout = searchView.getSuggestionRowLayout();
-        this.b = true;
-        this.c = null;
-        this.a = false;
-        this.d = -1;
-        this.e = new t63(this);
-        this.f = new u63(this, (byte) 0);
-        this.r = suggestionRowLayout;
-        this.n = suggestionRowLayout;
-        this.s = (LayoutInflater) context.getSystemService("layout_inflater");
-        this.G = (byte) 1;
-        this.I = -1;
-        this.J = -1;
-        this.K = -1;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.w = searchView;
-        this.x = searchableInfo;
-        this.F = searchView.getSuggestionCommitIconResId();
-        this.y = context;
-        this.E = weakHashMap;
-    }
-
-    public static String g(Cursor cursor, int i) {
-        if (i == -1) {
-            return null;
+    public final void a() {
+        this.k = jwb.b;
+        am0 am0Var = this.a;
+        if (am0Var == null) {
+            return;
         }
-        try {
-            return cursor.getString(i);
-        } catch (Exception e) {
-            Log.e("SuggestionsAdapter", "unexpected error retrieving valid column from cursor, did the remote process die?", e);
-            return null;
-        }
+        this.b = lvb.p1(this.d, am0Var.V());
+        this.c = lvb.p1(this.d, this.a.w0());
+        this.j = new a35(pl.O(1.0f), this.b, pl.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 
     @Override
-    public final void a(android.view.View r21, android.database.Cursor r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.clb.a(android.view.View, android.database.Cursor):void");
-    }
-
-    @Override
-    public final void b(Cursor cursor) {
-        try {
-            super.b(cursor);
-            if (cursor != null) {
-                this.I = cursor.getColumnIndex("suggest_text_1");
-                this.J = cursor.getColumnIndex("suggest_text_2");
-                this.K = cursor.getColumnIndex("suggest_text_2_url");
-                this.L = cursor.getColumnIndex("suggest_icon_1");
-                this.M = cursor.getColumnIndex("suggest_icon_2");
-                this.N = cursor.getColumnIndex("suggest_flags");
-            }
-        } catch (Exception e) {
-            Log.e("SuggestionsAdapter", "error changing cursor and caching columns", e);
-        }
-    }
-
-    @Override
-    public final String c(Cursor cursor) {
-        String g;
-        String g2;
-        if (cursor != null) {
-            String g3 = g(cursor, cursor.getColumnIndex("suggest_intent_query"));
-            if (g3 != null) {
-                return g3;
-            }
-            SearchableInfo searchableInfo = this.x;
-            if (searchableInfo.shouldRewriteQueryFromData() && (g2 = g(cursor, cursor.getColumnIndex("suggest_intent_data"))) != null) {
-                return g2;
-            }
-            if (searchableInfo.shouldRewriteQueryFromText() && (g = g(cursor, cursor.getColumnIndex("suggest_text_1"))) != null) {
-                return g;
-            }
-            return null;
-        }
-        return null;
-    }
-
-    public final Drawable d(Uri uri) {
-        int parseInt;
-        String authority = uri.getAuthority();
-        if (!TextUtils.isEmpty(authority)) {
+    public final void draw(Canvas canvas) {
+        if (this.k != jwb.b) {
             try {
-                Resources resourcesForApplication = this.y.getPackageManager().getResourcesForApplication(authority);
-                List<String> pathSegments = uri.getPathSegments();
-                if (pathSegments != null) {
-                    int size = pathSegments.size();
-                    if (size == 1) {
-                        try {
-                            parseInt = Integer.parseInt(pathSegments.get(0));
-                        } catch (NumberFormatException unused) {
-                            cqa.j(uri, "Single path segment is not a resource ID: ");
-                            return null;
-                        }
-                    } else if (size == 2) {
-                        parseInt = resourcesForApplication.getIdentifier(pathSegments.get(1), pathSegments.get(0), authority);
-                    } else {
-                        cqa.j(uri, "More than two path segments: ");
-                        return null;
-                    }
-                    if (parseInt != 0) {
-                        return resourcesForApplication.getDrawable(parseInt);
-                    }
-                    cqa.j(uri, "No resource found for: ");
-                    return null;
-                }
-                cqa.j(uri, "No path: ");
-                return null;
-            } catch (PackageManager.NameNotFoundException unused2) {
-                cqa.j(uri, "No package found for authority: ");
-                return null;
+                a();
+            } catch (Exception e) {
+                ef4.g(e, true);
             }
         }
-        cqa.j(uri, "No authority: ");
-        return null;
-    }
-
-    public final android.graphics.drawable.Drawable e(java.lang.String r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.clb.e(java.lang.String):android.graphics.drawable.Drawable");
-    }
-
-    public final Cursor f(SearchableInfo searchableInfo, String str) {
-        String suggestAuthority;
-        String[] strArr = null;
-        if (searchableInfo == null || (suggestAuthority = searchableInfo.getSuggestAuthority()) == null) {
-            return null;
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
+        RectF rectF = this.e;
+        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
+        if (this.l) {
+            rectF.set(getBounds());
+            min = this.m;
         }
-        Uri.Builder fragment = new Uri.Builder().scheme("content").authority(suggestAuthority).query("").fragment("");
-        String suggestPath = searchableInfo.getSuggestPath();
-        if (suggestPath != null) {
-            fragment.appendEncodedPath(suggestPath);
+        Paint paint = this.g;
+        if (Color.alpha(paint.getColor()) > 0) {
+            canvas.drawCircle(centerX, centerY, min, paint);
         }
-        fragment.appendPath("search_suggest_query");
-        String suggestSelection = searchableInfo.getSuggestSelection();
-        if (suggestSelection != null) {
-            strArr = new String[]{str};
-        } else {
-            fragment.appendPath(str);
-        }
-        String[] strArr2 = strArr;
-        fragment.appendQueryParameter("limit", String.valueOf(50));
-        return this.y.getContentResolver().query(fragment.build(), null, suggestSelection, strArr2, null);
-    }
-
-    @Override
-    public final View getDropDownView(int i, View view, ViewGroup viewGroup) {
-        try {
-            return super.getDropDownView(i, view, viewGroup);
-        } catch (RuntimeException e) {
-            Log.w("SuggestionsAdapter", "Search suggestions cursor threw exception.", e);
-            View inflate = this.s.inflate(this.r, viewGroup, false);
-            if (inflate != null) {
-                ((blb) inflate.getTag()).a.setText(e.toString());
-            }
-            return inflate;
+        if (this.j != null) {
+            Arrays.fill(this.i, min);
+            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
         }
     }
 
     @Override
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        try {
-            return super.getView(i, view, viewGroup);
-        } catch (RuntimeException e) {
-            Log.w("SuggestionsAdapter", "Search suggestions cursor threw exception.", e);
-            View inflate = this.s.inflate(this.n, viewGroup, false);
-            inflate.setTag(new blb(inflate));
-            ((ImageView) inflate.findViewById(2131296422)).setImageResource(this.F);
-            ((blb) inflate.getTag()).a.setText(e.toString());
-            return inflate;
-        }
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final boolean hasStableIds() {
-        return false;
+    public final void setAlpha(int i) {
+        this.d = i / 255.0f;
+        a();
     }
 
     @Override
-    public final void notifyDataSetChanged() {
-        Bundle bundle;
-        super.notifyDataSetChanged();
-        Cursor cursor = this.c;
-        if (cursor != null) {
-            bundle = cursor.getExtras();
-        } else {
-            bundle = null;
-        }
-        if (bundle != null) {
-            bundle.getBoolean("in_progress");
-        }
-    }
-
-    @Override
-    public final void notifyDataSetInvalidated() {
-        Bundle bundle;
-        super.notifyDataSetInvalidated();
-        Cursor cursor = this.c;
-        if (cursor != null) {
-            bundle = cursor.getExtras();
-        } else {
-            bundle = null;
-        }
-        if (bundle != null) {
-            bundle.getBoolean("in_progress");
-        }
-    }
-
-    @Override
-    public final void onClick(View view) {
-        Object tag = view.getTag();
-        if (tag instanceof CharSequence) {
-            this.w.o((CharSequence) tag);
-        }
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

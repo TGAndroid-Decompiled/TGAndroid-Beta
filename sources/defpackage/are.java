@@ -1,63 +1,131 @@
 package defpackage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-public abstract class are {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr);
-            deflaterOutputStream.close();
-            deflater.end();
-            return byteArrayOutputStream.toByteArray();
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
-        }
+import java.util.Arrays;
+public final class are extends pse {
+    public final mne a;
+
+    public are(mne mneVar) {
+        this.a = mneVar;
     }
 
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read >= 0) {
-                i2 += read;
-            } else {
-                knb.g(ep9.j(i, "Not enough bytes to read: "));
-                return null;
+    @Override
+    public final int compareTo(Object obj) {
+        pse pseVar = (pse) obj;
+        int zza = pseVar.zza();
+        int c = pse.c((byte) 64);
+        if (c != zza) {
+            return c - pseVar.zza();
+        }
+        mne mneVar = ((are) pseVar).a;
+        mne mneVar2 = this.a;
+        byte[] bArr = mneVar2.b;
+        int length = bArr.length;
+        byte[] bArr2 = mneVar.b;
+        if (length != bArr2.length) {
+            return bArr.length - bArr2.length;
+        }
+        return nle.a.compare(mneVar2.p(), mneVar.p());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || are.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((are) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(pse.c((byte) 64)), this.a});
+    }
+
+    public final String toString() {
+        lje ljeVar;
+        int i;
+        boolean z;
+        rje rjeVar = ike.d;
+        ike ikeVar = rjeVar.c;
+        if (ikeVar == null) {
+            lje ljeVar2 = rjeVar.a;
+            char[] cArr = ljeVar2.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 < cArr.length) {
+                    char c = cArr[i2];
+                    if (c >= 'a' && c <= 'z') {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < cArr.length) {
+                                char c2 = cArr[i3];
+                                if (c2 >= 'A' && c2 <= 'Z') {
+                                    z = true;
+                                    break;
+                                }
+                                i3++;
+                            } else {
+                                z = false;
+                                break;
+                            }
+                        }
+                        if (!z) {
+                            char[] cArr2 = new char[cArr.length];
+                            for (int i4 = 0; i4 < cArr.length; i4++) {
+                                char c3 = cArr[i4];
+                                if (c3 >= 97 && c3 <= 122) {
+                                    c3 ^= 32;
+                                }
+                                cArr2[i4] = (char) c3;
+                            }
+                            ljeVar = new lje(ljeVar2.a.concat(".upperCase()"), cArr2);
+                            byte[] bArr = ljeVar.g;
+                            if (ljeVar2.h && !ljeVar.h) {
+                                byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+                                for (i = 65; i <= 90; i++) {
+                                    int i5 = i | 32;
+                                    byte b = bArr[i];
+                                    byte b2 = bArr[i5];
+                                    if (b == -1) {
+                                        copyOf[i] = b2;
+                                    } else {
+                                        char c4 = (char) i;
+                                        char c5 = (char) i5;
+                                        if (b2 == -1) {
+                                            copyOf[i5] = b;
+                                        } else {
+                                            xob.c(qdf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
+                                            return null;
+                                        }
+                                    }
+                                }
+                                ljeVar = new lje(ljeVar.a.concat(".ignoreCase()"), ljeVar.b, copyOf, true);
+                            }
+                        } else {
+                            xob.c("Cannot call upperCase() on a mixed-case alphabet");
+                            return null;
+                        }
+                    } else {
+                        i2++;
+                    }
+                } else {
+                    ljeVar = ljeVar2;
+                    break;
+                }
             }
+            if (ljeVar == ljeVar2) {
+                ikeVar = rjeVar;
+            } else {
+                ikeVar = new rje(ljeVar);
+            }
+            rjeVar.c = ikeVar;
         }
-        return bArr;
+        byte[] p = this.a.p();
+        return wx6.o("h'", ikeVar.c(p.length, p), "'");
     }
 
-    public static byte[] c(java.io.FileInputStream r8, int r9, int r10) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.are.c(java.io.FileInputStream, int, int):byte[]");
-    }
-
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
-    }
-
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
+    @Override
+    public final int zza() {
+        return pse.c((byte) 64);
     }
 }

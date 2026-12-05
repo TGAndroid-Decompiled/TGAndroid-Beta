@@ -38,7 +38,7 @@ public final class lc1 implements TextWatcher {
             i = -1;
         }
         vnVar.setTextColor(i);
-        if (qc1Var.x > captionLimit && !ygc.h(qc1Var.V).p() && qc1Var.x < qc1Var.getCaptionPremiumLimit() && qc1Var.x > this.a && (qc1Var.e() || ah7.s1(qc1Var.V).N3())) {
+        if (qc1Var.x > captionLimit && !nic.h(qc1Var.V).p() && qc1Var.x < qc1Var.getCaptionPremiumLimit() && qc1Var.x > this.a && (qc1Var.e() || kh7.s1(qc1Var.V).N3())) {
             int i3 = -qc1Var.O;
             qc1Var.O = i3;
             pl.C3(i3, vnVar, null);
@@ -80,24 +80,24 @@ public final class lc1 implements TextWatcher {
         kc1 kc1Var = qc1Var.f;
         if (!kc1Var.getEditText().h) {
             if (qc1Var.N == null) {
-                mc1 mc1Var = new mc1(qc1Var, qc1Var.getContext(), qc1Var.y, LaunchActivity.Q(), new x73(), (byte) 0);
+                mc1 mc1Var = new mc1(qc1Var, qc1Var.getContext(), qc1Var.y, LaunchActivity.Q(), new w73(), (byte) 0);
                 qc1Var.N = mc1Var;
                 qc1Var.U = new vm0(qc1Var.P, mc1Var, 0, false);
-                qc1Var.N.p(new if9(qc1Var, (byte) 14));
+                qc1Var.N.p(new ng9(qc1Var, (byte) 15));
                 jm0 jm0Var = qc1Var.h0;
                 if (jm0Var != null) {
                     mc1 mc1Var2 = qc1Var.N;
                     hm0 c = jm0Var.c(mc1Var2, null, false);
-                    c.q(h0e.i(qc1Var.a));
+                    c.q(x1e.i(qc1Var.a));
                     mc1Var2.setBackgroundDrawable(c);
                 }
-                qc1Var.b.addView(qc1Var.N, sye.e(-1, -1, 83));
+                qc1Var.b.addView(qc1Var.N, j0f.e(-1, -1, 83));
                 qc1Var.w();
             }
             if (qc1Var.N.getAdapter() != null) {
-                q57 adapter = qc1Var.N.getAdapter();
-                ah7.s1(qc1Var.V).X1(Long.valueOf(qc1Var.y));
-                TLRPC.Chat M0 = ah7.s1(qc1Var.V).M0(Long.valueOf(-qc1Var.y));
+                a67 adapter = qc1Var.N.getAdapter();
+                kh7.s1(qc1Var.V).X1(Long.valueOf(qc1Var.y));
+                TLRPC.Chat M0 = kh7.s1(qc1Var.V).M0(Long.valueOf(-qc1Var.y));
                 adapter.getClass();
                 adapter.m0 = M0;
                 qc1Var.N.getAdapter().U(charSequence, kc1Var.getEditText().getSelectionStart(), null, false, false);

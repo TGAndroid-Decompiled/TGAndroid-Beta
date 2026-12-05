@@ -1,110 +1,55 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class oh4 extends FrameLayout {
-    public final TextView a;
-    public final ImageView b;
-    public boolean c;
+import org.telegram.tgnet.TLRPC;
+public final class oh4 implements nd, jd9 {
+    public final byte a;
+    public final ri4 b;
 
-    public oh4(Context context) {
-        super(context);
-        int i;
-        int i2;
-        int i3;
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        uub.X(textView, wtb.q6, null);
-        zt2.q(16.0f, 1, 2131751670, textView, null);
-        if (qf6.a0) {
-            i = 5;
-        } else {
-            i = 3;
-        }
-        textView.setGravity(i);
-        if (qf6.a0) {
-            i3 = 16;
-            i2 = 0;
-        } else {
-            i2 = 16;
-            i3 = 0;
-        }
-        textView.setPadding(i3, 0, i2, 0);
-        boolean z = qf6.a0;
-        if (z) {
-            f = 0.0f;
-        } else {
-            f = 64.0f;
-        }
-        if (z) {
-            f2 = 64.0f;
-        } else {
-            f2 = 0.0f;
-        }
-        addView(textView, sye.d(-1, -2.0f, 23, f, 0.0f, f2, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        Drawable drawable = context.getResources().getDrawable(2131232579);
-        Drawable drawable2 = context.getResources().getDrawable(2131232580);
-        int i4 = wtb.Fi;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        uub.x(this, drawable, i4, null, mode);
-        uub.x(this, drawable2, wtb.k7, null, mode);
-        imageView.setImageDrawable(new qo2(drawable, drawable2));
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        boolean z2 = qf6.a0;
-        int i5 = (z2 ? 5 : 3) | 16;
-        if (z2) {
-            f3 = 0.0f;
-        } else {
-            f3 = 16.0f;
-        }
-        if (z2) {
-            f4 = 16.0f;
-        } else {
-            f4 = 0.0f;
-        }
-        addView(imageView, sye.d(32, 32.0f, i5, f3, 0.0f, f4, 0.0f));
+    public oh4(ri4 ri4Var, byte b) {
+        this.a = b;
+        this.b = ri4Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            TextView textView = this.a;
-            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), wtb.j0);
+    public final boolean c(int i, View view) {
+        ri4 ri4Var = this.b;
+        ii4 ii4Var = (ii4) ri4Var.Q.get(i);
+        if (ii4Var != null && (view instanceof kic)) {
+            kic kicVar = (kic) view;
+            ri4Var.B0(ii4Var, kicVar.getName(), kicVar.getCurrentObject(), ii4Var.g);
+            return true;
         }
+        return false;
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(45.0f), 1073741824));
-    }
-
-    @Override
-    public final void setEnabled(boolean z) {
-        float f;
-        super.setEnabled(z);
-        float f2 = 0.5f;
-        if (z) {
-            f = 1.0f;
-        } else {
-            f = 0.5f;
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        ri4 ri4Var = this.b;
+        switch (b) {
+            case 0:
+                ri4Var.w0();
+                return;
+            case 1:
+            default:
+                ri4Var.finishFragment();
+                return;
+            case 2:
+                qd qdVar2 = null;
+                if (ri4Var.getParentActivity() != null) {
+                    qd qdVar3 = new qd(3, null, ri4Var.getParentActivity());
+                    qdVar3.j0 = false;
+                    qdVar3.show();
+                    qdVar2 = qdVar3;
+                }
+                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
+                tL_messages_updateDialogFilter.id = ri4Var.r.a;
+                ri4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new ry3(ri4Var, qdVar2, (byte) 2));
+                return;
+            case 3:
+                ri4Var.w0();
+                return;
         }
-        this.a.setAlpha(f);
-        if (z) {
-            f2 = 1.0f;
-        }
-        this.b.setAlpha(f2);
     }
 }

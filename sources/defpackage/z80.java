@@ -37,7 +37,7 @@ public final class z80 {
         if (this.i == null) {
             sb.append(" displayVersion");
         }
-        knb.g(zt2.n("Missing required properties:", sb));
+        xob.c(zt2.n("Missing required properties:", sb));
         return null;
     }
 }

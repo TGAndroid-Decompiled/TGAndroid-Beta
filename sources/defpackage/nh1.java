@@ -1,30 +1,23 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-public final class nh1 extends bec {
-    public static final int b = 0;
+public final class nh1 extends pj5 {
+    public final ya6 r;
 
-    static {
-        bec.h(new bec());
-    }
-
-    @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        oh1 oh1Var = (oh1) view;
-        CharSequence charSequence = cecVar.m;
-        CharSequence charSequence2 = cecVar.n;
-        oh1Var.setText(charSequence);
-        oh1Var.r.setText(charSequence2);
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new oh1(context, stbVar);
-    }
-
-    @Override
-    public final boolean f() {
-        return false;
+    public nh1(Context context, hvb hvbVar) {
+        super(context, hvbVar);
+        int i;
+        ya6 ya6Var = new ya6(context, hvbVar);
+        this.r = ya6Var;
+        ya6Var.setTextSize(1, 14.0f);
+        jwb.X(ya6Var, lvb.z6, hvbVar);
+        jwb.G(ya6Var, lvb.L6, hvbVar);
+        ya6Var.setPadding(pl.M(4.0f), 0, pl.M(4.0f), 0);
+        if (ag6.a0) {
+            i = 3;
+        } else {
+            i = 5;
+        }
+        addView(ya6Var, j0f.d(-2, -2.0f, i | 48, 10.0f, 14.0f, 10.0f, 0.0f));
     }
 }

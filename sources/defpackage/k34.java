@@ -19,20 +19,20 @@ import java.util.HashSet;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class k34 extends FrameLayout implements ptb, as7 {
+public final class k34 extends FrameLayout implements evb, nt7 {
     public Paint E;
     public byte F;
     public AnimatorSet G;
     public final s44 H;
     public int a;
     public int b;
-    public final o79 c;
-    public final ura d;
+    public final x89 c;
+    public final gta d;
     public final TextView e;
     public final FrameLayout f;
     public final TextView h;
     public final TextView n;
-    public final up8 r;
+    public final dr8 r;
     public TLRPC.TL_inputStickerSetID s;
     public TLRPC.TL_inputStickerSetID w;
     public g34 x;
@@ -41,84 +41,84 @@ public final class k34 extends FrameLayout implements ptb, as7 {
     public k34(s44 s44Var, Context context) {
         super(context);
         this.H = s44Var;
-        tub tubVar = uub.a;
+        iwb iwbVar = jwb.a;
         ?? imageView = new ImageView(context);
         this.c = imageView;
         imageView.f(2131624312, 24, 24, null);
-        int i = wtb.Lf;
-        stb stbVar = s44Var.a2;
-        uub.s(imageView, i, stbVar, PorterDuff.Mode.SRC_ATOP);
-        addView((View) imageView, sye.i(20.0f, 20.0f, 8388611, 10.0f, 15.0f, 0.0f, 0.0f));
-        ura uraVar = new ura(context);
-        this.d = uraVar;
-        uraVar.setTextSize(15);
-        uub.W(uraVar, i, stbVar);
-        uraVar.setTypeface(pl.o());
-        uraVar.setOnClickListener(new j34(this, (byte) 0));
+        int i = lvb.Lf;
+        hvb hvbVar = s44Var.a2;
+        jwb.s(imageView, i, hvbVar, PorterDuff.Mode.SRC_ATOP);
+        addView((View) imageView, j0f.i(20.0f, 20.0f, 8388611, 10.0f, 15.0f, 0.0f, 0.0f));
+        gta gtaVar = new gta(context);
+        this.d = gtaVar;
+        gtaVar.setTextSize(15);
+        jwb.W(gtaVar, i, hvbVar);
+        gtaVar.setTypeface(pl.o());
+        gtaVar.setOnClickListener(new j34(this, (byte) 0));
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 11.0f);
-        uub.X(textView, i, stbVar);
+        jwb.X(textView, i, hvbVar);
         textView.setTypeface(pl.o());
         int M = pl.M(8.0f);
-        int i2 = wtb.Ef;
-        ShapeDrawable b0 = wtb.b0(M, wtb.p1(0.12f, s44Var.x(i2)));
-        qub K = uub.K(0.12f, i2);
+        int i2 = lvb.Ef;
+        ShapeDrawable b0 = lvb.b0(M, lvb.p1(0.12f, s44Var.x(i2)));
+        fwb K = jwb.K(0.12f, i2);
         textView.setBackground(b0);
-        uub.j(textView, b0, K, null, stbVar);
+        jwb.j(textView, b0, K, null, hvbVar);
         textView.setPadding(pl.M(6.0f), pl.M(1.5f), pl.M(6.0f), pl.M(1.5f));
-        textView.setText(qf6.M0(2131749190, null));
-        uraVar.setEllipsizeByGradient(true);
-        addView(uraVar, sye.i(-2.0f, -1.0f, 8388611, 15.0f, 15.0f, 0.0f, 0.0f));
-        addView(textView, sye.i(-2.0f, -2.0f, 8388611, 15.0f, 10.0f, 0.0f, 0.0f));
+        textView.setText(ag6.M0(2131749190, null));
+        gtaVar.setEllipsizeByGradient(true);
+        addView(gtaVar, j0f.i(-2.0f, -1.0f, 8388611, 15.0f, 15.0f, 0.0f, 0.0f));
+        addView(textView, j0f.i(-2.0f, -2.0f, 8388611, 15.0f, 10.0f, 0.0f, 0.0f));
         FrameLayout frameLayout = new FrameLayout(context);
         this.f = frameLayout;
         frameLayout.setPadding(pl.M(11.0f), pl.M(11.0f), pl.M(11.0f), 0);
         frameLayout.setClipToPadding(false);
         frameLayout.setOnClickListener(new j34(this, (byte) 1));
-        addView(frameLayout, sye.h(-2.0f, -1.0f, 8388725));
+        addView(frameLayout, j0f.h(-2.0f, -1.0f, 8388725));
         TextView textView2 = new TextView(context);
         this.h = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(pl.o());
-        textView2.setText(qf6.M0(2131754479, null));
-        uub.X(textView2, wtb.Ji, stbVar);
-        int i3 = wtb.Fi;
-        textView2.setBackground(otb.d(s44Var.x(i3), s44Var.x(wtb.Hi), 16.0f));
+        textView2.setText(ag6.M0(2131754479, null));
+        jwb.X(textView2, lvb.Ji, hvbVar);
+        int i3 = lvb.Fi;
+        textView2.setBackground(dvb.d(s44Var.x(i3), s44Var.x(lvb.Hi), 16.0f));
         textView2.setPadding(pl.M(14.0f), 0, pl.M(14.0f), 0);
         textView2.setGravity(17);
         textView2.setOnClickListener(new j34(this, (byte) 2));
-        frameLayout.addView(textView2, sye.h(-2.0f, 26.0f, 8388661));
+        frameLayout.addView(textView2, j0f.h(-2.0f, 26.0f, 8388661));
         TextView textView3 = new TextView(context);
         this.n = textView3;
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(pl.o());
-        textView3.setText(qf6.M0(2131744495, null));
-        uub.X(textView3, wtb.Ii, stbVar);
-        textView3.setBackground(otb.d(0, s44Var.x(i3) & 452984831, 16.0f));
+        textView3.setText(ag6.M0(2131744453, null));
+        jwb.X(textView3, lvb.Ii, hvbVar);
+        textView3.setBackground(dvb.d(0, s44Var.x(i3) & 452984831, 16.0f));
         textView3.setPadding(pl.M(12.0f), 0, pl.M(12.0f), 0);
         textView3.setGravity(17);
         textView3.setTranslationX(pl.M(4.0f));
         textView3.setOnClickListener(new j34(this, (byte) 3));
-        frameLayout.addView(textView3, sye.h(-2.0f, 26.0f, 8388661));
-        up8 up8Var = new up8(pl.M(16.0f), stbVar, context, false);
-        this.r = up8Var;
-        up8Var.setIcon(2131624312);
-        up8Var.b(qf6.M0(2131743514, null), new j34(this, (byte) 4), false);
+        frameLayout.addView(textView3, j0f.h(-2.0f, 26.0f, 8388661));
+        dr8 dr8Var = new dr8(pl.M(16.0f), hvbVar, context, false);
+        this.r = dr8Var;
+        dr8Var.setIcon(2131624312);
+        dr8Var.b(ag6.M0(2131743472, null), new j34(this, (byte) 4), false);
         try {
-            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) up8Var.getIconView().getLayoutParams();
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) dr8Var.getIconView().getLayoutParams();
             marginLayoutParams.leftMargin = pl.M(1.0f);
             marginLayoutParams.topMargin = pl.M(1.0f);
             int M2 = pl.M(20.0f);
             marginLayoutParams.height = M2;
             marginLayoutParams.width = M2;
-            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) up8Var.getTextView().getLayoutParams();
+            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) dr8Var.getTextView().getLayoutParams();
             marginLayoutParams2.leftMargin = pl.M(5.0f);
             marginLayoutParams2.topMargin = pl.M(-0.5f);
-            up8Var.getChildAt(0).setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
+            dr8Var.getChildAt(0).setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
         } catch (Exception unused) {
         }
-        this.f.addView(this.r, sye.h(-2.0f, 26.0f, 8388661));
+        this.f.addView(this.r, j0f.h(-2.0f, 26.0f, 8388661));
         setWillNotDraw(false);
     }
 
@@ -169,7 +169,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
         } else {
             z2 = true;
         }
-        if (!this.x.e && !ygc.h(s44Var.d1).p() && !s44Var.V0) {
+        if (!this.x.e && !nic.h(s44Var.d1).p() && !s44Var.V0) {
             b = 1;
         } else if (this.x.g) {
             if (z2) {
@@ -204,8 +204,8 @@ public final class k34 extends FrameLayout implements ptb, as7 {
         } else {
             z5 = false;
         }
-        up8 up8Var = this.r;
-        up8Var.setEnabled(z5);
+        dr8 dr8Var = this.r;
+        dr8Var.setEnabled(z5);
         if (b == 2) {
             z6 = true;
         } else {
@@ -220,8 +220,8 @@ public final class k34 extends FrameLayout implements ptb, as7 {
         }
         TextView textView2 = this.n;
         textView2.setEnabled(z7);
-        ura uraVar = this.d;
-        o79 o79Var = this.c;
+        gta gtaVar = this.d;
+        x89 x89Var = this.c;
         if (z) {
             AnimatorSet animatorSet2 = new AnimatorSet();
             this.G = animatorSet2;
@@ -235,7 +235,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             float[] fArr = new float[1];
             fArr[c] = f13;
             Property property = FrameLayout.TRANSLATION_X;
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(o79Var, property, fArr);
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(x89Var, property, fArr);
             if (b == 1) {
                 f14 = 1.0f;
             } else {
@@ -244,7 +244,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             float[] fArr2 = new float[1];
             fArr2[c] = f14;
             Property property2 = FrameLayout.ALPHA;
-            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(o79Var, property2, fArr2);
+            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(x89Var, property2, fArr2);
             if (b == 1) {
                 f15 = pl.M(16.0f);
             } else {
@@ -252,7 +252,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             }
             float[] fArr3 = new float[1];
             fArr3[c] = f15;
-            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(uraVar, property, fArr3);
+            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(gtaVar, property, fArr3);
             if (b == 1) {
                 f16 = 1.0f;
             } else {
@@ -260,7 +260,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             }
             float[] fArr4 = new float[1];
             fArr4[c] = f16;
-            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(up8Var, property2, fArr4);
+            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(dr8Var, property2, fArr4);
             if (b == 1) {
                 f17 = 1.0f;
             } else {
@@ -269,7 +269,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             float[] fArr5 = new float[1];
             fArr5[c] = f17;
             Property property3 = FrameLayout.SCALE_X;
-            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(up8Var, property3, fArr5);
+            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(dr8Var, property3, fArr5);
             if (b == 1) {
                 f18 = 1.0f;
             } else {
@@ -278,7 +278,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             float[] fArr6 = new float[1];
             fArr6[c] = f18;
             Property property4 = FrameLayout.SCALE_Y;
-            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(up8Var, property4, fArr6);
+            ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(dr8Var, property4, fArr6);
             if (b == 2) {
                 f19 = 1.0f;
             } else {
@@ -341,7 +341,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             animatorArr[10] = ofFloat11;
             animatorArr[11] = ofFloat12;
             animatorSet2.playTogether(animatorArr);
-            this.G.addListener(new uz1(this, b, (byte) 1));
+            this.G.addListener(new tz1(this, b, (byte) 1));
             this.G.setDuration(250L);
             this.G.setInterpolator(new OvershootInterpolator(1.02f));
             this.G.start();
@@ -352,43 +352,43 @@ public final class k34 extends FrameLayout implements ptb, as7 {
         } else {
             f = 0.0f;
         }
-        o79Var.setAlpha(f);
+        x89Var.setAlpha(f);
         if (b == 1) {
             f2 = 0.0f;
         } else {
             f2 = -pl.M(16.0f);
         }
-        o79Var.setTranslationX(f2);
+        x89Var.setTranslationX(f2);
         if (b == 1) {
             f3 = pl.M(16.0f);
         } else {
             f3 = 0.0f;
         }
-        uraVar.setTranslationX(f3);
+        gtaVar.setTranslationX(f3);
         if (b == 1) {
             f4 = 1.0f;
         } else {
             f4 = 0.0f;
         }
-        up8Var.setAlpha(f4);
+        dr8Var.setAlpha(f4);
         if (b == 1) {
             f5 = 1.0f;
         } else {
             f5 = 0.6f;
         }
-        up8Var.setScaleX(f5);
+        dr8Var.setScaleX(f5);
         if (b == 1) {
             f6 = 1.0f;
         } else {
             f6 = 0.6f;
         }
-        up8Var.setScaleY(f6);
+        dr8Var.setScaleY(f6);
         if (b == 1) {
             i = 0;
         } else {
             i = 8;
         }
-        up8Var.setVisibility(i);
+        dr8Var.setVisibility(i);
         if (b == 2) {
             f7 = 1.0f;
         } else {
@@ -445,16 +445,16 @@ public final class k34 extends FrameLayout implements ptb, as7 {
         TLRPC.TL_messages_stickerSet p02;
         s44 s44Var = this.H;
         int i3 = s44Var.d1;
-        if (i == es7.B0) {
-            if (this.s != null && (p02 = iw6.d0(i3).p0(this.s.id)) != null && p02.set != null) {
+        if (i == rt7.D0) {
+            if (this.s != null && (p02 = sw6.d0(i3).p0(this.s.id)) != null && p02.set != null) {
                 e eVar = s44Var.Z1;
                 if (eVar == null) {
                     eVar = new pv0(this, (byte) 5);
                 }
-                p04.z0(eVar, p02, true, null, new yx3(this, (byte) 8));
+                p04.z0(eVar, p02, true, null, new zx3(this, (byte) 8));
                 this.s = null;
             }
-            if (this.w != null && (p0 = iw6.d0(i3).p0(this.w.id)) != null && p0.set != null) {
+            if (this.w != null && (p0 = sw6.d0(i3).p0(this.w.id)) != null && p0.set != null) {
                 e eVar2 = s44Var.Z1;
                 if (eVar2 == null) {
                     eVar2 = new pv0(this, (byte) 5);
@@ -463,7 +463,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
                 d24 d24Var = new d24(this, p0, (byte) 2);
                 Pattern pattern = p04.L1;
                 if (eVar3.getFragmentView() != null) {
-                    iw6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), p0, null, 0, eVar3, null, true, true, d24Var, false);
+                    sw6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), p0, null, 0, eVar3, null, true, true, d24Var, false);
                 }
                 this.w = null;
             }
@@ -473,7 +473,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
     @Override
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        es7.f(this.H.d1).n(this, es7.B0);
+        rt7.f(this.H.d1).n(this, rt7.D0);
     }
 
     @Override
@@ -484,7 +484,7 @@ public final class k34 extends FrameLayout implements ptb, as7 {
                 Paint paint = new Paint(1);
                 this.E = paint;
                 paint.setStrokeWidth(1.0f);
-                this.E.setColor(this.H.x(wtb.d7));
+                this.E.setColor(this.H.x(lvb.d7));
             }
             canvas2 = canvas;
             canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), 1.0f, this.E);
@@ -506,11 +506,11 @@ public final class k34 extends FrameLayout implements ptb, as7 {
             i5 = 0;
         }
         int i6 = M + i5;
-        ura uraVar = this.d;
-        uraVar.setRightPadding(i6);
+        gta gtaVar = this.d;
+        gtaVar.setRightPadding(i6);
         if (textView.getVisibility() == 0) {
-            textView.setTranslationX(pl.M(4.0f) + uraVar.getTextWidth());
-            float M2 = pl.M(4.0f) + (uraVar.getMaxTextWidth() - i6);
+            textView.setTranslationX(pl.M(4.0f) + gtaVar.getTextWidth());
+            float M2 = pl.M(4.0f) + (gtaVar.getMaxTextWidth() - i6);
             if (textView.getTranslationX() > M2) {
                 textView.setTranslationX(M2);
             }
@@ -541,26 +541,26 @@ public final class k34 extends FrameLayout implements ptb, as7 {
     public final void updateColors() {
         s44 s44Var = this.H;
         try {
-            int x = s44Var.x(wtb.Fi);
-            int x2 = s44Var.x(wtb.Hi);
+            int x = s44Var.x(lvb.Fi);
+            int x2 = s44Var.x(lvb.Hi);
             if (x != this.a || x2 != this.b) {
                 this.a = x;
                 this.b = x2;
                 TextView textView = this.h;
                 if (textView != null) {
-                    wtb.F1(textView.getBackground(), x, false);
-                    wtb.F1(textView.getBackground(), x2, true);
+                    lvb.F1(textView.getBackground(), x, false);
+                    lvb.F1(textView.getBackground(), x2, true);
                     textView.invalidate();
                 }
                 TextView textView2 = this.n;
                 if (textView2 != null) {
-                    wtb.F1(textView2.getBackground(), x & 452984831, true);
+                    lvb.F1(textView2.getBackground(), x & 452984831, true);
                     textView2.invalidate();
                 }
             }
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 

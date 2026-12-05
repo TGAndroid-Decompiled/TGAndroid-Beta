@@ -1,11 +1,17 @@
 package defpackage;
+public final class qxd implements gx7 {
+    public static final qxd a = new Object();
 
-import com.google.android.gms.common.api.Status;
-public abstract class qxd {
-    public static oo a(Status status) {
-        if (status.c != null) {
-            return new oo(status);
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        return new oo(status);
+        throw new ClassCastException();
     }
 }

@@ -1,47 +1,35 @@
 package defpackage;
 public final class ul7 {
-    public final byte a;
-    public final byte b;
+    public final float[] a;
+    public final float[] b;
     public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j = new float[3];
 
-    public ul7(float f, int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public ul7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
+        boolean z;
+        this.a = fArr;
+        this.b = fArr2;
         this.c = f;
-    }
-
-    public static ul7 a(int i) {
-        int i2;
-        int i3 = (i >> 13) & 7;
-        if (i3 == 0) {
-            return null;
-        }
-        int i4 = (i >> 10) & 7;
-        int i5 = i & 511;
-        if ((i & 512) != 0) {
-            i2 = -1;
+        this.d = f2;
+        this.e = f3;
+        if (f2 > f) {
+            z = true;
         } else {
-            i2 = 1;
+            z = false;
         }
-        return new ul7((i5 * i2) / 10.0f, i3, i4);
+        this.f = z;
+        this.g = new float[fArr.length];
+        this.h = new float[fArr.length];
+        this.i = new float[fArr.length];
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ul7) {
-            ul7 ul7Var = (ul7) obj;
-            if (this.a == ul7Var.a && this.b == ul7Var.b && Float.compare(this.c, ul7Var.c) == 0) {
-                return true;
-            }
-            return false;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToIntBits(this.c) + (((this.a * 31) + this.b) * 31);
-    }
-
-    public final String toString() {
-        return "GainField{name=" + ((int) this.a) + ", originator=" + ((int) this.b) + ", gain=" + this.c + '}';
+    public final void a(int[] r43, int[] r44, float r45, defpackage.vl7 r46, boolean r47) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ul7.a(int[], int[], float, vl7, boolean):void");
     }
 }

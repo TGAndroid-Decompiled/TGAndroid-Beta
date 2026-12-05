@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 public final class bf1 extends ef1 {
-    public final d38 h = new d38();
+    public final l48 h = new l48();
     public final af1 i = new af1();
     public int j = -1;
     public final int k;
@@ -19,7 +19,7 @@ public final class bf1 extends ef1 {
     public bf1(int i, List list) {
         this.k = i == -1 ? 1 : i;
         if (list != null) {
-            byte[] bArr = jm2.a;
+            byte[] bArr = im2.a;
             if (list.size() == 1 && ((byte[]) list.get(0)).length == 1) {
                 byte b = ((byte[]) list.get(0))[0];
             }
@@ -39,11 +39,11 @@ public final class bf1 extends ef1 {
     }
 
     @Override
-    public final ff1 f() {
+    public final p35 f() {
         List list = this.n;
         this.o = list;
         list.getClass();
-        return new ff1(list);
+        return new p35(list);
     }
 
     @Override
@@ -65,10 +65,10 @@ public final class bf1 extends ef1 {
         byteBuffer.getClass();
         byte[] array = byteBuffer.array();
         int limit = byteBuffer.limit();
-        d38 d38Var = this.h;
-        d38Var.L(limit, array);
-        while (d38Var.a() >= 3) {
-            int A = d38Var.A();
+        l48 l48Var = this.h;
+        l48Var.L(limit, array);
+        while (l48Var.a() >= 3) {
+            int A = l48Var.A();
             int i = A & 3;
             boolean z2 = false;
             if ((A & 4) == 4) {
@@ -76,8 +76,8 @@ public final class bf1 extends ef1 {
             } else {
                 z = false;
             }
-            byte A2 = (byte) d38Var.A();
-            byte A3 = (byte) d38Var.A();
+            byte A2 = (byte) l48Var.A();
+            byte A3 = (byte) l48Var.A();
             if (i == 2 || i == 3) {
                 if (z) {
                     if (i == 3) {
@@ -86,7 +86,7 @@ public final class bf1 extends ef1 {
                         int i3 = this.j;
                         if (i3 != -1 && i2 != (i3 + 1) % 4) {
                             l();
-                            amd.f("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
+                            qnd.f("Cea708Decoder", "Sequence number discontinuity. previous=" + this.j + " current=" + i2);
                         }
                         this.j = i2;
                         int i4 = A2 & 63;
@@ -102,10 +102,10 @@ public final class bf1 extends ef1 {
                         if (i == 2) {
                             z2 = true;
                         }
-                        v2f.f(z2);
+                        q4f.f(z2);
                         af1 af1Var2 = this.p;
                         if (af1Var2 == null) {
-                            amd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
+                            qnd.c("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
                         } else {
                             byte[] bArr2 = af1Var2.b;
                             int i5 = af1Var2.e;
@@ -148,7 +148,7 @@ public final class bf1 extends ef1 {
             return;
         }
         if (af1Var.e != (af1Var.d << 1) - 1) {
-            amd.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
+            qnd.b("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.p.d << 1) - 1) + ", but current index is " + this.p.e + " (sequence number " + this.p.c + ");");
         }
         af1 af1Var2 = this.p;
         byte[] bArr = af1Var2.b;
@@ -171,7 +171,7 @@ public final class bf1 extends ef1 {
                 }
                 if (f2 == 0) {
                     if (f != 0) {
-                        amd.f("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
+                        qnd.f("Cea708Decoder", "serviceNumber is non-zero (" + f + ") when blockSize is 0");
                     }
                 } else if (f != this.k) {
                     af1Var3.o(f2);
@@ -195,11 +195,11 @@ public final class bf1 extends ef1 {
                                                     break;
                                                 default:
                                                     if (f3 >= 17 && f3 <= 23) {
-                                                        amd.f("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
+                                                        qnd.f("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + f3);
                                                         af1Var3.n(8);
                                                         break;
                                                     } else if (f3 >= 24 && f3 <= 31) {
-                                                        amd.f("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
+                                                        qnd.f("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + f3);
                                                         af1Var3.n(16);
                                                         break;
                                                     } else {

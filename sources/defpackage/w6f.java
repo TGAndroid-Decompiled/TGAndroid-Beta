@@ -1,15 +1,17 @@
 package defpackage;
-public abstract class w6f {
-    public static final a7f a;
-    public static final a7f b;
+public final class w6f implements gx7 {
+    public static final w6f a = new Object();
 
     static {
-        a7f a7fVar = null;
-        try {
-            a7fVar = (a7f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        wub.z(wub.q(fvd.class, new atd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        a = a7fVar;
-        b = new Object();
+        throw new ClassCastException();
     }
 }

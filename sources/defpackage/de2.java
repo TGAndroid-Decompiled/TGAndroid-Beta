@@ -1,23 +1,14 @@
 package defpackage;
+public interface de2 {
+    void dismiss();
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-public final class de2 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    Path U;
+    void h();
 
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        canvas.save();
-        this.U.rewind();
-        RectF rectF = pl.P;
-        rectF.set(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
-        this.U.addRoundRect(rectF, pl.M(6.0f), pl.M(6.0f), Path.Direction.CW);
-        canvas.clipPath(this.U);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
+    void j();
+
+    void o();
+
+    void p();
+
+    void r(int i);
 }

@@ -1,19 +1,17 @@
 package defpackage;
+public final class s5f implements gx7 {
+    public static final s5f a = new Object();
 
-import java.nio.ByteBuffer;
-public abstract class s5f {
-    public final ak7 a(ck7 ck7Var) {
-        boolean z;
-        ByteBuffer byteBuffer = ck7Var.c;
-        byteBuffer.getClass();
-        if (byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.f(z);
-        return b(ck7Var, byteBuffer);
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
     }
 
-    public abstract ak7 b(ck7 ck7Var, ByteBuffer byteBuffer);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -1,304 +1,127 @@
 package defpackage;
 
-import android.content.Intent;
-import android.view.KeyEvent;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.MusicPlayerService;
-public final class pn7 extends b17 {
-    public final byte g;
-    public final Object h;
+import java.io.File;
+import java.io.Serializable;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
+public final class pn7 extends h36 implements vu4 {
+    public final byte b;
+    public final Serializable c;
+    public final Object d;
 
-    public pn7(Object obj, byte b) {
-        super((byte) 1);
-        this.g = b;
-        this.h = obj;
+    public pn7(Serializable serializable, Object obj, byte b) {
+        super(1);
+        this.b = b;
+        this.c = serializable;
+        this.d = obj;
     }
 
     @Override
-    public final void G(long j) {
-        byte b = this.g;
-        Object obj = this.h;
+    public final Object invoke(Object obj) {
+        Object ok1Var;
+        rk1 rk1Var;
+        gwc gwcVar;
+        vgc vgcVar;
+        Throwable th;
+        byte b = this.b;
+        Object obj2 = this.d;
+        Serializable serializable = this.c;
+        vgc vgcVar2 = vgc.a;
         switch (b) {
             case 0:
-                u87 u87Var = MediaController.z().v0;
-                if (u87Var != null) {
-                    MediaController.z().k0(u87Var, ((float) (j / 1000)) / ((float) u87Var.M0()));
-                    boolean z = MusicPlayerService.s;
-                    ((MusicPlayerService) obj).f(j);
-                    return;
-                }
-                return;
-            default:
-                rrf.v.b("onSeekTo %d", Long.valueOf(j));
-                ff9 ff9Var = ((rrf) obj).n;
-                if (ff9Var != null) {
-                    ff9Var.q(new p07(j));
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void M(int i) {
-        switch (this.g) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
-                int i2 = 2;
-                if (i != 1) {
-                    if (i != 2 && i != 3) {
-                        i2 = 0;
+                if (yv5.a((String) obj, ((File) serializable).getName())) {
+                    jv8 jv8Var = (jv8) obj2;
+                    Object d = jv8Var.d(vgcVar2);
+                    if (!(d instanceof pk1)) {
+                        vgc vgcVar3 = (vgc) d;
                     } else {
-                        i2 = 1;
+                        Object obj3 = ((qk1) u2e.a(new jj1(jv8Var, null, (byte) 2))).a;
                     }
                 }
-                mka.D(i2);
-                MusicPlayerService.g();
-                u87 u87Var = MediaController.z().v0;
-                if (u87Var != null) {
-                    musicPlayerService.a(u87Var, false);
-                    return;
-                }
-                return;
+                return vgcVar2;
             default:
-                super.M(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void P(int i) {
-        switch (this.g) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
-                if (i != 1 && i != 2) {
-                    if (mka.I0) {
-                        MediaController.z().n0(0);
-                    }
-                } else if (!mka.I0) {
-                    MediaController.z().n0(2);
-                }
-                p17 p17Var = MusicPlayerService.w;
-                if (p17Var != null) {
-                    p17Var.x0(mka.I0 ? 1 : 0);
-                }
-                u87 u87Var = MediaController.z().v0;
-                if (u87Var != null) {
-                    musicPlayerService.a(u87Var, false);
-                    return;
-                }
-                return;
-            default:
-                super.P(i);
-                return;
-        }
-    }
-
-    @Override
-    public final void S() {
-        switch (this.g) {
-            case 0:
-                u87 u87Var = MediaController.z().v0;
-                if (u87Var != null && u87Var.J3()) {
-                    MediaController.z().X(false);
-                    return;
-                }
-                return;
-            default:
-                rrf.v.b("onSkipToNext", new Object[0]);
-                ff9 ff9Var = ((rrf) this.h).n;
-                if (ff9Var != null) {
-                    u2f.e("Must be called from the main thread.");
-                    if (!ff9Var.w()) {
-                        ff9.t();
-                        return;
+                Throwable th2 = (Throwable) obj;
+                ((ka3) serializable).invoke(th2);
+                y11 y11Var = (y11) ((s6d) obj2).d;
+                y11Var.c(th2, false);
+                do {
+                    y11Var.getClass();
+                    Unsafe unsafe = rx.a;
+                    long longVolatile = unsafe.getLongVolatile(y11Var, y11.y);
+                    long longVolatile2 = unsafe.getLongVolatile(y11Var, y11.F);
+                    if (y11Var.r(longVolatile2, true)) {
+                        ok1Var = new ok1(y11Var.k());
                     } else {
-                        ff9.x(new hhd(ff9Var, (byte) 2));
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void V() {
-        switch (this.g) {
-            case 0:
-                u87 u87Var = MediaController.z().v0;
-                if (u87Var != null && u87Var.J3()) {
-                    MediaController.z().Y();
-                    return;
-                }
-                return;
-            default:
-                rrf.v.b("onSkipToPrevious", new Object[0]);
-                ff9 ff9Var = ((rrf) this.h).n;
-                if (ff9Var != null) {
-                    u2f.e("Must be called from the main thread.");
-                    if (!ff9Var.w()) {
-                        ff9.t();
-                        return;
-                    } else {
-                        ff9.x(new hhd(ff9Var, (byte) 1));
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void f(String str) {
-        byte b = this.g;
-        Object obj = this.h;
-        switch (b) {
-            case 0:
-                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
-                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
-                    mka.D((mka.N0 + 1) % 3);
-                    MusicPlayerService.g();
-                    g30 g30Var = g30.O2;
-                    if (g30Var != null) {
-                        g30Var.S0();
-                    }
-                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-                    if (mka.I0) {
-                        MediaController.z().n0(0);
-                    } else {
-                        MediaController.z().n0(2);
-                    }
-                    p17 p17Var = MusicPlayerService.w;
-                    if (p17Var != null) {
-                        p17Var.x0(mka.I0 ? 1 : 0);
-                    }
-                    g30 g30Var2 = g30.O2;
-                    if (g30Var2 != null) {
-                        g30Var2.S0();
-                    }
-                }
-                u87 u87Var = MediaController.z().v0;
-                if (u87Var != null) {
-                    boolean z = MusicPlayerService.s;
-                    musicPlayerService.a(u87Var, false);
-                    return;
-                }
-                return;
-            default:
-                rrf rrfVar = (rrf) obj;
-                rrf.v.b("onCustomAction with action = %s", str);
-                switch (str.hashCode()) {
-                    case -1699820260:
-                        if (str.equals("com.google.android.gms.cast.framework.action.REWIND")) {
-                            long j = -rrfVar.e.c;
-                            ff9 ff9Var = rrfVar.n;
-                            if (ff9Var != null) {
-                                long min = Math.min(ff9Var.g(), Math.max(0L, ff9Var.a() + j));
-                                ff9 ff9Var2 = rrfVar.n;
-                                if (ff9Var2 != null) {
-                                    ff9Var2.q(new p07(min));
-                                    return;
+                        int i = (longVolatile > (longVolatile2 & 1152921504606846975L) ? 1 : (longVolatile == (longVolatile2 & 1152921504606846975L) ? 0 : -1));
+                        pk1 pk1Var = qk1.b;
+                        if (i < 0) {
+                            ct8 ct8Var = a21.k;
+                            rk1 rk1Var2 = (rk1) unsafe.getObjectVolatile(y11Var, y11.x);
+                            while (true) {
+                                if (y11Var.s()) {
+                                    ok1Var = new ok1(y11Var.k());
+                                } else {
+                                    long andIncrement = y11.c.getAndIncrement(y11Var);
+                                    long j = a21.b;
+                                    long j2 = andIncrement / j;
+                                    int i2 = (int) (andIncrement % j);
+                                    if (rk1Var2.d != j2) {
+                                        rk1 h = y11Var.h(j2, rk1Var2);
+                                        if (h != null) {
+                                            rk1Var = h;
+                                        } else {
+                                            continue;
+                                        }
+                                    } else {
+                                        rk1Var = rk1Var2;
+                                    }
+                                    ok1Var = y11Var.C(rk1Var, i2, andIncrement, ct8Var);
+                                    rk1Var2 = rk1Var;
+                                    if (ok1Var == a21.m) {
+                                        if (ct8Var instanceof gwc) {
+                                            gwcVar = (gwc) ct8Var;
+                                        } else {
+                                            gwcVar = null;
+                                        }
+                                        if (gwcVar != null) {
+                                            gwcVar.a(rk1Var2, i2);
+                                        }
+                                        y11Var.F(andIncrement);
+                                        rk1Var2.i();
+                                    } else if (ok1Var == a21.o) {
+                                        if (andIncrement < y11Var.o()) {
+                                            rk1Var2.b();
+                                        }
+                                    } else if (ok1Var != a21.n) {
+                                        rk1Var2.b();
+                                    } else {
+                                        xob.c("unexpected");
+                                        ok1Var = null;
+                                    }
                                 }
-                                return;
                             }
-                            return;
                         }
-                        break;
-                    case -668151673:
-                        if (str.equals("com.google.android.gms.cast.framework.action.STOP_CASTING")) {
-                            ofa ofaVar = rrfVar.d;
-                            if (ofaVar != null) {
-                                ofaVar.b(true);
-                                return;
-                            }
-                            return;
-                        }
-                        break;
-                    case -124479363:
-                        if (str.equals("com.google.android.gms.cast.framework.action.DISCONNECT")) {
-                            ofa ofaVar2 = rrfVar.d;
-                            if (ofaVar2 != null) {
-                                ofaVar2.b(false);
-                                return;
-                            }
-                            return;
-                        }
-                        break;
-                    case 1362116196:
-                        if (str.equals("com.google.android.gms.cast.framework.action.FORWARD")) {
-                            long j2 = rrfVar.e.c;
-                            ff9 ff9Var3 = rrfVar.n;
-                            if (ff9Var3 != null) {
-                                long min2 = Math.min(ff9Var3.g(), Math.max(0L, ff9Var3.a() + j2));
-                                ff9 ff9Var4 = rrfVar.n;
-                                if (ff9Var4 != null) {
-                                    ff9Var4.q(new p07(min2));
-                                    return;
-                                }
-                                return;
-                            }
-                            return;
-                        }
-                        break;
-                }
-                Intent intent = new Intent(str);
-                intent.setComponent(rrfVar.g);
-                rrfVar.a.sendBroadcast(intent);
-                return;
-        }
-    }
-
-    @Override
-    public final boolean i(Intent intent) {
-        ff9 ff9Var;
-        switch (this.g) {
-            case 1:
-                rrf.v.b("onMediaButtonEvent", new Object[0]);
-                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
-                if (keyEvent != null) {
-                    if ((keyEvent.getKeyCode() == 127 || keyEvent.getKeyCode() == 126) && (ff9Var = ((rrf) this.h).n) != null) {
-                        ff9Var.r();
-                        return true;
+                        ok1Var = pk1Var;
                     }
-                    return true;
-                }
-                return true;
-            default:
-                return super.i(intent);
-        }
-    }
-
-    @Override
-    public final void k() {
-        switch (this.g) {
-            case 0:
-                MediaController.z().U(MediaController.z().v0, true);
-                return;
-            default:
-                rrf.v.b("onPause", new Object[0]);
-                ff9 ff9Var = ((rrf) this.h).n;
-                if (ff9Var != null) {
-                    ff9Var.r();
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void n() {
-        switch (this.g) {
-            case 0:
-                MediaController.z().V(MediaController.z().v0);
-                return;
-            default:
-                rrf.v.b("onPlay", new Object[0]);
-                ff9 ff9Var = ((rrf) this.h).n;
-                if (ff9Var != null) {
-                    ff9Var.r();
-                    return;
-                }
-                return;
+                    if (ok1Var instanceof pk1) {
+                        ok1Var = null;
+                    }
+                    if (ok1Var != null) {
+                        mr2 mr2Var = ((t77) ok1Var).b;
+                        if (th2 == null) {
+                            th = new CancellationException("DataStore scope was cancelled before updateData could complete");
+                        } else {
+                            th = th2;
+                        }
+                        mr2Var.P(th);
+                        vgcVar = vgcVar2;
+                        continue;
+                    } else {
+                        vgcVar = null;
+                        continue;
+                    }
+                } while (vgcVar != null);
+                return vgcVar2;
         }
     }
 }

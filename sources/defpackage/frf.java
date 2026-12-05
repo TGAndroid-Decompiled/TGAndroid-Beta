@@ -1,32 +1,30 @@
 package defpackage;
 
-import j$.util.DesugarCollections;
-import java.util.List;
-public abstract class frf {
-    public static final brf a = new Object();
-    public static final drf b = new Object();
+import android.content.Context;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.LaunchActivity;
+public final class frf {
+    public static WeakReference b;
+    public final sd4 a;
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) nsf.g(obj, j);
-        if (list instanceof zqf) {
-            unmodifiableList = ((zqf) list).zzd();
-        } else if (!brf.c.isAssignableFrom(list.getClass())) {
-            if ((list instanceof wrf) && (list instanceof kqf)) {
-                sof sofVar = (sof) ((kqf) list);
-                boolean z = sofVar.a;
-                if (z && z) {
-                    sofVar.a = false;
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        } else {
-            return;
-        }
-        nsf.i(obj, j, unmodifiableList);
+    public frf(Context context) {
+        this.a = new a45(context, b6e.a, ko.g, new arf((byte) 19));
     }
 
-    public abstract void b(long j, Object obj, Object obj2);
+    public static synchronized frf a(LaunchActivity launchActivity) {
+        frf frfVar;
+        synchronized (frf.class) {
+            WeakReference weakReference = b;
+            if (weakReference == null) {
+                frfVar = null;
+            } else {
+                frfVar = (frf) weakReference.get();
+            }
+            if (frfVar == null) {
+                frfVar = new frf(launchActivity.getApplicationContext());
+                b = new WeakReference(frfVar);
+            }
+        }
+        return frfVar;
+    }
 }

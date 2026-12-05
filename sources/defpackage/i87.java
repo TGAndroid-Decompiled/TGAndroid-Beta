@@ -1,25 +1,64 @@
 package defpackage;
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-public final class i87 extends TLRPC.TL_messageMediaStory {
-    @Override
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.via_mention = inputSerializedData.readBool(z);
-        this.peer = ah7.s1(ygc.t0).y1(this.user_id);
+import android.content.Context;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.text.TextPaint;
+public final class i87 extends em1 {
+    public final TextPaint A2;
+    public final k87 B2;
+    public final vm0 z2;
+
+    public i87(k87 k87Var, Context context, m87 m87Var) {
+        super(m87Var, context, false);
+        this.B2 = k87Var;
+        this.z2 = new vm0(k87Var.d, this, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        this.A2 = textPaint;
+        textPaint.setTypeface(pl.o());
+        textPaint.setTextSize(pl.M(Math.max(16, tla.R0) - 2));
+        textPaint.setColor(-1);
     }
 
     @Override
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147811);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.id);
-        this.storyItem.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.via_mention);
+    public final Paint P(String str) {
+        float f;
+        float f2;
+        if (!"paintChatActionText".equals(str) && !"paintChatActionText2".equals(str)) {
+            if ("paintChatActionBackground".equals(str)) {
+                a38 a38Var = this.B2.h;
+                a38Var.x0 = true;
+                boolean z = a38Var.D0;
+                vm0 vm0Var = this.z2;
+                if (vm0Var.r != z) {
+                    vm0Var.r = z;
+                    if (vm0Var.i == 10) {
+                        ColorMatrix colorMatrix = new ColorMatrix();
+                        colorMatrix.setSaturation(1.6f);
+                        if (vm0Var.r) {
+                            f = 0.97f;
+                        } else {
+                            f = 0.92f;
+                        }
+                        pl.n2(colorMatrix, f);
+                        if (vm0Var.r) {
+                            f2 = 0.12f;
+                        } else {
+                            f2 = -0.06f;
+                        }
+                        pl.h(colorMatrix, f2);
+                        vm0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                        vm0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                    }
+                }
+                Paint c = vm0Var.c(1.0f);
+                if (c != null) {
+                    return c;
+                }
+            }
+            return super.P(str);
+        }
+        return this.A2;
     }
 }

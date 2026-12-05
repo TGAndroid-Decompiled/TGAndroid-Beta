@@ -9,7 +9,7 @@ public final class jc0 extends View {
     public final um b;
     public boolean c;
     public boolean d;
-    public final z45 e;
+    public final h55 e;
     public Drawable f;
     public Drawable h;
     public boolean n;
@@ -23,7 +23,7 @@ public final class jc0 extends View {
         this.x = mc0Var;
         um umVar = new um(400L, pl.H);
         this.b = umVar;
-        this.e = new z45();
+        this.e = new h55();
         umVar.a = this;
     }
 

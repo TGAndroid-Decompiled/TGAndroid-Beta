@@ -1,15 +1,17 @@
 package defpackage;
-public final class eh8 implements Runnable {
-    public final byte a;
-    public final m41 b;
 
-    public eh8(m41 m41Var, byte b) {
-        this.a = b;
-        this.b = m41Var;
+import android.util.FloatProperty;
+public final class eh8 extends FloatProperty {
+    public eh8() {
+        super("progress");
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.eh8.run():void");
+    public final Object get(Object obj) {
+        return Float.valueOf(((uj8) obj).a);
+    }
+
+    public final void setValue(Object obj, float f) {
+        ((uj8) obj).b(f);
     }
 }

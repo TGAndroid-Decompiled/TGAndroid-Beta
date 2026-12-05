@@ -1,220 +1,103 @@
 package defpackage;
-public final class dc8 implements kcc {
-    public final ex3 a;
-    public final af1 b = new af1(10, new byte[10]);
-    public byte c = 0;
-    public int d;
-    public ryb e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
 
-    public dc8(ex3 ex3Var) {
-        this.a = ex3Var;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+public final class dc8 extends vm5 {
+    public final um d;
+    public final um e;
+    public final gf1 f;
+    public final um h;
+    public final um n;
+    public boolean r;
+    public boolean s;
+    public final uc8 w;
+    public final ujb x;
+    public final wc8 y;
+
+    public dc8(wc8 wc8Var, Context context, uc8 uc8Var, ujb ujbVar) {
+        super(context);
+        this.y = wc8Var;
+        this.w = uc8Var;
+        this.x = ujbVar;
+        j63 j63Var = j63.f;
+        this.d = new um(150L, this, j63Var);
+        this.e = new um(150L, this, j63Var);
+        this.f = new gf1(32, 102, 240);
+        um umVar = new um(this);
+        this.h = umVar;
+        um umVar2 = new um(this);
+        this.n = umVar2;
+        umVar.g = 500L;
+        umVar2.g = 100L;
+    }
+
+    public final void b(android.graphics.Canvas r34) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dc8.b(android.graphics.Canvas):void");
     }
 
     @Override
-    public final void a(int i, d38 d38Var) {
-        int i2;
-        byte b;
-        byte b2;
-        int i3;
-        long j;
-        this.e.getClass();
-        int i4 = i & 1;
-        int i5 = -1;
-        byte b3 = 2;
-        int i6 = 0;
-        byte b4 = 3;
-        ex3 ex3Var = this.a;
-        if (i4 != 0) {
-            byte b5 = this.c;
-            if (b5 != 0 && b5 != 1) {
-                if (b5 != 2) {
-                    if (b5 == 3) {
-                        if (this.j != -1) {
-                            amd.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
-                        }
-                        ex3Var.e();
-                    } else {
-                        knb.c();
-                        return;
+    public final void dispatchDraw(android.graphics.Canvas r24) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.dc8.dispatchDraw(android.graphics.Canvas):void");
+    }
+
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        ie6 ie6Var;
+        wc8 wc8Var = this.y;
+        a40 a40Var = wc8Var.G2;
+        if (wc8Var.E1 && !wc8Var.W2 && ((vx) a40Var.e) != null && (ie6Var = (ie6) a40Var.b) != null && ie6Var.p() && ((vx) a40Var.e).dispatchTouchEvent(motionEvent)) {
+            return true;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.y.d1) {
+            if (this.r) {
+                u31 u31Var = u31.x;
+                if (u31Var != null && view == u31Var.e) {
+                    if (this.s) {
+                        return super.drawChild(canvas, view, j);
                     }
-                } else {
-                    amd.f("PesReader", "Unexpected start indicator reading extended header");
+                    return true;
                 }
+                return super.drawChild(canvas, view, j);
             }
-            if (d38Var.c == 0) {
-                ex3Var.f();
-            }
-            this.c = (byte) 1;
-            this.d = 0;
-        }
-        int i7 = i;
-        while (d38Var.a() > 0) {
-            byte b6 = this.c;
-            if (b6 != 0) {
-                af1 af1Var = this.b;
-                if (b6 != 1) {
-                    if (b6 != b3) {
-                        if (b6 == b4) {
-                            int a = d38Var.a();
-                            int i8 = this.j;
-                            if (i8 == i5) {
-                                i3 = i6;
-                            } else {
-                                i3 = a - i8;
-                            }
-                            if (i3 > 0) {
-                                a -= i3;
-                                d38Var.M(d38Var.b + a);
-                            }
-                            ex3Var.b(d38Var);
-                            int i9 = this.j;
-                            if (i9 != i5) {
-                                int i10 = i9 - a;
-                                this.j = i10;
-                                if (i10 == 0) {
-                                    ex3Var.e();
-                                    this.c = (byte) 1;
-                                    this.d = i6;
-                                }
-                            }
-                            i2 = i6;
-                            b = b4;
-                        } else {
-                            knb.c();
-                            return;
-                        }
-                    } else {
-                        if (b(d38Var, af1Var.b, Math.min(10, this.i)) && b(d38Var, null, this.i)) {
-                            af1Var.l(i6);
-                            int i11 = 4;
-                            if (this.f) {
-                                af1Var.n(4);
-                                af1Var.n(1);
-                                af1Var.n(1);
-                                long f = (af1Var.f(b4) << 30) | (af1Var.f(15) << 15) | af1Var.f(15);
-                                af1Var.n(1);
-                                if (!this.h && this.g) {
-                                    af1Var.n(4);
-                                    af1Var.n(1);
-                                    af1Var.n(1);
-                                    af1Var.n(1);
-                                    this.e.b((af1Var.f(b4) << 30) | (af1Var.f(15) << 15) | af1Var.f(15));
-                                    this.h = true;
-                                }
-                                j = this.e.b(f);
-                            } else {
-                                j = -9223372036854775807L;
-                            }
-                            if (!this.k) {
-                                i11 = 0;
-                            }
-                            i7 |= i11;
-                            ex3Var.g(i7, j);
-                            this.c = (byte) 3;
-                            this.d = 0;
-                            b4 = 3;
-                            i5 = -1;
-                            b3 = 2;
-                            i6 = 0;
-                        } else {
-                            b = b4;
-                            i2 = i6;
-                        }
-                    }
-                } else {
-                    b = b4;
-                    if (b(d38Var, af1Var.b, 9)) {
-                        if (e()) {
-                            b2 = 2;
-                        } else {
-                            b2 = 0;
-                        }
-                        this.c = b2;
-                        i2 = 0;
-                        this.d = 0;
-                    } else {
-                        i2 = 0;
-                    }
-                }
-            } else {
-                i2 = i6;
-                b = b4;
-                d38Var.O(d38Var.a());
-            }
-            b4 = b;
-            i6 = i2;
-            i5 = -1;
-            b3 = 2;
-        }
-    }
-
-    public final boolean b(d38 d38Var, byte[] bArr, int i) {
-        int min = Math.min(d38Var.a(), i - this.d);
-        if (min <= 0) {
-            return true;
-        }
-        if (bArr == null) {
-            d38Var.O(min);
-        } else {
-            d38Var.k(this.d, min, bArr);
-        }
-        int i2 = this.d + min;
-        this.d = i2;
-        if (i2 == i) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void c(ryb rybVar, ha4 ha4Var, jcc jccVar) {
-        this.e = rybVar;
-        this.a.h(ha4Var, jccVar);
-    }
-
-    @Override
-    public final void d() {
-        this.c = (byte) 0;
-        this.d = 0;
-        this.h = false;
-        this.a.d();
-    }
-
-    public final boolean e() {
-        af1 af1Var = this.b;
-        af1Var.l(0);
-        int f = af1Var.f(24);
-        if (f != 1) {
-            a10.p(f, "Unexpected start code prefix: ", "PesReader");
-            this.j = -1;
-            return false;
-        }
-        af1Var.n(8);
-        int f2 = af1Var.f(16);
-        af1Var.n(5);
-        this.k = af1Var.e();
-        af1Var.n(2);
-        this.f = af1Var.e();
-        this.g = af1Var.e();
-        af1Var.n(6);
-        int f3 = af1Var.f(8);
-        this.i = f3;
-        if (f2 == 0) {
-            this.j = -1;
-            return true;
-        }
-        int i = (f2 - 3) - f3;
-        this.j = i;
-        if (i < 0) {
-            amd.f("PesReader", "Found negative packet payload size: " + this.j);
-            this.j = -1;
+            return super.drawChild(canvas, view, j);
         }
         return true;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.y.e1.i();
+        setTag(2131296353, new ty(this, (byte) 14));
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        wc8 wc8Var = this.y;
+        wc8Var.e1.j();
+        setTag(2131296353, null);
+        sc8 sc8Var = wc8Var.K1;
+        if (sc8Var != null) {
+            ujb ujbVar = ((ljb) sc8Var).d;
+            ujbVar.Y0 = false;
+            ujbVar.U();
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.y.s0.getLayoutParams();
+        layoutParams.rightMargin = pl.M(42.0f);
+        layoutParams.topMargin = pl.M(15.0f);
+        super.onMeasure(i, i2);
     }
 }

@@ -1,37 +1,22 @@
 package defpackage;
-public final class ju9 implements Runnable {
-    public final byte a;
-    public final yc9 b;
-    public final Exception c;
 
-    public ju9(yc9 yc9Var, Exception exc, byte b) {
-        this.a = b;
-        this.b = yc9Var;
-        this.c = exc;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ju9 {
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
+
+    public final void a(String str, Throwable th) {
+        ef4.d(c() + str + ": " + th);
+        ef4.g(th, true);
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Exception exc = this.c;
-        yc9 yc9Var = this.b;
-        switch (b) {
-            case 0:
-                ((tu9) yc9Var.b).h(exc);
-                return;
-            default:
-                tu9 tu9Var = (tu9) yc9Var.b;
-                tu9Var.m.a("recording segment interrupted in state=".concat(ep9.A(tu9Var.b0)), exc);
-                int i = tu9Var.b0;
-                if (i == 3) {
-                    tu9Var.q();
-                    return;
-                } else if (i == 2) {
-                    tu9Var.E = true;
-                    return;
-                } else {
-                    return;
-                }
-        }
+    public final void b(String str) {
+        ef4.b(c().concat(str));
+    }
+
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

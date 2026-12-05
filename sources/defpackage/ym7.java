@@ -1,53 +1,27 @@
 package defpackage;
 
-import androidx.datastore.core.NativeSharedCounter;
-public final class ym7 extends ulb implements bv4 {
-    public final byte a;
-    public final cn7 b;
+import android.content.Context;
+public final class ym7 extends o9a {
+    public final byte n;
 
-    public ym7(cn7 cn7Var, xy2 xy2Var, byte b) {
-        super(2, xy2Var);
-        this.a = b;
-        this.b = cn7Var;
+    public ym7(Context context, hvb hvbVar, byte b) {
+        super(context, hvbVar);
+        this.n = b;
     }
 
     @Override
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        byte b = this.a;
-        cn7 cn7Var = this.b;
-        switch (b) {
+    public final int getHeaderHeight() {
+        switch (this.n) {
             case 0:
-                return new ym7(cn7Var, xy2Var, (byte) 0);
+                if (getResources().getConfiguration().orientation == 2) {
+                    return pl.M(48.0f);
+                }
+                return pl.M(54.0f);
             default:
-                return new ym7(cn7Var, xy2Var, (byte) 1);
-        }
-    }
-
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        gfc gfcVar = gfc.a;
-        sz2 sz2Var = (sz2) obj;
-        xy2 xy2Var = (xy2) obj2;
-        switch (b) {
-            case 0:
-                return ((ym7) create(sz2Var, xy2Var)).invokeSuspend(gfcVar);
-            default:
-                return ((ym7) create(sz2Var, xy2Var)).invokeSuspend(gfcVar);
-        }
-    }
-
-    @Override
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = nka.b;
-        cn7 cn7Var = this.b;
-        j4f.b(obj);
-        switch (b) {
-            case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((nka) cn7Var.i.getValue()).a));
-            default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((nka) cn7Var.i.getValue()).a));
+                if (getResources().getConfiguration().orientation == 2) {
+                    return pl.M(48.0f);
+                }
+                return pl.M(54.0f);
         }
     }
 }

@@ -1,50 +1,53 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-public final class usc extends View {
-    public final TextPaint a;
-    public final Paint b;
-    public final float c;
-    public final String d;
-    public volatile Bitmap e;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+public final class usc extends FrameLayout {
+    public static final int h = 0;
+    public final float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public final vsc f;
 
-    public usc(Context context, String str) {
+    public usc(vsc vscVar, Context context) {
         super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        textPaint.setTextAlign(Paint.Align.CENTER);
-        textPaint.setTextSize(pl.M(13.0f));
-        textPaint.setColor(-1);
-        textPaint.setTypeface(pl.o());
-        this.c = textPaint.measureText(str);
-        this.d = str;
+        this.f = vscVar;
+        this.a = ViewConfiguration.get(context).getScaledTouchSlop();
+        setOutlineProvider(new gj((byte) 22));
+        setClipToOutline(true);
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e != null) {
-            canvas.drawBitmap(this.e, 0.0f, 0.0f, this.b);
-        }
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (z) {
-            Utilities.e.b(new hqc(this, (byte) 11));
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        vsc vscVar = this.f;
+        ztc ztcVar = vscVar.r;
+        ztc ztcVar2 = vscVar.s;
+        ztcVar.setPivotX(ztcVar2.getMeasuredWidth());
+        ztcVar.setPivotY(ztcVar2.getMeasuredHeight());
+        ztcVar.setTranslationX((1.0f / getScaleX()) * (-pl.M(4.0f)) * vscVar.w);
+        ztcVar.setTranslationY((1.0f / getScaleY()) * (-pl.M(4.0f)) * vscVar.w);
+        ztcVar.setRoundCorners((1.0f / getScaleY()) * pl.M(8.0f) * vscVar.w);
+        ztcVar.setScaleX(((1.0f - vscVar.w) * 0.6f) + 0.4f);
+        ztcVar.setScaleY(((1.0f - vscVar.w) * 0.6f) + 0.4f);
+        ztcVar.setAlpha(Math.min(1.0f, 1.0f - vscVar.w));
+        super.dispatchDraw(canvas);
     }
 
     @Override
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + ((int) this.c), 1073741824), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 1073741824));
+        super.onMeasure(i, i2);
+        this.b = pl.M(16.0f);
+        this.c = pl.M(16.0f);
+        this.d = pl.M(60.0f);
+        this.e = pl.M(16.0f);
+    }
+
+    @Override
+    public final boolean onTouchEvent(android.view.MotionEvent r15) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.usc.onTouchEvent(android.view.MotionEvent):boolean");
     }
 }

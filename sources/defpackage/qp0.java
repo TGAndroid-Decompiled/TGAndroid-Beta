@@ -1,5 +1,5 @@
 package defpackage;
-public final class qp0 extends vzd {
+public final class qp0 extends l1e {
     public final byte a;
     public final Object b;
 
@@ -14,18 +14,18 @@ public final class qp0 extends vzd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ef4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 sp0 sp0Var = (sp0) obj;
-                hg2 hg2Var = sp0Var.j;
-                if (hg2Var != null) {
+                gg2 gg2Var = sp0Var.j;
+                if (gg2Var != null) {
                     sp0Var.j = null;
-                    hg2Var.a(Boolean.FALSE, null);
+                    gg2Var.a(Boolean.FALSE, null);
                     return;
                 }
                 return;
             default:
-                ve4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((e48) obj).o(true);
+                ef4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((n58) obj).o(true);
                 return;
         }
     }
@@ -34,11 +34,11 @@ public final class qp0 extends vzd {
     public final void b() {
         switch (this.a) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationFailed");
+                ef4.b("BotBiometry onAuthenticationFailed");
                 return;
             default:
-                ve4.b("PasscodeView onAuthenticationFailed");
-                ((e48) this.b).o(true);
+                ef4.b("PasscodeView onAuthenticationFailed");
+                ((n58) this.b).o(true);
                 return;
         }
     }
@@ -49,18 +49,18 @@ public final class qp0 extends vzd {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationSucceeded");
+                ef4.b("BotBiometry onAuthenticationSucceeded");
                 sp0 sp0Var = (sp0) obj;
-                hg2 hg2Var = sp0Var.j;
-                if (hg2Var != null) {
+                gg2 gg2Var = sp0Var.j;
+                if (gg2Var != null) {
                     sp0Var.j = null;
-                    hg2Var.a(Boolean.TRUE, fk0Var);
+                    gg2Var.a(Boolean.TRUE, fk0Var);
                     return;
                 }
                 return;
             default:
-                ve4.b("PasscodeView onAuthenticationSucceeded");
-                ((e48) obj).n(true);
+                ef4.b("PasscodeView onAuthenticationSucceeded");
+                ((n58) obj).n(true);
                 return;
         }
     }

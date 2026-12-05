@@ -1,3 +1,4 @@
 package defpackage;
-public abstract class gp8 {
+public final class gp8 {
+    public float a;
 }

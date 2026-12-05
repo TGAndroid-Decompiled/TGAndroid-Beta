@@ -7,7 +7,7 @@ import android.os.Build;
 import android.view.View;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-public final class sd implements lw7, mqa {
+public final class sd implements ux7, sra {
     public final byte a;
     public final FrameLayout b;
 
@@ -17,35 +17,35 @@ public final class sd implements lw7, mqa {
     }
 
     @Override
-    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 1:
-                mc9 mc9Var = (mc9) recyclerView;
-                sl0.a(mc9Var, canvas, rectF, mc9Var, frameLayout);
-                return;
-            default:
-                mc9 mc9Var2 = (mc9) recyclerView;
-                sl0.a(mc9Var2, canvas, rectF, mc9Var2, frameLayout);
-                return;
-        }
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
+    public final tad A0(View view, tad tadVar) {
         Rect rect = new Rect();
         int i = Build.VERSION.SDK_INT;
-        a9d a9dVar = d9dVar.a;
+        qad qadVar = tadVar.a;
         if (i >= 30) {
-            gu5 f = a9dVar.f(527);
+            nu5 f = qadVar.f(527);
             rect.set(f.a, f.b, f.c, f.d);
         } else {
-            rect.set(a9dVar.i().a, a9dVar.i().b, a9dVar.i().c, a9dVar.i().d);
+            rect.set(qadVar.i().a, qadVar.i().b, qadVar.i().c, qadVar.i().d);
         }
         FrameLayout frameLayout = this.b;
         frameLayout.setPadding(rect.left, rect.top, rect.right, rect.bottom + pl.n);
         frameLayout.requestLayout();
-        return d9dVar;
+        return tadVar;
+    }
+
+    @Override
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 1:
+                td9 td9Var = (td9) recyclerView;
+                sl0.a(td9Var, canvas, rectF, td9Var, frameLayout);
+                return;
+            default:
+                td9 td9Var2 = (td9) recyclerView;
+                sl0.a(td9Var2, canvas, rectF, td9Var2, frameLayout);
+                return;
+        }
     }
 }

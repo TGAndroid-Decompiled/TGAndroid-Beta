@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.ui.PasscodeActivity;
-public final class ww0 implements osa {
+public final class ww0 implements aua {
     public final byte a;
     public final Object b;
 
@@ -12,8 +12,8 @@ public final class ww0 implements osa {
 
     @Override
     public final void M(int i, boolean z) {
-        hl6 hl6Var;
-        l38 l38Var;
+        sl6 sl6Var;
+        t48 t48Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -25,31 +25,31 @@ public final class ww0 implements osa {
                 }
                 return;
             case 1:
-                tl6 tl6Var = (tl6) obj;
-                if (i > pl.M(20.0f) && tl6Var.s1()) {
-                    pl.v1(tl6Var.fragmentView);
+                dm6 dm6Var = (dm6) obj;
+                if (i > pl.M(20.0f) && dm6Var.s1()) {
+                    pl.v1(dm6Var.fragmentView);
                 }
-                if (i <= pl.M(20.0f) && (hl6Var = tl6Var.U) != null) {
-                    hl6Var.run();
-                    tl6Var.U = null;
+                if (i <= pl.M(20.0f) && (sl6Var = dm6Var.U) != null) {
+                    sl6Var.run();
+                    dm6Var.U = null;
                     return;
                 }
                 return;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= pl.M(20.0f) && (l38Var = passcodeActivity.U) != null) {
-                    l38Var.run();
+                if (i >= pl.M(20.0f) && (t48Var = passcodeActivity.U) != null) {
+                    t48Var.run();
                     passcodeActivity.U = null;
                     return;
                 }
                 return;
             default:
-                f1d f1dVar = (f1d) obj;
+                u2d u2dVar = (u2d) obj;
                 if (i <= pl.M(20.0f)) {
                     i = 0;
                 }
-                f1dVar.n = i;
-                f1dVar.onInsets(f1dVar.r, f1dVar.s, f1dVar.w, f1dVar.x);
+                u2dVar.n = i;
+                u2dVar.onInsets(u2dVar.r, u2dVar.s, u2dVar.w, u2dVar.x);
                 return;
         }
     }

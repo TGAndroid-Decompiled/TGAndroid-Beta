@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
-public final class wg0 implements iic {
+public final class wg0 implements xjc {
     public final byte a;
     public final Object b;
 
@@ -20,19 +20,19 @@ public final class wg0 implements iic {
             case 0:
                 return ((e) obj).getSimpleMenuOverlay();
             case 1:
-                return ((x22) obj).n0();
+                return ((w22) obj).n0();
             case 2:
                 return Boolean.valueOf(((EditTextBoldCursor) obj).x());
             case 3:
-                return ((tr5) obj).getCloseIntoObject();
+                return ((as5) obj).getCloseIntoObject();
             case 4:
-                return Boolean.valueOf(((aw3) obj).x());
+                return Boolean.valueOf(((bw3) obj).x());
             case 5:
                 return ((ProfileActivity) obj).getSimpleMenuOverlay();
             case 6:
-                return ((ow9) obj).K;
+                return ((wx9) obj).K;
             default:
-                return ((q0b) obj).j();
+                return ((d2b) obj).j();
         }
     }
 }

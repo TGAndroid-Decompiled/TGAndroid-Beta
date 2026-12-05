@@ -1,27 +1,24 @@
 package defpackage;
-public final class ll7 implements Runnable {
-    public final byte a;
-    public final nl7 b;
 
-    public ll7(nl7 nl7Var, byte b) {
-        this.a = b;
-        this.b = nl7Var;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class ll7 extends c4 {
+    public static final Parcelable.Creator<ll7> CREATOR = new u17((byte) 29);
+    public final boolean a;
+    public final int b;
+
+    public ll7(int i, boolean z) {
+        this.a = z;
+        this.b = i;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        nl7 nl7Var = this.b;
-        switch (b) {
-            case 0:
-                nl7Var.z();
-                return;
-            case 1:
-                nl7Var.a();
-                return;
-            default:
-                nl7Var.o(true);
-                return;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        q6f.s(parcel, r);
     }
 }

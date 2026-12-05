@@ -1,34 +1,23 @@
 package defpackage;
 
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class jwa implements TextWatcher {
-    public boolean a;
-    public final int b;
-    public final EditTextBoldCursor c;
-    public final iz7 d;
-    public final int[] e;
-    public final TextView f;
+import j$.util.DesugarCollections;
+import java.util.List;
+public final class jwa extends hwa {
+    public final long a;
+    public final long b;
+    public final List c;
 
-    public jwa(int i, EditTextBoldCursor editTextBoldCursor, iz7 iz7Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = iz7Var;
-        this.e = iArr;
-        this.f = textView;
+    public jwa(long j, long j2, List list) {
+        this.a = j;
+        this.b = j2;
+        this.c = DesugarCollections.unmodifiableList(list);
     }
 
     @Override
-    public final void afterTextChanged(android.text.Editable r14) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.jwa.afterTextChanged(android.text.Editable):void");
-    }
-
-    @Override
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("SCTE-35 SpliceInsertCommand { programSplicePts=");
+        sb.append(this.a);
+        sb.append(", programSplicePlaybackPositionUs= ");
+        return wx6.q(sb, this.b, " }");
     }
 }

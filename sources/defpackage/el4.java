@@ -1,184 +1,171 @@
 package defpackage;
 
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.os.Build;
 import android.os.Bundle;
-import android.util.AndroidRuntimeException;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
 import android.util.Log;
-import android.view.WindowManager;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.installations.FirebaseInstallationsRegistrar;
-import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar;
-import com.google.firebase.sessions.FirebaseSessionsRegistrar;
-import java.io.IOException;
-import org.telegram.tgnet.tl.TL_wallet;
-public final class el4 implements OnFailureListener, ks2, pra, qra, ww4, hx4, xx4, Continuation, y65, w65, x65 {
-    public final byte a;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+public class el4 extends rh3 {
+    public final Handler B0 = new Handler(Looper.getMainLooper());
+    public final hw3 C0 = new hw3(this, (byte) 6);
+    public lk0 D0;
+    public int E0;
+    public int F0;
+    public ImageView G0;
+    public TextView H0;
 
-    public el4(rp rpVar) {
-        this.a = (byte) 23;
-    }
-
-    public static void e(int i, String str) {
-        throw new IllegalArgumentException(str + i);
-    }
-
-    public static void f(Object obj, Object obj2) {
-        throw new AndroidRuntimeException("Fragment " + obj + obj2);
-    }
-
-    public static void g(Object obj, Object obj2, String str) {
-        throw new IllegalStateException(str + obj + obj2);
-    }
-
-    public static void h(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    public static void i(String str) {
-        throw new RuntimeException(str);
-    }
-
-    public static void k(String str, Object obj, Object obj2, Object obj3, Object obj4) {
-        throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
+    @Override
+    public final void E() {
+        this.V = true;
+        this.B0.removeCallbacksAndMessages(null);
     }
 
     @Override
-    public final Object X(sn2 sn2Var) {
-        ll4 lambda$getComponents$0;
-        sl4 components$lambda$0;
-        am4 components$lambda$02;
-        dm4 components$lambda$1;
-        switch (this.a) {
-            case 1:
-                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(sn2Var);
-                return lambda$getComponents$0;
-            case 2:
-            case 4:
-            default:
-                components$lambda$1 = FirebaseSessionsRegistrar.getComponents$lambda$1(sn2Var);
-                return components$lambda$1;
-            case 3:
-                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(sn2Var);
-                return components$lambda$0;
-            case 5:
-                components$lambda$02 = FirebaseSessionsRegistrar.getComponents$lambda$0(sn2Var);
-                return components$lambda$02;
+    public final void F() {
+        this.V = true;
+        lk0 lk0Var = this.D0;
+        lk0Var.w = 0;
+        lk0Var.d(1);
+        lk0 lk0Var2 = this.D0;
+        String q = q(2131689608);
+        do7 do7Var = lk0Var2.y;
+        if (do7Var == null) {
+            do7Var = new do7();
+            lk0Var2.y = do7Var;
         }
+        lk0.f(do7Var, q);
     }
 
     @Override
-    public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        switch (this.a) {
-            case 27:
-                return 0L;
-            default:
-                return -(walletstakingprepared.value - 1000000000);
+    public final Dialog P() {
+        String str;
+        String str2;
+        md mdVar = new md(K(), (byte) 0);
+        hk0 hk0Var = this.D0.d;
+        String str3 = null;
+        if (hk0Var != null) {
+            str = hk0Var.a;
+        } else {
+            str = null;
         }
-    }
-
-    @Override
-    public final void b(Object obj, fx4 fx4Var, int[] iArr) {
-        tw4.d((tw4) obj, fx4Var);
-    }
-
-    @Override
-    public final boolean c(ms6 ms6Var) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override
-    public final void d(Object obj, float f) {
-        ro4 ro4Var = (ro4) obj;
-        switch (this.a) {
-            case 9:
-                WindowManager.LayoutParams layoutParams = ro4Var.f;
-                ro4Var.E = f;
-                layoutParams.x = (int) f;
-                ro4Var.v();
-                return;
-            default:
-                WindowManager.LayoutParams layoutParams2 = ro4Var.f;
-                ro4Var.F = f;
-                layoutParams2.y = (int) f;
-                ro4Var.v();
-                return;
+        yc ycVar = (yc) mdVar.c;
+        ycVar.d = str;
+        View inflate = LayoutInflater.from(ycVar.a).inflate(2131492911, (ViewGroup) null);
+        TextView textView = (TextView) inflate.findViewById(2131296438);
+        if (textView != null) {
+            this.D0.getClass();
+            textView.setVisibility(8);
         }
-    }
-
-    @Override
-    public final float get(Object obj) {
-        ro4 ro4Var = (ro4) obj;
-        switch (this.a) {
-            case 8:
-                return ro4Var.E;
-            default:
-                return ro4Var.F;
+        TextView textView2 = (TextView) inflate.findViewById(2131296435);
+        if (textView2 != null) {
+            hk0 hk0Var2 = this.D0.d;
+            if (hk0Var2 != null) {
+                str2 = hk0Var2.b;
+            } else {
+                str2 = null;
+            }
+            if (TextUtils.isEmpty(str2)) {
+                textView2.setVisibility(8);
+            } else {
+                textView2.setVisibility(0);
+                textView2.setText(str2);
+            }
         }
+        this.G0 = (ImageView) inflate.findViewById(2131296437);
+        this.H0 = (TextView) inflate.findViewById(2131296436);
+        if (t0e.b(this.D0.c())) {
+            str3 = q(2131689577);
+        } else {
+            lk0 lk0Var = this.D0;
+            String str4 = lk0Var.i;
+            if (str4 != null) {
+                str3 = str4;
+            } else {
+                hk0 hk0Var3 = lk0Var.d;
+                if (hk0Var3 != null && (str3 = hk0Var3.c) == null) {
+                    str3 = "";
+                }
+            }
+        }
+        kk0 kk0Var = new kk0(this);
+        ycVar.f = str3;
+        ycVar.g = kk0Var;
+        ycVar.k = inflate;
+        rd b0 = mdVar.b0();
+        b0.setCanceledOnTouchOutside(false);
+        return b0;
     }
 
-    @Override
-    public final Object j(Object obj) {
-        Integer num = (Integer) obj;
-        cs6 cs6Var = tw4.m0;
+    public final int Q(int i) {
+        Context n = n();
+        ls4 k = k();
+        if (n != null && k != null) {
+            TypedValue typedValue = new TypedValue();
+            n.getTheme().resolveAttribute(i, typedValue, true);
+            TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
+            int color = obtainStyledAttributes.getColor(0, 0);
+            obtainStyledAttributes.recycle();
+            return color;
+        }
+        Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
         return 0;
     }
 
     @Override
-    public final void onFailure(Exception exc) {
-        Log.e("FirebaseCrashlytics", "Error fetching settings.", exc);
+    public final void onCancel(DialogInterface dialogInterface) {
+        lk0 lk0Var = this.D0;
+        do7 do7Var = lk0Var.v;
+        if (do7Var == null) {
+            do7Var = new do7();
+            lk0Var.v = do7Var;
+        }
+        lk0.f(do7Var, Boolean.TRUE);
     }
 
     @Override
-    public final TL_wallet.WalletStakingAction run() {
-        switch (this.a) {
-            case 26:
-                return new TL_wallet.walletStakingActionWithdrawPending();
-            default:
-                return new TL_wallet.walletStakingActionDeposit();
-        }
-    }
-
-    @Override
-    public final Object then(Task task) {
-        Bundle bundle = (Bundle) task.getResult(IOException.class);
-        if (bundle != null) {
-            String string = bundle.getString("registration_id");
-            if (string != null) {
-                return string;
+    public final void z(Bundle bundle) {
+        int i;
+        super.z(bundle);
+        ls4 k = k();
+        if (k != null) {
+            lk0 lk0Var = (lk0) new mc9(k).j(lk0.class);
+            this.D0 = lk0Var;
+            do7 do7Var = lk0Var.x;
+            if (do7Var == null) {
+                do7Var = new do7();
+                lk0Var.x = do7Var;
             }
-            String string2 = bundle.getString("unregistered");
-            if (string2 != null) {
-                return string2;
+            do7Var.d(this, new or3(this));
+            lk0 lk0Var2 = this.D0;
+            do7 do7Var2 = lk0Var2.y;
+            if (do7Var2 == null) {
+                do7Var2 = new do7();
+                lk0Var2.y = do7Var2;
             }
-            String string3 = bundle.getString("error");
-            if (!"RST".equals(string3)) {
-                if (string3 != null) {
-                    yt3.e(string3);
-                    return null;
-                }
-                Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
-                yt3.e("SERVICE_NOT_AVAILABLE");
-                return null;
+            do7Var2.d(this, new yi4(this, (byte) 1));
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            this.E0 = Q(dl4.a());
+        } else {
+            Context n = n();
+            if (n != null) {
+                i = n.getColor(2131099681);
+            } else {
+                i = 0;
             }
-            yt3.e("INSTANCE_ID_RESET");
-            return null;
+            this.E0 = i;
         }
-        yt3.e("SERVICE_NOT_AVAILABLE");
-        return null;
-    }
-
-    public el4(byte b) {
-        this.a = b;
-    }
-
-    @Override
-    public final String mo8a(TL_wallet.walletStakingPrepared walletstakingprepared) {
-        long j = walletstakingprepared.value;
-        if (j <= 0 || j > 1500000000) {
-            return "WALLET_STAKING_PREPARED_MISMATCH";
-        }
-        return null;
+        this.F0 = Q(16842808);
     }
 }

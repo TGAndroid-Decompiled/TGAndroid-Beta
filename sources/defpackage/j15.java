@@ -1,182 +1,186 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.Date;
-import org.telegram.tgnet.tl.TL_stories;
-public final class j15 extends vgc {
-    public final TextView c0;
-    public final FrameLayout d0;
-    public Drawable e0;
-    public Drawable f0;
-    public TL_stories.Boost g0;
-    public final a03 h0;
+import org.telegram.tgnet.tl.TL_stars;
+public final class j15 extends qfc {
+    public static final int b = 0;
 
-    public j15(Context context) {
-        super(context, 0, 0, false);
-        int i;
-        int i2;
-        this.h0 = new a03(getContext());
-        this.d0 = new FrameLayout(getContext());
-        TextView textView = new TextView(getContext());
-        this.c0 = textView;
-        textView.setTextColor(wtb.v0(wtb.G6, this.E));
-        this.c0.setTypeface(pl.o());
-        this.c0.setTextSize(12.0f);
-        this.c0.setGravity(17);
-        this.d0.addView(this.c0, sye.c(22.0f, -2));
-        this.d0.setPadding(pl.M(8.0f), 0, pl.M(8.0f), 0);
-        FrameLayout frameLayout = this.d0;
-        boolean z = qf6.a0;
-        if (z) {
-            i = 3;
-        } else {
-            i = 5;
-        }
-        int i3 = i | 48;
-        if (z) {
-            i2 = 9;
-        } else {
-            i2 = 0;
-        }
-        addView(frameLayout, sye.d(-2, -2.0f, i3, i2, 9.0f, z ? 0 : 9, 0.0f));
+    static {
+        qfc.h(new qfc());
     }
 
-    private void setAvatarColorByMonths(int i) {
-        pc0 pc0Var = this.F;
-        if (i == 12) {
-            pc0Var.h(-31392, -2796986);
-        } else if (i == 6) {
-            pc0Var.h(-10703110, -12481584);
-        } else {
-            pc0Var.h(-6631068, -11945404);
-        }
-    }
-
-    public TL_stories.Boost getBoost() {
-        return this.g0;
+    public static rfc i(int i, TL_stars.StarGift starGift, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        rfc L = rfc.L(j15.class);
+        L.v = 1;
+        L.A = i;
+        L.H = starGift;
+        L.e = z;
+        L.I = Boolean.valueOf(z2);
+        L.s = z4;
+        L.r = z3;
+        L.u = z5;
+        return L;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (this.T) {
-            if (qf6.a0) {
-                M = 0.0f;
-            } else {
-                M = pl.M(70.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (qf6.a0) {
-                i = pl.M(70.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
-        }
+    public final void a(td9 td9Var, View view, rfc rfcVar) {
+        ((k15) view).e(rfcVar.h, false);
     }
 
-    public void setStatus(TL_stories.Boost boost) {
+    @Override
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        boolean z2;
+        float f;
         int i;
-        this.g0 = boost;
-        boolean z = boost.gift;
-        FrameLayout frameLayout = this.d0;
-        TextView textView = this.c0;
-        int i2 = 0;
-        ura uraVar = this.b;
-        if (!z && !boost.giveaway) {
-            frameLayout.setVisibility(8);
-        } else {
-            frameLayout.setVisibility(0);
-            int i3 = ((boost.expires - boost.date) / 30) / 86400;
-            long j = boost.stars;
-            int i4 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-            kc0 kc0Var = this.a;
-            pc0 pc0Var = this.F;
-            if (i4 > 0) {
-                uraVar.l(qf6.G((int) j, "BoostingBoostStars", new Object[0]), false);
-                pc0Var.f(26);
-                kc0Var.g(null, pc0Var);
-                uraVar.i(null);
-            } else if (boost.unclaimed) {
-                uraVar.l(qf6.M0(2131753162, null), false);
-                pc0Var.f(18);
-                setAvatarColorByMonths(i3);
-                kc0Var.g(null, pc0Var);
-                uraVar.i(null);
-            } else if (boost.user_id == -1) {
-                uraVar.l(qf6.M0(2131753163, null), false);
-                pc0Var.f(19);
-                setAvatarColorByMonths(i3);
-                kc0Var.g(null, pc0Var);
-                uraVar.i(null);
+        k15 k15Var = (k15) view;
+        Object obj = rfcVar.H;
+        boolean z3 = false;
+        if (obj instanceof h05) {
+            h05 h05Var = (h05) obj;
+            hd hdVar = k15Var.K;
+            TextView textView = k15Var.J;
+            TextView textView2 = k15Var.I;
+            TextView textView3 = k15Var.N;
+            h15 h15Var = k15Var.e;
+            bf0 bf0Var = k15Var.E;
+            TextView textView4 = k15Var.M;
+            int d = h05Var.d();
+            if (k15Var.k0 != h05Var) {
+                k5b g1 = t6b.g1(bf0Var, bf0Var.getImageReceiver(), d);
+                k15Var.O = g1;
+                g1.run();
+                k15Var.O = null;
             }
-            String format = qf6.D0().n0().format(new Date(boost.expires * 1000));
-            int i5 = (boost.stars > 0L ? 1 : (boost.stars == 0L ? 0 : -1));
-            ura uraVar2 = this.c;
-            if (i5 > 0) {
-                uraVar2.l(qf6.a0(null, null, 2131753229, format), false);
+            h15Var.d(null);
+            h15Var.e(null);
+            h15Var.g(null);
+            textView2.setText(ag6.G(d, "Gift2Months", new Object[0]));
+            textView.setText(ag6.M0(2131743824, null));
+            textView2.setVisibility(0);
+            textView.setVisibility(0);
+            bf0Var.setTranslationY(-pl.M(8.0f));
+            k15Var.n.setVisibility(8);
+            k15Var.G.setVisibility(8);
+            if (h05Var.c == null && h05Var.d == null) {
+                textView3.setVisibility(8);
             } else {
-                uraVar2.l(qf6.a0(null, null, 2131753509, format), false);
-            }
-            if (boost.gift) {
-                if (this.f0 == null) {
-                    Drawable drawable = getResources().getDrawable(2131231954);
-                    this.f0 = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(-3240417, PorterDuff.Mode.MULTIPLY));
+                if (lvb.I.o()) {
+                    i = -1333971;
+                } else {
+                    i = -2722014;
                 }
-                textView.setTextColor(-3240417);
-                textView.setCompoundDrawablesWithIntrinsicBounds(this.f0, (Drawable) null, (Drawable) null, (Drawable) null);
-                textView.setCompoundDrawablePadding(pl.M(4.0f));
-                textView.setText(qf6.M0(2131753486, null));
-                frameLayout.setBackground(wtb.c0(pl.M(12.0f), pl.M(12.0f), wtb.p1(0.2f, -3240417)));
+                textView3.setTextColor(i);
+                textView3.setVisibility(0);
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ag6.E(h05Var.g(), ','));
+                spannableStringBuilder.setSpan(new ofc(pl.o()), 0, spannableStringBuilder.length(), 33);
+                no2[] no2VarArr = new no2[1];
+                textView3.setText(t6b.b1(false, ag6.V(null, null, 2131746704, spannableStringBuilder), 0.48f, no2VarArr));
+                no2VarArr[0].H = 0.8f;
             }
-            if (boost.giveaway) {
-                if (this.e0 == null) {
-                    Drawable drawable2 = getResources().getDrawable(2131231960);
-                    this.e0 = drawable2;
-                    drawable2.setColorFilter(new PorterDuffColorFilter(-13397548, PorterDuff.Mode.MULTIPLY));
-                }
-                textView.setTextColor(-13397548);
-                textView.setCompoundDrawablesWithIntrinsicBounds(this.e0, (Drawable) null, (Drawable) null, (Drawable) null);
-                textView.setCompoundDrawablePadding(pl.M(4.0f));
-                textView.setText(qf6.M0(2131753477, null));
-                frameLayout.setBackground(wtb.c0(pl.M(12.0f), pl.M(12.0f), wtb.p1(0.2f, -13397548)));
-            }
-        }
-        int i6 = boost.multiplier;
-        if (i6 > 0) {
-            String valueOf = String.valueOf(i6);
-            a03 a03Var = this.h0;
-            a03Var.c = valueOf;
-            a03Var.e = a03Var.b.measureText(valueOf);
-            a03Var.invalidateSelf();
-            uraVar.i(a03Var);
-        } else {
-            uraVar.i(null);
-        }
-        if (frameLayout.getVisibility() == 0) {
-            int M = pl.M(22.0f) + ((int) textView.getPaint().measureText(textView.getText().toString()));
-            if (qf6.a0) {
-                i = M;
+            FrameLayout.LayoutParams layoutParams = k15Var.F;
+            layoutParams.gravity = 49;
+            bf0Var.setLayoutParams(layoutParams);
+            textView4.setPadding(pl.M(10.0f), 0, pl.M(10.0f), 0);
+            textView4.setTextSize(1, 12.0f);
+            textView4.setText(h05Var.c());
+            k15Var.t0 = (byte) 0;
+            k15Var.L.setBackground(lvb.b0(pl.M(13.0f), 422810068));
+            textView4.setTextColor(-13397548);
+            ((ViewGroup.MarginLayoutParams) hdVar.getLayoutParams()).topMargin = pl.M(130.0f);
+            ((FrameLayout.LayoutParams) hdVar.getLayoutParams()).gravity = 49;
+            k15Var.k0 = h05Var;
+            k15Var.l0 = null;
+            k15Var.b0 = h05Var;
+            k15Var.c0 = null;
+            k15Var.e0 = false;
+            k15Var.f0 = null;
+            k15Var.g0 = false;
+            k15Var.h0 = false;
+            k15Var.i0 = false;
+            k15Var.R = null;
+            k15Var.S = null;
+            k15Var.d(false, false);
+            k15Var.l();
+        } else if (obj instanceof TL_stars.StarGift) {
+            TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+            boolean z4 = rfcVar.e;
+            Object obj2 = rfcVar.I;
+            if (obj2 instanceof Boolean) {
+                z2 = ((Boolean) obj2).booleanValue();
             } else {
-                i = 0;
+                z2 = false;
             }
-            int paddingTop = uraVar.getPaddingTop();
-            if (!qf6.a0) {
-                i2 = M;
-            }
-            uraVar.setPadding(i, paddingTop, i2, uraVar.getPaddingBottom());
-            return;
+            k15Var.h(starGift, z4, z2, rfcVar.r, rfcVar.s, rfcVar.u);
+        } else if (obj instanceof TL_stars.SavedStarGift) {
+            z3 = k15Var.i((TL_stars.SavedStarGift) obj, rfcVar.r, rfcVar.s);
         }
-        uraVar.setPadding(0, uraVar.getPaddingTop(), 0, uraVar.getPaddingBottom());
+        if (rfcVar.f) {
+            k15Var.c(rfcVar.e, z3);
+        }
+        k15Var.e(rfcVar.h, z3);
+        FrameLayout frameLayout = k15Var.d;
+        float f2 = 1.0f;
+        if (rfcVar.g) {
+            f = 1.0f;
+        } else {
+            f = 0.65f;
+        }
+        frameLayout.setAlpha(f);
+        l15 l15Var = k15Var.f;
+        if (!rfcVar.g) {
+            f2 = 0.5f;
+        }
+        l15Var.setAlpha(f2);
+    }
+
+    @Override
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new k15(i, hvbVar, context);
+    }
+
+    @Override
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.r == rfcVar2.r) {
+            Object obj = rfcVar.H;
+            if (obj != null || rfcVar2.H != null) {
+                if (obj instanceof h05) {
+                    if (obj == rfcVar2.H) {
+                        return true;
+                    }
+                    return false;
+                }
+                if (obj instanceof TL_stars.StarGift) {
+                    Object obj2 = rfcVar2.H;
+                    if (obj2 instanceof TL_stars.StarGift) {
+                        if (((TL_stars.StarGift) obj).id == ((TL_stars.StarGift) obj2).id) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+                if (obj instanceof TL_stars.SavedStarGift) {
+                    Object obj3 = rfcVar2.H;
+                    if (obj3 instanceof TL_stars.SavedStarGift) {
+                        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                        TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj3;
+                        if (savedStarGift.gift.id == savedStarGift2.gift.id && savedStarGift.date == savedStarGift2.date && savedStarGift.saved_id == savedStarGift2.saved_id) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+            }
+            if (rfcVar.A == rfcVar2.A && rfcVar.e == rfcVar2.e && rfcVar.C == rfcVar2.C && TextUtils.equals(rfcVar.m, rfcVar2.m)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 }

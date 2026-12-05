@@ -1,282 +1,120 @@
 package defpackage;
 
-import java.util.Arrays;
-import java.util.HashMap;
+import android.os.SystemClock;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-public final class am8 implements bea, w81 {
-    public final String a;
-    public final ux4 b;
-    public final byte c;
-    public int d = -1;
-    public final String[] e;
-    public final List[] f;
-    public final boolean[] g;
-    public Map h;
-    public final f66 i;
-    public final f66 j;
-    public final f66 k;
+public final class am8 {
+    public static final d47 u = new d47(new Object());
+    public final nzb a;
+    public final d47 b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final f84 f;
+    public final boolean g;
+    public final g9c h;
+    public final p9c i;
+    public final List j;
+    public final d47 k;
+    public final boolean l;
+    public final int m;
+    public final int n;
+    public final bm8 o;
+    public final boolean p;
+    public volatile long q;
+    public volatile long r;
+    public volatile long s;
+    public volatile long t;
 
-    public am8(String str, ux4 ux4Var, int i) {
-        this.a = str;
-        this.b = ux4Var;
-        this.c = i;
-        String[] strArr = new String[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            strArr[i2] = "[UNINITIALIZED]";
+    public am8(nzb nzbVar, d47 d47Var, long j, long j2, int i, f84 f84Var, boolean z, g9c g9cVar, p9c p9cVar, List list, d47 d47Var2, boolean z2, int i2, int i3, bm8 bm8Var, long j3, long j4, long j5, long j6, boolean z3) {
+        this.a = nzbVar;
+        this.b = d47Var;
+        this.c = j;
+        this.d = j2;
+        this.e = i;
+        this.f = f84Var;
+        this.g = z;
+        this.h = g9cVar;
+        this.i = p9cVar;
+        this.j = list;
+        this.k = d47Var2;
+        this.l = z2;
+        this.m = i2;
+        this.n = i3;
+        this.o = bm8Var;
+        this.q = j3;
+        this.r = j4;
+        this.s = j5;
+        this.t = j6;
+        this.p = z3;
+    }
+
+    public static am8 k(p9c p9cVar) {
+        jzb jzbVar = nzb.a;
+        g9c g9cVar = g9c.d;
+        ps5 ps5Var = rs5.b;
+        yf9 yf9Var = yf9.e;
+        bm8 bm8Var = bm8.d;
+        d47 d47Var = u;
+        return new am8(jzbVar, d47Var, -9223372036854775807L, 0L, 1, null, false, g9cVar, p9cVar, yf9Var, d47Var, false, 1, 0, bm8Var, 0L, 0L, 0L, 0L, false);
+    }
+
+    public final am8 a() {
+        return new am8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, l(), SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final am8 b(boolean z) {
+        return new am8(this.a, this.b, this.c, this.d, this.e, this.f, z, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final am8 c(d47 d47Var) {
+        return new am8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, d47Var, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final am8 d(d47 d47Var, long j, long j2, long j3, long j4, g9c g9cVar, p9c p9cVar, List list) {
+        return new am8(this.a, d47Var, j2, j3, this.e, this.f, this.g, g9cVar, p9cVar, list, this.k, this.l, this.m, this.n, this.o, this.q, j4, j, SystemClock.elapsedRealtime(), this.p);
+    }
+
+    public final am8 e(int i, int i2, boolean z) {
+        return new am8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, z, i, i2, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final am8 f(f84 f84Var) {
+        return new am8(this.a, this.b, this.c, this.d, this.e, f84Var, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final am8 g(bm8 bm8Var) {
+        return new am8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, bm8Var, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final am8 h(int i) {
+        return new am8(this.a, this.b, this.c, this.d, i, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final am8 i(boolean z) {
+        return new am8(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, z);
+    }
+
+    public final am8 j(nzb nzbVar) {
+        return new am8(nzbVar, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.q, this.r, this.s, this.t, this.p);
+    }
+
+    public final long l() {
+        long j;
+        long j2;
+        if (!m()) {
+            return this.s;
         }
-        this.e = strArr;
-        int i3 = this.c;
-        this.f = new List[i3];
-        this.g = new boolean[i3];
-        this.h = c54.a;
-        this.i = vye.a(new lu4(this) {
-            public final am8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                boolean z;
-                boolean z2;
-                int i4;
-                byte b = r2;
-                am8 am8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return am8Var.b.a();
-                    default:
-                        bea[] beaVarArr = (bea[]) am8Var.j.getValue();
-                        beaVarArr.getClass();
-                        int hashCode = (am8Var.a().hashCode() * 31) + Arrays.hashCode(beaVarArr);
-                        int f = am8Var.f();
-                        int i5 = 1;
-                        while (true) {
-                            int i6 = 0;
-                            if (f > 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                int i7 = f - 1;
-                                int i8 = i5 * 31;
-                                String a = am8Var.i(am8Var.f() - f).a();
-                                if (a != null) {
-                                    i6 = a.hashCode();
-                                }
-                                i5 = i8 + i6;
-                                f = i7;
-                            } else {
-                                int f2 = am8Var.f();
-                                int i9 = 1;
-                                while (true) {
-                                    if (f2 > 0) {
-                                        z2 = true;
-                                    } else {
-                                        z2 = false;
-                                    }
-                                    if (z2) {
-                                        int i10 = f2 - 1;
-                                        int i11 = i9 * 31;
-                                        h5f e = am8Var.i(am8Var.f() - f2).e();
-                                        if (e != null) {
-                                            i4 = e.hashCode();
-                                        } else {
-                                            i4 = 0;
-                                        }
-                                        i9 = i11 + i4;
-                                        f2 = i10;
-                                    } else {
-                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
-                                    }
-                                }
-                            }
-                        }
-                }
-            }
-        });
-        this.j = vye.a(new zl8(this));
-        this.k = vye.a(new lu4(this) {
-            public final am8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override
-            public final Object invoke() {
-                boolean z;
-                boolean z2;
-                int i4;
-                byte b = r2;
-                am8 am8Var = this.b;
-                switch (b) {
-                    case 0:
-                        return am8Var.b.a();
-                    default:
-                        bea[] beaVarArr = (bea[]) am8Var.j.getValue();
-                        beaVarArr.getClass();
-                        int hashCode = (am8Var.a().hashCode() * 31) + Arrays.hashCode(beaVarArr);
-                        int f = am8Var.f();
-                        int i5 = 1;
-                        while (true) {
-                            int i6 = 0;
-                            if (f > 0) {
-                                z = true;
-                            } else {
-                                z = false;
-                            }
-                            if (z) {
-                                int i7 = f - 1;
-                                int i8 = i5 * 31;
-                                String a = am8Var.i(am8Var.f() - f).a();
-                                if (a != null) {
-                                    i6 = a.hashCode();
-                                }
-                                i5 = i8 + i6;
-                                f = i7;
-                            } else {
-                                int f2 = am8Var.f();
-                                int i9 = 1;
-                                while (true) {
-                                    if (f2 > 0) {
-                                        z2 = true;
-                                    } else {
-                                        z2 = false;
-                                    }
-                                    if (z2) {
-                                        int i10 = f2 - 1;
-                                        int i11 = i9 * 31;
-                                        h5f e = am8Var.i(am8Var.f() - f2).e();
-                                        if (e != null) {
-                                            i4 = e.hashCode();
-                                        } else {
-                                            i4 = 0;
-                                        }
-                                        i9 = i11 + i4;
-                                        f2 = i10;
-                                    } else {
-                                        return Integer.valueOf((((hashCode * 31) + i5) * 31) + i9);
-                                    }
-                                }
-                            }
-                        }
-                }
-            }
-        });
+        do {
+            j = this.t;
+            j2 = this.s;
+        } while (j != this.t);
+        return wjc.T(wjc.i0(j2) + (((float) (SystemClock.elapsedRealtime() - j)) * this.o.a));
     }
 
-    @Override
-    public final String a() {
-        return this.a;
-    }
-
-    @Override
-    public final Set b() {
-        return this.h.keySet();
-    }
-
-    @Override
-    public final boolean c() {
+    public final boolean m() {
+        if (this.e == 3 && this.l && this.n == 0) {
+            return true;
+        }
         return false;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        Integer num = (Integer) this.h.get(str);
-        if (num != null) {
-            return num.intValue();
-        }
-        return -3;
-    }
-
-    @Override
-    public final h5f e() {
-        return qjb.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof am8) {
-                bea beaVar = (bea) obj;
-                if (this.a.equals(beaVar.a()) && Arrays.equals((bea[]) this.j.getValue(), (bea[]) ((am8) obj).j.getValue())) {
-                    int f = beaVar.f();
-                    byte b = this.c;
-                    if (b == f) {
-                        for (int i = 0; i < b; i++) {
-                            if (qv5.a(i(i).a(), beaVar.i(i).a()) && qv5.a(i(i).e(), beaVar.i(i).e())) {
-                            }
-                        }
-                        return true;
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return this.c;
-    }
-
-    @Override
-    public final String g(int i) {
-        return this.e[i];
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return b54.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        List list = this.f[i];
-        if (list == null) {
-            return b54.a;
-        }
-        return list;
-    }
-
-    public final int hashCode() {
-        return ((Number) this.k.getValue()).intValue();
-    }
-
-    @Override
-    public final bea i(int i) {
-        return ((e16[]) this.i.getValue())[i].d();
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final void j(String str, boolean z) {
-        int i = this.d + 1;
-        this.d = i;
-        String[] strArr = this.e;
-        strArr[i] = str;
-        this.g[i] = z;
-        this.f[i] = null;
-        if (i == this.c - 1) {
-            HashMap hashMap = new HashMap();
-            int length = strArr.length;
-            for (int i2 = 0; i2 < length; i2++) {
-                hashMap.put(strArr[i2], Integer.valueOf(i2));
-            }
-            this.h = hashMap;
-        }
-    }
-
-    public final String toString() {
-        return kn2.f(v3f.a(0, this.c), ", ", this.a.concat("("), ")", new a2(this, (byte) 7), 24);
     }
 }

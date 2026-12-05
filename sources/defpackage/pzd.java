@@ -1,10 +1,17 @@
 package defpackage;
+public final class pzd implements gx7 {
+    public static final pzd a = new Object();
 
-import java.util.concurrent.TimeoutException;
-public final class pzd extends TimeoutException {
+    static {
+        wub.z(wub.o(fkd.class, new cjd(1)));
+    }
+
     @Override
-    public final synchronized Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
-public final class c3 extends sga {
+public final class c3 extends zha {
     public final byte b;
     public final AbstractMap c;
 
@@ -50,7 +50,7 @@ public final class c3 extends sga {
             } catch (ClassCastException | NullPointerException unused) {
                 obj2 = null;
             }
-            if (n1f.a(obj2, entry.getValue())) {
+            if (j3f.a(obj2, entry.getValue())) {
                 if (obj2 != null || i().containsKey(key)) {
                     return true;
                 }
@@ -68,7 +68,7 @@ public final class c3 extends sga {
             case 0:
                 return (e3) abstractMap;
             default:
-                return (to6) abstractMap;
+                return (dp6) abstractMap;
         }
     }
 
@@ -85,11 +85,11 @@ public final class c3 extends sga {
             case 0:
                 return new d3((e3) abstractMap);
             default:
-                to6 to6Var = (to6) abstractMap;
-                Iterator it = to6Var.a.entrySet().iterator();
-                so6 so6Var = to6Var.b;
-                so6Var.getClass();
-                return new ly5(it, new qo6(so6Var));
+                dp6 dp6Var = (dp6) abstractMap;
+                Iterator it = dp6Var.a.entrySet().iterator();
+                cp6 cp6Var = dp6Var.b;
+                cp6Var.getClass();
+                return new vy5(it, new ap6(cp6Var));
         }
     }
 
@@ -110,9 +110,9 @@ public final class c3 extends sga {
                 }
                 Map.Entry entry = (Map.Entry) obj;
                 Objects.requireNonNull(entry);
-                hn7 hn7Var = (hn7) ((e3) this.c).e;
+                sn7 sn7Var = (sn7) ((e3) this.c).e;
                 Object key = entry.getKey();
-                Map map = hn7Var.e;
+                Map map = sn7Var.e;
                 map.getClass();
                 try {
                     obj2 = map.remove(key);
@@ -123,7 +123,7 @@ public final class c3 extends sga {
                 if (collection != null) {
                     int size = collection.size();
                     collection.clear();
-                    hn7Var.f -= size;
+                    sn7Var.f -= size;
                 }
                 return true;
             default:
@@ -151,7 +151,7 @@ public final class c3 extends sga {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(tze.a(collection.size()));
+            HashSet hashSet = new HashSet(k1f.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

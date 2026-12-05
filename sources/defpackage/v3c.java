@@ -1,51 +1,36 @@
 package defpackage;
-
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-public final class v3c extends y6a {
-    public boolean f2;
-    public final w3c g2;
-
-    public v3c(w3c w3cVar, w3c w3cVar2, Activity activity) {
-        super(w3cVar2, activity, false, null, 3, null);
-        this.g2 = w3cVar;
-        this.f2 = true;
+public enum v3c extends f4c {
+    public v3c() {
+        super("BeforeDoctypeSystemIdentifier", 61);
     }
 
     @Override
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        long j;
-        w3c w3cVar = this.g2;
-        i = ((e) w3cVar).currentAccount;
-        boolean z = false;
-        if (!TextUtils.isEmpty(ygc.h(i).f0)) {
-            iw6 mediaDataController = w3cVar.getMediaDataController();
-            i2 = ((e) w3cVar).currentAccount;
-            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(ygc.h(i2).f0);
-            if (o0 == null) {
-                j = 0;
-            } else {
-                j = o0.set.id;
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '\"') {
+                if (d != '\'') {
+                    a2c a2cVar = f4c.a;
+                    if (d != '>') {
+                        if (d != 65535) {
+                            p1cVar.m(this);
+                            p1cVar.c = f4c.D0;
+                            return;
+                        }
+                        p1cVar.l(this);
+                        p1cVar.j();
+                        p1cVar.c = a2cVar;
+                        return;
+                    }
+                    p1cVar.m(this);
+                    p1cVar.j();
+                    p1cVar.c = a2cVar;
+                    return;
+                }
+                p1cVar.c = f4c.B0;
+                return;
             }
-            if (j == iw6.r0(document)) {
-                z = true;
-            }
-        }
-        w3cVar.g0(l, z);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.f.r(null);
+            p1cVar.c = f4c.A0;
         }
     }
 }

@@ -10,7 +10,7 @@ public final class kl0 {
     public int d;
     public boolean e;
     public boolean f;
-    public o47 g;
+    public y47 g;
     public ArrayList h;
     public boolean i;
     public final ArrayList j;

@@ -1,12 +1,8 @@
 package defpackage;
-public final class pf9 {
-    public final xh6 a;
+public interface pf9 {
+    int a();
 
-    public pf9(xh6 xh6Var) {
-        this.a = xh6Var;
-    }
+    void b(of9 of9Var);
 
-    public final String toString() {
-        return "Removed[" + this.a + ']';
-    }
+    void c();
 }

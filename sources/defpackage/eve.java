@@ -1,17 +1,14 @@
 package defpackage;
-public final class eve implements xv7 {
-    public static final eve a = new Object();
+public final class eve {
+    public final z5f a;
+    public final gue b;
+    public final ste c;
+    public final f1f d;
 
-    static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public eve(ofa ofaVar) {
+        this.a = (z5f) ofaVar.a;
+        this.b = (gue) ofaVar.b;
+        this.c = (ste) ofaVar.c;
+        this.d = (f1f) ofaVar.d;
     }
 }

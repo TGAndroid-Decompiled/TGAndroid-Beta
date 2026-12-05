@@ -42,7 +42,7 @@ public final class ni0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             return "";
         }
     }
@@ -51,7 +51,7 @@ public final class ni0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             return 0;
         }
     }
@@ -90,7 +90,7 @@ public final class ni0 {
             }
             this.h = true;
             this.g = false;
-            new km5(new y0(this, runnable, (byte) 3)).execute("null");
+            new rm5(new y0(this, runnable, (byte) 3)).execute("https://telegram.org/dl/android/apk-public-beta.json");
         }
     }
 
@@ -98,7 +98,7 @@ public final class ni0 {
         if (!this.j && TextUtils.isEmpty(this.d)) {
             this.j = true;
             this.k = 0.0f;
-            es7.e().k(es7.U4, new Object[0]);
+            rt7.e().k(rt7.W4, new Object[0]);
             if (TextUtils.isEmpty(this.f)) {
                 if (!z) {
                     a(new li0(this, (byte) 1), true);
@@ -108,7 +108,7 @@ public final class ni0 {
                     return;
                 }
             }
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new qic(this) {
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new fkc(this) {
                 public final ni0 b;
 
                 {
@@ -125,11 +125,11 @@ public final class ni0 {
                             return;
                         default:
                             ni0Var.k = ((Float) obj).floatValue();
-                            es7.e().k(298, new Object[0]);
+                            rt7.e().k(300, new Object[0]);
                             return;
                     }
                 }
-            }, new qic(this) {
+            }, new fkc(this) {
                 public final ni0 b;
 
                 {
@@ -146,7 +146,7 @@ public final class ni0 {
                             return;
                         default:
                             ni0Var.k = ((Float) obj).floatValue();
-                            es7.e().k(298, new Object[0]);
+                            rt7.e().k(300, new Object[0]);
                             return;
                     }
                 }

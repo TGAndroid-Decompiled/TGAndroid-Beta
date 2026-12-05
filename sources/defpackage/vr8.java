@@ -1,86 +1,29 @@
 package defpackage;
 
-import java.util.List;
-public final class vr8 implements bea {
-    public final String a;
-    public final ur8 b;
+import android.animation.ValueAnimator;
+public final class vr8 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final zr8 b;
 
-    public vr8(String str, ur8 ur8Var) {
-        ur8Var.getClass();
-        this.a = str;
-        this.b = ur8Var;
+    public vr8(zr8 zr8Var, byte b) {
+        this.a = b;
+        this.b = zr8Var;
     }
 
     @Override
-    public final String a() {
-        return this.a;
-    }
-
-    @Override
-    public final boolean c() {
-        return false;
-    }
-
-    @Override
-    public final int d(String str) {
-        str.getClass();
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override
-    public final h5f e() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj instanceof vr8) {
-                vr8 vr8Var = (vr8) obj;
-                if (this.a.equals(vr8Var.a) && qv5.a(this.b, vr8Var.b)) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        zr8 zr8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zr8Var.E2.getLayoutParams().height = pl.W1(floatValue, zr8Var.F2[0].getHeight(), zr8Var.F2[1].getHeight());
+                zr8Var.E2.requestLayout();
+                return;
+            default:
+                zr8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zr8Var.c.invalidate();
+                return;
         }
-        return true;
-    }
-
-    @Override
-    public final int f() {
-        return 0;
-    }
-
-    @Override
-    public final String g(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override
-    public final List getAnnotations() {
-        return b54.a;
-    }
-
-    @Override
-    public final List h(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    @Override
-    public final bea i(int i) {
-        throw new IllegalStateException("Primitive descriptor does not have elements");
-    }
-
-    @Override
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "PrimitiveDescriptor(" + this.a + ')';
     }
 }

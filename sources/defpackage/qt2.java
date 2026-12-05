@@ -45,7 +45,7 @@ public final class qt2 extends ut2 {
         try {
             this.f = sharedPreferences.getBoolean(e(), this.d);
         } catch (ClassCastException e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             this.f = this.d;
         }
     }

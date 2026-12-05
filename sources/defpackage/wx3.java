@@ -1,32 +1,40 @@
 package defpackage;
 
+import android.graphics.drawable.Drawable;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-public final class wx3 {
-    public float a;
-    public float b;
-    public boolean c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
-    public boolean i;
-    public gm j;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public float o;
-    public int p;
-    public TLRPC.Document q;
-    public final ImageReceiver r;
-    public String s;
+public final class wx3 implements qr5 {
+    public final xx3 a;
+    public final boolean b;
+    public final e97 c;
+    public final yx3 d;
 
-    public wx3() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.r = imageReceiver;
-        imageReceiver.A1 = true;
-        imageReceiver.b = true;
+    public wx3(yx3 yx3Var, xx3 xx3Var, boolean z, e97 e97Var) {
+        this.d = yx3Var;
+        this.a = xx3Var;
+        this.b = z;
+        this.c = e97Var;
+    }
+
+    @Override
+    public final void L(ImageReceiver imageReceiver) {
+        e97 e97Var;
+        if (this.b && (e97Var = this.c) != null && e97Var.G2() && imageReceiver.y() != null && imageReceiver.y().y == null) {
+            try {
+                this.d.H.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override
+    public final void b0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.y() != null) {
+            imageReceiver2.y().J(0, false, true);
+        }
+    }
+
+    @Override
+    public final void z0(int i, Drawable drawable) {
     }
 }

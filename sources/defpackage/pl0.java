@@ -23,8 +23,8 @@ public final class pl0 implements View.OnClickListener {
                 ql0Var.w = i;
                 if (i >= 10) {
                     ql0Var.setVisibility(8);
-                    mka.e1 = null;
-                    mka.x();
+                    tla.e1 = null;
+                    tla.x();
                     return;
                 }
                 return;
@@ -35,7 +35,7 @@ public final class pl0 implements View.OnClickListener {
                     TLRPC.TL_help_appUpdate tL_help_appUpdate = ql0Var.n;
                     if (tL_help_appUpdate.document instanceof TLRPC.TL_document) {
                         if (!a.a.u((Activity) ql0Var.getContext(), ql0Var.n.document)) {
-                            qe4.H(ql0Var.s).Z(ql0Var.n.document, "update", 3, 1);
+                            ze4.H(ql0Var.s).Z(ql0Var.n.document, "update", 3, 1);
                             ql0Var.a(true);
                             return;
                         }

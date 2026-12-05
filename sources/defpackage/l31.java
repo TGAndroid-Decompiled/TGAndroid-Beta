@@ -40,7 +40,7 @@ public final class l31 extends p21 {
             if (this.e) {
                 f3 = 0.78f;
             }
-            scaleX.scaleY(f3).setDuration(320L).setInterpolator(k63.h).start();
+            scaleX.scaleY(f3).setDuration(320L).setInterpolator(j63.h).start();
         }
         this.a = f;
         this.b.invalidate();

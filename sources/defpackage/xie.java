@@ -1,17 +1,13 @@
 package defpackage;
-public final class xie implements xv7 {
-    public static final xie a = new Object();
+public final class xie {
+    public final Throwable a;
 
     static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)));
+        new xie(new j2("Failure occurred while trying to finish a future.", (byte) 3));
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public xie(Throwable th) {
+        boolean z = vhf.d;
+        this.a = th;
     }
 }

@@ -1,152 +1,127 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ScrollView;
+import android.util.Log;
 import java.util.ArrayList;
-public class ot4 extends ScrollView {
-    public final int a;
-    public final bm6 b;
-    public final ArrayList c;
-    public final nt4 d;
-    public int e;
-    public lt4 f;
-    public boolean h;
-    public int n;
+import java.util.HashMap;
+import java.util.Iterator;
+public final class ot4 extends epc {
+    public static final aje h = new Object();
+    public final boolean e;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public boolean f = false;
+    public boolean g = false;
 
-    public ot4(Context context, int i) {
-        super(context);
-        this.b = new bm6();
-        this.c = new ArrayList();
-        this.a = i;
-        nt4 nt4Var = new nt4(this, context);
-        this.d = nt4Var;
-        setVerticalScrollBarEnabled(false);
-        addView(nt4Var, sye.c(-2.0f, -1));
-    }
-
-    public void a(vg5 vg5Var) {
-        nt4 nt4Var = this.d;
-        ArrayList arrayList = nt4Var.c;
-        ot4 ot4Var = nt4Var.r;
-        ot4Var.c.add(vg5Var);
-        if (!vg5Var.d) {
-            ot4Var.b.k(vg5Var.getUid(), vg5Var);
-        }
-        AnimatorSet animatorSet = nt4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            nt4Var.a.setupEndValues();
-            nt4Var.a.cancel();
-        }
-        nt4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        nt4Var.a = animatorSet2;
-        animatorSet2.addListener(new mt4(nt4Var, (byte) 1));
-        nt4Var.a.setDuration(150L);
-        nt4Var.d = vg5Var;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(nt4Var.d, View.SCALE_X, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(nt4Var.d, View.SCALE_Y, 0.01f, 1.0f));
-        arrayList.add(ObjectAnimator.ofFloat(nt4Var.d, View.ALPHA, 0.0f, 1.0f));
-        nt4Var.addView(vg5Var);
-    }
-
-    public void b() {
-        nt4 nt4Var = this.d;
-        ArrayList arrayList = nt4Var.c;
-        ot4 ot4Var = nt4Var.r;
-        ot4Var.h = true;
-        ArrayList arrayList2 = ot4Var.c;
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        arrayList2.clear();
-        ArrayList arrayList4 = nt4Var.e;
-        arrayList4.clear();
-        arrayList4.addAll(arrayList3);
-        for (int i = 0; i < arrayList3.size(); i++) {
-            ((vg5) arrayList3.get(i)).setOnClickListener(null);
-        }
-        AnimatorSet animatorSet = nt4Var.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            nt4Var.a.setupEndValues();
-            nt4Var.a.cancel();
-        }
-        nt4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        nt4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(nt4Var, arrayList3, (byte) 23));
-        arrayList.clear();
-        for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-            vg5 vg5Var = (vg5) arrayList3.get(i2);
-            arrayList.add(ObjectAnimator.ofFloat(vg5Var, View.SCALE_X, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(vg5Var, View.SCALE_Y, 1.0f, 0.01f));
-            arrayList.add(ObjectAnimator.ofFloat(vg5Var, View.ALPHA, 1.0f, 0.0f));
-        }
-        nt4Var.requestLayout();
-    }
-
-    public void c(vg5 vg5Var) {
-        nt4 nt4Var = this.d;
-        ArrayList arrayList = nt4Var.e;
-        ArrayList arrayList2 = nt4Var.c;
-        ot4 ot4Var = nt4Var.r;
-        ot4Var.h = true;
-        if (!vg5Var.d) {
-            ot4Var.b.l(vg5Var.getUid());
-        }
-        ot4Var.c.remove(vg5Var);
-        vg5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = nt4Var.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            nt4Var.a.cancel();
-        }
-        nt4Var.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        nt4Var.a = animatorSet2;
-        animatorSet2.addListener(new v5(nt4Var, vg5Var, (byte) 22));
-        nt4Var.a.setDuration(150L);
-        arrayList.clear();
-        arrayList.add(vg5Var);
-        arrayList2.clear();
-        arrayList2.add(ObjectAnimator.ofFloat(vg5Var, View.SCALE_X, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(vg5Var, View.SCALE_Y, 1.0f, 0.01f));
-        arrayList2.add(ObjectAnimator.ofFloat(vg5Var, View.ALPHA, 1.0f, 0.0f));
-        nt4Var.requestLayout();
+    public ot4(boolean z) {
+        this.e = z;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        float f = this.e;
-        float y = motionEvent.getY();
-        if (action == 0 && y > f) {
+    public final void b() {
+        if (lt4.K(3)) {
+            Log.d("FragmentManager", "onCleared called for " + this);
+        }
+        this.f = true;
+    }
+
+    public final void c(is4 is4Var, boolean z) {
+        if (lt4.K(3)) {
+            Log.d("FragmentManager", "Clearing non-config state for " + is4Var);
+        }
+        e(is4Var.e, z);
+    }
+
+    public final void d(String str, boolean z) {
+        if (lt4.K(3)) {
+            Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
+        }
+        e(str, z);
+    }
+
+    public final void e(String str, boolean z) {
+        HashMap hashMap = this.c;
+        ot4 ot4Var = (ot4) hashMap.get(str);
+        if (ot4Var != null) {
+            if (z) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.addAll(ot4Var.c.keySet());
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ot4Var.d((String) obj, true);
+                }
+            }
+            ot4Var.b();
+            hashMap.remove(str);
+        }
+        HashMap hashMap2 = this.d;
+        ipc ipcVar = (ipc) hashMap2.get(str);
+        if (ipcVar != null) {
+            ipcVar.a();
+            hashMap2.remove(str);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this != obj) {
+            if (obj != null && ot4.class == obj.getClass()) {
+                ot4 ot4Var = (ot4) obj;
+                if (this.b.equals(ot4Var.b) && this.c.equals(ot4Var.c) && this.d.equals(ot4Var.d)) {
+                    return true;
+                }
+                return false;
+            }
             return false;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        return true;
     }
 
-    public ViewGroup getSpansContainer() {
-        return this.d;
-    }
-
-    @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.h) {
-            this.h = false;
-            return false;
+    public final void f(is4 is4Var) {
+        if (this.g) {
+            if (lt4.K(2)) {
+                Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
+            }
+        } else if (this.b.remove(is4Var.e) != null && lt4.K(2)) {
+            Log.v("FragmentManager", "Updating retained Fragments: Removed " + is4Var);
         }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = ep9.v(20.0f, this.n, rect.top);
-        rect.bottom = ep9.v(50.0f, this.n, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 
-    public void setDelegate(lt4 lt4Var) {
-        this.f = lt4Var;
+    public final int hashCode() {
+        int hashCode = this.c.hashCode();
+        return this.d.hashCode() + ((hashCode + (this.b.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append("} Fragments (");
+        Iterator it = this.b.values().iterator();
+        while (it.hasNext()) {
+            sb.append(it.next());
+            if (it.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(") Child Non Config (");
+        Iterator it2 = this.c.keySet().iterator();
+        while (it2.hasNext()) {
+            sb.append((String) it2.next());
+            if (it2.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(") ViewModelStores (");
+        Iterator it3 = this.d.keySet().iterator();
+        while (it3.hasNext()) {
+            sb.append((String) it3.next());
+            if (it3.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

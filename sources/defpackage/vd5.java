@@ -1,86 +1,100 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-public final class vd5 implements RequestDelegate {
-    public final byte a = 0;
-    public final long b;
-    public final long c;
-    public final Object d;
-    public final Object e;
-    public final Object f;
+public abstract class vd5 extends FrameLayout implements evb {
+    public bf0 a;
+    public gta b;
+    public gta c;
+    public ImageView d;
+    public pc0 e;
+    public TLRPC.User f;
+    public Paint h;
+    public int n;
+    public boolean r;
+    public int s;
 
-    public vd5(q0b q0bVar, TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer, long j, long j2, qic qicVar) {
-        this.d = q0bVar;
-        this.e = tL_inputInvoiceStarGiftTransfer;
-        this.b = j;
-        this.c = j2;
-        this.f = qicVar;
+    public final void a(int i, int i2) {
+        this.n = i;
+        ImageView imageView = this.d;
+        imageView.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
+        this.c.setTextColor(i2);
+        lvb.F1(imageView.getDrawable(), i2 & 620756991, true);
     }
 
     @Override
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                ((GroupCallMessagesController) obj3).lambda$sendCallMessage$6((ud5) obj2, (GroupCallMessage) obj, this.b, this.c, tLObject, tL_error);
-                return;
-            default:
-                final q0b q0bVar = (q0b) obj3;
-                final TLRPC.TL_inputInvoiceStarGiftTransfer tL_inputInvoiceStarGiftTransfer = (TLRPC.TL_inputInvoiceStarGiftTransfer) obj2;
-                final qic qicVar = (qic) obj;
-                final long j = this.b;
-                final long j2 = this.c;
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        TLObject tLObject2 = tLObject;
-                        boolean z = tLObject2 instanceof TLRPC.PaymentForm;
-                        q0b q0bVar2 = q0b.this;
-                        qic qicVar2 = qicVar;
-                        if (z) {
-                            TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                            int i = 0;
-                            ah7.s1(q0bVar2.a).k4(paymentForm.users, false);
-                            TL_stars.TL_payments_sendStarsForm tL_payments_sendStarsForm = new TL_stars.TL_payments_sendStarsForm();
-                            tL_payments_sendStarsForm.form_id = paymentForm.form_id;
-                            tL_payments_sendStarsForm.invoice = tL_inputInvoiceStarGiftTransfer;
-                            ArrayList<TLRPC.TL_labeledPrice> arrayList = paymentForm.invoice.prices;
-                            int size = arrayList.size();
-                            long j3 = 0;
-                            while (i < size) {
-                                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                                i++;
-                                j3 += tL_labeledPrice.amount;
-                            }
-                            ConnectionsManager.getInstance(q0bVar2.a).sendRequest(tL_payments_sendStarsForm, new rxa(q0bVar2, j, j2, qicVar2, j3));
-                            return;
-                        }
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        qicVar2.a(tL_error2);
-                        u31 Z = q0bVar2.j().Z(tL_error2);
-                        Z.u = true;
-                        Z.j();
-                    }
-                });
-                return;
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float M;
+        int i;
+        if (this.r) {
+            if (ag6.a0) {
+                M = 0.0f;
+            } else {
+                M = pl.M(68.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (ag6.a0) {
+                i = pl.M(68.0f);
+            } else {
+                i = 0;
+            }
+            canvas2 = canvas;
+            canvas2.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.h);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+    }
+
+    public CharSequence getName() {
+        return this.b.getText();
+    }
+
+    public TLRPC.User getUser() {
+        return this.f;
+    }
+
+    @Override
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(58.0f), 1073741824));
+    }
+
+    public void setDrawDivider(boolean z) {
+        this.r = z;
+        invalidate();
+    }
+
+    @Override
+    public final void updateColors() {
+        int w0;
+        try {
+            this.h.setColor(lvb.w0(null, lvb.Xg, false));
+            if (this.d != null && this.c != null && (w0 = lvb.w0(null, this.n, false)) != this.s) {
+                this.s = w0;
+                a(this.n, w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
     }
 
-    public vd5(GroupCallMessagesController groupCallMessagesController, ud5 ud5Var, GroupCallMessage groupCallMessage, long j, long j2) {
-        this.d = groupCallMessagesController;
-        this.e = ud5Var;
-        this.f = groupCallMessage;
-        this.b = j;
-        this.c = j2;
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

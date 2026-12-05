@@ -1,49 +1,17 @@
 package defpackage;
+public final class mae implements gx7 {
+    public static final mae a = new Object();
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-public final class mae extends AbstractList implements xxd, RandomAccess {
-    public final mxd a;
-
-    public mae(mxd mxdVar) {
-        this.a = mxdVar;
+    static {
+        wub.z(wub.p(ild.class, new akd(1)));
     }
 
     @Override
-    public final List c() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override
-    public final Object get(int i) {
-        return (String) this.a.get(i);
-    }
-
-    @Override
-    public final Iterator iterator() {
-        ond ondVar = new ond((byte) 2);
-        ondVar.b = this.a.iterator();
-        return ondVar;
-    }
-
-    @Override
-    public final ListIterator listIterator(int i) {
-        nae naeVar = new nae((byte) 0);
-        naeVar.b = this.a.listIterator(i);
-        return naeVar;
-    }
-
-    @Override
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override
-    public final xxd g() {
-        return this;
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,39 +1,20 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.Editable;
-import org.telegram.ui.UserInfoActivity;
-public final class bhc extends cw3 {
-    public final byte F;
-    public final UserInfoActivity G;
+import android.view.View;
+import java.io.Serializable;
+public final class bhc implements dkc, ekc {
+    public final chc a;
 
-    public bhc(UserInfoActivity userInfoActivity, Context context, String str, int i, stb stbVar) {
-        super(context, str, true, false, i, stbVar);
-        this.F = (byte) 2;
-        this.G = userInfoActivity;
+    @Override
+    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.c0(rfcVar, view));
     }
 
     @Override
-    public final void b(Editable editable) {
-        byte b = this.F;
-        UserInfoActivity userInfoActivity = this.G;
-        switch (b) {
-            case 0:
-                userInfoActivity.f0(true);
-                return;
-            case 1:
-                userInfoActivity.f0(true);
-                return;
-            default:
-                userInfoActivity.f0(true);
-                userInfoActivity.j0();
-                return;
-        }
-    }
-
-    public bhc(UserInfoActivity userInfoActivity, Context context, String str, stb stbVar, byte b) {
-        super(context, str, false, false, -1, stbVar);
-        this.F = b;
-        this.G = userInfoActivity;
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.b0((rfc) obj, (View) obj2);
     }
 }

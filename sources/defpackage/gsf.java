@@ -1,35 +1,48 @@
 package defpackage;
+public final class gsf extends ckf {
+    public static final gsf r = new gsf(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-public final class gsf {
-    public final Context a;
-    public int b;
-    public byte c = 0;
-
-    public gsf(Context context) {
-        this.a = context;
+    public gsf(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
     }
 
-    public final synchronized int a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gsf.a():int");
+    @Override
+    public final Object get(int i) {
+        uef.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = z9d.a(this.a).c(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
-        }
-        return this.b;
+    @Override
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override
+    public final int i() {
+        return this.n;
+    }
+
+    @Override
+    public final int j() {
+        return 0;
+    }
+
+    @Override
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override
+    public final int size() {
+        return this.n;
     }
 }

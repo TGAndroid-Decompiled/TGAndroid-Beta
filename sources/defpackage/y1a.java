@@ -1,63 +1,83 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class y1a extends ea9 {
-    public final z1a g0;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
+public final class y1a implements ServiceConnection {
+    public ip5 a;
+    public final z1a b;
 
-    public y1a(z1a z1aVar, int i, View view, TLRPC.TL_reactionCount tL_reactionCount, stb stbVar) {
-        super(null, i, view, tL_reactionCount, true, stbVar);
-        this.g0 = z1aVar;
+    public y1a(z1a z1aVar) {
+        this.b = z1aVar;
     }
 
-    @Override
-    public final boolean e() {
-        if (this.v <= 0 && !this.t && this.E.l == 1.0f) {
-            return false;
+    public final boolean a() {
+        if (this.a != null) {
+            return true;
         }
-        return true;
+        return false;
+    }
+
+    public final boolean b(Intent intent, Bundle bundle) {
+        boolean z;
+        ip5 ip5Var = this.a;
+        if (ip5Var != null) {
+            gp5 gp5Var = (gp5) ip5Var;
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+            int i = jm2.a;
+            if (intent == null) {
+                obtain.writeInt(0);
+            } else {
+                obtain.writeInt(1);
+                intent.writeToParcel(obtain, 0);
+            }
+            obtain.writeInt(1);
+            bundle.writeToParcel(obtain, 0);
+            Parcel a = gp5Var.a(obtain, 1);
+            if (a.readInt() != 0) {
+                z = true;
+            } else {
+                z = false;
+            }
+            a.recycle();
+            if (z) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public final boolean h() {
-        return !e();
-    }
-
-    @Override
-    public final int i() {
-        return 18;
-    }
-
-    @Override
-    public final void r(float f) {
-        int i;
-        int i2;
-        int v0;
-        int i3 = this.h;
-        z1a z1aVar = this.g0;
-        boolean z = z1aVar.e;
-        a2a a2aVar = z1aVar.s;
-        if (z) {
-            i = wtb.wk;
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ip5 gp5Var;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceConnected");
+        }
+        int i = hp5.a;
+        if (iBinder == null) {
+            gp5Var = null;
         } else {
-            i = wtb.mb;
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
+            if (queryLocalInterface instanceof ip5) {
+                gp5Var = (ip5) queryLocalInterface;
+            } else {
+                gp5Var = new gp5(iBinder);
+            }
         }
-        this.M = mo2.f(f, i3, wtb.v0(i, a2aVar.c));
-        int i4 = this.f;
-        if (z1aVar.e) {
-            i2 = wtb.v0(wtb.tk, a2aVar.c);
-        } else {
-            i2 = 0;
+        this.a = gp5Var;
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.a = null;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceDisconnected");
         }
-        int f2 = mo2.f(f, i4, i2);
-        this.N = f2;
-        this.M = wtb.v(f2, this.M);
-        int i5 = this.g;
-        if (z1aVar.e) {
-            v0 = 1526726655;
-        } else {
-            v0 = wtb.v0(wtb.nb, a2aVar.c);
-        }
-        this.O = mo2.f(f, i5, v0);
     }
 }

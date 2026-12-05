@@ -33,7 +33,7 @@ public final class pf implements DialogInterface.OnDismissListener {
         e lastFragment;
         HashMap hashMap;
         HashMap hashMap2;
-        k0d k0dVar;
+        x1d x1dVar;
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -43,9 +43,9 @@ public final class pf implements DialogInterface.OnDismissListener {
                 pl.v1((EditText) obj);
                 return;
             case 1:
-                mv2 mv2Var = (mv2) obj;
+                lv2 lv2Var = (lv2) obj;
                 if (!((AtomicBoolean) obj2).get()) {
-                    mv2Var.accept(Boolean.FALSE);
+                    lv2Var.accept(Boolean.FALSE);
                     return;
                 }
                 return;
@@ -127,7 +127,7 @@ public final class pf implements DialogInterface.OnDismissListener {
                         lastFragment = actionBarLayout.getLastFragment();
                     }
                     try {
-                        String str2 = qf6.D0().B.c;
+                        String str2 = ag6.D0().B.c;
                         if (lastFragment != null) {
                             c41 b0 = c41.b0(lastFragment);
                             if (str2.equals("en")) {
@@ -150,47 +150,47 @@ public final class pf implements DialogInterface.OnDismissListener {
                             Q2.j();
                         }
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ef4.g(e, true);
                     }
                     launchActivity.G0 = null;
                 } else if (qdVar == launchActivity.E0) {
-                    ah7.e1();
-                    SharedPreferences.Editor edit = ah7.e1().edit();
+                    kh7.e1();
+                    SharedPreferences.Editor edit = kh7.e1().edit();
                     edit.putBoolean("proxy_enabled", false);
                     edit.commit();
                     ConnectionsManager.setProxySettings(false, null);
-                    es7.e().k(281, new Object[0]);
+                    rt7.e().k(283, new Object[0]);
                     launchActivity.E0 = null;
                 }
                 launchActivity.D0.remove(qdVar);
                 return;
             case 11:
-                q57 q57Var = (q57) obj2;
+                a67 a67Var = (a67) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    q57Var.Q();
+                    a67Var.Q();
                     return;
                 }
                 return;
             case 12:
-                no1 no1Var = (no1) obj;
+                hn1 hn1Var = (hn1) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    no1Var.run();
+                    hn1Var.run();
                     return;
                 }
                 return;
             case 13:
-                e88 e88Var = (e88) obj;
+                m98 m98Var = (m98) obj;
                 if (!((boolean[]) obj2)[0]) {
-                    e88Var.a(Boolean.FALSE);
+                    m98Var.a(Boolean.FALSE);
                     return;
                 }
                 return;
             case 14:
-                n5a n5aVar = (n5a) obj2;
+                v6a v6aVar = (v6a) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    n5aVar.a(true);
+                    v6aVar.a(true);
                 }
-                n5aVar.x = null;
+                v6aVar.x = null;
                 return;
             case 15:
                 ((boolean[]) obj2)[0] = true;
@@ -201,16 +201,16 @@ public final class pf implements DialogInterface.OnDismissListener {
                 }
                 return;
             case 16:
-                aaa aaaVar = (aaa) obj2;
+                iba ibaVar = (iba) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    aaaVar.a(Boolean.FALSE, null);
+                    ibaVar.a(Boolean.FALSE, null);
                     return;
                 }
                 return;
             case 17:
-                qqc qqcVar = (qqc) obj2;
+                esc escVar = (esc) obj2;
                 if (!((boolean[]) obj)[0]) {
-                    qqcVar.u0.b();
+                    escVar.u0.b();
                     return;
                 }
                 return;
@@ -220,12 +220,12 @@ public final class pf implements DialogInterface.OnDismissListener {
                 e S = LaunchActivity.S();
                 if (S != null) {
                     if (user != null) {
-                        k0dVar = new k0d(user);
+                        x1dVar = new x1d(user);
                     } else {
-                        k0dVar = new k0d(wallettransactionpeeruser.address);
-                        k0dVar.A0(wallettransactionpeeruser.domain);
+                        x1dVar = new x1d(wallettransactionpeeruser.address);
+                        x1dVar.A0(wallettransactionpeeruser.domain);
                     }
-                    S.presentFragment(k0dVar);
+                    S.presentFragment(x1dVar);
                     return;
                 }
                 return;

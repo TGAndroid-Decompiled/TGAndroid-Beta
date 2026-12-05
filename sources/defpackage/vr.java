@@ -6,48 +6,48 @@ import android.view.View;
 import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class vr implements ac9 {
+public final class vr implements hd9 {
     public final byte a;
-    public final as7 b;
+    public final nt7 b;
     public final Object c;
     public final Object d;
 
     public vr(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = (as7) obj;
+        this.b = (nt7) obj;
         this.c = obj2;
         this.d = obj3;
     }
 
     @Override
     public final void c(int i, View view) {
-        p8a p8aVar;
+        w9a w9aVar;
         TLRPC.User user;
         TLRPC.WebPage webPage;
-        int i2;
         byte b = this.a;
+        int i2 = 8;
         String str = null;
         Object obj = this.c;
         Object obj2 = this.d;
-        as7 as7Var = this.b;
+        nt7 nt7Var = this.b;
         boolean z = false;
         boolean z2 = false;
         z = false;
         switch (b) {
             case 0:
-                bs bsVar = (bs) as7Var;
+                bs bsVar = (bs) nt7Var;
                 e eVar = (e) obj;
                 Context context = (Context) obj2;
                 as asVar = (as) view;
-                e66 e66Var = (e66) bsVar.f3.get(i);
-                if (e66Var.e && !ygc.n()) {
-                    eVar.showDialog(new dq8(eVar, 10, true));
+                n66 n66Var = (n66) bsVar.f3.get(i);
+                if (n66Var.e && !nic.n()) {
+                    eVar.showDialog(new mr8(eVar, 10, true));
                     return;
-                } else if (!rye.a(e66Var)) {
-                    x86 x86Var = new x86(context);
-                    x86Var.a = i;
-                    bsVar.g3.v0(x86Var);
-                    rye.b(e66Var);
+                } else if (!i0f.a(n66Var)) {
+                    h96 h96Var = new h96(context);
+                    h96Var.a = i;
+                    bsVar.g3.v0(h96Var);
+                    i0f.b(n66Var);
                     int i3 = as.h;
                     asVar.b(true, true);
                     for (int i4 = 0; i4 < bsVar.getChildCount(); i4++) {
@@ -56,33 +56,33 @@ public final class vr implements ac9 {
                             asVar2.b(false, true);
                         }
                     }
-                    es7.e().k(296, 5, e66Var);
+                    rt7.e().k(298, 5, n66Var);
                     return;
                 } else {
                     return;
                 }
             case 1:
-                l05 l05Var = (l05) as7Var;
-                LinkedHashMap linkedHashMap = l05Var.V1;
-                j05 j05Var = (j05) obj;
-                h05 h05Var = (h05) obj2;
-                cy0 cy0Var = l05Var.c;
-                cec G = l05Var.e2.G(i - 1);
+                t05 t05Var = (t05) nt7Var;
+                LinkedHashMap linkedHashMap = t05Var.V1;
+                r05 r05Var = (r05) obj;
+                p05 p05Var = (p05) obj2;
+                cy0 cy0Var = t05Var.c;
+                rfc G = t05Var.e2.G(i - 1);
                 if (G != null) {
                     if (G.d == 1 && G.a == 3) {
-                        rj.l(l05Var.getContext(), qf6.M0(2131751195, null), qf6.M0(2131751200, null), null, new b05(l05Var, (byte) 2), new a05(l05Var, (byte) 3), false, false, l05Var.H0).W0();
+                        rj.l(t05Var.getContext(), ag6.M0(2131751195, null), ag6.M0(2131751200, null), null, new j05(t05Var, (byte) 2), new i05(t05Var, (byte) 3), false, false, t05Var.H0).W0();
                         return;
-                    } else if (j05Var != null) {
-                        if (G.I(i05.class)) {
-                            l05Var.c1(G.d);
+                    } else if (r05Var != null) {
+                        if (G.I(q05.class)) {
+                            t05Var.c1(G.d);
                             return;
                         }
                         Object obj3 = G.H;
                         if (obj3 instanceof TLRPC.User) {
-                            l05Var.c1(((TLRPC.User) obj3).id);
+                            t05Var.c1(((TLRPC.User) obj3).id);
                             return;
                         } else if (obj3 instanceof TLRPC.Chat) {
-                            l05Var.c1(-((TLRPC.Chat) obj3).id);
+                            t05Var.c1(-((TLRPC.Chat) obj3).id);
                             return;
                         } else {
                             return;
@@ -90,14 +90,14 @@ public final class vr implements ac9 {
                     } else {
                         Object obj4 = G.H;
                         if (obj4 instanceof TLRPC.User) {
-                            if (h05Var != null) {
+                            if (p05Var != null) {
                                 TLRPC.User user2 = (TLRPC.User) obj4;
-                                mc9 mc9Var = l05Var.j1;
+                                td9 td9Var = t05Var.j1;
                                 if (linkedHashMap.remove(Long.valueOf(user2.id)) == null) {
                                     int size = linkedHashMap.size();
-                                    l05Var.Q1.getClass();
+                                    t05Var.Q1.getClass();
                                     if (size >= 10) {
-                                        new c41(cy0Var, l05Var.H0).Q(2131623982, 36, qf6.G(10, "BotMultiContactsSelectorLimit", new Object[0])).k(true);
+                                        new c41(cy0Var, t05Var.H0).Q(2131623982, 36, ag6.G(10, "BotMultiContactsSelectorLimit", new Object[0])).k(true);
                                         try {
                                             cy0Var.performHapticFeedback(3, 2);
                                             return;
@@ -108,19 +108,19 @@ public final class vr implements ac9 {
                                     linkedHashMap.put(Long.valueOf(user2.id), user2);
                                 }
                                 boolean containsKey = linkedHashMap.containsKey(Long.valueOf(user2.id));
-                                for (int i5 = 0; i5 < l05Var.e2.E.size(); i5++) {
-                                    cec G2 = l05Var.e2.G(i5);
+                                for (int i5 = 0; i5 < t05Var.e2.E.size(); i5++) {
+                                    rfc G2 = t05Var.e2.G(i5);
                                     if (G2 != null && (G2.H instanceof TLRPC.User) && G2.y == user2.id) {
                                         G2.e = containsKey;
                                     }
                                 }
-                                for (int i6 = 0; i6 < mc9Var.getChildCount(); i6++) {
-                                    View childAt = mc9Var.getChildAt(i6);
-                                    if ((childAt instanceof p8a) && (user = (p8aVar = (p8a) childAt).getUser()) != null && user.id == user2.id) {
-                                        p8aVar.c(containsKey, true);
+                                for (int i6 = 0; i6 < td9Var.getChildCount(); i6++) {
+                                    View childAt = td9Var.getChildAt(i6);
+                                    if ((childAt instanceof w9a) && (user = (w9aVar = (w9a) childAt).getUser()) != null && user.id == user2.id) {
+                                        w9aVar.c(containsKey, true);
                                     }
                                 }
-                                b61 b61Var = l05Var.W1;
+                                b61 b61Var = t05Var.W1;
                                 if (b61Var != null) {
                                     b61Var.c(linkedHashMap.size(), true);
                                     b61Var.setEnabled(!linkedHashMap.isEmpty());
@@ -129,26 +129,26 @@ public final class vr implements ac9 {
                                 return;
                             }
                             TLRPC.User user3 = (TLRPC.User) obj4;
-                            pl.v1(l05Var.l2);
-                            if (l05Var.O1) {
-                                r4b r4bVar = new r4b(l05Var.getContext(), l05Var.H0, user3, new a05(l05Var, (byte) 1));
+                            pl.v1(t05Var.l2);
+                            if (t05Var.O1) {
+                                d6b d6bVar = new d6b(t05Var.getContext(), t05Var.H0, user3, new i05(t05Var, (byte) 1));
                                 if (!pl.Q1()) {
-                                    r4bVar.U(l05Var.f1);
+                                    d6bVar.U(t05Var.f1);
                                 }
-                                r4bVar.show();
+                                d6bVar.show();
                                 return;
-                            } else if (mhc.b(user3.id)) {
-                                a10.v(qf6.a0(null, null, 2131743380, vh3.s(user3.id)), new c41(cy0Var, l05Var.H0), 2131624012, 36);
+                            } else if (bjc.b(user3.id)) {
+                                a10.v(ag6.a0(null, null, 2131743338, uh3.s(user3.id)), new c41(cy0Var, t05Var.H0), 2131624012, 36);
                                 return;
                             } else {
-                                i15 i15Var = new i15(l05Var.getContext(), l05Var.a, user3.id, mo0.d(mo0.c(1, l05Var.d2)), new b05(l05Var, (byte) 0));
+                                q15 q15Var = new q15(t05Var.getContext(), t05Var.a, user3.id, mo0.d(mo0.c(1, t05Var.d2)), new j05(t05Var, (byte) 0));
                                 long j = user3.id;
-                                mk0 mk0Var = l05Var.P1;
+                                mk0 mk0Var = t05Var.P1;
                                 if (mk0Var != null && mk0Var.a(j)) {
                                     z = true;
                                 }
-                                i15Var.V0(z);
-                                i15Var.show();
+                                q15Var.V0(z);
+                                q15Var.show();
                                 return;
                             }
                         }
@@ -157,66 +157,66 @@ public final class vr implements ac9 {
                 }
                 return;
             case 2:
-                ba8 ba8Var = (ba8) as7Var;
-                jd6 jd6Var = (jd6) view;
-                od6 od6Var = jd6Var.L;
-                dy5 I = dy5.I((whb) obj, new x73(), view);
-                I.p(15, -1, qf6.a0(null, null, 2131748551, qf6.x(od6Var.d, true)));
+                kb8 kb8Var = (kb8) nt7Var;
+                td6 td6Var = (td6) view;
+                yd6 yd6Var = td6Var.L;
+                ny5 I = ny5.I((jjb) obj, new w73(), view);
+                I.p(15, -1, ag6.a0(null, null, 2131748551, ag6.x(yd6Var.d, true)));
                 I.k();
-                I.b(2131232274, qf6.M0(2131747500, null), new y96((hib) obj2, od6Var, (byte) 5), false);
-                I.l(2131232111, qf6.M0(2131751724, null), new y96(ba8Var, jd6Var, (byte) 6), !od6Var.e);
-                I.l(2131232116, qf6.M0(2131751555, null), new y96(ba8Var, od6Var, (byte) 7), (ba8Var.N == ygc.h(ba8Var.O).e() || ba8Var.e()) ? true : true);
+                I.b(2131232274, ag6.M0(2131747460, null), new e86((ujb) obj2, yd6Var, (byte) 7), false);
+                I.l(2131232111, ag6.M0(2131751724, null), new e86(kb8Var, td6Var, (byte) 8), !yd6Var.e);
+                I.l(2131232116, ag6.M0(2131751555, null), new e86(kb8Var, yd6Var, (byte) 9), (kb8Var.N == nic.h(kb8Var.O).e() || kb8Var.e()) ? true : true);
                 I.c0();
                 return;
             case 3:
-                ((k09) as7Var).o0((Context) obj2, (String) obj, view, i);
+                ((r19) nt7Var).o0((Context) obj2, (String) obj, view, i);
                 return;
             case 4:
-                c7a c7aVar = (c7a) as7Var;
-                qic qicVar = (qic) obj;
-                x73 x73Var = (x73) obj2;
-                if (view instanceof kka) {
-                    u87 message = ((kka) view).getMessage();
+                k8a k8aVar = (k8a) nt7Var;
+                fkc fkcVar = (fkc) obj;
+                w73 w73Var = (w73) obj2;
+                if (view instanceof qla) {
+                    e97 message = ((qla) view).getMessage();
                     if (message != null) {
-                        ns3.q(c7aVar.a).v(c7aVar);
-                        if (c7aVar.X1 != null) {
-                            qe4.H(c7aVar.a).g(c7aVar.X1.F0());
-                            c7aVar.X1 = null;
+                        os3.q(k8aVar.a).v(k8aVar);
+                        if (k8aVar.X1 != null) {
+                            ze4.H(k8aVar.a).g(k8aVar.X1.F0());
+                            k8aVar.X1 = null;
                         }
                         if (!message.y0 && !message.z0) {
                             String T0 = message.T0();
                             if (!TextUtils.isEmpty(T0)) {
-                                c7aVar.X1 = message;
-                                ns3.q(c7aVar.a).a(T0, message, c7aVar);
-                                qe4.H(c7aVar.a).Z(message.F0(), message, 1, 0);
+                                k8aVar.X1 = message;
+                                os3.q(k8aVar.a).a(T0, message, k8aVar);
+                                ze4.H(k8aVar.a).Z(message.F0(), message, 1, 0);
                                 return;
                             }
                             return;
                         }
-                        c7aVar.W1.a(message);
-                        c7a c7aVar2 = c7aVar.R1;
-                        if (c7aVar2 != null) {
-                            c7aVar2.dismiss();
+                        k8aVar.W1.a(message);
+                        k8a k8aVar2 = k8aVar.R1;
+                        if (k8aVar2 != null) {
+                            k8aVar2.dismiss();
                         }
-                        c7aVar.dismiss();
+                        k8aVar.dismiss();
                         return;
                     }
                     return;
                 }
-                cec G3 = c7aVar.f2.G(i - 1);
+                rfc G3 = k8aVar.f2.G(i - 1);
                 if (G3 != null) {
                     int i7 = G3.d;
                     if (i7 == 1) {
-                        new c7a(c7aVar.getContext(), true, c7aVar, qicVar, x73Var).show();
+                        new k8a(k8aVar.getContext(), true, k8aVar, fkcVar, w73Var).show();
                         return;
                     } else if (i7 == 2) {
-                        c7aVar.V1.b();
+                        k8aVar.V1.b();
                         return;
                     } else if (i7 == 3) {
-                        c7aVar.X0();
+                        k8aVar.X0();
                         return;
                     } else if (i7 == 4) {
-                        c7aVar.W0();
+                        k8aVar.W0();
                         return;
                     } else {
                         return;
@@ -224,51 +224,49 @@ public final class vr implements ac9 {
                 }
                 return;
             default:
-                meb mebVar = (meb) as7Var;
+                agb agbVar = (agb) nt7Var;
                 Context context2 = (Context) obj2;
-                dhb dhbVar = (dhb) obj;
-                cw3 cw3Var = mebVar.Q1;
-                cw3 cw3Var2 = mebVar.P1;
-                cec G4 = mebVar.O1.G(i - 1);
+                qib qibVar = (qib) obj;
+                dw3 dw3Var = agbVar.Q1;
+                dw3 dw3Var2 = agbVar.P1;
+                rfc G4 = agbVar.O1.G(i - 1);
                 if (G4 != null) {
-                    if (G4.I(keb.class) && (webPage = mebVar.X1) != null && !meb.W0(webPage)) {
-                        feb febVar = new feb(context2, mebVar.a);
-                        fa6 fa6Var = new fa6();
-                        fa6Var.c = cw3Var2.d.getText().toString();
-                        if (mebVar.d2) {
-                            str = cw3Var.d.getText().toString();
+                    if (G4.I(yfb.class) && (webPage = agbVar.X1) != null && !agb.W0(webPage)) {
+                        ufb ufbVar = new ufb(context2, agbVar.a);
+                        pa6 pa6Var = new pa6();
+                        pa6Var.c = dw3Var2.d.getText().toString();
+                        if (agbVar.d2) {
+                            str = dw3Var.d.getText().toString();
                         }
-                        fa6Var.b = str;
-                        TLRPC.WebPage webPage2 = mebVar.X1;
-                        fa6Var.d = webPage2;
-                        fa6Var.e = mebVar.f2;
-                        fa6Var.f = mebVar.e2;
-                        bn9 bn9Var = new bn9(mebVar, (byte) 16);
-                        febVar.H = fa6Var;
-                        if (webPage2 != null && (webPage2.photo != null || u87.K4(webPage2.document))) {
+                        pa6Var.b = str;
+                        TLRPC.WebPage webPage2 = agbVar.X1;
+                        pa6Var.d = webPage2;
+                        pa6Var.e = agbVar.f2;
+                        pa6Var.f = agbVar.e2;
+                        pw9 pw9Var = new pw9(agbVar, (byte) 15);
+                        ufbVar.H = pa6Var;
+                        if (webPage2 != null && (webPage2.photo != null || e97.K4(webPage2.document))) {
                             i2 = 0;
-                        } else {
-                            i2 = 8;
                         }
-                        v97 v97Var = febVar.y;
-                        v97Var.setVisibility(i2);
-                        febVar.f.b(febVar.a, fa6Var, false);
-                        febVar.x.a(!fa6Var.f, false);
-                        v97Var.a(!fa6Var.e, false);
-                        febVar.I = bn9Var;
-                        febVar.e.setImageDrawable(new fk5(dhbVar, (byte) 6));
-                        febVar.show();
+                        fa7 fa7Var = ufbVar.y;
+                        fa7Var.setVisibility(i2);
+                        ufbVar.f.b(ufbVar.a, pa6Var, false);
+                        ufbVar.x.a(!pa6Var.f, false);
+                        fa7Var.a(!pa6Var.e, false);
+                        ufbVar.I = pw9Var;
+                        ufbVar.e.setImageDrawable(new nk5(qibVar, (byte) 6));
+                        ufbVar.show();
                         return;
-                    } else if (G4.d == 2 && (view instanceof uqb)) {
-                        boolean z3 = !mebVar.d2;
-                        mebVar.d2 = z3;
-                        ((uqb) view).setChecked(z3);
-                        mebVar.O1.O(true);
-                        if (mebVar.d2) {
-                            cw3Var.requestFocus();
+                    } else if (G4.d == 2 && (view instanceof hsb)) {
+                        boolean z3 = !agbVar.d2;
+                        agbVar.d2 = z3;
+                        ((hsb) view).setChecked(z3);
+                        agbVar.O1.O(true);
+                        if (agbVar.d2) {
+                            dw3Var.requestFocus();
                             return;
                         } else {
-                            cw3Var2.requestFocus();
+                            dw3Var2.requestFocus();
                             return;
                         }
                     } else {
@@ -279,9 +277,9 @@ public final class vr implements ac9 {
         }
     }
 
-    public vr(as7 as7Var, Context context, Object obj, byte b) {
+    public vr(nt7 nt7Var, Context context, Object obj, byte b) {
         this.a = b;
-        this.b = as7Var;
+        this.b = nt7Var;
         this.d = context;
         this.c = obj;
     }

@@ -1,29 +1,19 @@
 package defpackage;
+public final class ik3 extends g96 {
+    public final ql3 I;
+    public final jk3 J;
 
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-public final class ik3 extends qm0 {
-    @Override
-    public final int G1() {
-        return pl.M(48.0f);
+    public ik3(jk3 jk3Var, ql3 ql3Var) {
+        this.J = jk3Var;
+        this.I = ql3Var;
     }
 
     @Override
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
+    public final int Q0() {
+        ql3 ql3Var = this.I;
+        if (ql3Var.s == 0 && this.J.a0.y3() && ql3Var.w == 2) {
+            return 1;
+        }
+        return 0;
     }
 }

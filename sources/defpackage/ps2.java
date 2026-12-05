@@ -12,7 +12,7 @@ public final class ps2 extends Drawable {
     public int e;
     public final ArrayList c = new ArrayList();
     public boolean f = false;
-    public final um g = new um(new ce2(this, (byte) 14), 420, k63.h);
+    public final um g = new um(new be2(this, (byte) 14), 420, j63.h);
     public int h = 255;
 
     public ps2(Drawable drawable, Drawable drawable2) {

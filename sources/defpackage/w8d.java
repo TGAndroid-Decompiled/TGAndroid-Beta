@@ -1,44 +1,113 @@
 package defpackage;
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
-public class w8d extends v8d {
-    public w8d(d9d d9dVar, WindowInsets windowInsets) {
-        super(d9dVar, windowInsets);
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
+public final class w8d implements ServiceConnection, IBinder.DeathRecipient {
+    public final x E;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile mp5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final i5d y = new i5d(this, (byte) 7);
+
+    public w8d(x xVar, int i, boolean z, boolean z2) {
+        this.E = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override
-    public d9d a() {
-        return d9d.h(null, this.c.consumeDisplayCutout());
+    public final void binderDied() {
+        this.E.r(this, "died");
     }
 
     @Override
-    public er3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
-        }
-        return new er3(displayCutout);
+    public final void onBindingDied(ComponentName componentName) {
+        this.E.r(this, "died");
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof w8d)) {
-            return false;
-        }
-        w8d w8dVar = (w8d) obj;
-        if (Objects.equals(this.c, w8dVar.c) && Objects.equals(this.g, w8dVar.g) && u8d.B(this.h, w8dVar.h)) {
-            return true;
-        }
-        return false;
+    public final void onNullBinding(ComponentName componentName) {
+        this.E.r(this, "no binding");
     }
 
     @Override
-    public int hashCode() {
-        return this.c.hashCode();
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        mp5 mp5Var;
+        String str;
+        synchronized (this.E.a) {
+            if (this.n) {
+                return;
+            }
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface != null && (queryLocalInterface instanceof mp5)) {
+                    mp5Var = (mp5) queryLocalInterface;
+                } else {
+                    ?? obj = new Object();
+                    obj.a = iBinder;
+                    mp5Var = obj;
+                }
+                try {
+                    try {
+                        mp5Var.v(o.b());
+                        this.d = mp5Var;
+                        if (e21.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            if (this.b) {
+                                str = " (app zygote)";
+                            } else {
+                                str = "";
+                            }
+                            sb.append(str);
+                            Log.d("WidgetEngine", sb.toString());
+                        }
+                        if (this.r) {
+                            try {
+                                mp5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.E.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.E.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.E.p(this);
+                    }
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
+            }
+        }
+    }
+
+    @Override
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.E.r(this, "died");
     }
 }

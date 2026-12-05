@@ -16,7 +16,7 @@ public final class rl0 extends Drawable {
     public rl0() {
         this.a = (byte) 1;
         this.d = 255;
-        this.b = a10.e(a.b, 2131232717);
+        this.b = a10.e(a.b, 2131232721);
     }
 
     @Override
@@ -30,19 +30,19 @@ public final class rl0 extends Drawable {
             default:
                 float exactCenterX = getBounds().exactCenterX();
                 float exactCenterY = getBounds().exactCenterY();
-                int w0 = wtb.w0(null, wtb.G6, false);
-                int w02 = wtb.w0(null, wtb.d6, false);
+                int w0 = lvb.w0(null, lvb.G6, false);
+                int w02 = lvb.w0(null, lvb.d6, false);
                 if (this.c != w02) {
                     this.c = w02;
                     drawable.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, pl.M(7.6666665f), wtb.l0(mo2.o(w02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, pl.M(6.6666665f), wtb.l0(mo2.o(w0, this.d)));
-                dt3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.drawCircle(exactCenterX, exactCenterY, pl.M(7.6666665f), lvb.l0(mo2.o(w02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, pl.M(6.6666665f), lvb.l0(mo2.o(w0, this.d)));
+                et3.d(drawable, exactCenterX, exactCenterY, 17);
                 canvas.translate(0.0f, pl.M(0.66f));
                 canvas.save();
                 canvas.rotate(90.0f, exactCenterX, exactCenterY);
-                dt3.b(canvas, drawable, 0.8f);
+                et3.b(canvas, drawable, 0.8f);
                 canvas.restore();
                 return;
         }

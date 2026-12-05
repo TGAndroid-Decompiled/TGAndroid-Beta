@@ -1,5 +1,5 @@
 package defpackage;
-public final class gq extends or4 {
+public final class gq extends wr4 {
     public final pq s;
     public final sq w;
 
@@ -10,7 +10,7 @@ public final class gq extends or4 {
     }
 
     @Override
-    public final fqa b() {
+    public final lra b() {
         return this.s;
     }
 

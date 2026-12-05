@@ -1,56 +1,32 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
-public final class xma implements ViewTreeObserver.OnPreDrawListener {
-    public final byte a;
-    public final int b;
-    public final KeyEvent.Callback c;
+import android.content.Context;
+public final class xma extends ypa {
+    public final bqa H;
 
-    public xma(KeyEvent.Callback callback, int i, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.b = i;
+    public xma(bqa bqaVar, Context context) {
+        super(bqaVar, context, 0, true);
+        this.H = bqaVar;
     }
 
     @Override
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                uoa uoaVar = (uoa) callback;
-                uoaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                uoaVar.P(i);
-                return true;
-            default:
-                yhc yhcVar = (yhc) callback;
-                s1a s1aVar = yhcVar.j1;
-                s1aVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = s1aVar.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = s1aVar.getChildAt(i2);
-                    s1aVar.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= i) {
-                        if (S == 1 && s1aVar.getAdapter() == yhcVar.k1 && (childAt instanceof i95)) {
-                            childAt = ((i95) childAt).getTextView();
-                        }
-                        childAt.setAlpha(0.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay((int) ((Math.min(s1aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / s1aVar.getMeasuredHeight()) * 100.0f));
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
-                }
-                animatorSet.start();
-                return true;
+    public final void f() {
+        boolean z;
+        super.f();
+        bqa bqaVar = this.H;
+        xoa R = bqaVar.R(9);
+        if (R != null && R.n.getVisibility() == 0) {
+            bqaVar.i0.f();
+        }
+        if (R != null) {
+            tna tnaVar = R.w;
+            fdb fdbVar = this.s;
+            if (fdbVar != null && (fdbVar.k() || (bqaVar.f0() && this.s.g() > 0))) {
+                z = true;
+            } else {
+                z = false;
+            }
+            tnaVar.e(z, true);
         }
     }
 }

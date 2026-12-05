@@ -1,17 +1,22 @@
 package defpackage;
-public final class f6e implements xv7 {
-    public static final f6e a = new Object();
+
+import java.util.concurrent.CancellationException;
+public final class f6e {
+    public static final f6e b;
+    public static final f6e c;
+    public final CancellationException a;
 
     static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
+        if (vhf.d) {
+            c = null;
+            b = null;
+            return;
+        }
+        c = new f6e(null);
+        b = new f6e(null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public f6e(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

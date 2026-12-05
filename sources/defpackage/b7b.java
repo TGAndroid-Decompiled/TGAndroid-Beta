@@ -1,35 +1,21 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
-public final class b7b {
-    public boolean a;
-    public String b;
-    public long c;
-    public ql1 d;
-    public ql1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+import android.os.Bundle;
+public final class b7b extends bw1 {
+    public final boolean Vd;
+    public final k7b Wd;
 
-    public b7b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    public b7b(k7b k7bVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.Wd = k7bVar;
+        this.Vd = z;
     }
 
-    public final void a(int i, int i2, int i3, iic iicVar) {
-        if (!this.k) {
-            this.k = true;
-            TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-            tL_loadAsyncGraph.token = this.f;
-            ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new zxa(this, iicVar, (byte) 4), null, null, 0, i3, 1, true), i2);
+    @Override
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (!this.Vd) {
+            this.Wd.show();
         }
     }
 }

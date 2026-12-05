@@ -6,7 +6,7 @@ public final class r54 {
         if (str != null) {
             this.a = str;
         } else {
-            h7d.j("name is null");
+            b8d.i("name is null");
             throw null;
         }
     }

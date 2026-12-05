@@ -1,128 +1,107 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import org.telegram.messenger.video.OldVideoPlayerRewinder;
-import org.telegram.ui.PhotoViewer;
-public final class dd2 extends OldVideoPlayerRewinder {
-    public final byte a;
-    public final Object b;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+public final class dd2 extends jd2 {
+    public final boolean d;
+    public final ld2 e;
 
-    public dd2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dd2(ld2 ld2Var, int i) {
+        this.e = ld2Var;
+        this.d = i;
     }
 
     @Override
-    public final void onRewindCanceled() {
-        ro4 ro4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                md2 md2Var = (md2) obj;
-                md2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
-                md2Var.ec.d(false);
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.h1(obtain);
-                photoViewer.A1.d(false);
-                sj8 sj8Var = photoViewer.V8;
-                if (sj8Var != null && (ro4Var = sj8Var.e) != null) {
-                    ro4Var.I.d(false);
-                    return;
+    public final void a() {
+        float f;
+        boolean z;
+        w87 w87Var;
+        rd2 rd2Var;
+        int i;
+        int i2;
+        Rect bounds = getBounds();
+        RectF rectF = this.b;
+        rectF.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
+        this.c.rewind();
+        ld2 ld2Var = this.e;
+        int[] iArr = ld2Var.L2;
+        boolean z2 = this.d;
+        int i3 = iArr[z2 ? 1 : 0];
+        if (i3 != 3 && i3 != 4) {
+            float f2 = 0.0f;
+            if (i3 == 2) {
+                e97 e97Var = ld2Var.T5;
+                if (e97Var != null && e97Var.P3()) {
+                    z = true;
+                } else {
+                    z = false;
                 }
-                return;
-        }
-    }
-
-    @Override
-    public final void onRewindStart(boolean z) {
-        ro4 ro4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                md2 md2Var = (md2) obj;
-                tkc tkcVar = md2Var.ec;
-                tkcVar.n = new rfd(this);
-                tkcVar.c(false);
-                md2Var.ec.b(!z);
-                md2Var.ec.d(true);
-                md2Var.invalidate();
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.c(false);
-                boolean z2 = !z;
-                photoViewer.A1.b(z2);
-                photoViewer.A1.d(true);
-                photoViewer.f0.invalidate();
-                sj8 sj8Var = photoViewer.V8;
-                if (sj8Var != null && (ro4Var = sj8Var.e) != null) {
-                    tkc tkcVar2 = ro4Var.I;
-                    tkcVar2.c(false);
-                    tkcVar2.b(z2);
-                    tkcVar2.d(true);
-                    po4 po4Var = ro4Var.q;
-                    if (po4Var != null) {
-                        po4Var.invalidate();
-                    }
-                    jo4 jo4Var = ro4Var.o;
-                    if (jo4Var != null) {
-                        jo4Var.invalidate();
-                        return;
-                    }
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void updateRewindProgressUi(long j, float f, boolean z) {
-        ro4 ro4Var;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                md2 md2Var = (md2) obj;
-                md2Var.ec.e(Math.abs(j));
-                if (z) {
-                    md2Var.T5.b0 = f;
-                    md2Var.X3();
-                    return;
-                }
-                return;
-            default:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.A1.e(Math.abs(j));
-                if (z) {
-                    photoViewer.q3.h(false, f);
-                    photoViewer.r3.invalidate();
-                }
-                sj8 sj8Var = photoViewer.V8;
-                if (sj8Var != null && (ro4Var = sj8Var.e) != null) {
-                    ro4Var.I.e(0L);
-                    if (z) {
-                        ro4Var.L = f;
-                        po4 po4Var = ro4Var.q;
-                        if (po4Var != null) {
-                            po4Var.invalidate();
+                for (int i4 = 0; i4 < 4; i4++) {
+                    if (!ld2Var.E2) {
+                        if (z) {
+                            i = 3;
+                        } else {
+                            i = 2;
                         }
-                        jo4 jo4Var = ro4Var.o;
-                        if (jo4Var != null) {
-                            jo4Var.invalidate();
-                            return;
+                        if (i4 == i) {
+                            float[] fArr = ld2.Md;
+                            int i5 = i4 << 1;
+                            float M = pl.M(tla.T0);
+                            fArr[i5 + 1] = M;
+                            fArr[i5] = M;
+                        } else if (((ld2Var.F6 && ld2Var.M == null) || ld2Var.G) && (i4 == 2 || i4 == 3)) {
+                            float[] fArr2 = ld2.Md;
+                            int i6 = i4 << 1;
+                            int i7 = i6 + 1;
+                            if (ld2Var.G) {
+                                i2 = Math.min(5, tla.T0);
+                            } else {
+                                i2 = tla.T0;
+                            }
+                            float M2 = pl.M(i2);
+                            fArr2[i7] = M2;
+                            fArr2[i6] = M2;
                         }
-                        return;
                     }
-                    return;
+                    float[] fArr3 = ld2.Md;
+                    int i8 = i4 << 1;
+                    fArr3[i8 + 1] = 0.0f;
+                    fArr3[i8] = 0.0f;
                 }
+                if (!z && !ld2Var.K && (w87Var = ld2Var.M) == null && (w87Var == null || ((rd2Var = ld2Var.x2) != null && rd2Var.b))) {
+                    this.c.moveTo(rectF.left + pl.M(6.0f), rectF.top);
+                    this.c.lineTo(rectF.left + pl.M(6.0f), (rectF.bottom - pl.M(6.0f)) - pl.M(5.0f));
+                    RectF rectF2 = pl.P;
+                    rectF2.set(rectF.left + pl.M(-7.0f), rectF.bottom - pl.M(23.0f), rectF.left + pl.M(6.0f), rectF.bottom);
+                    this.c.arcTo(rectF2, 0.0f, 83.0f, false);
+                    float f3 = rectF.right;
+                    float[] fArr4 = ld2.Md;
+                    float f4 = rectF.bottom;
+                    rectF2.set(f3 - (fArr4[4] * 2.0f), f4 - (fArr4[5] * 2.0f), f3, f4);
+                    this.c.arcTo(rectF2, 90.0f, -90.0f, false);
+                    this.c.lineTo(rectF.right, rectF.top);
+                    this.c.close();
+                } else {
+                    this.c.addRoundRect(rectF, ld2.Md, Path.Direction.CW);
+                }
+                this.c.close();
                 return;
+            }
+            if (i3 == 0) {
+                f2 = pl.M(6.0f);
+            }
+            this.c.addRoundRect(rectF, f2, f2, Path.Direction.CW);
+            return;
         }
+        Path path = this.c;
+        float centerX = rectF.centerX();
+        float centerY = rectF.centerY();
+        if (iArr[z2 ? 1 : 0] == 3) {
+            f = 16.0f;
+        } else {
+            f = 20.0f;
+        }
+        path.addCircle(centerX, centerY, pl.M(f), Path.Direction.CW);
     }
 }

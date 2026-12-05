@@ -28,16 +28,16 @@ public final class y00 implements AudioManager.OnAudioFocusChangeListener {
                             return;
                         }
                         b10Var.b(2);
-                        e94 e94Var = b10Var.c;
-                        if (e94Var != null) {
-                            e94Var.h.b(33, 1, 0).b();
+                        d94 d94Var = b10Var.c;
+                        if (d94Var != null) {
+                            d94Var.h.b(33, 1, 0).b();
                             return;
                         }
                         return;
                     }
-                    e94 e94Var2 = b10Var.c;
-                    if (e94Var2 != null) {
-                        e94Var2.h.b(33, -1, 0).b();
+                    d94 d94Var2 = b10Var.c;
+                    if (d94Var2 != null) {
+                        d94Var2.h.b(33, -1, 0).b();
                     }
                     b10Var.a();
                     b10Var.b(1);
@@ -46,9 +46,9 @@ public final class y00 implements AudioManager.OnAudioFocusChangeListener {
                     b10Var.b(4);
                     return;
                 } else {
-                    e94 e94Var3 = b10Var.c;
-                    if (e94Var3 != null) {
-                        e94Var3.h.b(33, 0, 0).b();
+                    d94 d94Var3 = b10Var.c;
+                    if (d94Var3 != null) {
+                        d94Var3.h.b(33, 0, 0).b();
                     }
                     b10Var.b(3);
                     return;

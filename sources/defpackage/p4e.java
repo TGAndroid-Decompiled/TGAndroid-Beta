@@ -1,22 +1,20 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class p4e {
-    public static final p4e b;
-    public static final p4e c;
-    public final CancellationException a;
-
-    static {
-        if (ggf.d) {
-            c = null;
-            b = null;
-            return;
+import android.net.Uri;
+public abstract class p4e {
+    public static Uri a(Uri uri) {
+        if (uri.isHierarchical() && uri.getQueryParameter("CMCD") != null) {
+            Uri.Builder buildUpon = uri.buildUpon();
+            buildUpon.clearQuery();
+            for (String str : uri.getQueryParameterNames()) {
+                if (!str.equals("CMCD")) {
+                    for (String str2 : uri.getQueryParameters(str)) {
+                        buildUpon.appendQueryParameter(str, str2);
+                    }
+                }
+            }
+            return buildUpon.build();
         }
-        c = new p4e(null);
-        b = new p4e(null);
-    }
-
-    public p4e(CancellationException cancellationException) {
-        this.a = cancellationException;
+        return uri;
     }
 }

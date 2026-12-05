@@ -1,10 +1,48 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-public final class avd extends kcf {
-    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(dvd.class, Thread.class, "a");
-    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(dvd.class, dvd.class, "b");
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(jvd.class, dvd.class, "c");
-    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(jvd.class, vud.class, "b");
-    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(jvd.class, Object.class, "a");
+import java.util.Iterator;
+import java.util.Map;
+public final class avd extends wsd {
+    public final transient ekd c;
+    public final transient Object[] d;
+    public final transient int e;
+
+    public avd(ekd ekdVar, Object[] objArr, int i) {
+        this.c = ekdVar;
+        this.d = objArr;
+        this.e = i;
+    }
+
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
+    }
+
+    @Override
+    public final Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override
+    public final esd n() {
+        return new tud(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.e;
+    }
 }

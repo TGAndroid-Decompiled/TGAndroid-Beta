@@ -1,40 +1,54 @@
 package defpackage;
 
-import android.text.Spanned;
+import android.content.Context;
+import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
-public final class i0b implements View.OnClickListener {
-    public final byte a;
-    public final m0b b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+public final class i0b extends ClickableSpan {
+    public final boolean[] a;
+    public final int b;
+    public final Context c;
+    public final hvb d;
+    public final long e;
+    public final String f;
+    public final String h;
 
-    public i0b(m0b m0bVar, byte b) {
-        this.a = b;
-        this.b = m0bVar;
+    public i0b(boolean[] zArr, int i, Context context, hvb hvbVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = hvbVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
     @Override
     public final void onClick(View view) {
-        View.OnClickListener onClickListener;
-        byte b = this.a;
-        m0b m0bVar = this.b;
-        switch (b) {
-            case 0:
-                CharSequence text = m0bVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (m0bVar.P.getVisibility() == 0 && (onClickListener = m0bVar.a0) != null) {
-                    onClickListener.onClick(view);
-                    return;
-                }
-                return;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        int i = this.b;
+        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
+        String str = this.f;
+        if (i2 != 0) {
+            fVar.a(Long.valueOf(j), str);
+            return;
+        }
+        TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
+        getuniquestargift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(getuniquestargift, new oza(fVar, str, (byte) 1));
+    }
+
+    @Override
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

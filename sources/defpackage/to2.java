@@ -29,7 +29,7 @@ public final class to2 extends FrameLayout {
         Paint paint2 = new Paint(1);
         this.d = paint2;
         this.h = 1.0f;
-        d5f.a(this);
+        x6f.a(this);
         un unVar = new un(false, true, true);
         this.b = unVar;
         unVar.u(-9866632);
@@ -40,23 +40,23 @@ public final class to2 extends FrameLayout {
         paint.setColor(-14670806);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         FrameLayout frameLayout = new FrameLayout(context);
-        pjb pjbVar = new pjb();
-        pjbVar.a = am0Var;
-        pjbVar.a();
-        pjbVar.g.setColor(-14670806);
-        pjbVar.invalidateSelf();
-        pjbVar.f = pl.M(1.0f);
-        frameLayout.setBackground(pjbVar);
-        addView(frameLayout, sye.e(40, 40, 17));
-        ImageView k = en4.k(context, 2131231785);
+        clb clbVar = new clb();
+        clbVar.a = am0Var;
+        clbVar.a();
+        clbVar.g.setColor(-14670806);
+        clbVar.invalidateSelf();
+        clbVar.f = pl.M(1.0f);
+        frameLayout.setBackground(clbVar);
+        addView(frameLayout, j0f.e(40, 40, 17));
+        ImageView k = tg4.k(context, 2131231785);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, sye.e(20, 20, 17));
+        frameLayout.addView(k, j0f.e(20, 20, 17));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setImageResource(2131231786);
         imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, sye.e(20, 20, 17));
+        frameLayout.addView(imageView, j0f.e(20, 20, 17));
         imageView.setPivotX(pl.M(10.27f));
         imageView.setPivotY(pl.M(9.58f));
     }
@@ -73,7 +73,7 @@ public final class to2 extends FrameLayout {
             if (z) {
                 f = 0.0f;
             }
-            op8.t(animate.rotation(f), k63.h, 420L);
+            xq8.t(animate.rotation(f), j63.h, 420L);
             return;
         }
         if (z) {
@@ -109,7 +109,7 @@ public final class to2 extends FrameLayout {
         if (i <= 0) {
             E = "";
         } else {
-            E = qf6.E(i, ',');
+            E = ag6.E(i, ',');
         }
         this.b.t(E, true, true);
         if (this.f != i) {
@@ -120,8 +120,8 @@ public final class to2 extends FrameLayout {
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.n = ofFloat;
-            ofFloat.addUpdateListener(new ht1(this, (byte) 17));
-            this.n.addListener(new fi2(this, (byte) 2));
+            ofFloat.addUpdateListener(new gt1(this, (byte) 17));
+            this.n.addListener(new ei2(this, (byte) 2));
             a10.o(2.5f, this.n);
             this.n.setDuration(200L);
             this.n.start();

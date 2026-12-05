@@ -1,24 +1,38 @@
 package defpackage;
 
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-public final class qea implements View.OnClickListener {
-    public final e02 a;
-    public final TLRPC.TL_authorization b;
-    public final sea c;
+import android.view.ViewPropertyAnimator;
+import androidx.recyclerview.widget.RecyclerView;
+public final class qea extends ke9 {
+    public final ky1 a;
 
-    public qea(sea seaVar, e02 e02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = seaVar;
-        this.a = e02Var;
-        this.b = tL_authorization;
+    public qea(ky1 ky1Var) {
+        this.a = ky1Var;
     }
 
     @Override
-    public final void onClick(View view) {
-        Switch r3 = (Switch) this.a.f;
-        r3.c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        float f;
+        ky1 ky1Var = this.a;
+        View view = ky1Var.v;
+        if (ky1Var.x.H0() != 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        Boolean bool = ky1Var.y;
+        if (bool != null && z == bool.booleanValue()) {
+            return;
+        }
+        view.animate().cancel();
+        ViewPropertyAnimator animate = view.animate();
+        if (z) {
+            f = 1.0f;
+        } else {
+            f = 0.0f;
+        }
+        animate.alpha(f).setDuration(150L).start();
+        ky1Var.y = Boolean.valueOf(z);
     }
 }

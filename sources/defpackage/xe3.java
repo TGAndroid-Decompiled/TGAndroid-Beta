@@ -1,26 +1,45 @@
 package defpackage;
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.lang.reflect.InvocationTargetException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-public final class xe3 extends o6f {
-    public final Object a = new Object();
-    public final ExecutorService b = Executors.newFixedThreadPool(4, new we3());
-    public volatile Handler c;
+import android.content.Context;
+import android.content.Intent;
+import android.view.View;
+public final class xe3 implements View.OnClickListener {
+    public final byte a;
+    public final Object b;
+    public final Object c;
 
-    public static Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return to.c(looper);
-        }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
-            return new Handler(looper);
-        } catch (InvocationTargetException unused2) {
-            return new Handler(looper);
-        }
+    public xe3(x4c x4cVar) {
+        this.a = (byte) 2;
+        this.c = x4cVar;
+        Context context = x4cVar.a.getContext();
+        CharSequence charSequence = x4cVar.h;
+        ?? obj = new Object();
+        obj.e = 4096;
+        obj.g = 4096;
+        obj.l = null;
+        obj.m = null;
+        obj.n = false;
+        obj.o = false;
+        obj.p = 16;
+        obj.i = context;
+        obj.a = charSequence;
+        this.b = obj;
+    }
+
+    @Override
+    public final void onClick(android.view.View r12) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xe3.onClick(android.view.View):void");
+    }
+
+    public xe3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public xe3(Context context, Intent intent) {
+        this.a = (byte) 3;
+        this.b = context;
+        this.c = intent;
     }
 }

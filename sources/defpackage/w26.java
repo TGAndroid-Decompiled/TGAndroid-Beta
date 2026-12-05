@@ -1,17 +1,26 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class w26 extends c4 {
-    public static final Parcelable.Creator<w26> CREATOR = new rrd((byte) 22);
-    public String a;
-    public String b;
+import android.content.Context;
+import android.graphics.Bitmap;
+public final class w26 extends eh9 {
+    public final Bitmap F;
+    public final ri8 G;
+
+    public w26(ri8 ri8Var, Context context, u38 u38Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, u38Var, bitmap, null, null);
+        this.G = ri8Var;
+        this.F = bitmap2;
+    }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    public final void g(u11 u11Var) {
+        int indexOf = u11.a.indexOf(u11Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
+        }
+        ri8 ri8Var = this.G;
+        ri8Var.n1.b(indexOf);
+        ri8Var.s(u11Var);
     }
 }

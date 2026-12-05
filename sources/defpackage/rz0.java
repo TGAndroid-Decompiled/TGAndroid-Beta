@@ -5,20 +5,20 @@ public final class rz0 {
     public int c;
     public long d;
     public final boolean e;
-    public final d38 f;
-    public final d38 g;
+    public final l48 f;
+    public final l48 g;
     public int h;
     public int i;
 
-    public rz0(d38 d38Var, d38 d38Var2, boolean z) {
-        this.g = d38Var;
-        this.f = d38Var2;
+    public rz0(l48 l48Var, l48 l48Var2, boolean z) {
+        this.g = l48Var;
+        this.f = l48Var2;
         this.e = z;
-        d38Var2.N(12);
-        this.a = d38Var2.E();
-        d38Var.N(12);
-        this.i = d38Var.E();
-        pre.a("first_chunk must be 1", d38Var.m() == 1);
+        l48Var2.N(12);
+        this.a = l48Var2.E();
+        l48Var.N(12);
+        this.i = l48Var.E();
+        fte.a("first_chunk must be 1", l48Var.m() == 1);
         this.b = -1;
     }
 
@@ -31,21 +31,21 @@ public final class rz0 {
             return false;
         }
         boolean z = this.e;
-        d38 d38Var = this.f;
+        l48 l48Var = this.f;
         if (z) {
-            C = d38Var.G();
+            C = l48Var.G();
         } else {
-            C = d38Var.C();
+            C = l48Var.C();
         }
         this.d = C;
         if (this.b == this.h) {
-            d38 d38Var2 = this.g;
-            this.c = d38Var2.E();
-            d38Var2.O(4);
+            l48 l48Var2 = this.g;
+            this.c = l48Var2.E();
+            l48Var2.O(4);
             int i3 = this.i - 1;
             this.i = i3;
             if (i3 > 0) {
-                i = d38Var2.E() - 1;
+                i = l48Var2.E() - 1;
             } else {
                 i = -1;
             }

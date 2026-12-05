@@ -1,36 +1,43 @@
 package defpackage;
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-public final class yf7 extends a81 {
-    public final ah7 e;
+public final class yf7 implements Runnable {
+    public final byte a = 0;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final boolean f;
+    public final Object h;
+    public final Object n;
+    public final Object r;
 
-    public yf7(ah7 ah7Var) {
-        this.e = ah7Var;
+    public yf7(kh7 kh7Var, long j, int i, int i2, long j2, TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory, boolean z, ho1 ho1Var) {
+        this.h = kh7Var;
+        this.c = j;
+        this.b = i;
+        this.e = i2;
+        this.d = j2;
+        this.n = tL_messages_affectedHistory;
+        this.f = z;
+        this.r = ho1Var;
     }
 
     @Override
-    public final void e(int i, Object obj, jic jicVar) {
-        Integer num = (Integer) obj;
-        this.e.getMessagesStorage().a.b(new wf7(i, (f) jicVar, (byte) 0));
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.yf7.run():void");
     }
 
-    @Override
-    public final void f(int i, Object obj, long j, z71 z71Var) {
-        Integer num = (Integer) obj;
-        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
-        tL_help_getAppConfig.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new xf7(z71Var, (byte) 0));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Integer num = (Integer) obj;
-        pj7.a0(i).a.b(new fn3(i, (TLRPC.TL_help_appConfig) obj2, (byte) 26));
-    }
-
-    @Override
-    public final boolean j(Object obj) {
-        Integer num = (Integer) obj;
-        return false;
+    public yf7(TLObject tLObject, int i, long j, long j2, int i2, boolean z, Context context, String str) {
+        this.h = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.e = i2;
+        this.f = z;
+        this.n = context;
+        this.r = str;
     }
 }

@@ -1,7 +1,18 @@
 package defpackage;
-
-import android.os.Binder;
-import android.os.IInterface;
-public abstract class s7f extends Binder implements zse, IInterface {
-    public static final int a = 0;
+public abstract class s7f {
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length >= 0 && length <= 1) {
+            StringBuilder sb = new StringBuilder(str2.length() + str.length());
+            for (int i = 0; i < str.length(); i++) {
+                sb.append(str.charAt(i));
+                if (str2.length() > i) {
+                    sb.append(str2.charAt(i));
+                }
+            }
+            return sb.toString();
+        }
+        zf6.i("Invalid input received");
+        return null;
+    }
 }

@@ -1,99 +1,101 @@
 package defpackage;
-public final class c29 implements ajc {
-    public final byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public ld4 d;
-    public final yv7 e;
 
-    public c29(yv7 yv7Var, byte b) {
-        this.a = b;
-        this.e = yv7Var;
-    }
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+public abstract class c29 {
+    public static final jk9 a = new Object();
+    public static final Object b = new Object();
+    public static il7 c = null;
 
-    @Override
-    public final ajc b(String str) {
-        byte b = this.a;
-        yv7 yv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((a29) yv7Var).i(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((ijd) yv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((yjd) yv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((ytd) yv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            default:
-                if (!this.b) {
-                    this.b = true;
-                    ((cwd) yv7Var).c(this.d, str, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+    public static long a(Context context) {
+        PackageManager packageManager = context.getApplicationContext().getPackageManager();
+        if (Build.VERSION.SDK_INT >= 33) {
+            return a29.a(packageManager, context).lastUpdateTime;
         }
+        return packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
     }
 
-    @Override
-    public final ajc c(boolean z) {
-        byte b = this.a;
-        yv7 yv7Var = this.e;
-        switch (b) {
-            case 0:
-                if (!this.b) {
-                    this.b = true;
-                    ((a29) yv7Var).c(this.d, z ? 1 : 0, this.c);
-                    return this;
+    public static il7 b() {
+        il7 il7Var = new il7((byte) 24);
+        c = il7Var;
+        a.k(il7Var);
+        return c;
+    }
+
+    public static void c(Context context, boolean z) {
+        boolean z2;
+        boolean z3;
+        b29 a2;
+        int i;
+        if (z || c == null) {
+            synchronized (b) {
+                if (!z) {
+                    if (c != null) {
+                        return;
+                    }
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 1:
-                if (!this.b) {
-                    this.b = true;
-                    ((ijd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
+                int i2 = Build.VERSION.SDK_INT;
+                if (i2 >= 28 && i2 != 30) {
+                    File file = new File(new File("/data/misc/profiles/ref/", context.getPackageName()), "primary.prof");
+                    long length = file.length();
+                    int i3 = 0;
+                    if (file.exists() && length > 0) {
+                        z2 = true;
+                    } else {
+                        z2 = false;
+                    }
+                    File file2 = new File(new File("/data/misc/profiles/cur/0/", context.getPackageName()), "primary.prof");
+                    long length2 = file2.length();
+                    if (file2.exists() && length2 > 0) {
+                        z3 = true;
+                    } else {
+                        z3 = false;
+                    }
+                    try {
+                        long a3 = a(context);
+                        File file3 = new File(context.getFilesDir(), "profileInstalled");
+                        if (file3.exists()) {
+                            try {
+                                a2 = b29.a(file3);
+                            } catch (IOException unused) {
+                                b();
+                                return;
+                            }
+                        } else {
+                            a2 = null;
+                        }
+                        if (a2 != null && a2.c == a3 && (i = a2.b) != 2) {
+                            i3 = i;
+                        } else if (z2) {
+                            i3 = 1;
+                        } else if (z3) {
+                            i3 = 2;
+                        }
+                        if (z && z3 && i3 != 1) {
+                            i3 = 2;
+                        }
+                        if (a2 != null && a2.b == 2 && i3 == 1 && length < a2.d) {
+                            i3 = 3;
+                        }
+                        b29 b29Var = new b29(1, i3, a3, length2);
+                        if (a2 == null || !a2.equals(b29Var)) {
+                            try {
+                                b29Var.b(file3);
+                            } catch (IOException unused2) {
+                            }
+                        }
+                        b();
+                        return;
+                    } catch (PackageManager.NameNotFoundException unused3) {
+                        b();
+                        return;
+                    }
                 }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 2:
-                if (!this.b) {
-                    this.b = true;
-                    ((yjd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            case 3:
-                if (!this.b) {
-                    this.b = true;
-                    ((ytd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
-            default:
-                if (!this.b) {
-                    this.b = true;
-                    ((cwd) yv7Var).h(this.d, z ? 1 : 0, this.c);
-                    return this;
-                }
-                throw new RuntimeException("Cannot encode a second value in the ValueEncoderContext");
+                b();
+            }
         }
     }
 }

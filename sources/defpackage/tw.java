@@ -1,5 +1,5 @@
 package defpackage;
-public final class tw implements mv2 {
+public final class tw implements lv2 {
     public final byte a;
     public final Object b;
 

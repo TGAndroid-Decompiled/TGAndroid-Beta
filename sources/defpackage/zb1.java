@@ -50,12 +50,12 @@ public final class zb1 extends Drawable {
                 if (chatActivityEnterView.V0 != null) {
                     paint.setAlpha(Math.round(chatActivityEnterView.r4 * 102.0f));
                     float width = chatActivityEnterView.getWidth();
-                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + wtb.i3.getIntrinsicHeight();
-                    wy1 wy1Var = chatActivityEnterView.F0;
-                    if (wy1Var == null) {
+                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + lvb.i3.getIntrinsicHeight();
+                    vy1 vy1Var = chatActivityEnterView.F0;
+                    if (vy1Var == null) {
                         offsetY = 0.0f;
                     } else {
-                        offsetY = wy1Var.getOffsetY();
+                        offsetY = vy1Var.getOffsetY();
                     }
                     canvas.drawRect(0.0f, 0.0f, width, y + offsetY, paint);
                     return;
@@ -84,8 +84,8 @@ public final class zb1 extends Drawable {
                 }
                 return;
             case 3:
-                nqb nqbVar = (nqb) obj2;
-                nqbVar.c(getBounds().centerX() - (nqbVar.c / 2.0f), getBounds().centerY(), 1.0f, wtb.v0(wtb.G6, (stb) obj), canvas);
+                asb asbVar = (asb) obj2;
+                asbVar.c(getBounds().centerX() - (asbVar.c / 2.0f), getBounds().centerY(), 1.0f, lvb.v0(lvb.G6, (hvb) obj), canvas);
                 return;
             default:
                 ImageReceiver imageReceiver = (ImageReceiver) obj2;
@@ -93,10 +93,10 @@ public final class zb1 extends Drawable {
                 Drawable drawable = (Drawable) obj;
                 int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
                 int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
-                int z = (int) dq1.z(imageReceiver.N0, intrinsicWidth, 2.0f, imageReceiver.L0);
-                int interpolation = (int) ((((imageReceiver.O0 / 2.0f) - intrinsicHeight) + imageReceiver.M0) - ((1.0f - k63.k.getInterpolation(imageReceiver.i1)) * pl.M(16.0f)));
+                int y2 = (int) cq1.y(imageReceiver.N0, intrinsicWidth, 2.0f, imageReceiver.L0);
+                int interpolation = (int) ((((imageReceiver.O0 / 2.0f) - intrinsicHeight) + imageReceiver.M0) - ((1.0f - j63.k.getInterpolation(imageReceiver.i1)) * pl.M(16.0f)));
                 drawable.setAlpha((int) (imageReceiver.getAlpha() * Math.min(1.0f, imageReceiver.i1 * 5.0f) * 255.0f));
-                drawable.setBounds(z, interpolation, intrinsicWidth + z, intrinsicHeight + interpolation);
+                drawable.setBounds(y2, interpolation, intrinsicWidth + y2, intrinsicHeight + interpolation);
                 drawable.draw(canvas);
                 return;
         }
@@ -149,7 +149,7 @@ public final class zb1 extends Drawable {
     public final void onBoundsChange(Rect rect) {
         switch (this.a) {
             case 4:
-                ((ImageReceiver) this.b).i0(pl.M(2.0f) + rect.left, pl.M(2.0f) + rect.top, op8.B(2.0f, rect.left, rect.right - pl.M(2.0f)), op8.B(2.0f, rect.top, rect.bottom - pl.M(2.0f)));
+                ((ImageReceiver) this.b).i0(pl.M(2.0f) + rect.left, pl.M(2.0f) + rect.top, xq8.B(2.0f, rect.left, rect.right - pl.M(2.0f)), xq8.B(2.0f, rect.top, rect.bottom - pl.M(2.0f)));
                 return;
             default:
                 super.onBoundsChange(rect);

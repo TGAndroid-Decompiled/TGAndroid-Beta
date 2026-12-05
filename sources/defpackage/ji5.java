@@ -1,26 +1,32 @@
 package defpackage;
+public final class ji5 {
+    public final j9c a;
+    public long b;
+    public boolean c;
+    public int d;
+    public long e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public long k;
+    public long l;
+    public boolean m;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class ji5 extends c4 {
-    public static final Parcelable.Creator<ji5> CREATOR = new rrd((byte) 3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
-
-    public ji5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
+    public ji5(j9c j9cVar) {
+        this.a = j9cVar;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.c(parcel, 3, this.b);
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        v4f.s(parcel, r);
+    public final void a(int i) {
+        long j = this.l;
+        if (j != -9223372036854775807L) {
+            long j2 = this.b;
+            long j3 = this.k;
+            if (j2 != j3) {
+                boolean z = this.m;
+                this.a.a(j, z ? 1 : 0, (int) (j2 - j3), i, null);
+            }
+        }
     }
 }

@@ -3,7 +3,7 @@ package defpackage;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
-public final class uo0 implements qic {
+public final class uo0 implements fkc {
     public final yo0 a;
     public final TL_stories.TL_prepaidStarsGiveaway b;
     public final long c;
@@ -26,7 +26,7 @@ public final class uo0 implements qic {
         if (this.b != null) {
             e S = LaunchActivity.S();
             if (S != null) {
-                cw1 ga = cw1.ga(this.c);
+                bw1 ga = bw1.ga(this.c);
                 ga.whenFullyVisible(new vo0(ga, this.d, (byte) 0));
                 S.presentFragment(ga);
                 return;

@@ -6,9 +6,9 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 public abstract class mq2 extends FrameLayout {
     public a a;
-    public final l02 b;
+    public final k02 b;
     public final FrameLayout c;
-    public qfc d;
+    public fhc d;
     public boolean e;
     public final oq2 f;
 
@@ -19,22 +19,22 @@ public abstract class mq2 extends FrameLayout {
         this.c = frameLayout;
         frameLayout.setPadding(0, 0, 0, 0);
         frameLayout.setClipToPadding(true);
-        addView(frameLayout, sye.e(-1, -1, 119));
-        l02 l02Var = new l02(getContext());
-        this.b = l02Var;
-        l02Var.setupColorKey(wtb.a7);
-        l02Var.setFadeZoneBottom(pl.M(72.0f) + pl.n);
-        l02Var.setFadeHeightBottom(pl.M(24.0f));
-        l02Var.setFadeZoneTop(pl.M(64.0f) + pl.m);
-        l02Var.a.b(-pl.M(20.0f), false);
-        frameLayout.addView(l02Var, sye.g());
+        addView(frameLayout, j0f.e(-1, -1, 119));
+        k02 k02Var = new k02(getContext());
+        this.b = k02Var;
+        k02Var.setupColorKey(lvb.a7);
+        k02Var.setFadeZoneBottom(pl.M(72.0f) + pl.n);
+        k02Var.setFadeHeightBottom(pl.M(24.0f));
+        k02Var.setFadeZoneTop(pl.M(64.0f) + pl.m);
+        k02Var.a.b(-pl.M(20.0f), false);
+        frameLayout.addView(k02Var, j0f.g());
     }
 
     public final void a() {
         this.d.j(new hq2(this, (byte) 1));
         lq2 lq2Var = new lq2(this);
         lq2Var.n(350L);
-        lq2Var.o(k63.h);
+        lq2Var.o(j63.h);
         lq2Var.C = false;
         lq2Var.m = false;
         this.d.setItemAnimator(lq2Var);
@@ -44,9 +44,9 @@ public abstract class mq2 extends FrameLayout {
         float f = pl.q.y;
         for (int i = 0; i < this.d.getChildCount(); i++) {
             View childAt = this.d.getChildAt(i);
-            pd9 U = this.d.U(childAt);
+            ue9 U = this.d.U(childAt);
             if (U != null) {
-                cec G = this.d.g3.G(U.b());
+                rfc G = this.d.g3.G(U.b());
                 if (G != null && G.d != 99) {
                     f = Math.min(childAt.getY() + this.c.getPaddingTop(), f);
                 }

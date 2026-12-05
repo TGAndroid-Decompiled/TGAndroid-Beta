@@ -1,35 +1,22 @@
 package defpackage;
-public final class q0f extends kde {
-    private static final q0f zzb;
-    private int zzd;
-    private int zzf;
-    private iee zze = wle.e;
-    private String zzg = "";
-
-    static {
-        q0f q0fVar = new q0f();
-        zzb = q0fVar;
-        kde.k(q0f.class, q0fVar);
-    }
-
-    @Override
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 == 5) {
-                            return zzb;
-                        }
-                        throw null;
-                    }
-                    return new mbe(zzb);
-                }
-                return new q0f();
-            }
-            return new cme(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
+public abstract class q0f {
+    public static final void a(epc epcVar, bp bpVar, h76 h76Var) {
+        AutoCloseable autoCloseable;
+        bpVar.getClass();
+        h76Var.getClass();
+        fpc fpcVar = epcVar.a;
+        synchronized (fpcVar.a) {
+            autoCloseable = (AutoCloseable) fpcVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        return (byte) 1;
+        g0a g0aVar = (g0a) autoCloseable;
+        if (g0aVar != null && !g0aVar.c) {
+            g0aVar.a(bpVar, h76Var);
+            g76 g76Var = ((r76) h76Var).b;
+            if (g76Var != g76.b && g76Var.compareTo(g76.d) < 0) {
+                h76Var.a(new ae3(h76Var, bpVar, (byte) 1));
+            } else {
+                bpVar.g();
+            }
+        }
     }
 }

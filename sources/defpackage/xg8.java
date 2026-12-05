@@ -1,34 +1,59 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
-public final class xg8 extends ViewOutlineProvider {
+import org.telegram.ui.PremiumPreviewFragment;
+public final class xg8 implements Runnable {
     public final byte a;
-    public final float b;
-    public final Object c;
+    public final PhotoViewer b;
 
-    public xg8(Object obj, float f, byte b) {
+    public xg8(PhotoViewer photoViewer, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = f;
+        this.b = photoViewer;
     }
 
     @Override
-    public final void getOutline(View view, Outline outline) {
+    public final void run() {
         byte b = this.a;
-        float f = this.b;
-        Object obj = this.c;
+        PhotoViewer photoViewer = this.b;
         switch (b) {
             case 0:
-                float f2 = 1.0f / f;
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f2 * pl.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
+                Drawable[] drawableArr = PhotoViewer.e9;
+                this.b.F1(false, 0, 0, true, false, false);
+                return;
+            case 1:
+                Drawable[] drawableArr2 = PhotoViewer.e9;
+                photoViewer.i2();
+                return;
+            case 2:
+                Drawable[] drawableArr3 = PhotoViewer.e9;
+                this.b.F1(false, 0, 0, false, false, false);
+                return;
+            case 3:
+                Drawable[] drawableArr4 = PhotoViewer.e9;
+                photoViewer.B(false, false);
+                w22 w22Var = photoViewer.b2;
+                if (w22Var != null) {
+                    w22Var.W(true);
+                }
+                e eVar = photoViewer.l4;
+                if (eVar != null) {
+                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    return;
+                }
+                return;
+            case 4:
+                Drawable[] drawableArr5 = PhotoViewer.e9;
+                photoViewer.t7 = null;
+                return;
+            case 5:
+                Drawable[] drawableArr6 = PhotoViewer.e9;
+                photoViewer.B(true, false);
                 return;
             default:
-                float f3 = 1.0f / f;
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), f3 * pl.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
+                Drawable[] drawableArr7 = PhotoViewer.e9;
+                photoViewer.F2();
                 return;
         }
     }

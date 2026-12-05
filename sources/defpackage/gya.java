@@ -1,220 +1,92 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.f0;
-import org.telegram.ui.Components.h0;
-import org.telegram.ui.LaunchActivity;
-public final class gya implements View.OnClickListener {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
+public final class gya extends z1b {
+    public final float[] H0;
+    Path I0;
+    public final float[] J0;
+    public final mya K0;
 
-    public gya(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public gya(mya myaVar, Context context, hvb hvbVar, yma ymaVar, w10 w10Var, w10 w10Var2, w10 w10Var3, w10 w10Var4, w10 w10Var5, w10 w10Var6) {
+        super(context, hvbVar, ymaVar, w10Var, null, w10Var2, w10Var3, w10Var4, w10Var5, w10Var6);
+        this.K0 = myaVar;
+        this.H0 = new float[3];
+        this.I0 = new Path();
+        this.J0 = new float[8];
     }
 
     @Override
-    public final void onClick(View view) {
-        e Q;
-        md2[] cells;
-        zac zacVar;
-        long a;
-        TLRPC.Chat chat;
-        int i;
-        tzc tzcVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((fya) obj).run();
-                return;
-            case 1:
-                ((fya) obj).run();
-                return;
-            case 2:
-                vza vzaVar = (vza) obj;
-                new w4b(vzaVar.b, vzaVar.g).show();
-                return;
-            case 3:
-                ((o0b) obj).dismiss();
-                return;
-            case 4:
-                ((j3b) obj).run();
-                return;
-            case 5:
-                if (((u4b) ((bs0) obj).d).e > 0 && (Q = LaunchActivity.Q()) != 0) {
-                    ?? obj2 = new Object();
-                    obj2.a = true;
-                    Q.showAsSheet(new f5b(), obj2);
-                    return;
-                }
-                return;
-            case 6:
-                ((z7b) obj).dismiss();
-                e Q2 = LaunchActivity.Q();
-                if (Q2 != null) {
-                    Q2.showDialog(new dq8(Q2, 14, false));
-                    return;
-                }
-                return;
-            case 7:
-                ((t8b) obj).b.getImageReceiver().w0(false);
-                return;
-            case 8:
-                pl.f3((d1a) obj, 100L);
-                return;
-            case 9:
-                k9b k9bVar = (k9b) obj;
-                TextView textView = k9bVar.F;
-                TextView textView2 = k9bVar.E;
-                up8 up8Var = k9bVar.G;
-                if (up8Var.getVisibility() == 0 && up8Var.w.isEnabled()) {
-                    up8Var.performClick();
-                    return;
-                } else if (textView2.getVisibility() == 0 && textView2.isEnabled()) {
-                    textView2.performClick();
-                    return;
-                } else if (textView.getVisibility() == 0 && textView.isEnabled()) {
-                    textView.performClick();
-                    return;
-                } else {
-                    return;
-                }
-            case 10:
-                uab uabVar = (uab) obj;
-                LongSparseArray longSparseArray = uabVar.n;
-                ib4 ib4Var = (ib4) view.getParent();
-                TLRPC.StickerSetCovered stickerSet = ib4Var.getStickerSet();
-                if (stickerSet != null && uabVar.h.indexOfKey(stickerSet.set.id) < 0 && longSparseArray.indexOfKey(stickerSet.set.id) < 0) {
-                    if (ib4Var.r) {
-                        longSparseArray.put(stickerSet.set.id, stickerSet);
-                        uabVar.e.a.h(ib4Var.getStickerSet());
-                        return;
-                    }
-                    uabVar.F(stickerSet, ib4Var);
-                    return;
-                }
-                return;
-            case 11:
-                ((feb) obj).onBackPressed();
-                return;
-            case 12:
-                peb pebVar = (peb) obj;
-                pebVar.onClick(pebVar.b);
-                return;
-            case 13:
-                dfb dfbVar = (dfb) ((z38) obj).h;
-                if (dfbVar != null) {
-                    dfbVar.run();
-                    return;
-                }
-                return;
-            case 14:
-                qhb qhbVar = (qhb) obj;
-                qhbVar.b.u1.animate().alpha(0.0f).setDuration(150L).setListener(new aib(qhbVar, (byte) 0)).start();
-                return;
-            case 15:
-                ((onb) obj).dismiss();
-                return;
-            case 16:
-                nub nubVar = (nub) obj;
-                mka.C0 = !mka.C0;
-                SharedPreferences.Editor edit = ah7.e1().edit();
-                edit.putBoolean("compactMode", mka.C0);
-                edit.apply();
-                wtb.j(false, false);
-                nubVar.c.setChecked(mka.C0);
-                pwb pwbVar = nubVar.a;
-                for (md2 md2Var : pwbVar.getCells()) {
-                    md2Var.getMessageObject().S1 = false;
-                    md2Var.J1();
-                    md2Var.requestLayout();
-                }
-                pwbVar.invalidate();
-                es7.e().k(280, new Object[0]);
-                return;
-            case 17:
-                f0 f0Var = ((h0) obj).b;
-                f0Var.setText("");
-                pl.G3(f0Var);
-                return;
-            case 18:
-                ((izb) obj).b(true);
-                return;
-            case 19:
-                ((izb) ((zn0) obj).c).b(true);
-                return;
-            case 20:
-                a3c a3cVar = (a3c) obj;
-                ArrayList arrayList = a3cVar.f;
-                HashSet hashSet = a3cVar.x;
-                if (!hashSet.isEmpty()) {
-                    TLRPC.User X1 = a3cVar.getMessagesController().X1(Long.valueOf(a3cVar.getUserConfig().e()));
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        if (hashSet.contains(Long.valueOf(((TLRPC.Chat) arrayList.get(i2)).id))) {
-                            arrayList2.add((TLRPC.Chat) arrayList.get(i2));
-                        }
-                    }
-                    for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                        TLRPC.Chat chat2 = (TLRPC.Chat) arrayList2.get(i3);
-                        a3cVar.getMessagesController().b4(chat2, false);
-                        a3cVar.getMessagesController().d0(chat2.id, X1);
-                    }
-                    a3cVar.finishFragment();
-                    return;
-                }
-                return;
-            case 21:
-                ((p3c) obj).b.getImageReceiver().w0(false);
-                return;
-            case 22:
-                ((p9c) obj).dismiss();
-                return;
-            case 23:
-                cw1 cw1Var = ((bt1) obj).E;
-                if (!cw1Var.getUserConfig().p() && ((chat = cw1Var.e) == null || !chat.autotranslation)) {
-                    i = ((e) cw1Var).currentAccount;
-                    ah7.s1(i).Z3.edit().putInt("dialog_show_translate_count" + cw1Var.a(), 14).commit();
-                    cw1Var.showDialog(new dq8((e) cw1Var, 13, false));
-                } else {
-                    cw1Var.getMessagesController().l4.K(cw1Var.a(), !zacVar.A(a));
-                }
-                cw1Var.zd(true);
-                return;
-            case 24:
-                l11.w((Activity) obj, "https://fragment.com/", false);
-                return;
-            case 25:
-                ((wvc) obj).dismiss();
-                return;
-            case 26:
-                fyc fycVar = (fyc) obj;
-                if (!fycVar.y && fycVar.r && !fycVar.h.b()) {
-                    fycVar.h.setProgress(0.0f);
-                    fycVar.h.d();
-                    return;
-                }
-                return;
-            case 27:
-                ((tzc) obj).b(!tzcVar.E);
-                return;
-            case 28:
-                f0d f0dVar = ((j0d) obj).c;
-                f0dVar.requestFocus();
-                pl.G3(f0dVar);
-                return;
-            default:
-                ((gvc) obj).run();
-                return;
+    public final void d(f1b f1bVar) {
+        super.d(f1bVar);
+        this.K0.X0(true);
+    }
+
+    @Override
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.I0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override
+    public final int getFinalHeight() {
+        return pl.M(315.0f);
+    }
+
+    @Override
+    public final float getRealHeight() {
+        return pl.M(315.0f);
+    }
+
+    @Override
+    public final void k(int i) {
+        b91[] b91VarArr;
+        mya myaVar = this.K0;
+        ImageView imageView = myaVar.e2;
+        ImageView imageView2 = myaVar.d2;
+        if (imageView2 != null && lvb.F1(imageView2.getBackground(), i, false)) {
+            imageView2.invalidate();
         }
+        if (imageView != null && lvb.F1(imageView.getBackground(), i, false)) {
+            imageView.invalidate();
+        }
+        for (b91 b91Var : myaVar.Q1) {
+            Drawable background = b91Var.getBackground();
+            vn vnVar = (vn) b91Var.d;
+            if (lvb.F1(background, i, false)) {
+                b91Var.invalidate();
+            }
+            int f = mo2.f(0.33f, i, -1);
+            float[] fArr = this.H0;
+            Color.colorToHSV(f, fArr);
+            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
+            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
+            int HSVToColor = Color.HSVToColor(fArr);
+            if (vnVar.getSizeableBackground() instanceof q1b) {
+                ((q1b) vnVar.getSizeableBackground()).b.setColor(HSVToColor);
+                vnVar.invalidate();
+            } else if (lvb.F1(vnVar.getSizeableBackground(), HSVToColor, false)) {
+                vnVar.invalidate();
+            }
+        }
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = pl.M(12.0f);
+        float[] fArr = this.J0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.I0.rewind();
+        this.I0.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
     }
 }

@@ -1,49 +1,71 @@
 package defpackage;
-public final class y2b implements Runnable {
-    public final byte a;
-    public final a3b b;
+public final class y2b implements fkc {
+    public final byte a = 1;
+    public final o4b b;
+    public final int c;
+    public final fkc d;
+    public final boolean[] e;
+    public final fkc f;
 
-    public y2b(a3b a3bVar, byte b) {
-        this.a = b;
-        this.b = a3bVar;
+    public y2b(o4b o4bVar, int i, fkc fkcVar, boolean[] zArr, fkc fkcVar2) {
+        this.b = o4bVar;
+        this.c = i;
+        this.d = fkcVar;
+        this.e = zArr;
+        this.f = fkcVar2;
     }
 
     @Override
-    public final void run() {
+    public final void a(Object obj) {
         byte b = this.a;
-        a3b a3bVar = this.b;
+        String str = "failed";
+        fkc fkcVar = this.f;
+        boolean[] zArr = this.e;
+        fkc fkcVar2 = this.d;
+        int i = this.c;
+        o4b o4bVar = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                a3bVar.b();
-                return;
-            case 1:
-                a3bVar.a();
+                zArr[0] = true;
+                if (i > 0) {
+                    o4bVar.P();
+                }
+                if (fkcVar2 != null) {
+                    if (bool.booleanValue()) {
+                        str = "paid";
+                    }
+                    fkcVar2.a(str);
+                }
+                if (fkcVar != null) {
+                    fkcVar.a(Boolean.TRUE);
+                    return;
+                }
                 return;
             default:
-                u31 u31Var = a3bVar.d;
-                c3b c3bVar = a3bVar.q;
-                y2b y2bVar = a3bVar.p;
-                u87 u87Var = a3bVar.b;
-                if (!a3bVar.l) {
-                    a3bVar.l = true;
-                    u87Var.f((int) a3bVar.k, a3bVar.c(), true);
-                    long j = c3bVar.g;
-                    int i = c3bVar.a;
-                    c3bVar.g = j + a3bVar.k;
-                    es7.f(i).k(223, new Object[0]);
-                    a3bVar.k = 0L;
-                    es7.f(i).k(104, Long.valueOf(u87.B0(u87Var.k)), Integer.valueOf(u87Var.f1()), u87Var.k.reactions);
+                if (i > 0) {
+                    o4bVar.P();
                 }
-                if (!a3bVar.m) {
-                    a3bVar.m = true;
-                    a3bVar.f.b = 5000L;
-                    pl.r(y2bVar);
-                    pl.f3(y2bVar, 5000L);
-                    u31Var.k(true);
-                    u31Var.w = y2bVar;
+                if (fkcVar2 != null) {
+                    fkcVar2.a(Boolean.TRUE);
                 }
-                a3bVar.e.b.setText(a3bVar.d());
+                zArr[0] = true;
+                if (fkcVar != null) {
+                    if (bool.booleanValue()) {
+                        str = "paid";
+                    }
+                    fkcVar.a(str);
+                    return;
+                }
                 return;
         }
+    }
+
+    public y2b(o4b o4bVar, boolean[] zArr, int i, fkc fkcVar, fkc fkcVar2) {
+        this.b = o4bVar;
+        this.e = zArr;
+        this.c = i;
+        this.d = fkcVar;
+        this.f = fkcVar2;
     }
 }

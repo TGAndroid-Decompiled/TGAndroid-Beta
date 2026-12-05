@@ -11,7 +11,7 @@ import android.os.RemoteException;
 import android.util.Log;
 import java.util.ArrayList;
 import java.util.Locale;
-public final class p41 implements ymd {
+public final class p41 implements ood {
     public static final u21 f = new Object();
     public boolean a;
     public final Object b;
@@ -19,8 +19,8 @@ public final class p41 implements ymd {
     public final Object d;
     public Object e;
 
-    public p41(defpackage.rs7 r23) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.p41.<init>(rs7):void");
+    public p41(defpackage.eu7 r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.p41.<init>(eu7):void");
     }
 
     public static void b(Notification notification) {
@@ -30,17 +30,17 @@ public final class p41 implements ymd {
     }
 
     @Override
-    public final ArrayList a(eu5 eu5Var) {
+    public final ArrayList a(lu5 lu5Var) {
         Bitmap createBitmap;
-        if (((lyd) this.e) == null) {
+        if (((b0e) this.e) == null) {
             zzb();
         }
-        if (((lyd) this.e) != null) {
-            Bitmap bitmap = eu5Var.a;
-            u2f.h(bitmap);
-            int i = eu5Var.d;
-            int i2 = eu5Var.b;
-            int i3 = eu5Var.c;
+        if (((b0e) this.e) != null) {
+            Bitmap bitmap = lu5Var.a;
+            n4f.h(bitmap);
+            int i = lu5Var.d;
+            int i2 = lu5Var.b;
+            int i3 = lu5Var.c;
             if (i == 0) {
                 createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3);
             } else {
@@ -49,82 +49,82 @@ public final class p41 implements ymd {
                 createBitmap = Bitmap.createBitmap(bitmap, 0, 0, i2, i3, matrix, true);
             }
             try {
-                lyd lydVar = (lyd) this.e;
-                u2f.h(lydVar);
-                zv7 zv7Var = new zv7(createBitmap);
-                Parcel R = lydVar.R();
-                int i4 = esd.a;
-                R.writeStrongBinder(zv7Var);
+                b0e b0eVar = (b0e) this.e;
+                n4f.h(b0eVar);
+                ix7 ix7Var = new ix7(createBitmap);
+                Parcel R = b0eVar.R();
+                int i4 = utd.a;
+                R.writeStrongBinder(ix7Var);
                 R.writeInt(1);
-                int r = v4f.r(R, 20293);
-                v4f.q(R, 2, 4);
+                int r = q6f.r(R, 20293);
+                q6f.q(R, 2, 4);
                 R.writeInt(-1);
-                v4f.s(R, r);
-                Parcel T = lydVar.T(R, 1);
-                kne[] kneVarArr = (kne[]) T.createTypedArray(kne.CREATOR);
+                q6f.s(R, r);
+                Parcel T = b0eVar.T(R, 1);
+                zoe[] zoeVarArr = (zoe[]) T.createTypedArray(zoe.CREATOR);
                 T.recycle();
                 ArrayList arrayList = new ArrayList();
-                for (kne kneVar : kneVarArr) {
-                    arrayList.add(new dq5(kneVar.c, kneVar.d, kneVar.b, kneVar.a));
+                for (zoe zoeVar : zoeVarArr) {
+                    arrayList.add(new kq5(zoeVar.c, zoeVar.d, zoeVar.b, zoeVar.a));
                 }
                 return arrayList;
             } catch (RemoteException e) {
-                throw new qk7("Failed to run legacy image labeler.", e);
+                throw new bl7("Failed to run legacy image labeler.", e);
             }
         }
-        throw new qk7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
+        throw new bl7("Waiting for the image labeling module to be downloaded. Please wait.", 14);
     }
 
     @Override
     public final void zzb() {
-        IInterface madVar;
+        IInterface bcdVar;
         String str = (String) this.d;
         Context context = (Context) this.b;
         Log.d("LegacyLabelDelegate", "Try to load legacy label module.");
-        if (((lyd) this.e) == null) {
+        if (((b0e) this.e) == null) {
             try {
-                IBinder b = yu3.c(context, yu3.b, str).b("com.google.android.gms.vision.label.ChimeraNativeImageLabelerCreator");
-                int i = w9e.b;
+                IBinder b = zu3.c(context, zu3.b, str).b("com.google.android.gms.vision.label.ChimeraNativeImageLabelerCreator");
+                int i = mbe.b;
                 if (b == null) {
-                    madVar = null;
+                    bcdVar = null;
                 } else {
                     IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator");
-                    if (queryLocalInterface instanceof ghe) {
-                        madVar = (ghe) queryLocalInterface;
+                    if (queryLocalInterface instanceof wie) {
+                        bcdVar = (wie) queryLocalInterface;
                     } else {
-                        madVar = new mad(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
+                        bcdVar = new bcd(b, "com.google.android.gms.vision.label.internal.client.INativeImageLabelerCreator", (byte) 7);
                     }
                 }
-                lyd Z = ((o4e) madVar).Z(new zv7(context), (xxe) this.c);
+                b0e Z = ((e6e) bcdVar).Z(new ix7(context), (oze) this.c);
                 this.e = Z;
                 if (Z == null && !this.a) {
                     Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
-                    xy7.a(context);
+                    f08.a(context);
                     this.a = true;
                 }
             } catch (RemoteException e) {
-                throw new qk7("Failed to create legacy image labeler.", e);
-            } catch (vu3 e2) {
+                throw new bl7("Failed to create legacy image labeler.", e);
+            } catch (wu3 e2) {
                 if (!str.equals("com.google.android.gms.vision.dynamite")) {
                     if (!this.a) {
                         Log.d("LegacyLabelDelegate", "Request ICA optional module download.");
-                        xy7.a(context);
+                        f08.a(context);
                         this.a = true;
                         return;
                     }
                     return;
                 }
-                throw new qk7("Failed to load deprecated vision dynamite module.", e2);
+                throw new bl7("Failed to load deprecated vision dynamite module.", e2);
             }
         }
     }
 
     @Override
     public final void zzc() {
-        lyd lydVar = (lyd) this.e;
-        if (lydVar != null) {
+        b0e b0eVar = (b0e) this.e;
+        if (b0eVar != null) {
             try {
-                lydVar.V(lydVar.R(), 2);
+                b0eVar.V(b0eVar.R(), 2);
             } catch (RemoteException e) {
                 Log.e("LegacyLabelDelegate", "Failed to release legacy image labeler.", e);
             }
@@ -132,19 +132,19 @@ public final class p41 implements ymd {
         }
     }
 
-    public p41(Context context, gq5 gq5Var) {
+    public p41(Context context, nq5 nq5Var) {
         this.b = context;
         Locale.getDefault().getLanguage().equals(Locale.ENGLISH.getLanguage());
-        this.c = new xxe(1, -1, gq5Var.a, 1);
-        u35.b.getClass();
-        this.d = n45.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
+        this.c = new oze(1, -1, nq5Var.a, 1);
+        c45.b.getClass();
+        this.d = v45.a(context) >= 200400000 ? "com.google.android.gms.vision.ica" : "com.google.android.gms.vision.dynamite";
     }
 
-    public p41(fa4 fa4Var, er4 er4Var, ryb rybVar, lpf lpfVar, boolean z) {
-        this.b = fa4Var;
-        this.c = er4Var;
-        this.d = rybVar;
-        this.e = lpfVar;
+    public p41(ea4 ea4Var, mr4 mr4Var, h0c h0cVar, arf arfVar, boolean z) {
+        this.b = ea4Var;
+        this.c = mr4Var;
+        this.d = h0cVar;
+        this.e = arfVar;
         this.a = z;
     }
 }

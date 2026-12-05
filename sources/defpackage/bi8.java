@@ -1,267 +1,74 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-public class bi8 implements hi8 {
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
+public final class bi8 extends qe9 {
+    public final float k;
+    public final LinearInterpolator i = new LinearInterpolator();
+    public final DecelerateInterpolator j = new DecelerateInterpolator(1.5f);
+    public int l = 0;
+    public int m = 0;
+
+    public bi8(Context context) {
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+    }
+
     @Override
-    public CharSequence B(int i) {
+    public final PointF a(int i) {
+        fe9 fe9Var = this.c;
+        if (fe9Var instanceof g96) {
+            return ((g96) fe9Var).D0(i);
+        }
         return null;
     }
 
     @Override
-    public int D(int i, pkc pkcVar) {
-        return -1;
+    public final void d(int i, int i2, pe9 pe9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        int i5 = 0;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i6 = this.m;
+        int i7 = i6 - i2;
+        if (i6 * i7 > 0) {
+            i5 = i7;
+        }
+        this.m = i5;
+        if (i4 == 0 && i5 == 0) {
+            PointF a = a(this.a);
+            if (a != null && (a.x != 0.0f || a.y != 0.0f)) {
+                qe9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                pe9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+                return;
+            }
+            pe9Var.d = this.a;
+            h();
+        }
     }
 
     @Override
-    public int G() {
-        return 0;
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
     }
 
     @Override
-    public boolean H() {
-        return true;
+    public final void g(android.view.View r8, defpackage.pe9 r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.bi8.g(android.view.View, pe9):void");
     }
 
     @Override
-    public boolean J() {
-        return false;
-    }
-
-    @Override
-    public boolean K() {
-        return this instanceof bu1;
-    }
-
-    @Override
-    public ii8 M(u87 u87Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        return null;
-    }
-
-    @Override
-    public boolean N() {
-        return true;
-    }
-
-    @Override
-    public boolean O() {
-        return false;
-    }
-
-    @Override
-    public boolean P() {
-        return false;
-    }
-
-    @Override
-    public boolean Q() {
-        return this instanceof dab;
-    }
-
-    @Override
-    public int R(Object obj) {
-        return -1;
-    }
-
-    @Override
-    public int S(int i) {
-        return -1;
-    }
-
-    @Override
-    public boolean T() {
-        return !(this instanceof wt1);
-    }
-
-    @Override
-    public final boolean U() {
-        return !(this instanceof yt1);
-    }
-
-    @Override
-    public u87 V() {
-        return null;
-    }
-
-    @Override
-    public long a() {
-        return 0L;
-    }
-
-    @Override
-    public boolean a0() {
-        return false;
-    }
-
-    @Override
-    public boolean b() {
-        return false;
-    }
-
-    @Override
-    public String c0() {
-        return null;
-    }
-
-    @Override
-    public ArrayList d() {
-        return null;
-    }
-
-    @Override
-    public CharSequence d0(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean h() {
-        return !(this instanceof wt1);
-    }
-
-    @Override
-    public boolean i() {
-        return false;
-    }
-
-    @Override
-    public hr5 k(int i) {
-        return null;
-    }
-
-    @Override
-    public boolean l() {
-        return false;
-    }
-
-    @Override
-    public boolean o() {
-        return false;
-    }
-
-    @Override
-    public boolean p() {
-        return false;
-    }
-
-    @Override
-    public boolean q() {
-        return false;
-    }
-
-    @Override
-    public boolean s() {
-        return !(this instanceof sa2);
-    }
-
-    @Override
-    public boolean t() {
-        return !(this instanceof w62);
-    }
-
-    @Override
-    public HashMap u() {
-        return null;
-    }
-
-    @Override
-    public boolean v() {
-        return false;
-    }
-
-    @Override
-    public boolean w(int i) {
-        return false;
-    }
-
-    @Override
-    public int x() {
-        return -1;
-    }
-
-    @Override
-    public boolean y() {
-        return !(this instanceof o12);
-    }
-
-    @Override
-    public boolean z() {
-        return false;
-    }
-
-    @Override
-    public void A(int i) {
-    }
-
-    @Override
-    public void C() {
-    }
-
-    @Override
-    public void E(boolean z) {
-    }
-
-    @Override
-    public void F() {
-    }
-
-    @Override
-    public void I() {
-    }
-
-    @Override
-    public void W() {
-    }
-
-    @Override
-    public void X(int i) {
-    }
-
-    @Override
-    public void Y(cw1 cw1Var) {
-    }
-
-    @Override
-    public void Z(int i) {
-    }
-
-    @Override
-    public void b0(int i) {
-    }
-
-    @Override
-    public void c(pkc pkcVar) {
-    }
-
-    @Override
-    public void e() {
-    }
-
-    @Override
-    public void f(CharSequence charSequence) {
-    }
-
-    @Override
-    public void j() {
-    }
-
-    @Override
-    public void m() {
-    }
-
-    @Override
-    public void n() {
-    }
-
-    @Override
-    public void r() {
-    }
-
-    @Override
-    public void g(String str, String str2, boolean z) {
-    }
-
-    @Override
-    public void L(int i, pkc pkcVar, boolean z, int i2, int i3, boolean z2) {
+    public final void e() {
     }
 }

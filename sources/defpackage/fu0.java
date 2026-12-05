@@ -24,35 +24,35 @@ public final class fu0 implements DialogInterface.OnCancelListener {
                 ConnectionsManager.getInstance(((ju0) obj).a).cancelRequest(i, true);
                 return;
             case 1:
-                ((xf1) obj).h0(i);
+                ((wf1) obj).h0(i);
                 return;
             case 2:
-                ((mv1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                ((lv1) obj).a.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 3:
                 int i2 = ChatActivityEnterView.Y7;
                 ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 4:
-                va2 va2Var = (va2) obj;
-                va2Var.O0 = false;
-                va2Var.b = null;
-                va2Var.getConnectionsManager().cancelRequest(i, true);
+                ua2 ua2Var = (ua2) obj;
+                ua2Var.O0 = false;
+                ua2Var.b = null;
+                ua2Var.getConnectionsManager().cancelRequest(i, true);
                 return;
             case 5:
                 ConnectionsManager.getInstance(((s34) ((p34) obj).c.b).G.d1).cancelRequest(i, true);
                 return;
             case 6:
-                ConnectionsManager.getInstance(((fd5) obj).j1.a).cancelRequest(i, true);
+                ConnectionsManager.getInstance(((nd5) obj).j1.a).cancelRequest(i, true);
                 return;
             case 7:
-                ((wg6) obj).getConnectionsManager().cancelRequest(i, true);
+                ((gh6) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             case 8:
-                ((h3a) obj).getConnectionsManager().cancelRequest(i, true);
+                ((p4a) obj).getConnectionsManager().cancelRequest(i, true);
                 return;
             default:
-                ((uwb) obj).d0(i);
+                ((lyb) obj).d0(i);
                 return;
         }
     }

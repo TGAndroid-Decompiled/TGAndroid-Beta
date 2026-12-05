@@ -1,46 +1,33 @@
 package defpackage;
-public final class eid extends kid {
-    public final transient int r;
-    public final transient int s;
-    public final kid w;
 
-    public eid(kid kidVar, int i, int i2) {
-        super((byte) 3);
-        this.w = kidVar;
-        this.r = i;
-        this.s = i2;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+public final class eid implements IInterface {
+    public final IBinder a;
+
+    public eid(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(n0e n0eVar, yy4 yy4Var) {
+        Parcel obtain = Parcel.obtain();
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
+            obtain.writeStrongBinder(n0eVar);
+            obtain.writeInt(1);
+            zcf.a(yy4Var, obtain, 0);
+            this.a.transact(46, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain2.recycle();
+            obtain.recycle();
+        }
     }
 
     @Override
-    public final Object get(int i) {
-        qff.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override
-    public final int size() {
-        return this.s;
-    }
-
-    @Override
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override
-    public final kid subList(int i, int i2) {
-        qff.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

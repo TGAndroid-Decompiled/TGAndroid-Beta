@@ -1,203 +1,159 @@
 package defpackage;
 
-import android.animation.AnimatorSet;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
-public final class voa extends FrameLayout {
-    public final bf0 a;
-    public final TextView b;
-    public final ad8 c;
-    public final View d;
-    public final ei2 e;
-    public final FrameLayout f;
-    public AnimatorSet h;
-    public u87 n;
-    public final zoa r;
+import org.telegram.ui.ActionBar.e;
+public final class voa extends sd9 {
+    public final Context c;
+    public final j2a e;
+    public uoa f;
+    public final TLRPC.Chat n;
+    public final bqa s;
+    public ArrayList d = new ArrayList();
+    public int h = 0;
+    public int r = 0;
 
-    public voa(zoa zoaVar, Context context) {
-        super(context);
-        this.r = zoaVar;
-        setWillNotDraw(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        addView(frameLayout, sye.c(-1.0f, -1));
-        bf0 bf0Var = new bf0(context);
-        this.a = bf0Var;
-        bf0Var.getImageReceiver().G0 = true;
-        bf0Var.getImageReceiver().H0 = true;
-        frameLayout.addView(bf0Var, sye.c(-1.0f, -1));
-        ad8 ad8Var = new ad8(context, (byte) 1);
-        ad8Var.b = new RectF();
-        this.c = ad8Var;
-        ad8Var.setWillNotDraw(false);
-        ad8Var.setPadding(pl.M(5.0f), 0, pl.M(5.0f), 0);
-        frameLayout.addView(ad8Var, sye.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(2131232569);
-        ad8Var.addView(imageView, sye.e(-2, -2, 19));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextColor(-1);
-        textView.setTypeface(pl.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setImportantForAccessibility(2);
-        ad8Var.addView(textView, sye.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
-        View view = new View(context);
-        this.d = view;
-        view.setBackgroundDrawable(wtb.L0(false));
-        addView(view, sye.c(-1.0f, -1));
-        ei2 ei2Var = new ei2(21, null, context);
-        this.e = ei2Var;
-        ei2Var.setVisibility(4);
-        ei2Var.b(-1, wtb.Ci, wtb.k7);
-        ei2Var.setDrawUnchecked(false);
-        ei2Var.setDrawBackgroundAsArc(1);
-        addView(ei2Var, sye.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
+    public voa(bqa bqaVar, Context context) {
+        this.s = bqaVar;
+        this.c = context;
+        j2a j2aVar = new j2a(true);
+        this.e = j2aVar;
+        j2aVar.a = new toa(this);
+        this.n = bqaVar.G1.f();
     }
 
     @Override
-    public final void clearAnimation() {
-        super.clearAnimation();
-        AnimatorSet animatorSet = this.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.h = null;
+    public final void A(ue9 ue9Var) {
+        View view = ue9Var.a;
+        if (view instanceof wn6) {
+            ((wn6) view).a();
         }
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        if (!this.e.a.q) {
-            bf0 bf0Var = this.a;
-            if (bf0Var.getImageReceiver().B() && bf0Var.getImageReceiver().i1 == 1.0f && !PhotoViewer.P0(this.n)) {
-                return;
-            }
-        }
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.r.n);
+    public final boolean D(ue9 ue9Var) {
+        return true;
     }
 
-    @Override
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.n.E3()) {
-            accessibilityNodeInfo.setText(qf6.M0(2131753947, null));
-        } else if (u87.L4(this.n.k)) {
-            accessibilityNodeInfo.setText(qf6.M0(2131753918, null) + ", " + qf6.z((int) this.n.M0()));
+    public final TLObject E(int i) {
+        j2a j2aVar = this.e;
+        int size = j2aVar.g.size();
+        if (i >= 0 && i < size) {
+            return (TLObject) j2aVar.g.get(i);
+        }
+        return null;
+    }
+
+    public final void F(String str, boolean z) {
+        long j;
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        this.d.clear();
+        this.e.f(null, null);
+        j2a j2aVar = this.e;
+        if (ne2.T(this.n)) {
+            j = this.n.id;
         } else {
-            accessibilityNodeInfo.setText(qf6.M0(2131753933, null));
+            j = 0;
         }
-        if (this.e.a.q) {
-            accessibilityNodeInfo.setCheckable(true);
-            accessibilityNodeInfo.setChecked(true);
+        j2aVar.g(null, true, false, true, false, j, false, 2, 0);
+        f();
+        int i = 0;
+        while (true) {
+            xoa[] xoaVarArr = this.s.n0;
+            if (i >= xoaVarArr.length) {
+                break;
+            }
+            if (xoaVarArr[i].F == 7 && !TextUtils.isEmpty(str)) {
+                this.s.n0[i].w.e(true, z);
+            }
+            i++;
+        }
+        if (!TextUtils.isEmpty(str)) {
+            vq3 vq3Var = Utilities.g;
+            uoa uoaVar = new uoa(this, str, (byte) 0);
+            this.f = uoaVar;
+            vq3Var.c(uoaVar, 300L);
         }
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
-        return super.onTouchEvent(motionEvent);
+    public final int b() {
+        return this.h;
     }
 
-    public void setMessageObject(u87 u87Var) {
-        int i;
-        int i2;
-        this.n = u87Var;
-        this.a.getImageReceiver().v0(!PhotoViewer.P0(u87Var), false);
-        if (!TextUtils.isEmpty(ah7.s1(this.r.s).E1(u87Var.k.restriction_reason))) {
-            this.c.setVisibility(4);
-            this.a.setImageResource(2131232544);
+    @Override
+    public final int d(int i) {
+        return 22;
+    }
+
+    @Override
+    public final void f() {
+        int size = this.e.g.size();
+        this.h = size;
+        if (size > 0) {
+            bqa bqaVar = this.s;
+            if (bqaVar.Y0) {
+                xoa xoaVar = bqaVar.n0[0];
+                if (xoaVar.F == 7 && xoaVar.h.getAdapter() != this) {
+                    bqaVar.E1(false);
+                }
+            }
+        }
+        super.f();
+    }
+
+    @Override
+    public final void t(ue9 ue9Var, int i) {
+        TLRPC.User X1;
+        SpannableStringBuilder spannableStringBuilder;
+        bqa bqaVar = this.s;
+        e eVar = bqaVar.y1;
+        TLObject E = E(i);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(e97.C1(((TLRPC.ChannelParticipant) E).peer)));
+        } else if (E instanceof TLRPC.ChatParticipant) {
+            X1 = eVar.getMessagesController().X1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
+        } else {
             return;
         }
-        TLRPC.PhotoSize photoSize = null;
-        if (u87.L4(u87Var.k)) {
-            this.c.setVisibility(0);
-            this.b.setText(pl.h0((int) u87Var.M0(), false, false));
-            TLRPC.Document F0 = u87Var.F0();
-            TLRPC.PhotoSize x = qe4.x(F0.thumbs, 50, false, null, false);
-            TLRPC.PhotoSize x2 = qe4.x(F0.thumbs, 320, false, null, false);
-            if (x != x2) {
-                photoSize = x2;
+        bjc.p(X1);
+        j2a j2aVar = this.e;
+        j2aVar.g.size();
+        String str = j2aVar.n;
+        if (str != null) {
+            String r = bjc.r(X1);
+            spannableStringBuilder = new SpannableStringBuilder(r);
+            int A1 = pl.A1(r, str);
+            if (A1 != -1) {
+                spannableStringBuilder.setSpan(new jr4(lvb.q6, bqaVar.I1), A1, str.length() + A1, 33);
             }
-            if (x != null) {
-                BitmapDrawable bitmapDrawable = u87Var.I1;
-                bf0 bf0Var = this.a;
-                if (bitmapDrawable != null) {
-                    bf0Var.o(er5.c(photoSize, F0), "100_100", null, u87Var.I1, u87Var);
-                    return;
-                } else {
-                    bf0Var.l(er5.c(photoSize, F0), "100_100", er5.c(x, F0), "b", a.b.getResources().getDrawable(2131232544), null, 0, u87Var);
-                    return;
-                }
-            }
-            this.a.setImageResource(2131232544);
-            return;
+        } else {
+            spannableStringBuilder = null;
         }
-        TLRPC.MessageMedia messageMedia = u87Var.k.media;
-        if ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) && messageMedia.photo != null && !u87Var.p0.isEmpty()) {
-            this.c.setVisibility(4);
-            TLRPC.PhotoSize x3 = qe4.x(u87Var.p0, 50, false, null, false);
-            TLRPC.PhotoSize x4 = qe4.x(u87Var.p0, 320, false, x3, false);
-            if (!u87Var.z0 && !ns3.q(this.r.s).d(u87Var)) {
-                BitmapDrawable bitmapDrawable2 = u87Var.I1;
-                bf0 bf0Var2 = this.a;
-                if (bitmapDrawable2 != null) {
-                    bf0Var2.l(null, null, null, null, bitmapDrawable2, null, 0, u87Var);
-                    return;
-                } else {
-                    bf0Var2.l(null, null, er5.f(x3, u87Var.n0), "b", a.b.getResources().getDrawable(2131232544), null, 0, u87Var);
-                    return;
-                }
-            }
-            if (x4 != x3) {
-                photoSize = x3;
-            }
-            BitmapDrawable bitmapDrawable3 = u87Var.I1;
-            bf0 bf0Var3 = this.a;
-            if (bitmapDrawable3 != null) {
-                ImageReceiver imageReceiver = bf0Var3.getImageReceiver();
-                er5 f = er5.f(x4, u87Var.n0);
-                long j = 0;
-                BitmapDrawable bitmapDrawable4 = u87Var.I1;
-                if (x4 != null) {
-                    j = x4.size;
-                }
-                if (u87.S5(u87Var.k)) {
-                    i2 = 2;
-                } else {
-                    i2 = 1;
-                }
-                imageReceiver.Z(f, "100_100", null, null, bitmapDrawable4, j, null, u87Var, i2);
-                return;
-            }
-            long j2 = 0;
-            ImageReceiver imageReceiver2 = bf0Var3.getImageReceiver();
-            er5 f2 = er5.f(x4, u87Var.n0);
-            er5 f3 = er5.f(photoSize, u87Var.n0);
-            if (x4 != null) {
-                j2 = x4.size;
-            }
-            if (u87.S5(u87Var.k)) {
-                i = 2;
-            } else {
-                i = 1;
-            }
-            imageReceiver2.Z(f2, "100_100", f3, "b", null, j2, null, u87Var, i);
-            return;
+        View view = ue9Var.a;
+        if (view instanceof wn6) {
+            wn6 wn6Var = (wn6) view;
+            wn6Var.setTag(Integer.valueOf(i));
+            wn6Var.c(X1, spannableStringBuilder, null, false);
         }
-        this.c.setVisibility(4);
-        this.a.setImageResource(2131232544);
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        bqa bqaVar = this.s;
+        wn6 wn6Var = new wn6(this.c, 9, 5, true, bqaVar.I1);
+        jwb.h(lvb.d6, bqaVar.I1, wn6Var);
+        wn6Var.setDelegate(new toa(this));
+        return new ue9(wn6Var);
     }
 }

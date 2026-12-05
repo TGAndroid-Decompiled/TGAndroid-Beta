@@ -1,10 +1,36 @@
 package defpackage;
 
-import java.util.Set;
-public abstract class o35 extends gh0 {
-    public final Set E;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+public abstract class o35 extends FrameLayout {
+    public final LinearLayout a;
+    public float b;
+    public final Rect c;
+    public final Rect d;
+    public final Paint e;
 
-    public o35(int r11, defpackage.ag4 r12, defpackage.v35 r13, defpackage.w35 r14, android.content.Context r15, android.os.Looper r16) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o35.<init>(int, ag4, v35, w35, android.content.Context, android.os.Looper):void");
+    public o35(Context context) {
+        super(context);
+        this.c = new Rect();
+        this.d = new Rect();
+        this.e = new Paint(1);
+        setPadding(pl.M(8.0f), pl.M(8.0f), pl.M(8.0f), pl.M(8.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(0);
+        addView(linearLayout, j0f.c(-1.0f, -1));
+    }
+
+    public void setLensVisibility(float f) {
+        this.b = f;
+        int M = pl.M(f * 7.0f);
+        Rect rect = this.c;
+        Rect rect2 = this.d;
+        rect2.set(rect);
+        int i = -M;
+        rect2.inset(i, i);
     }
 }

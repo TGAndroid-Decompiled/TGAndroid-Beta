@@ -1,71 +1,20 @@
 package defpackage;
-public final class bvd extends kcf {
-    @Override
-    public final vud a(b0e b0eVar) {
-        vud vudVar;
-        vud vudVar2 = vud.d;
-        synchronized (b0eVar) {
-            vudVar = b0eVar.b;
-            if (vudVar != vudVar2) {
-                b0eVar.b = vudVar2;
-            }
-        }
-        return vudVar;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class bvd extends c4 {
+    public static final Parcelable.Creator<bvd> CREATOR = new htd((byte) 10);
+    public final int a;
+
+    public bvd(int i) {
+        this.a = i;
     }
 
     @Override
-    public final dvd b(b0e b0eVar) {
-        dvd dvdVar;
-        dvd dvdVar2 = dvd.c;
-        synchronized (b0eVar) {
-            dvdVar = b0eVar.c;
-            if (dvdVar != dvdVar2) {
-                b0eVar.c = dvdVar2;
-            }
-        }
-        return dvdVar;
-    }
-
-    @Override
-    public final void c(dvd dvdVar, dvd dvdVar2) {
-        dvdVar.b = dvdVar2;
-    }
-
-    @Override
-    public final void d(dvd dvdVar, Thread thread) {
-        dvdVar.a = thread;
-    }
-
-    @Override
-    public final boolean e(b0e b0eVar, vud vudVar, vud vudVar2) {
-        synchronized (b0eVar) {
-            if (b0eVar.b == vudVar) {
-                b0eVar.b = vudVar2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean f(jvd jvdVar, Object obj, Object obj2) {
-        synchronized (jvdVar) {
-            if (jvdVar.a == obj) {
-                jvdVar.a = obj2;
-                return true;
-            }
-            return false;
-        }
-    }
-
-    @Override
-    public final boolean g(jvd jvdVar, dvd dvdVar, dvd dvdVar2) {
-        synchronized (jvdVar) {
-            if (jvdVar.c == dvdVar) {
-                jvdVar.c = dvdVar2;
-                return true;
-            }
-            return false;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.s(parcel, r);
     }
 }

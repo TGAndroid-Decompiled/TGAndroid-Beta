@@ -1,57 +1,34 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class gh3 extends AnimatorListenerAdapter {
+import android.view.animation.Interpolator;
+public final class gh3 implements Interpolator {
     public final byte a;
-    public final nh3 b;
 
-    public gh3(nh3 nh3Var, byte b) {
+    public gh3(byte b) {
         this.a = b;
-        this.b = nh3Var;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        byte b = this.a;
-        nh3 nh3Var = this.b;
-        switch (b) {
+    public final float getInterpolation(float f) {
+        switch (this.a) {
             case 0:
-                nh3Var.W3 = 1.0f;
-                nh3Var.Z3 = null;
-                nh3Var.a4 = null;
-                nh3Var.b4 = null;
-                nh3Var.invalidate();
-                return;
+                if (f < 0.33f) {
+                    return (f / 0.33f) * 0.1f;
+                }
+                float f2 = f - 0.33f;
+                if (f2 < 0.33f) {
+                    return io9.x(f2, 0.34f, 0.15f, 0.1f);
+                }
+                return (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
             case 1:
-                nh3Var.X3 = 1.0f;
-                nh3Var.invalidate();
-                return;
+                return f * f * f * f * f;
+            case 2:
+            case 3:
             default:
-                boolean z = nh3Var.T2;
-                if (nh3Var.R2) {
-                    i = 2;
-                } else {
-                    i = 0;
-                }
-                int i3 = (z ? 1 : 0) + i;
-                if (nh3Var.S2) {
-                    i2 = 4;
-                } else {
-                    i2 = 0;
-                }
-                int i4 = i3 + i2;
-                int i5 = nh3Var.w4;
-                if (i5 != i4) {
-                    nh3Var.J(i5, i4);
-                } else {
-                    nh3Var.A4 = false;
-                    nh3Var.y4 = i5;
-                }
-                nh3Var.invalidate();
-                return;
+                float f3 = f - 1.0f;
+                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
+            case 4:
+                return (float) Math.pow(f, 2.0d);
         }
     }
 }

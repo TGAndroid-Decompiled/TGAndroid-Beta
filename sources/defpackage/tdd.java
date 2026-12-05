@@ -1,43 +1,29 @@
 package defpackage;
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Message;
-import android.util.Log;
-public final class tdd extends le9 {
-    public final Context a;
-    public final t35 b;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class tdd extends pdd {
+    public final TaskCompletionSource h;
+    public final pdd n;
+    public final ecd r;
 
-    public tdd(defpackage.t35 r2, android.content.Context r3) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tdd.<init>(t35, android.content.Context):void");
+    public tdd(ecd ecdVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, pdd pddVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = pddVar;
+        this.r = ecdVar;
     }
 
     @Override
-    public final void handleMessage(Message message) {
-        PendingIntent activity;
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public final void b() {
+        synchronized (this.r.f) {
+            ecd ecdVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            ecdVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new wqb(ecdVar, taskCompletionSource, false, (byte) 6));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
+            }
+            ecd.b(this.r, this.n);
         }
-        int i2 = u35.a;
-        t35 t35Var = this.b;
-        Context context = this.a;
-        int c = t35Var.c(context, i2);
-        int i3 = n45.e;
-        if (c != 1 && c != 2 && c != 3 && c != 9) {
-            return;
-        }
-        Intent a = t35Var.a(c, context, "n");
-        if (a == null) {
-            activity = null;
-        } else {
-            activity = PendingIntent.getActivity(context, 0, a, 201326592);
-        }
-        t35Var.g(context, c, activity);
     }
 }

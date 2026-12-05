@@ -6,7 +6,7 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.SparseArray;
-public final class dt2 extends px3 {
+public final class dt2 extends qx3 {
     public static final Paint i = new Paint(2);
     public static final Rect j = new Rect();
     public et2 c;
@@ -67,7 +67,7 @@ public final class dt2 extends px3 {
         int i5;
         if (!a()) {
             b();
-            Paint paint = tx3.d;
+            Paint paint = ux3.d;
             paint.setColor(this.b);
             Rect bounds2 = getBounds();
             canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
@@ -79,28 +79,28 @@ public final class dt2 extends px3 {
             int centerY = bounds3.centerY();
             boolean z = this.a;
             if (z) {
-                i2 = tx3.c;
+                i2 = ux3.c;
             } else {
-                i2 = tx3.b;
+                i2 = ux3.b;
             }
             bounds = j;
             bounds.left = centerX - (i2 / 2);
             if (z) {
-                i3 = tx3.c;
+                i3 = ux3.c;
             } else {
-                i3 = tx3.b;
+                i3 = ux3.b;
             }
             bounds.right = (i3 / 2) + centerX;
             if (z) {
-                i4 = tx3.c;
+                i4 = ux3.c;
             } else {
-                i4 = tx3.b;
+                i4 = ux3.b;
             }
             bounds.top = centerY - (i4 / 2);
             if (z) {
-                i5 = tx3.c;
+                i5 = ux3.c;
             } else {
-                i5 = tx3.b;
+                i5 = ux3.b;
             }
             bounds.bottom = (i5 / 2) + centerY;
         } else {
@@ -111,7 +111,7 @@ public final class dt2 extends px3 {
             if (this.g != null) {
                 um umVar = this.e;
                 if (umVar == null) {
-                    um umVar2 = new um(0.0f, new ce2(this, (byte) 15), 0L, 320L, k63.g);
+                    um umVar2 = new um(0.0f, new be2(this, (byte) 15), 0L, 320L, j63.g);
                     this.e = umVar2;
                     umVar = umVar2;
                 }
@@ -128,7 +128,7 @@ public final class dt2 extends px3 {
             if (this.h != null) {
                 um umVar3 = this.f;
                 if (umVar3 == null) {
-                    um umVar4 = new um(0.0f, new ce2(this, (byte) 15), 0L, 320L, k63.g);
+                    um umVar4 = new um(0.0f, new be2(this, (byte) 15), 0L, 320L, j63.g);
                     this.f = umVar4;
                     umVar3 = umVar4;
                 }

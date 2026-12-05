@@ -1,370 +1,386 @@
 package defpackage;
 
-import android.text.TextUtils;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.text.Spanned;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import org.telegram.tgnet.TLParseException;
 import org.telegram.tgnet.tl.TL_stories;
-public final class icb {
-    public int a;
-    public pj7 b;
+public final class icb implements Runnable {
+    public final byte a;
+    public final Object b;
 
-    public static void a(int i, long j, u87 u87Var, TL_stories.StoryItem storyItem) {
-        TLRPC.WebPage webPage;
-        TLRPC.Message message = u87Var.k;
-        TLRPC.MessageReplyHeader messageReplyHeader = message.reply_to;
-        if ((messageReplyHeader instanceof TLRPC.TL_messageReplyStoryHeader) && messageReplyHeader.story_id == storyItem.id) {
-            message.replyStory = b(i, j, storyItem);
-        }
-        int i2 = u87Var.D;
-        if (i2 == 23 || i2 == 24) {
-            TLRPC.TL_messageMediaStory tL_messageMediaStory = new TLRPC.TL_messageMediaStory();
-            tL_messageMediaStory.user_id = vh3.n(u87Var.k.media.peer);
-            TLRPC.MessageMedia messageMedia = u87Var.k.media;
-            tL_messageMediaStory.peer = messageMedia.peer;
-            tL_messageMediaStory.id = messageMedia.id;
-            tL_messageMediaStory.storyItem = b(i, j, storyItem);
-            TLRPC.Message message2 = u87Var.k;
-            tL_messageMediaStory.via_mention = message2.media.via_mention;
-            message2.media = tL_messageMediaStory;
-        }
-        TLRPC.MessageMedia messageMedia2 = u87Var.k.media;
-        if (messageMedia2 != null && (webPage = messageMedia2.webpage) != null && webPage.attributes != null) {
-            for (int i3 = 0; i3 < u87Var.k.media.webpage.attributes.size(); i3++) {
-                TLRPC.WebPageAttribute webPageAttribute = u87Var.k.media.webpage.attributes.get(i3);
-                if (webPageAttribute instanceof TLRPC.TL_webPageAttributeStory) {
-                    TLRPC.TL_webPageAttributeStory tL_webPageAttributeStory = (TLRPC.TL_webPageAttributeStory) webPageAttribute;
-                    if (tL_webPageAttributeStory.id == storyItem.id) {
-                        webPageAttribute.flags |= 1;
-                        tL_webPageAttributeStory.storyItem = b(i, j, storyItem);
-                    }
-                }
-            }
-        }
+    public icb(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static TL_stories.StoryItem b(int i, long j, TL_stories.StoryItem storyItem) {
-        if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-            return storyItem;
-        }
-        int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-        int i2 = storyItem.expire_date;
+    @Override
+    public final void run() {
+        int i;
+        rx3[] rx3VarArr;
+        pm[] pmVarArr;
+        String[] G0;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        byte b = this.a;
         boolean z = false;
-        if (i2 <= 0 ? currentTime - storyItem.date > 86400 : currentTime > i2) {
-            z = true;
-        }
-        if (!storyItem.pinned && z && j != 0 && j != ygc.h(i).n) {
-            TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
-            tL_storyItemDeleted.id = storyItem.id;
-            return tL_storyItemDeleted;
-        }
-        return storyItem;
-    }
-
-    public static int d(u87 u87Var) {
-        TLRPC.WebPage webPage;
-        int i = u87Var.D;
-        if (i != 23 && i != 24) {
-            TLRPC.MessageMedia messageMedia = u87Var.k.media;
-            if (messageMedia != null && (webPage = messageMedia.webpage) != null && webPage.attributes != null) {
-                for (int i2 = 0; i2 < u87Var.k.media.webpage.attributes.size(); i2++) {
-                    TLRPC.WebPageAttribute webPageAttribute = u87Var.k.media.webpage.attributes.get(i2);
-                    if (webPageAttribute instanceof TLRPC.TL_webPageAttributeStory) {
-                        return ((TLRPC.TL_webPageAttributeStory) webPageAttribute).id;
-                    }
-                }
-            }
-            return u87Var.k.reply_to.story_id;
-        }
-        return u87Var.k.media.id;
-    }
-
-    public final void c(bm6 bm6Var, Runnable runnable, int i, boolean z, nyb nybVar) {
-        icb icbVar = this;
-        nyb nybVar2 = nybVar;
-        int i2 = icbVar.a;
-        if (bm6Var == null) {
-            runnable.run();
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        myb d = nyb.d(nybVar2, "fillMessagesWithStories: applying stories for existing array");
-        int i3 = 0;
-        while (i3 < bm6Var.m()) {
-            long j = bm6Var.j(i3);
-            ArrayList arrayList2 = (ArrayList) bm6Var.n(i3);
-            int i4 = 0;
-            while (i4 < arrayList2.size()) {
-                u87 u87Var = (u87) arrayList2.get(i4);
-                TL_stories.StoryItem e = icbVar.e(d(u87Var), j);
-                if (e != null && !(e instanceof TL_stories.TL_storyItemSkipped)) {
-                    a(i2, j, u87Var, e);
-                    arrayList.add(u87Var);
-                    arrayList2.remove(i4);
-                    i4--;
-                    if (arrayList2.isEmpty()) {
-                        Object[] objArr = bm6Var.c;
-                        Object obj = objArr[i3];
-                        Object obj2 = bmd.a;
-                        if (obj != obj2) {
-                            objArr[i3] = obj2;
-                            bm6Var.a = true;
-                        }
-                        i3--;
-                    }
-                }
-                i4++;
-            }
-            i3++;
-        }
-        nyb.a(d);
-        if (z) {
-            icbVar.j(arrayList);
-        }
-        if (!bm6Var.i()) {
-            int[] iArr = {bm6Var.m()};
-            int i5 = 0;
-            while (i5 < bm6Var.m()) {
-                long j2 = bm6Var.j(i5);
-                ArrayList arrayList3 = (ArrayList) bm6Var.n(i5);
-                TL_stories.TL_stories_getStoriesByID tL_stories_getStoriesByID = new TL_stories.TL_stories_getStoriesByID();
-                tL_stories_getStoriesByID.peer = ah7.s1(i2).j1(j2);
-                for (int i6 = 0; i6 < arrayList3.size(); i6++) {
-                    tL_stories_getStoriesByID.id.add(Integer.valueOf(d((u87) arrayList3.get(i6))));
-                }
-                StringBuilder o = op8.o(j2, "fillMessagesWithStories: getStoriesByID did=", " ids=");
-                o.append(TextUtils.join(",", tL_stories_getStoriesByID.id));
-                int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_getStoriesByID, new du6(icbVar, nyb.d(nybVar2, o.toString()), arrayList3, j2, z, nybVar2, iArr, runnable));
-                if (i != 0) {
-                    ConnectionsManager.getInstance(i2).bindRequestToGuid(sendRequest, i);
-                }
-                i5++;
-                icbVar = this;
-                nybVar2 = nybVar;
-            }
-            return;
-        }
-        runnable.run();
-    }
-
-    public final TL_stories.StoryItem e(int i, long j) {
-        SQLiteDatabase sQLiteDatabase = this.b.b;
-        TL_stories.StoryItem storyItem = null;
-        try {
-            Locale locale = Locale.US;
-            SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT data, custom_params FROM stories WHERE dialog_id = " + j + " AND story_id = " + i, new Object[0]);
-            if (queryFinalized.next()) {
-                NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
-                if (byteBufferValue != null) {
-                    storyItem = TL_stories.StoryItem.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                    storyItem.dialogId = j;
-                    byteBufferValue.reuse();
-                }
-                if (storyItem != null) {
-                    qdb.a(storyItem, byteBufferValue2);
-                }
-                if (byteBufferValue2 != null) {
-                    byteBufferValue2.reuse();
-                }
-            }
-            queryFinalized.dispose();
-            return storyItem;
-        } catch (SQLiteException e) {
-            ve4.g(e, true);
-            return storyItem;
-        }
-    }
-
-    public final void f(defpackage.cbb r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.icb.f(cbb):void");
-    }
-
-    public final void g(long j, TL_stories.PeerStories peerStories) {
-        SQLiteDatabase sQLiteDatabase = this.b.b;
-        if (peerStories != null) {
-            try {
-                ArrayList<TL_stories.StoryItem> arrayList = peerStories.stories;
-                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("REPLACE INTO stories VALUES(?, ?, ?, ?)");
-                for (int i = 0; i < arrayList.size(); i++) {
-                    executeFast.requery();
-                    TL_stories.StoryItem storyItem = arrayList.get(i);
-                    if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                        ve4.d("try write deleted story");
-                    } else {
-                        executeFast.bindLong(1, j);
-                        executeFast.bindLong(2, storyItem.id);
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(storyItem.getObjectSize());
-                        storyItem.serializeToStream(nativeByteBuffer);
-                        executeFast.bindByteBuffer(3, nativeByteBuffer);
-                        NativeByteBuffer b = qdb.b(storyItem);
-                        if (b != null) {
-                            executeFast.bindByteBuffer(4, b);
-                            b.reuse();
-                        } else {
-                            executeFast.bindNull(4);
-                        }
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    }
-                }
-                executeFast.dispose();
-                Locale locale = Locale.US;
-                sQLiteDatabase.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + peerStories.max_read_id + ")").stepThis().dispose();
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
-        }
-    }
-
-    public final void h(long j, TL_stories.StoryItem storyItem) {
-        try {
-            SQLitePreparedStatement executeFast = this.b.b.executeFast("REPLACE INTO stories VALUES(?, ?, ?, ?)");
-            if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                ve4.d("putStoryInternal: try write deleted story");
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((lcb) obj).b();
                 return;
-            }
-            executeFast.bindLong(1, j);
-            executeFast.bindLong(2, storyItem.id);
-            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(storyItem.getObjectSize());
-            storyItem.serializeToStream(nativeByteBuffer);
-            executeFast.bindByteBuffer(3, nativeByteBuffer);
-            NativeByteBuffer b = qdb.b(storyItem);
-            if (b != null) {
-                executeFast.bindByteBuffer(4, b);
-                b.reuse();
-            } else {
-                executeFast.bindNull(4);
-            }
-            executeFast.step();
-            nativeByteBuffer.reuse();
-            executeFast.dispose();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    public final void i(int i, long j) {
-        TL_stories.PeerStories peerStories;
-        TL_stories.PeerStories peerStories2;
-        pj7 pj7Var = this.b;
-        int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-        int i3 = this.a;
-        if (i2 > 0) {
-            TLRPC.UserFull Y1 = ah7.s1(i3).Y1(j);
-            if (Y1 != null && (peerStories2 = Y1.stories) != null) {
-                peerStories2.max_read_id = i;
-                pj7Var.m2(Y1, false);
-            }
-        } else {
-            TLRPC.ChatFull N0 = ah7.s1(i3).N0(-j);
-            if (N0 != null && (peerStories = N0.stories) != null) {
-                peerStories.max_read_id = i;
-                pj7Var.Q1(N0, false);
-            }
-        }
-        pj7Var.a.b(new gcb(this, j, i, (byte) 1));
-    }
-
-    public final void j(List list) {
-        SQLitePreparedStatement sQLitePreparedStatement;
-        SQLitePreparedStatement sQLitePreparedStatement2;
-        pj7 pj7Var = this.b;
-        try {
-            SQLiteDatabase sQLiteDatabase = pj7Var.b;
-            if (!list.isEmpty()) {
-                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("UPDATE messages_v2 SET replydata = ? WHERE mid = ? AND uid = ?");
-                SQLitePreparedStatement executeFast2 = sQLiteDatabase.executeFast("UPDATE messages_topics SET replydata = ? WHERE mid = ? AND uid = ?");
-                SQLitePreparedStatement executeFast3 = sQLiteDatabase.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
-                SQLitePreparedStatement executeFast4 = sQLiteDatabase.executeFast("UPDATE messages_topics SET data = ? WHERE mid = ? AND uid = ?");
-                for (int i = 0; i < list.size(); i++) {
-                    u87 u87Var = (u87) list.get(i);
-                    for (int i2 = 0; i2 < 2; i2++) {
-                        if (u87Var.k.replyStory != null) {
-                            if (i2 == 0) {
-                                sQLitePreparedStatement2 = executeFast;
-                            } else {
-                                sQLitePreparedStatement2 = executeFast2;
-                            }
-                            if (sQLitePreparedStatement2 != null) {
-                                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(u87Var.k.replyStory.getObjectSize());
-                                u87Var.k.replyStory.serializeToStream(nativeByteBuffer);
-                                sQLitePreparedStatement2.requery();
-                                sQLitePreparedStatement2.bindByteBuffer(1, nativeByteBuffer);
-                                sQLitePreparedStatement2.bindInteger(2, u87Var.f1());
-                                sQLitePreparedStatement2.bindLong(3, u87.B0(u87Var.k));
-                                sQLitePreparedStatement2.step();
-                            }
+            case 1:
+                dt3 dt3Var = (dt3) obj;
+                dt3Var.c(dt3Var.b);
+                dt3Var.c = false;
+                return;
+            case 2:
+                ((rgb) obj).run();
+                return;
+            case 3:
+                il9 il9Var = (il9) obj;
+                il9Var.c();
+                il9Var.a(true);
+                return;
+            case 4:
+                ((rcb) obj).a(null);
+                return;
+            case 5:
+                ((zdb) obj).K();
+                return;
+            case 6:
+                geb gebVar = (geb) obj;
+                ArrayList arrayList3 = gebVar.c;
+                if (arrayList3 != null) {
+                    gebVar.a.t1 = arrayList3;
+                }
+                wc8 wc8Var = gebVar.a;
+                long j = gebVar.b;
+                if (wc8Var.v1 != j || wc8Var.t1 != null) {
+                    wc8Var.v1 = j;
+                    wc8Var.j1();
+                    wc8Var.h1();
+                    wc8Var.e1(true);
+                    TL_stories.PeerStories peerStories = wc8Var.D0.Q0;
+                    mdb mdbVar = wc8Var.M1;
+                    if (peerStories != null) {
+                        mdbVar.U(peerStories, true);
+                        return;
+                    }
+                    TL_stories.PeerStories x = mdbVar.x(j);
+                    if (x == null) {
+                        x = mdbVar.y(j);
+                        z = true;
+                    }
+                    mdbVar.U(x, z);
+                    return;
+                }
+                return;
+            case 7:
+                ((va6) obj).e(true);
+                return;
+            case 8:
+                ((dfb) obj).requestLayout();
+                return;
+            case 9:
+                dgb dgbVar = (dgb) obj;
+                ok5 ok5Var = dgbVar.c;
+                if (ok5Var != null) {
+                    ok5Var.f(true);
+                    dgbVar.c = null;
+                }
+                dgbVar.b(false);
+                return;
+            case 10:
+                bgb bgbVar = (bgb) obj;
+                if (bgbVar.w) {
+                    bgbVar.F = true;
+                    bgbVar.G = System.currentTimeMillis();
+                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                    bgbVar.e = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 771751935, 771751935, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
+                    bgbVar.f = new LinearGradient(0.0f, 0.0f, 40.0f, 0.0f, new int[]{16777215, 553648127, 553648127, 16777215}, new float[]{0.0f, 0.4f, 0.6f, 1.0f}, tileMode);
+                    bgbVar.invalidate();
+                    return;
+                }
+                return;
+            case 11:
+                b61 b61Var = (b61) obj;
+                if (b61Var != null) {
+                    b61Var.setLoading(false);
+                    return;
+                }
+                return;
+            case 12:
+                ((chb) ((s9a) obj).n).fullScroll(130);
+                return;
+            case 13:
+                ajb ajbVar = (ajb) obj;
+                ajbVar.r0.onTouchEvent(pl.S());
+                ajbVar.q0.E(pl.S());
+                return;
+            case 14:
+                bjb bjbVar = (bjb) ((jx4) obj).o0;
+                bjbVar.u(true);
+                bjbVar.B0.setCameraThumb(bjbVar.z());
+                return;
+            case 15:
+                gib gibVar = (gib) obj;
+                bjb bjbVar2 = gibVar.c0;
+                if (!bjbVar2.R1 && !bjbVar2.Q1 && bjbVar2.C0 != null && bjbVar2.g0 == 0 && bjbVar2.n1 != null) {
+                    if (gibVar.isFrontface()) {
+                        i = 2131744308;
+                    } else {
+                        i = 2131744307;
+                    }
+                    String M0 = ag6.M0(i, null);
+                    ok5 ok5Var2 = bjbVar2.n1;
+                    ok5Var2.h = ok5.a(M0, ok5Var2.getTextPaint());
+                    bjbVar2.n1.u(M0);
+                    bjbVar2.n1.w();
+                    kh7.e1().edit().putInt("storysvddualhint", kh7.e1().getInt("storysvddualhint", 0) + 1).apply();
+                    return;
+                }
+                return;
+            case 16:
+                ((bf0) obj).setVisibility(8);
+                return;
+            case 17:
+                ujb ujbVar = ((djb) obj).b;
+                try {
+                    ijb ijbVar = ujbVar.s;
+                    if (ijbVar != null) {
+                        if (ujbVar.b) {
+                            pl.D2(ijbVar);
                         } else {
-                            if (i2 == 0) {
-                                sQLitePreparedStatement = executeFast3;
-                            } else {
-                                sQLitePreparedStatement = executeFast4;
-                            }
-                            if (sQLitePreparedStatement != null) {
-                                NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(u87Var.k.getObjectSize());
-                                u87Var.k.serializeToStream(nativeByteBuffer2);
-                                sQLitePreparedStatement.requery();
-                                sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer2);
-                                sQLitePreparedStatement.bindInteger(2, u87Var.f1());
-                                sQLitePreparedStatement.bindLong(3, u87.B0(u87Var.k));
-                                sQLitePreparedStatement.step();
+                            ujbVar.n.removeView(ijbVar);
+                        }
+                        ujbVar.s = null;
+                        ujbVar.q();
+                        return;
+                    }
+                    return;
+                } catch (Exception unused) {
+                    return;
+                }
+            case 18:
+                ((ijb) obj).C0.O(true);
+                return;
+            case 19:
+                jmb jmbVar = (jmb) obj;
+                int i2 = jmbVar.a;
+                jmbVar.I = null;
+                hmb hmbVar = jmbVar.c;
+                if (hmbVar != null && hmbVar.getEditField() != null && jmbVar.c.getFieldText() != null) {
+                    if (jmbVar.c.a()) {
+                        jmbVar.s = false;
+                        qfb qfbVar = jmbVar.d;
+                        if (qfbVar != null) {
+                            qfbVar.invalidate();
+                            return;
+                        }
+                        return;
+                    }
+                    int selectionStart = jmbVar.c.getEditField().getSelectionStart();
+                    int selectionEnd = jmbVar.c.getEditField().getSelectionEnd();
+                    if (selectionStart != selectionEnd) {
+                        jmbVar.s = false;
+                        qfb qfbVar2 = jmbVar.d;
+                        if (qfbVar2 != null) {
+                            qfbVar2.invalidate();
+                            return;
+                        }
+                        return;
+                    }
+                    CharSequence fieldText = jmbVar.c.getFieldText();
+                    boolean z2 = fieldText instanceof Spanned;
+                    if (z2) {
+                        rx3VarArr = (rx3[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd - 24), selectionEnd, rx3.class);
+                    } else {
+                        rx3VarArr = null;
+                    }
+                    if (rx3VarArr != null && rx3VarArr.length > 0 && tla.D && nic.h(i2).p()) {
+                        rx3 rx3Var = rx3VarArr[rx3VarArr.length - 1];
+                        if (rx3Var != null) {
+                            Spanned spanned = (Spanned) fieldText;
+                            int spanStart = spanned.getSpanStart(rx3Var);
+                            int spanEnd = spanned.getSpanEnd(rx3Var);
+                            if (selectionStart == spanEnd) {
+                                String substring = fieldText.toString().substring(spanStart, spanEnd);
+                                jmbVar.s = true;
+                                jmbVar.b();
+                                jmbVar.W = rx3Var;
+                                jmbVar.c0 = null;
+                                jmbVar.b0 = null;
+                                String str = jmbVar.K;
+                                if (str != null && jmbVar.J == 2 && str.equals(substring) && !jmbVar.y && (arrayList2 = jmbVar.x) != null && !arrayList2.isEmpty()) {
+                                    jmbVar.w = false;
+                                    jmbVar.b();
+                                    qfb qfbVar3 = jmbVar.d;
+                                    if (qfbVar3 != null) {
+                                        qfbVar3.setVisibility(0);
+                                        jmbVar.d.invalidate();
+                                    }
+                                } else {
+                                    int i3 = jmbVar.L + 1;
+                                    jmbVar.L = i3;
+                                    Runnable runnable = jmbVar.N;
+                                    if (runnable != null) {
+                                        pl.r(runnable);
+                                    }
+                                    jmbVar.N = new a69(jmbVar, substring, i3, (byte) 23);
+                                    ArrayList arrayList4 = jmbVar.x;
+                                    if (arrayList4 != null && !arrayList4.isEmpty()) {
+                                        jmbVar.N.run();
+                                    } else {
+                                        pl.f3(jmbVar.N, 600L);
+                                    }
+                                }
+                                qfb qfbVar4 = jmbVar.d;
+                                if (qfbVar4 != null) {
+                                    qfbVar4.invalidate();
+                                    return;
+                                }
+                                return;
                             }
                         }
+                    } else {
+                        if (z2) {
+                            pmVarArr = (pm[]) ((Spanned) fieldText).getSpans(Math.max(0, selectionEnd), selectionEnd, pm.class);
+                        } else {
+                            pmVarArr = null;
+                        }
+                        if ((pmVarArr == null || pmVarArr.length == 0) && selectionEnd < 52) {
+                            jmbVar.s = true;
+                            jmbVar.b();
+                            jmbVar.W = null;
+                            String substring2 = fieldText.toString().substring(0, selectionEnd);
+                            String str2 = jmbVar.K;
+                            if (str2 != null && jmbVar.J == 1 && str2.equals(substring2) && !jmbVar.y && (arrayList = jmbVar.x) != null && !arrayList.isEmpty()) {
+                                jmbVar.w = false;
+                                jmbVar.b();
+                                jmbVar.d.setVisibility(0);
+                                jmbVar.a0 = pl.M(10.0f);
+                                jmbVar.d.invalidate();
+                            } else {
+                                int i4 = jmbVar.L + 1;
+                                jmbVar.L = i4;
+                                long currentTimeMillis = System.currentTimeMillis();
+                                if (jmbVar.M != null && Math.abs(currentTimeMillis - jmbVar.O) <= 360) {
+                                    jmbVar.O = currentTimeMillis;
+                                    G0 = jmbVar.M;
+                                } else {
+                                    jmbVar.O = currentTimeMillis;
+                                    G0 = pl.G0();
+                                }
+                                String[] strArr = G0;
+                                String[] strArr2 = jmbVar.M;
+                                if (strArr2 == null || !Arrays.equals(strArr, strArr2)) {
+                                    sw6.d0(i2).O(strArr, false);
+                                }
+                                jmbVar.M = strArr;
+                                Runnable runnable2 = jmbVar.N;
+                                if (runnable2 != null) {
+                                    pl.r(runnable2);
+                                    jmbVar.N = null;
+                                }
+                                jmbVar.N = new ama(jmbVar, strArr, substring2, i4, (byte) 7);
+                                ArrayList arrayList5 = jmbVar.x;
+                                if (arrayList5 != null && !arrayList5.isEmpty()) {
+                                    jmbVar.N.run();
+                                } else {
+                                    pl.f3(jmbVar.N, 600L);
+                                }
+                            }
+                            qfb qfbVar5 = jmbVar.d;
+                            if (qfbVar5 != null) {
+                                qfbVar5.invalidate();
+                                return;
+                            }
+                            return;
+                        }
                     }
+                    Runnable runnable3 = jmbVar.N;
+                    if (runnable3 != null) {
+                        pl.r(runnable3);
+                        jmbVar.N = null;
+                    }
+                    jmbVar.s = false;
+                    qfb qfbVar6 = jmbVar.d;
+                    if (qfbVar6 != null) {
+                        qfbVar6.invalidate();
+                        return;
+                    }
+                    return;
                 }
-                executeFast.dispose();
-                executeFast2.dispose();
-                executeFast3.dispose();
-                executeFast4.dispose();
-            }
-        } catch (Throwable th) {
-            pj7Var.p(th, true);
-        }
-    }
-
-    public final void k(long j, TL_stories.StoryItem storyItem) {
-        if (j == 0) {
-            return;
-        }
-        this.b.a.b(new ebb(this, j, storyItem, (byte) 2));
-    }
-
-    public final void l(long j, TL_stories.StoryItem storyItem) {
-        if (j != 0 && storyItem != null) {
-            if (storyItem instanceof TL_stories.TL_storyItemDeleted) {
-                ve4.d("StoriesStorage: try write deleted story");
-            }
-            if (ocb.w(this.a, storyItem)) {
-                ve4.d("StoriesStorage: try write expired story");
-            }
-            try {
-                SQLitePreparedStatement executeFast = this.b.b.executeFast("REPLACE INTO stories VALUES(?, ?, ?, ?)");
-                executeFast.requery();
-                executeFast.bindLong(1, j);
-                executeFast.bindLong(2, storyItem.id);
-                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(storyItem.getObjectSize());
-                storyItem.serializeToStream(nativeByteBuffer);
-                executeFast.bindByteBuffer(3, nativeByteBuffer);
-                NativeByteBuffer b = qdb.b(storyItem);
-                if (b != null) {
-                    executeFast.bindByteBuffer(4, b);
-                    b.reuse();
-                } else {
-                    executeFast.bindNull(4);
+                jmbVar.s = false;
+                jmbVar.w = true;
+                qfb qfbVar7 = jmbVar.d;
+                if (qfbVar7 != null) {
+                    qfbVar7.invalidate();
+                    return;
                 }
-                executeFast.step();
-                nativeByteBuffer.reuse();
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
+                return;
+            case 20:
+                unb unbVar = (unb) obj;
+                unbVar.L = null;
+                unbVar.b();
+                return;
+            case 21:
+                TLParseException.lambda$doThrowOrLog$0((TLParseException) obj);
+                return;
+            case 22:
+                cpb cpbVar = (cpb) obj;
+                tra traVar = cpbVar.V;
+                if (traVar != null && cpbVar.b0 != -1) {
+                    traVar.a();
+                    return;
+                }
+                return;
+            case 23:
+                orb orbVar = (orb) obj;
+                z17 z17Var = orbVar.b;
+                int i5 = nic.t0;
+                orbVar.c = i5;
+                orbVar.d = pl.c1(kh7.s1(i5).Z3, "auto_lastSelectedDialog", 0L);
+                orbVar.e = false;
+                orbVar.f = false;
+                orbVar.g.clear();
+                orbVar.h.b();
+                orbVar.i.b();
+                orbVar.j.b();
+                orbVar.k.b();
+                orbVar.l.b();
+                try {
+                    z17Var.v0(null);
+                    ((m17) z17Var.b).a.setQueueTitle(null);
+                    return;
+                } catch (Throwable unused2) {
+                    return;
+                }
+            case 24:
+                rt7.f(((nrb) obj).g.c).k(153, 0);
+                return;
+            case 25:
+                pl.G3(((dtb) obj).s0);
+                return;
+            case 26:
+                ytb ytbVar = (ytb) obj;
+                ytbVar.C.invalidate();
+                ytbVar.R();
+                return;
+            case 27:
+                ((ytb) ((yv3) obj).c).R();
+                return;
+            case 28:
+                ((aub) obj).a();
+                return;
+            default:
+                lub lubVar = (lub) obj;
+                lubVar.P = true;
+                lubVar.M.onFirstFrameRendered();
+                return;
         }
     }
 }

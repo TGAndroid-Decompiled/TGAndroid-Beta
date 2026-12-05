@@ -1,21 +1,17 @@
 package defpackage;
+public final class pbf implements gx7 {
+    public static final pbf a = new Object();
 
-import java.util.Iterator;
-import java.util.Map;
-public abstract class pbf {
-    public static final void a(StringBuilder sb, Iterator it, snd sndVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(snd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(snd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(snd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(snd.a(entry2.getValue()));
-            }
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

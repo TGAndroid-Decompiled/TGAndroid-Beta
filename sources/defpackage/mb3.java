@@ -1,6 +1,16 @@
 package defpackage;
 public interface mb3 {
-    void a();
+    void a(long j);
 
-    void b();
+    Object c();
+
+    Object d();
+
+    void e(Object obj);
+
+    void flush();
+
+    String getName();
+
+    void release();
 }

@@ -1,0 +1,33 @@
+package defpackage;
+public final class ge3 implements vmb {
+    public final byte a;
+    public final Object b;
+
+    public ge3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (c47) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    rla.l(e);
+                    return null;
+                }
+            case 1:
+                return (de3) obj;
+            case 2:
+                return (lf3) obj;
+            case 3:
+                return (ne3) obj;
+            default:
+                return (gy9) obj;
+        }
+    }
+}

@@ -1,3 +1,3 @@
 package defpackage;
-public final class urf {
+public interface urf extends zrf {
 }

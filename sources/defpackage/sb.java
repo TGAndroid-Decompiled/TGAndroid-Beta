@@ -1,5 +1,5 @@
 package defpackage;
-public final class sb implements ric {
+public final class sb implements gkc {
     public final byte a;
 
     public sb(byte b) {

@@ -1,31 +1,56 @@
 package defpackage;
-public final class wy8 implements Runnable {
-    public final byte a;
-    public final lz8 b;
-    public final int c;
 
-    public wy8(lz8 lz8Var, int i, byte b) {
-        this.a = b;
-        this.b = lz8Var;
-        this.c = i;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+public final class wy8 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
+
+    public wy8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
+        }
     }
 
-    @Override
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        lz8 lz8Var = this.b;
-        switch (b) {
-            case 0:
-                lz8Var.f.scrollBy(0, i);
-                return;
-            default:
-                wa waVar = lz8Var.f;
-                if (waVar != null) {
-                    waVar.setSpanCount(i);
-                    return;
-                }
-                return;
+    public final boolean equals(Object obj) {
+        if ((obj instanceof wy8) && this.f == ((wy8) obj).f) {
+            return true;
         }
+        return false;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public wy8(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public wy8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public wy8(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

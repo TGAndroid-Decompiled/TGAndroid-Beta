@@ -1,13 +1,15 @@
 package defpackage;
+public final class pwc extends n15 {
+    public final em1 E;
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-public final class pwc extends CharacterStyle implements UpdateAppearance {
-    public int a;
+    public pwc(em1 em1Var, em1 em1Var2) {
+        super(em1Var, 1.0f);
+        this.E = em1Var2;
+    }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(this.a);
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.E.invalidate();
     }
 }

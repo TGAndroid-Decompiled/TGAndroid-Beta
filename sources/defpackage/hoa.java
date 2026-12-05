@@ -1,261 +1,170 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-public final class hoa extends ub9 {
-    public final Context c;
-    public final byte d;
-    public boolean e;
-    public final uoa f;
+import android.widget.ImageView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class hoa extends o7 {
+    public final bqa a;
 
-    public hoa(uoa uoaVar, Context context, int i) {
-        this.f = uoaVar;
-        this.c = context;
-        this.d = i;
+    public hoa(bqa bqaVar) {
+        this.a = bqaVar;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        return true;
+    public final void g() {
+        s7 s7Var = this.a.q0;
+        s7Var.setTranslationX(((View) s7Var.getParent()).getMeasuredWidth() - s7Var.getRight());
     }
 
     @Override
-    public final String F(int i) {
-        ArrayList arrayList = this.f.w1[this.d].e;
-        if (!arrayList.isEmpty()) {
-            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                if (i <= ((tna) arrayList.get(i2)).b) {
-                    return ((tna) arrayList.get(i2)).a;
-                }
+    public final void h() {
+        bqa bqaVar = this.a;
+        wna wnaVar = bqaVar.M0;
+        ImageView imageView = bqaVar.u0;
+        bqaVar.Y0 = false;
+        bqaVar.Z0 = null;
+        s7 s7Var = bqaVar.p0;
+        if (s7Var != null) {
+            s7Var.setVisibility(0);
+        }
+        if (imageView != null && bqaVar.W(0.0f) > 0.5f) {
+            imageView.setVisibility(0);
+        }
+        if (wnaVar != null) {
+            wnaVar.d.N(new d62((byte) 2));
+            wnaVar.h = 0L;
+            wnaVar.g(false);
+        }
+        koa koaVar = bqaVar.W;
+        if (koaVar != null) {
+            iw1 iw1Var = koaVar.a;
+            sv1 sv1Var = iw1Var.sd;
+            if (sv1Var != null) {
+                sv1Var.h();
             }
-            return ((tna) a10.g(1, arrayList)).a;
+            iw1Var.H3 = false;
+            iw1Var.r0 = false;
+            iw1Var.Pc(false);
+            iw1Var.rd();
         }
-        return "";
-    }
-
-    @Override
-    public final void G(mc9 mc9Var, float f, int[] iArr) {
-        int measuredHeight = mc9Var.getChildAt(0).getMeasuredHeight();
-        float e = f * ((e() * measuredHeight) - (mc9Var.getMeasuredHeight() - mc9Var.getPaddingTop()));
-        iArr[0] = (int) (e / measuredHeight);
-        iArr[1] = ((int) e) % measuredHeight;
-    }
-
-    @Override
-    public final void J(mc9 mc9Var) {
-        if (this.e) {
-            this.e = false;
-            int i = 0;
-            for (int i2 = 0; i2 < mc9Var.getChildCount() && (i = uoa.S(mc9Var.getChildAt(i2))) == 0; i2++) {
-            }
-            if (i == 0) {
-                this.f.N(this.d, mc9Var, true);
-            }
+        bqaVar.X0 = false;
+        bqaVar.setSearchItemVisibility(0);
+        bqaVar.j0.G(null, true);
+        bqaVar.l0.G(null, true);
+        bqaVar.k0.G(null, true);
+        bqaVar.m0.F(null, true);
+        npa npaVar = bqaVar.V;
+        if (npaVar != null) {
+            npaVar.E(null, null);
         }
-    }
-
-    @Override
-    public final void K() {
-        this.e = true;
-        pna R = this.f.R(this.d);
-        if (R != null) {
-            uoa.q1(R, null, false);
+        bqaVar.V0(false);
+        x89 x89Var = bqaVar.v0;
+        if (x89Var != null) {
+            x89Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(j63.h).start();
         }
-    }
-
-    @Override
-    public final int b() {
-        int i;
-        int i2;
-        joa[] joaVarArr = this.f.w1;
-        byte b = this.d;
-        joa joaVar = joaVarArr[b];
-        if (joaVar.o) {
-            return joaVar.e();
-        }
-        if (joaVar.a.size() == 0 && !joaVarArr[b].g) {
-            return 1;
-        }
-        if (joaVarArr[b].a.size() == 0) {
-            joa joaVar2 = joaVarArr[b];
-            boolean[] zArr = joaVar2.i;
-            if ((!zArr[0] || !zArr[1]) && joaVar2.l) {
-                return 0;
-            }
-        }
-        if (joaVarArr[b].e() == 0) {
-            int size = joaVarArr[b].c().size() + joaVarArr[b].d();
-            if (size != 0) {
-                joa joaVar3 = joaVarArr[b];
-                boolean[] zArr2 = joaVar3.i;
-                if (!zArr2[0] || !zArr2[1]) {
-                    boolean z = joaVar3.r;
-                    if (z) {
-                        i = joaVar3.u;
-                    } else {
-                        i = joaVar3.n;
-                    }
-                    if (i != 0) {
-                        if (z) {
-                            i2 = joaVar3.u;
-                        } else {
-                            i2 = joaVar3.n;
-                        }
-                        return i2 + size;
-                    }
-                    return size + 1;
-                }
-                return size;
-            }
-            return size;
-        }
-        return Math.max(joaVarArr[b].e(), joaVarArr[b].c().size() + joaVarArr[b].d());
-    }
-
-    @Override
-    public final int d(int i) {
-        joa[] joaVarArr = this.f.w1;
-        byte b = this.d;
-        if (joaVarArr[b].c.size() == 0 && !joaVarArr[b].g) {
-            return 9;
-        }
-        joa joaVar = joaVarArr[b];
-        int i2 = joaVar.m;
-        if (i >= i2 && i < joaVar.a.size() + i2) {
-            if (b != 2 && b != 4) {
-                return 7;
-            }
-            return 10;
-        }
-        return 8;
-    }
-
-    @Override
-    public final int e() {
-        return this.f.w1[this.d].e();
-    }
-
-    @Override
-    public final void t(pd9 pd9Var, int i) {
-        boolean z;
-        char c;
-        boolean z2;
-        char c2;
-        uoa uoaVar = this.f;
-        long j = uoaVar.m1;
-        SparseArray[] sparseArrayArr = uoaVar.c1;
-        joa joaVar = uoaVar.w1[this.d];
-        ArrayList arrayList = joaVar.a;
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
-        boolean z3 = false;
-        if (i2 != 7) {
-            if (i2 == 10 && (view instanceof kka)) {
-                kka kkaVar = (kka) view;
-                u87 u87Var = (u87) arrayList.get(i - joaVar.m);
-                if (i != arrayList.size() - 1) {
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                kkaVar.f(u87Var, z2);
-                if (uoaVar.F1) {
-                    if (u87.B0(u87Var.k) == j) {
-                        c2 = 0;
-                    } else {
-                        c2 = 1;
-                    }
-                    if (sparseArrayArr[c2].indexOfKey(u87Var.f1()) >= 0) {
-                        z3 = true;
-                    }
-                    kkaVar.e(z3, !uoaVar.e1);
-                    return;
-                }
-                kkaVar.e(false, !uoaVar.e1);
-            }
-        } else if (!(view instanceof oka)) {
+        if (bqaVar.C0) {
+            bqaVar.C0 = false;
         } else {
-            oka okaVar = (oka) view;
-            u87 u87Var2 = (u87) arrayList.get(i - joaVar.m);
-            if (i != arrayList.size() - 1) {
+            bqaVar.E1(false);
+        }
+    }
+
+    @Override
+    public final void i() {
+        boolean z;
+        bqa bqaVar = this.a;
+        bqaVar.Y0 = true;
+        wna wnaVar = bqaVar.M0;
+        if (wnaVar != null) {
+            if ((bqaVar.getSelectedTab() == 11 || bqaVar.getSelectedTab() == 12) && wnaVar.a()) {
                 z = true;
             } else {
                 z = false;
             }
-            okaVar.c(u87Var2, z);
-            if (uoaVar.F1) {
-                if (u87.B0(u87Var2.k) == j) {
-                    c = 0;
-                } else {
-                    c = 1;
-                }
-                if (sparseArrayArr[c].indexOfKey(u87Var2.f1()) >= 0) {
-                    z3 = true;
-                }
-                okaVar.b(z3, !uoaVar.e1);
-                return;
-            }
-            okaVar.b(false, !uoaVar.e1);
+            wnaVar.g(z);
+        }
+        ImageView imageView = bqaVar.u0;
+        if (imageView != null) {
+            imageView.setVisibility(8);
+        }
+        s7 s7Var = bqaVar.p0;
+        if (s7Var != null) {
+            s7Var.setVisibility(8);
+        }
+        bqaVar.setSearchItemVisibility(8);
+        bqaVar.V0(true);
+        x89 x89Var = bqaVar.v0;
+        if (x89Var != null) {
+            x89Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(j63.h).start();
         }
     }
 
     @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View oj4Var;
-        uoa uoaVar = this.f;
-        mn4 mn4Var = uoaVar.E;
-        ArrayList arrayList = uoaVar.J0;
-        stb stbVar = uoaVar.I1;
-        Context context = this.c;
-        if (i != 7) {
-            byte b = this.d;
-            if (i != 8) {
-                if (i != 9) {
-                    if (b == 4 && !arrayList.isEmpty()) {
-                        View view2 = (View) arrayList.get(0);
-                        arrayList.remove(0);
-                        ViewGroup viewGroup2 = (ViewGroup) view2.getParent();
-                        oj4Var = view2;
-                        if (viewGroup2 != null) {
-                            viewGroup2.removeView(view2);
-                            oj4Var = view2;
-                        }
-                    } else {
-                        oj4Var = new oj4(this, context, stbVar, (byte) 2);
-                    }
-                    kka kkaVar = (kka) oj4Var;
-                    kkaVar.setGlobalGradientView(mn4Var);
-                    view = oj4Var;
-                    if (b == 4) {
-                        uoaVar.K0.add(kkaVar);
-                        view = oj4Var;
-                    }
-                } else {
-                    ki H = uoa.H(b, uoaVar.m1, stbVar, context);
-                    H.setLayoutParams(new bd9(-1, -1));
-                    return new pd9(H);
-                }
-            } else {
-                mn4 mn4Var2 = new mn4(context, stbVar);
-                if (b == 2) {
-                    mn4Var2.setViewType(4);
-                } else {
-                    mn4Var2.setViewType(3);
-                }
-                mn4Var2.x = false;
-                mn4Var2.setIsSingleCell(true);
-                mn4Var2.setGlobalGradientView(mn4Var);
-                view = mn4Var2;
-            }
-        } else {
-            oka okaVar = new oka(0, stbVar, context);
-            okaVar.setGlobalGradientView(mn4Var);
-            view = okaVar;
+    public final void k(EditTextBoldCursor editTextBoldCursor) {
+        koa koaVar = this.a.W;
+        if (koaVar != null) {
+            koaVar.a.L7();
         }
-        return x07.h(view, view, -1, -2);
+    }
+
+    @Override
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        boolean z;
+        npa npaVar;
+        String obj = editTextBoldCursor.getText().toString();
+        bqa bqaVar = this.a;
+        koa koaVar = bqaVar.W;
+        if (koaVar != null) {
+            iw1 iw1Var = koaVar.a;
+            s7 s7Var = iw1Var.k0;
+            if (s7Var != null) {
+                iw1Var.I3 = obj;
+                s7Var.P(obj, false);
+            }
+            if (TextUtils.isEmpty(obj) && bqaVar.Z0 == null) {
+                iw1 iw1Var2 = koaVar.a;
+                sv1 sv1Var = iw1Var2.sd;
+                if (sv1Var != null) {
+                    sv1Var.h();
+                }
+                iw1Var2.H3 = false;
+                iw1Var2.r0 = false;
+                iw1Var2.Pc(false);
+                iw1Var2.rd();
+            }
+        }
+        bqaVar.setSearchItemVisibility(8);
+        if (obj.length() == 0 && bqaVar.Z0 == null) {
+            z = false;
+        } else {
+            z = true;
+        }
+        bqaVar.X0 = z;
+        bqaVar.post(new yma(this, (byte) 1));
+        int i = bqaVar.n0[0].F;
+        if (i == 1) {
+            yoa yoaVar = bqaVar.j0;
+            if (yoaVar != null) {
+                yoaVar.G(obj, true);
+            }
+        } else if (i == 3) {
+            yoa yoaVar2 = bqaVar.l0;
+            if (yoaVar2 != null) {
+                yoaVar2.G(obj, true);
+            }
+        } else if (i == 4) {
+            yoa yoaVar3 = bqaVar.k0;
+            if (yoaVar3 != null) {
+                yoaVar3.G(obj, true);
+            }
+        } else if (i == 7) {
+            voa voaVar = bqaVar.m0;
+            if (voaVar != null) {
+                voaVar.F(obj, true);
+            }
+        } else if (i == 11 && (npaVar = bqaVar.V) != null) {
+            npaVar.E(bqaVar.Z0, obj);
+        }
     }
 }

@@ -1,108 +1,67 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class t1d {
-    public float f;
-    public float g;
-    public Bitmap h;
-    public boolean i;
-    public int j;
-    public Bitmap k;
-    public int l;
-    public float m;
-    public int a = 255;
-    public final RectF b = new RectF();
-    public final Matrix c = new Matrix();
-    public final Matrix d = new Matrix();
-    public float e = 1.0f;
-    public final b2d n = new b2d((byte) 1);
-    public final c2d o = new Object();
-    public final b2d p = new b2d((byte) 0);
-    public final jpb q = new jpb((byte) 4);
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
+public final class t1d extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public v1d h;
+    public v1d n;
+    public final w1d r;
 
-    public final Bitmap a() {
-        Bitmap bitmap = this.h;
-        float f = this.m;
-        b2d b2dVar = this.p;
-        djc djcVar = b2dVar.a;
-        int round = Math.round(65535.0f * f);
-        if (b2dVar.c == null || djcVar.c(bitmap) || round != b2dVar.b) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            Bitmap bitmap2 = b2dVar.c;
-            if (bitmap2 == null || bitmap2.getWidth() != width || b2dVar.c.getHeight() != height) {
-                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                b2dVar.c = createBitmap;
-                createBitmap.setHasAlpha(false);
-            }
-            Utilities.applyMultiply(bitmap, b2dVar.c, f);
-            djcVar.f(bitmap);
-            b2dVar.b = round;
+    public t1d(w1d w1dVar, String str, boolean z, boolean z2) {
+        String str2;
+        this.r = w1dVar;
+        this.a = str;
+        if (z) {
+            str2 = w1dVar.Q;
+        } else {
+            str2 = "";
         }
-        return b2dVar.c;
+        this.b = str2;
+        this.c = z2;
     }
 
-    public final int b() {
-        int i = this.j;
-        float f = this.m;
-        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
+    public final int a() {
+        int i = this.e;
+        return Math.round((w1d.T.getInterpolation(this.r.J) * (this.f - i)) + i);
     }
 
-    public final Bitmap c() {
-        Bitmap bitmap = this.k;
-        jpb jpbVar = this.q;
-        djc djcVar = (djc) jpbVar.b;
-        if (((Bitmap) jpbVar.c) == null || djcVar.c(bitmap)) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            Bitmap bitmap2 = (Bitmap) jpbVar.c;
-            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) jpbVar.c).getHeight() != height) {
-                jpbVar.c = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
-            }
-            Utilities.applyAlphaInvert(bitmap, (Bitmap) jpbVar.c, 255);
-            djcVar.f(bitmap);
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
-        return (Bitmap) jpbVar.c;
+        float f2 = f - this.d;
+        v1d v1dVar = this.n;
+        if (v1dVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            v1dVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
     }
 
-    public final Bitmap d() {
-        Bitmap bitmap = this.h;
-        int i = this.l;
-        b2d b2dVar = this.n;
-        djc djcVar = b2dVar.a;
-        if (b2dVar.c == null || djcVar.c(bitmap) || i != b2dVar.b) {
-            Bitmap bitmap2 = b2dVar.c;
-            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || b2dVar.c.getHeight() != bitmap.getHeight()) {
-                b2dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            }
-            Utilities.applySoftLight(bitmap, b2dVar.c, i);
-            djcVar.f(bitmap);
-            b2dVar.b = i;
+    @Override
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        return b2dVar.c;
-    }
-
-    public final int e() {
-        int i = this.j;
-        int i2 = this.l;
-        c2d c2dVar = this.o;
-        if (!c2dVar.f || i != c2dVar.c || i2 != c2dVar.d) {
-            if (c2dVar.a == null) {
-                Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                c2dVar.a = Bitmap.createBitmap(1, 1, config);
-                c2dVar.b = Bitmap.createBitmap(1, 1, config);
-            }
-            c2dVar.a.setPixel(0, 0, i);
-            Utilities.applySoftLight(c2dVar.a, c2dVar.b, i2);
-            c2dVar.e = c2dVar.b.getPixel(0, 0) | (-16777216);
-            c2dVar.c = i;
-            c2dVar.d = i2;
-            c2dVar.f = true;
-        }
-        return c2dVar.e;
+        return a();
     }
 }

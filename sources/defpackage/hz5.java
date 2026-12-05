@@ -1,27 +1,35 @@
 package defpackage;
-public final class hz5 extends wb1 {
-    public final qz5 r;
+public final class hz5 extends hnb implements jv4 {
+    public Object a;
+    public final oq8 b;
+    public final Long c;
 
-    public hz5(xy2 xy2Var, qz5 qz5Var) {
-        super(1, xy2Var);
-        this.r = qz5Var;
+    public hz5(oq8 oq8Var, Long l, wy2 wy2Var) {
+        super(2, wy2Var);
+        this.b = oq8Var;
+        this.c = l;
     }
 
     @Override
-    public final Throwable p(qz5 qz5Var) {
-        Throwable c;
-        Object v = this.r.v();
-        if ((v instanceof jz5) && (c = ((jz5) v).c()) != null) {
-            return c;
-        }
-        if (v instanceof pr2) {
-            return ((pr2) v).a;
-        }
-        return qz5Var.getCancellationException();
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        hz5 hz5Var = new hz5(this.b, this.c, wy2Var);
+        hz5Var.a = obj;
+        return hz5Var;
     }
 
     @Override
-    public final String y() {
-        return "AwaitContinuation";
+    public final Object invoke(Object obj, Object obj2) {
+        vgc vgcVar = vgc.a;
+        ((hz5) create((eo7) obj, (wy2) obj2)).invokeSuspend(vgcVar);
+        return vgcVar;
+    }
+
+    @Override
+    public final Object invokeSuspend(Object obj) {
+        e6f.b(obj);
+        eo7 eo7Var = (eo7) this.a;
+        eo7Var.getClass();
+        eo7Var.d(this.b, this.c);
+        return vgc.a;
     }
 }

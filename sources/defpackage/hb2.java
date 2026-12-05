@@ -1,56 +1,87 @@
 package defpackage;
 
 import android.view.View;
-import android.widget.ScrollView;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class hb2 implements ac9 {
-    public final jb2 a;
+public final class hb2 extends sd9 {
+    public final ib2 c;
 
-    public hb2(jb2 jb2Var) {
-        this.a = jb2Var;
+    public hb2(ib2 ib2Var) {
+        this.c = ib2Var;
     }
 
     @Override
-    public final void c(int i, View view) {
-        TLRPC.TL_username tL_username;
-        int i2;
-        int i3;
-        int i4;
-        jb2 jb2Var = this.a;
-        kb2 kb2Var = jb2Var.i3;
-        if ((view instanceof tf1) && (tL_username = ((tf1) view).w) != null) {
-            if (tL_username.editable) {
-                if (kb2Var.fragmentView instanceof ScrollView) {
-                    kb2Var.a.smoothScrollTo(0, kb2Var.E.getTop() - pl.M(128.0f));
+    public final boolean D(ue9 ue9Var) {
+        if (ue9Var.f == 1) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final int b() {
+        return this.c.i3.O.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (i <= this.c.i3.O.size()) {
+            return 1;
+        }
+        return 2;
+    }
+
+    @Override
+    public final void t(ue9 ue9Var, int i) {
+        ib2 ib2Var = this.c;
+        jb2 jb2Var = ib2Var.i3;
+        int i2 = ue9Var.f;
+        View view = ue9Var.a;
+        if (i2 != 0) {
+            boolean z = true;
+            if (i2 != 1) {
+                if (i2 == 2) {
+                    ((tsb) view).setText(ag6.M0(2131743239, null));
+                    return;
                 }
-                kb2Var.b.requestFocus();
-                pl.G3(kb2Var.b);
                 return;
             }
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, kb2Var.getResourceProvider(), jb2Var.getContext());
-            if (tL_username.active) {
-                i2 = 2131743302;
-            } else {
-                i2 = 2131743309;
+            TLRPC.TL_username tL_username = (TLRPC.TL_username) jb2Var.O.get(i - 1);
+            sf1 sf1Var = (sf1) view;
+            if (sf1Var.I) {
+                jb2Var.P = null;
             }
-            String M0 = qf6.M0(i2, null);
-            qd qdVar = alertDialog$Builder.a;
-            qdVar.S = M0;
-            if (tL_username.active) {
-                i3 = 2131743301;
-            } else {
-                i3 = 2131743308;
+            if (i >= jb2Var.O.size()) {
+                z = false;
             }
-            qdVar.U = qf6.M0(i3, null);
-            if (tL_username.active) {
-                i4 = 2131749071;
-            } else {
-                i4 = 2131745065;
+            sf1Var.a(tL_username, z, false, 0L);
+            if (tL_username != null && tL_username.editable) {
+                jb2Var.P = sf1Var;
+                return;
             }
-            alertDialog$Builder.j(qf6.M0(i4, null), new qe(this, tL_username, view, (byte) 27));
-            alertDialog$Builder.g(qf6.M0(2131752562, null), new l32((byte) 9));
-            alertDialog$Builder.o();
+            return;
         }
+        pj5 pj5Var = (pj5) view;
+        jwb.h(lvb.d6, ib2Var.o2, pj5Var);
+        pj5Var.setText(ag6.M0(2131743240, null));
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        ib2 ib2Var = this.c;
+        hvb hvbVar = ib2Var.o2;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    return null;
+                }
+                return new ue9(new tsb(12, hvbVar, ib2Var.getContext()));
+            }
+            return new ue9(new of1(this, ib2Var.getContext(), hvbVar));
+        }
+        return new ue9(new pj5(ib2Var.getContext(), hvbVar));
     }
 }

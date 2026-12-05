@@ -1,106 +1,59 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-public final class ii1 extends View {
+import android.animation.ValueAnimator;
+public final class ii1 implements ValueAnimator.AnimatorUpdateListener {
     public final byte a;
-    public final Canvas b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final Paint f;
-    public final Bitmap h;
-    public final Paint n;
-    public final float r;
-    public final float s;
-    public final e w;
+    public boolean b = false;
+    public final nt7 c;
 
-    public ii1(e eVar, Activity activity, Canvas canvas, float f, float f2, float f3, Paint paint, Bitmap bitmap, Paint paint2, float f4, float f5, byte b) {
-        super(activity);
+    public ii1(nt7 nt7Var, byte b) {
         this.a = b;
-        this.w = eVar;
-        this.b = canvas;
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = paint;
-        this.h = bitmap;
-        this.n = paint2;
-        this.r = f4;
-        this.s = f5;
+        this.c = nt7Var;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = this.s;
-        float f2 = this.r;
-        Bitmap bitmap = this.h;
-        Paint paint = this.f;
-        Canvas canvas2 = this.b;
-        e eVar = this.w;
-        float f3 = this.c;
-        float f4 = this.d;
-        float f5 = this.e;
-        Paint paint2 = this.n;
+        nt7 nt7Var = this.c;
         switch (b) {
             case 0:
-                super.onDraw(canvas);
-                yi1 yi1Var = (yi1) eVar;
-                boolean z = yi1Var.K;
-                float f6 = yi1Var.o0;
-                if (z) {
-                    if (f6 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f6, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f6) * f5, paint2);
+                xi1 xi1Var = (xi1) nt7Var;
+                xi1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xi1Var.n0.invalidate();
+                if (!this.b && xi1Var.o0 > 0.5f) {
+                    this.b = true;
+                    return;
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                yi1Var.M.draw(canvas);
-                canvas.restore();
                 return;
             case 1:
-                super.onDraw(canvas);
-                h98 h98Var = (h98) eVar;
-                boolean z2 = h98Var.T;
-                float f7 = h98Var.Z;
-                if (z2) {
-                    if (f7 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f7, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f7) * f5, paint2);
+                pa8 pa8Var = (pa8) nt7Var;
+                pa8Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pa8Var.Y.invalidate();
+                if (!this.b && pa8Var.Z > 0.5f) {
+                    this.b = true;
+                    return;
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                h98Var.L.draw(canvas);
-                canvas.restore();
+                return;
+            case 2:
+                bjb bjbVar = (bjb) nt7Var;
+                bjbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                lib libVar = bjbVar.E2;
+                if (libVar != null) {
+                    libVar.invalidate();
+                }
+                if (!this.b && bjbVar.F2 > 0.5f) {
+                    this.b = true;
+                    return;
+                }
                 return;
             default:
-                super.onDraw(canvas);
-                mwb mwbVar = (mwb) eVar;
-                boolean b2 = mwbVar.a.b();
-                float f8 = mwbVar.k2;
-                if (b2) {
-                    if (f8 > 0.0f) {
-                        canvas2.drawCircle(f3, f4, f5 * f8, paint);
-                    }
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint2);
-                } else {
-                    canvas.drawCircle(f3, f4, (1.0f - f8) * f5, paint2);
+                cyb cybVar = (cyb) nt7Var;
+                cybVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                cybVar.j2.invalidate();
+                if (!this.b && cybVar.k2 > 0.5f) {
+                    this.b = true;
+                    return;
                 }
-                canvas.save();
-                canvas.translate(f2, f);
-                mwbVar.Q1.draw(canvas);
-                canvas.restore();
                 return;
         }
     }

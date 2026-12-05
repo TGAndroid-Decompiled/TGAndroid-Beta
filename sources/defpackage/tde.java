@@ -1,37 +1,30 @@
 package defpackage;
-public abstract class tde {
-    public static final int[] a;
 
-    static {
-        int[] iArr = new int[7];
-        a = iArr;
-        try {
-            iArr[3] = 1;
-        } catch (NoSuchFieldError unused) {
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
+public final class tde extends xef {
+    public final wqb b = new wqb((byte) 14);
+
+    @Override
+    public final void b(Exception exc) {
+        exc.printStackTrace();
+        wqb wqbVar = this.b;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) wqbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) wqbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
         }
-        try {
-            a[4] = 2;
-        } catch (NoSuchFieldError unused2) {
+        List<Throwable> list = (List) concurrentHashMap.get(new ide(exc));
+        if (list == null) {
+            return;
         }
-        try {
-            a[2] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[5] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[6] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[1] = 7;
-        } catch (NoSuchFieldError unused7) {
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
         }
     }
 }

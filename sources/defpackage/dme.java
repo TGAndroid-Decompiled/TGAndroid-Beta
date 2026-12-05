@@ -1,23 +1,49 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-public final class dme extends c4 {
-    public static final Parcelable.Creator<dme> CREATOR = new y9e((byte) 17);
-    public final int a;
-    public final s0e b;
-
-    public dme(int i, s0e s0eVar) {
-        this.a = i;
-        this.b = s0eVar;
+public abstract class dme {
+    public static final jz2 a(jz2 jz2Var, jz2 jz2Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) jz2Var.fold(bool, new oo2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) jz2Var2.fold(bool, new oo2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return jz2Var.plus(jz2Var2);
+        }
+        oo2 oo2Var = new oo2((byte) 3);
+        y44 y44Var = y44.a;
+        jz2 jz2Var3 = (jz2) jz2Var.fold(y44Var, oo2Var);
+        jz2 jz2Var4 = jz2Var2;
+        if (booleanValue2) {
+            jz2Var4 = jz2Var2.fold(y44Var, new oo2((byte) 4));
+        }
+        return jz2Var3.plus(jz2Var4);
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.s(parcel, r);
+    public static final jz2 b(rz2 rz2Var, jz2 jz2Var) {
+        jz2 a = a(rz2Var.c(), jz2Var, true);
+        pe3 pe3Var = dr3.a;
+        if (a != pe3Var && a.get(gl2.b) == null) {
+            return a.plus(pe3Var);
+        }
+        return a;
+    }
+
+    public static final ngc c(wy2 wy2Var, jz2 jz2Var, Object obj) {
+        ngc ngcVar = null;
+        if ((wy2Var instanceof tz2) && jz2Var.get(ogc.a) != null) {
+            tz2 tz2Var = (tz2) wy2Var;
+            while (true) {
+                if (!(tz2Var instanceof br3) && (tz2Var = tz2Var.getCallerFrame()) != null) {
+                    if (tz2Var instanceof ngc) {
+                        ngcVar = (ngc) tz2Var;
+                        break;
+                    }
+                } else {
+                    break;
+                }
+            }
+            if (ngcVar != null) {
+                ngcVar.T(jz2Var, obj);
+            }
+        }
+        return ngcVar;
     }
 }

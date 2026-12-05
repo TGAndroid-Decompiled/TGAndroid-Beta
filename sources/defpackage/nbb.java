@@ -1,33 +1,33 @@
 package defpackage;
-public final class nbb implements Runnable {
-    public final byte a;
-    public final qbb b;
 
-    public nbb(qbb qbbVar, byte b) {
-        this.a = b;
-        this.b = qbbVar;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+public final class nbb extends fla {
+    public final zbb Q2;
+
+    public nbb(zbb zbbVar, Context context, String str, String str2, hvb hvbVar) {
+        super(context, null, str, false, str2, false, hvbVar);
+        this.Q2 = zbbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        qbb qbbVar = this.b;
-        switch (b) {
-            case 0:
-                qbbVar.u = false;
-                qbbVar.w = true;
-                es7.f(qbbVar.c).k(330, qbbVar, Boolean.FALSE);
-                return;
-            case 1:
-                qbbVar.z = false;
-                return;
-            case 2:
-                qbbVar.k.clear();
-                qbbVar.d(true);
-                return;
-            default:
-                es7.f(qbbVar.c).k(330, qbbVar);
-                return;
+    public final void E() {
+        super.E();
+        e eVar = this.Q2.B1;
+        if (eVar instanceof bw1) {
+            pl.X2(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((bw1) eVar).a0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
+            }
         }
+    }
+
+    @Override
+    public final void G0(lm6 lm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (!z) {
+            return;
+        }
+        pl.f3(new a69(this, lm6Var, i, (byte) 19), 100L);
     }
 }

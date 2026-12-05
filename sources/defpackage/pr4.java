@@ -1,168 +1,94 @@
 package defpackage;
-public final class pr4 implements hl8 {
-    public final hl8 a;
 
-    public pr4(ul8 ul8Var, hl8 hl8Var) {
-        this.a = hl8Var;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+public final class pr4 extends URLSpan {
+    public static final int e = 0;
+    public final String a;
+    public final TLRPC.TL_messageEntityFormattedDate b;
+    public final cub c;
+    public final boolean d;
+
+    public pr4(pr4 pr4Var, boolean z) {
+        super(pr4Var.a);
+        this.a = pr4Var.a;
+        this.b = pr4Var.b;
+        this.c = pr4Var.c;
+        this.d = z;
+    }
+
+    public static CharSequence a(CharSequence charSequence, boolean z) {
+        String str;
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            pr4[] pr4VarArr = (pr4[]) spanned.getSpans(0, spanned.length(), pr4.class);
+            int length = pr4VarArr.length;
+            ?? r4 = 0;
+            int i = 0;
+            while (i < length) {
+                pr4 pr4Var = pr4VarArr[i];
+                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = pr4Var.b;
+                if (tL_messageEntityFormattedDate.flags != 0 && (pr4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
+                    if (r4 == 0) {
+                        charSequence = new SpannableStringBuilder(spanned);
+                        r4 = charSequence;
+                    }
+                    int spanStart = r4.getSpanStart(pr4Var);
+                    int spanEnd = r4.getSpanEnd(pr4Var);
+                    if (spanStart >= 0 && spanEnd >= spanStart) {
+                        if (z) {
+                            str = ag6.A(pr4Var.b, System.currentTimeMillis(), Locale.getDefault(), false);
+                        } else {
+                            str = pr4Var.a;
+                        }
+                        r4.removeSpan(pr4Var);
+                        r4.replace(spanStart, spanEnd, str);
+                        r4.setSpan(new pr4(pr4Var, z), spanStart, str.length() + spanStart, 33);
+                    }
+                }
+                i++;
+                r4 = r4;
+            }
+        }
+        return charSequence;
+    }
+
+    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
+        return a(spannableStringBuilder, false);
     }
 
     @Override
-    public final void A(int i, il8 il8Var, il8 il8Var2) {
-        this.a.A(i, il8Var, il8Var2);
+    public final void updateDrawState(TextPaint textPaint) {
+        boolean z;
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        cub cubVar = this.c;
+        if (cubVar != null) {
+            cubVar.a(textPaint);
+        }
+        if (i == color) {
+            z = true;
+        } else {
+            z = false;
+        }
+        textPaint.setUnderlineText(z);
+    }
+
+    public pr4(String str, cub cubVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+        super(str);
+        this.a = str;
+        this.b = tL_messageEntityFormattedDate;
+        this.c = cubVar;
+        this.d = false;
     }
 
     @Override
-    public final void B(lx6 lx6Var) {
-        this.a.B(lx6Var);
-    }
-
-    @Override
-    public final void C(lx6 lx6Var) {
-        this.a.C(lx6Var);
-    }
-
-    @Override
-    public final void D(wxb wxbVar, int i) {
-        this.a.D(wxbVar, i);
-    }
-
-    @Override
-    public final void E(g84 g84Var) {
-        this.a.E(g84Var);
-    }
-
-    @Override
-    public final void F(g84 g84Var) {
-        this.a.F(g84Var);
-    }
-
-    @Override
-    public final void G(te9 te9Var) {
-        this.a.G(te9Var);
-    }
-
-    @Override
-    public final void H(int i, boolean z) {
-        this.a.H(i, z);
-    }
-
-    @Override
-    public final void J(uk8 uk8Var) {
-        this.a.J(uk8Var);
-    }
-
-    @Override
-    public final void K(fl8 fl8Var) {
-        this.a.K(fl8Var);
-    }
-
-    @Override
-    public final void L(ak7 ak7Var) {
-        this.a.L(ak7Var);
-    }
-
-    @Override
-    public final void M(int i, int i2) {
-        this.a.M(i, i2);
-    }
-
-    @Override
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override
-    public final void a(imc imcVar) {
-        this.a.a(imcVar);
-    }
-
-    @Override
-    public final void b(int i) {
-        this.a.b(i);
-    }
-
-    @Override
-    public final void c(gl8 gl8Var) {
-        this.a.c(gl8Var);
-    }
-
-    @Override
-    public final void d(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override
-    public final void e(int i) {
-        this.a.e(i);
-    }
-
-    @Override
-    public final void f(int i) {
-        this.a.f(i);
-    }
-
-    @Override
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override
-    public final void i(boolean z) {
-        this.a.i(z);
-    }
-
-    @Override
-    public final void l(o00 o00Var) {
-        this.a.l(o00Var);
-    }
-
-    @Override
-    public final void m(a8c a8cVar) {
-        this.a.m(a8cVar);
-    }
-
-    @Override
-    public final void o(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override
-    public final void p(int i, boolean z) {
-        this.a.p(i, z);
-    }
-
-    @Override
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override
-    public final void r(int i, dx6 dx6Var) {
-        this.a.r(i, dx6Var);
-    }
-
-    @Override
-    public final void t(int i) {
-        this.a.t(i);
-    }
-
-    @Override
-    public final void v(boolean z) {
-        this.a.v(z);
-    }
-
-    @Override
-    public final void x(n63 n63Var) {
-        this.a.x(n63Var);
-    }
-
-    @Override
-    public final void z(d8c d8cVar) {
-        this.a.z(d8cVar);
+    public final void onClick(View view) {
     }
 }

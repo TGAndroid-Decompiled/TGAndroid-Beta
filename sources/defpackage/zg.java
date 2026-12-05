@@ -49,9 +49,9 @@ public final class zg implements View.OnClickListener {
                         j = 180;
                     }
                     animatorSet2.setDuration(j);
-                    ly0Var.y0.setInterpolator(k63.g);
+                    ly0Var.y0.setInterpolator(j63.g);
                     ly0Var.y0.addListener(new qn(ly0Var, intValue, (byte) 2));
-                    es7.e().k(99, 512);
+                    rt7.e().k(101, 512);
                     ly0Var.y0.start();
                     if (ly0Var.W == 4 && (num = ly0Var.X) != null) {
                         int currentTextColor = ((fy0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();
@@ -59,13 +59,13 @@ public final class zg implements View.OnClickListener {
                         ValueAnimator ofArgb = ValueAnimator.ofArgb(currentTextColor, currentTextColor2);
                         ofArgb.addUpdateListener(new zx0(ly0Var, (byte) 6));
                         ofArgb.setDuration(130L);
-                        k63 k63Var = k63.f;
-                        ofArgb.setInterpolator(k63Var);
+                        j63 j63Var = j63.f;
+                        ofArgb.setInterpolator(j63Var);
                         ofArgb.start();
                         ValueAnimator ofArgb2 = ValueAnimator.ofArgb(currentTextColor2, currentTextColor);
                         ofArgb2.addUpdateListener(new by0(ly0Var, intValue, (byte) 0));
                         ofArgb2.setDuration(130L);
-                        ofArgb2.setInterpolator(k63Var);
+                        ofArgb2.setInterpolator(j63Var);
                         ofArgb2.start();
                         return;
                     }

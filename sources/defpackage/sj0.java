@@ -1,5 +1,5 @@
 package defpackage;
-public final class sj0 implements aw7 {
+public final class sj0 implements jx7 {
     public final byte a;
     public final ak0 b;
 
@@ -9,7 +9,7 @@ public final class sj0 implements aw7 {
     }
 
     @Override
-    public final void E0(Object obj) {
+    public final void C0(Object obj) {
         byte b = this.a;
         String str = null;
         ak0 ak0Var = this.b;
@@ -19,12 +19,12 @@ public final class sj0 implements aw7 {
                 if (fk0Var != null) {
                     ak0Var.W(fk0Var);
                     lk0 lk0Var = ak0Var.m0;
-                    sn7 sn7Var = lk0Var.p;
-                    if (sn7Var == null) {
-                        sn7Var = new sn7();
-                        lk0Var.p = sn7Var;
+                    do7 do7Var = lk0Var.p;
+                    if (do7Var == null) {
+                        do7Var = new do7();
+                        lk0Var.p = do7Var;
                     }
-                    lk0.f(sn7Var, null);
+                    lk0.f(do7Var, null);
                     return;
                 }
                 return;

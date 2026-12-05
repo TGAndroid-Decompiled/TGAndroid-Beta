@@ -1,5 +1,17 @@
 package defpackage;
-public abstract class xue {
-    public static int a = 22336;
-    public static j75 b;
+public final class xue implements gx7 {
+    public static final xue a = new Object();
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
+    }
 }

@@ -21,7 +21,7 @@ public abstract class rp3 {
     public static synchronized ArrayList a() {
         synchronized (rp3.class) {
             if (a == null) {
-                String string = ah7.e1().getString("speech_models", null);
+                String string = kh7.e1().getString("speech_models", null);
                 if (string == null) {
                     return null;
                 }
@@ -39,8 +39,8 @@ public abstract class rp3 {
     }
 
     public static boolean b() {
-        ms3 n;
-        ns3 q = ns3.q(ygc.k());
+        ns3 n;
+        os3 q = os3.q(nic.k());
         int e = a.e();
         if (e == 1) {
             n = q.p();
@@ -62,7 +62,7 @@ public abstract class rp3 {
     public static boolean d() {
         long j;
         ArrayList a2 = a();
-        long currentTimeMillis = System.currentTimeMillis() - ah7.e1().getLong("speech_models_checked", 0L);
+        long currentTimeMillis = System.currentTimeMillis() - kh7.e1().getLong("speech_models_checked", 0L);
         if (a2 != null) {
             if (a2.isEmpty()) {
                 j = 3600000;
@@ -71,7 +71,7 @@ public abstract class rp3 {
             }
             if (currentTimeMillis <= j) {
                 if (!a2.isEmpty() || b != 0) {
-                    if ((e21.c + "/" + DictationAsr.s0()).equals(ah7.e1().getString("speech_models_build", null))) {
+                    if ((e21.c + "/" + DictationAsr.w0()).equals(kh7.e1().getString("speech_models_build", null))) {
                         return false;
                     }
                     return true;
@@ -94,15 +94,15 @@ public abstract class rp3 {
             if (j != 0 && elapsedRealtime - j < 60000) {
                 return null;
             }
-            int k = ygc.k();
-            if (!ygc.q(k)) {
+            int k = nic.k();
+            if (!nic.q(k)) {
                 return null;
             }
             b = elapsedRealtime;
             CountDownLatch countDownLatch2 = new CountDownLatch(1);
             c = countDownLatch2;
             TLRPC.TL_messages_getTranscriptionModels tL_messages_getTranscriptionModels = new TLRPC.TL_messages_getTranscriptionModels();
-            tL_messages_getTranscriptionModels.version = DictationAsr.s0();
+            tL_messages_getTranscriptionModels.version = DictationAsr.w0();
             ConnectionsManager.getInstance(k).sendRequest(tL_messages_getTranscriptionModels, new gf(countDownLatch2, (byte) 20));
             return countDownLatch2;
         }
@@ -130,7 +130,7 @@ public abstract class rp3 {
     }
 
     public static void g(File file) {
-        SharedPreferences.Editor edit = ah7.e1().edit();
+        SharedPreferences.Editor edit = kh7.e1().edit();
         edit.remove("speech_doc_" + file.getName()).apply();
     }
 
@@ -150,8 +150,7 @@ public abstract class rp3 {
             while (i < size) {
                 Object obj = a2.get(i);
                 i++;
-                TLRPC.TL_transcriptionModel tL_transcriptionModel = (TLRPC.TL_transcriptionModel) obj;
-                if (!tL_transcriptionModel.languages.isEmpty() && !tL_transcriptionModel.languages.contains("tinylid") && !tL_transcriptionModel.languages.contains("silero-vad")) {
+                if (j((TLRPC.TL_transcriptionModel) obj)) {
                     return true;
                 }
             }
@@ -161,7 +160,7 @@ public abstract class rp3 {
 
     public static boolean i(TLRPC.TL_transcriptionModel tL_transcriptionModel, File file) {
         if (tL_transcriptionModel != null && file.exists()) {
-            SharedPreferences e1 = ah7.e1();
+            SharedPreferences e1 = kh7.e1();
             if (e1.getLong("speech_doc_" + file.getName(), 0L) != tL_transcriptionModel.document.id) {
                 return true;
             }
@@ -170,14 +169,21 @@ public abstract class rp3 {
         return false;
     }
 
-    public static void j() {
+    public static boolean j(TLRPC.TL_transcriptionModel tL_transcriptionModel) {
+        if (!tL_transcriptionModel.languages.isEmpty() && !tL_transcriptionModel.languages.contains("tinylid") && !tL_transcriptionModel.languages.contains("silero-vad") && !tL_transcriptionModel.languages.contains("tinypar")) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void k() {
         CountDownLatch e = e();
         if (e != null) {
             new Thread(new op3(e, (byte) 0), "DictationModels").start();
         }
     }
 
-    public static void k(ArrayList arrayList) {
+    public static void l(ArrayList arrayList) {
         SerializedData serializedData = new SerializedData();
         serializedData.writeInt32(arrayList.size());
         int size = arrayList.size();
@@ -187,8 +193,8 @@ public abstract class rp3 {
             i++;
             ((TLRPC.TL_transcriptionModel) obj).serializeToStream(serializedData);
         }
-        SharedPreferences.Editor putLong = ah7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis());
-        putLong.putString("speech_models_build", e21.c + "/" + DictationAsr.s0()).apply();
+        SharedPreferences.Editor putLong = kh7.e1().edit().putString("speech_models", Base64.encodeToString(serializedData.toByteArray(), 2)).putLong("speech_models_checked", System.currentTimeMillis());
+        putLong.putString("speech_models_build", e21.c + "/" + DictationAsr.w0()).apply();
         serializedData.cleanup();
     }
 }

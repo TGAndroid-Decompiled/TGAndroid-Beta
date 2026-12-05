@@ -1,26 +1,32 @@
 package defpackage;
+public final class n29 implements Runnable {
+    public final byte a;
+    public final t29 b;
 
-import android.view.View;
-import org.telegram.ui.ProxyListActivity;
-public final class n29 implements cc9, nd {
-    public final ProxyListActivity a;
-
-    public n29(ProxyListActivity proxyListActivity) {
-        this.a = proxyListActivity;
+    public n29(t29 t29Var, byte b) {
+        this.a = b;
+        this.b = t29Var;
     }
 
     @Override
-    public final boolean c(int i, View view) {
-        ProxyListActivity proxyListActivity = this.a;
-        if (i >= proxyListActivity.n && i < proxyListActivity.r) {
-            proxyListActivity.a.P(i);
-            return true;
+    public final void run() {
+        byte b = this.a;
+        t29 t29Var = this.b;
+        switch (b) {
+            case 0:
+                t29Var.e0 = true;
+                return;
+            case 1:
+                t29Var.u();
+                return;
+            default:
+                if (!t29Var.k0) {
+                    fy6 fy6Var = t29Var.J;
+                    fy6Var.getClass();
+                    fy6Var.g(t29Var);
+                    return;
+                }
+                return;
         }
-        return false;
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        this.a.f0();
     }
 }

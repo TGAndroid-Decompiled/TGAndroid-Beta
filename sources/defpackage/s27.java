@@ -1,45 +1,35 @@
 package defpackage;
+public final class s27 implements Runnable {
+    public final byte a;
+    public final y27 b;
+    public final bn8 c;
 
-import android.text.TextUtils;
-import j$.util.Objects;
-public class s27 {
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public s27(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    public s27(y27 y27Var, bn8 bn8Var, byte b) {
+        this.a = b;
+        this.b = y27Var;
+        this.c = bn8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override
+    public final void run() {
+        nzb nzbVar;
+        byte b = this.a;
+        bn8 bn8Var = this.c;
+        y27 y27Var = this.b;
+        switch (b) {
+            case 0:
+                y27Var.p.U(y27Var.f0(bn8Var));
+                y70 y70Var = y27Var.l;
+                if (bn8Var.q().a(17)) {
+                    nzbVar = bn8Var.y0();
+                } else {
+                    nzbVar = nzb.a;
+                }
+                y70Var.w(nzbVar);
+                return;
+            default:
+                y27Var.p.U(y27Var.f0(bn8Var));
+                return;
         }
-        if (!(obj instanceof s27)) {
-            return false;
-        }
-        s27 s27Var = (s27) obj;
-        int i = s27Var.c;
-        String str = s27Var.a;
-        int i2 = s27Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        if (i4 >= 0 && i2 >= 0) {
-            if (TextUtils.equals(str2, str) && i4 == i2 && i3 == i) {
-                return true;
-            }
-            return false;
-        } else if (TextUtils.equals(str2, str) && i3 == i) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

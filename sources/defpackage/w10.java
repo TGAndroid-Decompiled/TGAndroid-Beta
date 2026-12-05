@@ -25,7 +25,7 @@ public final class w10 implements View.OnClickListener {
     @Override
     public final void onClick(View view) {
         int i;
-        ji2 ji2Var;
+        ii2 ii2Var;
         switch (this.a) {
             case 0:
                 if (!MediaController.z().B0) {
@@ -48,7 +48,7 @@ public final class w10 implements View.OnClickListener {
                 }
                 return;
             case 3:
-                l05.a1(false, null);
+                t05.a1(false, null);
                 return;
             case 4:
                 ArrayList arrayList = ExternalActionActivity.y;
@@ -59,22 +59,22 @@ public final class w10 implements View.OnClickListener {
             case 7:
                 float[] fArr = FragmentContextView.W0;
                 MediaController z = MediaController.z();
-                mlc mlcVar = z.F0;
-                if (mlcVar != null) {
-                    mlcVar.r0(false);
+                bnc bncVar = z.F0;
+                if (bncVar != null) {
+                    bncVar.r0(false);
                 }
                 z.p0();
                 z.i();
-                u87 u87Var = z.v0;
-                if (u87Var != null) {
-                    es7 f = es7.f(u87Var.K1);
-                    u87 u87Var2 = z.v0;
-                    if (u87Var2 != null) {
-                        i = u87Var2.f1();
+                e97 e97Var = z.v0;
+                if (e97Var != null) {
+                    rt7 f = rt7.f(e97Var.K1);
+                    e97 e97Var2 = z.v0;
+                    if (e97Var2 != null) {
+                        i = e97Var2.f1();
                     } else {
                         i = 0;
                     }
-                    f.k(151, Integer.valueOf(i));
+                    f.k(153, Integer.valueOf(i));
                     return;
                 }
                 return;
@@ -87,14 +87,14 @@ public final class w10 implements View.OnClickListener {
             case 10:
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(new ywc());
+                    S.presentFragment(new pyc());
                     return;
                 }
                 return;
             case 11:
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    S2.presentFragment(new ywc());
+                    S2.presentFragment(new pyc());
                     return;
                 }
                 return;
@@ -107,14 +107,14 @@ public final class w10 implements View.OnClickListener {
                     view.getContext().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("https://fragment.com")));
                     return;
                 } catch (ActivityNotFoundException e) {
-                    ve4.g(e, true);
+                    ef4.g(e, true);
                     return;
                 }
             case 14:
             case 15:
                 return;
             case 16:
-                ((ji2) view).c(!ji2Var.b(), true);
+                ((ii2) view).c(!ii2Var.b(), true);
                 return;
             default:
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
@@ -122,7 +122,7 @@ public final class w10 implements View.OnClickListener {
                     sharedInstance.hangUp();
                     return;
                 } else {
-                    hrc.b();
+                    vsc.b();
                     return;
                 }
         }

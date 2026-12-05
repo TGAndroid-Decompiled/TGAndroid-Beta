@@ -1,28 +1,63 @@
 package defpackage;
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-public final class p45 extends c4 {
-    public static final Parcelable.Creator<p45> CREATOR = new k17((byte) 27);
-    public final int a;
-    public final int b;
-    public final Bundle c;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.LatLng;
+public final class p45 {
+    public final np6 a;
 
-    public p45(int i, int i2, Bundle bundle) {
-        this.a = i;
-        this.b = i2;
-        this.c = bundle;
+    public p45(np6 np6Var) {
+        this.a = np6Var;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        v4f.b(parcel, 3, this.c);
-        v4f.s(parcel, r);
+    public final do5 a() {
+        LatLng createFromParcel;
+        np6 np6Var = this.a;
+        np6Var.getClass();
+        try {
+            ouf oufVar = (ouf) np6Var.a;
+            Parcel Q = oufVar.Q(oufVar.R(), 4);
+            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
+            int i = rtd.a;
+            if (Q.readInt() == 0) {
+                createFromParcel = null;
+            } else {
+                createFromParcel = creator.createFromParcel(Q);
+            }
+            LatLng latLng = createFromParcel;
+            Q.recycle();
+            return new do5(latLng.a, latLng.b);
+        } catch (RemoteException e) {
+            b8d.j(e);
+            return null;
+        }
+    }
+
+    public final void b(do5 do5Var) {
+        LatLng latLng = new LatLng(do5Var.a, do5Var.b);
+        np6 np6Var = this.a;
+        np6Var.getClass();
+        try {
+            ouf oufVar = (ouf) np6Var.a;
+            Parcel R = oufVar.R();
+            rtd.b(R, latLng);
+            oufVar.V(R, 3);
+        } catch (RemoteException e) {
+            b8d.j(e);
+        }
+    }
+
+    public final void c(float f) {
+        np6 np6Var = this.a;
+        np6Var.getClass();
+        try {
+            ouf oufVar = (ouf) np6Var.a;
+            Parcel R = oufVar.R();
+            R.writeFloat(f);
+            oufVar.V(R, 22);
+        } catch (RemoteException e) {
+            b8d.j(e);
+        }
     }
 }

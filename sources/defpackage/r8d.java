@@ -1,19 +1,29 @@
 package defpackage;
-public class r8d extends q8d {
-    public r8d() {
-    }
 
-    @Override
-    public void c(int i, gu5 gu5Var) {
-        this.c.setInsets(b9d.a(i), gu5Var.d());
-    }
+import java.util.ArrayList;
+public final class r8d {
+    public final ArrayList a = new ArrayList();
 
-    @Override
-    public void i(int i, boolean z) {
-        this.c.setVisible(b9d.a(i), z);
-    }
-
-    public r8d(d9d d9dVar) {
-        super(d9dVar);
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
+            }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                return false;
+            } else {
+                this.a.remove(i3);
+            }
+        }
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

@@ -1,19 +1,29 @@
 package defpackage;
+public final class sma implements fkc {
+    public final byte a;
+    public final bqa b;
 
-import android.view.View;
-public final class sma implements View.OnLayoutChangeListener {
-    public final uoa a;
-
-    public sma(uoa uoaVar) {
-        this.a = uoaVar;
+    public sma(bqa bqaVar, byte b) {
+        this.a = b;
+        this.b = bqaVar;
     }
 
     @Override
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        r7 r7Var = this.a.q0;
-        if (r7Var == null) {
-            return;
+    public final void a(Object obj) {
+        r3a r3aVar;
+        byte b = this.a;
+        bqa bqaVar = this.b;
+        gdb gdbVar = (gdb) obj;
+        switch (b) {
+            case 0:
+                bqaVar.getClass();
+                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
+                break;
+            default:
+                int[] iArr = bqa.v2;
+                r3aVar = new r3a(bqaVar, gdbVar, (byte) 20);
+                break;
         }
-        r7Var.setTranslationX(((View) r7Var.getParent()).getMeasuredWidth() - r7Var.getRight());
+        pl.f3(r3aVar, 100L);
     }
 }

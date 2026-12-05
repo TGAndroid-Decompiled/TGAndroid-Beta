@@ -1,34 +1,49 @@
 package defpackage;
+public final class k4b implements Runnable {
+    public final byte a;
+    public final m4b b;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-public final class k4b extends ReplacementSpan {
-    public final Paint a;
-    public final nqb b;
-    public final int c;
-
-    public k4b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(wtb.p1(0.1f, i));
-        this.b = new nqb(str, 13.0f, pl.o());
+    public k4b(m4b m4bVar, byte b) {
+        this.a = b;
+        this.b = m4bVar;
     }
 
     @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = pl.P;
-        int i6 = i3 + i5;
-        rectF.set(f, (i6 - pl.M(20.0f)) / 2.0f, pl.M(12.0f) + f + this.b.c, (pl.M(20.0f) + i6) / 2.0f);
-        canvas.drawRoundRect(rectF, pl.M(4.0f), pl.M(4.0f), this.a);
-        int i7 = this.c;
-        this.b.c(f + pl.M(6.0f), i6 / 2.0f, 1.0f, i7, canvas);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (pl.M(12.0f) + this.b.c);
+    public final void run() {
+        byte b = this.a;
+        m4b m4bVar = this.b;
+        switch (b) {
+            case 0:
+                m4bVar.b();
+                return;
+            case 1:
+                m4bVar.a();
+                return;
+            default:
+                u31 u31Var = m4bVar.d;
+                o4b o4bVar = m4bVar.q;
+                k4b k4bVar = m4bVar.p;
+                e97 e97Var = m4bVar.b;
+                if (!m4bVar.l) {
+                    m4bVar.l = true;
+                    e97Var.f((int) m4bVar.k, m4bVar.c(), true);
+                    long j = o4bVar.g;
+                    int i = o4bVar.a;
+                    o4bVar.g = j + m4bVar.k;
+                    rt7.f(i).k(225, new Object[0]);
+                    m4bVar.k = 0L;
+                    rt7.f(i).k(106, Long.valueOf(e97.B0(e97Var.k)), Integer.valueOf(e97Var.f1()), e97Var.k.reactions);
+                }
+                if (!m4bVar.m) {
+                    m4bVar.m = true;
+                    m4bVar.f.b = 5000L;
+                    pl.r(k4bVar);
+                    pl.f3(k4bVar, 5000L);
+                    u31Var.k(true);
+                    u31Var.w = k4bVar;
+                }
+                m4bVar.e.b.setText(m4bVar.d());
+                return;
+        }
     }
 }

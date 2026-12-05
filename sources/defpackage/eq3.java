@@ -69,16 +69,16 @@ public final class eq3 {
         this.c = j;
         this.e = z;
         this.d = dq3Var;
-        kq3Var.g = new dc3((byte) 23);
+        kq3Var.g = new cc3((byte) 23);
     }
 
     public final String a() {
         if (!this.u) {
-            String[] M2 = DictationAsr.M();
-            if (M2.length == 0) {
+            String[] P = DictationAsr.P();
+            if (P.length == 0) {
                 return null;
             }
-            return TextUtils.join(",", M2);
+            return TextUtils.join(",", P);
         }
         String[] strArr = DictationLid.d;
         oo3 oo3Var = this.m;
@@ -90,7 +90,7 @@ public final class eq3 {
         }
         if (strArr != null) {
             for (String str : strArr) {
-                if (!linkedHashSet.contains(str) && DictationAsr.R(str, oo3Var, false, false) != null) {
+                if (!linkedHashSet.contains(str) && DictationAsr.U(str, oo3Var, false, false) != null) {
                     linkedHashSet.add(str);
                 }
             }
@@ -100,7 +100,7 @@ public final class eq3 {
 
     public final void b(Runnable runnable, long j) {
         this.L += j;
-        this.f.postAtTime(new vi3(this, runnable, (byte) 20), SystemClock.uptimeMillis() + this.L);
+        this.f.postAtTime(new ui3(this, runnable, (byte) 20), SystemClock.uptimeMillis() + this.L);
     }
 
     public final void c() {
@@ -108,7 +108,7 @@ public final class eq3 {
         this.f.removeCallbacksAndMessages(null);
         ro3 ro3Var = this.o;
         if (ro3Var != null) {
-            ro3Var.n = true;
+            ro3Var.p = true;
         }
         to3 to3Var = this.l;
         if (to3Var != null) {
@@ -126,7 +126,7 @@ public final class eq3 {
         this.f.removeCallbacksAndMessages(null);
         ro3 ro3Var = this.o;
         if (ro3Var != null) {
-            ro3Var.n = true;
+            ro3Var.p = true;
         }
         to3 to3Var = this.l;
         if (to3Var != null) {
@@ -138,11 +138,11 @@ public final class eq3 {
         } else {
             m = this.g.m();
         }
-        StringBuilder p = op8.p("Dictation: finish error=", str, " sessions=");
+        StringBuilder p = xq8.p("Dictation: finish error=", str, " sessions=");
         p.append(this.j);
         p.append(" chars=");
         p.append(m.length());
-        ve4.b(p.toString());
+        ef4.b(p.toString());
         this.d.a(m, str);
     }
 
@@ -159,8 +159,8 @@ public final class eq3 {
             }
             return;
         }
-        ro3Var.q = new wp3(this, (byte) 1);
-        ro3Var.m = true;
+        ro3Var.s = new wp3(this, (byte) 1);
+        ro3Var.o = true;
     }
 
     public final void f(int i, String str) {
@@ -169,17 +169,17 @@ public final class eq3 {
         if (!this.i) {
             kq3 kq3Var = this.g;
             boolean g = kq3Var.g(i);
-            StringBuilder l = ep9.l(i, "Dictation: session ", " final ");
+            StringBuilder l = io9.l(i, "Dictation: session ", " final ");
             l.append(kq3.b(str));
             if (g) {
                 str2 = "";
             } else {
                 str2 = " (stale)";
             }
-            ep9.r(str2, l);
+            io9.r(str2, l);
             if (g) {
                 if (!kq3Var.g(i)) {
-                    StringBuilder l2 = ep9.l(i, "session ", " STALE final ignored (current ");
+                    StringBuilder l2 = io9.l(i, "session ", " STALE final ignored (current ");
                     l2.append(kq3Var.e);
                     l2.append(", open ");
                     l2.append(kq3Var.f);
@@ -204,7 +204,7 @@ public final class eq3 {
                     z = !m.equals(kq3Var.m());
                 }
                 if (z) {
-                    this.d.f(kq3Var.m());
+                    this.d.h(kq3Var.m());
                 }
                 if (this.h) {
                     d(null);
@@ -218,7 +218,7 @@ public final class eq3 {
             kq3 kq3Var = this.g;
             boolean z = false;
             if (!kq3Var.g(i)) {
-                StringBuilder l = ep9.l(i, "session ", " STALE partial ignored (current ");
+                StringBuilder l = io9.l(i, "session ", " STALE partial ignored (current ");
                 l.append(kq3Var.e);
                 l.append(", open ");
                 l.append(kq3Var.f);
@@ -235,13 +235,13 @@ public final class eq3 {
                 z = !m.equals(kq3Var.m());
             }
             if (z && !this.h) {
-                this.d.f(kq3Var.m());
+                this.d.h(kq3Var.m());
             }
         }
     }
 
     public final oo3 h() {
-        mo3 S;
+        mo3 V;
         ArrayList f = jp3.f(this.a);
         int size = f.size();
         int i = 0;
@@ -249,8 +249,8 @@ public final class eq3 {
             Object obj = f.get(i);
             i++;
             String language = Locale.forLanguageTag((String) obj).getLanguage();
-            if (!TextUtils.isEmpty(language) && (S = DictationAsr.S(language)) != null) {
-                return new oo3(S, language, this.k, (byte) 0);
+            if (!TextUtils.isEmpty(language) && (V = DictationAsr.V(language)) != null) {
+                return new oo3(V, language, this.k, (byte) 0);
             }
         }
         return null;
@@ -264,12 +264,12 @@ public final class eq3 {
             if (to3Var != null) {
                 this.l = to3Var;
                 to3Var.g = new zp3(this, (byte) 0);
-                this.m = DictationAsr.d0(jp3.d(this.a, this.b, this.c));
+                this.m = DictationAsr.h0(jp3.d(this.a, this.b, this.c));
                 return;
             }
-            oo3 d0 = DictationAsr.d0(jp3.d(this.a, this.b, this.c));
-            this.m = d0;
-            if (d0 != null) {
+            oo3 h0 = DictationAsr.h0(jp3.d(this.a, this.b, this.c));
+            this.m = h0;
+            if (h0 != null) {
                 to3 to3Var2 = new to3();
                 this.l = to3Var2;
                 zp3 zp3Var = new zp3(this, (byte) 1);
@@ -279,7 +279,7 @@ public final class eq3 {
                     state = audioRecord2.getState();
                     audioRecord = to3Var2.e;
                 } catch (Exception e) {
-                    ve4.e("Dictation: audio capture", e);
+                    ef4.e("Dictation: audio capture", e);
                     AudioRecord audioRecord3 = to3Var2.e;
                     if (audioRecord3 != null) {
                         audioRecord3.release();
@@ -289,12 +289,12 @@ public final class eq3 {
                 if (state != 1) {
                     audioRecord.release();
                     to3Var2.e = null;
-                    ve4.b("Dictation: own audio capture unavailable");
+                    ef4.b("Dictation: own audio capture unavailable");
                     this.l = null;
                     return;
                 }
                 audioRecord.startRecording();
-                Thread thread = new Thread(new vi3(to3Var2, zp3Var, (byte) 15), "DictationAudio");
+                Thread thread = new Thread(new ui3(to3Var2, zp3Var, (byte) 15), "DictationAudio");
                 to3Var2.f = thread;
                 thread.start();
             }
@@ -311,7 +311,7 @@ public final class eq3 {
         this.s = i;
         this.m = oo3Var;
         final String str = ((mo3) oo3Var.b).a + ":" + ((String) oo3Var.c);
-        DictationAsr.t0((mo3) oo3Var.b, z, new no3() {
+        DictationAsr.x0((mo3) oo3Var.b, z, new no3() {
             @Override
             public final void a(boolean z2) {
                 qo3 qo3Var;
@@ -329,12 +329,12 @@ public final class eq3 {
                         return;
                     }
                     if (eq3Var.o != null) {
-                        if (!DictationAsr.B() && (str2 = eq3Var.p) != null && (qo3Var2 = eq3Var.o.h) != null && ((qo3Var3 = (qo3) eq3Var.q.get(str2)) == null || qo3Var2.c >= qo3Var3.c)) {
+                        if (!DictationAsr.D() && (str2 = eq3Var.p) != null && (qo3Var2 = eq3Var.o.h) != null && ((qo3Var3 = (qo3) eq3Var.q.get(str2)) == null || qo3Var2.c >= qo3Var3.c)) {
                             eq3Var.q.put(eq3Var.p, qo3Var2);
                         }
-                        eq3Var.o.n = true;
+                        eq3Var.o.p = true;
                     }
-                    if (!DictationAsr.B()) {
+                    if (!DictationAsr.D()) {
                         qo3Var = (qo3) eq3Var.q.get(str3);
                     } else {
                         qo3Var = null;
@@ -342,12 +342,12 @@ public final class eq3 {
                     eq3Var.p = str3;
                     eq3Var.o = new ro3(eq3Var.l, oo3Var2, qo3Var, new kf(eq3Var, i3, oo3Var2, (byte) 4));
                     if (qo3Var != null) {
-                        StringBuilder p = op8.p("Dictation: tinyasr: restored ", str3, " (");
+                        StringBuilder p = xq8.p("Dictation: tinyasr: restored ", str3, " (");
                         p.append(qo3Var.a.length());
                         p.append(" chars) from ");
                         p.append(qo3Var.c / 32);
                         p.append(" ms");
-                        ve4.b(p.toString());
+                        ef4.b(p.toString());
                     }
                     ro3 ro3Var = eq3Var.o;
                     if (qo3Var != null) {
@@ -356,7 +356,7 @@ public final class eq3 {
                         i2 = 0;
                     }
                     ro3Var.getClass();
-                    new Thread(new fn3(ro3Var, i2, (byte) 1), "DictationAsr").start();
+                    new Thread(new en3(ro3Var, i2, (byte) 1), "DictationAsr").start();
                     if (eq3Var.h) {
                         eq3Var.e();
                     }
@@ -366,19 +366,19 @@ public final class eq3 {
     }
 
     public final void l(String str) {
-        mo3 S;
-        if (!this.i && this.n && this.l != null && (S = DictationAsr.S(str)) != null) {
+        mo3 V;
+        if (!this.i && this.n && this.l != null && (V = DictationAsr.V(str)) != null) {
             this.t = false;
             this.f.removeCallbacks(this.H);
             m(str);
-            k(new oo3(S, str, this.k, (byte) 0), true);
+            k(new oo3(V, str, this.k, (byte) 0), true);
         }
     }
 
     public final void m(String str) {
         if (str != null && !jp3.g(str, this.C)) {
             this.C = str;
-            this.d.i(str);
+            this.d.k(str);
         }
     }
 
@@ -412,7 +412,7 @@ public final class eq3 {
         } else {
             str2 = "";
         }
-        ep9.r(str2, sb);
+        io9.r(str2, sb);
         final byte b4 = 0;
         Handler handler = this.f;
         final byte b5 = 1;
@@ -460,7 +460,7 @@ public final class eq3 {
                                 kq3Var.c = "";
                                 kq3Var.d = false;
                                 kq3Var.i("session " + i4 + " begin");
-                                ve4.b("Dictation: session " + i4 + " start (simulated)");
+                                ef4.b("Dictation: session " + i4 + " start (simulated)");
                                 return;
                             default:
                                 kq3 kq3Var2 = eq3Var.g;
@@ -468,14 +468,14 @@ public final class eq3 {
                                     if (!kq3Var2.g(i4) && i4 != eq3Var.j) {
                                         z3 = false;
                                     }
-                                    StringBuilder l = ep9.l(i4, "Dictation: session ", " no match");
+                                    StringBuilder l = io9.l(i4, "Dictation: session ", " no match");
                                     if (!z3) {
                                         str6 = " (stale, ignored)";
                                     }
-                                    ep9.r(str6, l);
+                                    io9.r(str6, l);
                                     if (z3) {
                                         kq3Var2.f(i4, "no match");
-                                        eq3Var.d.f(kq3Var2.m());
+                                        eq3Var.d.h(kq3Var2.m());
                                         if (eq3Var.h) {
                                             eq3Var.d(null);
                                             return;
@@ -520,7 +520,7 @@ public final class eq3 {
                                     kq3Var.c = "";
                                     kq3Var.d = false;
                                     kq3Var.i("session " + i42 + " begin");
-                                    ve4.b("Dictation: session " + i42 + " start (simulated)");
+                                    ef4.b("Dictation: session " + i42 + " start (simulated)");
                                     return;
                                 default:
                                     kq3 kq3Var2 = eq3Var.g;
@@ -528,14 +528,14 @@ public final class eq3 {
                                         if (!kq3Var2.g(i42) && i42 != eq3Var.j) {
                                             z3 = false;
                                         }
-                                        StringBuilder l = ep9.l(i42, "Dictation: session ", " no match");
+                                        StringBuilder l = io9.l(i42, "Dictation: session ", " no match");
                                         if (!z3) {
                                             str6 = " (stale, ignored)";
                                         }
-                                        ep9.r(str6, l);
+                                        io9.r(str6, l);
                                         if (z3) {
                                             kq3Var2.f(i42, "no match");
-                                            eq3Var.d.f(kq3Var2.m());
+                                            eq3Var.d.h(kq3Var2.m());
                                             if (eq3Var.h) {
                                                 eq3Var.d(null);
                                                 return;
@@ -763,9 +763,9 @@ public final class eq3 {
             d("microphone error");
         } else {
             this.n = true;
-            boolean y = DictationAsr.y();
-            this.t = y;
-            if (y) {
+            boolean A = DictationAsr.A();
+            this.t = A;
+            if (A) {
                 if (this.A) {
                     if (context == null) {
                         ExecutorService executorService = DictationLid.a;
@@ -774,14 +774,14 @@ public final class eq3 {
                     }
                 } else {
                     ExecutorService executorService2 = DictationLid.a;
-                    if (DictationAsr.y()) {
-                        mo3[] T = DictationAsr.T();
-                        int length3 = T.length;
+                    if (DictationAsr.A()) {
+                        mo3[] W = DictationAsr.W();
+                        int length3 = W.length;
                         int i8 = 0;
                         while (true) {
                             if (i8 < length3) {
-                                mo3 mo3Var = T[i8];
-                                if (DictationAsr.z(mo3Var) && DictationAsr.G(mo3Var)) {
+                                mo3 mo3Var = W[i8];
+                                if (DictationAsr.B(mo3Var) && DictationAsr.I(mo3Var)) {
                                     z = true;
                                     break;
                                 }
@@ -794,10 +794,10 @@ public final class eq3 {
                         DictationLid.a(context, z, true);
                     }
                 }
-                if (DictationAsr.B()) {
-                    String string = ah7.e1().getString("tinylid_lang", null);
+                if (DictationAsr.D()) {
+                    String string = kh7.e1().getString("tinylid_lang", null);
                     if (string != null) {
-                        oo3Var = DictationAsr.f0(string, this.m);
+                        oo3Var = DictationAsr.j0(string, this.m);
                     } else {
                         oo3Var = null;
                     }
@@ -813,15 +813,15 @@ public final class eq3 {
                         Object obj = f.get(i9);
                         i9++;
                         String language = Locale.forLanguageTag((String) obj).getLanguage();
-                        if (!TextUtils.isEmpty(language) && (oo3Var2 = DictationAsr.f0(language, this.m)) != null) {
+                        if (!TextUtils.isEmpty(language) && (oo3Var2 = DictationAsr.j0(language, this.m)) != null) {
                             break;
                         }
                     }
                     if (oo3Var2 == null) {
                         ExecutorService executorService3 = DictationLid.a;
-                        String string2 = ah7.e1().getString("tinylid_lang", null);
+                        String string2 = kh7.e1().getString("tinylid_lang", null);
                         if (string2 != null) {
-                            oo3Var2 = DictationAsr.f0(string2, this.m);
+                            oo3Var2 = DictationAsr.j0(string2, this.m);
                         }
                     }
                     if (oo3Var2 == null) {
@@ -840,11 +840,11 @@ public final class eq3 {
             sb4.append(this.k);
             sb4.append(", last sure ");
             ExecutorService executorService4 = DictationLid.a;
-            sb4.append(ah7.e1().getString("tinylid_lang", null));
+            sb4.append(kh7.e1().getString("tinylid_lang", null));
             sb4.append(")");
-            ve4.b(sb4.toString());
-            if (this.t && !DictationAsr.D((mo3) this.m.b) && !DictationAsr.z((mo3) this.m.b)) {
-                ep9.r(((mo3) this.m.b).a, new StringBuilder("Dictation: tinyasr: waiting for tinylid before downloading "));
+            ef4.b(sb4.toString());
+            if (this.t && !DictationAsr.F((mo3) this.m.b) && !DictationAsr.B((mo3) this.m.b)) {
+                io9.r(((mo3) this.m.b).a, new StringBuilder("Dictation: tinyasr: waiting for tinylid before downloading "));
             } else {
                 j(this.m);
             }
@@ -859,12 +859,12 @@ public final class eq3 {
             return;
         }
         this.h = true;
-        ve4.b("Dictation: stop requested (session " + this.j + ")");
+        ef4.b("Dictation: stop requested (session " + this.j + ")");
         if (this.e) {
             Handler handler = this.f;
             handler.removeCallbacksAndMessages(null);
             this.g.f(this.j, "stop");
-            this.d.f(this.g.m());
+            this.d.h(this.g.m());
             handler.postDelayed(new wp3(this, (byte) 2), 350L);
         } else if (this.n) {
             if (this.t && !this.w && !this.x && DictationLid.c != 0 && (to3Var = this.l) != null) {
@@ -881,7 +881,7 @@ public final class eq3 {
                 }
                 final int i3 = i;
                 if (this.G != null) {
-                    DictationLid.a.execute(new vi3(b, new qic() {
+                    DictationLid.a.execute(new ui3(b, new fkc() {
                         @Override
                         public final void a(Object obj) {
                             Integer num = (Integer) obj;

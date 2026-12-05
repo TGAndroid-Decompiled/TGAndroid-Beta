@@ -1,17 +1,6 @@
 package defpackage;
-public final class fvd implements xv7 {
-    public static final fvd a = new Object();
+public @interface fvd {
+    int zza();
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+    zud zzb() default zud.a;
 }

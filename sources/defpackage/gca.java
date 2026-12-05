@@ -2,45 +2,45 @@ package defpackage;
 
 import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 public final class gca implements Runnable {
-    public final byte a = 0;
-    public final dda b;
-    public final boolean c;
-    public final TLRPC.TL_error d;
-    public final TLRPC.Message e;
-    public final TLObject f;
-    public final u87 h;
-    public final HashMap n;
-    public final String r;
-    public final TLObject s;
+    public final byte a;
+    public final kea b;
+    public final TLObject c;
+    public final e97 d;
+    public final String e;
+    public final wda f;
+    public final boolean h;
+    public final wda n;
+    public final Object r;
+    public final HashMap s;
+    public final boolean w;
 
-    public gca(dda ddaVar, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, u87 u87Var, String str, HashMap hashMap, boolean z, TLObject tLObject2) {
-        this.b = ddaVar;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = u87Var;
-        this.r = str;
-        this.n = hashMap;
-        this.c = z;
-        this.s = tLObject2;
+    public gca(kea keaVar, TLObject tLObject, e97 e97Var, String str, wda wdaVar, boolean z, wda wdaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
+        this.a = b;
+        this.b = keaVar;
+        this.c = tLObject;
+        this.d = e97Var;
+        this.e = str;
+        this.f = wdaVar;
+        this.h = z;
+        this.n = wdaVar2;
+        this.r = obj;
+        this.s = hashMap;
+        this.w = z2;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gca.run():void");
-    }
-
-    public gca(dda ddaVar, boolean z, TLRPC.TL_error tL_error, TLRPC.Message message, TLObject tLObject, u87 u87Var, HashMap hashMap, String str, TLObject tLObject2) {
-        this.b = ddaVar;
-        this.c = z;
-        this.d = tL_error;
-        this.e = message;
-        this.f = tLObject;
-        this.h = u87Var;
-        this.n = hashMap;
-        this.r = str;
-        this.s = tLObject2;
+        switch (this.a) {
+            case 0:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+            case 1:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+            default:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                return;
+        }
     }
 }

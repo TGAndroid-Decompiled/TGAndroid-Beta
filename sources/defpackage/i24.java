@@ -19,7 +19,7 @@ public final class i24 extends ImageView {
         if (action == 0) {
             s44Var.Q1 = true;
             s44Var.R1 = false;
-            pl.f3(new fn3(s44Var, 350, (byte) 5), 350L);
+            pl.f3(new en3(s44Var, 350, (byte) 5), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             s44Var.Q1 = false;
             if (!s44Var.R1 && (t34Var = s44Var.u1) != null && t34Var.l()) {

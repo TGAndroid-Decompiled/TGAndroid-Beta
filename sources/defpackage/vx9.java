@@ -1,53 +1,659 @@
 package defpackage;
 
-import java.util.Map;
-public final class vx9 implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public vx9 c;
-    public vx9 d;
+import android.animation.ValueAnimator;
+import android.graphics.BlurMaskFilter;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.Display;
+import android.view.MotionEvent;
+import android.view.TextureView;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.OverScroller;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+public final class vx9 extends FrameLayout {
+    public float E;
+    public int F;
+    public boolean G;
+    public boolean H;
+    public int I;
+    public float J;
+    public final Paint K;
+    public boolean L;
+    public float M;
+    public float N;
+    public boolean O;
+    public final wx9 P;
+    public final Paint a;
+    public final Paint b;
+    public BlurMaskFilter c;
+    public final RectF d;
+    public final Rect e;
+    public final Point f;
+    public final int h;
+    public VelocityTracker n;
+    public final OverScroller r;
+    public final ux9 s;
+    public final int w;
+    public final int x;
+    public float y;
 
-    public vx9(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public vx9(wx9 wx9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.P = wx9Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.d = new RectF();
+        this.e = new Rect();
+        this.f = new Point();
+        this.s = new ux9(this, (byte) 1);
+        this.K = new Paint(1);
+        setWillNotDraw(false);
+        paint.setColor(-14933463);
+        this.h = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
+        this.r = new OverScroller(launchActivity);
+        this.w = ViewConfiguration.get(launchActivity).getScaledMinimumFlingVelocity();
+        this.x = ViewConfiguration.get(launchActivity).getScaledMaximumFlingVelocity();
+    }
+
+    public final void a(float f, long j, dx9 dx9Var) {
+        float max = Math.max(-f(), f);
+        b();
+        wx9 wx9Var = this.P;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(wx9Var.i0 + wx9Var.j0, max);
+        wx9Var.k0 = ofFloat;
+        ofFloat.setDuration(j);
+        wx9Var.k0.setInterpolator(j63.h);
+        wx9Var.k0.addUpdateListener(new e49(this, (byte) 15));
+        wx9Var.k0.addListener(new dx(this, dx9Var, (byte) 10));
+        wx9Var.k0.start();
+    }
+
+    public final void b() {
+        wx9 wx9Var = this.P;
+        axa axaVar = wx9Var.l0;
+        if (axaVar != null) {
+            wx9Var.l0 = null;
+            axaVar.d();
+        }
+        OverScroller overScroller = this.r;
+        if (!overScroller.isFinished()) {
+            overScroller.abortAnimation();
+            removeCallbacks(this.s);
+        }
+        ValueAnimator valueAnimator = wx9Var.k0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            wx9Var.k0 = null;
+        }
+    }
+
+    public final int c(MotionEvent motionEvent) {
+        wx9 wx9Var = this.P;
+        if (wx9Var.T && motionEvent.getPointerCount() >= 2) {
+            return 3;
+        }
+        float rawY = motionEvent.getRawY() - this.E;
+        if (Math.abs(rawY) > this.h && Math.abs(rawY) > Math.abs(motionEvent.getX() - this.y)) {
+            if (wx9Var.T) {
+                return 2;
+            }
+            return 1;
+        }
+        return 0;
+    }
+
+    public final void d(Canvas canvas) {
+        wx9 wx9Var = this.P;
+        float f = wx9Var.U;
+        if (f < 1.0f) {
+            float g = g();
+            float min = Math.min(1.0f, g / Math.max(1, wx9Var.R.b)) * wx9Var.g0;
+            RectF rectF = this.d;
+            rectF.set(0.0f, g, getWidth(), getHeight() + wx9Var.g0);
+            canvas.drawRoundRect(rectF, min, min, this.a);
+            if ((wx9Var.z0 != 0 || wx9Var.A0 != 0) && Build.VERSION.SDK_INT >= 28) {
+                float f2 = wx9Var.j0 * 0.5f;
+                Rect rect = this.e;
+                rectF.set(rect.left, rect.top + f2, rect.right, rect.bottom + f2);
+                BlurMaskFilter blurMaskFilter = this.c;
+                Paint paint = this.b;
+                if (blurMaskFilter == null) {
+                    BlurMaskFilter blurMaskFilter2 = new BlurMaskFilter(pl.M(36.0f), BlurMaskFilter.Blur.NORMAL);
+                    this.c = blurMaskFilter2;
+                    paint.setMaskFilter(blurMaskFilter2);
+                }
+                paint.setShader(new LinearGradient(0.0f, rectF.top, 0.0f, rectF.bottom, wx9Var.z0 | (-16777216), wx9Var.A0 | (-16777216), Shader.TileMode.CLAMP));
+                paint.setAlpha((int) ((1.0f - f) * (Color.alpha(wx9Var.z0) / 255.0f) * 176.0f));
+                canvas.drawRoundRect(rectF, pl.M(12.0f), pl.M(12.0f), paint);
+            }
+        }
+        if (f > 0.0f) {
+            canvas.drawColor(mo2.o(-16777216, (int) (f * 255.0f)));
+        }
     }
 
     @Override
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof vx9) {
-                vx9 vx9Var = (vx9) obj;
-                if (this.a.equals(vx9Var.a) && this.b.equals(vx9Var.b)) {
+    public final void dispatchDraw(Canvas canvas) {
+        tx9 tx9Var;
+        wx9 wx9Var = this.P;
+        vx9 vx9Var = wx9Var.f;
+        if (Build.VERSION.SDK_INT >= 31 && (tx9Var = wx9Var.s) != null && vx9Var != null) {
+            tx9Var.a(vx9Var.getWidth(), vx9Var.getHeight());
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    public final void e() {
+        float f;
+        boolean z = false;
+        this.F = 0;
+        wx9 wx9Var = this.P;
+        TextureView textureView = wx9Var.n;
+        int height = textureView.getHeight();
+        if (wx9Var.g() && height > 0 && wx9Var.c0 > wx9Var.b0) {
+            float scaleX = textureView.getScaleX();
+            float f2 = height;
+            float f3 = f2 * scaleX;
+            if (Math.abs(f3 - wx9Var.c0) < Math.abs(f3 - wx9Var.b0)) {
+                z = true;
+            }
+            if (z) {
+                f = wx9Var.c0;
+            } else {
+                f = wx9Var.b0;
+            }
+            float f4 = f / f2;
+            float width = textureView.getWidth() / 2.0f;
+            float f5 = f2 / 2.0f;
+            float f6 = 1.0f - scaleX;
+            textureView.setTranslationX(((textureView.getPivotX() - width) * f6) + textureView.getTranslationX());
+            textureView.setTranslationY(((textureView.getPivotY() - f5) * f6) + textureView.getTranslationY());
+            textureView.setPivotX(width);
+            textureView.setPivotY(f5);
+            ValueAnimator valueAnimator = wx9Var.Y;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                wx9Var.Y = null;
+            }
+            wx9Var.W = z;
+            textureView.animate().scaleX(f4).scaleY(f4).translationX(0.0f).translationY(0.0f).setDuration(220L).setInterpolator(j63.f).withEndAction(new z98((byte) 8, this, z)).start();
+            wx9Var.j();
+            return;
+        }
+        textureView.animate().scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).setDuration(220L).setInterpolator(j63.f).start();
+        wx9Var.j();
+    }
+
+    public final float f() {
+        return Math.max(1, this.P.e0);
+    }
+
+    public final int g() {
+        wx9 wx9Var = this.P;
+        return Math.max(0, Math.round(Math.min(0.0f, wx9Var.i0) + wx9Var.e0));
+    }
+
+    public final boolean h(float f) {
+        if (!this.P.T && f < g()) {
+            return true;
+        }
+        return false;
+    }
+
+    public final void i() {
+        float f;
+        this.F = 0;
+        wx9 wx9Var = this.P;
+        float f2 = 0.0f;
+        wx9Var.j0 = 0.0f;
+        wx9Var.F.setTranslationY(0.0f);
+        FrameLayout frameLayout = wx9Var.h;
+        frameLayout.animate().cancel();
+        frameLayout.setTranslationY(0.0f);
+        TextureView textureView = wx9Var.n;
+        textureView.animate().cancel();
+        textureView.setScaleX(1.0f);
+        textureView.setScaleY(1.0f);
+        textureView.setTranslationX(0.0f);
+        textureView.setTranslationY(0.0f);
+        this.L = false;
+        if (wx9Var.Y == null) {
+            float f3 = wx9Var.X;
+            boolean z = wx9Var.W;
+            if (z) {
+                f = 1.0f;
+            } else {
+                f = 0.0f;
+            }
+            if (f3 != f) {
+                if (z) {
+                    f2 = 1.0f;
+                }
+                wx9Var.X = f2;
+                requestLayout();
+            }
+        }
+    }
+
+    public final void j(float f) {
+        float max = Math.max(-f(), f);
+        wx9 wx9Var = this.P;
+        float f2 = wx9Var.i0;
+        if (f2 != max) {
+            float max2 = Math.max(0.0f, Math.min(1.0f, (-f2) / f()));
+            wx9Var.i0 = max;
+            setTranslationY(Math.max(0.0f, max));
+            wx9Var.u();
+            if (max2 != Math.max(0.0f, Math.min(1.0f, (-wx9Var.i0) / f()))) {
+                requestLayout();
+                invalidate();
+                wx9Var.t();
+            }
+        }
+    }
+
+    public final void k(float f) {
+        float f2 = -f();
+        float min = Math.min(0.0f, f - f2);
+        j(Math.max(f2, f));
+        wx9 wx9Var = this.P;
+        if (wx9Var.j0 != min) {
+            wx9Var.j0 = min;
+            if (!wx9Var.T) {
+                float f3 = min * 0.5f;
+                wx9Var.F.setTranslationY(f3);
+                wx9Var.h.setTranslationY(f3);
+                invalidate();
+            }
+        }
+    }
+
+    public final void l(float f, float f2, float f3) {
+        b();
+        wx9 wx9Var = this.P;
+        axa axaVar = new axa(new zn4(wx9Var.i0 + wx9Var.j0));
+        axaVar.m = cq1.k(f, f3, 1.0f);
+        axaVar.a = f2;
+        axaVar.f(1.0f);
+        axaVar.b(new g20(this, (byte) 14));
+        axaVar.a(new n32(this, f, (byte) 1));
+        wx9Var.l0 = axaVar;
+        axaVar.h();
+    }
+
+    public final void m(int i, MotionEvent motionEvent) {
+        wx9 wx9Var = this.P;
+        FrameLayout frameLayout = wx9Var.h;
+        TextureView textureView = wx9Var.n;
+        this.F = i;
+        if (i == 1) {
+            b();
+            this.E = motionEvent.getRawY() - (wx9Var.i0 + wx9Var.j0);
+            VelocityTracker velocityTracker = this.n;
+            if (velocityTracker == null) {
+                velocityTracker = VelocityTracker.obtain();
+                this.n = velocityTracker;
+            }
+            velocityTracker.clear();
+        } else if (i == 2) {
+            this.E = motionEvent.getRawY();
+        } else if (i == 3) {
+            this.J = Math.max(1.0f, (float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0)));
+            this.M = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
+            this.N = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
+            textureView.animate().cancel();
+            textureView.setPivotX((this.M - frameLayout.getLeft()) - textureView.getLeft());
+            textureView.setPivotY((this.N - frameLayout.getTop()) - textureView.getTop());
+            frameLayout.setTranslationY(0.0f);
+            pl.r(wx9Var.q0);
+        }
+    }
+
+    @Override
+    public final void onDescendantInvalidated(View view, View view2) {
+        tx9 tx9Var;
+        super.onDescendantInvalidated(view, view2);
+        wx9 wx9Var = this.P;
+        if (view2 == wx9Var.n) {
+            if (wx9Var.F0 >= 0) {
+                float min = Math.min(1.0f, ((float) (SystemClock.uptimeMillis() - wx9Var.F0)) / 600.0f);
+                float cos = ((float) (Math.cos((min + 1.0f) * 3.141592653589793d) / 2.0d)) + 0.5f;
+                wx9Var.z0 = mo2.f(cos, wx9Var.B0, wx9Var.D0);
+                wx9Var.A0 = mo2.f(cos, wx9Var.C0, wx9Var.E0);
+                if (min >= 1.0f) {
+                    wx9Var.F0 = -1L;
+                }
+                invalidate();
+            }
+            vx9 vx9Var = wx9Var.f;
+            if (Build.VERSION.SDK_INT >= 31 && (tx9Var = wx9Var.s) != null && vx9Var != null) {
+                tx9Var.a(vx9Var.getWidth(), vx9Var.getHeight());
+            }
+        }
+    }
+
+    @Override
+    public final void onDraw(Canvas canvas) {
+        d(canvas);
+    }
+
+    @Override
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        int c;
+        wx9 wx9Var = this.P;
+        if (!wx9Var.J0 && !wx9Var.K.I && wx9Var.V == null) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if ((actionMasked == 2 || actionMasked == 5) && this.F == 0 && (c = c(motionEvent)) != 0) {
+                    m(c, motionEvent);
                     return true;
                 }
-                return false;
+            } else {
+                this.y = motionEvent.getX();
+                this.E = motionEvent.getRawY();
+                this.F = 0;
+                this.G = h(motionEvent.getY());
+                if (!this.r.isFinished()) {
+                    b();
+                    m(1, motionEvent);
+                    return true;
+                } else if (this.G) {
+                    return true;
+                }
             }
-            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        wx9 wx9Var = this.P;
+        LinearLayout linearLayout = wx9Var.G;
+        nsa nsaVar = wx9Var.F;
+        TextureView textureView = wx9Var.n;
+        UndoView undoView = wx9Var.J;
+        nu5 nu5Var = wx9Var.R;
+        FrameLayout frameLayout = wx9Var.h;
+        Rect rect = this.e;
+        frameLayout.layout(rect.left, rect.top, rect.right, rect.bottom);
+        if (this.L) {
+            this.L = false;
+            textureView.setScaleX(1.0f);
+            textureView.setScaleY(1.0f);
+        }
+        View view = wx9Var.y;
+        view.layout(0, 0, i5, view.getMeasuredHeight());
+        View view2 = wx9Var.E;
+        view2.layout(0, i6 - view2.getMeasuredHeight(), i5, i6);
+        int i7 = nu5Var.a;
+        nsaVar.layout(i7, this.I, nsaVar.getMeasuredWidth() + i7, nsaVar.getMeasuredHeight() + this.I);
+        int M = (i6 - nu5Var.d) - pl.M(8.0f);
+        int measuredHeight = M - linearLayout.getMeasuredHeight();
+        linearLayout.layout(i7, measuredHeight, linearLayout.getMeasuredWidth() + i7, M);
+        int M2 = measuredHeight - pl.M(8.0f);
+        undoView.layout(pl.M(8.0f) + i7, M2 - undoView.getMeasuredHeight(), undoView.getMeasuredWidth() + pl.M(8.0f) + i7, M2);
+        wx9Var.K.layout(0, 0, i5, i6);
+        frameLayout.invalidateOutline();
+        if (this.O) {
+            this.O = false;
+            if (wx9Var.T) {
+                setAlpha(0.0f);
+                animate().alpha(1.0f).setDuration(180L).withEndAction(new dx9(wx9Var, (byte) 8)).start();
+                return;
+            }
+            j(getHeight() - wx9Var.e0);
+            a(0.0f, 350L, null);
+        }
+    }
+
+    @Override
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        int M;
+        int min;
+        int max;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        wx9 wx9Var = this.P;
+        FrameLayout frameLayout = wx9Var.h;
+        wsa wsaVar = wx9Var.K;
+        nsa nsaVar = wx9Var.F;
+        Display defaultDisplay = wx9Var.a.getWindowManager().getDefaultDisplay();
+        Point point = this.f;
+        defaultDisplay.getRealSize(point);
+        if (point.x > point.y) {
+            z = true;
+        } else {
+            z = false;
+        }
+        if (wx9Var.S != z || !this.H) {
+            boolean z2 = this.H;
+            wx9Var.S = z;
+            this.H = true;
+            b();
+            i();
+            wx9Var.i0 = 0.0f;
+            setTranslationY(0.0f);
+            setAlpha(1.0f);
+            wsaVar.a(false);
+            if (z2 && !pl.Q1() && wx9Var.S == wx9Var.h() && !wx9Var.T) {
+                wx9Var.m(true, false);
+            }
+            if (!wx9Var.g()) {
+                wx9Var.a0 = false;
+                pl.r(wx9Var.Z);
+                wx9Var.l(false, false);
+            }
+            wx9Var.k(true, false);
+            wx9Var.r();
+            wx9Var.t();
+            invalidate();
+        }
+        nu5 nu5Var = wx9Var.R;
+        int i3 = nu5Var.a;
+        int i4 = nu5Var.d;
+        int i5 = nu5Var.b;
+        int i6 = (size - i3) - nu5Var.c;
+        float f = wx9Var.U;
+        nsaVar.measure(View.MeasureSpec.makeMeasureSpec(i6, 1073741824), 0);
+        wx9Var.G.measure(View.MeasureSpec.makeMeasureSpec(i6, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(92.0f), 1073741824));
+        wx9Var.J.measure(xq8.f(16.0f, i6, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, Integer.MIN_VALUE));
+        wsaVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(size2, 1073741824));
+        wx9Var.y.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(64.0f) + nsaVar.getMeasuredHeight() + i5, 1073741824));
+        wx9Var.E.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(164.0f) + i4, 1073741824));
+        View backButton = nsaVar.getBackButton();
+        if (backButton != null && backButton.getHeight() > 0) {
+            int left = backButton.getLeft();
+            int height = backButton.getHeight() / 2;
+            int top = left - backButton.getTop();
+            wx9Var.h0 = nsaVar.getMeasuredHeight() - backButton.getBottom();
+            if (wx9Var.f0 != top || wx9Var.g0 != height + left) {
+                wx9Var.f0 = top;
+                wx9Var.g0 = height + left;
+                invalidate();
+            }
+        } else if (wx9Var.g0 == 0) {
+            wx9Var.g0 = pl.M(29.0f);
+            post(new ux9(this, (byte) 0));
+        }
+        float M2 = i6 - (pl.M(7.0f) << 1);
+        float f2 = wx9Var.t0;
+        float f3 = 1.7777778f;
+        if (f2 <= 0.0f) {
+            f2 = 1.7777778f;
+        }
+        wx9Var.e0 = Math.max(i5, size2 - ((pl.M(8.0f) + (pl.M(92.0f) + (pl.M(16.0f) + (((pl.M(7.0f) + (nsaVar.getMeasuredHeight() + wx9Var.f0)) - wx9Var.h0) + Math.min(Math.round(M2 / f2), (int) (size2 * 0.45f)))))) + i4));
+        wx9Var.d0 = Math.max(g() + wx9Var.f0, i5);
+        this.I = Math.round(pl.W1(f, max, i5));
+        int M3 = pl.M(7.0f) + nu5Var.a;
+        int M4 = (pl.M(7.0f) + (nsaVar.getMeasuredHeight() + wx9Var.d0)) - wx9Var.h0;
+        int round = Math.round(pl.W1(f, M3, 0));
+        int round2 = Math.round(pl.W1(f, M4, 0));
+        int round3 = Math.round(pl.W1(f, M3 + M, size));
+        int round4 = Math.round(pl.W1(f, M4 + min, size2));
+        Rect rect = this.e;
+        rect.set(round, round2, round3, round4);
+        float f4 = wx9Var.t0;
+        if (f4 > 0.0f) {
+            f3 = f4;
+        }
+        float min2 = Math.min(rect.width() / f3, rect.height());
+        float max2 = Math.max(rect.width() / f3, rect.height());
+        wx9Var.b0 = min2;
+        wx9Var.c0 = max2;
+        float T1 = pl.T1(min2, max2, wx9Var.X);
+        int round5 = Math.round(T1);
+        int round6 = Math.round(T1 * f3);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) wx9Var.n.getLayoutParams();
+        if (layoutParams.width != round6 || layoutParams.height != round5) {
+            layoutParams.width = round6;
+            layoutParams.height = round5;
+            frameLayout.forceLayout();
+        }
+        frameLayout.measure(View.MeasureSpec.makeMeasureSpec(rect.width(), 1073741824), View.MeasureSpec.makeMeasureSpec(rect.height(), 1073741824));
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        float f;
+        int i;
+        float f2;
+        int c;
+        wx9 wx9Var = this.P;
+        FrameLayout frameLayout = wx9Var.h;
+        TextureView textureView = wx9Var.n;
+        if (!wx9Var.J0) {
+            int actionMasked = motionEvent.getActionMasked();
+            if (actionMasked != 0) {
+                if (actionMasked != 1) {
+                    if (actionMasked != 2) {
+                        if (actionMasked != 3) {
+                            if (actionMasked != 5) {
+                                if (actionMasked == 6 && this.F == 3) {
+                                    e();
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                    if (this.F == 0 && !this.G && (c = c(motionEvent)) != 0) {
+                        m(c, motionEvent);
+                    }
+                    int i2 = this.F;
+                    if (i2 == 1) {
+                        MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                        obtain.setLocation(motionEvent.getRawX(), motionEvent.getRawY());
+                        this.n.addMovement(obtain);
+                        obtain.recycle();
+                        k(motionEvent.getRawY() - this.E);
+                        return true;
+                    } else if (i2 == 2) {
+                        frameLayout.setTranslationY(motionEvent.getRawY() - this.E);
+                        return true;
+                    } else if (i2 == 3 && motionEvent.getPointerCount() >= 2) {
+                        if (wx9Var.g() && textureView.getHeight() > 0) {
+                            f2 = wx9Var.b0 / textureView.getHeight();
+                        } else {
+                            f2 = 1.0f;
+                        }
+                        float max = Math.max(0.5f * f2, Math.min(f2 * 4.0f, ((float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0))) / this.J));
+                        textureView.setScaleX(max);
+                        textureView.setScaleY(max);
+                        textureView.setTranslationX(((motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f) - this.M);
+                        textureView.setTranslationY(((motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f) - this.N);
+                    }
+                }
+                if (motionEvent.getActionMasked() == 1) {
+                    z = true;
+                } else {
+                    z = false;
+                }
+                int i3 = this.F;
+                if (i3 == 1) {
+                    this.n.computeCurrentVelocity(1000);
+                    float yVelocity = this.n.getYVelocity();
+                    int height = getHeight() - wx9Var.e0;
+                    if (wx9Var.i0 < 0.0f) {
+                        float f3 = f();
+                        if (z && Math.abs(yVelocity) >= this.w) {
+                            f = Math.max(-i, Math.min(this.x, yVelocity));
+                        } else {
+                            f = 0.0f;
+                        }
+                        if (wx9Var.j0 < 0.0f) {
+                            l(-f3, 0.0f, 380.0f);
+                        } else {
+                            b();
+                            int round = Math.round(wx9Var.i0);
+                            int round2 = Math.round(f);
+                            float f4 = -f3;
+                            int round3 = Math.round(f4);
+                            OverScroller overScroller = this.r;
+                            overScroller.fling(0, round, 0, round2, 0, 0, round3, 0);
+                            if (overScroller.getFinalY() > f4) {
+                                if (wx9Var.e0 + overScroller.getFinalY() < a.getCurrentActionBarHeight() + wx9Var.R.b) {
+                                    overScroller.abortAnimation();
+                                    l(f4, f, 180.0f);
+                                }
+                            }
+                            postOnAnimation(this.s);
+                        }
+                    } else if (z && (yVelocity > pl.M(700.0f) || (wx9Var.i0 > height / 3.0f && yVelocity > (-pl.M(300.0f))))) {
+                        wx9Var.dismiss();
+                    } else {
+                        a(0.0f, 250L, null);
+                    }
+                } else if (i3 == 2) {
+                    if (z && Math.abs(frameLayout.getTranslationY()) > pl.M(120.0f)) {
+                        wx9Var.m(false, true);
+                        wx9Var.a.setRequestedOrientation(-1);
+                    } else {
+                        frameLayout.animate().translationY(0.0f).setDuration(200L).setInterpolator(j63.f).start();
+                    }
+                } else if (i3 == 3) {
+                    e();
+                } else if (z && this.G && h(motionEvent.getY())) {
+                    wx9Var.dismiss();
+                } else if (z && wx9Var.T) {
+                    wx9Var.k(!wx9Var.n0, true);
+                }
+                this.F = 0;
+                return true;
+            }
+            this.y = motionEvent.getX();
+            this.E = motionEvent.getRawY();
+            this.F = 0;
+            this.G = h(motionEvent.getY());
+            return true;
         }
         return true;
     }
 
     @Override
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        wx9 wx9Var = this.P;
+        if (wx9Var.n != null) {
+            wx9Var.v();
+        }
     }
 }

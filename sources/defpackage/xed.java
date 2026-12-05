@@ -1,110 +1,118 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Binder;
-import android.os.Parcel;
-import android.text.TextUtils;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.RevocationBoundService;
+import android.os.SystemClock;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import org.json.JSONException;
-public final class xed extends lad {
-    public final byte b = 1;
-    public final Object c;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+public final class xed implements OnCompleteListener {
+    public final g45 a;
+    public final char b;
+    public final uo c;
+    public final long d;
+    public final long e;
 
-    public xed(RevocationBoundService revocationBoundService) {
-        super("com.google.android.gms.auth.api.signin.internal.IRevocationService", (byte) 2);
-        this.c = revocationBoundService;
+    public xed(g45 g45Var, int i, uo uoVar, long j, long j2) {
+        this.a = g45Var;
+        this.b = i;
+        this.c = uoVar;
+        this.d = j;
+        this.e = j2;
     }
 
-    public final void T() {
-        if (u8f.a((RevocationBoundService) this.c, Binder.getCallingUid())) {
-            return;
-        }
-        throw new SecurityException(en4.n(Binder.getCallingUid(), "Calling UID ", " is not Google Play services."));
+    public static defpackage.uu2 a(defpackage.red r4, defpackage.gh0 r5, int r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xed.a(red, gh0, int):uu2");
     }
 
     @Override
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+    public final void onComplete(Task task) {
         boolean z;
-        BasePendingResult basePendingResult;
-        String e;
-        byte b = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                if (i != 1) {
-                    return false;
-                }
-                ffd.b(parcel);
-                p6f.a((Status) ffd.a(parcel, Status.CREATOR), (hi0) ffd.a(parcel, hi0.CREATOR), (TaskCompletionSource) obj);
-                return true;
-            default:
-                RevocationBoundService revocationBoundService = (RevocationBoundService) obj;
-                if (i != 1) {
-                    if (i != 2) {
-                        return false;
-                    }
-                    T();
-                    rfd.c1(revocationBoundService).d1();
-                } else {
-                    T();
-                    vab a = vab.a(revocationBoundService);
-                    GoogleSignInAccount b2 = a.b();
-                    GoogleSignInOptions googleSignInOptions = GoogleSignInOptions.w;
-                    if (b2 != null) {
-                        String e2 = a.e("defaultGoogleSignInAccount");
-                        if (!TextUtils.isEmpty(e2) && (e = a.e(vab.f("googleSignInOptions", e2))) != null) {
-                            try {
-                                googleSignInOptions = GoogleSignInOptions.b(e);
-                            } catch (JSONException unused) {
-                            }
-                        }
-                        googleSignInOptions = null;
-                    }
-                    jd4 a2 = rue.a(revocationBoundService, googleSignInOptions);
-                    if (b2 != null) {
-                        fdd fddVar = a2.i;
-                        Context context = a2.a;
-                        if (a2.l() == 3) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        long j;
+        long j2;
+        g45 g45Var = this.a;
+        if (g45Var.f()) {
+            rt9 rt9Var = (rt9) qt9.z().b;
+            if (rt9Var == null || rt9Var.b) {
+                red redVar = (red) g45Var.s.get(this.c);
+                if (redVar != null) {
+                    w35 w35Var = redVar.b;
+                    if (w35Var instanceof gh0) {
+                        w35 w35Var2 = w35Var;
+                        long j3 = this.d;
+                        int i6 = (j3 > 0L ? 1 : (j3 == 0L ? 0 : -1));
+                        boolean z2 = true;
+                        int i7 = 0;
+                        if (i6 > 0) {
                             z = true;
                         } else {
                             z = false;
                         }
-                        qfd.a.a("Revoking access", new Object[0]);
-                        String e3 = vab.a(context).e("refreshToken");
-                        qfd.b(context);
-                        if (z) {
-                            if (e3 == null) {
-                                ki0 ki0Var = cfd.c;
-                                Status status = new Status(4, null, null, null);
-                                u2f.a("Status code must not be SUCCESS", !status.b());
-                                basePendingResult = new udd(status);
-                                basePendingResult.a(status);
-                            } else {
-                                cfd cfdVar = new cfd(e3);
-                                new Thread(cfdVar).start();
-                                basePendingResult = cfdVar.b;
+                        short s = w35Var2.v;
+                        if (rt9Var != null) {
+                            z &= rt9Var.c;
+                            i = rt9Var.d;
+                            i3 = rt9Var.e;
+                            i2 = rt9Var.a;
+                            if (w35Var2.B != null && !w35Var2.r()) {
+                                uu2 a = a(redVar, w35Var2, this.b);
+                                if (a != null) {
+                                    if (!a.c || i6 <= 0) {
+                                        z2 = false;
+                                    }
+                                    i3 = a.e;
+                                    z = z2;
+                                } else {
+                                    return;
+                                }
                             }
                         } else {
-                            ofd ofdVar = new ofd(fddVar, (byte) 1);
-                            fddVar.b.d(1, ofdVar);
-                            basePendingResult = ofdVar;
+                            i = 5000;
+                            i2 = 0;
+                            i3 = 100;
                         }
-                        lnd.a(basePendingResult, new lpf((byte) 29));
-                    } else {
-                        a2.k();
+                        int i8 = i;
+                        int i9 = -1;
+                        if (task.isSuccessful()) {
+                            i5 = 0;
+                        } else if (task.isCanceled()) {
+                            i7 = -1;
+                            i5 = 100;
+                        } else {
+                            Exception exception = task.getException();
+                            if (exception instanceof oo) {
+                                Status status = ((oo) exception).getStatus();
+                                i4 = status.a;
+                                su2 su2Var = status.d;
+                                if (su2Var != null) {
+                                    i5 = i4;
+                                    i7 = su2Var.b;
+                                }
+                            } else {
+                                i4 = 101;
+                            }
+                            i5 = i4;
+                            i7 = -1;
+                        }
+                        if (z) {
+                            long j4 = this.e;
+                            long currentTimeMillis = System.currentTimeMillis();
+                            i9 = (int) (SystemClock.elapsedRealtime() - j4);
+                            j2 = currentTimeMillis;
+                            j = j3;
+                        } else {
+                            j = 0;
+                            j2 = 0;
+                        }
+                        yed yedVar = new yed(new sk7(this.b, i5, i7, j, j2, null, null, s, i9), i2, i8, i3);
+                        qf9 qf9Var = g45Var.y;
+                        qf9Var.sendMessage(qf9Var.obtainMessage(18, yedVar));
                     }
                 }
-                return true;
+            }
         }
-    }
-
-    public xed(TaskCompletionSource taskCompletionSource) {
-        super("com.google.android.gms.auth.api.identity.internal.IBeginSignInCallback", (byte) 2);
-        this.c = taskCompletionSource;
     }
 }

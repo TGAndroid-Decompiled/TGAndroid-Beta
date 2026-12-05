@@ -1,4 +1,4 @@
 package defpackage;
-public interface sb1 extends nr7 {
+public interface sb1 extends at7 {
     void a(Throwable th);
 }

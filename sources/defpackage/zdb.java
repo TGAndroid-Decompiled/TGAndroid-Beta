@@ -1,35 +1,26 @@
 package defpackage;
-public final class zdb implements Runnable {
-    public final byte a;
-    public final feb b;
 
-    public zdb(feb febVar, byte b) {
-        this.a = b;
-        this.b = febVar;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
+public final class zdb extends ImageReceiver {
+    public final Runnable[] K1;
+    public final nw0 L1;
+
+    public zdb(Runnable[] runnableArr, nw0 nw0Var) {
+        super(null);
+        this.K1 = runnableArr;
+        this.L1 = nw0Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        feb febVar = this.b;
-        switch (b) {
-            case 0:
-                febVar.b();
-                return;
-            case 1:
-                pl.e3(new zdb(febVar, (byte) 0));
-                return;
-            case 2:
-                febVar.dismiss();
-                return;
-            default:
-                bn9 bn9Var = febVar.I;
-                if (bn9Var != null) {
-                    bn9Var.a(null);
-                    febVar.I = null;
-                }
-                febVar.dismiss();
-                return;
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        boolean h0 = super.h0(drawable, str, i, z, i2);
+        Runnable runnable = this.K1[0];
+        if (runnable != null) {
+            pl.r(runnable);
+            ((xdb) this.L1.d).run();
         }
+        pl.e3(new icb(this, (byte) 5));
+        return h0;
     }
 }

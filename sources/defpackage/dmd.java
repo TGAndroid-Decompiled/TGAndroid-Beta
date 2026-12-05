@@ -1,6 +1,3 @@
 package defpackage;
-public final class dmd {
-    public int a;
-    public long b;
-    public Object c;
+public final class dmd extends bcd implements omd {
 }

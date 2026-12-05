@@ -70,7 +70,7 @@ public final class mk0 {
                         break;
                     }
                 }
-                if (user != null && !mhc.D(user)) {
+                if (user != null && !bjc.D(user)) {
                     arrayList.add(user);
                 }
             } else {

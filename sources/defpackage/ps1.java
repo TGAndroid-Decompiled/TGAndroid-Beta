@@ -1,50 +1,76 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ps1 extends ow1 {
-    public final cw1 d;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+public final class ps1 extends mw1 {
+    public fg0 e;
+    public int f;
+    public final boolean h;
+    public final bw1 n;
 
-    public ps1(cw1 cw1Var, Context context) {
+    public ps1(bw1 bw1Var, Context context, boolean z) {
         super(context);
-        this.d = cw1Var;
+        this.n = bw1Var;
+        this.h = z;
     }
 
     @Override
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        cw1 cw1Var = this.d;
-        os1 os1Var = cw1Var.a0;
-        if (os1Var != null) {
-            os1Var.invalidate();
-        }
-        if (getVisibility() != 8) {
-            cw1Var.G7(true);
-            FrameLayout frameLayout = cw1Var.R;
-            if (frameLayout != null) {
-                frameLayout.setTranslationY(f);
+    public final void d() {
+        int i;
+        try {
+            int themedColor = this.n.getThemedColor(lvb.nf);
+            if (this.e != null) {
+                Drawable background = getBackground();
+                Drawable drawable = this.e;
+                if (background == drawable) {
+                    if (themedColor != this.f) {
+                        lvb.F1(drawable, 436207615 & themedColor, true);
+                    }
+                    if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
+                        getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+                    }
+                    this.f = themedColor;
+                    if (getTextView() == null && getTextView().getCurrentTextColor() != themedColor) {
+                        getTextView().setTextColor(themedColor);
+                        return;
+                    }
+                }
             }
-            cw1Var.N7();
-            cw1Var.P7();
-            View view = cw1Var.fragmentView;
-            if (view != null) {
-                view.invalidate();
+            if (this.h) {
+                i = pl.M(4.0f);
+            } else {
+                i = 0;
             }
+            int i2 = i;
+            fg0 W = lvb.W(pl.M(19.0f), themedColor & 436207615, i2, pl.M(3.0f), 0, pl.M(3.0f));
+            this.e = W;
+            setBackground(W);
+            if (getImageView() != null) {
+                getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            this.f = themedColor;
+            if (getTextView() == null) {
+            }
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
     }
 
     @Override
-    public final void setVisibility(int i) {
-        FrameLayout frameLayout;
-        super.setVisibility(i);
-        if (i == 8 && (frameLayout = this.d.R) != null) {
-            frameLayout.setTranslationY(0.0f);
+    public final void setEditButton(boolean z) {
+        int i;
+        super.setEditButton(z);
+        if (this.h) {
+            TextView textView = getTextView();
+            if (z) {
+                i = pl.M(116.0f);
+            } else {
+                i = Integer.MAX_VALUE;
+            }
+            textView.setMaxWidth(i);
         }
     }
 }

@@ -5,12 +5,12 @@ import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 public final class z91 extends FragmentContextView {
-    public final byte X0 = 0;
+    public final byte X0 = 1;
     public final e Y0;
 
-    public z91(r5c r5cVar, Context context, r5c r5cVar2) {
-        super(context, r5cVar2, null, false, null);
-        this.Y0 = r5cVar;
+    public z91(f7c f7cVar, Context context, f7c f7cVar2) {
+        super(context, f7cVar2, null, false, null);
+        this.Y0 = f7cVar;
     }
 
     @Override
@@ -21,27 +21,27 @@ public final class z91 extends FragmentContextView {
         switch (b) {
             case 0:
                 ja1 ja1Var = (ja1) eVar;
-                vl3 vl3Var = ja1Var.I;
+                ul3 ul3Var = ja1Var.I;
                 FrameLayout frameLayout = ja1Var.J;
                 if (i == 0) {
                     z = true;
                 }
-                vl3Var.j(frameLayout, z, true);
+                ul3Var.j(frameLayout, z, true);
                 return;
             default:
-                r5c r5cVar = (r5c) eVar;
-                vl3 vl3Var2 = r5cVar.V0;
-                FrameLayout frameLayout2 = r5cVar.G0;
+                f7c f7cVar = (f7c) eVar;
+                ul3 ul3Var2 = f7cVar.V0;
+                FrameLayout frameLayout2 = f7cVar.G0;
                 if (i == 0) {
                     z = true;
                 }
-                vl3Var2.j(frameLayout2, z, true);
+                ul3Var2.j(frameLayout2, z, true);
                 return;
         }
     }
 
-    public z91(ja1 ja1Var, Context context, ja1 ja1Var2, x91 x91Var, stb stbVar) {
-        super(context, ja1Var2, x91Var, false, stbVar);
+    public z91(ja1 ja1Var, Context context, ja1 ja1Var2, x91 x91Var, hvb hvbVar) {
+        super(context, ja1Var2, x91Var, false, hvbVar);
         this.Y0 = ja1Var;
     }
 }

@@ -1,170 +1,71 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import androidx.recyclerview.widget.RecyclerView;
-public final class l99 extends fd9 {
-    public boolean a;
-    public boolean b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final s99 e;
+import android.os.Bundle;
+public abstract class l99 {
+    public static final String a;
 
-    public l99(s99 s99Var) {
-        this.e = s99Var;
+    static {
+        String str = wjc.a;
+        a = "0";
     }
 
-    public static ValueAnimator c(float f, float f2, mv2 mv2Var, Runnable runnable) {
-        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration(Math.abs(f2 - f) * 150.0f);
-        duration.addUpdateListener(new p89(mv2Var, (byte) 3));
-        duration.addListener(new kb8(runnable, (byte) 28));
-        duration.start();
-        return duration;
+    public static l99 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        boolean z = false;
+        boolean z2 = true;
+        if (i != 0) {
+            if (i != 1) {
+                if (i != 2) {
+                    if (i == 3) {
+                        String str2 = xyb.d;
+                        if (bundle.getInt(str, -1) != 3) {
+                            z2 = false;
+                        }
+                        q4f.f(z2);
+                        if (bundle.getBoolean(xyb.d, false)) {
+                            return new xyb(bundle.getBoolean(xyb.e, false));
+                        }
+                        return new xyb();
+                    }
+                    zf6.i(io9.j(i, "Unknown RatingType: "));
+                    return null;
+                }
+                String str3 = l2b.d;
+                if (bundle.getInt(str, -1) == 2) {
+                    z = true;
+                }
+                q4f.f(z);
+                int i2 = bundle.getInt(l2b.d, 5);
+                float f = bundle.getFloat(l2b.e, -1.0f);
+                if (f == -1.0f) {
+                    return new l2b(i2);
+                }
+                return new l2b(i2, f);
+            }
+            String str4 = cd8.c;
+            if (bundle.getInt(str, -1) == 1) {
+                z = true;
+            }
+            q4f.f(z);
+            float f2 = bundle.getFloat(cd8.c, -1.0f);
+            if (f2 == -1.0f) {
+                return new cd8();
+            }
+            return new cd8(f2);
+        }
+        String str5 = yj5.d;
+        if (bundle.getInt(str, -1) != 0) {
+            z2 = false;
+        }
+        q4f.f(z2);
+        if (bundle.getBoolean(yj5.d, false)) {
+            return new yj5(bundle.getBoolean(yj5.e, false));
+        }
+        return new yj5();
     }
 
-    @Override
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        float f;
-        s99 s99Var = this.e;
-        fh2 fh2Var = s99Var.a0;
-        boolean z2 = false;
-        if (fh2Var.K0() != 0) {
-            z = true;
-        } else {
-            z = false;
-        }
-        float f2 = 0.0f;
-        if (z != this.a) {
-            ValueAnimator valueAnimator = this.c;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f3 = s99Var.r;
-            if (z) {
-                f = 1.0f;
-            } else {
-                f = 0.0f;
-            }
-            this.c = c(f3, f, new mv2(this) {
-                public final l99 b;
+    public abstract boolean b();
 
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    l99 l99Var = this.b;
-                    Float f4 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            s99 s99Var2 = l99Var.e;
-                            Paint paint = s99Var2.h;
-                            float floatValue = f4.floatValue();
-                            s99Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            s99Var2.invalidate();
-                            return;
-                        default:
-                            s99 s99Var3 = l99Var.e;
-                            Paint paint2 = s99Var3.n;
-                            float floatValue2 = f4.floatValue();
-                            s99Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            s99Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final l99 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    l99 l99Var = this.b;
-                    switch (b) {
-                        case 0:
-                            l99Var.c = null;
-                            return;
-                        default:
-                            l99Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.a = z;
-        }
-        if (fh2Var.M0() != s99Var.b0.b() - 1) {
-            z2 = true;
-        }
-        if (z2 != this.b) {
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            float f4 = s99Var.s;
-            if (z2) {
-                f2 = 1.0f;
-            }
-            this.d = c(f4, f2, new mv2(this) {
-                public final l99 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void accept(Object obj) {
-                    byte b = r2;
-                    l99 l99Var = this.b;
-                    Float f42 = (Float) obj;
-                    switch (b) {
-                        case 0:
-                            s99 s99Var2 = l99Var.e;
-                            Paint paint = s99Var2.h;
-                            float floatValue = f42.floatValue();
-                            s99Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            s99Var2.invalidate();
-                            return;
-                        default:
-                            s99 s99Var3 = l99Var.e;
-                            Paint paint2 = s99Var3.n;
-                            float floatValue2 = f42.floatValue();
-                            s99Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            s99Var3.invalidate();
-                            return;
-                    }
-                }
-            }, new Runnable(this) {
-                public final l99 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override
-                public final void run() {
-                    byte b = r2;
-                    l99 l99Var = this.b;
-                    switch (b) {
-                        case 0:
-                            l99Var.c = null;
-                            return;
-                        default:
-                            l99Var.d = null;
-                            return;
-                    }
-                }
-            });
-            this.b = z2;
-        }
-    }
+    public abstract Bundle c();
 }

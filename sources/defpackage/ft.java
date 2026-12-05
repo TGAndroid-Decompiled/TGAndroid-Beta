@@ -3,7 +3,7 @@ package defpackage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-public abstract class ft extends fyd {
+public abstract class ft extends vzd {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -67,7 +67,7 @@ public abstract class ft extends fyd {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            bjb.a(sb, obj, null);
+            okb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -82,11 +82,11 @@ public abstract class ft extends fyd {
                 ArrayList arrayList = new ArrayList(jArr.length);
                 int length2 = jArr.length;
                 while (i < length2) {
-                    i = t5f.c(i, 1, jArr[i], arrayList);
+                    i = iwe.c(i, 1, jArr[i], arrayList);
                 }
                 return arrayList;
             }
-            return ln2.a(Long.valueOf(jArr[0]));
+            return kn2.a(Long.valueOf(jArr[0]));
         }
         return b54.a;
     }
@@ -98,7 +98,7 @@ public abstract class ft extends fyd {
             if (length != 1) {
                 return new ArrayList(new ws(objArr));
             }
-            return ln2.a(objArr[0]);
+            return kn2.a(objArr[0]);
         }
         return b54.a;
     }

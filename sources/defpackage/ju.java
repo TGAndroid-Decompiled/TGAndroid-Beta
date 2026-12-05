@@ -8,7 +8,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class ju extends u3d {
+public final class ju extends k5d {
     public final o C0;
 
     public ju(o oVar, Activity activity) {
@@ -17,65 +17,65 @@ public final class ju extends u3d {
     }
 
     @Override
-    public final h4d getInstantViewLoader() {
+    public final w5d getInstantViewLoader() {
         m mVar = this.C0.v0[0];
         if (!mVar.e()) {
-            h4d h4dVar = mVar.F;
-            if (h4dVar != null) {
-                h4dVar.a();
-                h4d h4dVar2 = mVar.F;
-                TLRPC.TL_webPage tL_webPage = h4dVar2.j;
+            w5d w5dVar = mVar.F;
+            if (w5dVar != null) {
+                w5dVar.a();
+                w5d w5dVar2 = mVar.F;
+                TLRPC.TL_webPage tL_webPage = w5dVar2.j;
                 if (tL_webPage != null) {
-                    j4d.o(tL_webPage);
-                    h4dVar2.j = null;
+                    y5d.o(tL_webPage);
+                    w5dVar2.j = null;
                 }
                 mVar.F = null;
                 return null;
             }
         } else {
             lw0 webView = mVar.getWebView();
-            h4d h4dVar3 = mVar.F;
+            w5d w5dVar3 = mVar.F;
             if (webView == null) {
-                if (h4dVar3 != null) {
-                    h4dVar3.a();
-                    h4d h4dVar4 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage2 = h4dVar4.j;
+                if (w5dVar3 != null) {
+                    w5dVar3.a();
+                    w5d w5dVar4 = mVar.F;
+                    TLRPC.TL_webPage tL_webPage2 = w5dVar4.j;
                     if (tL_webPage2 != null) {
-                        j4d.o(tL_webPage2);
-                        h4dVar4.j = null;
+                        y5d.o(tL_webPage2);
+                        w5dVar4.j = null;
                     }
                     mVar.F = null;
                 }
-            } else if (h4dVar3 != null && (h4dVar3.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
+            } else if (w5dVar3 != null && (w5dVar3.f != mVar.getWebView().b || mVar.F.e != mVar.getWebView().getProgress())) {
                 mVar.F.d(mVar.getWebView());
                 return mVar.F;
             } else if (mVar.F != null && TextUtils.equals(mVar.getWebView().getUrl(), mVar.F.d)) {
                 return mVar.F;
             } else {
-                h4d h4dVar5 = mVar.F;
-                if (h4dVar5 != null) {
-                    h4dVar5.a();
-                    h4d h4dVar6 = mVar.F;
-                    TLRPC.TL_webPage tL_webPage3 = h4dVar6.j;
+                w5d w5dVar5 = mVar.F;
+                if (w5dVar5 != null) {
+                    w5dVar5.a();
+                    w5d w5dVar6 = mVar.F;
+                    TLRPC.TL_webPage tL_webPage3 = w5dVar6.j;
                     if (tL_webPage3 != null) {
-                        j4d.o(tL_webPage3);
-                        h4dVar6.j = null;
+                        y5d.o(tL_webPage3);
+                        w5dVar6.j = null;
                     }
                     mVar.F = null;
                 }
-                h4d h4dVar7 = new h4d(mVar.M.Y);
-                mVar.F = h4dVar7;
+                w5d w5dVar7 = new w5d(mVar.M.Y);
+                mVar.F = w5dVar7;
                 lw0 webView2 = mVar.getWebView();
-                if (!h4dVar7.b) {
-                    h4dVar7.b = true;
-                    h4dVar7.d = webView2.getUrl();
-                    h4dVar7.e = webView2.getProgress();
-                    h4dVar7.f = webView2.b;
-                    h4dVar7.l = j4d.e(webView2, new g4d(h4dVar7, (byte) 0));
+                if (!w5dVar7.b) {
+                    w5dVar7.b = true;
+                    w5dVar7.d = webView2.getUrl();
+                    w5dVar7.e = webView2.getProgress();
+                    w5dVar7.f = webView2.b;
+                    w5dVar7.l = y5d.e(webView2, new v5d(w5dVar7, (byte) 0));
                     TLRPC.TL_messages_getWebPage tL_messages_getWebPage = new TLRPC.TL_messages_getWebPage();
-                    tL_messages_getWebPage.url = h4dVar7.d;
+                    tL_messages_getWebPage.url = w5dVar7.d;
                     tL_messages_getWebPage.hash = 0;
-                    h4dVar7.k = ConnectionsManager.getInstance(h4dVar7.a).sendRequest(tL_messages_getWebPage, new iv9(h4dVar7, (byte) 27));
+                    w5dVar7.k = ConnectionsManager.getInstance(w5dVar7.a).sendRequest(tL_messages_getWebPage, new lt9(w5dVar7, (byte) 29));
                 }
                 return mVar.F;
             }
@@ -112,10 +112,10 @@ public final class ju extends u3d {
             wt0 wt0Var = this.c0;
             if (z) {
                 int i = this.d0;
-                int i2 = mka.l0;
+                int i2 = tla.l0;
                 if (i != i2) {
                     this.d0 = i2;
-                    wt0Var.setHint(qf6.a0(null, null, 2131754344, m1a.a().a));
+                    wt0Var.setHint(ag6.a0(null, null, 2131754344, s2a.a().a));
                 }
             }
             wt0Var.setVisibility(0);
@@ -132,19 +132,19 @@ public final class ju extends u3d {
             }
             ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f2);
             this.x0 = ofFloat;
-            ofFloat.addUpdateListener(new t2c(this, (byte) 25));
-            this.x0.addListener(new t6a((byte) 18, this, z));
-            this.x0.setInterpolator(k63.h);
+            ofFloat.addUpdateListener(new wwb(this, (byte) 29));
+            this.x0.addListener(new b8a((byte) 18, this, z));
+            this.x0.setInterpolator(j63.h);
             this.x0.setDuration(360L);
             this.x0.start();
-            pl.r(new n3d(this, (byte) 0));
-            n3d n3dVar = new n3d(this, (byte) 0);
+            pl.r(new c5d(this, (byte) 0));
+            c5d c5dVar = new c5d(this, (byte) 0);
             if (this.a0) {
                 j = 100;
             } else {
                 j = 0;
             }
-            pl.f3(n3dVar, j);
+            pl.f3(c5dVar, j);
         }
         fb fbVar = this.C0.j0;
         if (fbVar != null) {

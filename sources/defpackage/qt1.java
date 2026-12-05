@@ -1,52 +1,63 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-public final class qt1 extends bf0 {
-    public final fva H;
-    private Path I;
-    public final float[] J;
+import java.util.ArrayList;
+public final class qt1 implements Runnable {
+    public final byte a;
+    public final boolean b;
+    public final int c;
+    public final Object d;
+    public final Object e;
 
-    public qt1(Activity activity) {
-        super(activity);
-        this.H = new fva();
-        this.I = new Path();
-        this.J = new float[8];
+    public qt1(sw6 sw6Var, int i, boolean z, fkc fkcVar) {
+        this.a = (byte) 8;
+        this.d = sw6Var;
+        this.c = i;
+        this.b = z;
+        this.e = fkcVar;
     }
 
     @Override
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.r) {
-            canvas.save();
-            RectF rectF = pl.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            int[] iArr = this.a.X0;
-            float f = iArr[0];
-            float[] fArr = this.J;
-            fArr[1] = f;
-            fArr[0] = f;
-            float f2 = iArr[1];
-            fArr[3] = f2;
-            fArr[2] = f2;
-            float f3 = iArr[2];
-            fArr[5] = f3;
-            fArr[4] = f3;
-            float f4 = iArr[3];
-            fArr[7] = f4;
-            fArr[6] = f4;
-            this.I.rewind();
-            this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
-            canvas.clipPath(this.I);
-            int o = mo2.o(-1, 82);
-            fva fvaVar = this.H;
-            fvaVar.i(o);
-            fvaVar.setBounds(0, 0, getWidth(), getHeight());
-            fvaVar.draw(canvas);
-            canvas.restore();
-            invalidate();
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qt1.run():void");
+    }
+
+    public qt1(rt1 rt1Var, boolean z, ArrayList arrayList, int i) {
+        this.a = (byte) 0;
+        this.d = rt1Var;
+        this.b = z;
+        this.e = arrayList;
+        this.c = i;
+    }
+
+    public qt1(qua quaVar, boolean z, int i, ld2 ld2Var) {
+        this.a = (byte) 10;
+        this.d = quaVar;
+        this.b = z;
+        this.c = i;
+        this.e = ld2Var;
+    }
+
+    public qt1(Object obj, int i, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.c = i;
+        this.e = obj2;
+        this.b = z;
+    }
+
+    public qt1(Object obj, Object obj2, int i, boolean z, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.c = i;
+        this.b = z;
+    }
+
+    public qt1(Object obj, Object obj2, boolean z, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = i;
     }
 }

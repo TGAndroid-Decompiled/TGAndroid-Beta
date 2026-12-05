@@ -1,3 +1,6 @@
 package defpackage;
-public interface fv4 extends cv4 {
+public interface fv4 {
+    Object apply(Object obj);
+
+    boolean equals(Object obj);
 }

@@ -45,8 +45,8 @@ public final class pc1 extends Drawable {
         this.d = oc1Var2;
         this.e = false;
         ts0 ts0Var = new ts0(this, (byte) 21);
-        k63 k63Var = k63.h;
-        this.f = new um(ts0Var, 350L, k63Var, 0);
+        j63 j63Var = j63.h;
+        this.f = new um(ts0Var, 350L, j63Var, 0);
         this.g = new Path();
         this.i = 21.0f;
         this.s = new float[12];
@@ -58,11 +58,11 @@ public final class pc1 extends Drawable {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(pl.O(1.66f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        oc1Var.n(0.3f, 250L, k63Var);
+        oc1Var.n(0.3f, 250L, j63Var);
         oc1Var.x(pl.p1("fonts/num.otf"));
         oc1Var.w(pl.O(12.0f));
         oc1Var.b = 17;
-        oc1Var2.n(0.3f, 250L, k63Var);
+        oc1Var2.n(0.3f, 250L, j63Var);
         oc1Var2.x(pl.p1("fonts/num.otf"));
         oc1Var2.w(pl.O(12.0f));
         oc1Var2.b = 17;

@@ -1,54 +1,123 @@
 package defpackage;
 
+import android.content.Context;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-public final class s4c implements q02, mg7, lw7, dc9 {
-    public final r5c a;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.appcompat.widget.Toolbar;
+import java.util.ArrayList;
+public final class s4c implements i77 {
+    public o67 a;
+    public s67 b;
+    public final Toolbar c;
 
-    public s4c(r5c r5cVar) {
-        this.a = r5cVar;
+    public s4c(Toolbar toolbar) {
+        this.c = toolbar;
     }
 
     @Override
-    public final boolean b(TLRPC.TL_error tL_error) {
-        return this.a.K0(tL_error);
+    public final boolean b(jlb jlbVar) {
+        return false;
     }
 
     @Override
-    public final void e(boolean z, boolean z2) {
-        r5c r5cVar = this.a;
-        r5cVar.V0.j(r5cVar.S0.b(), z, z2);
+    public final boolean c() {
+        return false;
     }
 
     @Override
-    public final boolean mo17h(float f, float f2, int i, View view) {
-        return this.a.J0(view, f);
-    }
-
-    @Override
-    public final d9d p0(View view, d9d d9dVar) {
-        int i = d9dVar.a.f(519).d;
-        r5c r5cVar = this.a;
-        r5cVar.h1 = i;
-        n5c n5cVar = r5cVar.s0;
-        if (n5cVar != null) {
-            n5cVar.setPadding(0, 0, 0, i);
+    public final boolean d(s67 s67Var) {
+        Toolbar toolbar = this.c;
+        View view = toolbar.r;
+        if (view instanceof dn2) {
+            ((dn2) view).onActionViewCollapsed();
         }
-        u3c u3cVar = r5cVar.n;
-        if (u3cVar != null) {
-            ((TextView) u3cVar.d).setTranslationY((-r5cVar.h1) - r5cVar.g1);
+        toolbar.removeView(toolbar.r);
+        toolbar.removeView(toolbar.n);
+        toolbar.r = null;
+        ArrayList arrayList = toolbar.V;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            toolbar.addView((View) arrayList.get(size));
         }
-        r5cVar.h.setTranslationY(((-r5cVar.Y0) - r5cVar.h1) - r5cVar.g1);
-        r5cVar.C0();
-        return d9d.b;
+        arrayList.clear();
+        this.b = null;
+        toolbar.requestLayout();
+        s67Var.C = false;
+        s67Var.n.p(false);
+        toolbar.t();
+        return true;
     }
 
     @Override
-    public final void g() {
+    public final boolean i(s67 s67Var) {
+        Toolbar toolbar = this.c;
+        toolbar.c();
+        ViewParent parent = toolbar.n.getParent();
+        if (parent != toolbar) {
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(toolbar.n);
+            }
+            toolbar.addView(toolbar.n);
+        }
+        View actionView = s67Var.getActionView();
+        toolbar.r = actionView;
+        this.b = s67Var;
+        ViewParent parent2 = actionView.getParent();
+        if (parent2 != toolbar) {
+            if (parent2 instanceof ViewGroup) {
+                ((ViewGroup) parent2).removeView(toolbar.r);
+            }
+            t4c h = Toolbar.h();
+            h.a = (toolbar.E & 112) | 8388611;
+            h.b = (byte) 2;
+            toolbar.r.setLayoutParams(h);
+            toolbar.addView(toolbar.r);
+        }
+        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
+            View childAt = toolbar.getChildAt(childCount);
+            if (((t4c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
+                toolbar.removeViewAt(childCount);
+                toolbar.V.add(childAt);
+            }
+        }
+        toolbar.requestLayout();
+        s67Var.C = true;
+        s67Var.n.p(false);
+        View view = toolbar.r;
+        if (view instanceof dn2) {
+            ((dn2) view).onActionViewExpanded();
+        }
+        toolbar.t();
+        return true;
     }
 
     @Override
-    public final void l(float f) {
+    public final void j() {
+        if (this.b != null) {
+            o67 o67Var = this.a;
+            if (o67Var != null) {
+                int size = o67Var.f.size();
+                for (int i = 0; i < size; i++) {
+                    if (this.a.getItem(i) == this.b) {
+                        return;
+                    }
+                }
+            }
+            d(this.b);
+        }
+    }
+
+    @Override
+    public final void k(Context context, o67 o67Var) {
+        s67 s67Var;
+        o67 o67Var2 = this.a;
+        if (o67Var2 != null && (s67Var = this.b) != null) {
+            o67Var2.d(s67Var);
+        }
+        this.a = o67Var;
+    }
+
+    @Override
+    public final void f(o67 o67Var, boolean z) {
     }
 }

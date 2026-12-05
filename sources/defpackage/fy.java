@@ -11,19 +11,19 @@ import android.os.Trace;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-public final class fy implements jq6 {
+public final class fy implements uq6 {
     public final MediaCodec a;
     public final iy b;
-    public final lq6 c;
-    public final hm6 d;
+    public final wq6 c;
+    public final rm6 d;
     public boolean e;
     public byte f = 0;
 
-    public fy(MediaCodec mediaCodec, HandlerThread handlerThread, lq6 lq6Var, hm6 hm6Var) {
+    public fy(MediaCodec mediaCodec, HandlerThread handlerThread, wq6 wq6Var, rm6 rm6Var) {
         this.a = mediaCodec;
         this.b = new iy(handlerThread);
-        this.c = lq6Var;
-        this.d = hm6Var;
+        this.c = wq6Var;
+        this.d = rm6Var;
     }
 
     public static String o(int i, String str) {
@@ -41,8 +41,8 @@ public final class fy implements jq6 {
     }
 
     @Override
-    public final void a(int i, g63 g63Var, long j, int i2) {
-        this.c.a(i, g63Var, j, i2);
+    public final void a(int i, f63 f63Var, long j, int i2) {
+        this.c.a(i, f63Var, j, i2);
     }
 
     @Override
@@ -108,7 +108,7 @@ public final class fy implements jq6 {
         synchronized (iyVar.a) {
             iyVar.l++;
             Handler handler = iyVar.c;
-            String str = hic.a;
+            String str = wjc.a;
             handler.post(new c1(iyVar, (byte) 26));
         }
         this.a.start();
@@ -179,12 +179,12 @@ public final class fy implements jq6 {
     }
 
     @Override
-    public final void h(fxb fxbVar) {
+    public final void h(wyb wybVar) {
         iy iyVar = this.b;
         synchronized (iyVar.a) {
             iyVar.b();
             this.c.c();
-            fxbVar.run();
+            wybVar.run();
         }
     }
 
@@ -213,8 +213,8 @@ public final class fy implements jq6 {
     }
 
     @Override
-    public final void m(ar6 ar6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new cy(this, ar6Var, (byte) 0), handler);
+    public final void m(lr6 lr6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new cy(this, lr6Var, (byte) 0), handler);
     }
 
     @Override
@@ -224,7 +224,7 @@ public final class fy implements jq6 {
 
     public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
         boolean z;
-        hm6 hm6Var;
+        rm6 rm6Var;
         iy iyVar = this.b;
         HandlerThread handlerThread = iyVar.b;
         if (iyVar.c == null) {
@@ -232,7 +232,7 @@ public final class fy implements jq6 {
         } else {
             z = false;
         }
-        v2f.p(z);
+        q4f.p(z);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -245,8 +245,8 @@ public final class fy implements jq6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (hm6Var = this.d) != null) {
-            hm6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (rm6Var = this.d) != null) {
+            rm6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }

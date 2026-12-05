@@ -1,71 +1,21 @@
 package defpackage;
 
-import android.view.View;
-public final class gra implements ya6, vg3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
-
-    public gra(View view) {
-        this.a = view;
+import java.util.ArrayList;
+import java.util.List;
+public abstract class gra {
+    public Object a(List list) {
+        return null;
     }
 
-    @Override
-    public final void a() {
-        View view = this.a;
-        if (!hra.g(view)) {
-            if (view instanceof ira) {
-                ((ira) view).X();
-            } else {
-                view.setVisibility(8);
-            }
-            c(1.0f, 1.0f);
-        }
+    public List b() {
+        return new ArrayList();
     }
 
-    @Override
-    public final int b(boolean z) {
-        return 0;
+    public Object c() {
+        return null;
     }
 
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
-            return;
-        }
-        int i = (f3 > 1.0f ? 1 : (f3 == 1.0f ? 0 : -1));
-        View view = this.a;
-        if (i == 0) {
-            this.e = view.getAlpha();
-        }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(pl.T1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
-    }
-
-    public final boolean equals(Object obj) {
-        if ((obj instanceof gra) && ((gra) obj).a == this.a) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override
-    public final int getWidth() {
-        return hra.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    public Object d(List list) {
+        return null;
     }
 }

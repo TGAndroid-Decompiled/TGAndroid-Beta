@@ -12,23 +12,23 @@ public final class nh implements ToLongFunction {
     public final long applyAsLong(Object obj) {
         switch (this.a) {
             case 0:
-                return ((u87) obj).a1();
+                return ((e97) obj).a1();
             case 1:
                 return Long.parseLong((String) obj);
             case 2:
-                return ((eu7) obj).e;
+                return ((pv7) obj).e;
             case 3:
-                return ((eu7) obj).e;
+                return ((pv7) obj).e;
             case 4:
-                u87 u87Var = ((m7b) obj).b;
-                if (u87Var == null) {
+                e97 e97Var = ((z8b) obj).b;
+                if (e97Var == null) {
                     return 0L;
                 }
-                return u87Var.k.date;
+                return e97Var.k.date;
             case 5:
-                return ((dzc) obj).I;
+                return ((s0d) obj).I;
             default:
-                return ((dzc) obj).J;
+                return ((s0d) obj).J;
         }
     }
 }

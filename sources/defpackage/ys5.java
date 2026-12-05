@@ -1,31 +1,36 @@
 package defpackage;
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-public final class ys5 extends FrameLayout {
-    public View a;
-    public TextView b;
-    public o79 c;
-    public LinearLayout d;
+import j$.util.Objects;
+public final class ys5 extends khc {
+    public int b;
+    public Object c;
+    public final khc d;
+
+    public ys5(khc khcVar) {
+        super((byte) 0);
+        this.d = khcVar;
+    }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(pl.M(80.0f), 1073741824));
+    public final boolean hasNext() {
+        if (this.b <= 0 && !this.d.hasNext()) {
+            return false;
+        }
+        return true;
     }
 
-    public void setGravity(int i) {
-        this.b.setGravity(i);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        uub.q(textView);
-        textView.setTextColor(i);
+    @Override
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            cx7 cx7Var = (cx7) this.d.next();
+            this.c = cx7Var.a;
+            i = cx7Var.a();
+            this.b = i;
+        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

@@ -1,154 +1,79 @@
 package defpackage;
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
-public final class y9a extends View {
-    public final byte a = 0;
-    public final Paint b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+public final class y9a {
+    public final ImageReceiver a;
+    public int b;
+    public StaticLayout c;
+    public final TextPaint d;
+    public yaa e;
+    public final z9a f;
 
-    public y9a(Activity activity, stb stbVar) {
-        super(activity);
-        this.c = new dn0(380L, this, k63.h);
-        this.b = new Paint(1);
-        this.d = stbVar;
-        aec aecVar = new aec(true);
-        this.e = aecVar;
-        aecVar.setCallback(this);
-        aecVar.b(-1);
-        aecVar.i = true;
+    public y9a(z9a z9aVar) {
+        this.f = z9aVar;
+        ImageReceiver imageReceiver = new ImageReceiver(z9aVar);
+        this.a = imageReceiver;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        imageReceiver.A1 = true;
+        imageReceiver.q0(pl.M(6.0f));
+        textPaint.setColor(-1);
+        textPaint.setTextSize(pl.M(13.0f));
     }
 
-    @Override
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                super.onAttachedToWindow();
-                ((aec) this.e).d();
-                return;
-            default:
-                super.onAttachedToWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                super.onDetachedFromWindow();
-                ((aec) this.e).e();
-                return;
-            default:
-                super.onDetachedFromWindow();
-                return;
-        }
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        View[] viewPages;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                float width = getWidth() / 2.0f;
-                float height = getHeight() / 2.0f;
-                super.onDraw(canvas);
-                int v0 = wtb.v0(wtb.Pe, (stb) obj);
-                Paint paint = this.b;
-                paint.setColor(v0);
-                canvas.drawCircle(width, height, pl.M(19.0f), paint);
-                float f = ((dn0) obj2).e;
-                float f2 = 1.0f - f;
-                if (f2 > 0.0f) {
-                    dt3.b(canvas, (aec) obj3, f2 * 1.35f);
-                    invalidate();
-                }
-                if (f > 0.0f) {
-                    float M = pl.M(6.666f) * f;
-                    float M2 = pl.M(2.666f) * f;
-                    canvas.drawRoundRect(width - M, height - M, width + M, height + M, M2, M2, wtb.l0(-1));
-                    return;
-                }
-                return;
-            default:
-                awc awcVar = (awc) obj3;
-                int T0 = awcVar.T0();
-                Paint paint2 = this.b;
-                paint2.setColor(T0);
-                ViewGroup viewGroup = awcVar.S1;
-                int[] iArr = (int[]) obj2;
-                viewGroup.getLocationInWindow(iArr);
-                int[] iArr2 = (int[]) obj;
-                getLocationInWindow(iArr2);
-                float f3 = iArr[0] - iArr2[0];
-                View view = ((woc) viewGroup).getViewPages()[0];
-                if (view != null) {
-                    i2 = view.getPaddingLeft();
-                    i = view.getPaddingRight();
+    public final void a(int i) {
+        z9a z9aVar = this.f;
+        ArrayList arrayList = z9aVar.F;
+        if (i >= 0 && i < arrayList.size()) {
+            this.e = (yaa) arrayList.get(i);
+            boolean z = z9aVar.w;
+            ImageReceiver imageReceiver = this.a;
+            if (z) {
+                imageReceiver.I();
+            }
+            yaa yaaVar = this.e;
+            TL_stories.StoryItem storyItem = yaaVar.a;
+            if (storyItem != null) {
+                deb.x(imageReceiver, storyItem);
+            } else {
+                ldb ldbVar = yaaVar.b;
+                h55[] h55VarArr = deb.a;
+                if (ldbVar.c.K) {
+                    imageReceiver.Z(lr5.g(ldbVar.f), "320_180", null, null, null, 0L, null, null, 0);
                 } else {
-                    i = 0;
-                    i2 = 0;
+                    imageReceiver.Z(lr5.g(ldbVar.e), "320_180", null, null, null, 0L, null, null, 0);
                 }
-                canvas.save();
-                canvas.clipRect(i2 + f3, 0.0f, (f3 + viewGroup.getWidth()) - i, getHeight());
-                for (View view2 : ((woc) viewGroup).getViewPages()) {
-                    if (view2 != null && view2.getVisibility() == 0) {
-                        canvas.save();
-                        canvas.translate(view2.getLeft() + (iArr[0] - iArr2[0]), view2.getTop() + (iArr[1] - iArr2[1]));
-                        canvas.concat(view2.getMatrix());
-                        canvas.drawRect(view2.getPaddingLeft(), 0.0f, view2.getWidth() - view2.getPaddingRight(), pl.M(100.0f) + view2.getHeight(), paint2);
-                        canvas.restore();
-                    }
-                }
-                canvas.restore();
-                return;
+            }
+            b();
         }
     }
 
-    @Override
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                dt3.d((aec) this.e, i / 2.0f, i2 / 2.0f, 17);
-                return;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                return;
+    public final void b() {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        TL_stories.StoryItem storyItem = this.e.a;
+        if (storyItem != null) {
+            z9a.a(spannableStringBuilder, storyItem.views, false);
         }
-    }
-
-    @Override
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                if (!super.verifyDrawable(drawable) && (drawable != ((aec) this.e) || ((dn0) this.c).f)) {
-                    return false;
-                }
-                return true;
-            default:
-                return super.verifyDrawable(drawable);
+        if (spannableStringBuilder.length() == 0) {
+            this.c = null;
+            return;
         }
-    }
-
-    public y9a(awc awcVar, Context context) {
-        super(context);
-        this.e = awcVar;
-        this.b = new Paint(1);
-        this.c = new int[2];
-        this.d = new int[2];
+        z9a z9aVar = this.f;
+        int i = (int) (z9aVar.K + 1.0f);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        TextPaint textPaint = this.d;
+        StaticLayout c = u7b.c(spannableStringBuilder, textPaint, i, alignment, 0.0f, null, Integer.MAX_VALUE, 1, true);
+        this.c = c;
+        if (c.getLineCount() > 1) {
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("");
+            z9a.a(spannableStringBuilder2, this.e.a.views, true);
+            this.c = u7b.c(spannableStringBuilder2, textPaint, (int) (z9aVar.K + 1.0f), alignment, 0.0f, null, Integer.MAX_VALUE, 2, true);
+        }
     }
 }

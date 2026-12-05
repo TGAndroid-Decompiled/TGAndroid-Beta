@@ -19,8 +19,8 @@ public final class j14 implements TransformationMethod {
         if (transformationMethod != null) {
             charSequence = transformationMethod.getTransformation(charSequence, view);
         }
-        if (charSequence != null && kz3.a().b() == 1) {
-            kz3 a = kz3.a();
+        if (charSequence != null && lz3.a().b() == 1) {
+            lz3 a = lz3.a();
             a.getClass();
             return a.e(0, charSequence.length(), charSequence);
         }

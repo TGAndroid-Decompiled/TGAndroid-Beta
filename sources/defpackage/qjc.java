@@ -1,37 +1,21 @@
 package defpackage;
+public final class qjc implements Runnable {
+    public final byte a;
+    public final rjc b;
+    public final String c;
+    public final boolean d;
+    public final boolean e;
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-public final class qjc extends Drawable.ConstantState {
-    public int a;
-    public pjc b;
-    public ColorStateList c;
-    public PorterDuff.Mode d;
-    public boolean e;
-    public Bitmap f;
-    public ColorStateList g;
-    public PorterDuff.Mode h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public Paint l;
-
-    @Override
-    public int getChangingConfigurations() {
-        return this.a;
+    public qjc(rjc rjcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = rjcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
     @Override
-    public final Drawable newDrawable() {
-        return new sjc(this);
-    }
-
-    @Override
-    public final Drawable newDrawable(Resources resources) {
-        return new sjc(this);
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.qjc.run():void");
     }
 }

@@ -1,15 +1,18 @@
 package defpackage;
-public final class jtd {
-    public static final jtd a;
-    public static final jtd[] b;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class jtd {
+    public static final int a = 0;
 
     static {
-        ?? r0 = new Enum("DEFAULT", 0);
-        a = r0;
-        b = new jtd[]{r0, new Enum("SIGNED", 1), new Enum("FIXED", 2)};
+        jtd.class.getClassLoader();
     }
 
-    public static jtd[] values() {
-        return (jtd[]) b.clone();
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

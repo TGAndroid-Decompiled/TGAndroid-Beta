@@ -1,12 +1,35 @@
 package defpackage;
-public interface fmc {
-    public static final jqf C = new jqf((byte) 28);
 
-    void a(imc imcVar);
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
+public final class fmc implements Runnable {
+    public final byte a;
+    public final VideoEncodingService b;
 
-    void onFirstFrameRendered();
+    public fmc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
+    }
 
-    void p();
-
-    void y();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                return;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                bt6 bt6Var = MediaController.z().b0;
+                if (bt6Var != null) {
+                    videoEncodingService.a(bt6Var);
+                    return;
+                } else {
+                    videoEncodingService.stopSelf();
+                    return;
+                }
+        }
+    }
 }

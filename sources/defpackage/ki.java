@@ -15,7 +15,7 @@ public final class ki extends LinearLayout {
     public final View c;
     public final View d;
 
-    public ki(Context context, stb stbVar) {
+    public ki(Context context, hvb hvbVar) {
         super(context);
         TextView textView = new TextView(context);
         this.c = textView;
@@ -23,12 +23,12 @@ public final class ki extends LinearLayout {
         this.d = imageView;
         setOrientation(1);
         setGravity(17);
-        addView(imageView, sye.o(-2, -2));
-        uub.X(textView, wtb.z6, stbVar);
+        addView(imageView, j0f.o(-2, -2));
+        jwb.X(textView, lvb.z6, hvbVar);
         textView.setGravity(17);
         textView.setTextSize(1, 17.0f);
         textView.setPadding(pl.M(40.0f), 0, pl.M(40.0f), pl.M(128.0f));
-        addView(textView, sye.t(-2, -2, 17, 0, 24, 0, 0));
+        addView(textView, j0f.t(-2, -2, 17, 0, 24, 0, 0));
     }
 
     @Override

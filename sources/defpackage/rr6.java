@@ -1,185 +1,81 @@
 package defpackage;
 
-import android.graphics.SurfaceTexture;
 import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
-public final class rr6 implements klc {
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+public final class rr6 implements Runnable {
     public final byte a;
     public final int b;
-    public final u87 c;
-    public final MediaController d;
+    public final long c;
+    public final int d;
+    public final Object e;
 
-    public rr6(MediaController mediaController, int i, u87 u87Var, byte b) {
+    public rr6(Object obj, int i, long j, int i2, byte b) {
         this.a = b;
-        this.d = mediaController;
+        this.e = obj;
         this.b = i;
-        this.c = u87Var;
+        this.c = j;
+        this.d = i2;
     }
 
     @Override
-    public final void onError(mlc mlcVar, Exception exc) {
+    public final void run() {
         switch (this.a) {
             case 0:
-                return;
-            default:
-                ve4.g(exc, true);
-                return;
-        }
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        switch (this.a) {
-            case 0:
-                return;
-            default:
+                MediaController mediaController = (MediaController) this.e;
+                int i = this.b;
+                long j = this.c;
+                int i2 = this.d;
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                MediaController mediaController = this.d;
-                mediaController.E();
-                vx vxVar = mediaController.M0;
-                if (vxVar != null && !vxVar.d) {
-                    mediaController.N0 = true;
-                    vxVar.setDrawingReady(true);
-                    mediaController.O0.setTag(1);
-                    return;
-                }
-                return;
-        }
-    }
-
-    @Override
-    public final void onSeekFinished(ck ckVar) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onSeekStarted(ck ckVar) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        byte b = this.a;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                MediaController mediaController = this.d;
-                ArrayList arrayList = mediaController.S0;
-                if (i2 == mediaController.n0) {
-                    u87 u87Var = this.c;
-                    if (i != 4 && ((i != 1 && i != 2) || !z || u87Var.b0 < 0.999f)) {
-                        mlc mlcVar = mediaController.j0;
-                        if (mlcVar != null && mediaController.u0 != 0.0f && (i == 3 || i == 1)) {
-                            mediaController.j0.p0((int) (((float) mlcVar.U()) * mediaController.u0), false);
-                            mediaController.u0 = 0.0f;
-                        }
-                    } else {
-                        u87Var.b0 = 1.0f;
-                        es7.f(u87Var.K1).k(149, Integer.valueOf(u87Var.f1()), 0);
-                        if (!mediaController.d0()) {
-                            if (!arrayList.isEmpty() && (arrayList.size() > 1 || !u87.R4(u87Var.k))) {
-                                mediaController.X(true);
-                            } else {
-                                mediaController.m(true, mediaController.D(), u87.R4(u87Var.k), false);
+                mediaController.H1 = null;
+                if (mediaController.I1) {
+                    MediaController.l0(true);
+                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
+                    mediaController.g1 = tL_document;
+                    tL_document.file_reference = new byte[0];
+                    tL_document.dc_id = Integer.MIN_VALUE;
+                    tL_document.id = tla.p();
+                    mediaController.g1.user_id = nic.h(i).e();
+                    mediaController.g1.mime_type = "audio/ogg";
+                    tla.x();
+                    try {
+                        s30 s30Var = new s30(a.b, ze4.A(1), new cs6(mediaController));
+                        mediaController.G1 = s30Var;
+                        if (s30Var.c()) {
+                            if (e21.a) {
+                                ef4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
+                                return;
                             }
+                            return;
                         }
-                    }
-                    if (mediaController.j0 != null && to.w()) {
-                        mediaController.j0.s0(true);
+                        throw new IllegalStateException("Unable to start AudioRecorderV2");
+                    } catch (Exception e) {
+                        ef4.e("AudioRecorderV2 failed", e);
+                        rt7.f(mediaController.i1).k(159, Integer.valueOf(mediaController.h1));
+                        mediaController.u(false);
                         return;
                     }
-                    return;
                 }
                 return;
             default:
-                MediaController mediaController2 = this.d;
-                if (i2 == mediaController2.n0) {
-                    mediaController2.L0(this.c, null, true, z, i);
+                ak7 ak7Var = (ak7) this.e;
+                int i3 = this.b;
+                long j2 = this.c;
+                int i4 = this.d;
+                try {
+                    SQLiteDatabase sQLiteDatabase = ak7Var.b;
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    SQLiteDatabase sQLiteDatabase2 = ak7Var.b;
+                    sQLiteDatabase2.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    ak7Var.p(e2, true);
                     return;
                 }
-                return;
         }
-    }
-
-    @Override
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                if (this.d.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
-                    return false;
-                }
-                PhotoViewer.r0().T2 = surfaceTexture;
-                return true;
-        }
-    }
-
-    @Override
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        float f2;
-        switch (this.a) {
-            case 0:
-                return;
-            default:
-                if (i2 == 0) {
-                    f2 = 1.0f;
-                } else {
-                    f2 = (i * f) / i2;
-                }
-                MediaController mediaController = this.d;
-                mediaController.P0 = f2;
-                vx vxVar = mediaController.M0;
-                if (vxVar != null) {
-                    vxVar.a(f2, 0);
-                    return;
-                }
-                return;
-        }
-    }
-
-    private final void b() {
-    }
-
-    private final void c(ck ckVar) {
-    }
-
-    private final void d(ck ckVar) {
-    }
-
-    private final void e(ck ckVar) {
-    }
-
-    private final void f(ck ckVar) {
-    }
-
-    private final void g(ck ckVar) {
-    }
-
-    private final void h(ck ckVar) {
-    }
-
-    private final void i(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void j(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override
-    public final void onRenderedFirstFrame(ck ckVar) {
-        byte b = this.a;
-    }
-
-    private final void a(mlc mlcVar, Exception exc) {
-    }
-
-    private final void k(int i, int i2, float f, int i3) {
     }
 }

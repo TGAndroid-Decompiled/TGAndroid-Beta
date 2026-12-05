@@ -39,7 +39,7 @@ public final class aj extends vn {
     public final void invalidate() {
         switch (this.s) {
             case 3:
-                if (!nm5.b(this)) {
+                if (!um5.b(this)) {
                     super.invalidate();
                     return;
                 }
@@ -91,7 +91,7 @@ public final class aj extends vn {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.s) {
             case 3:
-                if (nm5.b(this)) {
+                if (um5.b(this)) {
                     return;
                 }
                 super.invalidate(i, i2, i3, i4);

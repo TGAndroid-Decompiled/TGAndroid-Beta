@@ -1,37 +1,38 @@
 package defpackage;
 
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-public final class bg7 extends a81 {
-    public final ah7 e;
+public final class bg7 implements fkc {
+    public final byte a;
+    public final kh7 b;
 
-    public bg7(ah7 ah7Var) {
-        super(3600000);
-        this.e = ah7Var;
+    public bg7(kh7 kh7Var, byte b) {
+        this.a = b;
+        this.b = kh7Var;
     }
 
     @Override
-    public final void e(int i, Object obj, jic jicVar) {
-        Void r3 = (Void) obj;
-        pj7.a0(i).a.b(new fn3(i, jicVar, (byte) 28));
-    }
-
-    @Override
-    public final void f(int i, Object obj, long j, z71 z71Var) {
-        Void r2 = (Void) obj;
-        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
-        getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new qc((byte) 0), new ax4(z71Var, (byte) 21));
-    }
-
-    @Override
-    public final void g(int i, Object obj, Object obj2) {
-        Void r3 = (Void) obj;
-        pj7.a0(i).a.b(new fn3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
-    }
-
-    @Override
-    public final boolean j(Object obj) {
-        Void r1 = (Void) obj;
-        return false;
+    public final void a(Object obj) {
+        byte b = this.a;
+        kh7 kh7Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) obj;
+                if (kh7Var.Z4 != messages_availableeffects) {
+                    kh7Var.Z4 = messages_availableeffects;
+                    if (messages_availableeffects != null) {
+                        em.g(kh7Var.currentAccount).f(kh7Var.Z4.documents);
+                    }
+                    kh7Var.getNotificationCenter().k(221, new Object[0]);
+                }
+                kh7Var.Y4 = false;
+                return;
+            case 1:
+                pl.e3(new fd7(kh7Var, (TLRPC.TL_help_appConfig) obj, (byte) 0));
+                return;
+            default:
+                pl.e3(new zc7(kh7Var, (TL_account.TL_webBrowserSettings) obj, (byte) 1));
+                return;
+        }
     }
 }

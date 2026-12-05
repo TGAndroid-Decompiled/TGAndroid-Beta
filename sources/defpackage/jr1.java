@@ -1,21 +1,30 @@
 package defpackage;
+public final class jr1 extends n8 {
+    public final bw1 p;
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class jr1 extends p04 {
-    public final cw1 M1;
-
-    public jr1(cw1 cw1Var, e eVar, Activity activity, stb stbVar, ArrayList arrayList) {
-        super(eVar, activity, stbVar, arrayList);
-        this.M1 = cw1Var;
+    public jr1(bw1 bw1Var, hr1 hr1Var) {
+        super(hr1Var, -2, -2);
+        this.p = bw1Var;
     }
 
     @Override
     public final void dismiss() {
-        super.dismiss();
-        cw1 cw1Var = this.M1;
-        cw1Var.getClass();
-        cw1Var.y6(false, true, 0.0f);
+        d(true);
+        bw1 bw1Var = this.p;
+        if (bw1Var.i9 == this) {
+            bw1Var.i9 = null;
+            bw1Var.n9 = null;
+            bw1Var.m9 = null;
+            bw1Var.C0.R = true;
+            if (bw1Var.j9) {
+                bw1Var.y6(false, true, 0.0f);
+            } else {
+                bw1Var.j9 = true;
+            }
+            ns1 ns1Var = bw1Var.a0;
+            if (ns1Var != null && ns1Var.getEditField() != null) {
+                bw1Var.a0.getEditField().setAllowDrawCursor(true);
+            }
+        }
     }
 }

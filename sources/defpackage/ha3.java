@@ -1,26 +1,53 @@
 package defpackage;
-public final class ha3 extends ulb implements nu4 {
-    public Throwable a;
+public final class ha3 extends hnb implements jv4 {
+    public final byte a;
     public byte b;
-    public final oa3 c;
+    public boolean c;
+    public final na3 d;
+    public final int e;
+    public Object f;
 
-    public ha3(oa3 oa3Var, xy2 xy2Var) {
-        super(1, xy2Var);
-        this.c = oa3Var;
+    public ha3(na3 na3Var, int i, wy2 wy2Var, byte b) {
+        super(2, wy2Var);
+        this.a = b;
+        this.d = na3Var;
+        this.e = i;
     }
 
     @Override
-    public final xy2 create(xy2 xy2Var) {
-        return new ha3(this.c, xy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        byte b = this.a;
+        int i = this.e;
+        na3 na3Var = this.d;
+        switch (b) {
+            case 0:
+                ha3 ha3Var = new ha3(na3Var, i, wy2Var, (byte) 0);
+                ha3Var.c = ((Boolean) obj).booleanValue();
+                return ha3Var;
+            default:
+                ha3 ha3Var2 = new ha3(na3Var, i, wy2Var, (byte) 1);
+                ha3Var2.c = ((Boolean) obj).booleanValue();
+                return ha3Var2;
+        }
     }
 
     @Override
-    public final Object invoke(Object obj) {
-        return ((ha3) create((xy2) obj)).invokeSuspend(gfc.a);
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        vgc vgcVar = vgc.a;
+        Boolean bool = (Boolean) obj;
+        bool.booleanValue();
+        wy2 wy2Var = (wy2) obj2;
+        switch (b) {
+            case 0:
+                return ((ha3) create(bool, wy2Var)).invokeSuspend(vgcVar);
+            default:
+                return ((ha3) create(bool, wy2Var)).invokeSuspend(vgcVar);
+        }
     }
 
     @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r7) {
+    public final java.lang.Object invokeSuspend(java.lang.Object r10) {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.ha3.invokeSuspend(java.lang.Object):java.lang.Object");
     }
 }

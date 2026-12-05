@@ -1,18 +1,14 @@
 package defpackage;
 public abstract class aqd {
-    public static final bb4 a;
-    public static final bb4 b;
-    public static final bb4[] c;
-
-    static {
-        bb4 bb4Var = new bb4("GET_CREDENTIAL", 1L);
-        a = bb4Var;
-        bb4 bb4Var2 = new bb4("CREDENTIAL_REGISTRY", 1L);
-        bb4 bb4Var3 = new bb4("CLEAR_REGISTRY", 2L);
-        bb4 bb4Var4 = new bb4("CLEAR_CREATION_OPTIONS", 1L);
-        bb4 bb4Var5 = new bb4("CLEAR_CREDENTIAL_STATE", 1L);
-        bb4 bb4Var6 = new bb4("CREATE_CREDENTIAL", 3L);
-        b = bb4Var6;
-        c = new bb4[]{bb4Var, bb4Var2, bb4Var3, bb4Var4, bb4Var5, bb4Var6, new bb4("REGISTER_CREATION_OPTIONS", 1L), new bb4("REGISTER_EXPORT", 1L), new bb4("IMPORT_CREDENTIALS", 1L), new bb4("SIGNAL_CREDENTIAL_STATE", 1L), new bb4("CLEAR_EXPORT", 1L), new bb4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new bb4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new bb4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
-    }
+    public static final gn0 a = new gn0("experimental_settings_allowed");
+    public static final gn0 b = new gn0("audio_recorder_v2_enabled");
+    public static final m64 c = new m64("audio_recorder_noise_suppression", c40.a);
+    public static final m64 d = new m64("round_video_output_resolution", wv9.P480);
+    public static final m64 e = new m64("round_video_camera_resolution", sv9.a);
+    public static final m64 f = new m64("round_video_frame_rate", tv9.FPS_30);
+    public static final ov5 g = new Object();
+    public static final gn0 h = new gn0("round_video_composition");
+    public static final m64 i = new m64("round_video_last_camera", rv9.a);
+    public static final m64 j = new m64("header_done_button_style", psa.a);
+    public static final m64 k = new m64("header_done_button_shape", osa.b);
 }

@@ -1,46 +1,14 @@
 package defpackage;
-public final class lta implements yj7 {
-    public final float a;
-    public final short b;
-
-    public lta(float f, int i) {
-        this.a = f;
-        this.b = i;
+public final class lta extends hnb implements jv4 {
+    @Override
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new hnb(2, wy2Var);
     }
 
     @Override
-    public final er4 a() {
-        return null;
-    }
-
-    @Override
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && lta.class == obj.getClass()) {
-                lta ltaVar = (lta) obj;
-                if (this.a == ltaVar.a && this.b == ltaVar.b) {
-                    return true;
-                }
-                return false;
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override
-    public final void b(jx6 jx6Var) {
+    public final Object invoke(Object obj, Object obj2) {
+        vgc vgcVar = vgc.a;
+        ((lta) create((pp4) obj, (wy2) obj2)).invokeSuspend(vgcVar);
+        return vgcVar;
     }
 }

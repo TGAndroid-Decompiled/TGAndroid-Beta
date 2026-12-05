@@ -1,14 +1,16 @@
 package defpackage;
-public abstract class j4f {
-    public static final rj9 a(Throwable th) {
-        th.getClass();
-        return new rj9(th);
-    }
+public final class j4f {
+    public final Long a;
+    public final w5f b;
+    public final Boolean c;
+    public final Boolean d;
+    public final Boolean e;
 
-    public static final void b(Object obj) {
-        if (!(obj instanceof rj9)) {
-            return;
-        }
-        throw ((rj9) obj).a;
+    public j4f(rn2 rn2Var) {
+        this.a = (Long) rn2Var.b;
+        this.b = (w5f) rn2Var.c;
+        this.c = (Boolean) rn2Var.d;
+        this.d = (Boolean) rn2Var.e;
+        this.e = (Boolean) rn2Var.f;
     }
 }

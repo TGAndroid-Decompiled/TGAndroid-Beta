@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.SystemClock;
-public final class sz0 implements jw7 {
+public final class sz0 implements sx7 {
     public long a;
     public long b;
     public Object c;
@@ -14,24 +14,24 @@ public final class sz0 implements jw7 {
         } else {
             z = false;
         }
-        v2f.p(z);
+        q4f.p(z);
         this.a = j;
         this.b = j + i;
     }
 
     @Override
-    public final k4a D() {
+    public final s5a D() {
         boolean z;
         if (this.a != -1) {
             z = true;
         } else {
             z = false;
         }
-        v2f.p(z);
-        return new od0((zm4) this.c, this.a, (byte) 1);
+        q4f.p(z);
+        return new od0((in4) this.c, this.a, (byte) 1);
     }
 
-    public final xc4 a(int i, long j) {
+    public final hd4 a(int i, long j) {
         boolean z;
         String str;
         boolean z2;
@@ -48,13 +48,13 @@ public final class sz0 implements jw7 {
             }
             z |= z2;
         }
-        xc4 xc4Var = (xc4) this.c;
+        hd4 hd4Var = (hd4) this.c;
         if (z) {
             str = "opened";
         } else {
             str = "neighbour";
         }
-        return new xc4(xc4Var.a, xc4Var.b, str);
+        return new hd4(hd4Var.a, hd4Var.b, str);
     }
 
     public final void b(Exception exc) {
@@ -64,7 +64,7 @@ public final class sz0 implements jw7 {
             this.c = exc;
         }
         if (this.a == -9223372036854775807L) {
-            ((k50) ((jc3) this.d).r).getClass();
+            ((k50) ((ic3) this.d).r).getClass();
             synchronized (i50.s) {
                 if (i50.u > 0) {
                     z = true;
@@ -92,7 +92,7 @@ public final class sz0 implements jw7 {
     }
 
     @Override
-    public final long o(cd3 cd3Var) {
+    public final long o(bd3 bd3Var) {
         long j = this.b;
         if (j < 0) {
             return -1L;
@@ -104,8 +104,8 @@ public final class sz0 implements jw7 {
 
     @Override
     public final void p0(long j) {
-        long[] jArr = (long[]) ((o17) this.d).b;
-        this.b = jArr[hic.f(jArr, j, true)];
+        long[] jArr = (long[]) ((y17) this.d).b;
+        this.b = jArr[wjc.f(jArr, j, true)];
     }
 
     public sz0(Object obj, Object obj2, long j, long j2) {
@@ -115,8 +115,8 @@ public final class sz0 implements jw7 {
         this.b = j2;
     }
 
-    public sz0(jc3 jc3Var) {
-        this.d = jc3Var;
+    public sz0(ic3 ic3Var) {
+        this.d = ic3Var;
         this.a = -9223372036854775807L;
         this.b = -9223372036854775807L;
     }

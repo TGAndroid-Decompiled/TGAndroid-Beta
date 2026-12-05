@@ -162,7 +162,7 @@ public class TL_account {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.passkeys = Vector.deserialize(inputSerializedData, new hnb((byte) 10), z);
+            this.passkeys = Vector.deserialize(inputSerializedData, new uob((byte) 15), z);
         }
 
         @Override
@@ -662,7 +662,7 @@ public class TL_account {
             this.link = inputSerializedData.readString(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.entities = Vector.deserialize(inputSerializedData, new c37((byte) 23), z);
+                this.entities = Vector.deserialize(inputSerializedData, new m37((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.title = inputSerializedData.readString(z);
@@ -863,7 +863,7 @@ public class TL_account {
             this.flags = readInt32;
             this.open_now = TLObject.hasFlag(readInt32, 1);
             this.timezone_id = inputSerializedData.readString(z);
-            this.weekly_open = Vector.deserialize(inputSerializedData, new hnb((byte) 11), z);
+            this.weekly_open = Vector.deserialize(inputSerializedData, new uob((byte) 16), z);
         }
 
         @Override
@@ -1003,7 +1003,7 @@ public class TL_account {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.statuses = Vector.deserialize(inputSerializedData, new hnb((byte) 12), z);
+            this.statuses = Vector.deserialize(inputSerializedData, new uob((byte) 17), z);
         }
 
         @Override
@@ -1091,10 +1091,10 @@ public class TL_account {
             this.non_contacts = TLObject.hasFlag(this.flags, 8);
             this.exclude_selected = TLObject.hasFlag(this.flags, 32);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.users = Vector.deserialize(inputSerializedData, new enb((byte) 0), z);
+                this.users = Vector.deserialize(inputSerializedData, new rob((byte) 5), z);
             }
             if (TLObject.hasFlag(this.flags, 64)) {
-                this.exclude_users = Vector.deserialize(inputSerializedData, new enb((byte) 0), z);
+                this.exclude_users = Vector.deserialize(inputSerializedData, new rob((byte) 5), z);
             }
         }
 
@@ -1143,7 +1143,7 @@ public class TL_account {
             this.flags = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.entities = Vector.deserialize(inputSerializedData, new c37((byte) 23), z);
+                this.entities = Vector.deserialize(inputSerializedData, new m37((byte) 23), z);
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.title = inputSerializedData.readString(z);
@@ -1255,7 +1255,7 @@ public class TL_account {
             this.non_contacts = TLObject.hasFlag(this.flags, 8);
             this.exclude_selected = TLObject.hasFlag(this.flags, 32);
             if (TLObject.hasFlag(this.flags, 16)) {
-                this.users = Vector.deserialize(inputSerializedData, new enb((byte) 0), z);
+                this.users = Vector.deserialize(inputSerializedData, new rob((byte) 5), z);
             }
         }
 
@@ -1530,7 +1530,7 @@ public class TL_account {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.ringtones = Vector.deserialize(inputSerializedData, new bnb((byte) 24), z);
+            this.ringtones = Vector.deserialize(inputSerializedData, new oob((byte) 29), z);
         }
 
         @Override
@@ -1558,7 +1558,7 @@ public class TL_account {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.themes = Vector.deserialize(inputSerializedData, new hnb((byte) 13), z);
+            this.themes = Vector.deserialize(inputSerializedData, new uob((byte) 18), z);
         }
 
         @Override
@@ -1586,7 +1586,7 @@ public class TL_account {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.hash = inputSerializedData.readInt64(z);
-            this.wallpapers = Vector.deserialize(inputSerializedData, new hnb((byte) 14), z);
+            this.wallpapers = Vector.deserialize(inputSerializedData, new uob((byte) 19), z);
         }
 
         @Override
@@ -1621,8 +1621,8 @@ public class TL_account {
             this.flags = readInt32;
             this.open_external_browser = TLObject.hasFlag(readInt32, 1);
             this.display_close_button = TLObject.hasFlag(this.flags, 2);
-            this.external_exceptions = Vector.deserialize(inputSerializedData, new hnb((byte) 15), z);
-            this.inapp_exceptions = Vector.deserialize(inputSerializedData, new hnb((byte) 15), z);
+            this.external_exceptions = Vector.deserialize(inputSerializedData, new uob((byte) 20), z);
+            this.inapp_exceptions = Vector.deserialize(inputSerializedData, new uob((byte) 20), z);
             this.hash = inputSerializedData.readInt64(z);
         }
 
@@ -1669,9 +1669,9 @@ public class TL_account {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
             this.hash = inputSerializedData.readInt64(z);
-            this.themes = Vector.deserialize(inputSerializedData, new hnb((byte) 16), z);
-            this.chats = Vector.deserialize(inputSerializedData, new cqa((byte) 29), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.themes = Vector.deserialize(inputSerializedData, new uob((byte) 21), z);
+            this.chats = Vector.deserialize(inputSerializedData, new oob((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
@@ -1821,10 +1821,10 @@ public class TL_account {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.flags = inputSerializedData.readInt32(z);
-            this.required_types = Vector.deserialize(inputSerializedData, new hnb((byte) 0), z);
-            this.values = Vector.deserialize(inputSerializedData, new hnb((byte) 17), z);
-            this.errors = Vector.deserialize(inputSerializedData, new hnb((byte) 18), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.required_types = Vector.deserialize(inputSerializedData, new uob((byte) 5), z);
+            this.values = Vector.deserialize(inputSerializedData, new uob((byte) 22), z);
+            this.errors = Vector.deserialize(inputSerializedData, new uob((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
             if (TLObject.hasFlag(this.flags, 1)) {
                 this.privacy_policy_url = inputSerializedData.readString(z);
             }
@@ -1862,7 +1862,7 @@ public class TL_account {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.authorization_ttl_days = inputSerializedData.readInt32(z);
-            this.authorizations = Vector.deserialize(inputSerializedData, new hnb((byte) 19), z);
+            this.authorizations = Vector.deserialize(inputSerializedData, new uob((byte) 24), z);
         }
 
         @Override
@@ -1923,9 +1923,9 @@ public class TL_account {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.links = Vector.deserialize(inputSerializedData, new hnb((byte) 20), z);
-            this.chats = Vector.deserialize(inputSerializedData, new cqa((byte) 29), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.links = Vector.deserialize(inputSerializedData, new uob((byte) 25), z);
+            this.chats = Vector.deserialize(inputSerializedData, new oob((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
         }
 
         @Override
@@ -2081,8 +2081,8 @@ public class TL_account {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.connected_bots = Vector.deserialize(inputSerializedData, new hnb((byte) 21), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.connected_bots = Vector.deserialize(inputSerializedData, new uob((byte) 26), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
         }
 
         @Override
@@ -2110,8 +2110,8 @@ public class TL_account {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.contacts = Vector.deserialize(inputSerializedData, new hnb((byte) 22), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.contacts = Vector.deserialize(inputSerializedData, new uob((byte) 27), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
         }
 
         @Override
@@ -2316,7 +2316,7 @@ public class TL_account {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new hnb((byte) 17));
+            return Vector.TLDeserialize(inputSerializedData, i, z, new uob((byte) 22));
         }
 
         @Override
@@ -2561,7 +2561,7 @@ public class TL_account {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new hnb((byte) 14));
+            return Vector.TLDeserialize(inputSerializedData, i, z, new uob((byte) 19));
         }
 
         @Override
@@ -2709,12 +2709,12 @@ public class TL_account {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new hnb((byte) 23));
+            return Vector.TLDeserialize(inputSerializedData, i, z, new uob((byte) 28));
         }
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.id = Vector.deserialize(inputSerializedData, new enb((byte) 0), z);
+            this.id = Vector.deserialize(inputSerializedData, new rob((byte) 5), z);
         }
 
         @Override
@@ -2780,7 +2780,7 @@ public class TL_account {
 
         @Override
         public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new hnb((byte) 17));
+            return Vector.TLDeserialize(inputSerializedData, i, z, new uob((byte) 22));
         }
 
         @Override
@@ -2965,6 +2965,346 @@ public class TL_account {
             outputSerializedData.writeInt32(1046713180);
             this.client_data.serializeToStream(outputSerializedData);
             outputSerializedData.writeByteArray(this.attestation_object);
+        }
+    }
+
+    public static class inputSimBindDiagnosticEvent extends TLObject {
+        public static final int constructor = -900221194;
+        public int active_subscription_count;
+        public int background_seconds;
+        public int cached_state_age_seconds;
+        public int check_duration_ms;
+        public int client_date;
+        public String code_entry;
+        public String correlation_id;
+        public String event_id;
+        public int flags;
+        public String last_server_outcome;
+        public int local_bound_subscription_id;
+        public String network;
+        public String reason;
+        public String retriever_error;
+        public String retriever_result;
+        public inputSimInfo sim;
+        public boolean sim_changed;
+        public boolean sim_present;
+        public ArrayList<inputSimBindDiagnosticSubscription> subscriptions;
+        public String trigger;
+        public String ui_event;
+
+        public static inputSimBindDiagnosticEvent TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+            inputSimBindDiagnosticEvent inputsimbinddiagnosticevent;
+            if (-900221194 != i) {
+                inputsimbinddiagnosticevent = null;
+            } else {
+                inputsimbinddiagnosticevent = new inputSimBindDiagnosticEvent();
+            }
+            return (inputSimBindDiagnosticEvent) TLObject.TLdeserialize(inputSimBindDiagnosticEvent.class, inputsimbinddiagnosticevent, inputSerializedData, i, z);
+        }
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.flags = readInt32;
+            this.sim_present = TLObject.hasFlag(readInt32, 2048);
+            this.sim_changed = TLObject.hasFlag(this.flags, 4096);
+            this.event_id = inputSerializedData.readString(z);
+            if (TLObject.hasFlag(this.flags, 16384)) {
+                this.correlation_id = inputSerializedData.readString(z);
+            }
+            this.trigger = inputSerializedData.readString(z);
+            this.network = inputSerializedData.readString(z);
+            this.client_date = inputSerializedData.readInt32(z);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                this.subscriptions = Vector.deserialize(inputSerializedData, new uob((byte) 29), z);
+            }
+            if (TLObject.hasFlag(this.flags, 2)) {
+                this.active_subscription_count = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.background_seconds = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 8)) {
+                this.check_duration_ms = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 16)) {
+                this.reason = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 32)) {
+                this.ui_event = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 64)) {
+                this.local_bound_subscription_id = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 128)) {
+                this.code_entry = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 256)) {
+                this.retriever_result = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 32768)) {
+                this.retriever_error = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 512)) {
+                this.cached_state_age_seconds = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 1024)) {
+                this.last_server_outcome = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 8192)) {
+                this.sim = inputSimInfo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            boolean z;
+            boolean z2;
+            boolean z3;
+            boolean z4;
+            boolean z5;
+            boolean z6;
+            boolean z7;
+            boolean z8;
+            outputSerializedData.writeInt32(-900221194);
+            int flag = TLObject.setFlag(this.flags, 2048, this.sim_present);
+            this.flags = flag;
+            int flag2 = TLObject.setFlag(flag, 4096, this.sim_changed);
+            this.flags = flag2;
+            boolean z9 = false;
+            if (this.correlation_id != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int flag3 = TLObject.setFlag(flag2, 16384, z);
+            this.flags = flag3;
+            if (this.subscriptions != null) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            int flag4 = TLObject.setFlag(flag3, 1, z2);
+            this.flags = flag4;
+            if (this.reason != null) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            int flag5 = TLObject.setFlag(flag4, 16, z3);
+            this.flags = flag5;
+            if (this.ui_event != null) {
+                z4 = true;
+            } else {
+                z4 = false;
+            }
+            int flag6 = TLObject.setFlag(flag5, 32, z4);
+            this.flags = flag6;
+            if (this.code_entry != null) {
+                z5 = true;
+            } else {
+                z5 = false;
+            }
+            int flag7 = TLObject.setFlag(flag6, 128, z5);
+            this.flags = flag7;
+            if (this.retriever_result != null) {
+                z6 = true;
+            } else {
+                z6 = false;
+            }
+            int flag8 = TLObject.setFlag(flag7, 256, z6);
+            this.flags = flag8;
+            if (this.retriever_error != null) {
+                z7 = true;
+            } else {
+                z7 = false;
+            }
+            int flag9 = TLObject.setFlag(flag8, 32768, z7);
+            this.flags = flag9;
+            if (this.last_server_outcome != null) {
+                z8 = true;
+            } else {
+                z8 = false;
+            }
+            int flag10 = TLObject.setFlag(flag9, 1024, z8);
+            this.flags = flag10;
+            if (this.sim != null) {
+                z9 = true;
+            }
+            int flag11 = TLObject.setFlag(flag10, 8192, z9);
+            this.flags = flag11;
+            outputSerializedData.writeInt32(flag11);
+            outputSerializedData.writeString(this.event_id);
+            if (TLObject.hasFlag(this.flags, 16384)) {
+                outputSerializedData.writeString(this.correlation_id);
+            }
+            outputSerializedData.writeString(this.trigger);
+            outputSerializedData.writeString(this.network);
+            outputSerializedData.writeInt32(this.client_date);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                Vector.serialize(outputSerializedData, this.subscriptions);
+            }
+            if (TLObject.hasFlag(this.flags, 2)) {
+                outputSerializedData.writeInt32(this.active_subscription_count);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                outputSerializedData.writeInt32(this.background_seconds);
+            }
+            if (TLObject.hasFlag(this.flags, 8)) {
+                outputSerializedData.writeInt32(this.check_duration_ms);
+            }
+            if (TLObject.hasFlag(this.flags, 16)) {
+                outputSerializedData.writeString(this.reason);
+            }
+            if (TLObject.hasFlag(this.flags, 32)) {
+                outputSerializedData.writeString(this.ui_event);
+            }
+            if (TLObject.hasFlag(this.flags, 64)) {
+                outputSerializedData.writeInt32(this.local_bound_subscription_id);
+            }
+            if (TLObject.hasFlag(this.flags, 128)) {
+                outputSerializedData.writeString(this.code_entry);
+            }
+            if (TLObject.hasFlag(this.flags, 256)) {
+                outputSerializedData.writeString(this.retriever_result);
+            }
+            if (TLObject.hasFlag(this.flags, 32768)) {
+                outputSerializedData.writeString(this.retriever_error);
+            }
+            if (TLObject.hasFlag(this.flags, 512)) {
+                outputSerializedData.writeInt32(this.cached_state_age_seconds);
+            }
+            if (TLObject.hasFlag(this.flags, 1024)) {
+                outputSerializedData.writeString(this.last_server_outcome);
+            }
+            if (TLObject.hasFlag(this.flags, 8192)) {
+                this.sim.serializeToStream(outputSerializedData);
+            }
+        }
+    }
+
+    public static class inputSimBindDiagnosticSubscription extends TLObject {
+        public static final int constructor = 619505180;
+        public int flags;
+        public String home_mcc_mnc;
+        public int sim_state;
+        public int slot_index;
+        public int subscription_id;
+
+        public static inputSimBindDiagnosticSubscription TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+            inputSimBindDiagnosticSubscription inputsimbinddiagnosticsubscription;
+            if (619505180 != i) {
+                inputsimbinddiagnosticsubscription = null;
+            } else {
+                inputsimbinddiagnosticsubscription = new inputSimBindDiagnosticSubscription();
+            }
+            return (inputSimBindDiagnosticSubscription) TLObject.TLdeserialize(inputSimBindDiagnosticSubscription.class, inputsimbinddiagnosticsubscription, inputSerializedData, i, z);
+        }
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            this.flags = inputSerializedData.readInt32(z);
+            this.subscription_id = inputSerializedData.readInt32(z);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                this.slot_index = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 2)) {
+                this.sim_state = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.home_mcc_mnc = inputSerializedData.readString(z);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            boolean z;
+            outputSerializedData.writeInt32(619505180);
+            int i = this.flags;
+            if (this.home_mcc_mnc != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int flag = TLObject.setFlag(i, 4, z);
+            this.flags = flag;
+            outputSerializedData.writeInt32(flag);
+            outputSerializedData.writeInt32(this.subscription_id);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                outputSerializedData.writeInt32(this.slot_index);
+            }
+            if (TLObject.hasFlag(this.flags, 2)) {
+                outputSerializedData.writeInt32(this.sim_state);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                outputSerializedData.writeString(this.home_mcc_mnc);
+            }
+        }
+    }
+
+    public static class inputSimInfo extends TLObject {
+        public static final int constructor = -1435250689;
+        public boolean ambiguous;
+        public String carrier;
+        public int flags;
+        public String ios_token;
+        public int subscription_id;
+
+        public static inputSimInfo TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+            inputSimInfo inputsiminfo;
+            if (-1435250689 != i) {
+                inputsiminfo = null;
+            } else {
+                inputsiminfo = new inputSimInfo();
+            }
+            return (inputSimInfo) TLObject.TLdeserialize(inputSimInfo.class, inputsiminfo, inputSerializedData, i, z);
+        }
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.flags = readInt32;
+            this.ambiguous = TLObject.hasFlag(readInt32, 2);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                this.subscription_id = inputSerializedData.readInt32(z);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.carrier = inputSerializedData.readString(z);
+            }
+            if (TLObject.hasFlag(this.flags, 8)) {
+                this.ios_token = inputSerializedData.readString(z);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            boolean z;
+            outputSerializedData.writeInt32(-1435250689);
+            int flag = TLObject.setFlag(this.flags, 2, this.ambiguous);
+            this.flags = flag;
+            boolean z2 = false;
+            if (this.carrier != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int flag2 = TLObject.setFlag(flag, 4, z);
+            this.flags = flag2;
+            if (this.ios_token != null) {
+                z2 = true;
+            }
+            int flag3 = TLObject.setFlag(flag2, 8, z2);
+            this.flags = flag3;
+            outputSerializedData.writeInt32(flag3);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                outputSerializedData.writeInt32(this.subscription_id);
+            }
+            if (TLObject.hasFlag(this.flags, 4)) {
+                outputSerializedData.writeString(this.carrier);
+            }
+            if (TLObject.hasFlag(this.flags, 8)) {
+                outputSerializedData.writeString(this.ios_token);
+            }
         }
     }
 
@@ -3212,9 +3552,9 @@ public class TL_account {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.rules = Vector.deserialize(inputSerializedData, new hnb((byte) 24), z);
-            this.chats = Vector.deserialize(inputSerializedData, new cqa((byte) 29), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.rules = Vector.deserialize(inputSerializedData, new vob((byte) 0), z);
+            this.chats = Vector.deserialize(inputSerializedData, new oob((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
         }
 
         @Override
@@ -3531,10 +3871,10 @@ public class TL_account {
             this.peer = TLRPC.Peer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 1)) {
-                this.entities = Vector.deserialize(inputSerializedData, new c37((byte) 23), z);
+                this.entities = Vector.deserialize(inputSerializedData, new m37((byte) 23), z);
             }
-            this.chats = Vector.deserialize(inputSerializedData, new cqa((byte) 29), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.chats = Vector.deserialize(inputSerializedData, new oob((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
         }
 
         @Override
@@ -3864,6 +4204,92 @@ public class TL_account {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(829220168);
             this.settings.serializeToStream(outputSerializedData);
+        }
+    }
+
+    public static class simBindChallenge extends TLObject {
+        public static final int constructor = 2047481077;
+        public int expires;
+        public ArrayList<String> numbers = new ArrayList<>();
+        public String token;
+
+        public static simBindChallenge TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+            simBindChallenge simbindchallenge;
+            if (2047481077 != i) {
+                simbindchallenge = null;
+            } else {
+                simbindchallenge = new simBindChallenge();
+            }
+            return (simBindChallenge) TLObject.TLdeserialize(simBindChallenge.class, simbindchallenge, inputSerializedData, i, z);
+        }
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            this.token = inputSerializedData.readString(z);
+            this.expires = inputSerializedData.readInt32(z);
+            this.numbers = Vector.deserializeString(inputSerializedData, z);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(2047481077);
+            outputSerializedData.writeString(this.token);
+            outputSerializedData.writeInt32(this.expires);
+            Vector.serializeString(outputSerializedData, this.numbers);
+        }
+    }
+
+    public static class simBindState extends TLObject {
+        public static final int constructor = 245892240;
+        public boolean bound;
+        public int flags;
+        public boolean primary;
+        public boolean required;
+        public boolean restricted;
+        public int until_date;
+        public boolean weak;
+
+        public static simBindState TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+            simBindState simbindstate;
+            if (245892240 != i) {
+                simbindstate = null;
+            } else {
+                simbindstate = new simBindState();
+            }
+            return (simBindState) TLObject.TLdeserialize(simBindState.class, simbindstate, inputSerializedData, i, z);
+        }
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            int readInt32 = inputSerializedData.readInt32(z);
+            this.flags = readInt32;
+            this.bound = TLObject.hasFlag(readInt32, 1);
+            this.primary = TLObject.hasFlag(this.flags, 2);
+            this.weak = TLObject.hasFlag(this.flags, 4);
+            this.required = TLObject.hasFlag(this.flags, 16);
+            this.restricted = TLObject.hasFlag(this.flags, 32);
+            if (TLObject.hasFlag(this.flags, 8)) {
+                this.until_date = inputSerializedData.readInt32(z);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(245892240);
+            int flag = TLObject.setFlag(this.flags, 1, this.bound);
+            this.flags = flag;
+            int flag2 = TLObject.setFlag(flag, 2, this.primary);
+            this.flags = flag2;
+            int flag3 = TLObject.setFlag(flag2, 4, this.weak);
+            this.flags = flag3;
+            int flag4 = TLObject.setFlag(flag3, 16, this.required);
+            this.flags = flag4;
+            int flag5 = TLObject.setFlag(flag4, 32, this.restricted);
+            this.flags = flag5;
+            outputSerializedData.writeInt32(flag5);
+            if (TLObject.hasFlag(this.flags, 8)) {
+                outputSerializedData.writeInt32(this.until_date);
+            }
         }
     }
 
@@ -4296,6 +4722,22 @@ public class TL_account {
         }
     }
 
+    public static class updateSimBindState extends TLRPC.Update {
+        public static final int constructor = -978470203;
+        public simBindState state;
+
+        @Override
+        public void readParams(InputSerializedData inputSerializedData, boolean z) {
+            this.state = simBindState.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-978470203);
+            this.state.serializeToStream(outputSerializedData);
+        }
+    }
+
     public static class updateStatus extends TLObject {
         public static final int constructor = 1713919532;
         public boolean offline;
@@ -4485,8 +4927,8 @@ public class TL_account {
 
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.authorizations = Vector.deserialize(inputSerializedData, new hnb((byte) 25), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.authorizations = Vector.deserialize(inputSerializedData, new vob((byte) 1), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
         }
 
         @Override
@@ -4516,8 +4958,8 @@ public class TL_account {
         @Override
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.chats = Vector.deserialize(inputSerializedData, new cqa((byte) 29), z);
-            this.users = Vector.deserialize(inputSerializedData, new cqa((byte) 23), z);
+            this.chats = Vector.deserialize(inputSerializedData, new oob((byte) 4), z);
+            this.users = Vector.deserialize(inputSerializedData, new rla((byte) 28), z);
         }
 
         @Override
@@ -4561,6 +5003,55 @@ public class TL_account {
         @Override
         public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
             return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    public static class confirmSimBind extends TLMethod<TLRPC.Updates> {
+        public static final int constructor = 1840987710;
+        public int flags;
+        public String phone_code;
+        public String phone_code_hash;
+        public inputSimInfo sim;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            boolean z;
+            outputSerializedData.writeInt32(1840987710);
+            int i = this.flags;
+            if (this.sim != null) {
+                z = true;
+            } else {
+                z = false;
+            }
+            int flag = TLObject.setFlag(i, 1, z);
+            this.flags = flag;
+            outputSerializedData.writeInt32(flag);
+            outputSerializedData.writeString(this.phone_code_hash);
+            outputSerializedData.writeString(this.phone_code);
+            if (TLObject.hasFlag(this.flags, 1)) {
+                this.sim.serializeToStream(outputSerializedData);
+            }
+        }
+
+        @Override
+        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    public static class confirmSimBindOutbound extends TLMethod<TLRPC.Updates> {
+        public static final int constructor = -169499005;
+        public String token;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-169499005);
+            outputSerializedData.writeString(this.token);
+        }
+
+        @Override
+        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
         }
     }
 
@@ -4664,6 +5155,20 @@ public class TL_account {
         }
     }
 
+    public static class getSimBindState extends TLMethod<TLRPC.Updates> {
+        public static final int constructor = 1317694125;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(1317694125);
+        }
+
+        @Override
+        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
     public static class getWebBrowserSettings extends TLMethod<WebBrowserSettings> {
         public static final int constructor = 1449482088;
         public long hash;
@@ -4747,6 +5252,84 @@ public class TL_account {
         @Override
         public Passkey deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
             return Passkey.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    public static class reportSimBindDiagnostics extends TLMethod<TLRPC.Updates> {
+        public static final int constructor = 19231714;
+        public ArrayList<inputSimBindDiagnosticEvent> events = new ArrayList<>();
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(19231714);
+            Vector.serialize(outputSerializedData, this.events);
+        }
+
+        @Override
+        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    public static class reportSimState extends TLMethod<TLRPC.Updates> {
+        public static final int constructor = 65628344;
+        public int flags;
+        public inputSimInfo sim;
+        public boolean sim_changed;
+        public boolean sim_present;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(65628344);
+            boolean z = true;
+            int flag = TLObject.setFlag(this.flags, 1, this.sim_present);
+            this.flags = flag;
+            int flag2 = TLObject.setFlag(flag, 2, this.sim_changed);
+            this.flags = flag2;
+            if (this.sim == null) {
+                z = false;
+            }
+            int flag3 = TLObject.setFlag(flag2, 4, z);
+            this.flags = flag3;
+            outputSerializedData.writeInt32(flag3);
+            if (TLObject.hasFlag(this.flags, 4)) {
+                this.sim.serializeToStream(outputSerializedData);
+            }
+        }
+
+        @Override
+        public TLRPC.Updates deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    public static class requestSimBind extends TLMethod<TLRPC.auth_SentCode> {
+        public static final int constructor = -1882636409;
+        public TLRPC.TL_codeSettings settings;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-1882636409);
+            this.settings.serializeToStream(outputSerializedData);
+        }
+
+        @Override
+        public TLRPC.auth_SentCode deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return TLRPC.auth_SentCode.TLdeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    public static class requestSimBindOutbound extends TLMethod<simBindChallenge> {
+        public static final int constructor = -456532258;
+
+        @Override
+        public void serializeToStream(OutputSerializedData outputSerializedData) {
+            outputSerializedData.writeInt32(-456532258);
+        }
+
+        @Override
+        public simBindChallenge deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+            return simBindChallenge.TLdeserialize(inputSerializedData, i, z);
         }
     }
 

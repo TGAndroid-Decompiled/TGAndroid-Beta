@@ -34,9 +34,9 @@ public final class qg implements DialogInterface.OnShowListener {
                 pl.G3(j51Var);
                 return;
             case 3:
-                o52 o52Var = (o52) view;
-                o52Var.requestFocus();
-                pl.G3(o52Var);
+                n52 n52Var = (n52) view;
+                n52Var.requestFocus();
+                pl.G3(n52Var);
                 return;
             case 4:
                 DatePicker datePicker = (DatePicker) view;
@@ -49,14 +49,14 @@ public final class qg implements DialogInterface.OnShowListener {
                 }
                 return;
             case 5:
-                az8 az8Var = (az8) view;
-                az8Var.requestFocus();
-                pl.G3(az8Var);
+                h09 h09Var = (h09) view;
+                h09Var.requestFocus();
+                pl.G3(h09Var);
                 return;
             default:
-                o52 o52Var2 = (o52) view;
-                o52Var2.requestFocus();
-                pl.G3(o52Var2);
+                n52 n52Var2 = (n52) view;
+                n52Var2.requestFocus();
+                pl.G3(n52Var2);
                 return;
         }
     }

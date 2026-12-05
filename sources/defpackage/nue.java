@@ -1,56 +1,19 @@
 package defpackage;
 
-import com.google.android.gms.common.api.Status;
-public final class nue extends ggd {
-    public ybe b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class nue extends c4 {
+    public static final Parcelable.Creator<nue> CREATOR = new oue((byte) 6);
+    public final byte[] a;
+
+    public nue(byte[] bArr) {
+        this.a = bArr;
+    }
 
     @Override
-    public final void T(loe loeVar) {
-        String str;
-        int i = loeVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = h4e.a(i);
-                break;
-        }
-        ude udeVar = new ude(new Status(i, str, null, null), loeVar.b);
-        ybe ybeVar = this.b;
-        if (ybeVar != null) {
-            ybeVar.a(udeVar);
-            this.b = null;
-        }
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.c(parcel, 2, this.a);
+        q6f.s(parcel, r);
     }
 }

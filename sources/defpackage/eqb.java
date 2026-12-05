@@ -1,18 +1,35 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class eqb {
-    public final long a;
-    public final TLRPC.InputFile b;
-    public final TLRPC.InputEncryptedFile c;
-    public final byte[] d;
-    public final byte[] e;
+import android.view.ViewGroup;
+public final class eqb extends ViewGroup.MarginLayoutParams {
+    public gqb a;
+    public gqb b;
 
-    public eqb(long j, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2) {
-        this.a = j;
-        this.b = inputFile;
-        this.c = inputEncryptedFile;
-        this.d = bArr;
-        this.e = bArr2;
+    public eqb() {
+        super(-2, -2);
+        gqb gqbVar = gqb.e;
+        this.a = gqbVar;
+        this.b = gqbVar;
+        setMargins(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
+        this.a = gqbVar;
+        this.b = gqbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || eqb.class != obj.getClass()) {
+            return false;
+        }
+        eqb eqbVar = (eqb) obj;
+        if (this.b.equals(eqbVar.b) && this.a.equals(eqbVar.a)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

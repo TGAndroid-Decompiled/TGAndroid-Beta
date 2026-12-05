@@ -1,11 +1,11 @@
 package defpackage;
-public abstract class fl0 extends zm6 {
+public abstract class fl0 extends jn6 {
     @Override
-    public final void e(zm6 zm6Var) {
-        if (zm6Var instanceof fl0) {
-            this.b = zm6Var;
+    public final void e(jn6 jn6Var) {
+        if (jn6Var instanceof fl0) {
+            this.b = jn6Var;
         } else {
-            pf6.i("Parent of block must also be block (can not be inline)");
+            zf6.i("Parent of block must also be block (can not be inline)");
         }
     }
 }

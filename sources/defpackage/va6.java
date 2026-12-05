@@ -1,167 +1,290 @@
 package defpackage;
 
-import android.graphics.Color;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.RuntimeShader;
-import java.util.Arrays;
+import android.graphics.Canvas;
+import android.os.SystemClock;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.util.Pair;
+import android.view.View;
+import java.io.Serializable;
+import java.net.IDN;
+import java.util.ArrayList;
+import java.util.Locale;
 public final class va6 {
-    public float A;
-    public boolean B;
-    public final RenderNode a;
-    public final RuntimeShader b;
-    public RuntimeShader c;
-    public RuntimeShader d;
-    public RenderEffect e;
-    public RenderEffect[] f;
-    public float[] g;
-    public float[] h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public int s;
-    public float t;
-    public float u;
-    public float v;
-    public float w;
-    public float x;
-    public float y;
-    public float z;
+    public Object c;
+    public Object d;
+    public Serializable e = new ArrayList();
+    public int a = 0;
+    public Serializable f = new ArrayList();
+    public int b = 0;
 
-    public va6(RenderNode renderNode) {
-        this.a = renderNode;
-        RuntimeShader e = dc.e(pl.x2(null, 2131624083));
-        this.b = e;
-        this.d = e;
-        RenderEffect createRuntimeShaderEffect = RenderEffect.createRuntimeShaderEffect(e, "img");
-        this.e = createRuntimeShaderEffect;
-        renderNode.setRenderEffect(createRuntimeShaderEffect);
+    public va6(View view) {
+        this.c = view;
     }
 
-    public final void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        if (this.x == f && this.y == f2 && this.z == f3 && this.A == f4 && this.t == f5 && this.u == f6 && this.v == f7 && this.w == f8) {
-            return;
+    public static gf6 j(Layout layout, CharacterStyle characterStyle, float f) {
+        if (layout != null && characterStyle != null && (layout.getText() instanceof Spanned)) {
+            Spanned spanned = (Spanned) layout.getText();
+            oa6 oa6Var = new oa6(true);
+            int spanStart = spanned.getSpanStart(characterStyle);
+            int spanEnd = spanned.getSpanEnd(characterStyle);
+            oa6Var.d(layout, spanStart, f);
+            layout.getSelectionPath(spanStart, spanEnd, oa6Var);
+            gf6 gf6Var = new gf6();
+            gf6Var.l(oa6Var);
+            gf6Var.D = true;
+            gf6Var.j(4.0f);
+            gf6Var.k();
+            return gf6Var;
         }
-        this.x = f;
-        this.y = f2;
-        this.z = f3;
-        this.A = f4;
-        this.t = f5;
-        this.u = f6;
-        this.v = f7;
-        this.w = f8;
-        this.B = true;
+        return null;
     }
 
-    public final void b(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, int i, float f12, float f13, int i2) {
-        float f14;
-        float f15;
-        float f16;
-        float f17;
-        int length;
-        float f18 = f5 + f8;
-        if (f18 > f2) {
-            float f19 = f5 / f18;
-            f14 = f2 * f19;
-            f15 = (1.0f - f19) * f2;
-        } else {
-            f14 = f5;
-            f15 = f8;
-        }
-        float f20 = f6 + f7;
-        if (f20 > f2) {
-            float f21 = f6 / f20;
-            f16 = f2 * f21;
-            f17 = (1.0f - f21) * f2;
-        } else {
-            f16 = f6;
-            f17 = f7;
-        }
-        if (this.i != i2 || Math.abs(this.j - f) > 0.1f || Math.abs(this.k - f2) > 0.1f || Math.abs(this.l - f14) > 0.1f || Math.abs(this.m - f16) > 0.1f || Math.abs(this.n - f17) > 0.1f || Math.abs(this.o - f15) > 0.1f || Math.abs(this.p - f9) > 0.1f || Math.abs(this.q - f10) > 0.1f || Math.abs(this.r - f11) > 0.1f || this.s != i || this.B) {
-            this.B = false;
-            if (this.t > 0.0f) {
-                RuntimeShader runtimeShader = this.c;
-                if (runtimeShader == null) {
-                    dc.c();
-                    runtimeShader = dc.e(pl.x2(null, 2131624082));
-                    this.c = runtimeShader;
+    public final void a(za6 za6Var, Object obj) {
+        ((ArrayList) this.e).add(new Pair(za6Var, obj));
+        this.a++;
+        i(obj, true);
+    }
+
+    public final void b(gf6 gf6Var, Object obj) {
+        ((ArrayList) this.f).add(new Pair(gf6Var, obj));
+        this.b++;
+        i(obj, true);
+    }
+
+    public final b49 c() {
+        String str;
+        String str2;
+        if (this.a == 3) {
+            String str3 = (String) this.c;
+            boolean z = true;
+            if (TextUtils.isEmpty(str3)) {
+                str3 = "";
+            } else {
+                int indexOf = str3.indexOf(47);
+                if (indexOf >= 0) {
+                    str2 = str3.substring(0, indexOf);
+                    str = str3.substring(indexOf + 1);
+                } else {
+                    str = null;
+                    str2 = str3;
                 }
-                this.d = runtimeShader;
+                if (!TextUtils.isEmpty(str2) && str2.indexOf(58) < 0 && str2.indexOf(63) < 0 && str2.indexOf(35) < 0 && (str == null || (str.length() <= 128 && b49.g.matcher(str).matches()))) {
+                    try {
+                        String lowerCase = IDN.toASCII(str2, 3).toLowerCase(Locale.US);
+                        if (str == null) {
+                            str3 = lowerCase;
+                        } else {
+                            str3 = lowerCase + '/' + str;
+                        }
+                    } catch (IllegalArgumentException unused) {
+                    }
+                }
+            }
+            this.c = str3;
+            if (str3 == null || str3.indexOf(47) < 0) {
+                z = false;
+            }
+            String str4 = (String) this.f;
+            if (z) {
+                String b = b49.b(str4);
+                if (b == null) {
+                    b = ((String) this.f).toLowerCase(Locale.US);
+                }
+                this.f = b;
             } else {
-                this.d = this.b;
+                this.f = str4.toLowerCase(Locale.US);
             }
-            this.s = i;
-            float alpha = Color.alpha(i) / 255.0f;
-            float f22 = 1.0f / i2;
-            this.i = i2;
-            this.j = f;
-            this.k = f2;
-            this.n = f17;
-            this.m = f16;
-            this.o = f15;
-            this.l = f14;
-            this.p = f9;
-            this.d.setFloatUniform("size", (f / 2.0f) * f22, (f2 / 2.0f) * f22);
-            this.d.setFloatUniform("radius", f17 * f22, f16 * f22, f15 * f22, f14 * f22);
-            this.d.setFloatUniform("thickness", f9 * f22);
-            RuntimeShader runtimeShader2 = this.d;
-            this.q = f10;
-            runtimeShader2.setFloatUniform("refract_intensity", f10);
-            RuntimeShader runtimeShader3 = this.d;
-            this.r = f11;
-            runtimeShader3.setFloatUniform("refract_index", f11);
-            this.d.setFloatUniform("foreground_color_premultiplied", (Color.red(i) / 255.0f) * alpha, (Color.green(i) / 255.0f) * alpha, (Color.blue(i) / 255.0f) * alpha, alpha);
-            RuntimeShader runtimeShader4 = this.d;
-            if (runtimeShader4 == this.c) {
-                runtimeShader4.setFloatUniform("arrow", this.t * f22, this.u * f22, this.v * f22, this.w * f22);
-                this.d.setFloatUniform("arrow_axis", this.x * f22, this.y * f22, this.z, this.A);
+        }
+        return new b49(this);
+    }
+
+    public final void d() {
+        e(true);
+    }
+
+    public final void e(boolean z) {
+        ArrayList arrayList = (ArrayList) this.e;
+        if (z) {
+            for (int i = 0; i < this.a; i++) {
+                k(i);
             }
-            int i3 = (i2 * i2) + 1;
-            RenderEffect[] renderEffectArr = this.f;
-            if (renderEffectArr != null && renderEffectArr.length == i3) {
-                Arrays.fill(renderEffectArr, (Object) null);
+        } else if (this.a > 0) {
+            for (int i2 = 0; i2 < this.a; i2++) {
+                ((za6) ((Pair) arrayList.get(i2)).first).c();
+                i(((Pair) arrayList.get(i2)).second, false);
+            }
+            arrayList.clear();
+            this.a = 0;
+            i(null, true);
+        }
+    }
+
+    public final void f() {
+        for (int i = 0; i < this.b; i++) {
+            n(i, true);
+        }
+    }
+
+    public final boolean g(Canvas canvas) {
+        int i = 0;
+        boolean z = false;
+        while (i < this.b) {
+            ((gf6) ((Pair) ((ArrayList) this.f).get(i)).first).draw(canvas);
+            i++;
+            z = true;
+        }
+        for (int i2 = 0; i2 < this.a; i2++) {
+            if (!((za6) ((Pair) ((ArrayList) this.e).get(i2)).first).a(canvas) && !z) {
+                z = false;
             } else {
-                this.f = new RenderEffect[i3];
-                this.g = new float[i3];
-                this.h = new float[i3];
+                z = true;
             }
         }
-        float f23 = i2;
-        float f24 = (((f / 2.0f) + f3) - f12) / f23;
-        float f25 = (((f2 / 2.0f) + f4) - f13) / f23;
-        if (f12 == ((int) f12) && f13 == ((int) f13)) {
-            int i4 = (int) (-f13);
-            int i5 = i4 % i2;
-            if (i5 == 0) {
-                i5 = 0;
-            } else if ((((i4 ^ i2) >> 31) | 1) <= 0) {
-                i5 += i2;
+        return z;
+    }
+
+    public final boolean h(Canvas canvas, Object obj) {
+        boolean z;
+        ArrayList arrayList = (ArrayList) this.e;
+        ArrayList arrayList2 = (ArrayList) this.f;
+        boolean z2 = false;
+        for (int i = 0; i < this.b; i++) {
+            if (((Pair) arrayList2.get(i)).second == obj) {
+                ((gf6) ((Pair) arrayList2.get(i)).first).draw(canvas);
+                z2 = true;
             }
-            int i6 = (int) (-f12);
-            int i7 = i6 % i2;
-            length = (i5 * i2) + (i7 == 0 ? 0 : (((i6 ^ i2) >> 31) | 1) > 0 ? i7 : i7 + i2);
-        } else {
-            length = this.f.length - 1;
         }
-        RenderEffect renderEffect = this.f[length];
-        if (renderEffect == null || this.g[length] != f24 || this.h[length] != f25) {
-            this.d.setFloatUniform("center", f24, f25);
-            renderEffect = RenderEffect.createRuntimeShaderEffect(this.d, "img");
-            this.f[length] = renderEffect;
-            this.g[length] = f24;
-            this.h[length] = f25;
+        for (int i2 = 0; i2 < this.a; i2++) {
+            if (((Pair) arrayList.get(i2)).second == obj) {
+                if (!((za6) ((Pair) arrayList.get(i2)).first).a(canvas) && !z2) {
+                    z = false;
+                } else {
+                    z = true;
+                }
+                z2 = z;
+            }
         }
-        if (this.e != renderEffect) {
-            RenderNode renderNode = this.a;
-            this.e = renderEffect;
-            renderNode.setRenderEffect(renderEffect);
+        i(obj, false);
+        return z2;
+    }
+
+    public final void i(Object obj, boolean z) {
+        View view;
+        View view2;
+        if (obj instanceof View) {
+            ((View) obj).invalidate();
+        } else if (obj instanceof ow) {
+            ow owVar = (ow) obj;
+            if (!owVar.c && (view2 = owVar.b) != null) {
+                view2.invalidate();
+            }
+        } else if (z && (view = (View) this.c) != null) {
+            view.invalidate();
         }
+        vc2 vc2Var = (vc2) this.d;
+        if (vc2Var != null) {
+            vc2Var.run();
+        }
+    }
+
+    public final void k(int i) {
+        ArrayList arrayList = (ArrayList) this.e;
+        if (i >= 0 && i < this.a) {
+            Pair pair = (Pair) arrayList.get(i);
+            za6 za6Var = (za6) pair.first;
+            if (za6Var.p < 0) {
+                za6Var.p = Math.max(za6Var.o + za6Var.q, SystemClock.elapsedRealtime());
+                i(pair.second, true);
+                pl.f3(new ua6(this, za6Var, (byte) 1), Math.max(0L, (za6Var.p - SystemClock.elapsedRealtime()) + 175));
+            }
+        }
+    }
+
+    public final void l(za6 za6Var, boolean z) {
+        Pair pair;
+        ArrayList arrayList = (ArrayList) this.e;
+        if (za6Var != null) {
+            int i = 0;
+            while (true) {
+                if (i < this.a) {
+                    if (((Pair) arrayList.get(i)).first == za6Var) {
+                        pair = (Pair) arrayList.get(i);
+                        break;
+                    }
+                    i++;
+                } else {
+                    pair = null;
+                    break;
+                }
+            }
+            if (pair != null) {
+                if (z) {
+                    if (za6Var.p < 0) {
+                        za6Var.p = Math.max(za6Var.o + za6Var.q, SystemClock.elapsedRealtime());
+                        i(pair.second, true);
+                        pl.f3(new ua6(this, za6Var, (byte) 0), Math.max(0L, (za6Var.p - SystemClock.elapsedRealtime()) + 175));
+                        return;
+                    }
+                    return;
+                }
+                arrayList.remove(pair);
+                za6Var.c();
+                this.a = arrayList.size();
+                i(pair.second, true);
+            }
+        }
+    }
+
+    public final void m(gf6 gf6Var, boolean z) {
+        if (gf6Var != null) {
+            for (int i = 0; i < this.b; i++) {
+                if (((Pair) ((ArrayList) this.f).get(i)).first == gf6Var) {
+                    n(i, z);
+                    return;
+                }
+            }
+        }
+    }
+
+    public final void n(int i, boolean z) {
+        Pair pair;
+        ArrayList arrayList = (ArrayList) this.f;
+        if (i >= 0 && i < this.b && (pair = (Pair) arrayList.get(i)) != null) {
+            gf6 gf6Var = (gf6) pair.first;
+            if (z) {
+                if (!gf6Var.c()) {
+                    if (!gf6Var.d()) {
+                        gf6Var.a();
+                    }
+                    e86 e86Var = new e86(this, gf6Var, (byte) 5);
+                    long j = 0;
+                    if (gf6Var.c > 0) {
+                        j = 320 - (SystemClock.elapsedRealtime() - gf6Var.c);
+                    }
+                    pl.f3(e86Var, j);
+                    return;
+                }
+                m(gf6Var, false);
+                return;
+            }
+            arrayList.remove(pair);
+            gf6Var.b = -1L;
+            gf6Var.c = -1L;
+            this.b = arrayList.size();
+            i(pair.second, true);
+        }
+    }
+
+    public final void o(int i) {
+        if (i == 0) {
+            i = 1;
+        }
+        this.a = i;
+    }
+
+    public va6() {
     }
 }

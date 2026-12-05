@@ -1,23 +1,28 @@
 package defpackage;
-public abstract class vld {
-    public static final ju5 a = new ju5("COMPLETING_ALREADY");
-    public static final ju5 b = new ju5("COMPLETING_WAITING_CHILDREN");
-    public static final ju5 c = new ju5("COMPLETING_RETRY");
-    public static final ju5 d = new ju5("TOO_LATE_TO_CANCEL");
-    public static final ju5 e = new ju5("SEALED");
-    public static final u44 f = new u44(false);
-    public static final u44 g = new u44(true);
+public final class vld extends ekd {
+    public static final vld n = new vld(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    public static final Object a(Object obj) {
-        dt5 dt5Var;
-        if (obj instanceof dt5) {
-            dt5Var = (dt5) obj;
-        } else {
-            dt5Var = null;
-        }
-        if (dt5Var != null) {
-            return dt5Var.a;
-        }
-        return obj;
+    public vld(Object obj, Object[] objArr, int i) {
+        super((byte) 0);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    public static defpackage.vld c(int r19, java.lang.Object[] r20, defpackage.xp r21) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vld.c(int, java.lang.Object[], xp):vld");
+    }
+
+    @Override
+    public final java.lang.Object get(java.lang.Object r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vld.get(java.lang.Object):java.lang.Object");
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

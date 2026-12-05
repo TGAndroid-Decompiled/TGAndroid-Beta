@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import android.util.TypedValue;
 import j$.util.Objects;
 import java.util.ArrayList;
-public class AnimatedPhoneNumberEditText extends bk5 {
+public class AnimatedPhoneNumberEditText extends jk5 {
     public static final int c2 = 0;
     public final ArrayList Q1;
     public final ArrayList R1;
@@ -22,7 +22,7 @@ public class AnimatedPhoneNumberEditText extends bk5 {
     public final ArrayList Y1;
     public Boolean Z1;
     public String a2;
-    public ie7 b2;
+    public re7 b2;
 
     public AnimatedPhoneNumberEditText(Context context) {
         super(context);
@@ -51,7 +51,7 @@ public class AnimatedPhoneNumberEditText extends bk5 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((nva) obj).d();
+            ((axa) obj).d();
         }
         if (!z) {
             super.setHintText(str);
@@ -86,7 +86,7 @@ public class AnimatedPhoneNumberEditText extends bk5 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ((nva) obj).d();
+                ((axa) obj).d();
             }
             arrayList2.clear();
             this.Z1 = Boolean.valueOf(z);
@@ -106,7 +106,7 @@ public class AnimatedPhoneNumberEditText extends bk5 {
         }
         if (isEmpty) {
             int length = str2.length();
-            ie7 ie7Var = new ie7(this, z, str, (byte) 5);
+            re7 re7Var = new re7(this, z, str, (byte) 5);
             Runnable runnable = this.b2;
             if (runnable != null) {
                 removeCallbacks(runnable);
@@ -119,21 +119,21 @@ public class AnimatedPhoneNumberEditText extends bk5 {
                 } else {
                     f = 1.0f;
                 }
-                nva nvaVar = new nva(Integer.valueOf(i2), this.W1);
+                axa axaVar = new axa(Integer.valueOf(i2), this.W1);
                 float f3 = f2 * 100.0f;
-                ova ovaVar = new ova(f3);
-                ovaVar.b(500.0f);
-                ovaVar.a(1.0f);
-                ovaVar.i = f3;
-                nvaVar.m = ovaVar;
-                nvaVar.b = 100.0f * f;
-                nvaVar.c = true;
-                arrayList2.add(nvaVar);
+                bxa bxaVar = new bxa(f3);
+                bxaVar.b(500.0f);
+                bxaVar.a(1.0f);
+                bxaVar.i = f3;
+                axaVar.m = bxaVar;
+                axaVar.b = 100.0f * f;
+                axaVar.c = true;
+                arrayList2.add(axaVar);
                 arrayList.add(Float.valueOf(f));
-                postDelayed(new c1(nvaVar, (byte) 16), i2 * 5);
+                postDelayed(new c1(axaVar, (byte) 16), i2 * 5);
             }
-            this.b2 = ie7Var;
-            postDelayed(ie7Var, (length * 5) + 150);
+            this.b2 = re7Var;
+            postDelayed(re7Var, (length * 5) + 150);
         }
     }
 

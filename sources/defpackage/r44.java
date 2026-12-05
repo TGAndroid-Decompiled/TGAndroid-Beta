@@ -8,7 +8,7 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import androidx.recyclerview.widget.RecyclerView;
-public class r44 extends fd9 {
+public class r44 extends ke9 {
     public final byte a;
     public boolean b;
     public final s44 c;
@@ -26,9 +26,9 @@ public class r44 extends fd9 {
         int i2;
         final s44 s44Var = this.c;
         ObjectAnimator[] objectAnimatorArr = s44Var.S0;
-        ld9 ld9Var = recyclerView.getLayoutManager().e;
+        qe9 qe9Var = recyclerView.getLayoutManager().e;
         boolean z = true;
-        if (ld9Var != null && ld9Var.e) {
+        if (qe9Var != null && qe9Var.e) {
             this.b = true;
             return;
         }
@@ -73,12 +73,12 @@ public class r44 extends fd9 {
                         }
                         objectAnimatorArr[b].start();
                     } else {
-                        mc9 v = s44Var.v(b);
+                        td9 v = s44Var.v(b);
                         if (b == 1) {
                             f2 = 38.0f;
                         }
                         int M = pl.M(f2);
-                        pd9 L = v.L(0);
+                        ue9 L = v.L(0);
                         if (L != null) {
                             int bottom = L.a.getBottom();
                             int i3 = iArr[b];
@@ -108,7 +108,7 @@ public class r44 extends fd9 {
                     if (b == 2) {
                         g44Var = s44Var.p0;
                     } else {
-                        pf6.i(ep9.j(b, "Unexpected argument: "));
+                        zf6.i(io9.j(b, "Unexpected argument: "));
                         return;
                     }
                 } else {

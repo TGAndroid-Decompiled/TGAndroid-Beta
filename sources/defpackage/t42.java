@@ -1,12 +1,7 @@
 package defpackage;
 
-import java.util.ArrayList;
-public interface t42 {
-    void T();
-
-    void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2);
-
-    void n(ArrayList arrayList, boolean z, int i, long j);
-
-    void z();
+import java.io.File;
+public final class t42 {
+    public File a;
+    public String b;
 }

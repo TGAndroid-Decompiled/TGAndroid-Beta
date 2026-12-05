@@ -1,50 +1,53 @@
 package defpackage;
-public final class xye implements k5f {
-    public static final xye b = new xye((byte) 0);
-    public final byte a;
 
-    public xye(byte b2) {
-        this.a = b2;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import java.util.Locale;
+public final class xye extends c4 {
+    public static final Parcelable.Creator<xye> CREATOR = new obe((byte) 4);
+    public final String a;
+    public final int b;
+    public final int c;
+
+    public xye(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return uye.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
-    }
-
-    @Override
-    public final z7f zzb(Class cls) {
+    public final boolean equals(Object obj) {
         String str;
         String str2;
-        switch (this.a) {
-            case 0:
-                if (!uye.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    if (name.length() != 0) {
-                        str2 = "Unsupported message type: ".concat(name);
-                    } else {
-                        str2 = new String("Unsupported message type: ");
-                    }
-                    throw new IllegalArgumentException(str2);
-                }
-                try {
-                    return (z7f) uye.f(cls.asSubclass(uye.class)).d(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    if (name2.length() != 0) {
-                        str = "Unable to get message info for ".concat(name2);
-                    } else {
-                        str = new String("Unable to get message info for ");
-                    }
-                    throw new RuntimeException(str, e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && xye.class == obj.getClass()) {
+            xye xyeVar = (xye) obj;
+            if (this.b == xyeVar.b && this.c == xyeVar.c && ((str2 = this.a) == (str = xyeVar.a) || (str2 != null && str2.equals(str)))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        Locale locale = Locale.US;
+        return a10.k(zt2.o("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 1, this.a);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        q6f.s(parcel, r);
     }
 }

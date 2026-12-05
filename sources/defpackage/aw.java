@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class aw extends tz7 {
+public final class aw extends a18 {
     public final cw c;
 
     public aw(cw cwVar) {
@@ -27,7 +27,7 @@ public final class aw extends tz7 {
     }
 
     @Override
-    public final Object e(goc gocVar, int i) {
+    public final Object e(vpc vpcVar, int i) {
         kw kwVar;
         cw cwVar = this.c;
         qx qxVar = cwVar.y;
@@ -43,7 +43,7 @@ public final class aw extends tz7 {
             kwVar2.b(pageblockvideo, (lw) oVar.E.f(pageblockvideo.video_id), false, true);
             kwVar = kwVar2;
         }
-        gocVar.addView(kwVar);
+        vpcVar.addView(kwVar);
         ?? obj = new Object();
         obj.b = kwVar;
         obj.a = pageBlock;

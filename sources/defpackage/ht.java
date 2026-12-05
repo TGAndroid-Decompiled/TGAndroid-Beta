@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
-public final class ht implements qic {
+public final class ht implements fkc {
     public final byte a;
     public final o b;
 

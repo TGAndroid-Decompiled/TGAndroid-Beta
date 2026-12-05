@@ -1,206 +1,164 @@
 package defpackage;
 
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Map;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 import org.telegram.messenger.ImageReceiver;
-public class o79 extends ImageView {
-    public HashMap a;
-    public l79 b;
-    public m79 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public Integer h;
-    public boolean n;
+public final class o79 extends FrameLayout implements evb {
+    public final pc0 a;
+    public final ImageReceiver b;
+    public final TextView c;
+    public final TextView d;
+    public final di2 e;
+    private final Path f;
+    public final Paint h;
+    public final hvb n;
+    public final int[] r;
+    public boolean s;
 
-    public final void a() {
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.stop();
+    public o79(Context context, hvb hvbVar) {
+        super(context);
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        this.a = new pc0((hvb) null);
+        this.b = new ImageReceiver(this);
+        this.f = new Path();
+        this.h = new Paint(1);
+        this.r = new int[1];
+        this.n = hvbVar;
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        jwb.X(textView, lvb.G6, hvbVar);
+        textView.setTypeface(pl.o());
+        textView.setTextSize(1, 16.0f);
+        boolean z = ag6.a0;
+        if (z) {
+            f = 40.0f;
+        } else {
+            f = 78.0f;
         }
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.K();
-            this.c = null;
+        if (z) {
+            f2 = 78.0f;
+        } else {
+            f2 = 40.0f;
         }
-        this.b = null;
-        setImageDrawable(null);
+        addView(textView, j0f.d(-1, -2.0f, 7, f, 10.33f, f2, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setLines(2);
+        textView2.setEllipsize(truncateAt);
+        jwb.X(textView2, lvb.z6, hvbVar);
+        textView2.setTextSize(1, 15.0f);
+        boolean z2 = ag6.a0;
+        if (z2) {
+            f3 = 40.0f;
+        } else {
+            f3 = 78.0f;
+        }
+        if (z2) {
+            f4 = 78.0f;
+        } else {
+            f4 = 40.0f;
+        }
+        addView(textView2, j0f.d(-1, -2.0f, 7, f3, 32.0f, f4, 0.0f));
+        di2 di2Var = new di2(21, hvbVar, getContext());
+        this.e = di2Var;
+        di2Var.b(-1, lvb.d6, lvb.k7);
+        di2Var.setDrawUnchecked(false);
+        di2Var.setDrawBackgroundAsArc(3);
+        addView(di2Var, j0f.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
     }
 
-    public final boolean b() {
-        l79 l79Var = this.b;
-        if (l79Var != null && l79Var.l0) {
-            return true;
+    @Override
+    public final void onDraw(Canvas canvas) {
+        int M;
+        float f;
+        if (ag6.a0) {
+            M = getMeasuredWidth() - pl.M(65.0f);
+        } else {
+            M = pl.M(9.0f);
         }
-        return false;
-    }
-
-    public final void d() {
-        l79 l79Var = this.b;
-        if (l79Var != null || this.c != null) {
-            this.f = true;
-            if (this.e) {
-                if (l79Var != null) {
-                    l79Var.start();
-                }
-                m79 m79Var = this.c;
-                if (m79Var != null) {
-                    m79Var.w0(false);
-                }
+        float f2 = M;
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(f2, pl.M(11.33f), pl.M(56.0f), pl.M(56.0f));
+        imageReceiver.h(canvas, null);
+        super.onDraw(canvas);
+        canvas.drawPath(this.f, this.h);
+        if (this.s) {
+            Paint U0 = lvb.U0("paintDivider", this.n);
+            if (U0 == null) {
+                U0 = lvb.j0;
             }
-        }
-    }
-
-    public final void e(int i, int i2, int i3) {
-        f(i, i2, i3, null);
-    }
-
-    public final void f(int i, int i2, int i3, int[] iArr) {
-        setAnimation(new l79(i, pl.M(i2), pl.M(i3), false, iArr));
-    }
-
-    public final void g(int r19, int r20, org.telegram.tgnet.TLRPC.Document r21) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.o79.g(int, int, org.telegram.tgnet.TLRPC$Document):void");
-    }
-
-    public l79 getAnimatedDrawable() {
-        return this.b;
-    }
-
-    public ImageReceiver getImageReceiver() {
-        return this.c;
-    }
-
-    public final void h(int i, String str) {
-        HashMap hashMap = this.a;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            this.a = hashMap;
-        }
-        hashMap.put(str, Integer.valueOf(i));
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.M(i, str);
-        }
-    }
-
-    public final void i() {
-        l79 l79Var = this.b;
-        if (l79Var != null || this.c != null) {
-            this.f = false;
-            if (this.e) {
-                if (l79Var != null) {
-                    l79Var.stop();
-                }
-                m79 m79Var = this.c;
-                if (m79Var != null) {
-                    m79Var.x0();
-                }
+            Paint paint = U0;
+            float f3 = 78.0f;
+            if (ag6.a0) {
+                f = 0.0f;
+            } else {
+                f = 78.0f;
             }
+            float M2 = pl.M(f);
+            float measuredHeight = getMeasuredHeight() - 1;
+            int width = getWidth();
+            if (!ag6.a0) {
+                f3 = 0.0f;
+            }
+            canvas.drawRect(M2, measuredHeight, width - pl.M(f3), getMeasuredHeight(), paint);
         }
     }
 
     @Override
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.I();
-            if (this.f) {
-                this.c.w0(false);
-            }
+    public final void onMeasure(int i, int i2) {
+        float measuredWidth;
+        int i3;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(78.0f) + (this.s ? 1 : 0), 1073741824));
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.h;
+        paint.setStyle(style);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(pl.O(1.66f));
+        paint.setColor(lvb.p1(0.85f, lvb.v0(lvb.z6, this.n)));
+        this.f.rewind();
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        if (ag6.a0) {
+            measuredWidth = pl.O(29.66f);
+        } else {
+            measuredWidth = getMeasuredWidth() - pl.O(24.33f);
         }
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.setCallback(this);
-            if (this.f) {
-                this.b.start();
-            }
+        this.f.moveTo(measuredWidth, measuredHeight - pl.O(5.66f));
+        Path path = this.f;
+        if (ag6.a0) {
+            i3 = -1;
+        } else {
+            i3 = 1;
+        }
+        path.lineTo((pl.O(5.33f) * i3) + measuredWidth, measuredHeight);
+        this.f.lineTo(measuredWidth, pl.O(5.66f) + measuredHeight);
+    }
+
+    @Override
+    public final void updateColors() {
+        try {
+            this.h.setColor(lvb.p1(0.85f, lvb.v0(lvb.z6, this.n)));
+            invalidate();
+        } catch (Exception e) {
+            ef4.g(e, true);
         }
     }
 
     @Override
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.stop();
-        }
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.K();
-        }
-    }
-
-    public void setAnimation(l79 l79Var) {
-        if (this.b == l79Var) {
-            return;
-        }
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.K();
-            this.c = null;
-        }
-        this.b = l79Var;
-        l79Var.N(this);
-        if (this.d) {
-            this.b.G(1);
-        }
-        HashMap hashMap = this.a;
-        if (hashMap != null) {
-            this.b.a0 = true;
-            for (Map.Entry entry : hashMap.entrySet()) {
-                l79 l79Var2 = this.b;
-                Integer num = (Integer) entry.getValue();
-                num.getClass();
-                l79Var2.s.put((String) entry.getKey(), num);
-                l79Var2.C();
-            }
-            this.b.j();
-        }
-        this.b.F(true);
-        setImageDrawable(this.b);
-    }
-
-    public void setAutoRepeat(boolean z) {
-        this.d = z;
-    }
-
-    @Override
-    public void setImageResource(int i) {
-        super.setImageResource(i);
-        this.b = null;
-    }
-
-    public void setLayerNum(Integer num) {
-        this.h = num;
-        m79 m79Var = this.c;
-        if (m79Var != null) {
-            m79Var.m0(num.intValue());
-        }
-    }
-
-    public void setOnAnimationEndListener(Runnable runnable) {
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.u0 = runnable;
-        }
-    }
-
-    public void setOnlyLastFrame(boolean z) {
-        this.n = z;
-    }
-
-    public void setProgress(float f) {
-        l79 l79Var = this.b;
-        if (l79Var != null) {
-            l79Var.P(true, f);
-        }
-    }
-
-    public void c() {
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

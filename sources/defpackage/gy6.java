@@ -1,57 +1,20 @@
 package defpackage;
+public interface gy6 extends cfa {
+    long c(f94[] f94VarArr, boolean[] zArr, rz9[] rz9VarArr, boolean[] zArr2, long j);
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
-public final class gy6 extends MediaRouter2$RouteCallback {
-    public final byte a;
-    public final iy6 b;
+    void d();
 
-    public gy6(iy6 iy6Var, byte b) {
-        this.a = b;
-        this.b = iy6Var;
-    }
+    long h(long j, t5a t5aVar);
 
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesAdded(list);
-                return;
-        }
-    }
+    void j();
 
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesChanged(list);
-                return;
-        }
-    }
+    long k(long j);
 
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesRemoved(list);
-                return;
-        }
-    }
+    void l(long j);
 
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                return;
-            default:
-                super.onRoutesUpdated(list);
-                return;
-        }
-    }
+    long n();
+
+    void o(fy6 fy6Var, long j);
+
+    g9c q();
 }

@@ -1,51 +1,26 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-public final class vp9 extends np9 {
-    public final Paint Z;
+import android.content.Context;
+import android.view.View;
+public final class vp9 extends qfc {
+    public static final int b = 0;
 
-    public vp9(rq9 rq9Var, Rect rect, int i) {
-        super(rq9Var, rect, i);
-        this.Z = new Paint(1);
+    static {
+        qfc.h(new qfc());
     }
 
     @Override
-    public final int J() {
-        Rect rect = this.b;
-        return pl.M(12.0f) + rect.top + rect.bottom;
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        ((wp9) view).g((kl0) rfcVar.H, (jo9) rfcVar.I);
     }
 
     @Override
-    public final int L() {
-        return pl.M(32.0f);
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        return new wp9(context, hvbVar);
     }
 
     @Override
-    public final void X(Canvas canvas) {
-        int i;
-        rq9 rq9Var = this.a;
-        int i2 = rq9Var.C;
-        int i3 = rq9Var.S;
-        int i4 = i2 + i3 + rq9Var.T;
-        Rect rect = this.b;
-        int i5 = rect.left;
-        int i6 = (i4 - i5) - rect.right;
-        int i7 = i6 / 2;
-        float f = (((i6 - i7) / 2.0f) - i3) + i5;
-        float M = (pl.M(12.0f) - pl.M(1.0f)) / 2.0f;
-        if (rq9Var.D()) {
-            i = wtb.nl;
-        } else {
-            i = wtb.ml;
-        }
-        int v0 = wtb.v0(i, rq9Var.D);
-        Paint paint = this.Z;
-        paint.setColor(v0);
-        RectF rectF = pl.P;
-        rectF.set(f, M, i7 + f, pl.M(1.0f) + M);
-        canvas.drawRoundRect(rectF, pl.M(0.5f), pl.M(0.5f), paint);
+    public final boolean f() {
+        return false;
     }
 }

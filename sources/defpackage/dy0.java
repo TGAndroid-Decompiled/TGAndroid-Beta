@@ -23,7 +23,7 @@ public final class dy0 extends TextView {
         switch (b) {
             case 5:
                 super(context);
-                this.b = new lx2(this, (byte) 2);
+                this.b = new kx2(this, (byte) 2);
                 return;
             default:
                 return;
@@ -37,8 +37,8 @@ public final class dy0 extends TextView {
     public final void b(int i) {
         FragmentContextView fragmentContextView = (FragmentContextView) this.b;
         if (fragmentContextView.N != i) {
-            ms4 ms4Var = fragmentContextView.d;
-            ms4Var.setPadding(ms4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.N) + i, fragmentContextView.d.getPaddingBottom());
+            us4 us4Var = fragmentContextView.d;
+            us4Var.setPadding(us4Var.getPaddingLeft(), fragmentContextView.d.getPaddingTop(), (fragmentContextView.d.getPaddingRight() - fragmentContextView.N) + i, fragmentContextView.d.getPaddingBottom());
             fragmentContextView.N = i;
         }
     }
@@ -56,15 +56,15 @@ public final class dy0 extends TextView {
                 return;
             case 6:
                 super.draw(canvas);
-                lga lgaVar = (lga) this.b;
-                hf1 hf1Var = lgaVar.c;
-                if (hf1Var.g <= 1.0f) {
-                    SessionsActivity sessionsActivity = lgaVar.f;
+                sha shaVar = (sha) this.b;
+                gf1 gf1Var = shaVar.c;
+                if (gf1Var.g <= 1.0f) {
+                    SessionsActivity sessionsActivity = shaVar.f;
                     if (sessionsActivity.W && sessionsActivity.X) {
                         RectF rectF2 = pl.P;
                         rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                        hf1Var.f = getMeasuredWidth();
-                        hf1Var.a(pl.M(8.0f), canvas, rectF2, null);
+                        gf1Var.f = getMeasuredWidth();
+                        gf1Var.a(pl.M(8.0f), canvas, rectF2, null);
                         invalidate();
                         return;
                     }
@@ -82,7 +82,7 @@ public final class dy0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onAttachedToWindow();
-                es7.e().b((lx2) this.b, 263);
+                rt7.e().b((kx2) this.b, 265);
                 return;
             default:
                 super.onAttachedToWindow();
@@ -95,7 +95,7 @@ public final class dy0 extends TextView {
         switch (this.a) {
             case 5:
                 super.onDetachedFromWindow();
-                es7.e().n((lx2) this.b, 263);
+                rt7.e().n((kx2) this.b, 265);
                 return;
             default:
                 super.onDetachedFromWindow();
@@ -108,17 +108,17 @@ public final class dy0 extends TextView {
         switch (this.a) {
             case 1:
                 super.onDraw(canvas);
-                hf1 hf1Var = (hf1) this.b;
-                if (hf1Var == null) {
-                    hf1Var = new hf1();
-                    this.b = hf1Var;
-                    hf1Var.k = false;
-                    hf1Var.m = 2.0f;
+                gf1 gf1Var = (gf1) this.b;
+                if (gf1Var == null) {
+                    gf1Var = new gf1();
+                    this.b = gf1Var;
+                    gf1Var.k = false;
+                    gf1Var.m = 2.0f;
                 }
-                hf1Var.f = getMeasuredWidth();
+                gf1Var.f = getMeasuredWidth();
                 RectF rectF = pl.P;
                 rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                ((hf1) this.b).a(pl.M(22.0f), canvas, rectF, null);
+                ((gf1) this.b).a(pl.M(22.0f), canvas, rectF, null);
                 invalidate();
                 return;
             case 7:
@@ -130,11 +130,11 @@ public final class dy0 extends TextView {
                 canvas.drawRoundRect(rectF2, pl.M(4.0f), pl.M(4.0f), paint);
                 return;
             case 10:
-                lxc lxcVar = (lxc) this.b;
-                float e = lxcVar.h0.e(false, lxcVar.f0);
+                czc czcVar = (czc) this.b;
+                float e = czcVar.h0.e(false, czcVar.f0);
                 TextPaint paint2 = getPaint();
                 Objects.requireNonNull(paint2);
-                lxcVar.c(e, new ed1(paint2, (byte) 2), new jmc(this, canvas, (byte) 20));
+                czcVar.c(e, new ed1(paint2, (byte) 2), new ixc(this, canvas, (byte) 1));
                 return;
             default:
                 super.onDraw(canvas);
@@ -148,7 +148,7 @@ public final class dy0 extends TextView {
             case 9:
                 super.onLayout(z, i, i2, i3, i4);
                 if (z) {
-                    ((qqc) this.b).y();
+                    ((esc) this.b).y();
                     return;
                 }
                 return;
@@ -190,18 +190,18 @@ public final class dy0 extends TextView {
                 return;
             case 8:
                 super.onMeasure(i, i2);
-                if (qf6.a0) {
-                    ((m9c) this.b).b.setPivotX(getMeasuredWidth());
+                if (ag6.a0) {
+                    ((abc) this.b).b.setPivotX(getMeasuredWidth());
                     return;
                 }
                 return;
             case 11:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((k0d) this.b).Y));
+                setMeasuredDimension(getMeasuredWidth(), Math.round(getMeasuredHeight() * ((x1d) this.b).Y));
                 return;
             case 12:
                 super.onMeasure(i, i2);
-                ((z3d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
+                ((o5d) this.b).c.setPivotY(getMeasuredHeight() / 2.0f);
                 return;
             default:
                 super.onMeasure(i, i2);
@@ -226,7 +226,7 @@ public final class dy0 extends TextView {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.a) {
             case 4:
-                if (Math.abs(((ge5) this.b).O.getAlpha() - 1.0f) > 0.001f) {
+                if (Math.abs(((ne5) this.b).O.getAlpha() - 1.0f) > 0.001f) {
                     return false;
                 }
                 return super.onTouchEvent(motionEvent);
@@ -240,7 +240,7 @@ public final class dy0 extends TextView {
         switch (this.a) {
             case 2:
                 super.setText(charSequence, bufferType);
-                ((x22) this.b).E(true);
+                ((w22) this.b).E(true);
                 return;
             default:
                 super.setText(charSequence, bufferType);

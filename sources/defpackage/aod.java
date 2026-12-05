@@ -1,287 +1,284 @@
 package defpackage;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
-public final class aod extends lad implements IInterface {
-    public static final ki6 i = new ki6("MediaRouterProxy", null);
-    public final i07 b;
-    public final me1 c;
-    public final HashMap d;
-    public final ipd e;
-    public final boolean f;
+import j$.util.Objects;
+import java.util.Arrays;
+public abstract class aod {
+    public static final byte[] a = {0, 0, 0, 1};
+    public static final float[] b = {1.0f, 1.0f, 1.0909091f, 0.90909094f, 1.4545455f, 1.2121212f, 2.1818182f, 1.8181819f, 2.909091f, 2.4242425f, 1.6363636f, 1.3636364f, 1.939394f, 1.6161616f, 1.3333334f, 1.5f, 2.0f};
+    public static final Object c = new Object();
+    public static int[] d = new int[10];
 
-    public aod(Context context, i07 i07Var, me1 me1Var, jd4 jd4Var) {
-        super("com.google.android.gms.cast.framework.internal.IMediaRouter", (byte) 4);
-        this.d = new HashMap();
-        this.b = i07Var;
-        this.c = me1Var;
-        int i2 = Build.VERSION.SDK_INT;
-        ki6 ki6Var = i;
-        if (i2 <= 32) {
-            Log.i(ki6Var.a, ki6Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
-            return;
-        }
-        ki6Var.b("Set up MediaRouterParams based on module flag and CastOptions for Android T or above", new Object[0]);
-        this.e = new ipd(me1Var);
-        Intent intent = new Intent(context, m47.class);
-        intent.setPackage(context.getPackageName());
-        boolean isEmpty = context.getPackageManager().queryBroadcastReceivers(intent, 0).isEmpty();
-        this.f = !isEmpty;
-        if (!isEmpty) {
-            qgf.a(scf.CAST_OUTPUT_SWITCHER_ENABLED);
-        }
-        jd4Var.m(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new qib(this, me1Var, false, (byte) 15));
+    public static void a(boolean[] zArr) {
+        zArr[0] = false;
+        zArr[1] = false;
+        zArr[2] = false;
     }
 
-    public final void T(p17 p17Var) {
-        oo3 oo3Var;
-        this.b.getClass();
-        i07.b();
-        l35 c = i07.c();
-        c.D = p17Var;
-        if (p17Var != null) {
-            oo3Var = new oo3(c, p17Var, (byte) 6);
-        } else {
-            oo3Var = null;
-        }
-        oo3 oo3Var2 = c.C;
-        if (oo3Var2 != null) {
-            oo3Var2.o();
-        }
-        c.C = oo3Var;
-        if (oo3Var != null) {
-            c.l();
-        }
-    }
-
-    public final void U(a07 a07Var, int i2) {
-        Set<b07> set = (Set) this.d.get(a07Var);
-        if (set != null) {
-            for (b07 b07Var : set) {
-                this.b.a(a07Var, b07Var, i2);
-            }
-        }
-    }
-
-    public final void V(a07 a07Var) {
-        Set<b07> set = (Set) this.d.get(a07Var);
-        if (set != null) {
-            for (b07 b07Var : set) {
-                this.b.h(b07Var);
-            }
-        }
-    }
-
-    @Override
-    public final boolean d(int i2, Parcel parcel, Parcel parcel2) {
+    public static int b(byte[] bArr, int i, int i2, boolean[] zArr) {
         boolean z;
-        ujd ujdVar = null;
-        Bundle bundle = null;
-        HashMap hashMap = this.d;
-        int i3 = 0;
-        i07 i07Var = this.b;
-        switch (i2) {
-            case 1:
-                Bundle bundle2 = (Bundle) srd.a(parcel, Bundle.CREATOR);
-                IBinder readStrongBinder = parcel.readStrongBinder();
-                if (readStrongBinder != null) {
-                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.internal.IMediaRouterCallback");
-                    if (queryLocalInterface instanceof ujd) {
-                        ujdVar = (ujd) queryLocalInterface;
-                    } else {
-                        ujdVar = new mad(readStrongBinder, "com.google.android.gms.cast.framework.internal.IMediaRouterCallback", (byte) 3);
+        boolean z2;
+        boolean z3;
+        int i3 = i2 - i;
+        boolean z4 = false;
+        if (i3 >= 0) {
+            z = true;
+        } else {
+            z = false;
+        }
+        q4f.p(z);
+        if (i3 == 0) {
+            return i2;
+        }
+        if (zArr[0]) {
+            a(zArr);
+            return i - 3;
+        } else if (i3 > 1 && zArr[1] && bArr[i] == 1) {
+            a(zArr);
+            return i - 2;
+        } else if (i3 > 2 && zArr[2] && bArr[i] == 0 && bArr[i + 1] == 1) {
+            a(zArr);
+            return i - 1;
+        } else {
+            int i4 = i2 - 1;
+            int i5 = i + 2;
+            while (i5 < i4) {
+                byte b2 = bArr[i5];
+                if ((b2 & 254) == 0) {
+                    int i6 = i5 - 2;
+                    if (bArr[i6] == 0 && bArr[i5 - 1] == 0 && b2 == 1) {
+                        a(zArr);
+                        return i6;
                     }
+                    i5 -= 2;
                 }
-                srd.b(parcel);
-                a07 b = a07.b(bundle2);
-                if (b != null) {
-                    if (!hashMap.containsKey(b)) {
-                        hashMap.put(b, new HashSet());
+                i5 += 3;
+            }
+            if (i3 <= 2 ? !(i3 != 2 ? !zArr[1] || bArr[i4] != 1 : !zArr[2] || bArr[i2 - 2] != 0 || bArr[i4] != 1) : !(bArr[i2 - 3] != 0 || bArr[i2 - 2] != 0 || bArr[i4] != 1)) {
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            zArr[0] = z2;
+            if (i3 <= 1 ? !(!zArr[2] || bArr[i4] != 0) : !(bArr[i2 - 2] != 0 || bArr[i4] != 0)) {
+                z3 = true;
+            } else {
+                z3 = false;
+            }
+            zArr[1] = z3;
+            if (bArr[i4] == 0) {
+                z4 = true;
+            }
+            zArr[2] = z4;
+            return i2;
+        }
+    }
+
+    public static String c(mr4 mr4Var) {
+        String str = mr4Var.t;
+        String str2 = mr4Var.l;
+        if (Objects.equals(str, "video/dolby-vision") && str2 != null) {
+            if (!str2.startsWith("dva1") && !str2.startsWith("dvav")) {
+                if (str2.startsWith("dvh1") || str2.startsWith("dvhe")) {
+                    return "video/hevc";
+                }
+            } else {
+                return "video/avc";
+            }
+        }
+        return mr4Var.t;
+    }
+
+    public static boolean d(byte[] bArr, int i, mr4 mr4Var) {
+        int i2;
+        if (Objects.equals(mr4Var.t, "video/avc")) {
+            byte b2 = bArr[4];
+            if (((b2 & 96) >> 5) == 0 && ((i2 = b2 & 31) == 1 || i2 == 9 || i2 == 14)) {
+                return false;
+            }
+        } else if (Objects.equals(mr4Var.t, "video/hevc")) {
+            pd0 f = f(new lw4(bArr, 4, i + 4));
+            int i3 = f.a;
+            if (i3 != 35) {
+                if (i3 <= 14 && i3 % 2 == 0 && f.c == mr4Var.M - 1) {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static int e(mr4 mr4Var) {
+        String c2 = c(mr4Var);
+        if (Objects.equals(c2, "video/avc")) {
+            return 1;
+        }
+        if (!Objects.equals(c2, "video/hevc") && !Objects.equals(c2, "video/vvc")) {
+            return 0;
+        }
+        return 2;
+    }
+
+    public static pd0 f(lw4 lw4Var) {
+        lw4Var.k();
+        return new pd0(lw4Var.f(6), lw4Var.f(6), lw4Var.f(3) - 1);
+    }
+
+    public static defpackage.no7 g(defpackage.lw4 r19, boolean r20, int r21, defpackage.no7 r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aod.g(lw4, boolean, int, no7):no7");
+    }
+
+    public static e40 h(int i, int i2, byte[] bArr) {
+        int i3;
+        int max;
+        int max2;
+        int i4 = i + 2;
+        while (true) {
+            i2--;
+            if (bArr[i2] == 0) {
+                if (i2 <= i4) {
+                    return null;
+                }
+            } else if (i2 > i4) {
+                lw4 lw4Var = new lw4(bArr, i4, i2 + 1);
+                while (lw4Var.c(16)) {
+                    int f = lw4Var.f(8);
+                    int i5 = 0;
+                    while (f == 255) {
+                        i5 += 255;
+                        f = lw4Var.f(8);
                     }
-                    ((Set) hashMap.get(b)).add(new ald(ujdVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 2:
-                int readInt = parcel.readInt();
-                srd.b(parcel);
-                a07 b2 = a07.b((Bundle) srd.a(parcel, Bundle.CREATOR));
-                if (b2 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        U(b2, readInt);
-                    } else {
-                        new le9(Looper.getMainLooper(), (byte) 3).post(new wq(this, b2, readInt, (byte) 6));
+                    int i6 = i5 + f;
+                    int f2 = lw4Var.f(8);
+                    int i7 = 0;
+                    while (f2 == 255) {
+                        i7 += 255;
+                        f2 = lw4Var.f(8);
                     }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                srd.b(parcel);
-                a07 b3 = a07.b((Bundle) srd.a(parcel, Bundle.CREATOR));
-                if (b3 != null) {
-                    if (Looper.myLooper() == Looper.getMainLooper()) {
-                        V(b3);
-                    } else {
-                        new le9(Looper.getMainLooper(), (byte) 3).post(new qv4(this, b3, (byte) 19));
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                int readInt2 = parcel.readInt();
-                srd.b(parcel);
-                a07 b4 = a07.b((Bundle) srd.a(parcel, Bundle.CREATOR));
-                if (b4 != null) {
-                    i07Var.getClass();
-                    i07.b();
-                    l35 c = i07.c();
-                    ArrayList arrayList = c.j;
-                    if (!b4.d()) {
-                        if ((readInt2 & 2) != 0 || !c.p) {
-                            k07 k07Var = c.u;
-                            if (k07Var != null && k07Var.c && c.f()) {
-                                z = true;
+                    int i8 = i7 + f2;
+                    if (i8 != 0 && lw4Var.c(i8)) {
+                        if (i6 == 176) {
+                            int g = lw4Var.g();
+                            boolean e = lw4Var.e();
+                            if (e) {
+                                i3 = lw4Var.g();
                             } else {
-                                z = false;
+                                i3 = 0;
                             }
-                            int size = arrayList.size();
-                            for (int i4 = 0; i4 < size; i4++) {
-                                g07 g07Var = (g07) arrayList.get(i4);
-                                if (((readInt2 & 1) != 0 && g07Var.d()) || ((z && !g07Var.d() && g07Var.c() != c.r) || !g07Var.h(b4))) {
+                            int g2 = lw4Var.g();
+                            int i9 = -1;
+                            for (int i10 = 0; i10 <= g2; i10++) {
+                                i9 = lw4Var.g();
+                                lw4Var.g();
+                                int f3 = lw4Var.f(6);
+                                if (f3 != 63) {
+                                    if (f3 == 0) {
+                                        max = Math.max(0, g - 30);
+                                    } else {
+                                        max = Math.max(0, (f3 + g) - 31);
+                                    }
+                                    lw4Var.f(max);
+                                    if (e) {
+                                        int f4 = lw4Var.f(6);
+                                        if (f4 != 63) {
+                                            if (f4 == 0) {
+                                                max2 = Math.max(0, i3 - 30);
+                                            } else {
+                                                max2 = Math.max(0, (f4 + i3) - 31);
+                                            }
+                                            lw4Var.f(max2);
+                                        } else {
+                                            return null;
+                                        }
+                                    }
+                                    if (lw4Var.e()) {
+                                        lw4Var.l(10);
+                                    }
+                                } else {
+                                    return null;
                                 }
                             }
+                            return new e40(i9);
                         }
-                        i3 = 1;
+                        lw4Var.l(i8 << 3);
+                    } else {
+                        return null;
                     }
                 }
-                parcel2.writeNoException();
-                parcel2.writeInt(i3);
-                return true;
-            case 5:
-                String readString = parcel.readString();
-                srd.b(parcel);
-                ki6 ki6Var = i;
-                ki6Var.b("select route with routeId = %s", readString);
-                i07Var.getClass();
-                i07.b();
-                ArrayList arrayList2 = i07.c().j;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (true) {
-                    if (i5 < size2) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        g07 g07Var2 = (g07) obj;
-                        if (g07Var2.c.equals(readString)) {
-                            ki6Var.b("media route is found and selected", new Object[0]);
-                            i07.b();
-                            i07.c().i(g07Var2, 3);
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                i07Var.getClass();
-                i07.b();
-                g07 g07Var3 = i07.c().v;
-                if (g07Var3 != null) {
-                    i07.b();
-                    i07.c().i(g07Var3, 3);
-                    parcel2.writeNoException();
-                    return true;
-                }
-                knb.g("There is no default route.  The media router has not yet been fully initialized.");
-                return false;
-            case 7:
-                i07Var.getClass();
-                i07.b();
-                g07 g07Var4 = i07.c().v;
-                if (g07Var4 != null) {
-                    boolean equals = i07.f().c.equals(g07Var4.c);
-                    parcel2.writeNoException();
-                    int i6 = srd.a;
-                    parcel2.writeInt(equals ? 1 : 0);
-                    return true;
-                }
-                knb.g("There is no default route.  The media router has not yet been fully initialized.");
-                return false;
-            case 8:
-                String readString2 = parcel.readString();
-                srd.b(parcel);
-                i07Var.getClass();
-                i07.b();
-                ArrayList arrayList3 = i07.c().j;
-                int size3 = arrayList3.size();
-                int i7 = 0;
-                while (true) {
-                    if (i7 < size3) {
-                        Object obj2 = arrayList3.get(i7);
-                        i7++;
-                        g07 g07Var5 = (g07) obj2;
-                        if (g07Var5.c.equals(readString2)) {
-                            bundle = g07Var5.s;
-                        }
-                    }
-                }
-                parcel2.writeNoException();
-                if (bundle == null) {
-                    parcel2.writeInt(0);
-                    return true;
-                }
-                parcel2.writeInt(1);
-                bundle.writeToParcel(parcel2, 1);
-                return true;
-            case 9:
-                i07Var.getClass();
-                String str = i07.f().c;
-                parcel2.writeNoException();
-                parcel2.writeString(str);
-                return true;
-            case 10:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
-            case 11:
-                for (Set<b07> set : hashMap.values()) {
-                    for (b07 b07Var : set) {
-                        i07Var.h(b07Var);
-                    }
-                }
-                hashMap.clear();
-                parcel2.writeNoException();
-                return true;
-            case 12:
-                i07Var.getClass();
-                i07.b();
-                g07 g07Var6 = i07.c().w;
-                if (g07Var6 != null && i07.f().c.equals(g07Var6.c)) {
-                    i3 = 1;
-                }
-                parcel2.writeNoException();
-                int i8 = srd.a;
-                parcel2.writeInt(i3);
-                return true;
-            case 13:
-                int readInt3 = parcel.readInt();
-                srd.b(parcel);
-                i07Var.getClass();
-                i07.j(readInt3);
-                parcel2.writeNoException();
-                return true;
-            default:
-                return false;
+                return null;
+            } else {
+                return null;
+            }
         }
+    }
+
+    public static defpackage.qo7 i(byte[] r32, int r33, int r34, defpackage.s6d r35) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aod.i(byte[], int, int, s6d):qo7");
+    }
+
+    public static defpackage.s6d j(int r40, int r41, byte[] r42) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aod.j(int, int, byte[]):s6d");
+    }
+
+    public static defpackage.to7 k(int r30, int r31, byte[] r32) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.aod.k(int, int, byte[]):to7");
+    }
+
+    public static void l(lw4 lw4Var) {
+        int g = lw4Var.g() + 1;
+        lw4Var.l(8);
+        for (int i = 0; i < g; i++) {
+            lw4Var.g();
+            lw4Var.g();
+            lw4Var.k();
+        }
+        lw4Var.l(20);
+    }
+
+    public static int m(int i, byte[] bArr) {
+        int i2;
+        synchronized (c) {
+            int i3 = 0;
+            int i4 = 0;
+            while (i3 < i) {
+                while (true) {
+                    if (i3 < i - 2) {
+                        if (bArr[i3] == 0 && bArr[i3 + 1] == 0 && bArr[i3 + 2] == 3) {
+                            break;
+                        }
+                        i3++;
+                    } else {
+                        i3 = i;
+                        break;
+                    }
+                }
+                if (i3 < i) {
+                    int[] iArr = d;
+                    if (iArr.length <= i4) {
+                        iArr = Arrays.copyOf(iArr, iArr.length << 1);
+                        d = iArr;
+                    }
+                    iArr[i4] = i3;
+                    i3 += 3;
+                    i4++;
+                }
+            }
+            i2 = i - i4;
+            int i5 = 0;
+            int i6 = 0;
+            for (int i7 = 0; i7 < i4; i7++) {
+                int i8 = d[i7] - i6;
+                System.arraycopy(bArr, i6, bArr, i5, i8);
+                int i9 = i5 + i8;
+                int i10 = i9 + 1;
+                bArr[i9] = 0;
+                i5 = i9 + 2;
+                bArr[i10] = 0;
+                i6 += i8 + 3;
+            }
+            System.arraycopy(bArr, i6, bArr, i5, i2 - i5);
+        }
+        return i2;
     }
 }

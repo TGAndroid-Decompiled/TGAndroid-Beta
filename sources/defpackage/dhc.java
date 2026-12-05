@@ -1,57 +1,104 @@
 package defpackage;
 
-import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-public final class dhc extends bec {
-    public static final int b = 0;
+import android.view.accessibility.AccessibilityNodeInfo;
+public final class dhc extends r94 {
+    public final byte X;
+    public final Object Y;
 
-    static {
-        bec.h(new bec());
+    public dhc() {
+        super(100, false);
+        this.X = (byte) 2;
+        this.Y = new Object();
     }
 
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        float f;
-        ehc ehcVar = (ehc) view;
-        int i = cecVar.k;
-        CharSequence charSequence = cecVar.m;
-        CharSequence charSequence2 = cecVar.n;
-        boolean z2 = cecVar.r;
-        boolean z3 = cecVar.s;
-        int i2 = cecVar.A;
-        TextView textView = ehcVar.e;
-        ehcVar.h = z2;
-        ehcVar.n = z3;
-        ehcVar.b.setImageResource(i);
-        ImageView imageView = ehcVar.f;
-        int i3 = 8;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    public final sta B1(int i) {
+        switch (this.X) {
+            case 2:
+                sta staVar = (sta) this.Y;
+                staVar.b = 100.0f;
+                staVar.a = 100.0f;
+                return staVar;
+            default:
+                return super.B1(i);
         }
-        ehcVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        if (!TextUtils.isEmpty(charSequence2)) {
-            i3 = 0;
-        }
-        textView.setVisibility(i3);
-        if (TextUtils.isEmpty(charSequence2)) {
-            f = 15.0f;
-        } else {
-            f = 10.0f;
-        }
-        int M = pl.M(f);
-        ehcVar.c.setPadding(0, M, 0, M);
-        ehcVar.updateColors();
     }
 
     @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new ehc(context, stbVar);
+    public final void S(dj2 dj2Var, re9 re9Var, View view, v4 v4Var) {
+        p35 p35Var;
+        switch (this.X) {
+            case 2:
+                super.S(dj2Var, re9Var, view, v4Var);
+                AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+                AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
+                if (collectionItemInfo != null) {
+                    p35Var = new p35(collectionItemInfo);
+                } else {
+                    p35Var = null;
+                }
+                if (p35Var != null) {
+                    AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) p35Var.a;
+                    if (collectionItemInfo2.isHeading()) {
+                        accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.S(dj2Var, re9Var, view, v4Var);
+                return;
+        }
+    }
+
+    @Override
+    public final int V0(re9 re9Var) {
+        byte b = this.X;
+        Object obj = this.Y;
+        switch (b) {
+            case 0:
+                if (((fhc) obj).i3) {
+                    return pl.q.y;
+                }
+                return super.V0(re9Var);
+            case 1:
+                if (((fhc) obj).i3) {
+                    return pl.q.y;
+                }
+                return super.V0(re9Var);
+            default:
+                return super.V0(re9Var);
+        }
+    }
+
+    @Override
+    public final void y0(re9 re9Var, int[] iArr) {
+        switch (this.X) {
+            case 2:
+                super.y0(re9Var, iArr);
+                iArr[1] = Math.max(iArr[1], gqa.a(1) << 1);
+                return;
+            default:
+                super.y0(re9Var, iArr);
+                return;
+        }
+    }
+
+    @Override
+    public final int z() {
+        switch (this.X) {
+            case 2:
+                return 0;
+            default:
+                return super.z();
+        }
+    }
+
+    public dhc(fhc fhcVar, int i, byte b) {
+        super(i, false);
+        this.X = b;
+        this.Y = fhcVar;
     }
 }

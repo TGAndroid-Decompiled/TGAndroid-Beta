@@ -1,39 +1,59 @@
 package defpackage;
 
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
-public final class sua {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public long e;
-    public float f;
-    public final tua g;
+import java.util.ArrayList;
+public final class sua implements jk7 {
+    public final ArrayList a;
 
-    public sua(tua tuaVar) {
-        this.g = tuaVar;
+    public sua(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((rua) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                } else if (((rua) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((rua) arrayList.get(i)).b;
+                    i++;
+                }
+            }
+        }
+        q4f.f(!z);
     }
 
-    public final void a(long j, boolean z) {
-        RectF rectF;
-        tua tuaVar = this.g;
-        RectF rectF2 = tuaVar.a;
-        gad gadVar = Utilities.c;
-        this.e = j + 2000 + gadVar.nextInt(1000);
-        if (z) {
-            rectF = tuaVar.b;
-        } else {
-            rectF = rectF2;
+    @Override
+    public final mr4 a() {
+        return null;
+    }
+
+    @Override
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        float abs = Math.abs(((int) gadVar.nextLong()) % rectF.width()) + rectF.left;
-        float f = rectF.top;
-        this.a = abs;
-        this.b = Math.abs(((int) gadVar.nextLong()) % rectF.height()) + f;
-        double atan2 = Math.atan2(abs - rectF2.centerX(), this.b - rectF2.centerY());
-        this.c = (float) Math.sin(atan2);
-        this.d = (float) Math.cos(atan2);
-        gadVar.nextInt(50);
-        this.f = 0.0f;
+        if (obj != null && sua.class == obj.getClass()) {
+            return this.a.equals(((sua) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override
+    public final void b(tx6 tx6Var) {
     }
 }

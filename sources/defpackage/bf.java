@@ -14,12 +14,12 @@ public final class bf implements Runnable {
     public final Object f;
     public final Object h;
 
-    public bf(b61 b61Var, TLObject tLObject, ly0[] ly0VarArr, stb stbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public bf(b61 b61Var, TLObject tLObject, ly0[] ly0VarArr, hvb hvbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
         this.c = b61Var;
         this.d = tLObject;
         this.e = ly0VarArr;
-        this.h = stbVar;
+        this.h = hvbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
@@ -29,9 +29,9 @@ public final class bf implements Runnable {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.bf.run():void");
     }
 
-    public bf(odb odbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public bf(dfb dfbVar, TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 12;
-        this.c = odbVar;
+        this.c = dfbVar;
         this.d = tLObject;
         this.e = obj;
         this.f = arrayList;
@@ -79,13 +79,13 @@ public final class bf implements Runnable {
         this.h = obj5;
     }
 
-    public bf(TLObject tLObject, int i, qd qdVar, Context context, stb stbVar, cg5 cg5Var) {
+    public bf(TLObject tLObject, int i, qd qdVar, Context context, hvb hvbVar, jg5 jg5Var) {
         this.a = (byte) 4;
         this.c = tLObject;
         this.b = i;
         this.d = qdVar;
         this.e = context;
-        this.h = stbVar;
-        this.f = cg5Var;
+        this.h = hvbVar;
+        this.f = jg5Var;
     }
 }

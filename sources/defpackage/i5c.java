@@ -1,87 +1,109 @@
 package defpackage;
 
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-public final class i5c extends la {
-    public final r5c d;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+public final class i5c extends FrameLayout {
+    public final byte a;
+    public float b;
+    public boolean c;
+    public Object d;
 
-    public i5c(r5c r5cVar) {
-        this.d = r5cVar;
+    public i5c(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
     @Override
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
-        if (i != 0 && i != 3) {
-            return false;
+    public final void dispatchDraw(Canvas canvas) {
+        float f = 1.0f;
+        switch (this.a) {
+            case 0:
+                float f2 = ((1.0f - this.b) * 0.2f) + 0.8f;
+                canvas.save();
+                canvas.scale(f2, f2, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f);
+                super.dispatchDraw(canvas);
+                canvas.restore();
+                if (isPressed()) {
+                    float f3 = this.b;
+                    if (f3 != 1.0f) {
+                        this.b = Utilities.i(f3 + 0.16f, 1.0f, 0.0f);
+                        invalidate();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.dispatchDraw(canvas);
+                boolean z = this.c;
+                float f4 = this.b;
+                int i = 1;
+                if (z) {
+                    float f5 = f4 + 0.013333334f;
+                    this.b = f5;
+                    if (f5 > 1.0f) {
+                        this.c = false;
+                        this.b = 1.0f;
+                    } else {
+                        f = f5;
+                    }
+                } else {
+                    f = f4 - 0.013333334f;
+                    this.b = f;
+                    if (f < 0.0f) {
+                        this.c = true;
+                        this.b = 0.0f;
+                        f = 0.0f;
+                    }
+                }
+                TextView textView = (TextView) this.d;
+                float interpolation = j63.f.getInterpolation(f) * pl.M(8.0f);
+                if (ag6.a0) {
+                    i = -1;
+                }
+                textView.setTranslationX(interpolation * i);
+                invalidate();
+                return;
         }
-        return true;
     }
 
     @Override
-    public final int b() {
-        return this.d.b.size() + 1;
-    }
-
-    @Override
-    public final int d(int i) {
-        if (i == b() - 1) {
-            return 2;
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        switch (this.a) {
+            case 0:
+                super.setPressed(z);
+                if (this.c != z) {
+                    this.c = z;
+                    invalidate();
+                    if (z && (valueAnimator = (ValueAnimator) this.d) != null) {
+                        valueAnimator.removeAllListeners();
+                        ((ValueAnimator) this.d).cancel();
+                    }
+                    if (!z) {
+                        float f = this.b;
+                        if (f != 0.0f) {
+                            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                            this.d = ofFloat;
+                            ofFloat.addUpdateListener(new wwb(this, (byte) 5));
+                            ((ValueAnimator) this.d).addListener(new kcb(this, (byte) 10));
+                            a10.o(5.0f, (ValueAnimator) this.d);
+                            ((ValueAnimator) this.d).setDuration(350L);
+                            ((ValueAnimator) this.d).start();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                return;
+            default:
+                super.setPressed(z);
+                return;
         }
-        return ((j5c) this.d.b.get(i)).a;
-    }
-
-    @Override
-    public final void f() {
-        this.d.c = b();
-        super.f();
-    }
-
-    @Override
-    public final void t(defpackage.pd9 r21, int r22) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.i5c.t(pd9, int):void");
-    }
-
-    @Override
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        boolean z;
-        int i2;
-        int i3;
-        int i4;
-        r5c r5cVar = this.d;
-        if (i != 0 && i != 3) {
-            if (i == 2) {
-                h5c h5cVar = new h5c(this, r5cVar.getParentActivity());
-                r5cVar.F0 = h5cVar;
-                return new pd9(h5cVar);
-            }
-            mn4 mn4Var = new mn4(viewGroup.getContext(), null);
-            mn4Var.setViewType(24);
-            mn4Var.setIsSingleCell(true);
-            mn4Var.x = true;
-            return new pd9(mn4Var);
-        }
-        o5c o5cVar = new o5c(r5cVar, viewGroup.getContext(), false);
-        if (i == 3) {
-            i2 = ((e) r5cVar).currentAccount;
-            boolean x = mhc.x(ah7.s1(i2).X1(Long.valueOf(-r5cVar.a)));
-            o5cVar.setForumIcon(lr4.e(ir4.k[0], ""));
-            if (!x) {
-                i3 = 2131753051;
-            } else {
-                i3 = 2131753053;
-            }
-            o5cVar.setTitleOverride(qf6.M0(i3, null));
-            if (!x) {
-                i4 = 2131753052;
-            } else {
-                i4 = 2131753054;
-            }
-            o5cVar.setCustomMessage(qf6.M0(i4, null));
-        }
-        z = ((e) r5cVar).inPreviewMode;
-        o5cVar.l0 = z;
-        o5cVar.setArchivedPullAnimation(r5cVar.x);
-        return new pd9(o5cVar);
     }
 }

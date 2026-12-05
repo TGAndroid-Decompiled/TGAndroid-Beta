@@ -1,19 +1,22 @@
 package defpackage;
 
+import android.os.FileObserver;
 import java.util.LinkedHashMap;
-public final class qn7 extends c43 {
-    public qn7(c43 c43Var) {
-        super((byte) 0);
-        c43Var.getClass();
-        ((LinkedHashMap) this.a).putAll((LinkedHashMap) c43Var.a);
+import java.util.concurrent.CopyOnWriteArrayList;
+public final class qn7 extends FileObserver {
+    public static final Object b = new Object();
+    public static final LinkedHashMap c = new LinkedHashMap();
+    public final CopyOnWriteArrayList a;
+
+    public qn7(String str) {
+        super(str, 128);
+        this.a = new CopyOnWriteArrayList();
     }
 
     @Override
-    public final Object b(b43 b43Var) {
-        return ((LinkedHashMap) this.a).get(b43Var);
-    }
-
-    public qn7() {
-        this(a43.b);
+    public final void onEvent(int i, String str) {
+        for (vu4 vu4Var : this.a) {
+            vu4Var.invoke(str);
+        }
     }
 }

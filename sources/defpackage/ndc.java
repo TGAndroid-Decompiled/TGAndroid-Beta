@@ -1,51 +1,38 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-public final class ndc extends ViewGroup {
-    public final n38 a;
-    public final pdc b;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
+public abstract class ndc {
+    public String[] a = new String[0];
 
-    public ndc(pdc pdcVar, Context context, n38 n38Var) {
-        super(context);
-        this.b = pdcVar;
-        this.a = n38Var;
+    public boolean a() {
+        return false;
     }
 
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        a aVar;
-        a aVar2;
-        a aVar3;
-        pdc pdcVar = this.b;
-        aVar = ((e) pdcVar).actionBar;
-        aVar2 = ((e) pdcVar).actionBar;
-        int measuredWidth = aVar2.getMeasuredWidth();
-        aVar3 = ((e) pdcVar).actionBar;
-        aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
-        z81 z81Var = pdcVar.E;
-        z81Var.layout(0, 0, z81Var.getMeasuredWidth(), pdcVar.E.getMeasuredHeight());
-        n38 n38Var = this.a;
-        n38Var.layout(0, 0, n38Var.getMeasuredWidth(), n38Var.getMeasuredHeight());
+    public String[] b() {
+        return this.a;
     }
 
-    @Override
-    public final void onMeasure(int i, int i2) {
-        a aVar;
-        a aVar2;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        pdc pdcVar = this.b;
-        aVar = ((e) pdcVar).actionBar;
-        aVar.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-        z81 z81Var = pdcVar.E;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, 1073741824);
-        aVar2 = ((e) pdcVar).actionBar;
-        z81Var.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(pl.M(3.0f) + aVar2.getMeasuredHeight(), 1073741824));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(size, 1073741824), i2);
-        setMeasuredDimension(size, size2);
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(gdc gdcVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(gdc gdcVar, la9 la9Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

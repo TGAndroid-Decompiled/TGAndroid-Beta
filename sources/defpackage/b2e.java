@@ -1,12 +1,11 @@
 package defpackage;
+public abstract class b2e implements gy0 {
+    @Override
+    public boolean b() {
+        return true;
+    }
 
-import java.util.List;
-public abstract class b2e {
-    public static String a(String str) {
-        if (str != null) {
-            return jpb.f(new jpb(str, (List) null));
-        }
-        pf6.i("applicationId cannot be null");
-        return null;
+    @Override
+    public void a() {
     }
 }

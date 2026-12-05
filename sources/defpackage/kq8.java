@@ -1,40 +1,55 @@
 package defpackage;
+public abstract class kq8 implements eq8 {
+    public static final gq8 a;
+    public static final kq8[] b;
 
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-public final class kq8 implements na6 {
-    public final byte a;
-    public final mz0 b;
+    static {
+        gq8 gq8Var = new gq8();
+        a = gq8Var;
+        b = new kq8[]{gq8Var, new kq8() {
+            @Override
+            public final boolean apply(Object obj) {
+                return false;
+            }
 
-    public kq8(mz0 mz0Var, byte b) {
-        this.a = b;
-        this.b = mz0Var;
+            @Override
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new kq8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj == null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new kq8() {
+            @Override
+            public final boolean apply(Object obj) {
+                if (obj != null) {
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    @Override
-    public final void a(ClickableSpan clickableSpan) {
-        byte b = this.a;
-        mz0 mz0Var = this.b;
-        switch (b) {
-            case 0:
-                qq8 qq8Var = (qq8) mz0Var;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(qq8Var.t2);
-                pv0 pv0Var = new pv0(qq8Var, (byte) 10);
-                e eVar = qq8Var.k2;
-                if (eVar != null) {
-                    pv0Var.setParentFragment(eVar);
-                }
-                new nq8(qq8Var, pv0Var, qq8Var.getContext(), qq8Var.H0, arrayList).show();
-                return;
-            default:
-                z9c z9cVar = (z9c) mz0Var;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(z9cVar.b);
-                    return;
-                }
-                return;
-        }
+    public static kq8 valueOf(String str) {
+        return (kq8) Enum.valueOf(kq8.class, str);
+    }
+
+    public static kq8[] values() {
+        return (kq8[]) b.clone();
     }
 }

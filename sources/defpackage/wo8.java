@@ -1,52 +1,55 @@
 package defpackage;
 
-import java.io.Serializable;
-import java.util.List;
-public final class wo8 implements vo8, Serializable {
-    public final List a;
+import android.content.Context;
+import android.graphics.Canvas;
+public final class wo8 extends ld2 {
+    public final byte Pd;
+    public final int Qd;
+    public final int Rd;
 
-    public wo8(List list) {
-        this.a = list;
+    public wo8(Context context, int i, hvb hvbVar, int i2, int i3, byte b) {
+        super(context, i, false, null, hvbVar);
+        this.Pd = b;
+        this.Qd = i2;
+        this.Rd = i3;
     }
 
     @Override
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i < list.size()) {
-                if (!((vo8) list.get(i)).apply(obj)) {
-                    return false;
-                }
-                i++;
-            } else {
-                return true;
-            }
+    public final void j1(Canvas canvas) {
+        switch (this.Pd) {
+            case 0:
+                this.V4 = 0;
+                this.W4 = this.T4.size() - 1;
+                super.j1(canvas);
+                return;
+            default:
+                this.V4 = 0;
+                this.W4 = this.T4.size() - 1;
+                super.j1(canvas);
+                return;
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof wo8) {
-            return this.a.equals(((wo8) obj).a);
+    @Override
+    public final void onMeasure(int i, int i2) {
+        switch (this.Pd) {
+            case 0:
+                setMeasuredDimension(this.Qd, this.Rd);
+                return;
+            default:
+                setMeasuredDimension(this.Qd, this.Rd);
+                return;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
+    @Override
+    public final void setPressed(boolean z) {
+        byte b = this.Pd;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
+    private final void i4(boolean z) {
+    }
+
+    private final void j4(boolean z) {
     }
 }

@@ -1,130 +1,124 @@
 package defpackage;
 
-import android.content.res.Resources;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.AnimationUtils;
-public final class vb6 implements View.OnTouchListener {
-    public static final int H = ViewConfiguration.getTapTimeout();
-    public boolean E;
-    public boolean F;
-    public final xt3 G;
-    public final n80 a;
-    public final AccelerateInterpolator b;
-    public final xt3 c;
-    public p1 d;
-    public final float[] e;
-    public final float[] f;
-    public final int h;
-    public final float[] n;
-    public final float[] r;
-    public final float[] s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import androidx.appcompat.view.menu.ExpandedMenuView;
+public final class vb6 implements i77, AdapterView.OnItemClickListener {
+    public Context a;
+    public LayoutInflater b;
+    public o67 c;
+    public ExpandedMenuView d;
+    public h77 e;
+    public ub6 f;
 
-    public vb6(xt3 xt3Var) {
+    public vb6(ContextWrapper contextWrapper) {
+        this.a = contextWrapper;
+        this.b = LayoutInflater.from(contextWrapper);
+    }
+
+    @Override
+    public final boolean b(jlb jlbVar) {
+        boolean hasVisibleItems = jlbVar.hasVisibleItems();
+        Context context = jlbVar.a;
+        if (!hasVisibleItems) {
+            return false;
+        }
         ?? obj = new Object();
-        obj.d = Long.MIN_VALUE;
-        obj.f = -1L;
-        obj.e = 0L;
-        this.a = obj;
-        this.b = new AccelerateInterpolator();
-        float[] fArr = {0.0f, 0.0f};
-        this.e = fArr;
-        float[] fArr2 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.f = fArr2;
-        float[] fArr3 = {0.0f, 0.0f};
-        this.n = fArr3;
-        float[] fArr4 = {0.0f, 0.0f};
-        this.r = fArr4;
-        float[] fArr5 = {Float.MAX_VALUE, Float.MAX_VALUE};
-        this.s = fArr5;
-        this.c = xt3Var;
-        float f = Resources.getSystem().getDisplayMetrics().density;
-        float f2 = ((int) ((1575.0f * f) + 0.5f)) / 1000.0f;
-        fArr5[0] = f2;
-        fArr5[1] = f2;
-        float f3 = ((int) ((f * 315.0f) + 0.5f)) / 1000.0f;
-        fArr4[0] = f3;
-        fArr4[1] = f3;
-        fArr2[0] = Float.MAX_VALUE;
-        fArr2[1] = Float.MAX_VALUE;
-        fArr[0] = 0.2f;
-        fArr[1] = 0.2f;
-        fArr3[0] = 0.001f;
-        fArr3[1] = 0.001f;
-        this.h = H;
-        obj.a = (short) 500;
-        obj.b = (short) 500;
-        this.G = xt3Var;
+        obj.a = jlbVar;
+        md mdVar = new md(context, (byte) 0);
+        yc ycVar = (yc) mdVar.c;
+        vb6 vb6Var = new vb6(ycVar.a);
+        obj.c = vb6Var;
+        vb6Var.e = obj;
+        jlbVar.b(vb6Var, context);
+        vb6 vb6Var2 = obj.c;
+        ub6 ub6Var = vb6Var2.f;
+        if (ub6Var == null) {
+            ub6Var = new ub6(vb6Var2);
+            vb6Var2.f = ub6Var;
+        }
+        ycVar.i = ub6Var;
+        ycVar.j = obj;
+        View view = jlbVar.o;
+        if (view != null) {
+            ycVar.e = view;
+        } else {
+            ycVar.c = jlbVar.n;
+            ycVar.d = jlbVar.m;
+        }
+        ycVar.h = obj;
+        rd b0 = mdVar.b0();
+        obj.b = b0;
+        b0.setOnDismissListener(obj);
+        WindowManager.LayoutParams attributes = obj.b.getWindow().getAttributes();
+        attributes.type = 1003;
+        attributes.flags |= 131072;
+        obj.b.show();
+        h77 h77Var = this.e;
+        if (h77Var != null) {
+            h77Var.L(jlbVar);
+            return true;
+        }
+        return true;
     }
 
-    public static float b(float f, float f2, float f3) {
-        if (f > f3) {
-            return f3;
-        }
-        if (f < f2) {
-            return f2;
-        }
-        return f;
-    }
-
-    public final float a(float r4, float r5, float r6, int r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vb6.a(float, float, float, int):float");
-    }
-
-    public final float c(float f, float f2) {
-        if (f2 != 0.0f && f < f2) {
-            if (f >= 0.0f) {
-                return 1.0f - (f / f2);
-            }
-            if (this.E) {
-                return 1.0f;
-            }
-        }
-        return 0.0f;
-    }
-
-    public final void d() {
-        short s = 0;
-        if (this.x) {
-            this.E = false;
-            return;
-        }
-        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
-        n80 n80Var = this.a;
-        int i = (int) (currentAnimationTimeMillis - n80Var.d);
-        short s2 = n80Var.b;
-        if (i > s2) {
-            s = s2;
-        } else if (i >= 0) {
-            s = i;
-        }
-        n80Var.h = s;
-        n80Var.g = n80Var.a(currentAnimationTimeMillis);
-        n80Var.f = currentAnimationTimeMillis;
-    }
-
-    public final boolean e() {
-        xt3 xt3Var;
-        int count;
-        float f = this.a.c;
-        int abs = (int) (f / Math.abs(f));
-        if (abs != 0 && (count = (xt3Var = this.G).getCount()) != 0) {
-            int childCount = xt3Var.getChildCount();
-            int firstVisiblePosition = xt3Var.getFirstVisiblePosition();
-            int i = firstVisiblePosition + childCount;
-            if (abs <= 0 ? !(abs >= 0 || (firstVisiblePosition <= 0 && xt3Var.getChildAt(0).getTop() >= 0)) : !(i >= count && xt3Var.getChildAt(childCount - 1).getBottom() <= xt3Var.getHeight())) {
-                return true;
-            }
-        }
+    @Override
+    public final boolean c() {
         return false;
     }
 
     @Override
-    public final boolean onTouch(android.view.View r8, android.view.MotionEvent r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.vb6.onTouch(android.view.View, android.view.MotionEvent):boolean");
+    public final boolean d(s67 s67Var) {
+        return false;
+    }
+
+    @Override
+    public final void f(o67 o67Var, boolean z) {
+        h77 h77Var = this.e;
+        if (h77Var != null) {
+            h77Var.f(o67Var, z);
+        }
+    }
+
+    @Override
+    public final void h(h77 h77Var) {
+        throw null;
+    }
+
+    @Override
+    public final boolean i(s67 s67Var) {
+        return false;
+    }
+
+    @Override
+    public final void j() {
+        ub6 ub6Var = this.f;
+        if (ub6Var != null) {
+            ub6Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override
+    public final void k(Context context, o67 o67Var) {
+        if (this.a != null) {
+            this.a = context;
+            if (this.b == null) {
+                this.b = LayoutInflater.from(context);
+            }
+        }
+        this.c = o67Var;
+        ub6 ub6Var = this.f;
+        if (ub6Var != null) {
+            ub6Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        this.c.q(this.f.getItem(i), this, 0);
     }
 }

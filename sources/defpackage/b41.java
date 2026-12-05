@@ -23,11 +23,11 @@ public final class b41 {
 
     static {
         a41 a41Var = a41.SAVED_TO_GALLERY;
-        b41 b41Var = new b41("PHOTO", 0, "PhotoSavedHint", 2131746978, a41Var);
+        b41 b41Var = new b41("PHOTO", 0, "PhotoSavedHint", 2131746938, a41Var);
         e = b41Var;
         b41 b41Var2 = new b41("PHOTOS", 1, "PhotosSavedHint", a41Var);
         f = b41Var2;
-        b41 b41Var3 = new b41("VIDEO", 2, "VideoSavedHint", 2131743220, a41Var);
+        b41 b41Var3 = new b41("VIDEO", 2, "VideoSavedHint", 2131743178, a41Var);
         h = b41Var3;
         b41 b41Var4 = new b41("VIDEOS", 3, "VideosSavedHint", a41Var);
         n = b41Var4;
@@ -38,9 +38,9 @@ public final class b41 {
         b41 b41Var7 = new b41("MEDIA", 6, "MediaSavedHint", a41Var);
         w = b41Var7;
         a41 a41Var2 = a41.SAVED_TO_DOWNLOADS;
-        b41 b41Var8 = new b41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746977, a41Var2);
+        b41 b41Var8 = new b41("PHOTO_TO_DOWNLOADS", 7, "PhotoSavedToDownloadsHintLinked", 2131746937, a41Var2);
         x = b41Var8;
-        b41 b41Var9 = new b41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743219, a41Var2);
+        b41 b41Var9 = new b41("VIDEO_TO_DOWNLOADS", 8, "VideoSavedToDownloadsHintLinked", 2131743177, a41Var2);
         y = b41Var9;
         b41 b41Var10 = new b41("GIF", 9, "GifSavedHint", 2131750423, a41.SAVED_TO_GIFS);
         E = b41Var10;

@@ -1,27 +1,20 @@
 package defpackage;
-public final class abb implements Runnable {
-    public final byte a;
-    public final xbb b;
 
-    public abb(xbb xbbVar, byte b) {
-        this.a = b;
-        this.b = xbbVar;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+public final class abb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final hvb b;
+
+    public abb(int i, hvb hvbVar) {
+        this.a = i;
+        this.b = hvbVar;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        xbb xbbVar = this.b;
-        switch (b) {
-            case 0:
-                xbbVar.s = true;
-                xbbVar.l.edit().putBoolean("read_loaded", true).apply();
-                return;
-            case 1:
-            default:
-                xbbVar.R = false;
-                xbbVar.S = null;
-                return;
-        }
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(lvb.v0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

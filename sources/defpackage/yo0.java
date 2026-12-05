@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
-public final class yo0 extends mz0 implements as7 {
+public final class yo0 extends mz0 implements nt7 {
     public final ArrayList O1;
     public final List P1;
     public final List Q1;
@@ -31,8 +31,8 @@ public final class yo0 extends mz0 implements as7 {
     public int e2;
     public int f2;
     public long g2;
-    public final n8 h2;
-    public o17 i2;
+    public final o8 h2;
+    public y17 i2;
     public int j2;
     public xn0 k2;
     public final TL_stories.PrepaidGiveaway l2;
@@ -66,7 +66,7 @@ public final class yo0 extends mz0 implements as7 {
         int i = no0.w;
         this.Y1 = 2;
         this.Z1 = 0;
-        int i2 = j38.w;
+        int i2 = r48.w;
         this.a2 = 0;
         this.c2 = 12;
         Calendar calendar = Calendar.getInstance();
@@ -97,43 +97,43 @@ public final class yo0 extends mz0 implements as7 {
             int i4 = no0.w;
             this.Y1 = 3;
         }
-        zd3 zd3Var = new zd3();
-        zd3Var.n(350L);
-        zd3Var.o(k63.h);
-        zd3Var.C = false;
-        zd3Var.m = false;
-        this.j1.setItemAnimator(zd3Var);
-        mc9 mc9Var = this.j1;
+        yd3 yd3Var = new yd3();
+        yd3Var.n(350L);
+        yd3Var.o(j63.h);
+        yd3Var.C = false;
+        yd3Var.m = false;
+        this.j1.setItemAnimator(yd3Var);
+        td9 td9Var = this.j1;
         int i5 = this.s0;
-        mc9Var.setPadding(i5, 0, i5, pl.M(68.0f));
+        td9Var.setPadding(i5, 0, i5, pl.M(68.0f));
         this.j1.setOnScrollListener(new Object());
         this.j1.setOnItemClickListener(new l0(this, eVar, (byte) 1));
-        TLRPC.Chat M0 = ah7.s1(this.a).M0(Long.valueOf(-j));
+        TLRPC.Chat M0 = kh7.s1(this.a).M0(Long.valueOf(-j));
         this.S1 = M0;
         in0 in0Var = this.X1;
         ArrayList arrayList = this.O1;
-        mc9 mc9Var2 = this.j1;
+        td9 td9Var2 = this.j1;
         qo0 qo0Var = new qo0(this);
         qo0 qo0Var2 = new qo0(this);
         qo0 qo0Var3 = new qo0(this);
         in0Var.e = arrayList;
         in0Var.w = M0;
-        in0Var.f = mc9Var2;
+        in0Var.f = td9Var2;
         in0Var.h = qo0Var;
         in0Var.n = qo0Var2;
         in0Var.s = qo0Var3;
         a1(false, false);
-        n8 n8Var = new n8(getContext(), this.H0);
-        this.h2 = n8Var;
-        n8Var.setOnClickListener(new wo0(this, prepaidGiveaway, j, eVar));
+        o8 o8Var = new o8(getContext(), this.H0);
+        this.h2 = o8Var;
+        o8Var.setOnClickListener(new wo0(this, prepaidGiveaway, j, eVar));
         Z0(false);
-        this.b.addView(n8Var, sye.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(o8Var, j0f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         mo0.l(this.a, M0, new ro0(this, (byte) 5));
-        es7.f(this.a).b(this, es7.y3);
+        rt7.f(this.a).b(this, rt7.A3);
     }
 
     @Override
-    public final lc9 B0(mc9 mc9Var) {
+    public final sd9 B0(td9 td9Var) {
         in0 in0Var = new in0(this.H0);
         this.X1 = in0Var;
         return in0Var;
@@ -144,9 +144,9 @@ public final class yo0 extends mz0 implements as7 {
         int i = this.Z1;
         int i2 = no0.w;
         if (i == 1) {
-            return qf6.M0(2131749461, null);
+            return ag6.M0(2131749461, null);
         }
-        return qf6.a0("BoostingStartGiveaway", null, 2131753178, new Object[0]);
+        return ag6.a0("BoostingStartGiveaway", null, 2131753178, new Object[0]);
     }
 
     @Override
@@ -207,7 +207,7 @@ public final class yo0 extends mz0 implements as7 {
     }
 
     public final TL_stars.TL_starsGiveawayOption W0(long j) {
-        ArrayList s = c3b.v(this.a, false).s();
+        ArrayList s = o4b.v(this.a, false).s();
         if (s != null) {
             for (int i = 0; i < s.size(); i++) {
                 TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption = (TL_stars.TL_starsGiveawayOption) s.get(i);
@@ -249,20 +249,20 @@ public final class yo0 extends mz0 implements as7 {
     public final void Z0(boolean z) {
         boolean z2;
         boolean Y0 = Y0();
-        n8 n8Var = this.h2;
+        o8 o8Var = this.h2;
         if (Y0) {
             TL_stories.PrepaidGiveaway prepaidGiveaway = this.l2;
             if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
-                n8Var.a(prepaidGiveaway.quantity, z);
+                o8Var.a(prepaidGiveaway.quantity, z);
                 return;
             }
-            n8Var.a(mo0.h() * prepaidGiveaway.quantity, z);
+            o8Var.a(mo0.h() * prepaidGiveaway.quantity, z);
             return;
         }
         int i = this.Z1;
         int i2 = no0.w;
         if (i == 0) {
-            n8Var.a(V0(), z);
+            o8Var.a(V0(), z);
             return;
         }
         ArrayList arrayList = this.U1;
@@ -272,14 +272,14 @@ public final class yo0 extends mz0 implements as7 {
         } else {
             z2 = false;
         }
-        n8Var.e = true;
-        b61 b61Var = n8Var.a;
+        o8Var.e = true;
+        b61 b61Var = o8Var.a;
         b61Var.k();
         b61Var.setShowZero(true);
         b61Var.setEnabled(z2);
         b61Var.c(h, z);
-        b61Var.i(qf6.M0(2131749461, null), z, true);
-        uub.h(wtb.h5, n8Var.c, n8Var.b);
+        b61Var.i(ag6.M0(2131749461, null), z, true);
+        jwb.h(lvb.h5, o8Var.c, o8Var.b);
     }
 
     public final void a1(boolean r28, boolean r29) {
@@ -288,8 +288,8 @@ public final class yo0 extends mz0 implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        mc9 mc9Var;
-        if (i == es7.y3 && (mc9Var = this.j1) != null && mc9Var.H) {
+        td9 td9Var;
+        if (i == rt7.A3 && (td9Var = this.j1) != null && td9Var.H) {
             a1(true, true);
         }
     }
@@ -300,6 +300,6 @@ public final class yo0 extends mz0 implements as7 {
         if (xn0Var != null) {
             xn0Var.run();
         }
-        es7.f(this.a).n(this, es7.y3);
+        rt7.f(this.a).n(this, rt7.A3);
     }
 }

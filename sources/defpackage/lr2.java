@@ -1,3 +1,3 @@
 package defpackage;
-public interface lr2 extends sf3 {
+public interface lr2 extends rf3 {
 }

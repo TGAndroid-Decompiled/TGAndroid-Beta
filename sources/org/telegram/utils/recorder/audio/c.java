@@ -63,7 +63,7 @@ public final class c implements Runnable {
                     f40Var.h.a("waveform extraction failed", th);
                     bArr = null;
                 }
-                f40Var.i.post(new bw6(f40Var, d40Var, bArr, (byte) 11));
+                f40Var.i.post(new lw6(f40Var, d40Var, bArr, (byte) 11));
                 return;
         }
     }

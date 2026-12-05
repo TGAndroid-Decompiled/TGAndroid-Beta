@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import java.io.File;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class t implements g2d {
+public final class t implements w3d {
     public final ThemeEditorView a;
 
     public t(ThemeEditorView themeEditorView) {
@@ -17,9 +17,9 @@ public final class t implements g2d {
         while (true) {
             ThemeEditorView themeEditorView = this.a;
             if (i < themeEditorView.e.size()) {
-                wub wubVar = (wub) themeEditorView.e.get(i);
-                int w0 = wtb.w0(wubVar.i, wubVar.e, false);
-                wubVar.h = w0;
+                lwb lwbVar = (lwb) themeEditorView.e.get(i);
+                int w0 = lvb.w0(lwbVar.i, lwbVar.e, false);
+                lwbVar.h = w0;
                 if (i == 0) {
                     themeEditorView.n.h1.c(w0);
                 }
@@ -35,32 +35,32 @@ public final class t implements g2d {
 
     @Override
     public final void b(File file, Bitmap bitmap, boolean z) {
-        vtb vtbVar = this.a.o;
-        wtb.lm.delete(wtb.Ee);
-        wtb.lm.delete(wtb.Fe);
-        wtb.lm.delete(wtb.Ge);
-        wtb.lm.delete(wtb.He);
-        wtb.lm.delete(wtb.Ie);
-        wtb.g0 = null;
-        vtbVar.v(null);
+        kvb kvbVar = this.a.o;
+        lvb.lm.delete(lvb.Ee);
+        lvb.lm.delete(lvb.Fe);
+        lvb.lm.delete(lvb.Ge);
+        lvb.lm.delete(lvb.He);
+        lvb.lm.delete(lvb.Ie);
+        lvb.g0 = null;
+        kvbVar.v(null);
         if (bitmap != null) {
-            wtb.e0 = new BitmapDrawable(bitmap);
-            wtb.v1(vtbVar, false, false, false);
-            int[] q = pl.q(wtb.e0);
+            lvb.e0 = new BitmapDrawable(bitmap);
+            lvb.v1(kvbVar, false, false, false);
+            int[] q = pl.q(lvb.e0);
             int i = q[0];
-            wtb.b0 = i;
-            wtb.W = i;
+            lvb.b0 = i;
+            lvb.W = i;
             int i2 = q[1];
-            wtb.c0 = i2;
-            wtb.a0 = i2;
-            wtb.h();
-            wtb.g(wtb.d0);
-            es7.e().k(es7.C4, new Object[0]);
+            lvb.c0 = i2;
+            lvb.a0 = i2;
+            lvb.h();
+            lvb.g(lvb.d0);
+            rt7.e().k(rt7.E4, new Object[0]);
             return;
         }
-        wtb.e0 = null;
-        wtb.d0 = null;
-        wtb.v1(vtbVar, false, false, false);
-        wtb.s1(true);
+        lvb.e0 = null;
+        lvb.d0 = null;
+        lvb.v1(kvbVar, false, false, false);
+        lvb.s1(true);
     }
 }

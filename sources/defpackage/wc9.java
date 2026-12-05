@@ -1,9 +1,84 @@
 package defpackage;
 
-import android.widget.EdgeEffect;
-import androidx.recyclerview.widget.RecyclerView;
-public class wc9 {
-    public EdgeEffect a(RecyclerView recyclerView, int i) {
-        return new EdgeEffect(recyclerView.getContext());
+import java.util.ArrayList;
+public abstract class wc9 extends sd9 {
+    public boolean c;
+    public boolean d;
+    public ArrayList e;
+    public ArrayList f;
+
+    public final void E() {
+        this.c = false;
+        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
+            return;
+        }
+        ((ku1) this).J(false);
+    }
+
+    @Override
+    public void f() {
+        if (!this.c) {
+            super.f();
+        } else {
+            this.d = true;
+        }
+    }
+
+    @Override
+    public void g(int i) {
+        if (!this.c) {
+            super.g(i);
+        }
+    }
+
+    @Override
+    public void i(int i) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.i(i);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(1);
+    }
+
+    @Override
+    public void m(int i, int i2) {
+        if (!this.c) {
+            super.m(i, i2);
+        }
+    }
+
+    @Override
+    public void p(int i, int i2) {
+        ArrayList arrayList = this.e;
+        if (!this.c) {
+            super.p(i, i2);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(Integer.valueOf(i2));
+    }
+
+    @Override
+    public void q(int i, int i2) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.q(i, i2);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(Integer.valueOf(i2));
+    }
+
+    @Override
+    public void s(int i) {
+        ArrayList arrayList = this.f;
+        if (!this.c) {
+            super.s(i);
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
+        arrayList.add(1);
     }
 }

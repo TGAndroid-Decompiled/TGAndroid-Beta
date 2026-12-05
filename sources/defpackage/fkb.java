@@ -1,4 +1,3 @@
 package defpackage;
-public interface fkb extends nb3 {
-    void b(long j);
+public final class fkb extends f73 {
 }

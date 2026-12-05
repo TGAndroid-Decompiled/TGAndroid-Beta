@@ -1,5 +1,5 @@
 package defpackage;
-public final class dd1 implements hdb, jd1 {
+public final class dd1 implements web, jd1 {
     public final byte a;
     public final fd1 b;
 
@@ -11,6 +11,6 @@ public final class dd1 implements hdb, jd1 {
     @Override
     public final long get() {
         byte b = this.a;
-        return this.b.r();
+        return this.b.B();
     }
 }

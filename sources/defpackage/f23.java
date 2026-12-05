@@ -1,38 +1,45 @@
 package defpackage;
 
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
-public final class f23 implements Executor {
-    public final ExecutorService a;
-    public final Object b = new Object();
-    public Task c = Tasks.forResult(null);
+import android.os.Looper;
+public final class f23 extends vv4 implements tu4 {
+    public final byte a;
 
-    public f23(ExecutorService executorService) {
-        this.a = executorService;
-    }
-
-    public final Task a(Runnable runnable) {
-        Task continueWithTask;
-        synchronized (this.b) {
-            continueWithTask = this.c.continueWithTask(this.a, new be(runnable, (byte) 6));
-            this.c = continueWithTask;
-        }
-        return continueWithTask;
-    }
-
-    public final Task b(t03 t03Var) {
-        Task continueWithTask;
-        synchronized (this.b) {
-            continueWithTask = this.c.continueWithTask(this.a, new ev2(t03Var, (byte) 5));
-            this.c = continueWithTask;
-        }
-        return continueWithTask;
+    public f23(int i, Object obj, Class cls, String str, String str2, int i2, byte b) {
+        super(i, obj, cls, str, str2, i2);
+        this.a = b;
     }
 
     @Override
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    public final Object invoke() {
+        byte b = this.a;
+        boolean z = false;
+        vgc vgcVar = vgc.a;
+        switch (b) {
+            case 0:
+                ((g23) this.receiver).getClass();
+                String name = Thread.currentThread().getName();
+                name.getClass();
+                if (nkb.f(0, 2, name, "Firebase Background Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 1:
+                ((g23) this.receiver).getClass();
+                String name2 = Thread.currentThread().getName();
+                name2.getClass();
+                if (nkb.f(0, 2, name2, "Firebase Blocking Thread #") >= 0) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 2:
+                ((g23) this.receiver).getClass();
+                return Boolean.valueOf(!Looper.getMainLooper().isCurrentThread());
+            case 3:
+                ((cy7) this.receiver).c();
+                return vgcVar;
+            default:
+                ((cy7) this.receiver).c();
+                return vgcVar;
+        }
     }
 }

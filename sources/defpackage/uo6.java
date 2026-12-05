@@ -1,67 +1,121 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-public abstract class uo6 {
-    public static boolean a = false;
-    public static int b = 1;
-    public static final jqf c = new jqf((byte) 16);
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.PixelCopy;
+import android.view.Surface;
+import android.view.SurfaceView;
+import android.view.View;
+import android.view.ViewGroup;
+public final class uo6 {
+    public final Runnable a;
+    public SurfaceView d;
+    public Bitmap e;
+    public Bitmap f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public final Handler b = new Handler(Looper.getMainLooper());
+    public final Paint c = new Paint(2);
+    public final ku4 m = new ku4(this, (byte) 1);
+    public final ka6 n = new ka6(this, (byte) 16);
 
-    public static synchronized int a(Context context) {
-        String str;
-        synchronized (uo6.class) {
-            u2f.i(context, "Context is null");
-            Log.d("uo6", "preferredRenderer: null");
-            if (a) {
-                return 0;
-            }
-            try {
-                q4e a2 = icf.a(context);
-                try {
-                    smd Z = a2.Z();
-                    u2f.h(Z);
-                    u1e.a = Z;
-                    wse b0 = a2.b0();
-                    if (wzd.a == null) {
-                        u2f.i(b0, "delegate must not be null");
-                        wzd.a = b0;
-                    }
-                    a = true;
-                    try {
-                        Parcel Q = a2.Q(a2.R(), 9);
-                        int readInt = Q.readInt();
-                        Q.recycle();
-                        if (readInt == 2) {
-                            b = 2;
-                        }
-                        zv7 zv7Var = new zv7(context);
-                        Parcel R = a2.R();
-                        bsd.c(R, zv7Var);
-                        R.writeInt(0);
-                        a2.V(R, 10);
-                    } catch (RemoteException e) {
-                        Log.e("uo6", "Failed to retrieve renderer type or log initialization.", e);
-                    }
-                    int i = b;
-                    if (i != 1) {
-                        if (i != 2) {
-                            str = "null";
-                        } else {
-                            str = "LATEST";
-                        }
-                    } else {
-                        str = "LEGACY";
-                    }
-                    Log.d("uo6", "loadedRenderer: ".concat(str));
-                    return 0;
-                } catch (RemoteException e2) {
-                    throw new RuntimeException(e2);
+    public uo6(Runnable runnable) {
+        this.a = runnable;
+    }
+
+    public static View b(View view, Class cls) {
+        if (cls.isInstance(view)) {
+            return (View) cls.cast(view);
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                View b = b(viewGroup.getChildAt(i), cls);
+                if (b != null) {
+                    return b;
                 }
-            } catch (m45 e3) {
-                return e3.a;
             }
+            return null;
+        }
+        return null;
+    }
+
+    public final void a(Canvas canvas, RectF rectF, float f) {
+        Bitmap bitmap = this.e;
+        if (bitmap != null && !bitmap.isRecycled() && f > 0.0f) {
+            Paint paint = this.c;
+            paint.setAlpha((int) (Math.min(1.0f, f) * 255.0f));
+            canvas.drawBitmap(bitmap, (Rect) null, rectF, paint);
+        }
+    }
+
+    public final void c() {
+        this.l = SystemClock.uptimeMillis() + 1500;
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
+        }
+        d();
+    }
+
+    public final void d() {
+        if (this.g && !this.i && this.d != null && !this.j && !this.k) {
+            if (SystemClock.uptimeMillis() < this.l) {
+                this.j = true;
+                Choreographer.getInstance().postFrameCallback(this.m);
+                return;
+            }
+            this.k = true;
+            this.b.postDelayed(this.n, 400L);
+        }
+    }
+
+    public final void e() {
+        Surface surface;
+        if (this.g && !this.i) {
+            if (!this.h) {
+                SurfaceView surfaceView = this.d;
+                if (Build.VERSION.SDK_INT >= 24 && surfaceView != null && surfaceView.isAttachedToWindow() && surfaceView.getWidth() > 0 && surfaceView.getHeight() > 0 && (surface = surfaceView.getHolder().getSurface()) != null && surface.isValid()) {
+                    int max = Math.max(1, surfaceView.getWidth() / 4);
+                    int max2 = Math.max(1, surfaceView.getHeight() / 4);
+                    Bitmap bitmap = this.f;
+                    if (bitmap == null || bitmap.getWidth() != max || this.f.getHeight() != max2) {
+                        this.f = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                    }
+                    Bitmap bitmap2 = this.f;
+                    this.h = true;
+                    try {
+                        PixelCopy.request(surfaceView, bitmap2, new xk(this, bitmap2, (byte) 2), this.b);
+                    } catch (Exception e) {
+                        this.h = false;
+                        ef4.g(e, true);
+                    }
+                }
+            }
+            d();
+        }
+    }
+
+    public final void f() {
+        if (this.j) {
+            Choreographer.getInstance().removeFrameCallback(this.m);
+            this.j = false;
+        }
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
         }
     }
 }

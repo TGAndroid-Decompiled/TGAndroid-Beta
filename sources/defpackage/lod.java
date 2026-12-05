@@ -1,8 +1,77 @@
 package defpackage;
-public abstract class lod {
-    public static final int[] a = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, 1635148593, 1752589105, 1751479857, 1635135537, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, 1903435808, 1297305174, 1684175153, 1769172332, 1885955686};
 
-    public static defpackage.nta a(defpackage.ga4 r23, boolean r24) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.lod.a(ga4, boolean):nta");
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class lod extends c4 {
+    public static final Parcelable.Creator<lod> CREATOR = new tsf((byte) 13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
+
+    public lod() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            xq8.z("{ completionToken: '", str, "' } ", sb);
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            xq8.z("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
+    }
+
+    @Override
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        int i2 = this.a;
+        q6f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q6f.l(parcel, 3, this.c);
+        q6f.l(parcel, 4, this.d);
+        q6f.c(parcel, 5, this.e);
+        q6f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        q6f.s(parcel, r);
+    }
+
+    public lod(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

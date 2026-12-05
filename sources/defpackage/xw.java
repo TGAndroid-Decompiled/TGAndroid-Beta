@@ -23,13 +23,13 @@ public final class xw extends URLSpan {
             case 0:
                 o oVar = ywVar.c;
                 String url = getURL();
-                pa6 pa6Var = oVar.b;
+                za6 za6Var = oVar.b;
                 ow owVar = oVar.d;
                 HashSet hashSet = o.d1;
-                if (pa6Var == null) {
+                if (za6Var == null) {
                     iuVar = null;
                 } else {
-                    iuVar = new iu(oVar, owVar, pa6Var);
+                    iuVar = new iu(oVar, owVar, za6Var);
                 }
                 oVar.O(url, null, iuVar);
                 return;

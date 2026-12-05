@@ -1,8 +1,15 @@
 package defpackage;
 
-import java.io.Closeable;
-public interface g93 extends Closeable {
-    long position();
+import android.net.Uri;
+import java.util.Map;
+public interface g93 extends y83 {
+    void addTransferListener(hac hacVar);
 
-    void m10position();
+    void close();
+
+    Map getResponseHeaders();
+
+    Uri getUri();
+
+    long open(m93 m93Var);
 }

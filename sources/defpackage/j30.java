@@ -13,8 +13,8 @@ public final class j30 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        if (hic.N(i3)) {
-            i4 = hic.u(i3) * i2;
+        if (wjc.N(i3)) {
+            i4 = wjc.u(i3) * i2;
         } else {
             i4 = -1;
         }

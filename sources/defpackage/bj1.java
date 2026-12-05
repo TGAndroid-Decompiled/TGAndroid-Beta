@@ -1,36 +1,51 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class bj1 implements RequestDelegate {
+import android.view.View;
+public final class bj1 implements View.OnClickListener {
     public final byte a;
-    public final ij1 b;
+    public final hj1 b;
 
-    public bj1(ij1 ij1Var, byte b) {
+    public bj1(hj1 hj1Var, byte b) {
         this.a = b;
-        this.b = ij1Var;
+        this.b = hj1Var;
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public final void onClick(View view) {
         byte b = this.a;
-        ij1 ij1Var = this.b;
+        boolean z = true;
+        hj1 hj1Var = this.b;
         switch (b) {
             case 0:
-                pl.e3(new y31(ij1Var, tLObject, (byte) 26));
+                hj1Var.h0(view);
                 return;
             case 1:
-                pl.e3(new y31(ij1Var, tL_error, (byte) 25));
+                bs5 bs5Var = hj1Var.x;
+                if (hj1Var.E == null) {
+                    z = false;
+                }
+                bs5Var.n(z, new yi1(hj1Var, (byte) 2), new o1(hj1Var, (byte) 11), 0);
+                hj1Var.L.I(0);
+                hj1Var.L.L(43);
+                hj1Var.n.d();
                 return;
             case 2:
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    pl.e3(new zi1(ij1Var, (byte) 3));
+                if (!hj1Var.l0) {
+                    hj1Var.l0();
+                    return;
+                } else if (hj1Var.c0) {
+                    hj1Var.c0 = false;
+                    hj1Var.n0();
+                    return;
+                } else {
                     return;
                 }
-                return;
             default:
-                pl.e3(new sv0(ij1Var, tL_error, tLObject, (byte) 20));
+                if (!hj1Var.c0) {
+                    hj1Var.c0 = true;
+                    hj1Var.n0();
+                    return;
+                }
                 return;
         }
     }

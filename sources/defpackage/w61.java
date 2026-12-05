@@ -47,19 +47,19 @@ public final class w61 {
         Paint paint = new Paint(3);
         this.a = paint;
         paint.setColor(-1);
-        k63 k63Var = k63.h;
-        this.e = new um(650L, y61Var, k63Var);
-        this.f = new um(650L, y61Var, k63Var);
-        k63 k63Var2 = k63.g;
-        this.h = new um(y61Var, 0L, 150L, k63Var2);
+        j63 j63Var = j63.h;
+        this.e = new um(650L, y61Var, j63Var);
+        this.f = new um(650L, y61Var, j63Var);
+        j63 j63Var2 = j63.g;
+        this.h = new um(y61Var, 0L, 150L, j63Var2);
         this.i = 1.0f;
-        this.j = new um(y61Var, 0L, 150L, k63Var2);
+        this.j = new um(y61Var, 0L, 150L, j63Var2);
         un unVar = new un(false, true, true);
         this.k = unVar;
-        this.m = new um(y61Var, 0L, 150L, k63Var2);
-        this.o = new um(y61Var, 0L, 200L, k63Var);
+        this.m = new um(y61Var, 0L, 150L, j63Var2);
+        this.o = new um(y61Var, 0L, 200L, j63Var);
         unVar.u(-1);
-        unVar.n(0.35f, 200L, k63Var);
+        unVar.n(0.35f, 200L, j63Var);
         unVar.x(pl.o());
         unVar.w(pl.M(15.0f));
         unVar.b = 17;
@@ -78,7 +78,7 @@ public final class w61 {
 
     public final void a(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10) {
         double d;
-        if (f10 > 0.0f && hc6.e(360928)) {
+        if (f10 > 0.0f && rc6.e(360928)) {
             long currentTimeMillis = System.currentTimeMillis();
             long j = y61.c0;
             if (j < 0) {
@@ -100,22 +100,22 @@ public final class w61 {
                     float f15 = 1.4142135f * f12;
                     float f16 = f11;
                     double T1 = pl.T1(f7 - f15, f8 + f15, sin);
-                    float d2 = (float) op8.d(y61.f(f14), T1, f);
+                    float d2 = (float) xq8.d(y61.f(f14), T1, f);
                     float sin2 = (float) ((Math.sin(y61.f(f14)) * T1) + f2);
-                    float f17 = zzb.f((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
+                    float A = wub.A((float) (Math.sin(sin * 3.141592653589793d) - 1.0d), 0.25f, 1.0f, ((Math.abs(sin - 0.5f) * (-1.75f)) + 1.0f) * 0.65f * f10);
                     int i = width;
-                    float f18 = O;
+                    float f17 = O;
                     Paint paint = this.a;
-                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, pl.T1(1.0f, Math.min(xze.a(d2, sin2, f3, f4) / pl.O(64.0f), 1.0f), f9) * f17)) * 255.0f));
-                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * zzb.f((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f18;
+                    paint.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, pl.T1(1.0f, Math.min(o1f.a(d2, sin2, f3, f4) / pl.O(64.0f), 1.0f), f9) * A)) * 255.0f));
+                    float sin3 = ((float) ((((Math.sin(f14) + 1.0d) * 0.25d) + 0.800000011920929d) * wub.A((float) (Math.sin(d) - 1.0d), 0.25f, 1.0f, 0.75f))) * f17;
                     canvas.save();
                     canvas.translate(d2, sin2);
                     canvas.scale(sin3, sin3);
-                    float f19 = -(i >> 1);
-                    canvas.drawBitmap(this.b, f19, f19, paint);
+                    float f18 = -(i >> 1);
+                    canvas.drawBitmap(this.b, f18, f18, paint);
                     canvas.restore();
                     floor++;
-                    O = f18;
+                    O = f17;
                     width = i;
                     f11 = f16;
                     f13 = 7.0f;

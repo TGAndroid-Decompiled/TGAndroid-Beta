@@ -1,12 +1,17 @@
 package defpackage;
-public final class c2f extends mbe {
-    public final void c(boolean z) {
-        b();
-        k2f.n((k2f) this.b, z);
+public final class c2f implements gx7 {
+    public static final c2f a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)));
     }
 
-    public final void d(int i) {
-        b();
-        k2f.o((k2f) this.b, i);
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

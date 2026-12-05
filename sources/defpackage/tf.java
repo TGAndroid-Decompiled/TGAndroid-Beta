@@ -9,7 +9,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-public final class tf implements nd, ac6, jr5, k37, n37, nj7, lv2 {
+public final class tf implements nd, kc6, qr5, u37, x37, yj7, kv2 {
     public final byte a;
     public final long b;
     public final int c;
@@ -23,50 +23,50 @@ public final class tf implements nd, ac6, jr5, k37, n37, nj7, lv2 {
     }
 
     @Override
-    public final void E(org.telegram.messenger.ImageReceiver r4, boolean r5, boolean r6, boolean r7) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf.E(org.telegram.messenger.ImageReceiver, boolean, boolean, boolean):void");
-    }
-
-    @Override
     public final void a(String str) {
-        ((uoa) this.d).J0(this.c, str, this.b);
+        ((bqa) this.d).J0(this.c, str, this.b);
     }
 
     @Override
     public final void accept(Object obj) {
         boolean z;
-        pkb pkbVar = (pkb) this.d;
-        p63 p63Var = (p63) obj;
-        pkbVar.h.getClass();
-        byte[] l3 = qdf.l3(p63Var.a, p63Var.c);
-        d38 d38Var = pkbVar.c;
-        d38Var.L(l3.length, l3);
-        pkbVar.a.e(l3.length, d38Var);
-        long j = p63Var.b;
+        cmb cmbVar = (cmb) this.d;
+        o63 o63Var = (o63) obj;
+        cmbVar.h.getClass();
+        byte[] l3 = fff.l3(o63Var.a, o63Var.c);
+        l48 l48Var = cmbVar.c;
+        l48Var.L(l3.length, l3);
+        cmbVar.a.e(l3.length, l48Var);
+        long j = o63Var.b;
         int i = (j > (-9223372036854775807L) ? 1 : (j == (-9223372036854775807L) ? 0 : -1));
-        er4 er4Var = pkbVar.h;
+        mr4 mr4Var = cmbVar.h;
         long j2 = this.b;
         if (i == 0) {
-            if (er4Var.y == Long.MAX_VALUE) {
+            if (mr4Var.y == Long.MAX_VALUE) {
                 z = true;
             } else {
                 z = false;
             }
-            v2f.p(z);
+            q4f.p(z);
         } else {
-            long j3 = er4Var.y;
+            long j3 = mr4Var.y;
             if (j3 == Long.MAX_VALUE) {
                 j2 += j;
             } else {
                 j2 = j + j3;
             }
         }
-        pkbVar.a.a(j2, this.c | 1, l3.length, 0, null);
+        cmbVar.a.a(j2, this.c | 1, l3.length, 0, null);
     }
 
     @Override
-    public final void e(ul8 ul8Var, u07 u07Var) {
-        ul8Var.p(((q37) this.d).f(u07Var, ul8Var, this.c), this.b);
+    public final void b0(org.telegram.messenger.ImageReceiver r4, boolean r5, boolean r6, boolean r7) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.tf.b0(org.telegram.messenger.ImageReceiver, boolean, boolean, boolean):void");
+    }
+
+    @Override
+    public final void d(bn8 bn8Var, f17 f17Var) {
+        bn8Var.p(((a47) this.d).f(f17Var, bn8Var, this.c), this.b);
     }
 
     @Override
@@ -76,30 +76,30 @@ public final class tf implements nd, ac6, jr5, k37, n37, nj7, lv2 {
     }
 
     @Override
-    public final Object l(w17 w17Var, u07 u07Var, int i) {
+    public final Object l(g27 g27Var, f17 f17Var, int i) {
         long j;
         try {
-            ks5 a = e41.a((IBinder) this.d);
-            hs5 p = ks5.p();
+            rs5 a = e41.a((IBinder) this.d);
+            os5 p = rs5.p();
             for (int i2 = 0; i2 < a.size(); i2++) {
                 Bundle bundle = (Bundle) a.get(i2);
                 bundle.getClass();
-                p.c(dx6.a(u07Var.c, bundle));
+                p.c(nx6.a(f17Var.c, bundle));
             }
-            te9 f = p.f();
+            yf9 f = p.f();
             int i3 = this.c;
             if (i3 == -1) {
-                w17Var.t();
-                i3 = w17Var.t.l0();
-                w17Var.t();
-                j = w17Var.t.k();
+                g27Var.t();
+                i3 = g27Var.t.l0();
+                g27Var.t();
+                j = g27Var.t.k();
             } else {
                 j = this.b;
             }
-            return w17Var.o(u07Var, f, i3, j);
+            return g27Var.o(f17Var, f, i3, j);
         } catch (RuntimeException e) {
-            amd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return due.b(e);
+            qnd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+            return tve.b(e);
         }
     }
 
@@ -114,7 +114,7 @@ public final class tf implements nd, ac6, jr5, k37, n37, nj7, lv2 {
                 EditText editText = (EditText) obj;
                 String str = "";
                 if (j > 0) {
-                    TLRPC.UserFull Y1 = ah7.s1(i2).Y1(ygc.h(i2).e());
+                    TLRPC.UserFull Y1 = kh7.s1(i2).Y1(nic.h(i2).e());
                     String trim = editText.getText().toString().replace("\n", " ").replaceAll(" +", " ").trim();
                     if (Y1 != null) {
                         String str2 = Y1.about;
@@ -127,16 +127,16 @@ public final class tf implements nd, ac6, jr5, k37, n37, nj7, lv2 {
                             return;
                         }
                         Y1.about = trim;
-                        es7.f(i2).k(68, Long.valueOf(j), Y1);
+                        rt7.f(i2).k(70, Long.valueOf(j), Y1);
                     }
                     TL_account.updateProfile updateprofile = new TL_account.updateProfile();
                     updateprofile.about = trim;
                     updateprofile.flags |= 4;
-                    es7.e().k(296, 2, Long.valueOf(j));
-                    ConnectionsManager.getInstance(i2).sendRequest(updateprofile, new og2((byte) 0), 2);
+                    rt7.e().k(298, 2, Long.valueOf(j));
+                    ConnectionsManager.getInstance(i2).sendRequest(updateprofile, new ng2((byte) 0), 2);
                 } else {
                     long j2 = -j;
-                    TLRPC.ChatFull N0 = ah7.s1(i2).N0(j2);
+                    TLRPC.ChatFull N0 = kh7.s1(i2).N0(j2);
                     String obj2 = editText.getText().toString();
                     if (N0 != null) {
                         String str3 = N0.about;
@@ -149,22 +149,22 @@ public final class tf implements nd, ac6, jr5, k37, n37, nj7, lv2 {
                             return;
                         }
                         N0.about = obj2;
-                        es7 f = es7.f(i2);
+                        rt7 f = rt7.f(i2);
                         Boolean bool = Boolean.FALSE;
-                        f.k(31, N0, 0, bool, bool);
+                        f.k(33, N0, 0, bool, bool);
                     }
-                    es7.e().k(296, 2, Long.valueOf(j));
-                    ah7 s1 = ah7.s1(i2);
+                    rt7.e().k(298, 2, Long.valueOf(j));
+                    kh7 s1 = kh7.s1(i2);
                     TLRPC.TL_messages_editChatAbout tL_messages_editChatAbout = new TLRPC.TL_messages_editChatAbout();
                     tL_messages_editChatAbout.peer = s1.j1(-j2);
                     tL_messages_editChatAbout.about = obj2;
-                    s1.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new ga5(s1, N0, obj2, (byte) 20), 64);
+                    s1.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new oa5(s1, N0, obj2, (byte) 20), 64);
                 }
                 qdVar.dismiss();
                 return;
             default:
                 Runnable runnable = (Runnable) obj;
-                SharedPreferences.Editor edit = ah7.s1(ygc.t0).Z3.edit();
+                SharedPreferences.Editor edit = kh7.s1(nic.t0).Z3.edit();
                 if (j != 0) {
                     edit.putInt("color_" + j, 0);
                 } else if (i2 == 1) {
@@ -206,10 +206,10 @@ public final class tf implements nd, ac6, jr5, k37, n37, nj7, lv2 {
     }
 
     @Override
-    public final void w(ImageReceiver imageReceiver) {
+    public final void L(ImageReceiver imageReceiver) {
     }
 
     @Override
-    public final void H(int i, Drawable drawable) {
+    public final void z0(int i, Drawable drawable) {
     }
 }

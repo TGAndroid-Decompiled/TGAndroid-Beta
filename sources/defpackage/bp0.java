@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.content.Context;
-public final class bp0 extends jn6 {
+public final class bp0 extends tn6 {
     public final byte h;
 
     public bp0(Context context, byte b) {

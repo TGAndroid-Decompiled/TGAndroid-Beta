@@ -1,20 +1,13 @@
 package defpackage;
+public final class n07 {
+    public final t07 a;
+    public final m07 b;
+    public l07 c = l07.c;
+    public int d;
+    public long e;
 
-import android.media.MediaRouter;
-public final class n07 extends MediaRouter.VolumeCallback {
-    public final m07 a;
-
-    public n07(m07 m07Var) {
-        this.a = m07Var;
-    }
-
-    @Override
-    public final void onVolumeSetRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.a(routeInfo, i);
-    }
-
-    @Override
-    public final void onVolumeUpdateRequest(MediaRouter.RouteInfo routeInfo, int i) {
-        this.a.b(routeInfo, i);
+    public n07(t07 t07Var, m07 m07Var) {
+        this.a = t07Var;
+        this.b = m07Var;
     }
 }

@@ -1,14 +1,12 @@
 package defpackage;
 public final class ol1 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public int d;
-    public int e = 255;
-
-    public ol1(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-    }
+    public long[] a;
+    public nm4 b;
+    public String c;
+    public String d;
+    public int g;
+    public long e = 0;
+    public long f = Long.MAX_VALUE;
+    public int h = -16777216;
+    public int i = -1;
 }

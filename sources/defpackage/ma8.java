@@ -1,68 +1,71 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class ma8 extends zja {
-    public final ob8 Q2;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
+public final class ma8 extends ReplacementSpan {
+    public final byte a;
+    public int b;
+    public final Object c;
 
-    public ma8(ob8 ob8Var, Context context, String str, String str2, boolean z, ov0 ov0Var) {
-        super(context, null, null, str, null, false, str2, null, false, false, z, null, ov0Var);
-        this.Q2 = ob8Var;
+    public ma8(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.b = i;
+        paint.setColor(lvb.p1(0.3f, lvb.w0(null, lvb.ee, false)));
     }
 
-    @Override
-    public final void E() {
-        super.E();
-        this.Q2.T2 = null;
-    }
-
-    @Override
-    public final void G0(bm6 bm6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String str;
-        if (!z) {
-            return;
+    public final void a(int i) {
+        ja8 ja8Var = (ja8) this.c;
+        if (ja8Var != null) {
+            ja8Var.a = i / 2.0f;
+            ja8Var.d();
+            this.b = i;
         }
-        ob8 ob8Var = this.Q2;
-        c41 c41Var = new c41(ob8Var.W0, this.H0);
-        if (bm6Var.m() == 1) {
-            long j = bm6Var.j(0);
-            if (j == ygc.h(this.a).n) {
-                u31 G = c41Var.G(2131624187, 5000, pl.U2(qf6.a0(null, null, 2131744100, new Object[0])));
-                G.s = false;
-                G.j();
-            } else {
-                int i2 = (j > 0L ? 1 : (j == 0L ? 0 : -1));
-                int i3 = this.a;
-                if (i2 < 0) {
-                    TLRPC.Chat M0 = ah7.s1(i3).M0(Long.valueOf(-j));
-                    if (tL_forumTopic != null) {
-                        str = tL_forumTopic.title;
-                    } else {
-                        str = M0.title;
-                    }
-                    u31 G2 = c41Var.G(2131624029, 5000, pl.U2(qf6.a0(null, null, 2131744113, str)));
-                    G2.s = false;
-                    G2.j();
-                } else {
-                    u31 G3 = c41Var.G(2131624029, 5000, pl.U2(qf6.a0(null, null, 2131744113, ah7.s1(i3).X1(Long.valueOf(j)).first_name)));
-                    G3.s = false;
-                    G3.j();
+    }
+
+    @Override
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ja8 ja8Var = (ja8) obj;
+                if (ja8Var != null) {
+                    int i6 = (i3 + i5) / 2;
+                    int i7 = this.b;
+                    ja8Var.setBounds((int) (pl.M(3.0f) + f), i6 - this.b, (int) (f + pl.M(5.0f) + i7), i6 + i7);
+                    ja8Var.draw(canvas);
+                    return;
                 }
-            }
-        } else {
-            u31 Q = c41Var.Q(2131624029, 36, pl.U2(qf6.G(bm6Var.m(), "StorySharedToManyChats", Integer.valueOf(bm6Var.m()))));
-            Q.s = false;
-            Q.j();
-        }
-        try {
-            ob8Var.performHapticFeedback(3);
-        } catch (Exception unused) {
+                return;
+            default:
+                float M = ((i3 + i5) / 2.0f) + pl.M(1.33f);
+                RectF rectF = pl.P;
+                float M2 = pl.M(6.66f) / 2.0f;
+                rectF.set(f, M - M2, this.b + f, M + M2);
+                Paint paint2 = (Paint) obj;
+                paint2.setColor(lvb.p1(0.3f, lvb.w0(null, lvb.ee, false)));
+                canvas.drawRoundRect(rectF, M2, M2, paint2);
+                return;
         }
     }
 
     @Override
-    public final void H0(View view) {
-        this.Q2.d1();
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return pl.M(3.0f) + pl.M(3.0f) + this.b;
+            default:
+                return this.b;
+        }
+    }
+
+    public ma8(boolean z, int i, int i2) {
+        this.a = (byte) 0;
+        this.b = pl.M(21.0f);
+        this.c = z ? ja8.c(i, i2) : ja8.a(i, i2);
     }
 }

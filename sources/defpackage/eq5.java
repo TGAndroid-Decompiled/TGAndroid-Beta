@@ -1,8 +1,17 @@
 package defpackage;
-
-import java.io.Closeable;
-public interface eq5 extends Closeable, f76, wy7 {
+public final class eq5 extends w35 {
     @Override
-    @cx7(w66.ON_DESTROY)
-    void close();
+    public final ab4[] f() {
+        return qrd.c;
+    }
+
+    @Override
+    public final boolean p() {
+        return true;
+    }
+
+    @Override
+    public final boolean x() {
+        return true;
+    }
 }

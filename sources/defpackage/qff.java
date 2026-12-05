@@ -1,47 +1,83 @@
 package defpackage;
-public abstract class qff {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
+
+import java.util.ListIterator;
+public final class qff extends khc implements ListIterator {
+    public final int b;
+    public int c;
+    public final ckf d;
+
+    public qff(ckf ckfVar, int i) {
+        super((byte) 3);
+        int size = ckfVar.size();
+        if (i >= 0 && i <= size) {
+            this.b = size;
+            this.c = i;
+            this.d = ckfVar;
             return;
         }
-        if (i >= 0) {
-            if (i2 < 0) {
-                h7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                return;
-            }
-            a = mhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = mhf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-        }
-        throw new IndexOutOfBoundsException(a);
+        zt3.g(uef.c(i, size, "index"));
+        throw null;
     }
 
-    public static void b(int i, int i2, int i3) {
-        String c;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                c = mhf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                c = c(i2, i3, "end index");
-            }
-        } else {
-            c = c(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(c);
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return mhf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean hasNext() {
+        if (this.c < this.b) {
+            return true;
         }
-        if (i2 >= 0) {
-            return mhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        return false;
+    }
+
+    @Override
+    public final boolean hasPrevious() {
+        if (this.c > 0) {
+            return true;
         }
-        h7d.d(String.valueOf(i2).length() + 15, i2, "negative size: ");
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        if (hasNext()) {
+            int i = this.c;
+            this.c = i + 1;
+            return a(i);
+        }
+        ea5.o();
         return null;
+    }
+
+    @Override
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override
+    public final Object previous() {
+        if (hasPrevious()) {
+            int i = this.c - 1;
+            this.c = i;
+            return a(i);
+        }
+        ea5.o();
+        return null;
+    }
+
+    @Override
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

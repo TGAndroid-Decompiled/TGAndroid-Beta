@@ -16,9 +16,9 @@ import org.telegram.messenger.MediaController;
 import org.telegram.utils.recorder.audio.b;
 import org.telegram.utils.recorder.audio.d;
 public final class f40 {
-    public static final hl2 H = new hl2((byte) 14);
+    public static final gl2 H = new gl2((byte) 14);
     public static final AtomicLong I = new AtomicLong(1);
-    public u84 A;
+    public t84 A;
     public byte[] B;
     public k30 C;
     public final w30 D;
@@ -28,8 +28,8 @@ public final class f40 {
     public final short c;
     public final c40 d;
     public final boolean e;
-    public final o17 f;
-    public final bj2 g;
+    public final y17 f;
+    public final aj2 g;
     public final o30 h;
     public d n;
     public long o;
@@ -64,8 +64,8 @@ public final class f40 {
         c40 c40Var = (c40) a40Var.d;
         this.d = c40Var;
         this.e = a40Var.a;
-        this.f = (o17) a40Var.e;
-        this.g = (bj2) a40Var.f;
+        this.f = (y17) a40Var.e;
+        this.g = (aj2) a40Var.f;
         o30 o30Var = new o30((b40) a40Var.g);
         this.h = o30Var;
         this.D = new Runnable(this) {
@@ -77,7 +77,7 @@ public final class f40 {
 
             @Override
             public final void run() {
-                u84 u84Var;
+                t84 t84Var;
                 byte b = r2;
                 f40 f40Var = this.b;
                 switch (b) {
@@ -92,15 +92,15 @@ public final class f40 {
                         }
                         return;
                     default:
-                        if (f40Var.G == 5 && (u84Var = f40Var.A) != null && f40Var.u) {
-                            long k = u84Var.k();
+                        if (f40Var.G == 5 && (t84Var = f40Var.A) != null && f40Var.u) {
+                            long k = t84Var.k();
                             long j = f40Var.r;
                             if (k < j || k >= f40Var.s) {
                                 f40Var.A.k1(j);
                             }
-                            o17 o17Var = f40Var.f;
+                            y17 y17Var = f40Var.f;
                             f40Var.j();
-                            o17Var.getClass();
+                            y17Var.getClass();
                             f40Var.i.postDelayed(f40Var.E, 32L);
                             return;
                         }
@@ -117,7 +117,7 @@ public final class f40 {
 
             @Override
             public final void run() {
-                u84 u84Var;
+                t84 t84Var;
                 byte b = r2;
                 f40 f40Var = this.b;
                 switch (b) {
@@ -132,15 +132,15 @@ public final class f40 {
                         }
                         return;
                     default:
-                        if (f40Var.G == 5 && (u84Var = f40Var.A) != null && f40Var.u) {
-                            long k = u84Var.k();
+                        if (f40Var.G == 5 && (t84Var = f40Var.A) != null && f40Var.u) {
+                            long k = t84Var.k();
                             long j = f40Var.r;
                             if (k < j || k >= f40Var.s) {
                                 f40Var.A.k1(j);
                             }
-                            o17 o17Var = f40Var.f;
+                            y17 y17Var = f40Var.f;
                             f40Var.j();
-                            o17Var.getClass();
+                            y17Var.getClass();
                             f40Var.i.postDelayed(f40Var.E, 32L);
                             return;
                         }
@@ -155,7 +155,7 @@ public final class f40 {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        knb.g("AudioRecordingSession must be used on the main thread");
+        xob.c("AudioRecordingSession must be used on the main thread");
     }
 
     public static long r(long j) {
@@ -226,10 +226,10 @@ public final class f40 {
         d40 d40Var = new d40(j, f);
         synchronized (this.l) {
             this.z = d40Var;
-            this.k.execute(new bw6(this, d40Var, f, (byte) 12));
+            this.k.execute(new lw6(this, d40Var, f, (byte) 12));
         }
         o30 o30Var = this.h;
-        StringBuilder o = op8.o(j, "output generation started: id=", ", file=");
+        StringBuilder o = xq8.o(j, "output generation started: id=", ", file=");
         o.append(f.getName());
         o30Var.b(o.toString());
         return d40Var;
@@ -262,10 +262,10 @@ public final class f40 {
             if (d40Var != null) {
                 this.k.execute(new t30(this, d40Var, exc));
             }
-            MediaController mediaController = ((sr6) this.f.b).a;
+            MediaController mediaController = ((cs6) this.f.b).a;
             ConcurrentHashMap concurrentHashMap = MediaController.W1;
-            ve4.e("AudioRecorderV2 failed", exc);
-            es7.f(mediaController.i1).k(es7.m2, Integer.valueOf(mediaController.h1));
+            ef4.e("AudioRecorderV2 failed", exc);
+            rt7.f(mediaController.i1).k(rt7.o2, Integer.valueOf(mediaController.h1));
             mediaController.u(false);
             d dVar = this.n;
             if (dVar != null) {
@@ -335,7 +335,7 @@ public final class f40 {
                         throw new IllegalStateException("Unable to trim final Opus output");
                     } catch (Throwable th) {
                         th = th;
-                        handler.post(new mg2(obj, th, (byte) 29));
+                        handler.post(new lg2(obj, th, (byte) 29));
                     }
                 } catch (Throwable th2) {
                     th = th2;
@@ -358,8 +358,8 @@ public final class f40 {
         if (j < this.c) {
             o30 o30Var = this.h;
             o30Var.b("recording rejected as too short: durationMs=" + j);
-            MediaController mediaController = ((sr6) this.f.b).a;
-            es7.f(mediaController.i1).k(es7.s2, Integer.valueOf(mediaController.h1), Boolean.FALSE, Integer.valueOf((int) j));
+            MediaController mediaController = ((cs6) this.f.b).a;
+            rt7.f(mediaController.i1).k(rt7.u2, Integer.valueOf(mediaController.h1), Boolean.FALSE, Integer.valueOf((int) j));
             mediaController.u(false);
             k(2);
             s(10);
@@ -411,7 +411,7 @@ public final class f40 {
             return;
         }
         this.y = true;
-        StringBuilder p = op8.p("session summary: terminal=", str, ", durationMs=");
+        StringBuilder p = xq8.p("session summary: terminal=", str, ", durationMs=");
         p.append(r(this.p + this.q));
         p.append(", generations=");
         p.append(this.t - 1);
@@ -420,10 +420,10 @@ public final class f40 {
 
     public final void m() {
         e40 e = e();
-        o17 o17Var = this.f;
-        MediaController mediaController = ((sr6) o17Var.b).a;
+        y17 y17Var = this.f;
+        MediaController mediaController = ((cs6) y17Var.b).a;
         int i = e.a;
-        s30 s30Var = (s30) o17Var.c;
+        s30 s30Var = (s30) y17Var.c;
         f40 f40Var = s30Var.b;
         int i2 = s30Var.f;
         s30Var.f = i;
@@ -433,11 +433,11 @@ public final class f40 {
                     System.currentTimeMillis();
                     ConcurrentHashMap concurrentHashMap = MediaController.W1;
                     if (!mediaController.J1) {
-                        es7.f(mediaController.i1).k(es7.l2, Integer.valueOf(mediaController.h1), Boolean.TRUE);
+                        rt7.f(mediaController.i1).k(rt7.n2, Integer.valueOf(mediaController.h1), Boolean.TRUE);
                     }
                 } else if (i2 == 6) {
                     mediaController.b0(true);
-                    es7.f(mediaController.i1).k(es7.p2, new Object[0]);
+                    rt7.f(mediaController.i1).k(rt7.r2, new Object[0]);
                 }
             }
             if (s30Var.g && (i == 3 || i == 5)) {
@@ -482,9 +482,9 @@ public final class f40 {
     public final void p() {
         this.i.removeCallbacks(this.E);
         this.u = false;
-        u84 u84Var = this.A;
-        if (u84Var != null) {
-            u84Var.p0(this.F);
+        t84 t84Var = this.A;
+        if (t84Var != null) {
+            t84Var.p0(this.F);
             this.A.g1();
             this.A = null;
         }

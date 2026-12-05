@@ -11,7 +11,7 @@ public final class u24 extends lp {
         s44 s44Var = this.c;
         c34 c34Var = s44Var.S;
         t24 t24Var = s44Var.R;
-        sc9 adapter = s44Var.Q.getAdapter();
+        yd9 adapter = s44Var.Q.getAdapter();
         s34 s34Var = s44Var.T;
         if (adapter == s34Var) {
             int d = s34Var.d(i);

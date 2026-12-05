@@ -1,3 +1,3 @@
 package defpackage;
-public final class zn5 extends ao5 {
+public interface zn5 {
 }

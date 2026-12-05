@@ -1,25 +1,15 @@
 package defpackage;
+public final class vl6 implements akc {
+    public final byte a;
+    public final nt7 b;
 
-import android.view.View;
-public final class vl6 implements bc9, nd {
-    public final wl6 a;
-
-    @Override
-    public final boolean f0(View view) {
-        return false;
+    public vl6(nt7 nt7Var, byte b) {
+        this.a = b;
+        this.b = nt7Var;
     }
 
     @Override
-    public final void h(float f, float f2, int i, View view) {
-        this.a.Z(i);
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        this.a.b0();
-    }
-
-    @Override
-    public final void J(View view, float f, float f2) {
+    public final void a(java.lang.Object r18, java.lang.Object r19, java.lang.Object r20) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.vl6.a(java.lang.Object, java.lang.Object, java.lang.Object):void");
     }
 }

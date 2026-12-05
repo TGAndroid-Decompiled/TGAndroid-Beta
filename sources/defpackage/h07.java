@@ -1,29 +1,42 @@
 package defpackage;
 
-import android.media.MediaRoute2Info;
-import java.util.Set;
-public abstract class h07 {
-    public static void a(MediaRoute2Info.Builder builder, bz6 bz6Var) {
-        if (bz6Var.a.getBoolean("isVisibilityPublic", true)) {
-            builder.setVisibilityPublic();
-        } else {
-            builder.setVisibilityRestricted(bz6Var.a());
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
+public abstract class h07 extends i07 {
+    public final Object a = new Object();
+    public Executor b;
+    public ap3 c;
+    public mz6 d;
+    public ArrayList e;
+
+    public String j() {
+        return null;
+    }
+
+    public String k() {
+        return null;
+    }
+
+    public final void l(mz6 mz6Var, ArrayList arrayList) {
+        if (mz6Var != null) {
+            synchronized (this.a) {
+                Executor executor = this.b;
+                if (executor != null) {
+                    executor.execute(new f07(this, this.c, mz6Var, arrayList, (byte) 1));
+                } else {
+                    this.d = mz6Var;
+                    this.e = new ArrayList(arrayList);
+                }
+            }
+            return;
         }
+        b8d.i("groupRoute must not be null");
     }
 
-    public static Set<String> b(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getDeduplicationIds();
-    }
+    public abstract void m(String str);
 
-    public static int c(MediaRoute2Info mediaRoute2Info) {
-        return mediaRoute2Info.getType();
-    }
+    public abstract void n(String str);
 
-    public static void d(MediaRoute2Info.Builder builder, Set<String> set) {
-        builder.setDeduplicationIds(set);
-    }
-
-    public static void e(MediaRoute2Info.Builder builder, int i) {
-        builder.setType(i);
-    }
+    public abstract void o(List list);
 }

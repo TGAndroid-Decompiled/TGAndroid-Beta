@@ -1,31 +1,35 @@
 package defpackage;
 
-import android.content.Context;
-public final class tt8 implements d29 {
-    public final byte a = 1;
-    public final d29 b;
-    public final ku5 c;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
+public final class tt8 implements Runnable {
+    public final byte a;
+    public final PrivacyControlActivity b;
 
-    public tt8(ku5 ku5Var, d29 d29Var) {
-        this.c = ku5Var;
-        this.b = d29Var;
+    public tt8(PrivacyControlActivity privacyControlActivity, byte b) {
+        this.a = b;
+        this.b = privacyControlActivity;
     }
 
     @Override
-    public final Object mo11get() {
+    public final void run() {
         byte b = this.a;
-        ku5 ku5Var = this.c;
-        d29 d29Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                return new st8((Context) ku5Var.a, (wic) d29Var.mo11get());
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
+            case 1:
+                privacyControlActivity.G0();
+                return;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                return;
             default:
-                return new mf9((fs) d29Var.mo11get(), (kz2) ku5Var.a);
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                return;
         }
-    }
-
-    public tt8(d29 d29Var, ku5 ku5Var) {
-        this.b = d29Var;
-        this.c = ku5Var;
     }
 }

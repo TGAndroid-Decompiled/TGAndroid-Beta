@@ -17,15 +17,15 @@ public final class zr0 extends ds0 {
         if (es0Var.r.getVisibility() == 0) {
             es0Var.x.f();
         }
-        t8b t8bVar = es0Var.E;
-        if (t8bVar != null) {
-            kbb kbbVar = this.e;
-            if (kbbVar != null && kbbVar.C) {
+        gab gabVar = es0Var.E;
+        if (gabVar != null) {
+            zcb zcbVar = this.e;
+            if (zcbVar != null && zcbVar.C) {
                 z = true;
             } else {
                 z = false;
             }
-            t8bVar.e(z, true);
+            gabVar.e(z, true);
         }
     }
 }

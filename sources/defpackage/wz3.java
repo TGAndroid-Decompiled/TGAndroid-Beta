@@ -296,7 +296,7 @@ public final class wz3 {
                     throw a("Truncated DEFLATE stream");
                 }
             } catch (DataFormatException e) {
-                yt3.f("Damaged EPK3 DEFLATE stream", e);
+                zt3.f("Damaged EPK3 DEFLATE stream", e);
                 return;
             }
         }
@@ -400,9 +400,9 @@ public final class wz3 {
             if (p(f + 16) <= 1 && p(f + 17) == 0 && o(f + 10) == 65535 && o(f + 12) == 65535) {
                 return;
             }
-            yt3.e("EPK3 dependency chains are forbidden");
+            zt3.d("EPK3 dependency chains are forbidden");
             return;
         }
-        yt3.e("Invalid root reference");
+        zt3.d("Invalid root reference");
     }
 }

@@ -1,12 +1,32 @@
 package defpackage;
 
-import android.view.View;
-public abstract class enc {
-    public static int a(View view) {
-        return view.getImportantForAutofill();
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class enc implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+    public final float c;
+
+    public enc(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
-    public static void b(View view, int i) {
-        view.setImportantForAutofill(i);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                return;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                return;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                return;
+        }
     }
 }

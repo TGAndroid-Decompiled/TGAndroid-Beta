@@ -1,123 +1,105 @@
 package defpackage;
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import sun.misc.Unsafe;
-public abstract class uqe {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final cgc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public final class uqe extends pse {
+    public final nyd a;
+    public final int b;
 
-    static {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uqe.<clinit>():void");
-    }
-
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
-        }
-    }
-
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = m3e.a;
-        try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
-        }
-        if (field == null) {
-            try {
-                field2 = Buffer.class.getDeclaredField("address");
-            } catch (Throwable unused2) {
-                field2 = null;
+    public uqe(nyd nydVar) {
+        nydVar.getClass();
+        this.a = nydVar;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            nyd nydVar2 = this.a;
+            if (i >= nydVar2.s) {
+                break;
             }
-            if (field2 == null || field2.getType() != Long.TYPE) {
-                return null;
+            int a = ((pse) nydVar2.get(i)).a();
+            if (i2 < a) {
+                i2 = a;
             }
-            return field2;
+            i++;
         }
-        return field;
+        int i3 = i2 + 1;
+        this.b = i3;
+        if (i3 <= 8) {
+            return;
+        }
+        throw new IOException("Exceeded cutoff limit for max depth of cbor value");
     }
 
-    public static void c(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = unsafe.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        unsafe.putInt(obj, j2, (i & (~(255 << i2))) | ((b2 & 255) << i2));
+    @Override
+    public final int a() {
+        return this.b;
     }
 
-    public static void d(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(255 << i))) | ((b2 & 255) << i));
+    @Override
+    public final int compareTo(Object obj) {
+        nyd nydVar = this.a;
+        int i = nydVar.s;
+        pse pseVar = (pse) obj;
+        int zza = pseVar.zza();
+        int c = pse.c(Byte.MIN_VALUE);
+        if (c != zza) {
+            return c - pseVar.zza();
+        }
+        nyd nydVar2 = ((uqe) pseVar).a;
+        int i2 = nydVar2.s;
+        if (i != i2) {
+            return i - i2;
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            int compareTo = ((pse) nydVar.get(i3)).compareTo((pse) nydVar2.get(i3));
+            if (compareTo != 0) {
+                return compareTo;
+            }
+        }
+        return 0;
     }
 
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static boolean j(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & 255)) != 0) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return false;
-    }
-
-    public static boolean k(Object obj, long j) {
-        if (((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & 255)) != 0) {
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean l(Class cls) {
-        int i = m3e.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
+        if (obj == null || uqe.class != obj.getClass()) {
             return false;
         }
+        return this.a.equals(((uqe) obj).a);
     }
 
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(pse.c(Byte.MIN_VALUE)), this.a});
+    }
+
+    public final String toString() {
+        nyd nydVar = this.a;
+        if (nydVar.isEmpty()) {
+            return "[]";
         }
-        return -1;
+        ArrayList arrayList = new ArrayList();
+        int i = nydVar.s;
+        for (int i2 = 0; i2 < i; i2++) {
+            arrayList.add(((pse) nydVar.get(i2)).toString().replace("\n", "\n  "));
+        }
+        StringBuilder sb = new StringBuilder("[\n  ");
+        Iterator it = arrayList.iterator();
+        try {
+            if (it.hasNext()) {
+                sb.append(ipd.a(it.next()));
+                while (it.hasNext()) {
+                    sb.append((CharSequence) ",\n  ");
+                    sb.append(ipd.a(it.next()));
+                }
+            }
+            sb.append("\n]");
+            return sb.toString();
+        } catch (IOException e) {
+            m37.b(e);
+            return null;
+        }
     }
 }

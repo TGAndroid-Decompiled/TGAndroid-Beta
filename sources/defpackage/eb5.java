@@ -1,102 +1,45 @@
 package defpackage;
 
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.LaunchActivity;
-public final class eb5 extends FrameLayout {
-    public final Rect a;
-    public final RectF b;
-    final Path c;
-    public final fd5 d;
+public final class eb5 extends td9 {
+    public final nd5 f3;
 
-    public eb5(fd5 fd5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.d = fd5Var;
-        this.a = new Rect();
-        this.b = new RectF();
-        this.c = new Path();
+    public eb5(nd5 nd5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.f3 = nd5Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        View view;
-        ge5 ge5Var;
-        fd5 fd5Var = this.d;
-        cb5 cb5Var = fd5Var.h1;
-        if (fd5Var.S3 != 1.0f) {
-            if (fd5Var.I4 != null && fd5Var.M4) {
-                canvas.save();
-                float measuredHeight = (fd5Var.I4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / fd5Var.I4.getAvatarImageView().getMeasuredHeight());
-                float f = fd5Var.S3;
-                int M = (int) ((pl.M(13.0f) * f) + ((1.0f - fd5Var.S3) * measuredHeight));
-                int i = (int) ((1.0f - f) * measuredHeight);
-                fd5Var.I4.getAvatarWavesDrawable().a(canvas, fd5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, fd5Var.I4.getAvatarImageView().getMeasuredHeight() / 2, this);
-                fd5Var.I4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                fd5Var.I4.getAvatarImageView().t(M, M, i, i);
-                fd5Var.I4.getAvatarImageView().getImageReceiver().h(canvas, null);
-                fd5Var.I4.getAvatarImageView().setRoundRadius(fd5Var.I4.getAvatarImageView().getMeasuredHeight() / 2);
-                canvas.restore();
-            } else if (fd5Var.L4 != null && fd5Var.K4 == null && fd5Var.A4) {
-                canvas.save();
-                float measuredHeight2 = (fd5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / fd5Var.L4.getAvatarImageView().getMeasuredHeight());
-                float f2 = fd5Var.S3;
-                int M2 = (int) ((pl.M(13.0f) * f2) + ((1.0f - fd5Var.S3) * measuredHeight2));
-                int i2 = (int) ((1.0f - f2) * measuredHeight2);
-                fd5Var.L4.getAvatarImageView().getImageReceiver().i0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                fd5Var.L4.getAvatarImageView().t(M2, M2, i2, i2);
-                fd5Var.L4.getAvatarImageView().getImageReceiver().h(canvas, null);
-                fd5Var.L4.getAvatarImageView().setRoundRadius(fd5Var.L4.getAvatarImageView().getMeasuredHeight() / 2);
-                canvas.restore();
-            }
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        sd5 sd5Var = (sd5) view;
+        nd5 nd5Var = this.f3;
+        vc5 vc5Var = nd5Var.F1;
+        ib5 ib5Var = nd5Var.P3;
+        if (ib5Var.r == null && !nd5Var.z4.k()) {
+            sd5Var.setAlpha(1.0f);
+            sd5Var.setTranslationX(0.0f);
+            sd5Var.setTranslationY(0.0f);
         }
-        cb5Var.setAlpha(fd5Var.S3);
-        this.c.reset();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getMeasuredHeight(), getMeasuredWidth());
-        this.c.addRoundRect(rectF, new float[]{pl.M(13.0f), pl.M(13.0f), pl.M(13.0f), pl.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
-        canvas.save();
-        canvas.clipPath(this.c);
-        if (cb5Var.j1) {
-            for (int i3 = 0; i3 < cb5Var.getChildCount(); i3++) {
-                view = cb5Var.getChildAt(i3);
-                if (view instanceof ny8) {
-                    break;
-                }
-            }
+        eb5 eb5Var = nd5Var.a4;
+        sd5Var.getClass();
+        eb5Var.getClass();
+        if (RecyclerView.S(sd5Var) == -1 && sd5Var.getRenderer() != null) {
+            return true;
         }
-        view = null;
-        if (view != null && (ge5Var = fd5Var.K4) != null && ge5Var.w && !fd5Var.r4) {
+        if (sd5Var.getTranslationY() != 0.0f && sd5Var.getRenderer() != null && sd5Var.getRenderer().c != null) {
+            float top = vc5Var.getTop() - getTop();
+            float measuredHeight = vc5Var.getMeasuredHeight() + top;
+            float f = ib5Var.c;
             canvas.save();
-            Rect rect = this.a;
-            rect.setEmpty();
-            cb5Var.getChildVisibleRect(view, rect, null);
-            int i4 = rect.left;
-            if (i4 < (-cb5Var.getMeasuredWidth())) {
-                i4 += cb5Var.getMeasuredWidth() << 1;
-            } else if (i4 > cb5Var.getMeasuredWidth()) {
-                i4 -= cb5Var.getMeasuredWidth() << 1;
-            }
-            canvas.translate(i4, 0.0f);
-            fd5Var.K4.draw(canvas);
+            float f2 = 1.0f - f;
+            canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
+            boolean drawChild = super.drawChild(canvas, view, j);
             canvas.restore();
+            return drawChild;
         }
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.d.b.invalidate();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, 1073741824), View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + min, 1073741824));
+        return super.drawChild(canvas, view, j);
     }
 }

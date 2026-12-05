@@ -1,19 +1,30 @@
 package defpackage;
 
-import android.util.Base64;
-import java.util.LinkedHashMap;
-import org.json.JSONException;
-import org.json.JSONObject;
-public abstract class r3f {
-    public static byte[] a(JSONObject jSONObject) {
-        LinkedHashMap linkedHashMap = f39.a;
-        String optString = jSONObject.optString("challenge", "");
-        optString.getClass();
-        if (optString.length() != 0) {
-            byte[] decode = Base64.decode(optString, 11);
-            decode.getClass();
-            return decode;
+import java.util.Arrays;
+public final class r3f {
+    public final h3f a;
+    public final Integer b;
+
+    public r3f(wqb wqbVar) {
+        this.a = (h3f) wqbVar.b;
+        this.b = (Integer) wqbVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        if (!(obj instanceof r3f)) {
+            return false;
+        }
+        r3f r3fVar = (r3f) obj;
+        if (k3f.a(this.a, r3fVar.a) && k3f.a(this.b, r3fVar.b) && k3f.a(null, null) && k3f.a(null, null)) {
+            return true;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

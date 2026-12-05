@@ -1,106 +1,38 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-public final class iz9 extends Drawable {
-    public final RectF a = new RectF();
-    public final Paint b;
-    public final TextPaint c;
-    public int d;
-    public String e;
-    public final int f;
-    public int g;
-    public final short h;
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+public final class iz9 implements o66, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(iz9.class, Object.class, "b");
+    public volatile tu4 a;
+    public volatile Object b;
 
-    public iz9(int i) {
-        String M0;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.c = textPaint;
-        this.g = 255;
-        this.h = (short) 255;
-        this.f = i;
-        ep9.o(textPaint, pl.M(11.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(pl.M(1.0f));
-        if (i != 0) {
-            if (i != 2) {
-                M0 = qf6.M0(2131750800, null);
-            } else {
-                M0 = qf6.M0(2131744984, null);
+    @Override
+    public final Object getValue() {
+        Object obj = this.b;
+        tj5 tj5Var = tj5.d;
+        if (obj != tj5Var) {
+            return obj;
+        }
+        tu4 tu4Var = this.a;
+        if (tu4Var != null) {
+            Object invoke = tu4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, tj5Var, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != tj5Var) {
+                    return this.b;
+                }
             }
-        } else {
-            M0 = qf6.M0(2131745574, null);
+            this.a = null;
+            return invoke;
         }
-        this.e = M0;
-        this.d = (int) Math.ceil(textPaint.measureText(M0));
+        return this.b;
     }
 
-    public final void a() {
-        String M0;
-        int i = this.f;
-        if (i != 0) {
-            if (i != 2) {
-                M0 = qf6.M0(2131750800, null);
-            } else {
-                M0 = qf6.M0(2131744984, null);
-            }
-        } else {
-            M0 = qf6.M0(2131745574, null);
+    public final String toString() {
+        if (this.b != tj5.d) {
+            return String.valueOf(getValue());
         }
-        if (!M0.equals(this.e)) {
-            this.e = M0;
-            this.d = (int) Math.ceil(this.c.measureText(M0));
-        }
-    }
-
-    public final void b(int i) {
-        this.c.setColor(i);
-        this.b.setColor(i);
-        this.g = Color.alpha(i);
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.a;
-        rectF.set(bounds);
-        canvas.drawRoundRect(rectF, pl.M(2.0f), pl.M(2.0f), this.b);
-        canvas.drawText(this.e, rectF.left + pl.M(5.0f), rectF.top + pl.M(12.0f), this.c);
-    }
-
-    @Override
-    public final int getIntrinsicHeight() {
-        return pl.M(16.0f);
-    }
-
-    @Override
-    public final int getIntrinsicWidth() {
-        return pl.M(10.0f) + this.d;
-    }
-
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-        if (this.h != i) {
-            int i2 = (int) ((i / 255.0f) * this.g);
-            this.b.setAlpha(i2);
-            this.c.setAlpha(i2);
-        }
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+        return "Lazy value not initialized yet.";
     }
 }

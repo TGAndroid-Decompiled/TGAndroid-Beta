@@ -1,78 +1,37 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-public final class eaa implements cm1 {
-    @Override
-    public final long a() {
-        return 0L;
+import android.content.Context;
+import android.text.TextUtils;
+public final class eaa extends t2a {
+    public r3a f;
+    public final raa h;
+
+    public eaa(raa raaVar, Context context, w73 w73Var) {
+        super(context, 13.0f, w73Var);
+        this.h = raaVar;
     }
 
     @Override
-    public final long c() {
-        return 0L;
-    }
-
-    @Override
-    public final boolean g() {
-        return true;
-    }
-
-    @Override
-    public final boolean i0(fm1 fm1Var, float f, float f2) {
-        return false;
-    }
-
-    @Override
-    public final e w() {
-        return null;
-    }
-
-    @Override
-    public final void I(long j) {
-    }
-
-    @Override
-    public final void J(fm1 fm1Var) {
-    }
-
-    @Override
-    public final void b0(fm1 fm1Var) {
-    }
-
-    @Override
-    public final void i(fm1 fm1Var) {
-    }
-
-    @Override
-    public final void n(fm1 fm1Var) {
-    }
-
-    @Override
-    public final void x(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override
-    public final void C(fm1 fm1Var, int i) {
-    }
-
-    @Override
-    public final void k(fm1 fm1Var, String str) {
-    }
-
-    @Override
-    public final void f0(fm1 fm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override
-    public final void m(fm1 fm1Var, int i, int i2) {
-    }
-
-    @Override
-    public final void q(fm1 fm1Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override
-    public final void y(fm1 fm1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    public final void a(String str) {
+        r3a r3aVar = this.f;
+        if (r3aVar != null) {
+            pl.r(r3aVar);
+        }
+        this.f = new r3a(this, str, (byte) 8);
+        boolean isEmpty = TextUtils.isEmpty(str);
+        r3a r3aVar2 = this.f;
+        if (!isEmpty) {
+            pl.f3(r3aVar2, 300L);
+        } else {
+            r3aVar2.run();
+        }
+        if (this.f != null) {
+            raa raaVar = this.h;
+            if (!raaVar.R) {
+                raaVar.R = true;
+                raaVar.x.E();
+                raaVar.y.g1(0, -raaVar.r.getPaddingTop());
+            }
+        }
     }
 }

@@ -1,6 +1,11 @@
 package defpackage;
 
-import org.telegram.messenger.ImageReceiver;
-public abstract class ir5 {
-    public abstract void a(ImageReceiver imageReceiver);
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+public final class ir5 {
+    public TLRPC.Document a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public boolean e;
 }

@@ -1,38 +1,60 @@
 package defpackage;
-public final class aqf implements krf {
-    public static final aqf b = new aqf((byte) 0);
-    public final byte a;
 
-    public aqf(byte b2) {
-        this.a = b2;
+import java.util.concurrent.Callable;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.locks.LockSupport;
+public final class aqf extends rof implements RunnableFuture {
+    public volatile udc n;
+
+    public aqf(Callable callable) {
+        this.n = new udc(this, callable);
     }
 
     @Override
-    public final zrf zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (cqf.class.isAssignableFrom(cls)) {
+    public final String a() {
+        udc udcVar = this.n;
+        if (udcVar != null) {
+            return wx6.o("task=[", udcVar.toString(), "]");
+        }
+        return super.a();
+    }
+
+    @Override
+    public final void d() {
+        udc udcVar;
+        Object obj = this.a;
+        if ((obj instanceof jof) && ((jof) obj).a && (udcVar = this.n) != null) {
+            fw fwVar = udc.h;
+            fw fwVar2 = udc.f;
+            Runnable runnable = (Runnable) udcVar.get();
+            if (runnable instanceof Thread) {
+                fpf fpfVar = new fpf(udcVar);
+                fpf.a(fpfVar, Thread.currentThread());
+                if (udcVar.compareAndSet(runnable, fpfVar)) {
                     try {
-                        return (zrf) cqf.k(cls.asSubclass(cqf.class)).h(3, null);
-                    } catch (Exception e) {
-                        rkc.f("Unable to get message info for ".concat(cls.getName()), e);
-                        return null;
+                        Thread thread = (Thread) runnable;
+                        thread.interrupt();
+                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
+                            LockSupport.unpark(thread);
+                        }
+                    } catch (Throwable th) {
+                        if (((Runnable) udcVar.getAndSet(fwVar2)) == fwVar) {
+                            LockSupport.unpark((Thread) runnable);
+                        }
+                        throw th;
                     }
                 }
-                pf6.i("Unsupported message type: ".concat(cls.getName()));
-                return null;
-            default:
-                throw new IllegalStateException("This should never be called.");
+            }
         }
+        this.n = null;
     }
 
     @Override
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return cqf.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public final void run() {
+        udc udcVar = this.n;
+        if (udcVar != null) {
+            udcVar.run();
         }
+        this.n = null;
     }
 }

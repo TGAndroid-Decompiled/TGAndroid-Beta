@@ -1,40 +1,32 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class qtd extends grd {
-    public final transient ztd c;
-    public final transient ttd d;
+import android.os.BadParcelableException;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+public abstract class qtd {
+    public static final int a = 0;
 
-    public qtd(ztd ztdVar, ttd ttdVar) {
-        this.c = ztdVar;
-        this.d = ttdVar;
+    static {
+        qtd.class.getClassLoader();
     }
 
-    @Override
-    public final boolean contains(Object obj) {
-        if (this.c.get(obj) != null) {
-            return true;
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        return false;
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 
-    @Override
-    public final int h(Object[] objArr) {
-        return this.d.h(objArr);
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail <= 0) {
+            return;
+        }
+        throw new BadParcelableException(io9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
     }
 
-    @Override
-    public final Iterator iterator() {
-        return this.d.listIterator(0);
-    }
-
-    @Override
-    public final oqd k() {
-        return this.d;
-    }
-
-    @Override
-    public final int size() {
-        return this.c.h;
+    public static void c(Parcel parcel, IInterface iInterface) {
+        parcel.writeStrongBinder(iInterface.asBinder());
     }
 }

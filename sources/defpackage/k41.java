@@ -9,7 +9,7 @@ public final class k41 {
     public j41 d;
 
     static {
-        String str = hic.a;
+        String str = wjc.a;
         e = "0";
         f = "1";
         g = "2";

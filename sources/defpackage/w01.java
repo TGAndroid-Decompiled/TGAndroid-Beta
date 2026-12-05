@@ -42,7 +42,7 @@ public final class w01 {
     public float r = 1.0f;
     public int x = -1;
     public boolean y = false;
-    public final n74[] z = new n74[2];
+    public final m74[] z = new m74[2];
     public final boolean[] A = new boolean[2];
     public final long[][] B = (long[][]) Array.newInstance(Long.TYPE, 3, 10);
     public final int[] C = new int[3];
@@ -89,7 +89,7 @@ public final class w01 {
         if (this.c == 4) {
             return;
         }
-        this.a.c("stop");
+        this.a.a("stop");
         this.c = (byte) 4;
         this.b++;
         e(true);
@@ -161,17 +161,17 @@ public final class w01 {
         }
         if (f != this.r) {
             this.r = f;
-            l01Var.c("playback rate " + f + ", latency " + j + " ms, target " + (Math.min(this.i * 1000, 1000L) + 3000) + " ms");
-            l01Var.a(f);
+            l01Var.a("playback rate " + f + ", latency " + j + " ms, target " + (Math.min(this.i * 1000, 1000L) + 3000) + " ms");
+            l01Var.b(f);
         }
     }
 
-    public final int a(n74 n74Var, long j, long j2, int i, int i2, long j3) {
+    public final int a(m74 m74Var, long j, long j2, int i, int i2, long j3) {
         double max;
-        double b = n74Var.b();
+        double b = m74Var.b();
         if (j - Math.max(j2, this.w) > Math.max(b, 500.0d)) {
             double c = c();
-            double a = n74Var.a();
+            double a = m74Var.a();
             double d = b / 1000.0d;
             double s = ((s(i) * 1.0d) / a) + d;
             if (s > c) {
@@ -195,11 +195,11 @@ public final class w01 {
                 }
                 if (i3 != i && d2 < s && d2 <= 10.0d) {
                     double s2 = s(i3);
-                    if (n74Var.a() * 0.7d > s2) {
-                        this.z[this.y ? 1 : 0] = new n74(s2);
+                    if (m74Var.a() * 0.7d > s2) {
+                        this.z[this.y ? 1 : 0] = new m74(s2);
                         this.A[this.y ? 1 : 0] = true;
                     }
-                    this.a.c("abandon " + j3 + " q" + i + " -> q" + i3 + ", loading " + ((long) max) + " ms, buffer " + String.format("%.2f", Double.valueOf(c)) + " s");
+                    this.a.a("abandon " + j3 + " q" + i + " -> q" + i3 + ", loading " + ((long) max) + " ms, buffer " + String.format("%.2f", Double.valueOf(c)) + " s");
                     return i3;
                 }
                 return -1;
@@ -316,15 +316,15 @@ public final class w01 {
         for (int i6 = 0; i6 < size; i6++) {
             iArr2[i6] = ((t01) arrayList.get(i6)).b;
         }
-        n74 n74Var = this.z[this.y ? 1 : 0];
-        if (o(n74Var) && size != 0) {
+        m74 m74Var = this.z[this.y ? 1 : 0];
+        if (o(m74Var) && size != 0) {
             Integer[] numArr = new Integer[size];
             for (int i7 = 0; i7 < size; i7++) {
                 numArr[i7] = Integer.valueOf(i7);
             }
             Arrays.sort(numArr, new i01(this, (byte) 0));
-            double a = n74Var.a();
-            double b = n74Var.b() / 1000.0d;
+            double a = m74Var.a();
+            double b = m74Var.b() / 1000.0d;
             if (this.g < 0 && this.f >= 0) {
                 j = t();
             } else {
@@ -441,7 +441,7 @@ public final class w01 {
             w();
             return;
         }
-        n74 k = k();
+        m74 k = k();
         long j2 = m01Var.f;
         boolean z = m01Var.g;
         for (u01 u01Var : linkedHashMap.values()) {
@@ -503,10 +503,10 @@ public final class w01 {
                         s01Var.f.add(new v01(str, u01Var.b, u01Var.c, u01Var.i, u01Var.j));
                         Integer num = (Integer) this.K.put(str, Integer.valueOf(u01Var.c));
                         if (num == null || num.intValue() != u01Var.c) {
-                            l01Var.c("video " + str + " quality " + num + " -> " + u01Var.c + " at " + m01Var2.a);
+                            l01Var.a("video " + str + " quality " + num + " -> " + u01Var.c + " at " + m01Var2.a);
                         }
                     }
-                    l01Var.b(s01Var);
+                    l01Var.c(s01Var);
                     this.G.addLast(s01Var);
                 }
                 u();
@@ -517,7 +517,7 @@ public final class w01 {
             if (b - j2 >= 2000) {
                 this.g = -1L;
                 this.h = false;
-                l01Var.c("player starts at " + j2);
+                l01Var.a("player starts at " + j2);
                 this.u = true;
                 l01Var.d(j2);
                 this.f = m(j2);
@@ -534,7 +534,7 @@ public final class w01 {
                     if (b() - j3 < 2000) {
                         return;
                     }
-                    l01Var.c("resume buffer loaded ahead of " + j3);
+                    l01Var.a("resume buffer loaded ahead of " + j3);
                     this.h = false;
                     this.u = true;
                 }
@@ -543,16 +543,16 @@ public final class w01 {
         }
     }
 
-    public final n74 k() {
+    public final m74 k() {
         boolean z = this.y;
-        n74[] n74VarArr = this.z;
-        n74 n74Var = n74VarArr[z ? 1 : 0];
-        if (n74Var == null) {
-            n74 n74Var2 = new n74(500000.0d);
-            n74VarArr[z ? 1 : 0] = n74Var2;
-            return n74Var2;
+        m74[] m74VarArr = this.z;
+        m74 m74Var = m74VarArr[z ? 1 : 0];
+        if (m74Var == null) {
+            m74 m74Var2 = new m74(500000.0d);
+            m74VarArr[z ? 1 : 0] = m74Var2;
+            return m74Var2;
         }
-        return n74Var;
+        return m74Var;
     }
 
     public final t01 l(String str) {
@@ -578,16 +578,16 @@ public final class w01 {
             if (m01Var != null && m01Var.h != null) {
                 treeMap.remove(Long.valueOf(this.f));
                 this.f += 1000;
-                this.a.b(new s01(m01Var.a, m01Var.b, m01Var.h, m01Var.i, m01Var.j));
+                this.a.c(new s01(m01Var.a, m01Var.b, m01Var.h, m01Var.i, m01Var.j));
             } else {
                 return;
             }
         }
     }
 
-    public final boolean o(n74 n74Var) {
-        if (n74Var != null) {
-            if (n74Var.c.c >= 0.001d || this.A[this.y ? 1 : 0]) {
+    public final boolean o(m74 m74Var) {
+        if (m74Var != null) {
+            if (m74Var.c.c >= 0.001d || this.A[this.y ? 1 : 0]) {
                 return true;
             }
             return false;
@@ -761,7 +761,7 @@ public final class w01 {
             if (j >= max) {
                 this.M = false;
                 this.i++;
-                l01Var.c("stall after " + this.L.a + ", buffered to " + this.f);
+                l01Var.a("stall after " + this.L.a + ", buffered to " + this.f);
                 u();
                 return;
             }
@@ -887,12 +887,12 @@ public final class w01 {
                         if (z) {
                             i2 = 0;
                         } else {
-                            n74 n74Var = this.z[this.y ? 1 : 0];
-                            if (!o(n74Var)) {
+                            m74 m74Var = this.z[this.y ? 1 : 0];
+                            if (!o(m74Var)) {
                                 i = this.E;
                             } else {
-                                double a = n74Var.a();
-                                double b = n74Var.b() / 1000.0d;
+                                double a = m74Var.a();
+                                double b = m74Var.b() / 1000.0d;
                                 double c = c();
                                 int i5 = 0;
                                 while (true) {
@@ -1006,9 +1006,9 @@ public final class w01 {
                 this.e = b;
             }
         }
-        StringBuilder o = op8.o(j, "listener resync at server time ", ", fetching from ");
+        StringBuilder o = xq8.o(j, "listener resync at server time ", ", fetching from ");
         o.append(this.e);
-        l01Var.c(o.toString());
+        l01Var.a(o.toString());
         w();
     }
 }

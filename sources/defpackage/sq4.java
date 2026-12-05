@@ -1,51 +1,112 @@
 package defpackage;
 
-import java.util.ArrayList;
-public final class sq4 implements mv2 {
-    public final byte a;
-    public final Object b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
+public final class sq4 extends Drawable {
+    public final Drawable a;
+    private final Path b;
+    public boolean c = true;
+    public final Paint d;
+    public final Paint e;
 
-    public sq4(jv2 jv2Var, kv2 kv2Var) {
-        this.a = (byte) 3;
-        this.b = kv2Var;
+    public sq4(Context context, int i, int i2) {
+        this.a = context.getResources().getDrawable(i);
+        if (i2 >= 0) {
+            this.b = new Path();
+            Paint paint = new Paint(1);
+            this.d = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(-16777216);
+            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            paint.setPathEffect(new CornerPathEffect(pl.M(1.0f)));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            Paint paint2 = new Paint(1);
+            this.e = paint2;
+            paint2.setStyle(Paint.Style.FILL);
+            int[] iArr = lvb.r8;
+            paint2.setColor(lvb.w0(null, iArr[i2 % iArr.length], false));
+            paint2.setPathEffect(new CornerPathEffect(pl.M(1.0f)));
+            return;
+        }
+        this.b = null;
+        this.d = null;
+        this.e = null;
+    }
+
+    public final int a(float f) {
+        return pl.W1(f, getBounds().left, getBounds().right);
+    }
+
+    public final int b(float f) {
+        return pl.W1(f, getBounds().top, getBounds().bottom);
     }
 
     @Override
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 0:
-                tq4 tq4Var = (tq4) obj;
-                if (tq4Var == null) {
-                    tq4Var = new tq4(-3);
-                }
-                ((o17) this.b).N(tq4Var);
-                return;
-            case 1:
-                tq4 tq4Var2 = (tq4) obj;
-                synchronized (uq4.c) {
-                    lra lraVar = uq4.d;
-                    ArrayList arrayList = (ArrayList) lraVar.get((String) this.b);
-                    if (arrayList != null) {
-                        lraVar.remove((String) this.b);
-                        for (int i = 0; i < arrayList.size(); i++) {
-                            ((mv2) arrayList.get(i)).accept(tq4Var2);
-                        }
-                        return;
-                    }
-                    return;
-                }
-            case 2:
-                ArrayList arrayList2 = new ArrayList();
-                ((aj0) ((bh0) this.b).b).f((fj0) obj, arrayList2);
-                return;
-            default:
-                ((kv2) this.b).d((fj0) obj);
-                return;
+    public final void draw(Canvas canvas) {
+        Path path = this.b;
+        Drawable drawable = this.a;
+        if (path != null) {
+            canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, 255);
+            drawable.setBounds(getBounds());
+            drawable.draw(canvas);
+            boolean z = this.c;
+            Paint paint = this.d;
+            if (z) {
+                this.b.rewind();
+                this.b.moveTo(a(0.4871f), b(0.6025f));
+                this.b.lineTo(a(0.8974f), b(0.6025f));
+                this.b.lineTo(a(1.0f), b(0.7564f));
+                this.b.lineTo(a(0.8974f), b(0.9102f));
+                this.b.lineTo(a(0.4871f), b(0.9102f));
+                this.b.close();
+                this.c = false;
+                paint.setStrokeWidth(pl.M(3.0f));
+            }
+            canvas.drawPath(this.b, paint);
+            canvas.drawPath(this.b, this.e);
+            canvas.restore();
+            return;
         }
+        drawable.setBounds(getBounds());
+        drawable.draw(canvas);
     }
 
-    public sq4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override
+    public final int getOpacity() {
+        return this.a.getOpacity();
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.c = true;
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

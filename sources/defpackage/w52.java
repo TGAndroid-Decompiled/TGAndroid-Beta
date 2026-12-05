@@ -1,29 +1,25 @@
 package defpackage;
 
-import org.telegram.tgnet.TLRPC;
-public final class w52 implements pj {
+import android.location.Location;
+public final class w52 implements lv2 {
     public final byte a;
-    public final d62 b;
-    public final TLRPC.TL_messageMediaVenue c;
+    public final c62 b;
 
-    public w52(d62 d62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+    public w52(c62 c62Var, byte b) {
         this.a = b;
-        this.b = d62Var;
-        this.c = tL_messageMediaVenue;
+        this.b = c62Var;
     }
 
     @Override
-    public final void y(int i, int i2, boolean z) {
+    public final void accept(Object obj) {
         byte b = this.a;
-        d62 d62Var = this.b;
+        c62 c62Var = this.b;
         switch (b) {
             case 0:
-                d62Var.F0.b(this.c, d62Var.G0, z, i, 0L);
-                d62Var.d.W(true);
+                c62Var.h0((q45) obj);
                 return;
             default:
-                d62Var.F0.b(this.c, d62Var.G0, z, i, 0L);
-                d62Var.d.W(true);
+                c62Var.o0((Location) obj);
                 return;
         }
     }

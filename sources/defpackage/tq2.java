@@ -2,7 +2,7 @@ package defpackage;
 
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
-public final class tq2 implements jic {
+public final class tq2 implements yjc {
     public final byte a;
     public final wq2 b;
 
@@ -49,7 +49,7 @@ public final class tq2 implements jic {
                     wq2Var.a();
                     vq2 vq2Var2 = wq2Var.h;
                     if (vq2Var2 != null) {
-                        vq2Var2.U();
+                        vq2Var2.S();
                         return;
                     }
                     return;

@@ -1,38 +1,27 @@
 package defpackage;
+public final class pcb implements Runnable {
+    public final byte a;
+    public final mdb b;
 
-import android.content.Context;
-import android.view.View;
-public final class pcb extends ob8 {
-    public final qcb Z3;
-
-    public pcb(qcb qcbVar, Context context, hib hibVar, mb8 mb8Var, x73 x73Var) {
-        super(context, hibVar, mb8Var, x73Var);
-        this.Z3 = qcbVar;
+    public pcb(mdb mdbVar, byte b) {
+        this.a = b;
+        this.b = mdbVar;
     }
 
     @Override
-    public final boolean E0() {
-        if (getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.Z3.f.getCurrentItem()) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final void invalidate() {
-        if (om5.c) {
-            om5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (om5.c) {
-            om5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    public final void run() {
+        byte b = this.a;
+        mdb mdbVar = this.b;
+        switch (b) {
+            case 0:
+                mdbVar.s = true;
+                mdbVar.l.edit().putBoolean("read_loaded", true).apply();
+                return;
+            case 1:
+            default:
+                mdbVar.R = false;
+                mdbVar.S = null;
+                return;
         }
     }
 }

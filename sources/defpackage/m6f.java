@@ -1,161 +1,223 @@
 package defpackage;
 
-import android.text.Layout;
-import android.text.TextPaint;
-import java.text.BreakIterator;
-import java.util.ArrayList;
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import android.opengl.EGL14;
+import android.opengl.EGLExt;
+import android.opengl.GLES20;
+import android.os.SystemClock;
+import java.io.IOException;
+import java.nio.Buffer;
+import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
 public abstract class m6f {
-    public static int[] a(int i, int i2, int i3, ArrayList arrayList) {
-        int i4;
-        int[] iArr = null;
-        for (int i5 = 1; i5 <= 4; i5++) {
-            iArr = c(i, i5, i3, arrayList);
-            int i6 = 0;
-            for (int i7 : iArr) {
-                i6 += i7;
-            }
-            if (i6 <= i2) {
-                break;
+    public static int a(MediaExtractor mediaExtractor) {
+        for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
+            String string = mediaExtractor.getTrackFormat(i).getString("mime");
+            if (string != null && string.startsWith("video/")) {
+                return i;
             }
         }
-        if (iArr == null) {
-            return new int[Math.max(0, i)];
-        }
-        int i8 = 0;
-        for (int i9 : iArr) {
-            i8 += i9;
-        }
-        int i10 = i2 - i8;
-        if (i10 > 0) {
-            int[] c = c(i, 1, i3, arrayList);
-            int i11 = 0;
-            for (int i12 = 0; i12 < i; i12++) {
-                i11 += Math.max(0, c[i12] - iArr[i12]);
-            }
-            if (i11 > 0) {
-                float min = Math.min(1.0f, i10 / i11);
-                for (int i13 = 0; i13 < i; i13++) {
-                    iArr[i13] = iArr[i13] + ((int) Math.floor(Math.max(0, c[i13] - i4) * min));
-                }
-            }
-        }
-        return iArr;
+        return -1;
     }
 
-    public static gob b(CharSequence charSequence, TextPaint textPaint, int i, int i2, int i3, int i4, int i5) {
-        float f;
-        float measureText;
-        float measureText2;
-        ?? obj = new Object();
-        obj.a = i;
-        int i6 = 1;
-        obj.b = Math.max(1, i2);
-        obj.c = i3;
-        int i7 = 0;
-        obj.e = Math.max(0, Math.min(i4, i5));
-        if (charSequence != null && charSequence.length() != 0 && textPaint != null) {
-            int length = charSequence.length();
-            for (int i8 = 0; i8 < length; i8++) {
-                if (charSequence.charAt(i8) == '\n') {
-                    i6++;
+    public static int b(MediaExtractor mediaExtractor, MediaCodec mediaCodec, MediaCodec mediaCodec2, ew9 ew9Var, long j, long j2, fw9 fw9Var) {
+        long j3;
+        boolean z;
+        long j4;
+        long j5;
+        boolean z2;
+        boolean z3;
+        long j6;
+        boolean z4;
+        boolean z5;
+        int i;
+        int dequeueOutputBuffer;
+        boolean z6;
+        int dequeueInputBuffer;
+        int i2;
+        int readSampleData;
+        MediaCodec mediaCodec3 = mediaCodec;
+        MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
+        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
+        int i3 = 0;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z7 = false;
+        int i4 = 0;
+        boolean z8 = false;
+        boolean z9 = false;
+        int i5 = 0;
+        while (!z7) {
+            if (!z8 && (dequeueInputBuffer = mediaCodec3.dequeueInputBuffer(10000L)) >= 0) {
+                long sampleTime = mediaExtractor.getSampleTime();
+                if ((mediaExtractor.getSampleFlags() & 1) != 0) {
+                    i2 = 1;
+                } else {
+                    i2 = i3;
                 }
-            }
-            obj.f = new float[i6];
-            int length2 = charSequence.length();
-            int i9 = 0;
-            int i10 = 0;
-            while (true) {
-                f = 0.0f;
-                if (i7 > length2) {
-                    break;
-                }
-                if (i7 == length2 || charSequence.charAt(i7) == '\n') {
-                    float[] fArr = obj.f;
-                    int i11 = i10 + 1;
-                    if (i7 > i9) {
-                        try {
-                            measureText2 = Layout.getDesiredWidth(charSequence, i9, i7, textPaint);
-                        } catch (Exception unused) {
-                            measureText2 = textPaint.measureText(charSequence, i9, i7);
-                        }
-                        f = measureText2;
+                if (sampleTime >= 0 && (sampleTime < j2 || i2 == 0)) {
+                    ByteBuffer inputBuffer = mediaCodec3.getInputBuffer(dequeueInputBuffer);
+                    if (inputBuffer == null) {
+                        readSampleData = -1;
+                    } else {
+                        readSampleData = mediaExtractor.readSampleData(inputBuffer, i3);
                     }
-                    fArr[i10] = f;
-                    i9 = i7 + 1;
-                    i10 = i11;
-                }
-                i7++;
-            }
-            String charSequence2 = charSequence.toString();
-            BreakIterator lineInstance = BreakIterator.getLineInstance();
-            lineInstance.setText(charSequence2);
-            int first = lineInstance.first();
-            while (true) {
-                int i12 = first;
-                first = lineInstance.next();
-                if (first != -1) {
-                    int i13 = first;
-                    while (true) {
-                        if (i13 <= i12) {
-                            break;
-                        } else if (!Character.isWhitespace(charSequence2.charAt(i13 - 1))) {
-                            try {
-                                measureText = Layout.getDesiredWidth(charSequence, i12, i13, textPaint);
-                            } catch (Exception unused2) {
-                                measureText = textPaint.measureText(charSequence, i12, i13);
-                            }
-                            f = Math.max(f, measureText);
-                            break;
-                        } else {
-                            i13--;
-                        }
+                    if (readSampleData < 0) {
+                        j3 = elapsedRealtime;
+                        z = z7;
+                        j5 = 0;
+                        j4 = 10000;
+                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
+                        mediaCodec3 = mediaCodec;
+                    } else {
+                        j3 = elapsedRealtime;
+                        z = z7;
+                        j5 = 0;
+                        j4 = 10000;
+                        mediaCodec3 = mediaCodec;
+                        mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, readSampleData, sampleTime, 0);
+                        mediaExtractor.advance();
+                        z2 = true;
                     }
                 } else {
-                    obj.d = Math.min(obj.e, (int) Math.ceil(f));
-                    return obj;
+                    j3 = elapsedRealtime;
+                    z = z7;
+                    j5 = 0;
+                    j4 = 10000;
+                    mediaCodec3 = mediaCodec;
+                    mediaCodec3.queueInputBuffer(dequeueInputBuffer, 0, 0, 0L, 4);
                 }
+                z8 = true;
+                z2 = true;
+            } else {
+                j3 = elapsedRealtime;
+                z = z7;
+                j4 = 10000;
+                j5 = 0;
+                z2 = false;
             }
-        } else {
-            obj.d = obj.e;
-            obj.g = true;
-            return obj;
+            if (!z9 && (dequeueOutputBuffer = mediaCodec3.dequeueOutputBuffer(bufferInfo, j4)) >= 0) {
+                long j7 = bufferInfo.presentationTimeUs;
+                if (bufferInfo.size > 0 && j7 >= j && j7 < j2) {
+                    z6 = true;
+                } else {
+                    z6 = false;
+                }
+                mediaCodec3.releaseOutputBuffer(dequeueOutputBuffer, z6);
+                if (z6) {
+                    synchronized (ew9Var.b) {
+                        long elapsedRealtime2 = SystemClock.elapsedRealtime() + 2500;
+                        while (!ew9Var.m) {
+                            long elapsedRealtime3 = elapsedRealtime2 - SystemClock.elapsedRealtime();
+                            if (elapsedRealtime3 > j5) {
+                                try {
+                                    ew9Var.b.wait(elapsedRealtime3);
+                                    j5 = 0;
+                                } catch (InterruptedException e) {
+                                    Thread.currentThread().interrupt();
+                                    throw new IOException("Video re-encoding was interrupted", e);
+                                }
+                            } else {
+                                throw new IOException("Decoded frame did not arrive");
+                            }
+                        }
+                        ew9Var.m = false;
+                    }
+                    ew9Var.k.updateTexImage();
+                    ew9Var.k.getTransformMatrix(ew9Var.c);
+                    short s = ew9Var.a;
+                    GLES20.glViewport(0, 0, s, s);
+                    GLES20.glUseProgram(ew9Var.i);
+                    GLES20.glActiveTexture(33984);
+                    GLES20.glBindTexture(36197, ew9Var.j);
+                    int glGetAttribLocation = GLES20.glGetAttribLocation(ew9Var.i, "aPosition");
+                    int glGetAttribLocation2 = GLES20.glGetAttribLocation(ew9Var.i, "aTextureCoord");
+                    FloatBuffer floatBuffer = ew9Var.d;
+                    floatBuffer.position(0);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation, 2, 5126, false, 16, (Buffer) ew9Var.d);
+                    GLES20.glEnableVertexAttribArray(glGetAttribLocation);
+                    floatBuffer.position(2);
+                    GLES20.glVertexAttribPointer(glGetAttribLocation2, 2, 5126, false, 16, (Buffer) ew9Var.d);
+                    GLES20.glEnableVertexAttribArray(glGetAttribLocation2);
+                    z3 = true;
+                    GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(ew9Var.i, "uTextureMatrix"), 1, false, ew9Var.c, 0);
+                    GLES20.glDrawArrays(5, 0, 4);
+                    EGLExt.eglPresentationTimeANDROID(ew9Var.f, ew9Var.h, j7 * 1000);
+                    if (!EGL14.eglSwapBuffers(ew9Var.f, ew9Var.h)) {
+                        ea5.p(Integer.toHexString(EGL14.eglGetError()), "eglSwapBuffers failed: 0x");
+                        return 0;
+                    }
+                } else {
+                    z3 = true;
+                }
+                if ((bufferInfo.flags & 4) != 0) {
+                    mediaCodec2.signalEndOfInputStream();
+                    z9 = z3;
+                }
+                z2 = z3;
+            } else {
+                z3 = true;
+            }
+            if (z9) {
+                j6 = 10000;
+            } else {
+                j6 = 0;
+            }
+            int dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, j6);
+            int i6 = i5;
+            z7 = z;
+            while (dequeueOutputBuffer2 != -1) {
+                if (dequeueOutputBuffer2 == -2) {
+                    MediaFormat outputFormat = mediaCodec2.getOutputFormat();
+                    i6 = iu9.f(outputFormat);
+                    fw9Var.q(outputFormat);
+                } else if (dequeueOutputBuffer2 >= 0) {
+                    ByteBuffer outputBuffer = mediaCodec2.getOutputBuffer(dequeueOutputBuffer2);
+                    int i7 = bufferInfo2.flags;
+                    if ((i7 & 2) != 0) {
+                        z4 = z3;
+                    } else {
+                        z4 = false;
+                    }
+                    if (outputBuffer != null && (i = bufferInfo2.size) > 0 && !z4) {
+                        if (i6 > 0 && (i7 & 1) != 0 && i > i6) {
+                            bufferInfo2.offset += i6;
+                            bufferInfo2.size = i - i6;
+                        }
+                        fw9Var.m(outputBuffer, bufferInfo2);
+                        i4++;
+                    }
+                    if ((bufferInfo2.flags & 4) != 0) {
+                        z5 = z3;
+                    } else {
+                        z5 = false;
+                    }
+                    mediaCodec2.releaseOutputBuffer(dequeueOutputBuffer2, false);
+                    z7 = z5;
+                    if (z5) {
+                        break;
+                    }
+                }
+                dequeueOutputBuffer2 = mediaCodec2.dequeueOutputBuffer(bufferInfo2, 0L);
+                z2 = z3;
+            }
+            long elapsedRealtime4 = SystemClock.elapsedRealtime();
+            if (z2) {
+                elapsedRealtime = elapsedRealtime4;
+            } else if (elapsedRealtime4 - j3 <= 5000) {
+                elapsedRealtime = j3;
+            } else {
+                zt3.d("Video re-encoding stalled");
+                return 0;
+            }
+            i5 = i6;
+            i3 = 0;
         }
+        return i4;
     }
 
-    public static int[] c(int i, int i2, int i3, ArrayList arrayList) {
-        int i4;
-        int i5;
-        int max = Math.max(0, i);
-        int[] iArr = new int[max];
-        for (int i6 = 0; i6 < max; i6++) {
-            iArr[i6] = i3;
-        }
-        int size = arrayList.size();
-        for (int i7 = 0; i7 < size; i7++) {
-            gob gobVar = (gob) arrayList.get(i7);
-            if (gobVar.b == 1 && (i5 = gobVar.a) >= 0 && i5 < i) {
-                iArr[i5] = Math.max(iArr[i5], gobVar.b(i2));
-            }
-        }
-        int size2 = arrayList.size();
-        for (int i8 = 0; i8 < size2; i8++) {
-            gob gobVar2 = (gob) arrayList.get(i8);
-            int i9 = gobVar2.b;
-            if (i9 > 1 && (i4 = gobVar2.a) >= 0 && i4 < i) {
-                int min = Math.min(i, i4 + i9);
-                int i10 = 0;
-                for (int i11 = gobVar2.a; i11 < min; i11++) {
-                    i10 += iArr[i11];
-                }
-                int b = gobVar2.b(i2) - i10;
-                for (int i12 = gobVar2.a; i12 < min && b > 0; i12++) {
-                    int i13 = min - i12;
-                    int i14 = ((b + i13) - 1) / i13;
-                    iArr[i12] = iArr[i12] + i14;
-                    b -= i14;
-                }
-            }
-        }
-        return iArr;
+    public static void c(java.io.File r3, long r4, long r6, long r8, int r10, int r11, int r12, defpackage.fw9 r13) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.m6f.c(java.io.File, long, long, long, int, int, int, fw9):void");
     }
 }

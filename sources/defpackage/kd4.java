@@ -1,36 +1,49 @@
 package defpackage;
+public final class kd4 {
+    public long a;
+    public int b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final hd4 j;
+    public final String k;
+    public int l;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class kd4 extends c4 {
-    public static final Parcelable.Creator<kd4> CREATOR = new erf((byte) 11);
-    public final String a;
-
-    public kd4(String str) {
-        u2f.h(str);
-        this.a = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kd4)) {
-            return false;
-        }
-        return this.a.equals(((kd4) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public kd4(long j, int i, long j2, int i2, int i3, int i4, int i5, hd4 hd4Var, String str) {
+        this.c = j;
+        this.e = i;
+        this.d = j2;
+        this.f = i2;
+        this.g = i3;
+        this.h = i4;
+        this.i = i5;
+        this.j = hd4Var;
+        this.k = str;
     }
 
     public final String toString() {
-        return a10.k(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.s(parcel, r);
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.e);
+        sb.append(" ");
+        sb.append(this.f);
+        sb.append("/");
+        sb.append(this.g);
+        sb.append("ms ");
+        sb.append(this.h);
+        sb.append("/");
+        sb.append(this.i);
+        sb.append("‰ ");
+        sb.append(this.k);
+        sb.append(" ");
+        Object obj = this.j;
+        if (obj == null) {
+            obj = "-#0 -";
+        }
+        sb.append(obj);
+        return sb.toString();
     }
 }

@@ -1,63 +1,24 @@
 package defpackage;
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-public final class h5e extends old {
-    public static final h5e c;
-    public final ArrayList b;
+import android.os.Parcel;
+import android.os.Parcelable;
+public final class h5e extends c4 {
+    public static final Parcelable.Creator<h5e> CREATOR = new p2e((byte) 10);
+    public final int a;
+    public final boolean b;
 
-    static {
-        h5e h5eVar = new h5e(new ArrayList(10));
-        c = h5eVar;
-        h5eVar.a = false;
-    }
-
-    public h5e(ArrayList arrayList) {
-        this.b = arrayList;
+    public h5e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
     @Override
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override
-    public final vvd f(int i) {
-        ArrayList arrayList = this.b;
-        if (i >= arrayList.size()) {
-            ArrayList arrayList2 = new ArrayList(i);
-            arrayList2.addAll(arrayList);
-            return new h5e(arrayList2);
-        }
-        zf8.d();
-        return null;
-    }
-
-    @Override
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override
-    public final int size() {
-        return this.b.size();
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = q6f.r(parcel, 20293);
+        q6f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        q6f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        q6f.s(parcel, r);
     }
 }

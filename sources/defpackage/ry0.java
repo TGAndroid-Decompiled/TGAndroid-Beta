@@ -19,31 +19,31 @@ public final class ry0 extends Dialog {
     public boolean e;
 
     public ry0(cz0 cz0Var) {
-        super(cz0Var.mo9d().getContext(), 2131755352);
+        super(cz0Var.mo10d().getContext(), 2131755352);
         Paint paint = new Paint(1);
         this.d = paint;
         this.a = cz0Var;
-        dz0 mo9d = cz0Var.mo9d();
+        dz0 mo10d = cz0Var.mo10d();
         py0 py0Var = new py0(this, getContext());
         this.c = py0Var;
-        paint.setColor(wtb.w0(null, wtb.a7, false));
-        qy0 qy0Var = new qy0(mo9d);
+        paint.setColor(lvb.w0(null, lvb.a7, false));
+        qy0 qy0Var = new qy0(mo10d);
         this.b = qy0Var;
         setContentView(qy0Var, new ViewGroup.LayoutParams(-1, -1));
-        qy0Var.addView(py0Var, sye.e(-1, -2, 80));
+        qy0Var.addView(py0Var, j0f.e(-1, -2, 80));
         qy0Var.setClipToPadding(false);
     }
 
     public static void a(cz0 cz0Var) {
         e S = LaunchActivity.S();
         if (S != null) {
-            if (pl.Q1() || cz0Var.h() || pl.u1(S)) {
+            if (pl.Q1() || cz0Var.i() || pl.u1(S)) {
                 ry0 ry0Var = new ry0(cz0Var);
                 if (cz0Var.k(ry0Var)) {
                     qy0 qy0Var = ry0Var.b;
                     View view = (View) qy0Var.a;
                     pl.D2(view);
-                    qy0Var.addView(view, sye.e(-1, -1, 119));
+                    qy0Var.addView(view, j0f.e(-1, -1, 119));
                 }
             }
         }
@@ -68,7 +68,7 @@ public final class ry0 extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
         }
     }
 

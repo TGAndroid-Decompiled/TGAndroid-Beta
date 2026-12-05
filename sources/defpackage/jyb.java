@@ -1,11 +1,24 @@
 package defpackage;
 
-import java.util.concurrent.CancellationException;
-public final class jyb extends CancellationException {
-    public final transient kyb a;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Components.UndoView;
+public final class jyb implements View.OnTouchListener {
+    public final byte a;
 
-    public jyb(String str, kyb kybVar) {
-        super(str);
-        this.a = kybVar;
+    @Override
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                break;
+            case 4:
+            default:
+                int i = UndoView.j0;
+                break;
+        }
+        return true;
     }
 }

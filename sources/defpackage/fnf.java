@@ -1,3 +1,36 @@
 package defpackage;
-public abstract class fnf {
+public final class fnf extends rrf {
+    private static final fnf zzb;
+    private int zzd;
+    private long zze;
+    private boolean zzf;
+    private long zzg;
+    private boolean zzh;
+
+    static {
+        ?? rrfVar = new rrf();
+        zzb = rrfVar;
+        rrf.e(fnf.class, rrfVar);
+    }
+
+    @Override
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new qrf(zzb);
+                }
+                return new rrf();
+            }
+            return new otf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဂ\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+        }
+        return (byte) 1;
+    }
 }

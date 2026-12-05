@@ -44,15 +44,15 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
         ByteBuffer slice2 = nativeAllocateByteBuffer.slice();
         nativeAllocateByteBuffer.position(i7);
         nativeAllocateByteBuffer.limit(i7 + i6);
-        return new JavaI420Buffer(i, i2, slice, i, slice2, i4, nativeAllocateByteBuffer.slice(), i4, new zy5(nativeAllocateByteBuffer, (byte) 0));
+        return new JavaI420Buffer(i, i2, slice, i, slice2, i4, nativeAllocateByteBuffer.slice(), i4, new jz5(nativeAllocateByteBuffer, (byte) 0));
     }
 
     private static void checkCapacity(ByteBuffer byteBuffer, int i, int i2, int i3) {
-        int i4 = dq1.i(i2, 1, i3, i);
+        int i4 = cq1.i(i2, 1, i3, i);
         if (byteBuffer.capacity() >= i4) {
             return;
         }
-        h7d.h(byteBuffer.capacity(), ep9.l(i4, "Buffer must be at least ", " bytes, but was "));
+        b8d.h(byteBuffer.capacity(), io9.l(i4, "Buffer must be at least ", " bytes, but was "));
     }
 
     public static VideoFrame.Buffer cropAndScaleI420(VideoFrame.I420Buffer i420Buffer, int i, int i2, int i3, int i4, int i5, int i6) {
@@ -66,7 +66,7 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
             dataU.position((i420Buffer.getStrideU() * i8) + i7);
             dataV.position((i420Buffer.getStrideV() * i8) + i7);
             i420Buffer.retain();
-            return wrap(i5, i6, dataY.slice(), i420Buffer.getStrideY(), dataU.slice(), i420Buffer.getStrideU(), dataV.slice(), i420Buffer.getStrideV(), new sc5(i420Buffer, (byte) 22));
+            return wrap(i5, i6, dataY.slice(), i420Buffer.getStrideY(), dataU.slice(), i420Buffer.getStrideU(), dataV.slice(), i420Buffer.getStrideV(), new xc5(i420Buffer, (byte) 23));
         }
         JavaI420Buffer allocate = allocate(i5, i6);
         JavaI420BufferJni.get().cropAndScaleI420(i420Buffer.getDataY(), i420Buffer.getStrideY(), i420Buffer.getDataU(), i420Buffer.getStrideU(), i420Buffer.getDataV(), i420Buffer.getStrideV(), i, i2, i3, i4, allocate.getDataY(), allocate.getStrideY(), allocate.getDataU(), allocate.getStrideU(), allocate.getDataV(), allocate.getStrideV(), i5, i6);
@@ -86,10 +86,10 @@ public class JavaI420Buffer implements VideoFrame.I420Buffer {
                 checkCapacity(slice3, i6, i7, i5);
                 return new JavaI420Buffer(i, i2, slice, i3, slice2, i4, slice3, i5, runnable);
             }
-            pf6.i("Data buffers must be direct byte buffers.");
+            zf6.i("Data buffers must be direct byte buffers.");
             return null;
         }
-        pf6.i("Data buffers cannot be null.");
+        zf6.i("Data buffers cannot be null.");
         return null;
     }
 

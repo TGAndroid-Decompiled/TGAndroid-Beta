@@ -13,7 +13,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.k;
 import org.telegram.ui.o;
-public final class cw extends FrameLayout implements yrb, ptb {
+public final class cw extends FrameLayout implements ltb, evb {
     public final o E;
     public int a;
     public final k b;
@@ -45,7 +45,7 @@ public final class cw extends FrameLayout implements yrb, ptb {
         aw awVar = new aw(this);
         this.c = awVar;
         kVar.setAdapter(awVar);
-        int w0 = wtb.w0(null, wtb.d6, false);
+        int w0 = lvb.w0(null, lvb.d6, false);
         this.a = w0;
         pl.y3(kVar, w0);
         addView(kVar);
@@ -57,7 +57,7 @@ public final class cw extends FrameLayout implements yrb, ptb {
 
     @Override
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(wtb.d6));
+        hashSet.add(Integer.valueOf(lvb.d6));
     }
 
     @Override
@@ -127,7 +127,7 @@ public final class cw extends FrameLayout implements yrb, ptb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(qf6.M0(2131754851, null));
+        StringBuilder sb = new StringBuilder(ag6.M0(2131754851, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -174,7 +174,7 @@ public final class cw extends FrameLayout implements yrb, ptb {
             if (n != null) {
                 int height = cwVar.f.d.getHeight() + pl.M(4.0f);
                 cwVar.s = height;
-                M = ep9.v(4.0f, height, M);
+                M = io9.v(4.0f, height, M);
                 ow owVar = cwVar.f;
                 owVar.s = i4;
                 owVar.w = cwVar.r;
@@ -184,7 +184,7 @@ public final class cw extends FrameLayout implements yrb, ptb {
             TL_iv.pageBlockSlideshow pageblockslideshow2 = cwVar.e;
             TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
             if (cwVar.y.H) {
-                alignment = g6b.a();
+                alignment = u7b.a();
             }
             ow n2 = o.n(oVar, cwVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, cwVar.y);
             cwVar.h = n2;
@@ -222,13 +222,13 @@ public final class cw extends FrameLayout implements yrb, ptb {
         k kVar = this.b;
         if (kVar != null) {
             try {
-                int w0 = wtb.w0(null, wtb.d6, false);
+                int w0 = lvb.w0(null, lvb.d6, false);
                 if (w0 != this.a) {
                     this.a = w0;
                     pl.y3(kVar, w0);
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
     }

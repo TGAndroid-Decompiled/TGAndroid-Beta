@@ -1,21 +1,24 @@
 package defpackage;
+public final class c65 implements yjc {
+    public final byte a;
+    public final yjc b;
 
-import org.telegram.ui.PasscodeActivity;
-public final class c65 extends PasscodeActivity {
-    public final boolean[] X;
-    public final qic Y;
-
-    public c65(boolean[] zArr, qic qicVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = qicVar;
+    public c65(yjc yjcVar, byte b) {
+        this.a = b;
+        this.b = yjcVar;
     }
 
     @Override
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (!this.X[0]) {
-            this.Y.a("PASSCODE_FAILED");
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        yjc yjcVar = this.b;
+        switch (b) {
+            case 0:
+                yjcVar.a((v65) obj, (String) obj2);
+                return;
+            default:
+                yjcVar.a((Long) obj, (Boolean) obj2);
+                return;
         }
     }
 }

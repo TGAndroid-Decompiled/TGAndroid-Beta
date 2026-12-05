@@ -3,19 +3,19 @@ package org.telegram.messenger;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
-public class ImportingService extends Service implements as7 {
-    public rs7 a;
+public class ImportingService extends Service implements nt7 {
+    public eu7 a;
 
     public ImportingService() {
         for (int i = 0; i < 4; i++) {
-            es7.f(i).a(this, es7.v1);
-            es7.f(i).a(this, es7.w1);
+            rt7.f(i).a(this, rt7.x1);
+            rt7.f(i).a(this, rt7.y1);
         }
     }
 
     public static boolean a() {
         for (int i = 0; i < 4; i++) {
-            if (dda.B(i).G.size() != 0) {
+            if (kea.B(i).G.size() != 0) {
                 return true;
             }
         }
@@ -24,7 +24,7 @@ public class ImportingService extends Service implements as7 {
 
     @Override
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if ((i == es7.v1 || i == es7.w1) && !a() && !a()) {
+        if ((i == rt7.x1 || i == rt7.y1) && !a() && !a()) {
             stopSelf();
         }
     }
@@ -41,13 +41,13 @@ public class ImportingService extends Service implements as7 {
             stopForeground(true);
         } catch (Throwable unused) {
         }
-        new jt7(a.b).b(5, null);
+        new wu7(a.b).b(5, null);
         for (int i = 0; i < 4; i++) {
-            es7.f(i).n(this, es7.v1);
-            es7.f(i).n(this, es7.w1);
+            rt7.f(i).n(this, rt7.x1);
+            rt7.f(i).n(this, rt7.y1);
         }
         if (e21.a) {
-            ve4.b("destroy import service");
+            ef4.b("destroy import service");
         }
     }
 
@@ -56,28 +56,28 @@ public class ImportingService extends Service implements as7 {
         boolean z;
         if (!a()) {
             for (int i3 = 0; i3 < 4; i3++) {
-                if (dda.B(i3).E.m() == 0) {
+                if (kea.B(i3).E.m() == 0) {
                 }
             }
             stopSelf();
             return 2;
         }
         if (e21.a) {
-            ve4.b("start import service");
+            ef4.b("start import service");
         }
         if (this.a == null) {
-            fu7.c();
-            rs7 rs7Var = new rs7(a.b, null);
-            this.a = rs7Var;
-            rs7Var.F.icon = 17301640;
-            rs7Var.F.when = System.currentTimeMillis();
-            rs7 rs7Var2 = this.a;
-            rs7Var2.y = fu7.k0;
-            rs7Var2.e(qf6.M0(2131689472, null));
+            qv7.c();
+            eu7 eu7Var = new eu7(a.b, null);
+            this.a = eu7Var;
+            eu7Var.F.icon = 17301640;
+            eu7Var.F.when = System.currentTimeMillis();
+            eu7 eu7Var2 = this.a;
+            eu7Var2.y = qv7.k0;
+            eu7Var2.e(ag6.M0(2131689472, null));
             int i4 = 0;
             while (true) {
                 if (i4 < 4) {
-                    if (dda.B(i4).E.m() != 0) {
+                    if (kea.B(i4).E.m() != 0) {
                         z = true;
                         break;
                     }
@@ -87,30 +87,30 @@ public class ImportingService extends Service implements as7 {
                     break;
                 }
             }
-            rs7 rs7Var3 = this.a;
+            eu7 eu7Var3 = this.a;
             if (z) {
-                rs7Var3.k(qf6.M0(2131749013, null));
-                this.a.d(qf6.M0(2131749013, null));
+                eu7Var3.k(ag6.M0(2131749013, null));
+                this.a.d(ag6.M0(2131749013, null));
             } else {
-                rs7Var3.k(qf6.M0(2131749012, null));
-                this.a.d(qf6.M0(2131749012, null));
+                eu7Var3.k(ag6.M0(2131749012, null));
+                this.a.d(ag6.M0(2131749012, null));
             }
         }
-        rs7 rs7Var4 = this.a;
-        rs7Var4.n = (byte) 100;
-        rs7Var4.o = 0;
-        rs7Var4.p = true;
+        eu7 eu7Var4 = this.a;
+        eu7Var4.n = (byte) 100;
+        eu7Var4.o = 0;
+        eu7Var4.p = true;
         try {
-            startForeground(5, rs7Var4.b());
+            startForeground(5, eu7Var4.b());
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ef4.g(th, true);
         }
-        new jt7(a.b).e(null, 5, this.a.b());
+        new wu7(a.b).e(null, 5, this.a.b());
         return 2;
     }
 
     public final void onTimeout(int i, int i2) {
-        ve4.b("ImportingService timeout, type = " + i2);
+        ef4.b("ImportingService timeout, type = " + i2);
         try {
             stopForeground(true);
         } catch (Throwable unused) {

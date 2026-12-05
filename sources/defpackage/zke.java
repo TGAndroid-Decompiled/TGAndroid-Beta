@@ -1,20 +1,17 @@
 package defpackage;
-public abstract class zke {
-    public static final void a(kz2 kz2Var, Throwable th) {
-        try {
-            mk mkVar = (mk) kz2Var.get(lj5.b);
-            if (mkVar != null) {
-                mkVar.c(th);
-            } else {
-                uke.a(kz2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                gre.a(runtimeException, th);
-                th = runtimeException;
-            }
-            uke.a(kz2Var, th);
+public final class zke implements gx7 {
+    public static final zke a = new Object();
+
+    static {
+        wub.z(wub.o(fkd.class, new cjd(1)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

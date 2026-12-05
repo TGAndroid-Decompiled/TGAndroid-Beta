@@ -9,7 +9,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
-public final class gv0 implements qic {
+public final class gv0 implements fkc {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -29,6 +29,7 @@ public final class gv0 implements qic {
     @Override
     public final void a(Object obj) {
         final TLRPC.UserFull userFull;
+        bw1 bw1Var;
         byte b = this.a;
         String str = "";
         Object obj2 = this.d;
@@ -58,69 +59,52 @@ public final class gv0 implements qic {
                     return;
                 }
             case 1:
-                pl.e3(new yc7((pw0) obj6, (File) obj, (qd) obj5, (String) obj4, (String) obj2, (String) obj3));
+                pl.e3(new nd7((pw0) obj6, (File) obj, (qd) obj5, (String) obj4, (String) obj2, (String) obj3));
                 return;
             case 2:
-                pl.e3(new yc7((yg1) obj6, (TLRPC.ChannelParticipant) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj2, (fg1) obj3, (byte) 6));
+                pl.e3(new nd7((xg1) obj6, (TLRPC.ChannelParticipant) obj, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj2, (eg1) obj3, (byte) 6));
                 return;
             case 3:
-                cw1 cw1Var = (cw1) obj6;
-                TLRPC.TL_document tL_document = (TLRPC.TL_document) obj5;
+                final bw1 bw1Var2 = (bw1) obj6;
+                ld2 ld2Var = (ld2) obj5;
                 String str5 = (String) obj4;
-                q87 q87Var = (q87) obj3;
-                Long l = (Long) obj;
-                int i2 = cw1Var.g4;
-                Object obj7 = this.d;
-                if (i2 == 1) {
-                    rj.I(cw1Var.getParentActivity(), cw1Var.l6, new bu((Object) cw1Var, (Object) tL_document, obj7, str5, (byte) 3), cw1Var.Da);
-                } else {
-                    cw1Var.getSendMessagesHelper().t0(tL_document, str5, cw1Var.l6, cw1Var.F5, cw1Var.m4, null, cw1Var.D5, q87Var, true, 0, 0, false, obj7, cw1Var.X6(), l.longValue(), cw1Var.j7(), cw1Var.y5);
-                }
-                cw1Var.D7(false);
-                cw1Var.a0.j(tL_document);
-                cw1Var.a0.setFieldText("");
-                return;
-            case 4:
-                final cw1 cw1Var2 = (cw1) obj6;
-                md2 md2Var = (md2) obj5;
-                String str6 = (String) obj4;
                 TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) obj2;
                 CharacterStyle characterStyle = (CharacterStyle) obj3;
                 final TLRPC.User user = (TLRPC.User) obj;
                 if (user != null) {
-                    userFull = cw1Var2.getMessagesController().Y1(user.id);
+                    userFull = bw1Var2.getMessagesController().Y1(user.id);
                 } else {
                     userFull = null;
                 }
-                dy5 L = dy5.L(cw1Var2, md2Var);
-                wz9 wz9Var = new wz9(cw1Var2.getParentActivity(), cw1Var2.Da);
-                L.p = new fn1(wz9Var, (byte) 1);
-                tt ttVar = new tt(cw1Var2, user, str6, (byte) 8);
-                dy5 M = L.M();
-                M.b(2131231246, qf6.M0(2131753741, null), new jo1(L, (byte) 0), false);
+                ny5 L = ny5.L(bw1Var2, ld2Var);
+                d1a d1aVar = new d1a(bw1Var2.getParentActivity(), bw1Var2.Da);
+                L.p = new en1(d1aVar, (byte) 1);
+                tt ttVar = new tt(bw1Var2, user, str5, (byte) 8);
+                ny5 M = L.M();
+                M.b(2131231246, ag6.M0(2131753741, null), new oo1(L, (byte) 0), false);
                 M.k();
-                M.b(2131232052, qf6.M0(2131751674, null), new ko1(cw1Var2, L, str6, (byte) 0), false);
-                M.b(2131231787, qf6.M0(2131754368, null), new ts0(ttVar, (byte) 29), false);
-                if (tL_contact == null && (user == null || !cw1Var2.getContactsController().g0.containsKey(Long.valueOf(user.id)))) {
-                    L.b(2131232107, qf6.M0(2131754370, null), new a20(L, M, (byte) 3), false);
+                M.b(2131232052, ag6.M0(2131751674, null), new no1(bw1Var2, L, str5, (byte) 1), false);
+                M.b(2131231787, ag6.M0(2131754368, null), new ts0(ttVar, (byte) 29), false);
+                if (tL_contact == null && (user == null || !bw1Var2.getContactsController().g0.containsKey(Long.valueOf(user.id)))) {
+                    L.b(2131232107, ag6.M0(2131754370, null), new a20(L, M, (byte) 4), false);
                     L.k();
                 }
                 if (user == null) {
-                    L.b(2131231843, qf6.M0(2131748853, null), new jm1(cw1Var2, str6, (byte) 6), false);
-                    L.b(2131232093, qf6.M0(2131743157, null), new jm1(cw1Var2, str6, (byte) 7), false);
-                    L.b(2131232111, qf6.M0(2131751717, null), new jm1(cw1Var2, str6, (byte) 8), false);
+                    L.b(2131231843, ag6.M0(2131748853, null), new jm1(bw1Var2, str5, (byte) 6), false);
+                    L.b(2131232093, ag6.M0(2131743115, null), new jm1(bw1Var2, str5, (byte) 7), false);
+                    L.b(2131232111, ag6.M0(2131751717, null), new jm1(bw1Var2, str5, (byte) 8), false);
                     L.k();
-                    L.p(13, -1, qf6.M0(2131747547, null));
+                    L.p(13, -1, ag6.M0(2131747507, null));
                 } else {
-                    L.b(2131232121, qf6.M0(2131745313, null), new lo1(cw1Var2, user, (byte) 0), false);
-                    if (!mhc.D(user)) {
-                        L.b(2131232091, qf6.M0(2131743156, null), new Runnable() {
+                    L.b(2131232121, ag6.M0(2131745273, null), new po1(bw1Var2, user, (byte) 0), false);
+                    if (!bjc.D(user)) {
+                        L.b(2131232091, ag6.M0(2131743114, null), new Runnable() {
                             @Override
                             public final void run() {
                                 boolean z;
                                 boolean z2;
                                 byte b2 = r4;
-                                cw1 cw1Var3 = cw1Var2;
+                                bw1 bw1Var3 = bw1Var2;
                                 switch (b2) {
                                     case 0:
                                         TLRPC.UserFull userFull2 = userFull;
@@ -129,7 +113,7 @@ public final class gv0 implements qic {
                                         } else {
                                             z = false;
                                         }
-                                        brc.m(user, false, z, cw1Var3.getParentActivity(), userFull2, cw1Var3.getAccountInstance());
+                                        psc.m(user, false, z, bw1Var3.getParentActivity(), userFull2, bw1Var3.getAccountInstance());
                                         return;
                                     default:
                                         TLRPC.UserFull userFull3 = userFull;
@@ -138,18 +122,18 @@ public final class gv0 implements qic {
                                         } else {
                                             z2 = false;
                                         }
-                                        brc.m(user, true, z2, cw1Var3.getParentActivity(), userFull3, cw1Var3.getAccountInstance());
+                                        psc.m(user, true, z2, bw1Var3.getParentActivity(), userFull3, bw1Var3.getAccountInstance());
                                         return;
                                 }
                             }
                         }, false);
-                        L.b(2131232427, qf6.M0(2131743246, null), new Runnable() {
+                        L.b(2131232427, ag6.M0(2131743204, null), new Runnable() {
                             @Override
                             public final void run() {
                                 boolean z;
                                 boolean z2;
                                 byte b2 = r4;
-                                cw1 cw1Var3 = cw1Var2;
+                                bw1 bw1Var3 = bw1Var2;
                                 switch (b2) {
                                     case 0:
                                         TLRPC.UserFull userFull2 = userFull;
@@ -158,7 +142,7 @@ public final class gv0 implements qic {
                                         } else {
                                             z = false;
                                         }
-                                        brc.m(user, false, z, cw1Var3.getParentActivity(), userFull2, cw1Var3.getAccountInstance());
+                                        psc.m(user, false, z, bw1Var3.getParentActivity(), userFull2, bw1Var3.getAccountInstance());
                                         return;
                                     default:
                                         TLRPC.UserFull userFull3 = userFull;
@@ -167,20 +151,20 @@ public final class gv0 implements qic {
                                         } else {
                                             z2 = false;
                                         }
-                                        brc.m(user, true, z2, cw1Var3.getParentActivity(), userFull3, cw1Var3.getAccountInstance());
+                                        psc.m(user, true, z2, bw1Var3.getParentActivity(), userFull3, bw1Var3.getAccountInstance());
                                         return;
                                 }
                             }
                         }, false);
                     }
-                    L.b(2131232093, qf6.M0(2131743157, null), new jm1(cw1Var2, str6, (byte) 4), false);
-                    L.b(2131232111, qf6.M0(2131751717, null), new jm1(cw1Var2, str6, (byte) 5), false);
+                    L.b(2131232093, ag6.M0(2131743115, null), new jm1(bw1Var2, str5, (byte) 4), false);
+                    L.b(2131232111, ag6.M0(2131751717, null), new jm1(bw1Var2, str5, (byte) 5), false);
                     L.k();
-                    L.n(user, qf6.M0(2131743181, null), new sv0(cw1Var2, wz9Var, user, (byte) 29));
+                    L.n(user, ag6.M0(2131743139, null), new no1(bw1Var2, d1aVar, user, (byte) 0));
                 }
-                wz9Var.e(L);
-                if (characterStyle instanceof iec) {
-                    String url = ((iec) characterStyle).getURL();
+                d1aVar.e(L);
+                if (characterStyle instanceof xfc) {
+                    String url = ((xfc) characterStyle).getURL();
                     if (url != null) {
                         str = url;
                     }
@@ -193,26 +177,45 @@ public final class gv0 implements qic {
                     }
                     SpannableString spannableString = new SpannableString(trim);
                     spannableString.setSpan(characterStyle, 0, spannableString.length(), 33);
-                    wz9Var.f(md2Var, characterStyle, spannableString, false);
+                    d1aVar.f(ld2Var, characterStyle, spannableString, false);
                 } else {
-                    wz9Var.f(md2Var, characterStyle, null, false);
+                    d1aVar.f(ld2Var, characterStyle, null, false);
                 }
-                cw1Var2.showDialog(wz9Var);
+                bw1Var2.showDialog(d1aVar);
+                return;
+            case 4:
+                bw1 bw1Var3 = (bw1) obj6;
+                TLRPC.TL_document tL_document = (TLRPC.TL_document) obj5;
+                String str6 = (String) obj4;
+                a97 a97Var = (a97) obj3;
+                Long l = (Long) obj;
+                int i2 = bw1Var3.g4;
+                Object obj7 = this.d;
+                if (i2 == 1) {
+                    bw1Var = bw1Var3;
+                    rj.I(bw1Var3.getParentActivity(), bw1Var3.l6, new bu((Object) bw1Var, (Object) tL_document, obj7, str6, (byte) 3), bw1Var.Da);
+                } else {
+                    bw1Var = bw1Var3;
+                    bw1Var.getSendMessagesHelper().t0(tL_document, str6, bw1Var.l6, bw1Var.F5, bw1Var.m4, null, bw1Var.D5, a97Var, true, 0, 0, false, obj7, bw1Var.X6(), l.longValue(), bw1Var.j7(), bw1Var.y5);
+                }
+                bw1Var.D7(false);
+                bw1Var.a0.j(tL_document);
+                bw1Var.a0.setFieldText("");
                 return;
             case 5:
-                sl3 sl3Var = (sl3) obj6;
+                rl3 rl3Var = (rl3) obj6;
                 Long l2 = (Long) obj4;
                 Runnable runnable = (Runnable) obj;
                 ((qd) obj5).dismiss();
-                sl3Var.getMessagesController().c3(l2, null, 32);
-                ml3 ml3Var = sl3Var.E2;
-                sl3Var.removeSelfFromStack();
-                ((ij1) obj2).removeSelfFromStack();
+                rl3Var.getMessagesController().c3(l2, null, 32);
+                ll3 ll3Var = rl3Var.E2;
+                rl3Var.removeSelfFromStack();
+                ((hj1) obj2).removeSelfFromStack();
                 ((e) obj3).finishFragment();
-                if (ml3Var != null) {
+                if (ll3Var != null) {
                     ArrayList arrayList = new ArrayList();
-                    arrayList.add(oj7.a(-l2.longValue(), 0L));
-                    ml3Var.r(sl3Var, arrayList, null, false, sl3Var.L2, sl3Var.M2, sl3Var.N2, null);
+                    arrayList.add(zj7.a(-l2.longValue(), 0L));
+                    ll3Var.r(rl3Var, arrayList, null, false, rl3Var.L2, rl3Var.M2, rl3Var.N2, null);
                     return;
                 }
                 return;
@@ -231,7 +234,7 @@ public final class gv0 implements qic {
                 if (((String) obj4).equals(str7)) {
                     s44Var.W.d(false);
                     s34Var.E = true;
-                    sc9 adapter = f34Var.getAdapter();
+                    yd9 adapter = f34Var.getAdapter();
                     s34 s34Var2 = s44Var.T;
                     if (adapter != s34Var2) {
                         f34Var.setAdapter(s34Var2);
@@ -268,52 +271,52 @@ public final class gv0 implements qic {
                 }
                 return;
             case 7:
-                vo7 vo7Var = (vo7) obj4;
-                stb stbVar = (stb) obj2;
-                ep1 ep1Var = (ep1) obj3;
+                gp7 gp7Var = (gp7) obj4;
+                hvb hvbVar = (hvb) obj2;
+                dp1 dp1Var = (dp1) obj3;
                 String str8 = (String) obj;
-                ((g95) obj6).d = false;
+                ((o95) obj6).d = false;
                 ((b61) obj5).setLoading(false);
                 if (str8 != null) {
-                    c41.d0(str8, vo7Var.E, stbVar);
+                    c41.d0(str8, gp7Var.E, hvbVar);
                 }
-                ep1Var.run();
+                dp1Var.run();
                 return;
             case 8:
-                q0b q0bVar = (q0b) obj6;
+                d2b d2bVar = (d2b) obj6;
                 TL_stars.StarGift starGift = (TL_stars.StarGift) obj5;
                 TL_stars.StarGiftAttribute starGiftAttribute = (TL_stars.StarGiftAttribute) obj4;
                 x51[] x51VarArr = (x51[]) obj2;
                 boolean[] zArr = (boolean[]) obj3;
                 ArrayList arrayList8 = (ArrayList) obj;
                 if (arrayList8 != null) {
-                    new ywa(q0bVar.getContext(), q0bVar.H0, q0bVar.a, starGift.title, arrayList8, false).show();
+                    new mya(d2bVar.getContext(), d2bVar.H0, d2bVar.a, starGift.title, arrayList8, false).show();
                 } else {
-                    q0bVar.p2(x51VarArr[0], qf6.a0(null, null, 2131749996, cc.J0(starGiftAttribute.getRarityPermille())), false);
+                    d2bVar.p2(x51VarArr[0], ag6.a0(null, null, 2131749996, cc.J0(starGiftAttribute.getRarityPermille())), false);
                 }
                 zArr[0] = false;
                 return;
             default:
-                nyb nybVar = (nyb) obj4;
-                j4d j4dVar = (j4d) obj2;
-                qic qicVar = (qic) obj3;
+                d0c d0cVar = (d0c) obj4;
+                y5d y5dVar = (y5d) obj2;
+                fkc fkcVar = (fkc) obj3;
                 JSONObject jSONObject = (JSONObject) obj;
-                nyb.a((myb) obj6);
+                d0c.a((c0c) obj6);
                 if (!((boolean[]) obj5)[0]) {
-                    myb d = nyb.d(nybVar, "parseJSON");
+                    c0c d = d0c.d(d0cVar, "parseJSON");
                     try {
-                        j4dVar.c = j4dVar.i(j4dVar.a, jSONObject);
+                        y5dVar.c = y5dVar.i(y5dVar.a, jSONObject);
                     } catch (Exception e2) {
-                        nyb.c(nybVar, "error: " + e2);
-                        ve4.g(e2, true);
+                        d0c.c(d0cVar, "error: " + e2);
+                        ef4.g(e2, true);
                     }
-                    nyb.a(d);
-                    qicVar.a(j4dVar);
-                    TLRPC.TL_webPage tL_webPage = j4dVar.c;
+                    d0c.a(d);
+                    fkcVar.a(y5dVar);
+                    TLRPC.TL_webPage tL_webPage = y5dVar.c;
                     if (tL_webPage != null) {
-                        j4d.e.put(tL_webPage, j4dVar);
+                        y5d.e.put(tL_webPage, y5dVar);
                     }
-                    nyb.b(nybVar);
+                    d0c.b(d0cVar);
                     return;
                 }
                 return;

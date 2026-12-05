@@ -1,6 +1,10 @@
 package defpackage;
-public final class osf extends IllegalArgumentException {
-    public osf(int i, int i2) {
-        super(a10.h(i, i2, "Unpaired surrogate at index ", " of "));
-    }
+
+import java.util.List;
+public interface osf extends List {
+    Object b(int i);
+
+    osf zzd();
+
+    List zzh();
 }

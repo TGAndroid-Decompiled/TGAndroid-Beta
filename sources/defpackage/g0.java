@@ -30,15 +30,15 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 i0Var.requestLayout();
                 return;
             case 1:
-                w7 w7Var = (w7) obj;
-                w7Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w7Var.invalidate();
+                x7 x7Var = (x7) obj;
+                x7Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x7Var.invalidate();
                 return;
             case 2:
-                a8 a8Var = (a8) obj;
+                b8 b8Var = (b8) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                a8Var.setTextColor(mo2.f(floatValue, -1, -9194260));
-                a8Var.setIconColor(mo2.f(floatValue, -1, -9194260));
+                b8Var.setTextColor(mo2.f(floatValue, -1, -9194260));
+                b8Var.setIconColor(mo2.f(floatValue, -1, -9194260));
                 return;
             case 3:
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
@@ -46,7 +46,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 while (i < itemsCount) {
                     View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                    if (!(childAt instanceof j8)) {
+                    if (!(childAt instanceof k8)) {
                         if (actionBarPopupWindow$ActionBarPopupWindowLayout.w) {
                             f = (itemsCount - 1) - i;
                         } else {
@@ -71,11 +71,11 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                     if (hbVar.r) {
                         floatValue3 = 1.0f - floatValue3;
                     }
-                    float z = (int) en4.z(1.0f, floatValue3, hbVar.q, hbVar.p * floatValue3);
-                    if (!(hbVar instanceof ea2)) {
-                        hbVar.a.setTranslationY(z);
+                    float A = (int) tg4.A(1.0f, floatValue3, hbVar.q, hbVar.p * floatValue3);
+                    if (!(hbVar instanceof da2)) {
+                        hbVar.a.setTranslationY(A);
                     }
-                    hbVar.e(-z, floatValue3, hbVar.s);
+                    hbVar.e(-A, floatValue3, hbVar.s);
                     return;
                 }
                 return;
@@ -83,9 +83,9 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 un unVar = (un) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 unVar.q = floatValue4;
-                k63 k63Var = unVar.x;
-                if (k63Var != null) {
-                    floatValue4 = k63Var.getInterpolation(floatValue4);
+                j63 j63Var = unVar.x;
+                if (j63Var != null) {
+                    floatValue4 = j63Var.getInterpolation(floatValue4);
                 }
                 unVar.r = floatValue4;
                 unVar.invalidateSelf();
@@ -207,7 +207,7 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 qc1 qc1Var = (qc1) obj;
                 qc1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 kc1 kc1Var = qc1Var.f;
-                aw3 editText = kc1Var.getEditText();
+                bw3 editText = kc1Var.getEditText();
                 int M = pl.M(-26.0f);
                 int M2 = pl.M(2.0f);
                 editText.setTranslationX(pl.W1(qc1Var.o0, qc1Var.getEditTextLeft() + M, M2));
@@ -226,17 +226,17 @@ public final class g0 implements ValueAnimator.AnimatorUpdateListener {
                 qc1Var.invalidate();
                 return;
             case 27:
-                ij1 ij1Var = (ij1) obj;
-                ij1Var.b.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                ij1Var.b.invalidateSelf();
+                hj1 hj1Var = (hj1) obj;
+                hj1Var.b.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                hj1Var.b.invalidateSelf();
                 return;
             case 28:
-                ul1 ul1Var = (ul1) obj;
-                ul1Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ul1Var.g.a.invalidate();
+                tl1 tl1Var = (tl1) obj;
+                tl1Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tl1Var.g.a.invalidate();
                 return;
             default:
-                ((e63) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ((d63) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 return;
         }
     }

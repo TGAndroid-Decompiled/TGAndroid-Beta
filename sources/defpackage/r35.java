@@ -1,13 +1,35 @@
 package defpackage;
+public final class r35 implements Runnable {
+    public final byte a;
+    public final s04 b;
+    public final int c;
 
-import android.os.Looper;
-public final class r35 {
-    public static final r35 c = new r35(new lpf((byte) 13), Looper.getMainLooper());
-    public final lpf a;
-    public final Looper b;
+    public r35(s04 s04Var, int i, byte b) {
+        this.a = b;
+        this.b = s04Var;
+        this.c = i;
+    }
 
-    public r35(lpf lpfVar, Looper looper) {
-        this.a = lpfVar;
-        this.b = looper;
+    @Override
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        s04 s04Var = this.b;
+        switch (b) {
+            case 0:
+                r07 r07Var = ((t35) ((oo3) s04Var.f).d).d;
+                if (r07Var != null) {
+                    r07Var.j(i);
+                    return;
+                }
+                return;
+            default:
+                r07 r07Var2 = ((t35) ((oo3) s04Var.f).d).d;
+                if (r07Var2 != null) {
+                    r07Var2.k(i);
+                    return;
+                }
+                return;
+        }
     }
 }

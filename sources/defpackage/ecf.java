@@ -1,26 +1,17 @@
 package defpackage;
+public final class ecf implements gx7 {
+    public static final ecf a = new Object();
 
-import android.content.Context;
-import java.util.ArrayList;
-public final class ecf implements wbf {
-    public final ArrayList a;
-
-    public ecf(Context context, sbf sbfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        sbfVar.getClass();
-        arrayList.add(new bdf(context, sbfVar));
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)));
     }
 
     @Override
-    public final void a(qib qibVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((wbf) obj).a(qibVar);
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
+        throw new ClassCastException();
     }
 }

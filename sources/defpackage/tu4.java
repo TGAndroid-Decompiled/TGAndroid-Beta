@@ -1,3 +1,4 @@
 package defpackage;
-public interface tu4 extends cv4 {
+public interface tu4 extends kv4 {
+    Object invoke();
 }

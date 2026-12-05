@@ -2,7 +2,7 @@ package org.telegram.ui.Components;
 
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ThemeEditorView;
-public final class w extends fd9 {
+public final class w extends ke9 {
     public final ThemeEditorView.EditorAlert a;
 
     public w(ThemeEditorView.EditorAlert editorAlert) {

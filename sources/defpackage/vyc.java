@@ -1,26 +1,35 @@
 package defpackage;
 
-import android.view.animation.OvershootInterpolator;
-public final class vyc implements Runnable {
-    public final byte a;
-    public final syc b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+public final class vyc extends FrameLayout {
+    private final Path a;
 
-    public vyc(syc sycVar, byte b) {
-        this.a = b;
-        this.b = sycVar;
+    public vyc(Context context) {
+        super(context);
+        this.a = new Path();
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        syc sycVar = this.b;
-        switch (b) {
-            case 0:
-                sycVar.animate().rotation(0.0f).setDuration(120L).start();
-                return;
-            default:
-                sycVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                return;
-        }
+    public final void dispatchDraw(Canvas canvas) {
+        int save = canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restoreToCount(save);
+    }
+
+    @Override
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        Path path = this.a;
+        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
+        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
+        path.rewind();
+        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
+        this.a.offset(getPaddingLeft(), getPaddingTop());
     }
 }

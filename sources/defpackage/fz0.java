@@ -62,7 +62,7 @@ public final class fz0 extends View {
     public final RectF f0;
     private final Path g0;
     public final OverScroller h;
-    public nqb h0;
+    public asb h0;
     public boolean i0;
     public fg0 j0;
     public oo3 k0;
@@ -75,7 +75,7 @@ public final class fz0 extends View {
 
     public fz0(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.f = new um(this, 0L, 350L, k63.h);
+        this.f = new um(this, 0L, 350L, j63.h);
         this.R = new RectF();
         this.S = new ArrayList();
         this.b0 = new int[2];
@@ -91,9 +91,9 @@ public final class fz0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         bz0 bz0Var = new bz0(this, this);
         this.w = bz0Var;
-        knc.l(this, bz0Var);
+        zoc.l(this, bz0Var);
         setImportantForAccessibility(2);
-        cnc.i(this, new bh0(this, (byte) 16));
+        roc.i(this, new bh0(this, (byte) 16));
     }
 
     public static void g(ViewGroup viewGroup, float f, final y0 y0Var) {
@@ -192,7 +192,7 @@ public final class fz0 extends View {
         this.a0 = ofFloat;
         ofFloat.addUpdateListener(new yy0(this, (byte) 0));
         this.a0.addListener(new h0(this, (byte) 29));
-        this.a0.setInterpolator(k63.h);
+        this.a0.setInterpolator(j63.h);
         this.a0.setDuration(320L);
         this.a0.start();
     }
@@ -243,7 +243,7 @@ public final class fz0 extends View {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.d = ofFloat;
         ofFloat.addUpdateListener(new yy0(this, (byte) 2));
-        this.d.addListener(new i8(this, c, cz0Var, (byte) 2));
+        this.d.addListener(new j8(this, c, cz0Var, (byte) 2));
         pl.n(this.d, 220.0d, 30.0d);
         ValueAnimator valueAnimator3 = this.d;
         valueAnimator3.setDuration(((float) valueAnimator3.getDuration()) * 1.1f);
@@ -303,17 +303,17 @@ public final class fz0 extends View {
             rectF2.offset(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
             canvas2.save();
             canvas2.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight() - this.s);
-            dz0 mo9d = this.b.mo9d();
+            dz0 mo10d = this.b.mo10d();
             float f10 = this.e;
             RectF rectF3 = this.f0;
-            float y = mo9d.y(canvas2, rectF2, f10, rectF3, f10);
+            float y = mo10d.y(canvas2, rectF2, f10, rectF3, f10);
             if (this.c != null) {
                 this.g0.rewind();
                 this.g0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.g0);
-                float z = x07.z(1.0f, this.e, pl.M(50.0f), rectF3.top);
-                rectF2.set(rectF3.left, z, rectF3.right, pl.M(50.0f) + z);
+                float B = wx6.B(1.0f, this.e, pl.M(50.0f), rectF3.top);
+                rectF2.set(rectF3.left, B, rectF3.right, pl.M(50.0f) + B);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
                 canvas2 = canvas;
@@ -436,7 +436,7 @@ public final class fz0 extends View {
                 } else {
                     i4 = i11;
                 }
-                boolean z2 = i4;
+                boolean z = i4;
                 this.a.d(rectF, Utilities.i(uy0Var2.c(), f14, f15));
                 rectF.offset(this.a.getX(), this.a.getY());
                 pl.c2(T1, rectF, rectF5, rectF5);
@@ -475,7 +475,7 @@ public final class fz0 extends View {
                     f4 = T1;
                     f5 = f16;
                     Canvas canvas4 = canvas3;
-                    ez0Var.b(canvas4, rectF5, z2, T12, f22, T13);
+                    ez0Var.b(canvas4, rectF5, z, T12, f22, T13);
                     canvas3 = canvas4;
                     canvas3.restore();
                 } else {
@@ -507,16 +507,16 @@ public final class fz0 extends View {
         canvas3.restore();
         canvas3.restore();
         if (this.h0 == null) {
-            this.h0 = new nqb(qf6.M0(2131753084, null), 14.0f, pl.o());
+            this.h0 = new asb(ag6.M0(2131753084, null), 14.0f, pl.o());
         }
-        if (this.j0 == null || this.i0 != wtb.I.o()) {
-            boolean o = wtb.I.o();
+        if (this.j0 == null || this.i0 != lvb.I.o()) {
+            boolean o = lvb.I.o();
             this.i0 = o;
             if (o) {
-                i0 = wtb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                i0 = lvb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.j0 = i0;
             } else {
-                i0 = wtb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                i0 = lvb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.j0 = i0;
             }
             i0.setCallback(this);
@@ -612,7 +612,7 @@ public final class fz0 extends View {
             this.O = bitmapShader;
             paint.setShader(bitmapShader);
             ColorMatrix colorMatrix = new ColorMatrix();
-            if (wtb.I.o()) {
+            if (lvb.I.o()) {
                 f = 0.08f;
             } else {
                 f = 0.25f;
@@ -679,7 +679,7 @@ public final class fz0 extends View {
         this.U = ofFloat;
         ofFloat.addUpdateListener(new yy0(this, (byte) 1));
         this.U.setDuration(250L);
-        this.U.setInterpolator(k63.h);
+        this.U.setInterpolator(j63.h);
         this.U.start();
     }
 

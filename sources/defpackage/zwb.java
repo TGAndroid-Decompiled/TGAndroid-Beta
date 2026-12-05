@@ -1,15 +1,13 @@
 package defpackage;
-public abstract class zwb {
-    public static final ThreadLocal a = new ThreadLocal();
+public final class zwb extends yd3 {
+    public final cyb F;
 
-    public static b74 a() {
-        ThreadLocal threadLocal = a;
-        b74 b74Var = (b74) threadLocal.get();
-        if (b74Var == null) {
-            ol0 ol0Var = new ol0(Thread.currentThread());
-            threadLocal.set(ol0Var);
-            return ol0Var;
-        }
-        return b74Var;
+    public zwb(cyb cybVar) {
+        this.F = cybVar;
+    }
+
+    @Override
+    public final void P(ue9 ue9Var) {
+        this.F.w0.l1();
     }
 }

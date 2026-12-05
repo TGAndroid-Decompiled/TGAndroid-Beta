@@ -2,7 +2,7 @@ package defpackage;
 
 import java.util.concurrent.TimeUnit;
 import java.util.function.LongSupplier;
-public final class ku2 extends cm6 {
+public final class ku2 extends mm6 {
     public final TimeUnit j;
 
     public ku2(String str, LongSupplier longSupplier, TimeUnit timeUnit, int i) {

@@ -1,33 +1,37 @@
 package defpackage;
-public final class ov9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
+public final class ov9 implements Runnable {
+    public final byte a;
+    public final mc9 b;
+    public final Exception c;
 
-    public final void a(int i, int i2) {
-        this.c = i;
-        this.d = i2;
-        this.h = true;
-        if (this.g) {
-            if (i2 != Integer.MIN_VALUE) {
-                this.a = i2;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.b = i;
+    public ov9(mc9 mc9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = mc9Var;
+        this.c = exc;
+    }
+
+    @Override
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        mc9 mc9Var = this.b;
+        switch (b) {
+            case 0:
+                ((yv9) mc9Var.b).h(exc);
                 return;
-            }
-            return;
-        }
-        if (i != Integer.MIN_VALUE) {
-            this.a = i;
-        }
-        if (i2 != Integer.MIN_VALUE) {
-            this.b = i2;
+            default:
+                yv9 yv9Var = (yv9) mc9Var.b;
+                yv9Var.m.a("recording segment interrupted in state=".concat(io9.A(yv9Var.b0)), exc);
+                int i = yv9Var.b0;
+                if (i == 3) {
+                    yv9Var.q();
+                    return;
+                } else if (i == 2) {
+                    yv9Var.E = true;
+                    return;
+                } else {
+                    return;
+                }
         }
     }
 }

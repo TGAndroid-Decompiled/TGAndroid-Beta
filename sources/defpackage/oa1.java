@@ -34,12 +34,12 @@ public final class oa1 implements VideoSink {
                 }
                 return;
             default:
-                ((xe5) this.b).s = SystemClock.elapsedRealtime();
-                ((xe5) this.b).w = videoFrame.getRotatedWidth();
-                ((xe5) this.b).x = videoFrame.getRotatedHeight();
-                ksc kscVar = ((xe5) this.b).c;
-                if (kscVar != null) {
-                    kscVar.d.onFrame(videoFrame);
+                ((ef5) this.b).s = SystemClock.elapsedRealtime();
+                ((ef5) this.b).w = videoFrame.getRotatedWidth();
+                ((ef5) this.b).x = videoFrame.getRotatedHeight();
+                ztc ztcVar = ((ef5) this.b).c;
+                if (ztcVar != null) {
+                    ztcVar.d.onFrame(videoFrame);
                     return;
                 }
                 return;

@@ -1,70 +1,38 @@
 package defpackage;
 public abstract class gze {
-    public static int a(int r7, java.lang.CharSequence r8) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gze.a(int, java.lang.CharSequence):int");
-    }
+    public static final int[] a;
+    public static final int[] b;
 
-    public static int b(int i, CharSequence charSequence) {
-        while (i < charSequence.length()) {
-            switch (charSequence.charAt(i)) {
-                case '[':
-                    return -1;
-                case '\\':
-                    int i2 = i + 1;
-                    if (!z1f.a(i2, charSequence)) {
-                        break;
-                    } else {
-                        i = i2;
-                        break;
-                    }
-                case ']':
-                    return i;
-            }
-            i++;
+    static {
+        int[] iArr = new int[n2f.values().length];
+        b = iArr;
+        try {
+            iArr[n2f.BYTE_STRING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        return charSequence.length();
-    }
-
-    public static int c(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return -1;
+        try {
+            b[n2f.MESSAGE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        char charAt = charSequence.charAt(i);
-        char c = '\"';
-        if (charAt != '\"') {
-            c = '\'';
-            if (charAt != '\'') {
-                if (charAt != '(') {
-                    return -1;
-                }
-                c = ')';
-            }
+        try {
+            int[] iArr2 = b;
+            n2f n2fVar = n2f.VOID;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        int d = d(charSequence, i + 1, c);
-        if (d == -1 || d >= charSequence.length() || charSequence.charAt(d) != c) {
-            return -1;
+        int[] iArr3 = new int[xq8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
         }
-        return d + 1;
-    }
-
-    public static int d(CharSequence charSequence, int i, char c) {
-        while (i < charSequence.length()) {
-            char charAt = charSequence.charAt(i);
-            if (charAt == '\\') {
-                int i2 = i + 1;
-                if (z1f.a(i2, charSequence)) {
-                    i = i2;
-                    i++;
-                }
-            }
-            if (charAt == c) {
-                return i;
-            }
-            if (c == ')' && charAt == '(') {
-                return -1;
-            }
-            i++;
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
         }
-        return charSequence.length();
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

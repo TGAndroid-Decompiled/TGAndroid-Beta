@@ -24,7 +24,7 @@ public final class cq3 implements Runnable {
                             eq3Var.y = c;
                             eq3Var.v = true;
                             byte[] b = eq3Var.l.b(0, c);
-                            DictationLid.a.execute(new vi3(b, new uy1(this, b, (byte) 14), (byte) 19));
+                            DictationLid.a.execute(new ui3(b, new ty1(this, b, (byte) 14), (byte) 19));
                             return;
                         }
                         return;

@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 public final class i04 extends View {
-    public gr5[] a;
+    public nr5[] a;
     public vl b;
     public pm c;
     public ValueAnimator d;
@@ -15,7 +15,7 @@ public final class i04 extends View {
         if (pmVar != null) {
             TLRPC.Document document = pmVar.document;
             if (document == null) {
-                return em.e(ygc.t0, pmVar.getDocumentId());
+                return em.e(nic.t0, pmVar.getDocumentId());
             }
             return document;
         }
@@ -43,8 +43,8 @@ public final class i04 extends View {
                 if (f != 0.0f) {
                     ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
                     this.d = ofFloat;
-                    ofFloat.addUpdateListener(new ht1(this, (byte) 23));
-                    this.d.addListener(new fi2(this, (byte) 18));
+                    ofFloat.addUpdateListener(new gt1(this, (byte) 23));
+                    this.d.addListener(new ei2(this, (byte) 18));
                     a10.o(5.0f, this.d);
                     this.d.setDuration(350L);
                     this.d.start();

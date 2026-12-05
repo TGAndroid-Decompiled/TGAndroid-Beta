@@ -1,58 +1,47 @@
 package defpackage;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-public final class uya extends AnimatorListenerAdapter {
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+public final class uya implements akc {
     public final byte a;
-    public final r88 b;
-    public final q0b c;
+    public final d2b b;
 
-    public uya(q0b q0bVar, int i, r88 r88Var) {
-        this.c = q0bVar;
-        this.a = i;
-        this.b = r88Var;
+    public uya(d2b d2bVar, byte b) {
+        this.a = b;
+        this.b = d2bVar;
     }
 
     @Override
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        int i2;
-        int i3;
-        q0b q0bVar = this.c;
-        q0bVar.J1();
-        aza azaVar = q0bVar.X1;
-        int i4 = 8;
-        byte b = this.a;
-        if (b == 0) {
-            i = 0;
-        } else {
-            i = 8;
-        }
-        azaVar.setVisibility(i);
-        aza azaVar2 = q0bVar.j2;
-        if (b == 1) {
-            i2 = 0;
-        } else {
-            i2 = 8;
-        }
-        azaVar2.setVisibility(i2);
-        aza azaVar3 = q0bVar.s2;
-        if (b == 2) {
-            i3 = 0;
-        } else {
-            i3 = 8;
-        }
-        azaVar3.setVisibility(i3);
-        aza azaVar4 = q0bVar.u2;
-        if (b == 3) {
-            i4 = 0;
-        }
-        azaVar4.setVisibility(i4);
-        q0bVar.w2();
-        q0bVar.T2 = null;
-        r88 r88Var = this.b;
-        if (r88Var != null) {
-            r88Var.run();
+    public final void a(Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                boolean booleanValue = ((Boolean) obj3).booleanValue();
+                this.b.p2((View) obj2, (CharSequence) obj, booleanValue);
+                return;
+            default:
+                ArrayList arrayList = (ArrayList) obj;
+                yjc yjcVar = (yjc) obj2;
+                Runnable runnable = (Runnable) obj3;
+                d2b d2bVar = this.b;
+                ck9 ck9Var = d2bVar.N2;
+                if (ck9Var != null) {
+                    ck9Var.b();
+                    d2bVar.N2 = null;
+                }
+                TL_stars.craftStarGift craftstargift = new TL_stars.craftStarGift();
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj4 = arrayList.get(i);
+                    i++;
+                    TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
+                    tL_inputSavedStarGiftSlug.slug = ((TL_stars.StarGift) obj4).slug;
+                    craftstargift.stargift.add(tL_inputSavedStarGiftSlug);
+                }
+                ConnectionsManager.getInstance(d2bVar.a).sendRequestTyped(craftstargift, new qc((byte) 0), new mv0(d2bVar, yjcVar, arrayList, runnable, (byte) 15));
+                return;
         }
     }
 }

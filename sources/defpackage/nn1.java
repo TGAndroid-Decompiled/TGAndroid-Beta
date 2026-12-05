@@ -1,38 +1,44 @@
 package defpackage;
-
-import android.view.View;
-import java.util.ArrayList;
-public final class nn1 implements View.OnClickListener {
+public final class nn1 implements Runnable {
     public final byte a;
-    public final cw1 b;
-    public final ArrayList c;
+    public final bw1 b;
+    public final d1a c;
+    public final String d;
 
-    public nn1(cw1 cw1Var, ArrayList arrayList, byte b) {
+    public nn1(bw1 bw1Var, d1a d1aVar, String str, byte b) {
         this.a = b;
-        this.b = cw1Var;
-        this.c = arrayList;
+        this.b = bw1Var;
+        this.c = d1aVar;
+        this.d = str;
     }
 
     @Override
-    public final void onClick(View view) {
-        switch (this.a) {
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        d1a d1aVar = this.c;
+        bw1 bw1Var = this.b;
+        switch (b) {
             case 0:
-                cw1 cw1Var = this.b;
-                if (cw1Var.getParentActivity() != null && cw1Var.getParentActivity() != null) {
-                    new p04(cw1Var, cw1Var.getParentActivity(), cw1Var.Da, this.c).show();
-                    cw1Var.M5(true);
-                    return;
-                }
+                d1aVar.dismiss();
+                pl.g(str);
+                c41.b0(bw1Var).i(ag6.M0(2131746009, null)).j();
+                return;
+            case 1:
+                bw1Var.getClass();
+                d1aVar.dismiss();
+                pl.g(str);
+                c41.b0(bw1Var).i(ag6.M0(2131742793, null)).j();
+                return;
+            case 2:
+                d1aVar.dismiss();
+                pl.g("@".concat(str));
+                c41.b0(bw1Var).i(ag6.M0(2131743261, null)).j();
                 return;
             default:
-                cw1 cw1Var2 = this.b;
-                uq1 uq1Var = new uq1(cw1Var2, cw1Var2, cw1Var2.getParentActivity(), cw1Var2.Da, this.c);
-                boolean X7 = cw1Var2.X7();
-                uq1Var.g0 = X7;
-                uq1Var.h = X7;
-                uq1Var.n0 = false;
-                cw1Var2.M5(false);
-                cw1Var2.showDialog(uq1Var);
+                d1aVar.dismiss();
+                pl.g(str);
+                c41.b0(bw1Var).i(ag6.M0(2131752526, null)).j();
                 return;
         }
     }

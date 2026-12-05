@@ -1,18 +1,16 @@
 package defpackage;
-public final class k74 {
-    public final h74[] a;
-    public final long[] b;
-    public final String c;
-    public final String d;
+public enum k74 implements rw7 {
+    EVENT_TYPE_UNKNOWN(0),
+    SESSION_START(1);
+    
+    public final boolean a;
 
-    public k74(String str, String str2, long[] jArr, h74[] h74VarArr) {
-        this.c = str;
-        this.d = str2;
-        this.b = jArr;
-        this.a = h74VarArr;
+    k74(int i) {
+        this.a = i;
     }
 
-    public final String a() {
-        return this.c + "/" + this.d;
+    @Override
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

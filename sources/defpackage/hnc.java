@@ -1,13 +1,26 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class hnc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
+import org.telegram.messenger.video.VideoPlayerRewinder;
+public final class hnc implements Runnable {
+    public final byte a;
+    public final VideoPlayerRewinder b;
+
+    public hnc(VideoPlayerRewinder videoPlayerRewinder, byte b) {
+        this.a = b;
+        this.b = videoPlayerRewinder;
     }
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerRewinder videoPlayerRewinder = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerRewinder.a(videoPlayerRewinder);
+                return;
+            default:
+                VideoPlayerRewinder.b(videoPlayerRewinder);
+                return;
+        }
     }
 }

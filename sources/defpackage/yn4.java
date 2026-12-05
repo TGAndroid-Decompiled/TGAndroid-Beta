@@ -1,24 +1,74 @@
 package defpackage;
-public final class yn4 implements Runnable {
-    public final byte a;
-    public final vtb b;
 
-    public yn4(vtb vtbVar, byte b) {
-        this.a = b;
-        this.b = vtbVar;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+public abstract class yn4 extends l5a {
+    public final boolean d;
+
+    public yn4(boolean z) {
+        this.d = z;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        vtb vtbVar = this.b;
-        switch (b) {
-            case 0:
-                es7.e().k(274, vtbVar, Boolean.TRUE, null, -1);
-                return;
-            default:
-                vtbVar.r();
-                return;
+    public final boolean a() {
+        if (k() > j()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean b() {
+        if (k() < i()) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final void c(boolean z) {
+        float h = h();
+        if (z) {
+            h *= -1.0f;
+        }
+        l(Math.min(i(), Math.max(j(), k() + h)));
+    }
+
+    @Override
+    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.e(view, accessibilityNodeInfo);
+        if (this.d) {
+            accessibilityNodeInfo.addAction((AccessibilityNodeInfo.AccessibilityAction) s4.j.a);
+            accessibilityNodeInfo.setRangeInfo(AccessibilityNodeInfo.RangeInfo.obtain(1, j(), i(), k()));
         }
     }
+
+    @Override
+    public final boolean g(View view, int i, Bundle bundle) {
+        if (super.g(view, i, bundle)) {
+            return true;
+        }
+        if (i == s4.j.a()) {
+            l(bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"));
+            return true;
+        }
+        return false;
+    }
+
+    public float h() {
+        return 0.05f;
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.0f;
+    }
+
+    public abstract float k();
+
+    public abstract void l(float f);
 }

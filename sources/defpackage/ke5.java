@@ -1,28 +1,25 @@
 package defpackage;
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-public final class ke5 implements Runnable {
-    public final le5 a;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
+public final class ke5 implements RendererCommon.RendererEvents {
+    public final ne5 a;
 
-    public ke5(le5 le5Var) {
-        this.a = le5Var;
+    public ke5(ne5 ne5Var) {
+        this.a = ne5Var;
     }
 
     @Override
-    public final void run() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null && sharedInstance.isMicMute()) {
-            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
-            if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || oe2.w(14, sharedInstance.getChat())) {
-                le5 le5Var = this.a;
-                pl.f3(le5Var.f, 90L);
-                try {
-                    le5Var.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-                le5Var.c = true;
-            }
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.m0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            pl.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
+        arrayList.clear();
+    }
+
+    @Override
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

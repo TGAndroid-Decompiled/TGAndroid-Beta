@@ -1,27 +1,21 @@
 package defpackage;
-public final class fg4 implements Runnable {
-    public final byte a;
-    public final hg4 b;
-    public final int[] c;
+public final class fg4 extends xy2 {
+    public hg4 a;
+    public of4 b;
+    public boolean c;
+    public Object d;
+    public final hg4 e;
+    public int f;
 
-    public fg4(hg4 hg4Var, int[] iArr, byte b) {
-        this.a = b;
-        this.b = hg4Var;
-        this.c = iArr;
+    public fg4(hg4 hg4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.e = hg4Var;
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        int[] iArr = this.c;
-        hg4 hg4Var = this.b;
-        switch (b) {
-            case 0:
-                hg4Var.q.add(Integer.valueOf(iArr[0]));
-                return;
-            default:
-                hg4Var.q.remove(Integer.valueOf(iArr[0]));
-                return;
-        }
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= Integer.MIN_VALUE;
+        return this.e.a(null, this);
     }
 }

@@ -1,24 +1,33 @@
 package defpackage;
+public final class a69 implements Runnable {
+    public final byte a;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-import java.io.File;
-import java.nio.charset.Charset;
-public final class a69 implements we4 {
-    public static final Charset c = Charset.forName("UTF-8");
-    public final File a;
-    public z59 b;
-
-    public a69(File file) {
-        this.a = file;
+    public a69(int i, Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = obj;
+        this.d = obj2;
     }
 
     @Override
-    public final void a() {
-        zo2.b(this.b, "There was a problem closing the Crashlytics log file.");
-        this.b = null;
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.a69.run():void");
     }
 
-    @Override
-    public final java.lang.String b() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.a69.b():java.lang.String");
+    public a69(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public a69(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

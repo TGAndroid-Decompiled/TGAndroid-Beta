@@ -1,8 +1,10 @@
 package defpackage;
 public final class ww6 {
-    public long a = -9223372036854775807L;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public float d = -3.4028235E38f;
-    public float e = -3.4028235E38f;
+    public final byte[] a;
+    public final ue6 b;
+
+    public ww6(nm4 nm4Var) {
+        this.a = (byte[]) nm4Var.b;
+        this.b = (ue6) nm4Var.c;
+    }
 }

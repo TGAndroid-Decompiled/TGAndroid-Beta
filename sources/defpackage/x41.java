@@ -46,10 +46,10 @@ public final class x41 {
         c(null);
     }
 
-    public final void c(qic qicVar) {
+    public final void c(fkc fkcVar) {
         boolean z;
-        if (qicVar != null) {
-            this.d.add(qicVar);
+        if (fkcVar != null) {
+            this.d.add(fkcVar);
         }
         if (!this.e) {
             if (System.currentTimeMillis() - this.b <= 60000 && (z = this.f)) {
@@ -70,12 +70,12 @@ public final class x41 {
             ArrayList arrayList = this.d;
             if (i < arrayList.size()) {
                 if (arrayList.get(i) != null) {
-                    ((qic) arrayList.get(i)).a(this.c);
+                    ((fkc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             } else {
                 arrayList.clear();
-                es7.f(this.a).k(es7.b4, new Object[0]);
+                rt7.f(this.a).k(rt7.d4, new Object[0]);
                 return;
             }
         }

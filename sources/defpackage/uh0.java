@@ -3,46 +3,46 @@ package defpackage;
 import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
-public abstract class uh0 implements g94 {
+public abstract class uh0 implements f94 {
     public static final ta g = new ta((byte) 7);
-    public final r7c a;
+    public final f9c a;
     public final int b;
     public final int[] c;
-    public final er4[] d;
+    public final mr4[] d;
     public final long[] e;
     public int f;
 
-    public uh0(int i, r7c r7cVar, int[] iArr) {
+    public uh0(int i, f9c f9cVar, int[] iArr) {
         boolean z;
-        er4[] er4VarArr;
+        mr4[] mr4VarArr;
         int i2 = 0;
         if (iArr.length > 0) {
             z = true;
         } else {
             z = false;
         }
-        v2f.p(z);
-        r7cVar.getClass();
-        this.a = r7cVar;
+        q4f.p(z);
+        f9cVar.getClass();
+        this.a = f9cVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new er4[length];
+        this.d = new mr4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            er4VarArr = this.d;
+            mr4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            er4VarArr[i3] = r7cVar.d[iArr[i3]];
+            mr4VarArr[i3] = f9cVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(er4VarArr, g);
+        Arrays.sort(mr4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
             if (i2 < i4) {
-                this.c[i2] = r7cVar.a(this.d[i2]);
+                this.c[i2] = f9cVar.a(this.d[i2]);
                 i2++;
             } else {
                 this.e = new long[i4];
@@ -60,14 +60,14 @@ public abstract class uh0 implements g94 {
     }
 
     @Override
-    public final r7c c() {
+    public final f9c c() {
         return this.a;
     }
 
     @Override
-    public final int e(er4 er4Var) {
+    public final int e(mr4 mr4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == er4Var) {
+            if (this.d[i] == mr4Var) {
                 return i;
             }
         }
@@ -93,7 +93,7 @@ public abstract class uh0 implements g94 {
     }
 
     @Override
-    public final boolean g(long j, hj2 hj2Var, List list) {
+    public final boolean g(long j, gj2 gj2Var, List list) {
         return false;
     }
 
@@ -108,7 +108,7 @@ public abstract class uh0 implements g94 {
     }
 
     @Override
-    public final er4 i(int i) {
+    public final mr4 i(int i) {
         return this.d[i];
     }
 
@@ -133,7 +133,7 @@ public abstract class uh0 implements g94 {
     }
 
     @Override
-    public final er4 n() {
+    public final mr4 n() {
         return this.d[d()];
     }
 
@@ -152,7 +152,7 @@ public abstract class uh0 implements g94 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], hic.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], wjc.a(elapsedRealtime, j));
         return true;
     }
 

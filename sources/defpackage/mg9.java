@@ -1,7 +1,8 @@
 package defpackage;
+public final class mg9 {
+    public final m39 a;
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-public abstract class mg9 extends ly0 {
-    public lg9 h1;
-    public EditTextBoldCursor i1;
+    public mg9(m39 m39Var) {
+        this.a = m39Var;
+    }
 }

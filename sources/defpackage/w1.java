@@ -16,16 +16,16 @@ public final class w1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(classLoader) == null) {
                     return x1.b;
                 }
-                knb.g("superState must be null");
+                xob.c("superState must be null");
                 return null;
             case 1:
-                return new jd9(parcel, classLoader);
+                return new oe9(parcel, classLoader);
             case 2:
-                return new i2a(parcel, classLoader);
+                return new o3a(parcel, classLoader);
             case 3:
-                return new h3c(parcel, classLoader);
+                return new v4c(parcel, classLoader);
             default:
-                return new foc(parcel, classLoader);
+                return new upc(parcel, classLoader);
         }
     }
 
@@ -35,13 +35,13 @@ public final class w1 implements Parcelable.ClassLoaderCreator {
             case 0:
                 return new x1[i];
             case 1:
-                return new jd9[i];
+                return new oe9[i];
             case 2:
-                return new i2a[i];
+                return new o3a[i];
             case 3:
-                return new h3c[i];
+                return new v4c[i];
             default:
-                return new foc[i];
+                return new upc[i];
         }
     }
 
@@ -52,16 +52,16 @@ public final class w1 implements Parcelable.ClassLoaderCreator {
                 if (parcel.readParcelable(null) == null) {
                     return x1.b;
                 }
-                knb.g("superState must be null");
+                xob.c("superState must be null");
                 return null;
             case 1:
-                return new jd9(parcel, null);
+                return new oe9(parcel, null);
             case 2:
-                return new i2a(parcel, null);
+                return new o3a(parcel, null);
             case 3:
-                return new h3c(parcel, null);
+                return new v4c(parcel, null);
             default:
-                return new foc(parcel, null);
+                return new upc(parcel, null);
         }
     }
 }

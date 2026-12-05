@@ -1,11 +1,6 @@
 package defpackage;
-public final class q87 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public boolean h;
+public interface q87 {
+    o99 a(Class cls);
+
+    boolean b(Class cls);
 }

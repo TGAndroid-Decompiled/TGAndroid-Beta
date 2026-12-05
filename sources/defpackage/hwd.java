@@ -1,17 +1,22 @@
 package defpackage;
-public final class hwd implements xv7 {
-    public static final hwd a = new Object();
+public final class hwd {
+    public static final hwd c;
+    public static final hwd d;
+    public final boolean a;
+    public final RuntimeException b;
 
     static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)));
+        if (zwd.f) {
+            d = null;
+            c = null;
+            return;
+        }
+        d = new hwd(false, null);
+        c = new hwd(true, null);
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public hwd(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

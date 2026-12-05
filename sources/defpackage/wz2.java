@@ -1,3 +1,5 @@
 package defpackage;
-public final class wz2 extends Error {
+
+import java.io.IOException;
+public final class wz2 extends IOException {
 }

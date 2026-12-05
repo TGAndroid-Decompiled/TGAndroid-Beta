@@ -1,100 +1,29 @@
 package defpackage;
+public final class au5 implements Runnable {
+    public final byte a;
+    public final du5 b;
 
-import android.content.ClipDescription;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import android.text.TextUtils;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-public final class au5 extends InputConnectionWrapper {
-    public final bu5 a;
-
-    public au5(InputConnection inputConnection, bu5 bu5Var) {
-        super(inputConnection, false);
-        this.a = bu5Var;
+    public au5(du5 du5Var, byte b) {
+        this.a = b;
+        this.b = du5Var;
     }
 
     @Override
-    public final boolean performPrivateCommand(String str, Bundle bundle) {
-        Object[] objArr;
-        String str2;
-        ResultReceiver resultReceiver;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
-        String str7;
-        bu5 bu5Var = this.a;
-        boolean z = false;
-        z = false;
-        z = false;
-        z = false;
-        if (bundle != null) {
-            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = null;
-            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                objArr = 1;
-            }
-            if (objArr != null) {
-                str2 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
-            } else {
-                str2 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER";
-            }
-            try {
-                resultReceiver = (ResultReceiver) bundle.getParcelable(str2);
-                if (objArr != null) {
-                    str3 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI";
-                } else {
-                    str3 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI";
+    public final void run() {
+        byte b = this.a;
+        du5 du5Var = this.b;
+        switch (b) {
+            case 0:
+                u11 u11Var = du5Var.A;
+                if (u11Var != null) {
+                    du5Var.a.g(u11Var);
+                    du5Var.A = null;
+                    return;
                 }
-                try {
-                    Uri uri = (Uri) bundle.getParcelable(str3);
-                    if (objArr != null) {
-                        str4 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
-                    } else {
-                        str4 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION";
-                    }
-                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(str4);
-                    if (objArr != null) {
-                        str5 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
-                    } else {
-                        str5 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI";
-                    }
-                    Uri uri2 = (Uri) bundle.getParcelable(str5);
-                    if (objArr != null) {
-                        str6 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
-                    } else {
-                        str6 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS";
-                    }
-                    int i = bundle.getInt(str6);
-                    if (objArr != null) {
-                        str7 = "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
-                    } else {
-                        str7 = "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS";
-                    }
-                    Bundle bundle2 = (Bundle) bundle.getParcelable(str7);
-                    if (uri != null && clipDescription != null) {
-                        z = bu5Var.a(new do4(uri, clipDescription, uri2), i, bundle2);
-                    }
-                    if (resultReceiver != null) {
-                        resultReceiver.send(z ? 1 : 0, null);
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (resultReceiver != null) {
-                        resultReceiver.send(0, null);
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                resultReceiver = null;
-            }
+                return;
+            default:
+                du5Var.a(null, true, null);
+                return;
         }
-        if (z) {
-            return true;
-        }
-        return super.performPrivateCommand(str, bundle);
     }
 }

@@ -35,7 +35,7 @@ public abstract class rx {
         try {
             a = (Unsafe) field.get(null);
         } catch (IllegalAccessException e2) {
-            knb.h(e2);
+            xob.d(e2);
         }
     }
 

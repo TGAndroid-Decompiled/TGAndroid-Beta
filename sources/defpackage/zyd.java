@@ -1,16 +1,17 @@
 package defpackage;
+public final class zyd implements gx7 {
+    public static final zyd a = new Object();
 
-import android.os.IBinder;
-import android.os.IInterface;
-public abstract class zyd extends omd implements j4e {
-    public static j4e asInterface(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    static {
+        wub.z(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, wub.s(wub.o(fkd.class, new cjd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
-        if (queryLocalInterface instanceof j4e) {
-            return (j4e) queryLocalInterface;
-        }
-        return new rsd(iBinder);
+        throw new ClassCastException();
     }
 }

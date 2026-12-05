@@ -1,135 +1,49 @@
 package defpackage;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Bundle;
 public abstract class v2f {
-    public static String a(int i, int i2, String str) {
-        if (i < 0) {
-            return a6f.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static Intent a(Context context, ComponentName componentName) {
+        String b = b(context, componentName);
+        if (b == null) {
+            return null;
         }
-        if (i2 >= 0) {
-            return a6f.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
+        if (b(context, componentName2) == null) {
+            return Intent.makeMainActivity(componentName2);
         }
-        pf6.i(ep9.j(i2, "negative size: "));
-        return null;
+        return new Intent().setComponent(componentName2);
     }
 
-    public static void b(int i, int i2, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        pf6.i(a6f.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
-    }
-
-    public static void c(int i, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        pf6.i(a6f.a(str, Integer.valueOf(i)));
-    }
-
-    public static void d(long j, String str, boolean z) {
-        if (z) {
-            return;
-        }
-        pf6.i(a6f.a(str, Long.valueOf(j)));
-    }
-
-    public static void e(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        pf6.i(str);
-    }
-
-    public static void f(boolean z) {
-        if (z) {
-            return;
-        }
-        zf8.d();
-    }
-
-    public static void g(boolean z, String str, long j, long j2) {
-        if (z) {
-            return;
-        }
-        pf6.i(a6f.a(str, Long.valueOf(j), Long.valueOf(j2)));
-    }
-
-    public static void h(boolean z, String str, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        pf6.i(a6f.a(str, comparable));
-    }
-
-    public static void i(boolean z, String str, Object obj, Comparable comparable) {
-        if (z) {
-            return;
-        }
-        pf6.i(a6f.a(str, obj, comparable));
-    }
-
-    public static void j(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                pf6.i(ep9.j(i2, "negative size: "));
-                return;
-            }
-            a = a6f.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+    public static String b(Context context, ComponentName componentName) {
+        int i;
+        String string;
+        PackageManager packageManager = context.getPackageManager();
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 >= 29) {
+            i = 269222528;
+        } else if (i2 >= 24) {
+            i = 787072;
         } else {
-            a = a6f.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            i = 640;
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void k(Object obj) {
-        obj.getClass();
-    }
-
-    public static void l(Object obj, String str) {
-        if (obj != null) {
-            return;
+        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i);
+        String str = activityInfo.parentActivityName;
+        if (str != null) {
+            return str;
         }
-        h7d.j(str);
-    }
-
-    public static void m(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
+        Bundle bundle = activityInfo.metaData;
+        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
+            return null;
         }
-        yt3.g(a(i, i2, "index"));
-    }
-
-    public static void n(int i, int i2, int i3) {
-        String a;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
+        if (string.charAt(0) == '.') {
+            return context.getPackageName() + string;
         }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                a = a6f.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                a = a(i2, i3, "end index");
-            }
-        } else {
-            a = a(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void o(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        knb.g(str);
-    }
-
-    public static void p(boolean z) {
-        if (z) {
-            return;
-        }
-        knb.c();
+        return string;
     }
 }

@@ -17,11 +17,11 @@ public final class dd implements Runnable {
         View view = this.b;
         switch (b) {
             case 0:
-                if (view instanceof vsb) {
-                    vsb vsbVar = (vsb) view;
-                    if (!vsbVar.a) {
-                        vsbVar.a = true;
-                        vsbVar.invalidate();
+                if (view instanceof iub) {
+                    iub iubVar = (iub) view;
+                    if (!iubVar.a) {
+                        iubVar.a = true;
+                        iubVar.invalidate();
                         return;
                     }
                     return;
@@ -47,16 +47,16 @@ public final class dd implements Runnable {
                 ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
                 return;
             case 8:
-                mka.H(0);
-                ((osb) view).c.c(qf6.M0(2131744037, null), true, true);
+                tla.H(0);
+                ((bub) view).c.c(ag6.M0(2131743995, null), true, true);
                 return;
             case 9:
-                mka.H(1);
-                ((osb) view).c.c(qf6.M0(2131744036, null), true, true);
+                tla.H(1);
+                ((bub) view).c.c(ag6.M0(2131743994, null), true, true);
                 return;
             default:
-                mka.H(2);
-                ((osb) view).c.c(qf6.M0(2131744035, null), true, true);
+                tla.H(2);
+                ((bub) view).c.c(ag6.M0(2131743993, null), true, true);
                 return;
         }
     }

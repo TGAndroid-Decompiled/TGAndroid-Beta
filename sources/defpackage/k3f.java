@@ -1,16 +1,12 @@
 package defpackage;
-
-import java.util.Arrays;
-public final class k3f extends dye {
-    public final byte[] c;
-
-    public k3f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
-    }
-
-    @Override
-    public final byte[] T() {
-        return this.c;
+public abstract class k3f {
+    public static boolean a(Object obj, Object obj2) {
+        if (obj == obj2) {
+            return true;
+        }
+        if (obj != null && obj.equals(obj2)) {
+            return true;
+        }
+        return false;
     }
 }

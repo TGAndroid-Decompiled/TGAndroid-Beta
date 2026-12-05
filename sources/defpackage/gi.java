@@ -2,11 +2,11 @@ package defpackage;
 
 import android.view.View;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
-public final class gi extends gec {
+public final class gi extends vfc {
     public final AlertDialog$Builder e;
 
     public gi(String str, AlertDialog$Builder alertDialog$Builder) {
-        super(str, (psb) null);
+        super(str, (cub) null);
         this.e = alertDialog$Builder;
     }
 

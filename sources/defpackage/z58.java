@@ -1,235 +1,47 @@
 package defpackage;
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-public final class z58 extends FrameLayout implements ls3 {
-    public final TextView a;
-    public final TextView b;
-    public final bf0 c;
-    public final q79 d;
-    public int e;
-    public z3a f;
-    public final int h;
-    public final b68 n;
-
-    public z58(b68 b68Var, Activity activity) {
-        super(activity);
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        this.n = b68Var;
-        i = ((e) b68Var).currentAccount;
-        this.h = ns3.q(i).k();
-        this.d = new q79(this);
-        bf0 bf0Var = new bf0(activity);
-        this.c = bf0Var;
-        if (qf6.a0) {
-            i2 = 5;
-        } else {
-            i2 = 3;
-        }
-        addView(bf0Var, sye.d(48, 48.0f, i2 | 48, 21.0f, 8.0f, 21.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        uub.X(textView, wtb.G6, null);
-        op8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (qf6.a0) {
-            i3 = 5;
-        } else {
-            i3 = 3;
-        }
-        textView.setGravity(i3 | 16);
-        boolean z = qf6.a0;
-        if (z) {
-            i4 = 5;
-        } else {
-            i4 = 3;
-        }
-        int i9 = i4 | 48;
-        if (z) {
-            i5 = 21;
-        } else {
-            i5 = 81;
-        }
-        float f = i5;
-        if (z) {
-            i6 = 81;
-        } else {
-            i6 = 21;
-        }
-        addView(textView, sye.d(-2, -2.0f, i9, f, 10.0f, i6, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        uub.X(textView2, wtb.z6, null);
-        textView2.setTextSize(1, 13.0f);
-        if (qf6.a0) {
-            i7 = 5;
-        } else {
-            i7 = 3;
-        }
-        textView2.setGravity(i7);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        boolean z2 = qf6.a0;
-        int i10 = (z2 ? 5 : 3) | 48;
-        if (z2) {
-            i8 = 21;
-        } else {
-            i8 = 81;
-        }
-        addView(textView2, sye.d(-2, -2.0f, i10, i8, 35.0f, z2 ? 81 : 21, 0.0f));
-        setWillNotDraw(false);
-    }
-
-    @Override
-    public final void B(boolean z) {
-        a(false);
-    }
-
-    @Override
-    public final void O(String str) {
-        this.d.e(true, 1.0f);
-        a(true);
-    }
-
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        String s = qe4.s(null, this.f);
-        qe4.H(ygc.t0);
-        boolean exists = qe4.J(this.f).exists();
-        boolean isEmpty = TextUtils.isEmpty(s);
-        q79 q79Var = this.d;
-        if (isEmpty) {
-            q79Var.d(null, false, false);
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+public abstract class z58 {
+    public static void a(Context context, int i, yjc yjcVar) {
+        if (!e21.i) {
             return;
         }
-        z3a z3aVar = this.f;
-        String str = z3aVar.c;
-        float f = 0.0f;
-        b68 b68Var = this.n;
-        if (str != null) {
-            if (z3aVar.d != null) {
-                i4 = ((e) b68Var).currentAccount;
-                ns3.q(i4).v(this);
-                q79Var.d(null, false, z);
-                this.e = -1;
-                return;
+        context.getClass();
+        g43 g43Var = new g43(context, (byte) 0);
+        qd qdVar = new qd(3, null, context);
+        qdVar.q(500L);
+        ConnectionsManager.getInstance(i).sendRequestTyped(new TL_account.initPasskeyRegistration(), new qc((byte) 0), new h85(qdVar, yjcVar, g43Var, context, i));
+    }
+
+    public static void b(boolean[] zArr, vl6 vl6Var, boolean z, g43 g43Var, Context context, int i, Runnable[] runnableArr, TL_account.passkeyLoginOptions passkeyloginoptions, TLRPC.TL_error tL_error) {
+        if (zArr[0]) {
+            return;
+        }
+        if (tL_error != null) {
+            vl6Var.a(0L, null, tL_error.text);
+            return;
+        }
+        try {
+            xy4 xy4Var = new xy4(new JSONObject(passkeyloginoptions.options.data).getJSONObject("publicKey").toString());
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(xy4Var);
+            sy4 sy4Var = new sy4(jn2.k(arrayList), !z);
+            try {
+                CancellationSignal cancellationSignal = new CancellationSignal();
+                g43Var.d(context, sy4Var, cancellationSignal, context.getMainExecutor(), new x58(vl6Var, context, i));
+                runnableArr[0] = new qk4(cancellationSignal, (byte) 1);
+            } catch (Exception e) {
+                vl6Var.a(0L, null, e.getMessage());
             }
-            i3 = ((e) b68Var).currentAccount;
-            ns3.q(i3).a(this.f.c, null, this);
-            this.e = 1;
-            Float s2 = dr5.z().s(this.f.c);
-            q79Var.d(getResources().getDrawable(2131231010), true, z);
-            if (s2 != null) {
-                f = s2.floatValue();
-            }
-            q79Var.e(false, f);
-            invalidate();
-        } else if (exists) {
-            i2 = ((e) b68Var).currentAccount;
-            ns3.q(i2).v(this);
-            this.e = -1;
-            q79Var.d(null, false, z);
-            invalidate();
-        } else {
-            i = ((e) b68Var).currentAccount;
-            ns3.q(i).a(s, null, this);
-            this.e = 1;
-            Float s3 = dr5.z().s(s);
-            q79Var.d(getResources().getDrawable(2131231010), true, z);
-            if (s3 != null) {
-                f = s3.floatValue();
-            }
-            q79Var.e(z, f);
-            invalidate();
+        } catch (Exception e2) {
+            ef4.g(e2, true);
+            vl6Var.a(0L, null, e2.getMessage());
         }
-    }
-
-    @Override
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (view == this.c) {
-            this.d.a(canvas);
-        }
-        return drawChild;
-    }
-
-    @Override
-    public int getObserverTag() {
-        return this.h;
-    }
-
-    @Override
-    public final void h(long j, long j2) {
-        this.d.e(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-        if (this.e != 1) {
-            a(false);
-        }
-    }
-
-    @Override
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override
-    public final void m(long j, long j2) {
-        this.d.e(true, Math.min(1.0f, ((float) j) / ((float) j2)));
-    }
-
-    @Override
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (qf6.a0) {
-            M = 0.0f;
-        } else {
-            M = pl.M(20.0f);
-        }
-        float f = M;
-        float measuredHeight = getMeasuredHeight() - 1;
-        int measuredWidth = getMeasuredWidth();
-        if (qf6.a0) {
-            i = pl.M(20.0f);
-        } else {
-            i = 0;
-        }
-        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, wtb.j0);
-    }
-
-    @Override
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        bf0 bf0Var = this.c;
-        int measuredWidth = ((bf0Var.getMeasuredWidth() - pl.M(24.0f)) / 2) + bf0Var.getLeft();
-        int measuredHeight = ((bf0Var.getMeasuredHeight() - pl.M(24.0f)) / 2) + bf0Var.getTop();
-        this.d.f(measuredWidth, measuredHeight, pl.M(24.0f) + measuredWidth, pl.M(24.0f) + measuredHeight);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), op8.E(64.0f, 1, 1073741824));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
     }
 }

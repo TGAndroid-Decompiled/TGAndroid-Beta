@@ -1,46 +1,39 @@
 package defpackage;
-public final class lnb implements jqa, ta4 {
-    public final byte a;
-    public final pnb b;
+public final class lnb {
+    public char a;
+    public String b;
+    public int c;
+    public int d;
 
-    public lnb(pnb pnbVar, byte b) {
-        this.a = b;
-        this.b = pnbVar;
+    public static void c(char c) {
+        throw new RuntimeException("Unexpected char '" + c + "'.");
     }
 
-    @Override
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        byte b = this.a;
-        pnb pnbVar = this.b;
-        switch (b) {
-            case 1:
-                pnbVar.H0();
-                return;
-            case 2:
-                pnbVar.H0();
-                return;
-            default:
-                pnbVar.X.setAlpha(f);
-                return;
+    public final float a() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lnb.a():float");
+    }
+
+    public final char b() {
+        int i = this.c;
+        int i2 = this.d;
+        if (i < i2) {
+            i++;
+            this.c = i;
         }
+        if (i == i2) {
+            return (char) 0;
+        }
+        return this.b.charAt(i);
     }
 
-    @Override
-    public final void G(float f, int i) {
-        byte b = this.a;
-    }
-
-    @Override
-    public final int c() {
-        return this.b.b0;
-    }
-
-    private final void a(float f, int i) {
-    }
-
-    private final void b(float f, int i) {
-    }
-
-    private final void d(float f, int i) {
+    public final void d() {
+        while (true) {
+            int i = this.c;
+            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
+                this.a = b();
+            } else {
+                return;
+            }
+        }
     }
 }

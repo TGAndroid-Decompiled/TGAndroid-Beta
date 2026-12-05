@@ -1,28 +1,39 @@
 package defpackage;
-public abstract class ub9 extends lc9 {
-    public boolean E(mc9 mc9Var) {
+public final class ub9 implements q21 {
+    @Override
+    public final boolean a() {
         return true;
     }
 
-    public String F(int i) {
-        return null;
+    @Override
+    public final boolean d() {
+        return true;
     }
 
-    public void G(mc9 mc9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    @Override
+    public final int e(int i) {
+        return 0;
     }
 
-    public float H(mc9 mc9Var) {
-        return mc9Var.computeVerticalScrollOffset() / ((e() * mc9Var.getChildAt(0).getMeasuredHeight()) - mc9Var.getMeasuredHeight());
+    @Override
+    public final boolean f(int i) {
+        return false;
     }
 
-    public void I() {
+    @Override
+    public final int h(int i) {
+        return pl.m;
     }
 
-    public void J(mc9 mc9Var) {
+    @Override
+    public final void b(float f) {
     }
 
-    public void K() {
+    @Override
+    public final void c(u31 u31Var) {
+    }
+
+    @Override
+    public final void g(u31 u31Var) {
     }
 }

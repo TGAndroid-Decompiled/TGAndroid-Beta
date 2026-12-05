@@ -1,68 +1,45 @@
 package defpackage;
-public abstract class g6f {
-    public static String a(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("American Express".equalsIgnoreCase(str)) {
-            return "American Express";
-        }
-        if ("MasterCard".equalsIgnoreCase(str)) {
-            return "MasterCard";
-        }
-        if ("Diners Club".equalsIgnoreCase(str)) {
-            return "Diners Club";
-        }
-        if ("Discover".equalsIgnoreCase(str)) {
-            return "Discover";
-        }
-        if ("JCB".equalsIgnoreCase(str)) {
-            return "JCB";
-        }
-        if ("Visa".equalsIgnoreCase(str)) {
-            return "Visa";
-        }
-        return "Unknown";
-    }
 
-    public static String b(String str) {
-        if (d(str)) {
-            return null;
-        }
-        if ("credit".equalsIgnoreCase(str)) {
-            return "credit";
-        }
-        if ("debit".equalsIgnoreCase(str)) {
-            return "debit";
-        }
-        if ("prepaid".equalsIgnoreCase(str)) {
-            return "prepaid";
-        }
-        return "unknown";
-    }
-
-    public static boolean c(String str, String... strArr) {
-        if (str != null) {
-            for (String str2 : strArr) {
-                if (str.startsWith(str2)) {
-                    return true;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+public final class g6f {
+    public static y5f a(Object obj, Object obj2) {
+        y5f y5fVar = (y5f) obj;
+        y5f y5fVar2 = (y5f) obj2;
+        if (!y5fVar2.isEmpty()) {
+            if (!y5fVar.a) {
+                if (y5fVar.isEmpty()) {
+                    y5fVar = new y5f();
+                } else {
+                    ?? linkedHashMap = new LinkedHashMap(y5fVar);
+                    linkedHashMap.a = true;
+                    y5fVar = linkedHashMap;
                 }
             }
+            y5fVar.c();
+            if (!y5fVar2.isEmpty()) {
+                y5fVar.putAll(y5fVar2);
+            }
         }
-        return false;
+        return y5fVar;
     }
 
-    public static boolean d(String str) {
-        if (str != null && str.trim().length() != 0) {
-            return false;
+    public static void b(Object obj, Object obj2) {
+        y5f y5fVar = (y5f) obj;
+        if (obj2 == null) {
+            if (!y5fVar.isEmpty()) {
+                Iterator it = y5fVar.entrySet().iterator();
+                if (!it.hasNext()) {
+                    return;
+                }
+                Map.Entry entry = (Map.Entry) it.next();
+                entry.getKey();
+                entry.getValue();
+                throw new NoSuchMethodError();
+            }
+            return;
         }
-        return true;
-    }
-
-    public static String e(String str) {
-        if (d(str)) {
-            return null;
-        }
-        return str;
+        ucc.d();
     }
 }

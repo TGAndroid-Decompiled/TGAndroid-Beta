@@ -1,11 +1,21 @@
 package defpackage;
 
-import android.os.Build;
-public abstract class n2f {
-    public static boolean a() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return true;
-        }
-        return false;
+import java.io.Serializable;
+public enum n2f {
+    VOID(Void.class, null),
+    INT(Integer.class, 0),
+    LONG(Long.class, 0L),
+    FLOAT(Float.class, Float.valueOf(0.0f)),
+    DOUBLE(Double.class, Double.valueOf(0.0d)),
+    BOOLEAN(Boolean.class, Boolean.FALSE),
+    STRING(String.class, ""),
+    BYTE_STRING(pve.class, pve.c),
+    ENUM(Integer.class, null),
+    MESSAGE(Object.class, null);
+    
+    public final Class a;
+
+    n2f(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

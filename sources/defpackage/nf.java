@@ -10,11 +10,11 @@ public final class nf implements DialogInterface.OnCancelListener {
     public final Object c;
     public final Object d;
 
-    public nf(int i, int[] iArr, pk5 pk5Var) {
+    public nf(int i, int[] iArr, oh5 oh5Var) {
         this.a = (byte) 1;
         this.b = i;
         this.c = iArr;
-        this.d = pk5Var;
+        this.d = oh5Var;
     }
 
     @Override
@@ -26,28 +26,28 @@ public final class nf implements DialogInterface.OnCancelListener {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                jn1 jn1Var = (jn1) obj;
+                hn1 hn1Var = (hn1) obj;
                 for (int i2 : (int[]) obj2) {
                     if (i2 != 0) {
                         ConnectionsManager.getInstance(i).cancelRequest(i2, true);
                     }
                 }
-                if (jn1Var != null) {
-                    jn1Var.run();
+                if (hn1Var != null) {
+                    hn1Var.run();
                     return;
                 }
                 return;
             case 1:
-                pk5 pk5Var = (pk5) obj;
+                oh5 oh5Var = (oh5) obj;
                 String str = LaunchActivity.C1;
                 ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
-                if (pk5Var != null) {
-                    pk5Var.run();
+                if (oh5Var != null) {
+                    oh5Var.run();
                     return;
                 }
                 return;
             default:
-                ((ah7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((kh7) obj2).getConnectionsManager().cancelRequest(i, true);
                 ((e) obj).setVisibleDialog(null);
                 return;
         }

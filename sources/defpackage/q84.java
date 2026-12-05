@@ -1,45 +1,22 @@
 package defpackage;
+public final class q84 implements i47 {
+    public final Object a;
+    public final wp6 b;
+    public nzb c;
 
-import android.media.MediaFormat;
-public final class q84 implements ukc, rl8 {
-    public ukc a;
-    public q84 b;
-
-    public final void a() {
-        q84 q84Var = this.b;
-        if (q84Var != null) {
-            q84Var.a();
-        }
+    public q84(Object obj, wp6 wp6Var) {
+        this.a = obj;
+        this.b = wp6Var;
+        this.c = wp6Var.o;
     }
 
     @Override
-    public final void b(long j, long j2, er4 er4Var, MediaFormat mediaFormat) {
-        ukc ukcVar = this.a;
-        if (ukcVar != null) {
-            ukcVar.b(j, j2, er4Var, mediaFormat);
-        }
-    }
-
-    public final void c() {
-        q84 q84Var = this.b;
-        if (q84Var != null) {
-            q84Var.c();
-        }
+    public final Object a() {
+        return this.a;
     }
 
     @Override
-    public final void d(int i, Object obj) {
-        if (i != 7) {
-            if (i != 8) {
-                if (i != 10000 || obj == null) {
-                    return;
-                }
-                rkc.c();
-                return;
-            }
-            this.b = (q84) obj;
-            return;
-        }
-        this.a = (ukc) obj;
+    public final nzb b() {
+        return this.c;
     }
 }

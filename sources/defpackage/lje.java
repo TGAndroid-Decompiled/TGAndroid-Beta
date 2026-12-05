@@ -1,162 +1,97 @@
 package defpackage;
-public final class lje implements xv7 {
-    public static final lje a = new Object();
-    public static final ld4 b = new ld4("systemInfo", a10.n(zzb.q(tvd.class, new lud(1))));
-    public static final ld4 c = new ld4("eventName", a10.n(zzb.q(tvd.class, new lud(2))));
-    public static final ld4 d = new ld4("isThickClient", a10.n(zzb.q(tvd.class, new lud(37))));
-    public static final ld4 e = new ld4("clientType", a10.n(zzb.q(tvd.class, new lud(61))));
-    public static final ld4 f = new ld4("modelDownloadLogEvent", a10.n(zzb.q(tvd.class, new lud(3))));
-    public static final ld4 g = new ld4("customModelLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(20))));
-    public static final ld4 h = new ld4("customModelInferenceLogEvent", a10.n(zzb.q(tvd.class, new lud(4))));
-    public static final ld4 i = new ld4("customModelCreateLogEvent", a10.n(zzb.q(tvd.class, new lud(29))));
-    public static final ld4 j = new ld4("onDeviceFaceDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(5))));
-    public static final ld4 k = new ld4("onDeviceFaceLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(59))));
-    public static final ld4 l = new ld4("onDeviceTextDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(6))));
-    public static final ld4 m = new ld4("onDeviceTextDetectionLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(79))));
-    public static final ld4 n = new ld4("onDeviceBarcodeDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(7))));
-    public static final ld4 o = new ld4("onDeviceBarcodeLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(58))));
-    public static final ld4 p = new ld4("onDeviceImageLabelCreateLogEvent", a10.n(zzb.q(tvd.class, new lud(48))));
-    public static final ld4 q = new ld4("onDeviceImageLabelLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(49))));
-    public static final ld4 r = new ld4("onDeviceImageLabelDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(18))));
-    public static final ld4 s = new ld4("onDeviceObjectCreateLogEvent", a10.n(zzb.q(tvd.class, new lud(26))));
-    public static final ld4 t = new ld4("onDeviceObjectLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(27))));
-    public static final ld4 u = new ld4("onDeviceObjectInferenceLogEvent", a10.n(zzb.q(tvd.class, new lud(28))));
-    public static final ld4 v = new ld4("onDevicePoseDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(44))));
-    public static final ld4 w = new ld4("onDeviceSegmentationLogEvent", a10.n(zzb.q(tvd.class, new lud(45))));
-    public static final ld4 x = new ld4("onDeviceSmartReplyLogEvent", a10.n(zzb.q(tvd.class, new lud(19))));
-    public static final ld4 y = new ld4("onDeviceLanguageIdentificationLogEvent", a10.n(zzb.q(tvd.class, new lud(21))));
-    public static final ld4 z = new ld4("onDeviceTranslationLogEvent", a10.n(zzb.q(tvd.class, new lud(22))));
-    public static final ld4 A = new ld4("cloudFaceDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(8))));
-    public static final ld4 B = new ld4("cloudCropHintDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(9))));
-    public static final ld4 C = new ld4("cloudDocumentTextDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(10))));
-    public static final ld4 D = new ld4("cloudImagePropertiesDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(11))));
-    public static final ld4 E = new ld4("cloudImageLabelDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(12))));
-    public static final ld4 F = new ld4("cloudLandmarkDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(13))));
-    public static final ld4 G = new ld4("cloudLogoDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(14))));
-    public static final ld4 H = new ld4("cloudSafeSearchDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(15))));
-    public static final ld4 I = new ld4("cloudTextDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(16))));
-    public static final ld4 J = new ld4("cloudWebSearchDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(17))));
-    public static final ld4 K = new ld4("automlImageLabelingCreateLogEvent", a10.n(zzb.q(tvd.class, new lud(23))));
-    public static final ld4 L = new ld4("automlImageLabelingLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(24))));
-    public static final ld4 M = new ld4("automlImageLabelingInferenceLogEvent", a10.n(zzb.q(tvd.class, new lud(25))));
-    public static final ld4 N = new ld4("isModelDownloadedLogEvent", a10.n(zzb.q(tvd.class, new lud(39))));
-    public static final ld4 O = new ld4("deleteModelLogEvent", a10.n(zzb.q(tvd.class, new lud(40))));
-    public static final ld4 P = new ld4("aggregatedAutomlImageLabelingInferenceLogEvent", a10.n(zzb.q(tvd.class, new lud(30))));
-    public static final ld4 Q = new ld4("aggregatedCustomModelInferenceLogEvent", a10.n(zzb.q(tvd.class, new lud(31))));
-    public static final ld4 R = new ld4("aggregatedOnDeviceFaceDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(32))));
-    public static final ld4 S = new ld4("aggregatedOnDeviceBarcodeDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(33))));
-    public static final ld4 T = new ld4("aggregatedOnDeviceImageLabelDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(34))));
-    public static final ld4 U = new ld4("aggregatedOnDeviceObjectInferenceLogEvent", a10.n(zzb.q(tvd.class, new lud(35))));
-    public static final ld4 V = new ld4("aggregatedOnDeviceTextDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(36))));
-    public static final ld4 W = new ld4("aggregatedOnDevicePoseDetectionLogEvent", a10.n(zzb.q(tvd.class, new lud(46))));
-    public static final ld4 X = new ld4("aggregatedOnDeviceSegmentationLogEvent", a10.n(zzb.q(tvd.class, new lud(47))));
-    public static final ld4 Y = new ld4("pipelineAccelerationInferenceEvents", a10.n(zzb.q(tvd.class, new lud(69))));
-    public static final ld4 Z = new ld4("remoteConfigLogEvent", a10.n(zzb.q(tvd.class, new lud(42))));
-    public static final ld4 a0 = new ld4("inputImageConstructionLogEvent", a10.n(zzb.q(tvd.class, new lud(50))));
-    public static final ld4 b0 = new ld4("leakedHandleEvent", a10.n(zzb.q(tvd.class, new lud(51))));
-    public static final ld4 c0 = new ld4("cameraSourceLogEvent", a10.n(zzb.q(tvd.class, new lud(52))));
-    public static final ld4 d0 = new ld4("imageLabelOptionalModuleLogEvent", a10.n(zzb.q(tvd.class, new lud(53))));
-    public static final ld4 e0 = new ld4("languageIdentificationOptionalModuleLogEvent", a10.n(zzb.q(tvd.class, new lud(54))));
-    public static final ld4 f0 = new ld4("faceDetectionOptionalModuleLogEvent", a10.n(zzb.q(tvd.class, new lud(60))));
-    public static final ld4 g0 = new ld4("nlClassifierOptionalModuleLogEvent", a10.n(zzb.q(tvd.class, new lud(55))));
-    public static final ld4 h0 = new ld4("nlClassifierClientLibraryLogEvent", a10.n(zzb.q(tvd.class, new lud(56))));
-    public static final ld4 i0 = new ld4("accelerationAllowlistLogEvent", a10.n(zzb.q(tvd.class, new lud(57))));
-    public static final ld4 j0 = new ld4("toxicityDetectionCreateEvent", a10.n(zzb.q(tvd.class, new lud(62))));
-    public static final ld4 k0 = new ld4("toxicityDetectionLoadEvent", a10.n(zzb.q(tvd.class, new lud(63))));
-    public static final ld4 l0 = new ld4("toxicityDetectionInferenceEvent", a10.n(zzb.q(tvd.class, new lud(64))));
-    public static final ld4 m0 = new ld4("barcodeDetectionOptionalModuleLogEvent", a10.n(zzb.q(tvd.class, new lud(65))));
-    public static final ld4 n0 = new ld4("customImageLabelOptionalModuleLogEvent", a10.n(zzb.q(tvd.class, new lud(66))));
-    public static final ld4 o0 = new ld4("codeScannerScanApiEvent", a10.n(zzb.q(tvd.class, new lud(67))));
-    public static final ld4 p0 = new ld4("codeScannerOptionalModuleEvent", a10.n(zzb.q(tvd.class, new lud(68))));
-    public static final ld4 q0 = new ld4("onDeviceExplicitContentCreateLogEvent", a10.n(zzb.q(tvd.class, new lud(70))));
-    public static final ld4 r0 = new ld4("onDeviceExplicitContentLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(71))));
-    public static final ld4 s0 = new ld4("onDeviceExplicitContentInferenceLogEvent", a10.n(zzb.q(tvd.class, new lud(72))));
-    public static final ld4 t0 = new ld4("aggregatedOnDeviceExplicitContentLogEvent", a10.n(zzb.q(tvd.class, new lud(73))));
-    public static final ld4 u0 = new ld4("onDeviceSelfieFaceCreateLogEvent", a10.n(zzb.q(tvd.class, new lud(74))));
-    public static final ld4 v0 = new ld4("onDeviceSelfieFaceLoadLogEvent", a10.n(zzb.q(tvd.class, new lud(75))));
-    public static final ld4 w0 = new ld4("onDeviceSelfieFaceLogEvent", a10.n(zzb.q(tvd.class, new lud(76))));
-    public static final ld4 x0 = new ld4("aggregatedOnDeviceSelfieFaceLogEvent", a10.n(zzb.q(tvd.class, new lud(77))));
-    public static final ld4 y0 = new ld4("smartReplyOptionalModuleLogEvent", a10.n(zzb.q(tvd.class, new lud(78))));
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        w4f w4fVar = (w4f) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, w4fVar.a);
-        yv7Var.a(c, w4fVar.b);
-        yv7Var.a(d, null);
-        yv7Var.a(e, w4fVar.c);
-        yv7Var.a(f, null);
-        yv7Var.a(g, null);
-        yv7Var.a(h, null);
-        yv7Var.a(i, null);
-        yv7Var.a(j, null);
-        yv7Var.a(k, null);
-        yv7Var.a(l, null);
-        yv7Var.a(m, null);
-        yv7Var.a(n, null);
-        yv7Var.a(o, null);
-        yv7Var.a(p, null);
-        yv7Var.a(q, w4fVar.d);
-        yv7Var.a(r, w4fVar.e);
-        yv7Var.a(s, null);
-        yv7Var.a(t, null);
-        yv7Var.a(u, null);
-        yv7Var.a(v, null);
-        yv7Var.a(w, null);
-        yv7Var.a(x, null);
-        yv7Var.a(y, null);
-        yv7Var.a(z, null);
-        yv7Var.a(A, null);
-        yv7Var.a(B, null);
-        yv7Var.a(C, null);
-        yv7Var.a(D, null);
-        yv7Var.a(E, null);
-        yv7Var.a(F, null);
-        yv7Var.a(G, null);
-        yv7Var.a(H, null);
-        yv7Var.a(I, null);
-        yv7Var.a(J, null);
-        yv7Var.a(K, null);
-        yv7Var.a(L, null);
-        yv7Var.a(M, null);
-        yv7Var.a(N, null);
-        yv7Var.a(O, null);
-        yv7Var.a(P, null);
-        yv7Var.a(Q, null);
-        yv7Var.a(R, null);
-        yv7Var.a(S, null);
-        yv7Var.a(T, w4fVar.f);
-        yv7Var.a(U, null);
-        yv7Var.a(V, null);
-        yv7Var.a(W, null);
-        yv7Var.a(X, null);
-        yv7Var.a(Y, null);
-        yv7Var.a(Z, null);
-        yv7Var.a(a0, null);
-        yv7Var.a(b0, null);
-        yv7Var.a(c0, null);
-        yv7Var.a(d0, null);
-        yv7Var.a(e0, null);
-        yv7Var.a(f0, null);
-        yv7Var.a(g0, null);
-        yv7Var.a(h0, null);
-        yv7Var.a(i0, null);
-        yv7Var.a(j0, null);
-        yv7Var.a(k0, null);
-        yv7Var.a(l0, null);
-        yv7Var.a(m0, null);
-        yv7Var.a(n0, null);
-        yv7Var.a(o0, null);
-        yv7Var.a(p0, null);
-        yv7Var.a(q0, null);
-        yv7Var.a(r0, null);
-        yv7Var.a(s0, null);
-        yv7Var.a(t0, null);
-        yv7Var.a(u0, null);
-        yv7Var.a(v0, null);
-        yv7Var.a(w0, null);
-        yv7Var.a(x0, null);
-        yv7Var.a(y0, null);
+import java.math.RoundingMode;
+import java.util.Arrays;
+public final class lje {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    public lje(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length > 0) {
+                switch (pke.a[roundingMode.ordinal()]) {
+                    case 1:
+                        if (((length - 1) & length) != 0) {
+                            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                        }
+                    case 2:
+                    case 3:
+                        numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                        break;
+                    case 4:
+                    case 5:
+                        numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                        break;
+                    case 6:
+                    case 7:
+                    case 8:
+                        int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                        numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                        break;
+                    default:
+                        throw new AssertionError();
+                }
+                this.d = numberOfLeadingZeros;
+                int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                int i = 1 << (3 - numberOfTrailingZeros);
+                this.e = i;
+                this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                this.c = length - 1;
+                this.g = bArr;
+                boolean[] zArr = new boolean[i];
+                for (int i2 = 0; i2 < this.f; i2++) {
+                    int i3 = this.d;
+                    RoundingMode roundingMode2 = RoundingMode.CEILING;
+                    zArr[hff.a(i2 << 3, i3)] = true;
+                }
+                this.h = z;
+                return;
+            }
+            throw new IllegalArgumentException("x (0) must be > 0");
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(io9.j(cArr.length, "Illegal alphabet length "), e);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof lje) {
+            lje ljeVar = (lje) obj;
+            if (this.h == ljeVar.h && Arrays.equals(this.b, ljeVar.b)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i;
+        int hashCode = Arrays.hashCode(this.b);
+        if (true != this.h) {
+            i = 1237;
+        } else {
+            i = 1231;
+        }
+        return hashCode + i;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    public lje(java.lang.String r10, char[] r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.lje.<init>(java.lang.String, char[]):void");
     }
 }

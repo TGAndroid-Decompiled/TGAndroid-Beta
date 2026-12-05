@@ -24,12 +24,12 @@ import org.telegram.ui.LaunchActivity;
 public final class c41 {
     public final e a;
     public final FrameLayout b;
-    public final stb c;
+    public final hvb c;
 
     public c41(e eVar) {
         if (eVar != null && eVar.getLastStoryViewer() != null && eVar.getLastStoryViewer().w()) {
             this.a = null;
-            ob8 currentPeerView = eVar.getLastStoryViewer().o0.getCurrentPeerView();
+            wc8 currentPeerView = eVar.getLastStoryViewer().o0.getCurrentPeerView();
             this.b = currentPeerView != null ? currentPeerView.W0 : null;
             this.c = eVar.getLastStoryViewer().E;
             return;
@@ -39,22 +39,22 @@ public final class c41 {
         this.c = eVar != null ? eVar.getResourceProvider() : null;
     }
 
-    public static u31 A(e eVar, boolean z, stb stbVar) {
+    public static u31 A(e eVar, boolean z, hvb hvbVar) {
         int i;
         if (z) {
             i = 3;
         } else {
             i = 4;
         }
-        return z(eVar, i, 0, stbVar);
+        return z(eVar, i, 0, hvbVar);
     }
 
-    public static u31 B(e eVar, boolean z, ft6 ft6Var, hn1 hn1Var, stb stbVar) {
+    public static u31 B(e eVar, boolean z, pt6 pt6Var, gn1 gn1Var, hvb hvbVar) {
         int i;
         String str;
         int i2;
         int i3;
-        b31 b31Var = new b31(eVar.getParentActivity(), stbVar);
+        b31 b31Var = new b31(eVar.getParentActivity(), hvbVar);
         if (z) {
             i = 2131624055;
         } else {
@@ -69,11 +69,11 @@ public final class c41 {
             str = "MessageUnpinnedHint";
             i2 = 2131748209;
         }
-        textView.setText(qf6.M0(i2, str));
+        textView.setText(ag6.M0(i2, str));
         if (!z) {
-            s31 s31Var = new s31(stbVar, eVar.getParentActivity(), true);
-            s31Var.b = ft6Var;
-            s31Var.c = hn1Var;
+            s31 s31Var = new s31(hvbVar, eVar.getParentActivity(), true);
+            s31Var.b = pt6Var;
+            s31Var.c = gn1Var;
             b31Var.setButton(s31Var);
             i3 = 5000;
         } else {
@@ -85,7 +85,7 @@ public final class c41 {
     public static u31 C(String str, e eVar) {
         b31 b31Var = new b31(eVar.getParentActivity(), eVar.getResourceProvider());
         b31Var.h(2131624049, "Shield");
-        ep9.q("UserSetAsAdminHint", null, 2131743318, new Object[]{str}, b31Var.b);
+        io9.q("UserSetAsAdminHint", null, 2131743276, new Object[]{str}, b31Var.b);
         return u31.g(eVar, b31Var, 1500);
     }
 
@@ -94,11 +94,11 @@ public final class c41 {
         b31 b31Var = new b31(eVar.getParentActivity(), eVar.getResourceProvider());
         b31Var.h(2131624050, "Hand");
         if (user.deleted) {
-            str2 = qf6.a0("HiddenName", null, 2131749074, new Object[0]);
+            str2 = ag6.a0("HiddenName", null, 2131749074, new Object[0]);
         } else {
             str2 = user.first_name;
         }
-        ep9.q("UserRemovedFromChatHint", null, 2131743369, new Object[]{str2, str}, b31Var.b);
+        io9.q("UserRemovedFromChatHint", null, 2131743327, new Object[]{str2, str}, b31Var.b);
         return u31.g(eVar, b31Var, 1500);
     }
 
@@ -113,20 +113,20 @@ public final class c41 {
         return c41Var.m(b41Var, 1, -115203550, -1, null);
     }
 
-    public static u31 S(int i, stb stbVar, e eVar) {
+    public static u31 S(int i, hvb hvbVar, e eVar) {
         String M0;
-        b31 b31Var = new b31(eVar.getParentActivity(), stbVar);
+        b31 b31Var = new b31(eVar.getParentActivity(), hvbVar);
         boolean z = true;
         if (i != 0) {
             if (i == 1) {
-                M0 = qf6.M0(2131744988, null);
+                M0 = ag6.M0(2131744948, null);
                 z = false;
             } else {
-                zf8.d();
+                ab8.i();
                 return null;
             }
         } else {
-            M0 = qf6.M0(2131744986, null);
+            M0 = ag6.M0(2131744946, null);
         }
         if (z) {
             b31Var.h(2131624199, new String[0]);
@@ -139,9 +139,9 @@ public final class c41 {
 
     public static String W(String str) {
         if ("STARGIFT_ALREADY_TRANSFERRED".equals(str)) {
-            return qf6.M0(2131749690, null);
+            return ag6.M0(2131749690, null);
         }
-        return qf6.a0(null, null, 2131743516, str);
+        return ag6.a0(null, null, 2131743474, str);
     }
 
     public static c41 Y() {
@@ -166,8 +166,8 @@ public final class c41 {
         return false;
     }
 
-    public static c41 a0(FrameLayout frameLayout, stb stbVar) {
-        return new c41(frameLayout, stbVar);
+    public static c41 a0(FrameLayout frameLayout, hvb hvbVar) {
+        return new c41(frameLayout, hvbVar);
     }
 
     public static c41 b0(e eVar) {
@@ -189,16 +189,16 @@ public final class c41 {
         b31 b31Var = new b31(eVar.getParentActivity(), eVar.getResourceProvider());
         if (z) {
             b31Var.h(2131624050, "Hand");
-            M0 = qf6.M0(2131743399, null);
+            M0 = ag6.M0(2131743357, null);
         } else {
             b31Var.h(2131624059, "Main", "Finger 1", "Finger 2", "Finger 3", "Finger 4");
-            M0 = qf6.M0(2131743313, null);
+            M0 = ag6.M0(2131743271, null);
         }
         b31Var.b.setText(pl.U2(M0));
         return u31.g(eVar, b31Var, 1500);
     }
 
-    public static void d0(String str, FrameLayout frameLayout, stb stbVar) {
+    public static void d0(String str, FrameLayout frameLayout, hvb hvbVar) {
         if (!LaunchActivity.E1) {
             return;
         }
@@ -206,7 +206,7 @@ public final class c41 {
             c0(str);
             return;
         }
-        u31 t = new c41(frameLayout, stbVar).t(W(str), null);
+        u31 t = new c41(frameLayout, hvbVar).t(W(str), null);
         t.s = false;
         t.j();
     }
@@ -236,14 +236,14 @@ public final class c41 {
             } else {
                 i3 = 2131751367;
             }
-            M0 = qf6.a0(null, null, i3, str);
+            M0 = ag6.a0(null, null, i3, str);
         } else {
             if (z) {
                 i = 2131751370;
             } else {
                 i = 2131751368;
             }
-            M0 = qf6.M0(i, null);
+            M0 = ag6.M0(i, null);
         }
         b31Var.b.setText(pl.U2(M0));
         if (!z && str == null) {
@@ -255,44 +255,44 @@ public final class c41 {
         return u31.g(eVar, b31Var, 5000);
     }
 
-    public static u31 v(Context context, e eVar, FrameLayout frameLayout, int i, long j, int i2, int i3, int i4, int i5, boolean z, lg2 lg2Var) {
+    public static u31 v(Context context, e eVar, FrameLayout frameLayout, int i, long j, int i2, int i3, int i4, int i5, boolean z, kg2 kg2Var) {
         b31 b31Var;
-        stb stbVar;
+        hvb hvbVar;
         boolean z2;
         y31 y31Var;
         int i6;
         SpannableStringBuilder U2;
         u31 g;
-        stb stbVar2;
+        hvb hvbVar2;
         int i7;
         int i8;
         sc scVar;
-        if (ygc.h(ygc.t0).p() && eVar != null && i <= 1 && j == ygc.h(ygc.t0).n && !z) {
+        if (nic.h(nic.t0).p() && eVar != null && i <= 1 && j == nic.h(nic.t0).n && !z) {
             b31Var = new f31(i2, eVar);
         } else {
             if (eVar != null) {
-                stbVar = eVar.getResourceProvider();
+                hvbVar = eVar.getResourceProvider();
             } else {
-                stbVar = null;
+                hvbVar = null;
             }
-            b31Var = new b31(i3, i4, stbVar, context);
+            b31Var = new b31(i3, i4, hvbVar, context);
         }
         b31 b31Var2 = b31Var;
-        if (lg2Var == null) {
+        if (kg2Var == null) {
             z2 = false;
         } else {
             z2 = true;
         }
         boolean[] zArr = {false};
-        if (lg2Var != null) {
-            y31Var = new y31(zArr, lg2Var, (byte) 0);
+        if (kg2Var != null) {
+            y31Var = new y31(zArr, kg2Var, (byte) 0);
         } else {
             y31Var = null;
         }
         if (i <= 1) {
-            if (j == ygc.h(ygc.t0).n) {
+            if (j == nic.h(nic.t0).n) {
                 if (i2 <= 1) {
-                    String M0 = qf6.M0(2131750451, null);
+                    String M0 = ag6.M0(2131750451, null);
                     if (z) {
                         scVar = new sc((byte) 16);
                     } else {
@@ -300,30 +300,30 @@ public final class c41 {
                     }
                     U2 = pl.P2(M0, -1, 2, scVar, null);
                 } else {
-                    U2 = pl.P2(qf6.M0(2131750444, null), -1, 2, new sc((byte) 15), null);
+                    U2 = pl.P2(ag6.M0(2131750444, null), -1, 2, new sc((byte) 15), null);
                 }
                 b31Var2.g(2131624187, 30, 30, new String[0]);
                 i6 = 2;
             } else {
                 i6 = 2;
-                lg2 lg2Var2 = new lg2(y31Var, eVar, j, (byte) 12);
-                boolean y = vh3.y(j);
-                int i9 = ygc.t0;
+                kg2 kg2Var2 = new kg2(y31Var, eVar, j, (byte) 12);
+                boolean y = uh3.y(j);
+                int i9 = nic.t0;
                 if (y) {
-                    TLRPC.Chat M02 = ah7.s1(i9).M0(Long.valueOf(-j));
+                    TLRPC.Chat M02 = kh7.s1(i9).M0(Long.valueOf(-j));
                     if (i2 <= 1) {
                         if (eVar != null) {
-                            U2 = pl.P2(qf6.a0(null, null, 2131750455, M02.title), -1, 2, lg2Var2, null);
+                            U2 = pl.P2(ag6.a0(null, null, 2131750455, M02.title), -1, 2, kg2Var2, null);
                         } else {
-                            U2 = pl.U2(qf6.a0(null, null, 2131750455, M02.title));
+                            U2 = pl.U2(ag6.a0(null, null, 2131750455, M02.title));
                         }
                     } else if (eVar != null) {
-                        U2 = pl.P2(qf6.a0(null, null, 2131750448, M02.title), -1, 2, lg2Var2, null);
+                        U2 = pl.P2(ag6.a0(null, null, 2131750448, M02.title), -1, 2, kg2Var2, null);
                     } else {
-                        U2 = pl.U2(qf6.a0(null, null, 2131750448, M02.title));
+                        U2 = pl.U2(ag6.a0(null, null, 2131750448, M02.title));
                     }
                 } else {
-                    TLRPC.User X1 = ah7.s1(i9).X1(Long.valueOf(j));
+                    TLRPC.User X1 = kh7.s1(i9).X1(Long.valueOf(j));
                     if (i2 <= 1) {
                         if (z2) {
                             i8 = 2131750449;
@@ -331,9 +331,9 @@ public final class c41 {
                             i8 = 2131750450;
                         }
                         if (eVar != null) {
-                            U2 = pl.P2(qf6.a0(null, null, i8, mhc.k(X1, true)), -1, 2, lg2Var2, null);
+                            U2 = pl.P2(ag6.a0(null, null, i8, bjc.k(X1, true)), -1, 2, kg2Var2, null);
                         } else {
-                            U2 = pl.U2(qf6.a0(null, null, i8, mhc.k(X1, true)));
+                            U2 = pl.U2(ag6.a0(null, null, i8, bjc.k(X1, true)));
                         }
                     } else {
                         if (z2) {
@@ -342,9 +342,9 @@ public final class c41 {
                             i7 = 2131750443;
                         }
                         if (eVar != null) {
-                            U2 = pl.P2(qf6.a0(null, null, i7, mhc.k(X1, true)), -1, 2, lg2Var2, null);
+                            U2 = pl.P2(ag6.a0(null, null, i7, bjc.k(X1, true)), -1, 2, kg2Var2, null);
                         } else {
-                            U2 = pl.U2(qf6.a0(null, null, i7, mhc.k(X1, true)));
+                            U2 = pl.U2(ag6.a0(null, null, i7, bjc.k(X1, true)));
                         }
                     }
                 }
@@ -353,9 +353,9 @@ public final class c41 {
         } else {
             i6 = 2;
             if (i2 <= 1) {
-                U2 = pl.U2(qf6.G(i, "FwdMessageToManyChats", new Object[0]));
+                U2 = pl.U2(ag6.G(i, "FwdMessageToManyChats", new Object[0]));
             } else {
-                U2 = pl.U2(qf6.G(i, "FwdMessagesToManyChats", new Object[0]));
+                U2 = pl.U2(ag6.G(i, "FwdMessagesToManyChats", new Object[0]));
             }
             b31Var2.g(2131624029, 30, 30, new String[0]);
         }
@@ -363,11 +363,11 @@ public final class c41 {
         if (z2) {
             Context context2 = b31Var2.getContext();
             if (eVar != null) {
-                stbVar2 = eVar.getResourceProvider();
+                hvbVar2 = eVar.getResourceProvider();
             } else {
-                stbVar2 = null;
+                hvbVar2 = null;
             }
-            s31 s31Var = new s31(stbVar2, context2, true, true);
+            s31 s31Var = new s31(hvbVar2, context2, true, true);
             s31Var.b = null;
             s31Var.c = y31Var;
             b31Var2.setButton(s31Var);
@@ -378,7 +378,7 @@ public final class c41 {
         } else if (eVar != null) {
             g = u31.g(eVar, b31Var2, i5);
         } else {
-            zf8.d();
+            ab8.i();
             return null;
         }
         if (b31Var2 instanceof f31) {
@@ -394,14 +394,14 @@ public final class c41 {
         throw new UnsupportedOperationException("Method not decompiled: defpackage.c41.x(android.app.Activity, android.widget.FrameLayout, int, long, int, int):u31");
     }
 
-    public static defpackage.u31 z(org.telegram.ui.ActionBar.e r6, int r7, int r8, defpackage.stb r9) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.c41.z(org.telegram.ui.ActionBar.e, int, int, stb):u31");
+    public static defpackage.u31 z(org.telegram.ui.ActionBar.e r6, int r7, int r8, defpackage.hvb r9) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.c41.z(org.telegram.ui.ActionBar.e, int, int, hvb):u31");
     }
 
-    public final u31 E(stb stbVar) {
-        b31 b31Var = new b31(X(), stbVar);
+    public final u31 E(hvb hvbVar) {
+        b31 b31Var = new b31(X(), hvbVar);
         b31Var.h(2131623982, new String[0]);
-        b31Var.b.setText(qf6.M0(2131745934, null));
+        b31Var.b.setText(ag6.M0(2131745894, null));
         return b(b31Var, 1500);
     }
 
@@ -457,8 +457,8 @@ public final class c41 {
 
     public final u31 J(int i, CharSequence charSequence, String str, int i2, boolean z, Runnable runnable) {
         Context X = X();
-        stb stbVar = this.c;
-        b31 b31Var = new b31(X, stbVar);
+        hvb hvbVar = this.c;
+        b31 b31Var = new b31(X, hvbVar);
         if (i != 0) {
             b31Var.g(i, 36, 36, new String[0]);
         } else {
@@ -470,7 +470,7 @@ public final class c41 {
         b31Var.b.setSingleLine(false);
         b31Var.b.setMaxLines(3);
         b31Var.b.setText(charSequence);
-        s31 s31Var = new s31(stbVar, X(), true, z);
+        s31 s31Var = new s31(hvbVar, X(), true, z);
         s31Var.e(str);
         s31Var.b = runnable;
         b31Var.setButton(s31Var);
@@ -489,12 +489,12 @@ public final class c41 {
 
     public final u31 L(int i, String str, CharSequence charSequence, String str2, Runnable runnable) {
         Context X = X();
-        stb stbVar = this.c;
-        r31 r31Var = new r31(X, stbVar);
+        hvb hvbVar = this.c;
+        r31 r31Var = new r31(X, hvbVar);
         r31Var.g(i, 36, 36, new String[0]);
         r31Var.b.setText(str);
         r31Var.c.setText(charSequence);
-        s31 s31Var = new s31(stbVar, X(), true);
+        s31 s31Var = new s31(hvbVar, X(), true);
         s31Var.e(str2);
         s31Var.b = runnable;
         r31Var.setButton(s31Var);
@@ -503,10 +503,10 @@ public final class c41 {
 
     public final u31 M(Drawable drawable, CharSequence charSequence) {
         b31 b31Var = new b31(X(), this.c);
-        o79 o79Var = b31Var.a;
-        o79Var.setImageDrawable(drawable);
-        if (drawable instanceof b98) {
-            ((b98) drawable).e(o79Var);
+        x89 x89Var = b31Var.a;
+        x89Var.setImageDrawable(drawable);
+        if (drawable instanceof ja8) {
+            ((ja8) drawable).e(x89Var);
         }
         b31Var.b.setText(charSequence);
         b31Var.b.setSingleLine(false);
@@ -529,11 +529,11 @@ public final class c41 {
             return new u31();
         }
         q31 q31Var = new q31(X(), this.c);
-        TLRPC.PhotoSize x = qe4.x(document.thumbs, pl.M(28.0f), true, null, false);
-        er5 c = er5.c(qe4.x(document.thumbs, pl.M(28.0f), true, x, true), document);
-        er5 c2 = er5.c(x, document);
+        TLRPC.PhotoSize x = ze4.x(document.thumbs, pl.M(28.0f), true, null, false);
+        lr5 c = lr5.c(ze4.x(document.thumbs, pl.M(28.0f), true, x, true), document);
+        lr5 c2 = lr5.c(x, document);
         bf0 bf0Var = q31Var.a;
-        bf0Var.i(0, 0L, c, c2, null, "28_28", "28_28", null);
+        bf0Var.h(0, 0L, c, c2, null, "28_28", "28_28", null);
         bf0Var.getImageReceiver().q0(pl.M(5.0f));
         TextView textView = q31Var.b;
         textView.setText(str);
@@ -590,11 +590,11 @@ public final class c41 {
             return new u31();
         }
         q31 q31Var = new q31(X(), this.c);
-        TLRPC.PhotoSize x = qe4.x(document.thumbs, pl.M(28.0f), true, null, false);
-        er5 c = er5.c(qe4.x(document.thumbs, pl.M(28.0f), true, x, true), document);
-        er5 c2 = er5.c(x, document);
+        TLRPC.PhotoSize x = ze4.x(document.thumbs, pl.M(28.0f), true, null, false);
+        lr5 c = lr5.c(ze4.x(document.thumbs, pl.M(28.0f), true, x, true), document);
+        lr5 c2 = lr5.c(x, document);
         bf0 bf0Var = q31Var.a;
-        bf0Var.i(0, 0L, c, c2, null, "28_28", "28_28", null);
+        bf0Var.h(0, 0L, c, c2, null, "28_28", "28_28", null);
         bf0Var.getImageReceiver().q0(pl.M(5.0f));
         TextView textView = q31Var.b;
         textView.setSingleLine(false);
@@ -622,21 +622,21 @@ public final class c41 {
 
     public final u31 U(String str, boolean z, Runnable runnable, Runnable runnable2) {
         Context X = X();
-        stb stbVar = this.c;
-        b31 b31Var = new b31(X, stbVar);
+        hvb hvbVar = this.c;
+        b31 b31Var = new b31(X, hvbVar);
         b31Var.b.setText(str);
         b31Var.b.setSingleLine(false);
         b31Var.b.setMaxLines(2);
         b31Var.setTimer();
-        s31 s31Var = new s31(stbVar, X(), true, z);
-        s31Var.e(qf6.M0(2131743523, null));
+        s31 s31Var = new s31(hvbVar, X(), true, z);
+        s31Var.e(ag6.M0(2131743481, null));
         s31Var.b = runnable;
         s31Var.c = runnable2;
         b31Var.setButton(s31Var);
         return b(b31Var, 5000);
     }
 
-    public final u31 V(List list, CharSequence charSequence, CharSequence charSequence2, o17 o17Var) {
+    public final u31 V(List list, CharSequence charSequence, CharSequence charSequence2, y17 y17Var) {
         boolean z;
         float f;
         int i;
@@ -646,8 +646,8 @@ public final class c41 {
         } else {
             z = false;
         }
-        stb stbVar = this.c;
-        t31 t31Var = new t31(stbVar, X, z);
+        hvb hvbVar = this.c;
+        t31 t31Var = new t31(hvbVar, X, z);
         hd0 hd0Var = t31Var.a;
         if (list != null) {
             int i2 = 0;
@@ -657,7 +657,7 @@ public final class c41 {
                 if (tLObject != null) {
                     int i4 = i + 1;
                     hd0Var.setCount(i4);
-                    hd0Var.b(i, ygc.t0, tLObject);
+                    hd0Var.b(i, nic.t0, tLObject);
                     i = i4;
                 }
                 i2++;
@@ -676,49 +676,49 @@ public final class c41 {
             i = 0;
         }
         hd0Var.a(false);
-        oa6 oa6Var = t31Var.b;
+        ya6 ya6Var = t31Var.b;
         if (charSequence2 != null) {
-            oa6Var.setSingleLine(true);
-            oa6Var.setMaxLines(1);
-            oa6Var.setText(charSequence);
-            oa6 oa6Var2 = t31Var.c;
-            oa6Var2.setText(charSequence2);
-            oa6Var2.setSingleLine(false);
-            oa6Var2.setMaxLines(3);
+            ya6Var.setSingleLine(true);
+            ya6Var.setMaxLines(1);
+            ya6Var.setText(charSequence);
+            ya6 ya6Var2 = t31Var.c;
+            ya6Var2.setText(charSequence2);
+            ya6Var2.setSingleLine(false);
+            ya6Var2.setMaxLines(3);
             LinearLayout linearLayout = t31Var.d;
             if (linearLayout.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
                 int M = pl.M(70 - ((3 - i) * 12));
                 if (i == 1) {
                     M += pl.M(f);
                 }
-                if (qf6.a0) {
+                if (ag6.a0) {
                     ((ViewGroup.MarginLayoutParams) linearLayout.getLayoutParams()).rightMargin = M;
                 } else {
                     ((ViewGroup.MarginLayoutParams) linearLayout.getLayoutParams()).leftMargin = M;
                 }
             }
         } else {
-            oa6Var.setSingleLine(false);
-            oa6Var.setMaxLines(4);
-            oa6Var.setText(charSequence);
-            if (oa6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            ya6Var.setSingleLine(false);
+            ya6Var.setMaxLines(4);
+            ya6Var.setText(charSequence);
+            if (ya6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
                 int M2 = pl.M(70 - ((3 - i) * 12));
                 if (i == 1) {
-                    oa6Var.setTranslationY(-pl.M(1.0f));
+                    ya6Var.setTranslationY(-pl.M(1.0f));
                     M2 += pl.M(f);
                 }
-                if (qf6.a0) {
-                    ((ViewGroup.MarginLayoutParams) oa6Var.getLayoutParams()).rightMargin = M2;
+                if (ag6.a0) {
+                    ((ViewGroup.MarginLayoutParams) ya6Var.getLayoutParams()).rightMargin = M2;
                 } else {
-                    ((ViewGroup.MarginLayoutParams) oa6Var.getLayoutParams()).leftMargin = M2;
+                    ((ViewGroup.MarginLayoutParams) ya6Var.getLayoutParams()).leftMargin = M2;
                 }
             }
         }
-        if (o17Var != null) {
-            s31 s31Var = new s31(stbVar, X(), true);
-            s31Var.e(qf6.M0(2131743523, null));
-            s31Var.b = (Runnable) o17Var.b;
-            s31Var.c = (Runnable) o17Var.c;
+        if (y17Var != null) {
+            s31 s31Var = new s31(hvbVar, X(), true);
+            s31Var.e(ag6.M0(2131743481, null));
+            s31Var.b = (Runnable) y17Var.b;
+            s31Var.c = (Runnable) y17Var.c;
             t31Var.setButton(s31Var);
         }
         return b(t31Var, 5000);
@@ -747,7 +747,7 @@ public final class c41 {
             return new u31();
         }
         if (tL_error == null) {
-            return t(qf6.a0(null, null, 2131743517, new Object[0]), null);
+            return t(ag6.a0(null, null, 2131743475, new Object[0]), null);
         }
         return t(W(tL_error.text), null);
     }
@@ -777,10 +777,10 @@ public final class c41 {
         b31 b31Var = new b31(X(), this.c);
         if (z) {
             b31Var.h(2131624050, "Hand");
-            M0 = qf6.M0(2131743399, null);
+            M0 = ag6.M0(2131743357, null);
         } else {
             b31Var.h(2131624059, "Main", "Finger 1", "Finger 2", "Finger 3", "Finger 4");
-            M0 = qf6.M0(2131743313, null);
+            M0 = ag6.M0(2131743271, null);
         }
         b31Var.b.setText(pl.U2(M0));
         return b(b31Var, 1500);
@@ -789,7 +789,7 @@ public final class c41 {
     public final u31 f(int i, Runnable runnable) {
         b31 b31Var = new b31(X(), null);
         b31Var.h(2131623970, new String[0]);
-        String G = qf6.G(i, "ChannelCaptionLimitPremiumPromo", new Object[0]);
+        String G = ag6.G(i, "ChannelCaptionLimitPremiumPromo", new Object[0]);
         SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(pl.U2(G));
         int indexOf = G.indexOf(42);
         int i2 = indexOf + 1;
@@ -807,7 +807,7 @@ public final class c41 {
             return;
         }
         if (TextUtils.isEmpty(str)) {
-            u31 t = t(qf6.a0(null, null, 2131743517, new Object[0]), null);
+            u31 t = t(ag6.a0(null, null, 2131743475, new Object[0]), null);
             t.s = false;
             t.k(z);
             return;
@@ -832,7 +832,7 @@ public final class c41 {
             if (tLObject != null) {
                 int i3 = i2 + 1;
                 hd0Var.setCount(i3);
-                hd0Var.b(i2, ygc.t0, tLObject);
+                hd0Var.b(i2, nic.t0, tLObject);
                 i2 = i3;
             }
             i++;
@@ -846,19 +846,19 @@ public final class c41 {
             hd0Var.setScaleY(1.0f);
         }
         hd0Var.a(false);
-        oa6 oa6Var = t31Var.b;
-        oa6Var.setSingleLine(false);
-        oa6Var.setMaxLines(2);
-        oa6Var.setText(str);
-        if (oa6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+        ya6 ya6Var = t31Var.b;
+        ya6Var.setSingleLine(false);
+        ya6Var.setMaxLines(2);
+        ya6Var.setText(str);
+        if (ya6Var.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             int M = pl.M(74 - ((3 - i2) * 12));
-            if (qf6.a0) {
-                ((ViewGroup.MarginLayoutParams) oa6Var.getLayoutParams()).rightMargin = M;
+            if (ag6.a0) {
+                ((ViewGroup.MarginLayoutParams) ya6Var.getLayoutParams()).rightMargin = M;
             } else {
-                ((ViewGroup.MarginLayoutParams) oa6Var.getLayoutParams()).leftMargin = M;
+                ((ViewGroup.MarginLayoutParams) ya6Var.getLayoutParams()).leftMargin = M;
             }
         }
-        if (qf6.a0) {
+        if (ag6.a0) {
             hd0Var.setTranslationX(pl.M(32 - ((i2 - 1) * 12)));
         }
         return b(t31Var, 5000);
@@ -867,7 +867,7 @@ public final class c41 {
     public final void g0(TLRPC.TL_error tL_error, boolean z) {
         if (LaunchActivity.E1) {
             if (tL_error == null) {
-                u31 t = t(qf6.a0(null, null, 2131743517, new Object[0]), null);
+                u31 t = t(ag6.a0(null, null, 2131743475, new Object[0]), null);
                 t.s = false;
                 t.k(z);
             } else if (tL_error.code != 406) {
@@ -878,97 +878,97 @@ public final class c41 {
         }
     }
 
-    public final u31 h(TLRPC.Document document, final int i, final qic qicVar) {
+    public final u31 h(TLRPC.Document document, final int i, final fkc fkcVar) {
         SpannableStringBuilder spannableStringBuilder;
-        ze6 ze6Var;
+        jf6 jf6Var;
         TLRPC.InputStickerSet inputStickerSet;
         TLRPC.StickerSet stickerSet;
         SpannableStringBuilder U2;
-        final TLRPC.InputStickerSet j1 = u87.j1(document);
+        final TLRPC.InputStickerSet j1 = e97.j1(document);
         if (j1 == null) {
             return null;
         }
-        TLRPC.TL_messages_stickerSet n0 = iw6.d0(ygc.t0).n0(j1, true);
+        TLRPC.TL_messages_stickerSet n0 = sw6.d0(nic.t0).n0(j1, true);
         if (n0 != null && (stickerSet = n0.set) != null) {
             if (i == 1) {
-                U2 = pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743662, stickerSet.title));
+                U2 = pl.U2(ag6.a0("TopicContainsEmojiPackSingle", null, 2131743620, stickerSet.title));
             } else {
                 String str = stickerSet.title;
                 if (i == 2) {
-                    U2 = pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744336, str));
+                    U2 = pl.U2(ag6.a0("StoryContainsEmojiPackSingle", null, 2131744294, str));
                 } else {
-                    U2 = pl.U2(qf6.a0("MessageContainsEmojiPackSingle", null, 2131748339, str));
+                    U2 = pl.U2(ag6.a0("MessageContainsEmojiPackSingle", null, 2131748339, str));
                 }
             }
-            return r(document, U2, qf6.M0(2131743198, null), new Runnable() {
+            return r(document, U2, ag6.M0(2131743156, null), new Runnable() {
                 @Override
                 public final void run() {
                     byte b = r3;
                     TLRPC.InputStickerSet inputStickerSet2 = j1;
-                    qic qicVar2 = qicVar;
+                    fkc fkcVar2 = fkcVar;
                     switch (b) {
                         case 0:
-                            qicVar2.a(inputStickerSet2);
+                            fkcVar2.a(inputStickerSet2);
                             return;
                         default:
-                            qicVar2.a(inputStickerSet2);
+                            fkcVar2.a(inputStickerSet2);
                             return;
                     }
                 }
             });
         }
         if (i == 1) {
-            spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743662, "<{LOADING}>")));
+            spannableStringBuilder = new SpannableStringBuilder(pl.U2(ag6.a0("TopicContainsEmojiPackSingle", null, 2131743620, "<{LOADING}>")));
         } else if (i == 2) {
-            spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744336, "<{LOADING}>")));
+            spannableStringBuilder = new SpannableStringBuilder(pl.U2(ag6.a0("StoryContainsEmojiPackSingle", null, 2131744294, "<{LOADING}>")));
         } else {
-            spannableStringBuilder = new SpannableStringBuilder(pl.U2(qf6.a0("MessageContainsEmojiPackSingle", null, 2131748339, "<{LOADING}>")));
+            spannableStringBuilder = new SpannableStringBuilder(pl.U2(ag6.a0("MessageContainsEmojiPackSingle", null, 2131748339, "<{LOADING}>")));
         }
         int indexOf = spannableStringBuilder.toString().indexOf("<{LOADING}>");
-        stb stbVar = this.c;
+        hvb hvbVar = this.c;
         if (indexOf >= 0) {
-            ze6Var = new ze6(null, pl.M(100.0f), pl.M(2.0f), stbVar);
-            spannableStringBuilder.setSpan(ze6Var, indexOf, indexOf + 11, 33);
-            int i2 = wtb.yj;
-            ze6Var.a(mo2.o(wtb.v0(i2, stbVar), 32), mo2.o(wtb.v0(i2, stbVar), 72));
+            jf6Var = new jf6(null, pl.M(100.0f), pl.M(2.0f), hvbVar);
+            spannableStringBuilder.setSpan(jf6Var, indexOf, indexOf + 11, 33);
+            int i2 = lvb.yj;
+            jf6Var.a(mo2.o(lvb.v0(i2, hvbVar), 32), mo2.o(lvb.v0(i2, hvbVar), 72));
         } else {
-            ze6Var = null;
+            jf6Var = null;
         }
         final long currentTimeMillis = System.currentTimeMillis();
-        String M0 = qf6.M0(2131743198, null);
+        String M0 = ag6.M0(2131743156, null);
         Runnable runnable = new Runnable() {
             @Override
             public final void run() {
                 byte b = r3;
                 TLRPC.InputStickerSet inputStickerSet2 = j1;
-                qic qicVar2 = qicVar;
+                fkc fkcVar2 = fkcVar;
                 switch (b) {
                     case 0:
-                        qicVar2.a(inputStickerSet2);
+                        fkcVar2.a(inputStickerSet2);
                         return;
                     default:
-                        qicVar2.a(inputStickerSet2);
+                        fkcVar2.a(inputStickerSet2);
                         return;
                 }
             }
         };
         Context X = X();
-        ?? b31Var = new b31(X, stbVar);
-        oa6 oa6Var = new oa6(X, null);
-        b31Var.d = oa6Var;
-        oa6Var.setDisablePaddingsOffset(true);
-        oa6Var.setSingleLine();
-        oa6Var.setTypeface(Typeface.SANS_SERIF);
-        oa6Var.setTextSize(1, 15.0f);
-        oa6Var.setEllipsize(TextUtils.TruncateAt.END);
-        oa6Var.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
+        ?? b31Var = new b31(X, hvbVar);
+        ya6 ya6Var = new ya6(X, null);
+        b31Var.d = ya6Var;
+        ya6Var.setDisablePaddingsOffset(true);
+        ya6Var.setSingleLine();
+        ya6Var.setTypeface(Typeface.SANS_SERIF);
+        ya6Var.setTextSize(1, 15.0f);
+        ya6Var.setEllipsize(TextUtils.TruncateAt.END);
+        ya6Var.setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
         b31Var.b.setVisibility(8);
-        b31Var.addView(oa6Var, sye.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
-        int i3 = wtb.yj;
+        b31Var.addView(ya6Var, j0f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        int i3 = lvb.yj;
         b31Var.setTextColor(b31Var.getThemedColor(i3));
-        if (u87.C4(document)) {
+        if (e97.C4(document)) {
             inputStickerSet = j1;
-            uub.s(b31Var.a, i3, null, PorterDuff.Mode.SRC_IN);
+            jwb.s(b31Var.a, i3, null, PorterDuff.Mode.SRC_IN);
         } else {
             inputStickerSet = j1;
         }
@@ -976,22 +976,22 @@ public final class c41 {
         b31Var.b.setTextSize(1, 14.0f);
         b31Var.b.setSingleLine(false);
         b31Var.b.setMaxLines(3);
-        oa6Var.setText(spannableStringBuilder);
-        oa6Var.setTextSize(1, 14.0f);
-        oa6Var.setSingleLine(false);
-        oa6Var.setMaxLines(3);
-        s31 s31Var = new s31(stbVar, X(), true);
+        ya6Var.setText(spannableStringBuilder);
+        ya6Var.setTextSize(1, 14.0f);
+        ya6Var.setSingleLine(false);
+        ya6Var.setMaxLines(3);
+        s31 s31Var = new s31(hvbVar, X(), true);
         s31Var.e(M0);
         s31Var.b = runnable;
         b31Var.setButton(s31Var);
         final u31 b = b(b31Var, 2750);
-        if (ze6Var != null) {
+        if (jf6Var != null) {
             y21 y21Var = b.e;
             if (y21Var instanceof z21) {
-                ze6Var.b = ((z21) y21Var).d;
+                jf6Var.b = ((z21) y21Var).d;
             }
         }
-        iw6.d0(ygc.t0).m0(inputStickerSet, null, false, false, new qic() {
+        sw6.d0(nic.t0).m0(inputStickerSet, null, false, false, new fkc() {
             @Override
             public final void a(Object obj) {
                 Object M02;
@@ -1001,14 +1001,14 @@ public final class c41 {
                     String str2 = stickerSet2.title;
                     byte b2 = i;
                     if (b2 == 1) {
-                        M02 = pl.U2(qf6.a0("TopicContainsEmojiPackSingle", null, 2131743662, str2));
+                        M02 = pl.U2(ag6.a0("TopicContainsEmojiPackSingle", null, 2131743620, str2));
                     } else if (b2 == 2) {
-                        M02 = pl.U2(qf6.a0("StoryContainsEmojiPackSingle", null, 2131744336, str2));
+                        M02 = pl.U2(ag6.a0("StoryContainsEmojiPackSingle", null, 2131744294, str2));
                     } else {
-                        M02 = pl.U2(qf6.a0("MessageContainsEmojiPackSingle", null, 2131748339, str2));
+                        M02 = pl.U2(ag6.a0("MessageContainsEmojiPackSingle", null, 2131748339, str2));
                     }
                 } else {
-                    M02 = qf6.M0(2131754428, null);
+                    M02 = ag6.M0(2131754428, null);
                 }
                 pl.f3(new x30(b, M02, (byte) 29), Math.max(1L, 750 - (System.currentTimeMillis() - currentTimeMillis)));
             }
@@ -1019,13 +1019,13 @@ public final class c41 {
     public final boolean h0(int i, long j) {
         e eVar;
         SpannableStringBuilder P2;
-        if (ygc.h(ygc.t0).p() && (eVar = this.a) != null) {
+        if (nic.h(nic.t0).p() && (eVar = this.a) != null) {
             f31 f31Var = new f31(i, eVar);
-            if (j == ygc.h(ygc.t0).n) {
+            if (j == nic.h(nic.t0).n) {
                 if (i <= 1) {
-                    P2 = pl.P2(qf6.M0(2131750451, null), -1, 2, new sc((byte) 15), null);
+                    P2 = pl.P2(ag6.M0(2131750451, null), -1, 2, new sc((byte) 15), null);
                 } else {
-                    P2 = pl.P2(qf6.M0(2131750444, null), -1, 2, new sc((byte) 15), null);
+                    P2 = pl.P2(ag6.M0(2131750444, null), -1, 2, new sc((byte) 15), null);
                 }
                 f31Var.g(2131624187, 36, 36, new String[0]);
                 f31Var.b.setText(P2);
@@ -1055,27 +1055,27 @@ public final class c41 {
         if (!pl.E3()) {
             return new u31();
         }
-        stb stbVar = this.c;
+        hvb hvbVar = this.c;
         if (z) {
-            r31 r31Var = new r31(X(), stbVar);
+            r31 r31Var = new r31(X(), hvbVar);
             r31Var.g(2131624343, 36, 36, "Wibe", "Circle");
-            r31Var.b.setText(qf6.M0(2131748664, null));
-            r31Var.c.setText(qf6.M0(2131748662, null));
+            r31Var.b.setText(ag6.M0(2131748664, null));
+            r31Var.c.setText(ag6.M0(2131748662, null));
             return b(r31Var, 2750);
         }
-        b31 b31Var = new b31(X(), stbVar);
+        b31 b31Var = new b31(X(), hvbVar);
         b31Var.g(2131624343, 36, 36, "Wibe", "Circle");
-        b31Var.b.setText(qf6.M0(2131748664, null));
+        b31Var.b.setText(ag6.M0(2131748664, null));
         return b(b31Var, 1500);
     }
 
-    public final u31 m(b41 b41Var, int i, int i2, int i3, stb stbVar) {
+    public final u31 m(b41 b41Var, int i, int i2, int i3, hvb hvbVar) {
         b31 b31Var;
         String M0;
         if (i2 != 0 && i3 != 0) {
-            b31Var = new b31(i2, i3, stbVar, X());
+            b31Var = new b31(i2, i3, hvbVar, X());
         } else {
-            b31Var = new b31(X(), stbVar);
+            b31Var = new b31(X(), hvbVar);
         }
         a41 a41Var = b41Var.d;
         b31Var.h(a41Var.a, a41Var.b);
@@ -1083,9 +1083,9 @@ public final class c41 {
         boolean z = b41Var.c;
         String str = b41Var.a;
         if (z) {
-            M0 = qf6.G(i, str, new Object[0]);
+            M0 = ag6.G(i, str, new Object[0]);
         } else {
-            M0 = qf6.M0(b41Var.b, str);
+            M0 = ag6.M0(b41Var.b, str);
         }
         textView.setText(pl.P2(M0, -1, 0, new sc((byte) 14), null));
         byte b = b41Var.d.c;
@@ -1095,22 +1095,22 @@ public final class c41 {
         return b(b31Var, 1500);
     }
 
-    public final u31 n(b41 b41Var, int i, stb stbVar) {
-        return m(b41Var, i, 0, 0, stbVar);
+    public final u31 n(b41 b41Var, int i, hvb hvbVar) {
+        return m(b41Var, i, 0, 0, hvbVar);
     }
 
-    public final u31 o(b41 b41Var, stb stbVar) {
-        return m(b41Var, 1, 0, 0, stbVar);
+    public final u31 o(b41 b41Var, hvb hvbVar) {
+        return m(b41Var, 1, 0, 0, hvbVar);
     }
 
     public final u31 p(long j, String str, String str2) {
         Context X = X();
-        stb stbVar = this.c;
-        p31 p31Var = new p31(X, stbVar);
-        em emVar = new em(1, ygc.t0, j);
+        hvb hvbVar = this.c;
+        p31 p31Var = new p31(X, hvbVar);
+        em emVar = new em(1, nic.t0, j);
         bf0 bf0Var = p31Var.a;
         bf0Var.setAnimatedEmojiDrawable(emVar);
-        bf0Var.setEmojiColorFilter(new PorterDuffColorFilter(wtb.v0(wtb.G6, stbVar), PorterDuff.Mode.SRC_IN));
+        bf0Var.setEmojiColorFilter(new PorterDuffColorFilter(lvb.v0(lvb.G6, hvbVar), PorterDuff.Mode.SRC_IN));
         p31Var.b.setText(str);
         p31Var.c.setText(str2);
         return b(p31Var, 2750);
@@ -1118,8 +1118,8 @@ public final class c41 {
 
     public final u31 q(TLRPC.Document document, CharSequence charSequence) {
         b31 b31Var = new b31(X(), this.c);
-        if (u87.C4(document)) {
-            uub.s(b31Var.a, wtb.yj, null, PorterDuff.Mode.SRC_IN);
+        if (e97.C4(document)) {
+            jwb.s(b31Var.a, lvb.yj, null, PorterDuff.Mode.SRC_IN);
         }
         b31Var.i(document, new String[0]);
         b31Var.b.setText(charSequence);
@@ -1131,22 +1131,22 @@ public final class c41 {
 
     public final u31 r(TLRPC.Document document, CharSequence charSequence, String str, Runnable runnable) {
         Context X = X();
-        stb stbVar = this.c;
-        b31 b31Var = new b31(X, stbVar);
-        boolean C4 = u87.C4(document);
-        o79 o79Var = b31Var.a;
+        hvb hvbVar = this.c;
+        b31 b31Var = new b31(X, hvbVar);
+        boolean C4 = e97.C4(document);
+        x89 x89Var = b31Var.a;
         if (C4) {
-            uub.s(o79Var, wtb.yj, null, PorterDuff.Mode.SRC_IN);
+            jwb.s(x89Var, lvb.yj, null, PorterDuff.Mode.SRC_IN);
         }
         b31Var.i(document, new String[0]);
-        if (o79Var.getImageReceiver() != null) {
-            o79Var.getImageReceiver().q0(pl.M(4.0f));
+        if (x89Var.getImageReceiver() != null) {
+            x89Var.getImageReceiver().q0(pl.M(4.0f));
         }
         b31Var.b.setText(charSequence);
         b31Var.b.setTextSize(1, 14.0f);
         b31Var.b.setSingleLine(false);
         b31Var.b.setMaxLines(3);
-        s31 s31Var = new s31(stbVar, X(), true);
+        s31 s31Var = new s31(hvbVar, X(), true);
         s31Var.e(str);
         s31Var.b = runnable;
         b31Var.setButton(s31Var);
@@ -1156,13 +1156,13 @@ public final class c41 {
     public final u31 s(TLRPC.Document document, String str, CharSequence charSequence) {
         int i;
         r31 r31Var = new r31(X(), this.c);
-        boolean C4 = u87.C4(document);
-        o79 o79Var = r31Var.a;
+        boolean C4 = e97.C4(document);
+        x89 x89Var = r31Var.a;
         if (C4) {
-            uub.s(o79Var, wtb.yj, null, PorterDuff.Mode.SRC_IN);
+            jwb.s(x89Var, lvb.yj, null, PorterDuff.Mode.SRC_IN);
         }
-        o79Var.setAutoRepeat(true);
-        o79Var.g(36, 36, document);
+        x89Var.setAutoRepeat(true);
+        x89Var.g(36, 36, document);
         r31Var.b.setText(str);
         r31Var.c.setText(charSequence);
         if (charSequence.length() + str.length() < 20) {
@@ -1173,8 +1173,8 @@ public final class c41 {
         return b(r31Var, i);
     }
 
-    public final u31 t(CharSequence charSequence, stb stbVar) {
-        b31 b31Var = new b31(X(), stbVar);
+    public final u31 t(CharSequence charSequence, hvb hvbVar) {
+        b31 b31Var = new b31(X(), hvbVar);
         b31Var.h(2131623982, new String[0]);
         b31Var.b.setText(charSequence);
         b31Var.b.setSingleLine(false);
@@ -1182,8 +1182,8 @@ public final class c41 {
         return b(b31Var, 1500);
     }
 
-    public final u31 u(String str, String str2, stb stbVar) {
-        r31 r31Var = new r31(X(), stbVar);
+    public final u31 u(String str, String str2, hvb hvbVar) {
+        r31 r31Var = new r31(X(), hvbVar);
         r31Var.g(2131623982, 32, 32, new String[0]);
         r31Var.b.setText(str);
         r31Var.c.setText(str2);
@@ -1192,16 +1192,16 @@ public final class c41 {
 
     public final u31 w(int i, CharSequence charSequence) {
         Context X = X();
-        stb stbVar = this.c;
-        b31 b31Var = new b31(X, stbVar);
-        b31Var.setBackground(wtb.v0(wtb.wj, stbVar), 12);
+        hvb hvbVar = this.c;
+        b31 b31Var = new b31(X, hvbVar);
+        b31Var.setBackground(lvb.v0(lvb.wj, hvbVar), 12);
         b31Var.a.setImageResource(i);
         b31Var.b.setText(charSequence);
         b31Var.b.setSingleLine(false);
         b31Var.b.setLines(2);
         b31Var.b.setMaxLines(4);
         TextView textView = b31Var.b;
-        textView.setMaxWidth(gk5.a(textView.getText(), b31Var.b.getPaint()));
+        textView.setMaxWidth(ok5.a(textView.getText(), b31Var.b.getPaint()));
         b31Var.b.setLineSpacing(pl.M(1.33f), 1.0f);
         ((ViewGroup.MarginLayoutParams) b31Var.b.getLayoutParams()).rightMargin = pl.M(12.0f);
         b31Var.setWrapWidth();
@@ -1211,8 +1211,8 @@ public final class c41 {
     public final u31 y(int i, TLRPC.Document document, ot otVar) {
         String M0;
         Context X = X();
-        stb stbVar = this.c;
-        b31 b31Var = new b31(X, stbVar);
+        hvb hvbVar = this.c;
+        b31 b31Var = new b31(X, hvbVar);
         b31Var.g(2131624283, 36, 36, new String[0]);
         b31Var.removeView(b31Var.b);
         om omVar = new om(b31Var.getContext());
@@ -1227,25 +1227,25 @@ public final class c41 {
         spannableString.setSpan(new pm(document, textPaint.getFontMetricsInt()), 0, spannableString.length(), 33);
         TextView textView = b31Var.b;
         if (i > 1) {
-            M0 = qf6.G(i, "SavedTagMessagesTagged", new Object[0]);
+            M0 = ag6.G(i, "SavedTagMessagesTagged", new Object[0]);
         } else {
-            M0 = qf6.M0(2131745590, null);
+            M0 = ag6.M0(2131745550, null);
         }
         textView.setText(new SpannableStringBuilder(M0).append((CharSequence) " ").append((CharSequence) spannableString));
         if (otVar != null) {
-            s31 s31Var = new s31(stbVar, X(), true);
-            s31Var.e(qf6.M0(2131743198, null));
+            s31 s31Var = new s31(hvbVar, X(), true);
+            s31Var.e(ag6.M0(2131743156, null));
             s31Var.b = otVar;
             b31Var.setButton(s31Var);
         }
-        b31Var.setTextColor(wtb.v0(wtb.yj, stbVar));
-        b31Var.addView(b31Var.b, sye.i(-2.0f, -2.0f, 8388627, 56.0f, 2.0f, 8.0f, 0.0f));
+        b31Var.setTextColor(lvb.v0(lvb.yj, hvbVar));
+        b31Var.addView(b31Var.b, j0f.i(-2.0f, -2.0f, 8388627, 56.0f, 2.0f, 8.0f, 0.0f));
         return b(b31Var, 2750);
     }
 
-    public c41(FrameLayout frameLayout, stb stbVar) {
+    public c41(FrameLayout frameLayout, hvb hvbVar) {
         this.b = frameLayout;
         this.a = null;
-        this.c = stbVar;
+        this.c = hvbVar;
     }
 }

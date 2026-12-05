@@ -7,24 +7,24 @@ import android.view.View;
 public final class jr3 extends View {
     public boolean a;
     public final Paint b;
-    public final stb c;
+    public final hvb c;
 
-    public jr3(Context context, stb stbVar) {
+    public jr3(Context context, hvb hvbVar) {
         super(context);
         this.b = new Paint();
-        this.c = stbVar;
+        this.c = hvbVar;
         setPadding(0, pl.M(8.0f), 0, pl.M(8.0f));
     }
 
     @Override
     public final void onDraw(Canvas canvas) {
         boolean z = this.a;
-        stb stbVar = this.c;
+        hvb hvbVar = this.c;
         Paint paint = this.b;
         if (z) {
-            paint.setColor(mo2.f(0.2f, -16777216, wtb.v0(wtb.lh, stbVar)));
+            paint.setColor(mo2.f(0.2f, -16777216, lvb.v0(lvb.lh, hvbVar)));
         } else {
-            paint.setColor(wtb.v0(wtb.d7, stbVar));
+            paint.setColor(lvb.v0(lvb.d7, hvbVar));
         }
         canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
     }

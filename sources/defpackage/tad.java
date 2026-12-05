@@ -1,83 +1,124 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class tad extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final vad d;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+public final class tad {
+    public static final tad b;
+    public final qad a;
 
-    public tad(vad vadVar, int i) {
-        super((byte) 1);
-        int size = vadVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = vadVar;
-            return;
+    static {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            b = pad.s;
+        } else if (i >= 30) {
+            b = oad.r;
+        } else {
+            b = qad.b;
         }
-        yt3.g(gaf.c(i, size, "index"));
-        throw null;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    public tad(WindowInsets windowInsets) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            this.a = new pad(this, windowInsets);
+        } else if (i >= 30) {
+            this.a = new oad(this, windowInsets);
+        } else if (i >= 29) {
+            this.a = new nad(this, windowInsets);
+        } else if (i >= 28) {
+            this.a = new mad(this, windowInsets);
+        } else {
+            this.a = new lad(this, windowInsets);
+        }
     }
 
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public static nu5 e(nu5 nu5Var, int i, int i2, int i3, int i4) {
+        int max = Math.max(0, nu5Var.a - i);
+        int max2 = Math.max(0, nu5Var.b - i2);
+        int max3 = Math.max(0, nu5Var.c - i3);
+        int max4 = Math.max(0, nu5Var.d - i4);
+        if (max == i && max2 == i2 && max3 == i3 && max4 == i4) {
+            return nu5Var;
+        }
+        return nu5.b(max, max2, max3, max4);
     }
 
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
+    public static tad h(View view, WindowInsets windowInsets) {
+        windowInsets.getClass();
+        tad tadVar = new tad(windowInsets);
+        if (view != null && view.isAttachedToWindow()) {
+            WeakHashMap weakHashMap = zoc.a;
+            tad a = soc.a(view);
+            qad qadVar = tadVar.a;
+            qadVar.r(a);
+            qadVar.d(view.getRootView());
+            qadVar.t(view.getWindowSystemUiVisibility());
+        }
+        return tadVar;
+    }
+
+    public final int a() {
+        return this.a.k().d;
+    }
+
+    public final int b() {
+        return this.a.k().a;
+    }
+
+    public final int c() {
+        return this.a.k().c;
+    }
+
+    public final int d() {
+        return this.a.k().b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        return false;
+        if (!(obj instanceof tad)) {
+            return false;
+        }
+        return Objects.equals(this.a, ((tad) obj).a);
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public final tad f(int i, int i2, int i3, int i4) {
+        jad fadVar;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 34) {
+            fadVar = new iad(this);
+        } else if (i5 >= 30) {
+            fadVar = new had(this);
+        } else if (i5 >= 29) {
+            fadVar = new gad(this);
+        } else {
+            fadVar = new fad(this);
         }
-        return false;
+        fadVar.g(nu5.b(i, i2, i3, i4));
+        return fadVar.b();
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+    public final WindowInsets g() {
+        qad qadVar = this.a;
+        if (qadVar instanceof kad) {
+            return ((kad) qadVar).c;
         }
-        w95.o();
         return null;
     }
 
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
+    public final int hashCode() {
+        qad qadVar = this.a;
+        if (qadVar == null) {
+            return 0;
         }
-        w95.o();
-        return null;
+        return qadVar.hashCode();
     }
 
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public tad() {
+        this.a = new qad(this);
     }
 }

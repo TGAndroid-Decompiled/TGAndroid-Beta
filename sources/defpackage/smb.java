@@ -1,24 +1,13 @@
 package defpackage;
-
-import android.os.Message;
-import java.util.ArrayList;
 public final class smb {
-    public Message a;
+    public final float a;
+    public final float b;
+    public final float c;
+    public float d;
 
-    public final void a() {
-        this.a = null;
-        ArrayList arrayList = tmb.b;
-        synchronized (arrayList) {
-            if (arrayList.size() < 50) {
-                arrayList.add(this);
-            }
-        }
-    }
-
-    public final void b() {
-        Message message = this.a;
-        message.getClass();
-        message.sendToTarget();
-        a();
+    public smb(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 }

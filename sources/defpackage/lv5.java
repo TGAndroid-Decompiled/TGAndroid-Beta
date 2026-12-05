@@ -1,33 +1,49 @@
 package defpackage;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-public abstract class lv5 {
-    public static final Charset a;
-    public static final byte[] b;
+import java.util.Iterator;
+public final class lv5 implements Iterator {
+    public final int a;
+    public final int b;
+    public boolean c;
+    public int d;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new lm2(bArr, 0, 0, false).e(0);
-        } catch (xv5 e) {
-            throw new IllegalArgumentException(e);
+    public lv5(int i, int i2, int i3) {
+        this.a = i3;
+        this.b = i2;
+        boolean z = false;
+        if (i3 <= 0 ? i >= i2 : i <= i2) {
+            z = true;
         }
+        this.c = z;
+        this.d = z ? i : i2;
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        h7d.j(str);
+    @Override
+    public final boolean hasNext() {
+        return this.c;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override
+    public final Object next() {
+        return Integer.valueOf(nextInt());
+    }
+
+    public final int nextInt() {
+        int i = this.d;
+        if (i == this.b) {
+            if (this.c) {
+                this.c = false;
+                return i;
+            }
+            ea5.o();
+            return 0;
+        }
+        this.d = this.a + i;
+        return i;
+    }
+
+    @Override
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

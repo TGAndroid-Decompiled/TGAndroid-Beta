@@ -1,29 +1,9 @@
 package defpackage;
 
-import android.content.Context;
 import android.view.View;
-public final class md6 extends bec {
-    public static final int b = 0;
-
-    static {
-        bec.h(new bec());
-    }
-
+public final class md6 extends yd3 {
     @Override
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((nd6) view).set((pd6) cecVar.H);
-    }
-
-    @Override
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new nd6(context);
-    }
-
-    @Override
-    public final boolean e(cec cecVar, cec cecVar2) {
-        if (cecVar.H == cecVar2.H) {
-            return true;
-        }
-        return false;
+    public final float A(View view) {
+        return 0.5f;
     }
 }

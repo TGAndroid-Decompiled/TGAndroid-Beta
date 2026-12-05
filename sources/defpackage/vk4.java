@@ -1,72 +1,48 @@
 package defpackage;
 
-import android.hardware.fingerprint.FingerprintManager;
-import java.lang.ref.WeakReference;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
-public final class vk4 extends FingerprintManager.AuthenticationCallback {
-    public final rfd a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+public final class vk4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final TLRPC.MessagesFilter e;
+    public TLObject f;
+    public tk4 g;
+    public boolean h;
 
-    public vk4(rfd rfdVar) {
-        this.a = rfdVar;
+    public vk4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    @Override
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        ((t50) this.a.a).c.a(i, charSequence);
-    }
-
-    @Override
-    public final void onAuthenticationFailed() {
-        WeakReference weakReference = ((t50) this.a.a).c.a;
-        if (weakReference.get() != null && ((lk0) weakReference.get()).l) {
-            lk0 lk0Var = (lk0) weakReference.get();
-            sn7 sn7Var = lk0Var.s;
-            if (sn7Var == null) {
-                sn7Var = new sn7();
-                lk0Var.s = sn7Var;
-            }
-            lk0.f(sn7Var, Boolean.TRUE);
+    public final boolean a() {
+        byte b = this.d;
+        if (b == 0 || b == 1 || b == 2 || b == 3 || b == 5) {
+            return true;
         }
+        return false;
     }
 
-    @Override
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        WeakReference weakReference = ((t50) this.a.a).c.a;
-        if (weakReference.get() != null) {
-            lk0 lk0Var = (lk0) weakReference.get();
-            sn7 sn7Var = lk0Var.r;
-            if (sn7Var == null) {
-                sn7Var = new sn7();
-                lk0Var.r = sn7Var;
+    public final boolean b(vk4 vk4Var) {
+        if (this.d != vk4Var.d) {
+            if (a() && vk4Var.a()) {
+                return true;
             }
-            lk0.f(sn7Var, charSequence);
+            return false;
         }
+        return true;
     }
 
-    @Override
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        rfd rfdVar = this.a;
-        oo3 f = wk4.f(wk4.b(authenticationResult));
-        rfdVar.getClass();
-        gk0 gk0Var = null;
-        if (f != null) {
-            Cipher cipher = (Cipher) f.c;
-            if (cipher != null) {
-                gk0Var = new gk0(cipher);
-            } else {
-                Signature signature = (Signature) f.b;
-                if (signature != null) {
-                    gk0Var = new gk0(signature);
-                } else {
-                    Mac mac = (Mac) f.d;
-                    if (mac != null) {
-                        gk0Var = new gk0(mac);
-                    }
-                }
-            }
-        }
-        ((t50) rfdVar.a).c.b(new fk0(gk0Var, 2));
+    public vk4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = messagesFilter;
+        this.d = i3;
     }
 }

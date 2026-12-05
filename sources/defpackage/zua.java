@@ -1,121 +1,34 @@
 package defpackage;
 
-import java.util.Iterator;
-public final class zua implements Iterator {
-    public String b;
-    public final CharSequence c;
-    public final bl1 d;
-    public final v59 h;
-    public int a = 2;
-    public int e = 0;
-    public int f = Integer.MAX_VALUE;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
+public final class zua extends h96 {
+    public final lyc r;
 
-    public zua(v59 v59Var, up4 up4Var, CharSequence charSequence) {
-        this.h = v59Var;
-        this.d = (bl1) up4Var.b;
-        this.c = charSequence;
+    public zua(lyc lycVar, Context context) {
+        super(context);
+        this.r = lycVar;
     }
 
     @Override
-    public final boolean hasNext() {
-        boolean z;
-        String str;
-        int i;
-        if (this.a != 4) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.p(z);
-        int F = op8.F(this.a);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.a = 4;
-            int i2 = this.e;
-            while (true) {
-                int i3 = this.e;
-                if (i3 != -1) {
-                    el1 el1Var = (el1) this.h.b;
-                    CharSequence charSequence = this.c;
-                    int length = charSequence.length();
-                    v2f.m(i3, length);
-                    while (true) {
-                        if (i3 < length) {
-                            if (el1Var.b(charSequence.charAt(i3))) {
-                                break;
-                            }
-                            i3++;
-                        } else {
-                            i3 = -1;
-                            break;
-                        }
-                    }
-                    if (i3 == -1) {
-                        i3 = charSequence.length();
-                        this.e = -1;
-                        i = -1;
-                    } else {
-                        i = i3 + 1;
-                        this.e = i;
-                    }
-                    if (i == i2) {
-                        int i4 = i + 1;
-                        this.e = i4;
-                        if (i4 > charSequence.length()) {
-                            this.e = -1;
-                        }
-                    } else {
-                        bl1 bl1Var = this.d;
-                        if (i2 < i3) {
-                            charSequence.charAt(i2);
-                            bl1Var.getClass();
-                            charSequence.charAt(i3 - 1);
-                            bl1Var.getClass();
-                        }
-                        int i5 = this.f;
-                        if (i5 == 1) {
-                            i3 = charSequence.length();
-                            this.e = -1;
-                            if (i3 > i2) {
-                                charSequence.charAt(i3 - 1);
-                                bl1Var.getClass();
-                            }
-                        } else {
-                            this.f = i5 - 1;
-                        }
-                        str = charSequence.subSequence(i2, i3).toString();
-                    }
-                } else {
-                    this.a = 3;
-                    str = null;
-                    break;
-                }
-            }
-            this.b = str;
-            if (this.a != 3) {
-                this.a = 1;
-                return true;
+    public final void g(View view, pe9 pe9Var) {
+        wa waVar = this.r.a;
+        if (waVar != null) {
+            fe9 layoutManager = waVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, fe9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                pe9Var.b(i, i2, m, this.j);
             }
         }
-        return false;
     }
 
     @Override
-    public final Object next() {
-        if (hasNext()) {
-            this.a = 2;
-            String str = this.b;
-            this.b = null;
-            return str;
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final void remove() {
-        throw new UnsupportedOperationException();
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

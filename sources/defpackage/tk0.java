@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.graphics.Bitmap;
-public final class tk0 extends ub3 {
+public final class tk0 extends tb3 {
     public Bitmap a;
     public final vk0 b;
 

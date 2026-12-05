@@ -1,21 +1,37 @@
 package defpackage;
 
-import java.util.Arrays;
-public final class kl7 {
-    public float a;
-    public float[] b;
-    public int[] c;
-    public boolean d;
-    public int[] e;
-    public float f;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+public final class kl7 extends FutureTask {
+    public final ay a;
 
-    public final String toString() {
-        String str;
-        if (this.d) {
-            str = "columns ";
-        } else {
-            str = "rows ";
+    public kl7(ay ayVar, jl7 jl7Var) {
+        super(jl7Var);
+        this.a = ayVar;
+    }
+
+    @Override
+    public final void done() {
+        ay ayVar = this.a;
+        AtomicBoolean atomicBoolean = ayVar.d;
+        try {
+            Object obj = get();
+            if (!atomicBoolean.get()) {
+                ayVar.b(obj);
+            }
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (!atomicBoolean.get()) {
+                ayVar.b(null);
+            }
+        } catch (ExecutionException e2) {
+            ucc.g("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            ucc.g("An error occurred while executing doInBackground()", th);
         }
-        return str + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
     }
 }

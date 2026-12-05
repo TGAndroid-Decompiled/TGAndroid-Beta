@@ -1,29 +1,43 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
 public final class cj7 implements Runnable {
-    public final pj7 a;
-    public final String b;
-    public final long c;
-    public final TLRPC.Reaction d;
-    public final short e;
-    public final int f;
-    public final boolean h;
-    public final nic n;
+    public final byte a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    public cj7(pj7 pj7Var, String str, long j, TLRPC.Reaction reaction, int i, int i2, boolean z, nic nicVar) {
-        this.a = pj7Var;
-        this.b = str;
-        this.c = j;
-        this.d = reaction;
-        this.e = i;
-        this.f = i2;
-        this.h = z;
-        this.n = nicVar;
+    public cj7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.cj7.run():void");
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((ak7) obj).D1(i4, i3, i2, i);
+                return;
+            default:
+                mub mubVar = (mub) obj;
+                mubVar.J = null;
+                mubVar.h = i4;
+                mubVar.n = i3;
+                mubVar.e = i2;
+                mubVar.f = i;
+                mubVar.g();
+                mubVar.requestLayout();
+                return;
+        }
     }
 }

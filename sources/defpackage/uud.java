@@ -1,11 +1,10 @@
 package defpackage;
-public final class uud {
-    public static final uud b = new uud(new tud("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final uud c = new uud(new tud("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+public final class uud extends acd {
+    public final ekf b;
 
-    public uud(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public uud(ekf ekfVar) {
+        super((byte) 3, false);
+        attachInterface(this, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideServiceCallback");
+        this.b = ekfVar;
     }
 }

@@ -1,6 +1,11 @@
 package defpackage;
-public final class p4c {
-    public int a;
-    public int b;
-    public int c;
+
+import android.widget.FrameLayout;
+import android.widget.TextView;
+public final class p4c extends FrameLayout {
+    public TextView a;
+
+    public void setMessageText(String str) {
+        this.a.setText(str);
+    }
 }

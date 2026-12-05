@@ -16,14 +16,14 @@ public final class bu2 extends rt2 {
         }
         r(z, Long.valueOf(j));
         final long j2 = this.d;
-        ?? cm6Var = new cm6(s(), new LongSupplier() {
+        ?? mm6Var = new mm6(s(), new LongSupplier() {
             @Override
             public final long getAsLong() {
                 return j2;
             }
         }, this.e, this.f, this.a);
-        q(fu2Var, cm6Var);
-        return cm6Var;
+        q(fu2Var, mm6Var);
+        return mm6Var;
     }
 
     public final void v() {

@@ -1,21 +1,38 @@
 package defpackage;
 
-import android.view.View;
-import android.view.WindowInsets;
-public abstract class dnc {
-    public static d9d a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        d9d h = d9d.h(null, rootWindowInsets);
-        a9d a9dVar = h.a;
-        a9dVar.r(h);
-        a9dVar.d(view.getRootView());
-        return h;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
+public final class dnc implements Runnable {
+    public final byte a;
+    public final VideoPlayerHolderBase b;
+
+    public dnc(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    @Override
+    public final void run() {
+        byte b = this.a;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                VideoPlayerHolderBase.k(videoPlayerHolderBase);
+                return;
+            case 1:
+                VideoPlayerHolderBase.j(videoPlayerHolderBase);
+                return;
+            case 2:
+                VideoPlayerHolderBase.h(videoPlayerHolderBase);
+                return;
+            case 3:
+                VideoPlayerHolderBase.g(videoPlayerHolderBase);
+                return;
+            case 4:
+                VideoPlayerHolderBase.a(videoPlayerHolderBase);
+                return;
+            default:
+                VideoPlayerHolderBase.f(videoPlayerHolderBase);
+                return;
+        }
     }
 }

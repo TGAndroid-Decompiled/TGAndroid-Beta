@@ -1,171 +1,85 @@
 package defpackage;
 
-import android.app.Dialog;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-public final class jz7 extends Dialog implements oo5 {
-    public final ActionBarLayout a;
-    public final FrameLayout b;
-    public final e48 c;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+public final class jz7 implements fkc {
+    public final int a;
+    public final TL_stars.TL_starGiftUnique b;
+    public final TLRPC.InputPeer c;
+    public final TLRPC.TL_textWithEntities d;
+    public final boolean e;
+    public final long f;
+    public final ty7 g;
+    public final Context h;
+    public final long i;
+    public final hvb j;
+    public final bza k;
+    public final c41 l;
+    public final cza m;
+    public final dza n;
+    public final long o;
 
-    public jz7(Context context) {
-        super(context, 2131755352);
-        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
-        this.a = actionBarLayout;
-        actionBarLayout.setFragmentStack(new ArrayList());
-        po5 po5Var = new po5(new pv0(this, (byte) 7));
-        po5Var.c = true;
-        actionBarLayout.R(po5Var);
-        actionBarLayout.setDelegate(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
-        if (pl.Q1() && !pl.E && !pl.P1()) {
-            frameLayout.setBackgroundColor(-1728053248);
-            frameLayout.setOnClickListener(new ov7(this, (byte) 1));
-            actionBarLayout.setRemoveActionBarExtraHeight(true);
-            ys9.b(actionBarLayout.getView());
-        }
-        e48 e48Var = new e48(context);
-        this.c = e48Var;
-        frameLayout.addView(e48Var, sye.c(-1.0f, -1));
-        setContentView(frameLayout);
-    }
-
-    public final void c(e eVar) {
-        boolean z;
-        if (pl.Q1() && !pl.E && !pl.P1()) {
-            z = true;
-        } else {
-            z = false;
-        }
-        this.a.T(eVar, z);
+    public jz7(int i, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.InputPeer inputPeer, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, long j, ty7 ty7Var, Context context, long j2, hvb hvbVar, bza bzaVar, c41 c41Var, cza czaVar, dza dzaVar, long j3) {
+        this.a = i;
+        this.b = tL_starGiftUnique;
+        this.c = inputPeer;
+        this.d = tL_textWithEntities;
+        this.e = z;
+        this.f = j;
+        this.g = ty7Var;
+        this.h = context;
+        this.i = j2;
+        this.j = hvbVar;
+        this.k = bzaVar;
+        this.l = c41Var;
+        this.m = czaVar;
+        this.n = dzaVar;
+        this.o = j3;
     }
 
     @Override
-    public final void e(int[] iArr) {
-        if (pl.Q1() && !pl.E && !pl.P1()) {
-            iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(530.0f), View.MeasureSpec.getSize(iArr[0])), 1073741824);
-            iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(pl.M(528.0f), View.MeasureSpec.getSize(iArr[1])), 1073741824);
-        }
-    }
-
-    @Override
-    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
-        return true;
-    }
-
-    @Override
-    public final boolean j() {
-        return false;
-    }
-
-    @Override
-    public final boolean k(ActionBarLayout actionBarLayout) {
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
-        }
-        return true;
-    }
-
-    @Override
-    public final boolean l(ActionBarLayout actionBarLayout, po5 po5Var) {
-        e eVar = po5Var.a;
-        return true;
-    }
-
-    @Override
-    public final void onBackPressed() {
-        if (this.c.getVisibility() == 0) {
-            if (getOwnerActivity() != null) {
-                getOwnerActivity().finish();
-                return;
+    public final void a(Object obj) {
+        final fkc fkcVar = (fkc) obj;
+        final long j = this.f;
+        final ty7 ty7Var = this.g;
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.b;
+        final Context context = this.h;
+        final int i = this.a;
+        final long j2 = this.i;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.d;
+        final boolean z = this.e;
+        final hvb hvbVar = this.j;
+        final bza bzaVar = this.k;
+        final c41 c41Var = this.l;
+        final cza czaVar = this.m;
+        final dza dzaVar = this.n;
+        final long j3 = this.o;
+        pz7.s(i, tL_starGiftUnique, this.c, tL_textWithEntities, z, j, null, new yjc() {
+            @Override
+            public final void a(Object obj2, Object obj3) {
+                t65 t65Var = (t65) obj2;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj3;
+                fkc fkcVar2 = fkcVar;
+                if (t65Var != null && t65Var.b == j) {
+                    fkcVar2.a(t65Var);
+                    return;
+                }
+                fkcVar2.a(null);
+                ty7 ty7Var2 = ty7Var;
+                Context context2 = context;
+                int i2 = i;
+                hvb hvbVar2 = hvbVar;
+                if (t65Var == null && (tL_error == null || !"STARGIFT_ONCHAIN_PRICE_CHANGED".equals(tL_error.text))) {
+                    pz7.x(context2, i2, hvbVar2, ty7Var2.j(), tL_error, j3);
+                    return;
+                }
+                ty7Var2.dismiss();
+                String M0 = ag6.M0(2131749379, null);
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                pz7.w(tL_starGiftUnique2, M0);
+                pz7.e(context2, i2, tL_starGiftUnique2, j2, tL_textWithEntities, z, hvbVar2, bzaVar, c41Var, czaVar, dzaVar);
             }
-            return;
-        }
-        ActionBarLayout actionBarLayout = this.a;
-        actionBarLayout.G();
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
-        }
-    }
-
-    @Override
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(2131755178);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        boolean z = true;
-        if (i >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        FrameLayout frameLayout = this.b;
-        frameLayout.setSystemUiVisibility(1280);
-        frameLayout.setOnApplyWindowInsetsListener(new gt((byte) 2));
-        if (i >= 26) {
-            if (mo2.h(wtb.w0(null, wtb.d6, true)) < 0.9d) {
-                z = false;
-            }
-            pl.k3(this, z);
-        }
-    }
-
-    @Override
-    public final void onStart() {
-        super.onStart();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.add(this.c);
-        }
-    }
-
-    @Override
-    public final void onStop() {
-        super.onStop();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.remove(this.c);
-        }
-    }
-
-    @Override
-    public final void a(float f) {
-    }
-
-    @Override
-    public final void b(ActionBarLayout actionBarLayout, boolean z) {
+        });
     }
 }

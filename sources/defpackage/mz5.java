@@ -1,30 +1,24 @@
 package defpackage;
-public final class mz5 extends qj9 implements bv4 {
-    public lr7 b;
-    public oi2 c;
-    public byte d;
-    public Object e;
-    public final qz5 f;
 
-    public mz5(xy2 xy2Var, qz5 qz5Var) {
-        super(2, xy2Var);
-        this.f = qz5Var;
-    }
+import java.util.concurrent.CancellationException;
+public interface mz5 extends hz2 {
+    mi2 attachChild(pi2 pi2Var);
 
-    @Override
-    public final xy2 create(Object obj, xy2 xy2Var) {
-        mz5 mz5Var = new mz5(xy2Var, this.f);
-        mz5Var.e = obj;
-        return mz5Var;
-    }
+    void cancel(CancellationException cancellationException);
 
-    @Override
-    public final Object invoke(Object obj, Object obj2) {
-        return ((mz5) create((tda) obj, (xy2) obj2)).invokeSuspend(gfc.a);
-    }
+    CancellationException getCancellationException();
 
-    @Override
-    public final java.lang.Object invokeSuspend(java.lang.Object r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.mz5.invokeSuspend(java.lang.Object):java.lang.Object");
-    }
+    zea getChildren();
+
+    gr3 invokeOnCompletion(vu4 vu4Var);
+
+    gr3 invokeOnCompletion(boolean z, boolean z2, vu4 vu4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(wy2 wy2Var);
+
+    boolean start();
 }

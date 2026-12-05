@@ -1,41 +1,47 @@
 package defpackage;
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
-public final class nlb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final byte a = 0;
-    public Object b;
-    public Object c;
+import java.util.Arrays;
+public final class nlb {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
 
-    public nlb(m67 m67Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = m67Var;
-        this.b = onMenuItemClickListener;
+    public nlb(i10 i10Var) {
+        this.a = i10Var.a;
+        this.b = i10Var.b;
+        this.c = i10Var.c;
     }
 
-    @Override
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    knb.h(e);
+    public final kpf a() {
+        rn2 rn2Var = new rn2((byte) 22, false);
+        Boolean bool = Boolean.FALSE;
+        rn2Var.b = bool;
+        rn2Var.c = Boolean.valueOf(this.a);
+        rn2Var.d = Boolean.valueOf(this.b);
+        rn2Var.e = bool;
+        rn2Var.f = Boolean.valueOf(this.c);
+        return new kpf(rn2Var);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof nlb) {
+                nlb nlbVar = (nlb) obj;
+                if (this.a == nlbVar.a && this.b == nlbVar.b && this.c == nlbVar.c && k3f.a(null, null)) {
+                    return true;
                 }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((m67) this.c).f(menuItem));
+                return false;
+            }
+            return false;
         }
+        return true;
     }
 
-    public nlb() {
+    public final int hashCode() {
+        Boolean valueOf = Boolean.valueOf(this.a);
+        Boolean valueOf2 = Boolean.valueOf(this.b);
+        Boolean valueOf3 = Boolean.valueOf(this.c);
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
     }
 }

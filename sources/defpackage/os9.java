@@ -1,104 +1,102 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-public final class os9 extends w7b {
-    public float d;
-    public final Paint f;
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public int e = 1;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_iv;
+public final class os9 extends FrameLayout {
+    public final tm9 a;
+    public TL_iv.pageTableCell b;
 
-    public os9(boolean z) {
-        if (z) {
-            this.f = new Paint(1);
-        }
+    public os9(Context context, hvb hvbVar) {
+        super(context);
+        tm9 tm9Var = new tm9(context, hvbVar);
+        this.a = tm9Var;
+        tm9Var.setTextSize(1, Math.max(8, tla.R0 - 2));
+        tm9Var.setAllowNewlines(true);
+        setCompact(false);
+        addView(tm9Var, j0f.e(-1, -2, 51));
     }
 
-    @Override
-    public final void b(int i) {
-        Paint paint = this.f;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override
-    public final void draw(Canvas canvas) {
-        float f;
-        Paint paint = this.f;
-        if (paint == null) {
-            paint = wtb.c2;
-        }
-        paint.setAlpha(((int) (this.d * 200.0f)) + 55);
-        float M = pl.M(6.0f);
-        if (this.a) {
-            f = 8.0f;
+    public final void a() {
+        int i;
+        int i2;
+        int i3;
+        tm9 tm9Var = this.a;
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) tm9Var.getLayoutParams();
+        TL_iv.pageTableCell pagetablecell = this.b;
+        if (pagetablecell.align_right) {
+            i = 5;
+        } else if (pagetablecell.align_center) {
+            i = 1;
         } else {
-            f = 9.0f;
+            i = 3;
         }
-        canvas.drawCircle(M, pl.M(f), pl.M(4.0f), paint);
-        if (this.c) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.b;
-            this.b = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f2 = this.d;
-            int i = this.e;
-            float f3 = (((float) (i * j)) / 400.0f) + f2;
-            this.d = f3;
-            if (i > 0 && f3 >= 1.0f) {
-                this.e = -1;
-                this.d = 1.0f;
-            } else if (i < 0 && f3 <= 0.0f) {
-                this.e = 1;
-                this.d = 0.0f;
-            }
-            a();
+        if (pagetablecell.valign_middle) {
+            i2 = i | 16;
+        } else if (pagetablecell.valign_bottom) {
+            i2 = i | 80;
+        } else {
+            i2 = i | 48;
         }
+        layoutParams.gravity = i2;
+        tm9Var.setLayoutParams(layoutParams);
+        TL_iv.pageTableCell pagetablecell2 = this.b;
+        if (pagetablecell2.align_right) {
+            i3 = 53;
+        } else if (pagetablecell2.align_center) {
+            i3 = 49;
+        } else {
+            i3 = 51;
+        }
+        tm9Var.setGravity(i3);
+        tm9Var.setTypeface(null);
+    }
+
+    public final void b(org.telegram.tgnet.tl.TL_iv.pageTableCell r4) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.os9.b(org.telegram.tgnet.tl.TL_iv$pageTableCell):void");
     }
 
     @Override
-    public final void e() {
-        this.c = false;
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        tm9 tm9Var = this.a;
+        if (tm9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            boolean z2 = false;
+            if (x >= tm9Var.getLeft() && x < tm9Var.getRight()) {
+                z = true;
+            } else {
+                z = false;
+            }
+            if (y < tm9Var.getTop() || y >= tm9Var.getBottom()) {
+                z2 = true;
+            }
+            if (z && z2 && tm9Var.getHeight() > 0) {
+                float max = Math.max(0.0f, Math.min(y - tm9Var.getTop(), tm9Var.getHeight() - 1));
+                MotionEvent obtain = MotionEvent.obtain(motionEvent);
+                obtain.setLocation(x - tm9Var.getLeft(), max);
+                boolean onTouchEvent = tm9Var.onTouchEvent(obtain);
+                obtain.recycle();
+                return onTouchEvent;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override
-    public final int getIntrinsicHeight() {
-        return pl.M(10.0f);
+    public void setCompact(boolean z) {
+        tm9 tm9Var = this.a;
+        if (z) {
+            tm9Var.setPadding(pl.M(5.0f), pl.M(5.0f), pl.M(5.0f), pl.M(5.0f));
+            tm9Var.setMinHeight(pl.M(18.0f));
+            return;
+        }
+        tm9Var.setPadding(pl.M(12.0f), pl.M(8.0f), pl.M(12.0f), pl.M(9.0f));
+        tm9Var.setMinHeight(pl.M(36.0f));
     }
 
-    @Override
-    public final int getIntrinsicWidth() {
-        return pl.M(12.0f);
-    }
-
-    @Override
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setLocked(boolean z) {
+        this.a.setLocked(z);
     }
 }

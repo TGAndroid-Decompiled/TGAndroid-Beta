@@ -1,46 +1,29 @@
 package defpackage;
-public final class sd6 extends td6 implements d76 {
-    public final g76 e;
-    public final sn7 f;
 
-    public sd6(sn7 sn7Var, g76 g76Var, aw7 aw7Var) {
-        super(sn7Var, aw7Var);
-        this.f = sn7Var;
-        this.e = g76Var;
+import android.content.Context;
+import android.view.View;
+public final class sd6 extends qfc {
+    public static final int b = 0;
+
+    static {
+        qfc.h(new qfc());
     }
 
     @Override
-    public final void b(g76 g76Var, w66 w66Var) {
-        g76 g76Var2 = this.e;
-        x66 x66Var = g76Var2.m().b;
-        if (x66Var == x66.a) {
-            this.f.h(this.a);
-            return;
-        }
-        x66 x66Var2 = null;
-        while (x66Var2 != x66Var) {
-            a(e());
-            x66Var2 = x66Var;
-            x66Var = g76Var2.m().b;
-        }
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        ((td6) view).set((yd6) rfcVar.H);
     }
 
     @Override
-    public final void c() {
-        this.e.m().b(this);
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
+        td6 td6Var = new td6(i, context, false);
+        td6Var.setLayoutParams(new ge9(-2, -2));
+        return td6Var;
     }
 
     @Override
-    public final boolean d(g76 g76Var) {
-        if (this.e == g76Var) {
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public final boolean e() {
-        if (this.e.m().b.compareTo(x66.d) >= 0) {
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.H == rfcVar2.H) {
             return true;
         }
         return false;

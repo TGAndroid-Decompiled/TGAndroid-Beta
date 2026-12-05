@@ -5,7 +5,7 @@ import android.util.Log;
 import android.util.Pair;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
-public final class rh0 extends le9 {
+public final class rh0 extends qf9 {
     @Override
     public final void handleMessage(Message message) {
         int i = message.what;
@@ -21,12 +21,12 @@ public final class rh0 extends le9 {
             return;
         }
         Pair pair = (Pair) message.obj;
-        sgf sgfVar = (sgf) pair.first;
-        tj9 tj9Var = (tj9) pair.second;
+        hif hifVar = (hif) pair.first;
+        zk9 zk9Var = (zk9) pair.second;
         try {
-            sgfVar.a(tj9Var);
+            hifVar.a(zk9Var);
         } catch (RuntimeException e) {
-            BasePendingResult.m(tj9Var);
+            BasePendingResult.m(zk9Var);
             throw e;
         }
     }

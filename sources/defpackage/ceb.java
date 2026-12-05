@@ -1,40 +1,25 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-public final class ceb extends FrameLayout {
-    private final Path a;
-    public final RectF b;
-    public final feb c;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
+public final class ceb {
+    public int a;
+    public View b;
 
-    public ceb(feb febVar, Context context) {
-        super(context);
-        this.c = febVar;
-        this.a = new Path();
-        this.b = new RectF();
+    public ceb() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.rewind();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        this.a.addRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), Path.Direction.CW);
-        deb debVar = this.c.f;
-        if (debVar != null) {
-            debVar.setMaxWidth(getMeasuredWidth() - pl.M(32.0f));
-        }
+    public final void a(long j, View view, aeb aebVar) {
+        int i = nic.t0;
+        this.a = i;
+        this.b = view;
+        kh7 s1 = kh7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = kh7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new nt2(this, j, view, aebVar, s1, (byte) 3));
     }
 }

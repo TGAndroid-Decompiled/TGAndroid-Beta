@@ -1,102 +1,79 @@
 package defpackage;
 
-import android.content.Context;
-import android.util.SparseArray;
 import android.util.SparseIntArray;
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-public final class lq1 extends tz7 {
+public final class lq1 implements tpc {
+    public final AtomicBoolean a;
+    public final LinearLayout b;
     public final int c;
-    public final SparseArray d;
-    public final boolean e;
-    public final List f;
-    public final u87 g;
-    public final l89 h;
-    public final u87 i;
-    public final SparseIntArray j;
-    public final int k;
-    public final goc l;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout m;
-    public final int[] n;
-    public final int o;
-    public final cw1 p;
+    public final HorizontalScrollView d;
+    public final SparseIntArray e;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final int[] g;
 
-    public lq1(cw1 cw1Var, int i, SparseArray sparseArray, boolean z, List list, u87 u87Var, l89 l89Var, u87 u87Var2, SparseIntArray sparseIntArray, int i2, goc gocVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr, int i3) {
-        this.p = cw1Var;
+    public lq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
         this.c = i;
-        this.d = sparseArray;
-        this.e = z;
-        this.f = list;
-        this.g = u87Var;
-        this.h = l89Var;
-        this.i = u87Var2;
-        this.j = sparseIntArray;
-        this.k = i2;
-        this.l = gocVar;
-        this.m = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.n = iArr;
-        this.o = i3;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
     @Override
-    public final void a(goc gocVar, Object obj) {
-        gocVar.removeView((View) obj);
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
     }
 
     @Override
-    public final int b() {
-        return this.c;
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        SparseIntArray sparseIntArray;
+        float f2;
+        if (!this.a.get()) {
+            float f3 = -1.0f;
+            float f4 = -1.0f;
+            int i3 = 0;
+            while (true) {
+                LinearLayout linearLayout = this.b;
+                int childCount = linearLayout.getChildCount();
+                horizontalScrollView = this.d;
+                if (i3 >= childCount) {
+                    break;
+                }
+                ia9 ia9Var = (ia9) linearLayout.getChildAt(i3);
+                if (i3 == i) {
+                    f2 = 1.0f - f;
+                } else if (i3 == (i + 1) % this.c) {
+                    f2 = f;
+                } else {
+                    f2 = 0.0f;
+                }
+                ia9Var.setOutlineProgress(f2);
+                if (i3 == i) {
+                    f3 = ia9Var.getX() - ((horizontalScrollView.getWidth() - ia9Var.getWidth()) / 2.0f);
+                }
+                if (i3 == i + 1) {
+                    f4 = ia9Var.getX() - ((horizontalScrollView.getWidth() - ia9Var.getWidth()) / 2.0f);
+                }
+                i3++;
+            }
+            if (f3 != -1.0f && f4 != -1.0f) {
+                horizontalScrollView.setScrollX((int) tg4.A(f4, f3, f, f3));
+            }
+            int i4 = this.e.get(i, 0);
+            this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * i4)), false);
+        }
     }
 
     @Override
-    public final Object e(goc gocVar, int i) {
-        int i2;
-        TLRPC.ReactionCount reactionCount;
-        int i3;
-        SparseArray sparseArray = this.d;
-        View view = (View) sparseArray.get(i);
-        if (view != null) {
-            gocVar.addView(view);
-            return view;
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
         }
-        if (this.e) {
-            i2 = i - 1;
-        } else {
-            i2 = i;
-        }
-        if (i2 >= 0) {
-            reactionCount = (TLRPC.ReactionCount) this.f.get(i2);
-        } else {
-            reactionCount = null;
-        }
-        TLRPC.ReactionCount reactionCount2 = reactionCount;
-        Context context = gocVar.getContext();
-        cw1 cw1Var = this.p;
-        aw1 aw1Var = cw1Var.Da;
-        i3 = ((e) cw1Var).currentAccount;
-        y89 y89Var = new y89(context, aw1Var, i3, this.g, reactionCount2, true);
-        l89 l89Var = this.h;
-        y89Var.d(l89Var.getSeenUsers());
-        y89Var.H = new se1(this, (byte) 7);
-        y89Var.F = new g11(this, this.i, (byte) 16);
-        y89Var.E = new on0(this.j, i, this.k, this.l, this.m, this.n);
-        if (i2 < 0) {
-            y89Var.setPredictiveCount(this.o);
-            l89Var.setSeenCallback(new tw(y89Var, (byte) 3));
-        }
-        gocVar.addView(y89Var);
-        sparseArray.put(i, y89Var);
-        return y89Var;
-    }
-
-    @Override
-    public final boolean f(View view, Object obj) {
-        if (view == obj) {
-            return true;
-        }
-        return false;
     }
 }

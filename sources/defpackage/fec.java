@@ -1,56 +1,38 @@
 package defpackage;
+public final class fec {
+    public static fec d;
+    public long a;
+    public long b;
+    public boolean c;
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-public final class fec extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final psb e;
-
-    public fec(CharSequence charSequence, int i, int i2, byte b, psb psbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = psbVar;
-    }
-
-    public final void a() {
-        pl.g(this.a.subSequence(this.b, this.c).toString());
-    }
-
-    @Override
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(pl.M(mka.R0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(wtb.w0(null, wtb.Wc, false));
+    public final void a(double d2, double d3, long j) {
+        float f;
+        float f2;
+        double d4;
+        double d5 = (0.01720197f * (((float) (j - 946728000000L)) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(f2 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * f2) * 3.4906598739326E-4d) + (Math.sin(d5) * 0.03341960161924362d) + d5 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d5) * 0.0053d) + ((float) Math.round((f - 9.0E-4f) - d4)) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d6 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d6))) / (Math.cos(asin) * Math.cos(d6));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
+        } else if (sin3 <= -1.0d) {
+            this.c = false;
+            this.a = -1L;
+            this.b = -1L;
         } else {
-            textPaint.setColor(wtb.w0(null, wtb.Vc, false));
-        }
-        psb psbVar = this.e;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-            return;
-        }
-        textPaint.setTypeface(Typeface.MONOSPACE);
-        textPaint.setUnderlineText(false);
-    }
-
-    @Override
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(pl.M(mka.R0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        psb psbVar = this.e;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round < j && this.a > j) {
+                this.c = false;
+            } else {
+                this.c = true;
+            }
         }
     }
 }

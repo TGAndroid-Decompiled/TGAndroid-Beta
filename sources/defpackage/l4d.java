@@ -1,187 +1,59 @@
 package defpackage;
 
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-public final class l4d implements Runnable {
-    public final byte a;
-    public final ka4 b;
+import java.util.List;
+public final class l4d implements ea4 {
+    public ga4 a;
+    public j9c b;
+    public byte c;
+    public long d;
+    public j4d e;
+    public int f;
+    public long g;
 
-    public l4d(ka4 ka4Var, byte b) {
-        this.a = b;
-        this.b = ka4Var;
+    @Override
+    public final int b(defpackage.fa4 r26, defpackage.u21 r27) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.l4d.b(fa4, u21):int");
     }
 
     @Override
-    public final void run() {
-        byte b = this.a;
-        final ka4 ka4Var = this.b;
-        switch (b) {
-            case 0:
-                if (!ka4Var.c) {
-                    ka4Var.c = true;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    final ArrayList arrayList = new ArrayList();
-                    for (o4d o4dVar : ((HashMap) ka4Var.d).values()) {
-                        if (!TextUtils.isEmpty(o4dVar.b) && currentTimeMillis - o4dVar.a <= 604800000) {
-                            arrayList.add(0, o4dVar);
-                            if (arrayList.size() >= 100) {
-                                Utilities.e.b(new Runnable() {
-                                    @Override
-                                    public final void run() {
-                                        byte b2 = r3;
-                                        ArrayList arrayList2 = arrayList;
-                                        ka4 ka4Var2 = ka4Var;
-                                        switch (b2) {
-                                            case 0:
-                                                for (int i = 0; i < arrayList2.size(); i++) {
-                                                    o4d o4dVar2 = (o4d) arrayList2.get(i);
-                                                    ((HashMap) ka4Var2.d).put(o4dVar2.b, o4dVar2);
-                                                }
-                                                ka4Var2.a = true;
-                                                ka4Var2.b = false;
-                                                return;
-                                            default:
-                                                File file = new File(qe4.A(4), "webmetacache.dat");
-                                                if (!file.exists()) {
-                                                    try {
-                                                        file.createNewFile();
-                                                    } catch (Exception e) {
-                                                        ve4.g(e, true);
-                                                        ka4Var2.c = false;
-                                                        return;
-                                                    }
-                                                }
-                                                n4d n4dVar = new n4d();
-                                                n4dVar.a.addAll(arrayList2);
-                                                SerializedData serializedData = new SerializedData(n4dVar.getObjectSize());
-                                                n4dVar.serializeToStream(serializedData);
-                                                try {
-                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                                    fileOutputStream.write(serializedData.toByteArray());
-                                                    fileOutputStream.close();
-                                                } catch (Exception e2) {
-                                                    ve4.g(e2, true);
-                                                }
-                                                pl.e3(new l4d(ka4Var2, (byte) 2));
-                                                return;
-                                        }
-                                    }
-                                });
-                                return;
-                            }
-                        }
-                    }
-                    Utilities.e.b(new Runnable() {
-                        @Override
-                        public final void run() {
-                            byte b2 = r3;
-                            ArrayList arrayList2 = arrayList;
-                            ka4 ka4Var2 = ka4Var;
-                            switch (b2) {
-                                case 0:
-                                    for (int i = 0; i < arrayList2.size(); i++) {
-                                        o4d o4dVar2 = (o4d) arrayList2.get(i);
-                                        ((HashMap) ka4Var2.d).put(o4dVar2.b, o4dVar2);
-                                    }
-                                    ka4Var2.a = true;
-                                    ka4Var2.b = false;
-                                    return;
-                                default:
-                                    File file = new File(qe4.A(4), "webmetacache.dat");
-                                    if (!file.exists()) {
-                                        try {
-                                            file.createNewFile();
-                                        } catch (Exception e) {
-                                            ve4.g(e, true);
-                                            ka4Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    n4d n4dVar = new n4d();
-                                    n4dVar.a.addAll(arrayList2);
-                                    SerializedData serializedData = new SerializedData(n4dVar.getObjectSize());
-                                    n4dVar.serializeToStream(serializedData);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                        fileOutputStream.write(serializedData.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e2) {
-                                        ve4.g(e2, true);
-                                    }
-                                    pl.e3(new l4d(ka4Var2, (byte) 2));
-                                    return;
-                            }
-                        }
-                    });
-                    return;
-                }
-                return;
-            case 1:
-                File file = new File(qe4.A(4), "webmetacache.dat");
-                if (!file.exists()) {
-                    ka4Var.a = true;
-                    return;
-                }
-                final ArrayList arrayList2 = new ArrayList();
-                try {
-                    SerializedData serializedData = new SerializedData(file);
-                    n4d n4dVar = new n4d();
-                    n4dVar.readParams(serializedData, true);
-                    arrayList2.addAll(n4dVar.a);
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-                pl.e3(new Runnable() {
-                    @Override
-                    public final void run() {
-                        byte b2 = r3;
-                        ArrayList arrayList22 = arrayList2;
-                        ka4 ka4Var2 = ka4Var;
-                        switch (b2) {
-                            case 0:
-                                for (int i = 0; i < arrayList22.size(); i++) {
-                                    o4d o4dVar2 = (o4d) arrayList22.get(i);
-                                    ((HashMap) ka4Var2.d).put(o4dVar2.b, o4dVar2);
-                                }
-                                ka4Var2.a = true;
-                                ka4Var2.b = false;
-                                return;
-                            default:
-                                File file2 = new File(qe4.A(4), "webmetacache.dat");
-                                if (!file2.exists()) {
-                                    try {
-                                        file2.createNewFile();
-                                    } catch (Exception e2) {
-                                        ve4.g(e2, true);
-                                        ka4Var2.c = false;
-                                        return;
-                                    }
-                                }
-                                n4d n4dVar2 = new n4d();
-                                n4dVar2.a.addAll(arrayList22);
-                                SerializedData serializedData2 = new SerializedData(n4dVar2.getObjectSize());
-                                n4dVar2.serializeToStream(serializedData2);
-                                try {
-                                    FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                    fileOutputStream.write(serializedData2.toByteArray());
-                                    fileOutputStream.close();
-                                } catch (Exception e22) {
-                                    ve4.g(e22, true);
-                                }
-                                pl.e3(new l4d(ka4Var2, (byte) 2));
-                                return;
-                        }
-                    }
-                });
-                return;
-            default:
-                ka4Var.c = false;
-                return;
+    public final boolean c(fa4 fa4Var) {
+        return qqd.a((bd3) fa4Var);
+    }
+
+    @Override
+    public final void d(long j, long j2) {
+        byte b;
+        if (j == 0) {
+            b = 0;
+        } else {
+            b = 4;
         }
+        this.c = b;
+        j4d j4dVar = this.e;
+        if (j4dVar != null) {
+            j4dVar.b(j2);
+        }
+    }
+
+    @Override
+    public final List e() {
+        ps5 ps5Var = rs5.b;
+        return yf9.e;
+    }
+
+    @Override
+    public final void f(ga4 ga4Var) {
+        this.a = ga4Var;
+        this.b = ga4Var.e0(0, 1);
+        ga4Var.B();
+    }
+
+    @Override
+    public final ea4 a() {
+        return this;
+    }
+
+    @Override
+    public final void release() {
     }
 }

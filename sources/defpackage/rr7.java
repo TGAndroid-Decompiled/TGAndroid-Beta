@@ -1,144 +1,79 @@
 package defpackage;
-public abstract class rr7 {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', ' ', '$', '%', '*', '+', '-', '.', '/', ':'};
 
-    public static void a(rk0 rk0Var, StringBuilder sb, int i, boolean z) {
-        while (i > 1) {
-            if (rk0Var.d() >= 11) {
-                int f = rk0Var.f(11);
-                sb.append(f(f / 45));
-                sb.append(f(f % 45));
-                i -= 2;
-            } else {
-                throw fr4.a();
-            }
-        }
-        if (i == 1) {
-            if (rk0Var.d() >= 6) {
-                sb.append(f(rk0Var.f(6)));
-            } else {
-                throw fr4.a();
-            }
-        }
-        if (z) {
-            for (int length = sb.length(); length < sb.length(); length++) {
-                if (sb.charAt(length) == '%') {
-                    if (length < sb.length() - 1) {
-                        int i2 = length + 1;
-                        if (sb.charAt(i2) == '%') {
-                            sb.deleteCharAt(i2);
-                        }
-                    }
-                    sb.setCharAt(length, (char) 29);
-                }
-            }
-        }
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
+public final class rr7 extends qfc {
+    public static final int b = 0;
+
+    static {
+        qfc.h(new qfc());
     }
 
-    public static void b(defpackage.rk0 r24, java.lang.StringBuilder r25, int r26, defpackage.ll1 r27, java.util.ArrayList r28) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.rr7.b(rk0, java.lang.StringBuilder, int, ll1, java.util.ArrayList):void");
+    @Override
+    public final void b(View view, rfc rfcVar, boolean z, ahc ahcVar, fhc fhcVar) {
+        String M0;
+        String str;
+        int i;
+        wn6 wn6Var = (wn6) view;
+        long j = rfcVar.y;
+        wn6Var.setDelegate(new h12((yjc) rfcVar.H, j, (byte) 10));
+        TLRPC.Chat M02 = kh7.s1(nic.t0).M0(Long.valueOf(j));
+        if (M02 != null && (i = M02.participants_count) > 0) {
+            M0 = ag6.H(',', "Subscribers", i);
+        } else {
+            M0 = ag6.M0(2131752280, null);
+        }
+        if (M02 != null) {
+            str = M02.title;
+        } else {
+            str = "";
+        }
+        wn6Var.c(M02, str, M0, z);
     }
 
-    public static void c(rk0 rk0Var, StringBuilder sb, int i) {
+    @Override
+    public final boolean c(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.y == rfcVar2.y) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final View d(Context context, td9 td9Var, int i, hvb hvbVar) {
         int i2;
-        if (yib.c != null) {
-            if (i * 13 <= rk0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = rk0Var.f(13);
-                    int i4 = ((f / 96) << 8) | (f % 96);
-                    if (i4 < 2560) {
-                        i2 = 41377;
-                    } else {
-                        i2 = 42657;
-                    }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) ((i5 >> 8) & 255);
-                    bArr[i3 + 1] = (byte) (i5 & 255);
-                    i3 += 2;
-                    i--;
-                }
-                sb.append(new String(bArr, yib.c));
-                return;
-            }
-            throw fr4.a();
-        }
-        throw fr4.a();
-    }
-
-    public static void d(rk0 rk0Var, StringBuilder sb, int i) {
-        int i2;
-        if (yib.b != null) {
-            if (i * 13 <= rk0Var.d()) {
-                byte[] bArr = new byte[i << 1];
-                int i3 = 0;
-                while (i > 0) {
-                    int f = rk0Var.f(13);
-                    int i4 = ((f / 192) << 8) | (f % 192);
-                    if (i4 < 7936) {
-                        i2 = 33088;
-                    } else {
-                        i2 = 49472;
-                    }
-                    int i5 = i4 + i2;
-                    bArr[i3] = (byte) (i5 >> 8);
-                    bArr[i3 + 1] = (byte) i5;
-                    i3 += 2;
-                    i--;
-                }
-                sb.append(new String(bArr, yib.b));
-                return;
-            }
-            throw fr4.a();
-        }
-        throw fr4.a();
-    }
-
-    public static void e(rk0 rk0Var, StringBuilder sb, int i) {
-        while (i >= 3) {
-            if (rk0Var.d() >= 10) {
-                int f = rk0Var.f(10);
-                if (f < 1000) {
-                    sb.append(f(f / 100));
-                    sb.append(f((f / 10) % 10));
-                    sb.append(f(f % 10));
-                    i -= 3;
+        wn6 wn6Var = new wn6(context, 6, 2, true, hvbVar);
+        for (int i3 = 0; i3 < wn6Var.getChildCount(); i3++) {
+            View childAt = wn6Var.getChildAt(i3);
+            if ((childAt instanceof ImageView) && ag6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                layoutParams.width = pl.M(50.0f);
+                childAt.setLayoutParams(layoutParams);
+                if (ag6.a0) {
+                    i2 = pl.M(2.7f);
                 } else {
-                    throw fr4.a();
+                    i2 = -pl.M(2.7f);
                 }
-            } else {
-                throw fr4.a();
+                childAt.setTranslationX(i2);
+                childAt.setBackground(lvb.f0(lvb.v0(lvb.i6, hvbVar), 1, -1));
             }
         }
-        if (i == 2) {
-            if (rk0Var.d() >= 7) {
-                int f2 = rk0Var.f(7);
-                if (f2 < 100) {
-                    sb.append(f(f2 / 10));
-                    sb.append(f(f2 % 10));
-                    return;
-                }
-                throw fr4.a();
-            }
-            throw fr4.a();
-        } else if (i == 1) {
-            if (rk0Var.d() >= 4) {
-                int f3 = rk0Var.f(4);
-                if (f3 < 10) {
-                    sb.append(f(f3));
-                    return;
-                }
-                throw fr4.a();
-            }
-            throw fr4.a();
-        }
+        return wn6Var;
     }
 
-    public static char f(int i) {
-        if (i < 45) {
-            return a[i];
+    @Override
+    public final boolean e(rfc rfcVar, rfc rfcVar2) {
+        if (rfcVar.y == rfcVar2.y) {
+            return true;
         }
-        throw fr4.a();
+        return false;
+    }
+
+    @Override
+    public final boolean f() {
+        return true;
     }
 }

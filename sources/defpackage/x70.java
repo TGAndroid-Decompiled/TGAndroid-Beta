@@ -1,8 +1,8 @@
 package defpackage;
 public interface x70 {
-    void N(int i, int i2);
-
-    void Q();
+    void L();
 
     void dismiss();
+
+    void x(int i, int i2);
 }

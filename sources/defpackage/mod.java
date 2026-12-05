@@ -1,41 +1,132 @@
 package defpackage;
 
+import android.content.Context;
+import java.lang.ref.ReferenceQueue;
 import java.util.Set;
-public abstract class mod extends ikd implements Set {
-    public transient ynd f;
+public final class mod implements ks2, hle, yu3 {
+    public final byte a;
 
-    @Override
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    if (containsAll(set)) {
-                        return true;
+    public mod(byte b) {
+        this.a = b;
+    }
+
+    public static boolean b(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= i) {
+                break;
+            } else if (bArr[i3] >= 0) {
+                i3++;
+            } else {
+                while (i3 < i) {
+                    int i4 = i3 + 1;
+                    i2 = bArr[i3];
+                    if (i2 < 0) {
+                        if (i2 < -32) {
+                            if (i4 < i) {
+                                if (i2 >= -62) {
+                                    i3 += 2;
+                                    if (bArr[i4] > -65) {
+                                    }
+                                }
+                                i2 = -1;
+                                break;
+                            }
+                            break;
+                        } else if (i2 < -16) {
+                            if (i4 >= i - 1) {
+                                i2 = fuf.a(bArr, i4, i);
+                                break;
+                            }
+                            int i5 = i3 + 2;
+                            char c = bArr[i4];
+                            if (c <= -65 && ((i2 != -32 || c >= -96) && (i2 != -19 || c < -96))) {
+                                i3 += 3;
+                                if (bArr[i5] > -65) {
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        } else if (i4 >= i - 2) {
+                            i2 = fuf.a(bArr, i4, i);
+                            break;
+                        } else {
+                            int i6 = i3 + 2;
+                            int i7 = bArr[i4];
+                            if (i7 <= -65) {
+                                if ((((i7 + 112) + (i2 << 28)) >> 30) == 0) {
+                                    int i8 = i3 + 3;
+                                    if (bArr[i6] <= -65) {
+                                        i3 += 4;
+                                        if (bArr[i8] > -65) {
+                                        }
+                                    }
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        }
                     }
-                    return false;
+                    i3 = i4;
                 }
-            } catch (ClassCastException | NullPointerException unused) {
             }
         }
-        return false;
+        i2 = 0;
+        if (i2 != 0) {
+            return false;
+        }
+        return true;
     }
 
     @Override
-    public final int hashCode() {
-        int i;
-        int i2 = 0;
-        for (Object obj : this) {
-            if (obj != null) {
-                i = obj.hashCode();
-            } else {
-                i = 0;
-            }
-            i2 += i;
+    public final Object X(rn2 rn2Var) {
+        switch (this.a) {
+            case 0:
+                return new cl7();
+            default:
+                ek2 ek2Var = new ek2();
+                fw fwVar = new fw((byte) 15);
+                ReferenceQueue referenceQueue = ek2Var.a;
+                Set set = ek2Var.b;
+                set.add(new i0e(ek2Var, referenceQueue, set, fwVar));
+                Thread thread = new Thread(new syd(referenceQueue, set, (byte) 16), "MlKitCleaner");
+                thread.setDaemon(true);
+                thread.start();
+                return ek2Var;
         }
-        return i2;
+    }
+
+    @Override
+    public final pd0 a(Context context, String str, xu3 xu3Var) {
+        pd0 pd0Var = new pd0();
+        pd0Var.a = xu3Var.b(context, str);
+        int i = 1;
+        int a = xu3Var.a(context, str, true);
+        pd0Var.b = a;
+        int i2 = pd0Var.a;
+        if (i2 == 0) {
+            i2 = 0;
+            if (a == 0) {
+                i = 0;
+                pd0Var.c = i;
+                return pd0Var;
+            }
+        }
+        if (a < i2) {
+            i = -1;
+        }
+        pd0Var.c = i;
+        return pd0Var;
+    }
+
+    @Override
+    public final rne zzb(Class cls) {
+        throw new IllegalStateException("This should never be called.");
+    }
+
+    @Override
+    public final boolean zzc(Class cls) {
+        return false;
     }
 }

@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
-public final class pq extends rb6 implements rq {
+public final class pq extends bc6 implements rq {
     public CharSequence T;
     public mq U;
     public final Rect V;
@@ -24,7 +24,7 @@ public final class pq extends rb6 implements rq {
     }
 
     @Override
-    public final CharSequence d() {
+    public final CharSequence f() {
         return this.T;
     }
 
@@ -45,19 +45,19 @@ public final class pq extends rb6 implements rq {
         boolean isShowing = aqVar.isShowing();
         s();
         aqVar.setInputMethodMode(2);
-        h();
-        xt3 xt3Var = this.c;
-        xt3Var.setChoiceMode(1);
-        jq.d(xt3Var, i);
-        jq.c(xt3Var, i2);
+        g();
+        yt3 yt3Var = this.c;
+        yt3Var.setChoiceMode(1);
+        jq.d(yt3Var, i);
+        jq.c(yt3Var, i2);
         sq sqVar = this.X;
         int selectedItemPosition = sqVar.getSelectedItemPosition();
-        xt3 xt3Var2 = this.c;
-        if (aqVar.isShowing() && xt3Var2 != null) {
-            xt3Var2.setListSelectionHidden(false);
-            xt3Var2.setSelection(selectedItemPosition);
-            if (xt3Var2.getChoiceMode() != 0) {
-                xt3Var2.setItemChecked(selectedItemPosition, true);
+        yt3 yt3Var2 = this.c;
+        if (aqVar.isShowing() && yt3Var2 != null) {
+            yt3Var2.setListSelectionHidden(false);
+            yt3Var2.setSelection(selectedItemPosition);
+            if (yt3Var2.getChoiceMode() != 0) {
+                yt3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (!isShowing && (viewTreeObserver = sqVar.getViewTreeObserver()) != null) {
@@ -82,7 +82,7 @@ public final class pq extends rb6 implements rq {
         Rect rect = sqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            if (hpc.a(sqVar)) {
+            if (wqc.a(sqVar)) {
                 i = rect.right;
             } else {
                 i = -rect.left;
@@ -108,7 +108,7 @@ public final class pq extends rb6 implements rq {
         } else {
             r(i3);
         }
-        if (hpc.a(sqVar)) {
+        if (wqc.a(sqVar)) {
             i2 = (((width - paddingRight) - this.e) - this.W) + i;
         } else {
             i2 = paddingLeft + this.W + i;

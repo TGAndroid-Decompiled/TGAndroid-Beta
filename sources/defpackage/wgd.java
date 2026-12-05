@@ -1,64 +1,61 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-public final class wgd extends c4 {
-    public static final Parcelable.Creator<wgd> CREATOR = new dgd((byte) 10);
-    public double a;
-    public boolean b;
-    public int c;
-    public js d;
-    public int e;
-    public mld f;
-    public double h;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+public final class wgd extends w35 {
+    public final vgd F;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof wgd)) {
-            return false;
-        }
-        wgd wgdVar = (wgd) obj;
-        if (this.a == wgdVar.a && this.b == wgdVar.b && this.c == wgdVar.c && re1.d(this.d, wgdVar.d) && this.e == wgdVar.e) {
-            mld mldVar = this.f;
-            if (re1.d(mldVar, mldVar) && this.h == wgdVar.h) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Double.valueOf(this.a), Boolean.valueOf(this.b), Integer.valueOf(this.c), this.d, Integer.valueOf(this.e), this.f, Double.valueOf(this.h)});
-    }
-
-    public final String toString() {
-        return String.format(Locale.ROOT, "volume=%f", Double.valueOf(this.a));
+    public wgd(Context context, Looper looper, jg4 jg4Var, vgd vgdVar, d45 d45Var, e45 e45Var) {
+        super(68, jg4Var, d45Var, e45Var, context, looper);
+        vgdVar = vgdVar == null ? vgd.c : vgdVar;
+        dkb dkbVar = new dkb((byte) 12, false);
+        dkbVar.b = Boolean.FALSE;
+        vgd vgdVar2 = vgd.c;
+        vgdVar.getClass();
+        dkbVar.b = Boolean.valueOf(vgdVar.a);
+        dkbVar.c = vgdVar.b;
+        dkbVar.c = qgd.a();
+        this.F = new vgd(dkbVar);
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        double d = this.a;
-        v4f.q(parcel, 2, 8);
-        parcel.writeDouble(d);
-        boolean z = this.b;
-        v4f.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        int i2 = this.c;
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        v4f.k(parcel, 5, this.d, i);
-        int i3 = this.e;
-        v4f.q(parcel, 6, 4);
-        parcel.writeInt(i3);
-        v4f.k(parcel, 7, this.f, i);
-        double d2 = this.h;
-        v4f.q(parcel, 8, 8);
-        parcel.writeDouble(d2);
-        v4f.s(parcel, r);
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        if (queryLocalInterface instanceof ygd) {
+            return (ygd) queryLocalInterface;
+        }
+        return new bcd(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+    }
+
+    @Override
+    public final Bundle h() {
+        vgd vgdVar = this.F;
+        vgdVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", vgdVar.a);
+        bundle.putString("log_session_id", vgdVar.b);
+        return bundle;
+    }
+
+    @Override
+    public final int i() {
+        return 12800000;
+    }
+
+    @Override
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    }
+
+    @Override
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

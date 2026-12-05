@@ -1,47 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-public final class mja extends Drawable {
-    public final Paint a = new Paint(1);
-    private final Path b = new Path();
-    public final zja c;
+import android.content.Context;
+import android.view.View;
+public final class mja extends View {
+    public int a;
+    public final int b;
+    public boolean c;
+    public boolean d;
 
-    public mja(zja zjaVar) {
-        this.c = zjaVar;
+    public mja(Context context, io9 io9Var) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.a = 12;
+        int i = this.b;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
+    }
+
+    private int getBackgroundResId() {
+        boolean z = this.c;
+        boolean z2 = this.d;
+        if (z) {
+            if (z2) {
+                return 2131231235;
+            }
+            return 2131231236;
+        } else if (z2) {
+            return 2131231237;
+        } else {
+            return 2131232820;
+        }
     }
 
     @Override
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float M = pl.M(25.0f);
-        zja zjaVar = this.c;
-        float min = Math.min(bounds.top, zjaVar.n1 - zjaVar.h1.getY());
-        int v0 = wtb.v0(wtb.h5, zjaVar.H0);
-        Paint paint = this.a;
-        paint.setColor(v0);
-        this.b.rewind();
-        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.drawPath(this.b, paint);
-        canvas.restore();
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(pl.M(this.a), 1073741824));
     }
 
-    @Override
-    public final int getOpacity() {
-        return -3;
+    public void setSize(int i) {
+        this.a = i;
     }
 
-    @Override
-    public final void setAlpha(int i) {
+    public mja(Context context, Object obj) {
+        this(context, (io9) null);
     }
 
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public mja(Context context) {
+        this(context, (io9) null);
+    }
+
+    public mja(Context context, int i, int i2) {
+        super(context);
+        this.c = true;
+        this.d = true;
+        this.b = i;
+        this.a = 12;
+        if (i == 0) {
+            setBackground(null);
+        } else {
+            setBackgroundColor(i);
+        }
     }
 }

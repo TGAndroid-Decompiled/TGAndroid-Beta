@@ -1,45 +1,100 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-public final class hl3 implements Runnable {
-    public final byte a = 1;
-    public final jl3 b;
-    public final gg7 c;
-    public final boolean d;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+public final class hl3 extends Drawable {
+    public final byte a;
+    public Paint b;
+    public RectF c;
 
-    public hl3(jl3 jl3Var, gg7 gg7Var, boolean z) {
-        this.b = jl3Var;
-        this.c = gg7Var;
-        this.d = z;
-    }
-
-    @Override
-    public final void run() {
-        e hi4Var;
-        byte b = this.a;
-        boolean z = this.d;
-        gg7 gg7Var = this.c;
-        jl3 jl3Var = this.b;
+    public hl3(byte b) {
+        this.a = b;
         switch (b) {
-            case 0:
-                sl3 sl3Var = jl3Var.b;
-                if (z) {
-                    hi4Var = new FiltersSetupActivity();
-                } else {
-                    hi4Var = new hi4(gg7Var, null);
-                }
-                sl3Var.presentFragment(hi4Var);
+            case 2:
+                this.c = new RectF();
+                this.b = new Paint(1);
                 return;
             default:
-                jl3Var.b.getMessagesController().X4(gg7Var, !z);
                 return;
         }
     }
 
-    public hl3(jl3 jl3Var, boolean z, gg7 gg7Var) {
-        this.b = jl3Var;
-        this.d = z;
-        this.c = gg7Var;
+    @Override
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.c;
+                rectF.set(getBounds());
+                rectF.inset(0.0f, (rectF.height() - pl.M(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF, pl.M(14.0f), pl.M(14.0f), this.b);
+                return;
+            case 1:
+                RectF rectF2 = this.c;
+                rectF2.set(0.0f, 0.0f, pl.M(30.0f), pl.M(30.0f));
+                canvas.drawRoundRect(rectF2, pl.O(8.0f), pl.O(8.0f), this.b);
+                return;
+            default:
+                RectF rectF3 = this.c;
+                rectF3.set(getBounds());
+                float height = rectF3.height() * 0.2f;
+                canvas.drawRoundRect(rectF3, height, height, this.b);
+                return;
+        }
+    }
+
+    @Override
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+            default:
+                return -3;
+        }
+    }
+
+    @Override
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                return;
+            case 1:
+                this.b.setAlpha(i);
+                return;
+            default:
+                this.b.setAlpha(i);
+                return;
+        }
+    }
+
+    @Override
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return;
+            default:
+                this.b.setColorFilter(colorFilter);
+                return;
+        }
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public hl3(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new RectF();
+        paint.setAlpha(45);
+        paint.setColor(i);
     }
 }

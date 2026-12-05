@@ -1,42 +1,20 @@
 package defpackage;
 
-import android.view.View;
-public final class gk3 {
-    public final byte a;
-    public final hk3 b;
-    public final View c;
+import android.content.Context;
+import android.view.MotionEvent;
+public final class gk3 extends ni3 {
+    public final rl3 P0;
 
-    public gk3(hk3 hk3Var, View view, byte b) {
-        this.a = b;
-        this.b = hk3Var;
-        this.c = view;
+    public gk3(rl3 rl3Var, Context context, rl3 rl3Var2, int i, int i2) {
+        super(context, rl3Var2, i, i2);
+        this.P0 = rl3Var;
     }
 
-    public final void a(boolean z) {
-        byte b = this.a;
-        View view = this.c;
-        hk3 hk3Var = this.b;
-        switch (b) {
-            case 0:
-                if (view instanceof ni3) {
-                    hk3Var.P0.F0.i((ni3) view, false);
-                    if (z) {
-                        pl.f3(new sc((byte) 28), 500L);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            default:
-                if (view instanceof ni3) {
-                    hk3Var.P0.F0.i((ni3) view, false);
-                    if (z) {
-                        pl.f3(new sc((byte) 28), 500L);
-                        return;
-                    }
-                    return;
-                }
-                return;
+    @Override
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (!rl3.s2(this.P0).C() && super.dispatchTouchEvent(motionEvent)) {
+            return true;
         }
+        return false;
     }
 }

@@ -1,15 +1,35 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.View;
-public interface uu5 {
-    void I(ms6 ms6Var, pkc pkcVar, boolean z, int i, boolean z2, long j);
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.r;
+public final class uu5 implements ValueAnimator.AnimatorUpdateListener {
+    public final byte a;
+    public final r b;
 
-    int getClassGuid();
+    public uu5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
+    }
 
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    boolean y();
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
+                rVar.z0 = floatValue;
+                rVar.w.setTranslationY(floatValue + rVar.y0);
+                return;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rVar.B0 = floatValue2;
+                yv9 yv9Var = rVar.Q;
+                if (yv9Var != null) {
+                    yv9Var.y(floatValue2);
+                    return;
+                }
+                return;
+        }
+    }
 }

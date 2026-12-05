@@ -11,7 +11,7 @@ import android.os.Build;
 import j$.util.Objects;
 import java.util.Arrays;
 import java.util.HashSet;
-public class hm0 extends u15 implements ptb {
+public class hm0 extends c25 implements evb {
     private static Path i0 = new Path();
     public int E;
     public int F;
@@ -21,8 +21,8 @@ public class hm0 extends u15 implements ptb {
     public float K;
     public int L;
     public int M;
-    public s25 P;
-    public s25 Q;
+    public a35 P;
+    public a35 Q;
     public boolean R;
     public final gm0 S;
     public bm0 T;
@@ -32,43 +32,43 @@ public class hm0 extends u15 implements ptb {
     public float X;
     public boolean Y;
     public int Z;
-    public e0e a0;
+    public u1e a0;
     public boolean b0;
-    public x25 c0;
+    public f35 c0;
     public boolean d0;
     public final em0 e0;
-    public final x25 f;
+    public final f35 f;
     public cm0 f0;
     public dm0 g0;
-    public final x25 h;
+    public final f35 h;
     public fm0 h0;
-    public final x25 n;
-    public x25 r;
+    public final f35 n;
+    public f35 r;
     public zl0 w;
     public int x;
     public int y;
     public boolean s = true;
     public float J = -1.0f;
-    public int N = uub.b;
-    public final v25 O = new v25();
+    public int N = jwb.b;
+    public final d35 O = new d35();
 
-    public hm0(x25 x25Var, x25 x25Var2, x25 x25Var3) {
+    public hm0(f35 f35Var, f35 f35Var2, f35 f35Var3) {
         gm0 gm0Var = new gm0();
         this.S = gm0Var;
         this.X = 1.0f;
-        this.Z = f25.I;
+        this.Z = n25.I;
         this.b0 = true;
         this.e0 = new em0(this);
-        this.f = x25Var;
-        this.h = x25Var2;
-        this.n = x25Var3;
-        w25 w25Var = this.b;
-        if (!w25Var.a) {
-            x25Var = x25Var3;
-        } else if (!this.Y || !w25Var.b || Build.VERSION.SDK_INT < 33) {
-            x25Var = x25Var2;
+        this.f = f35Var;
+        this.h = f35Var2;
+        this.n = f35Var3;
+        e35 e35Var = this.b;
+        if (!e35Var.a) {
+            f35Var = f35Var3;
+        } else if (!this.Y || !e35Var.b || Build.VERSION.SDK_INT < 33) {
+            f35Var = f35Var2;
         }
-        this.r = x25Var;
+        this.r = f35Var;
         gm0Var.i = pl.O(1.0f);
         gm0Var.j = pl.O(0.6666667f);
         this.V = pl.O(1.0f);
@@ -76,7 +76,7 @@ public class hm0 extends u15 implements ptb {
     }
 
     public static void l(Outline outline, Rect rect, float[] fArr) {
-        if (t3f.a(fArr)) {
+        if (o5f.a(fArr)) {
             outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
             return;
         }
@@ -90,16 +90,16 @@ public class hm0 extends u15 implements ptb {
         outline.setConvexPath(i0);
     }
 
-    public static x25 w(x25 x25Var) {
-        while (x25Var instanceof d35) {
-            x25Var = ((d35) x25Var).a;
+    public static f35 w(f35 f35Var) {
+        while (f35Var instanceof l35) {
+            f35Var = ((l35) f35Var).a;
         }
-        return x25Var;
+        return f35Var;
     }
 
     @Override
     public final void a() {
-        e0e p = p();
+        u1e p = p();
         fm0 fm0Var = this.h0;
         if (p == fm0Var && fm0Var != null) {
             fm0Var.e();
@@ -123,20 +123,20 @@ public class hm0 extends u15 implements ptb {
 
     @Override
     public void draw(Canvas canvas) {
-        x25 x25Var;
-        int i = uub.b;
+        f35 f35Var;
+        int i = jwb.b;
         if (this.N != i) {
             this.N = i;
             try {
                 updateColors();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ef4.g(e, true);
             }
         }
-        int i2 = f25.I;
+        int i2 = n25.I;
         if (this.Z != i2) {
             this.Z = i2;
-            w25 f = f25.f();
+            e35 f = n25.f();
             if (!Objects.equals(this.b, f)) {
                 this.b = f;
                 g(f);
@@ -144,21 +144,21 @@ public class hm0 extends u15 implements ptb {
         }
         gm0 gm0Var = this.S;
         if (!gm0Var.m.isEmpty()) {
-            e0e p = p();
-            x25 x25Var2 = this.r;
+            u1e p = p();
+            f35 f35Var2 = this.r;
             if (p == this.h0 && !canvas.isHardwareAccelerated()) {
-                x25 w = w(w(this.r));
-                if (Build.VERSION.SDK_INT >= 29 && (w instanceof c35) && (x25Var = ((c35) w).a) != null) {
-                    w = w(x25Var);
+                f35 w = w(w(this.r));
+                if (Build.VERSION.SDK_INT >= 29 && (w instanceof k35) && (f35Var = ((k35) w).a) != null) {
+                    w = w(f35Var);
                 }
-                x25Var2 = w;
-                p = k(x25Var2);
+                f35Var2 = w;
+                p = k(f35Var2);
             }
-            p.b(canvas, x25Var2);
+            p.b(canvas, f35Var2);
             float f2 = this.c / 255.0f;
             Rect rect = gm0Var.m;
             boolean e2 = gm0Var.e();
-            v25 v25Var = this.O;
+            d35 d35Var = this.O;
             if (e2) {
                 Path path = gm0Var.k;
                 long j = gm0Var.x;
@@ -166,29 +166,29 @@ public class hm0 extends u15 implements ptb {
                 float f4 = rect.top;
                 float f5 = rect.right;
                 float f6 = rect.bottom;
-                s25 n = n();
-                v25Var.getClass();
+                a35 n = n();
+                d35Var.getClass();
                 float f7 = f6 - f4;
                 if (f5 - f3 >= 1.0f && f7 >= 1.0f && f2 > 0.0f) {
                     if (n.a()) {
-                        v25Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
+                        d35Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
                     }
                     if (n.a > 0.05f) {
                         int i3 = n.b;
                         if ((i3 >>> 24) != 0) {
-                            v25Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
+                            d35Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
                         }
                     }
                     if (n.c > 0.05f) {
                         int i4 = n.d;
                         if ((i4 >>> 24) != 0) {
-                            v25Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
+                            d35Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
                         }
                     }
                     if (n.k > 0.05f) {
                         int i5 = n.l;
                         if ((i5 >>> 24) != 0) {
-                            v25Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
+                            d35Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
                             return;
                         }
                         return;
@@ -197,13 +197,13 @@ public class hm0 extends u15 implements ptb {
                 }
                 return;
             }
-            v25Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, gm0Var.b, n(), f2);
+            d35Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, gm0Var.b, n(), f2);
         }
     }
 
     @Override
     public final boolean e() {
-        e0e p = p();
+        u1e p = p();
         fm0 fm0Var = this.h0;
         if (p == fm0Var && fm0Var != null && !fm0Var.c()) {
             return false;
@@ -220,7 +220,7 @@ public class hm0 extends u15 implements ptb {
     }
 
     @Override
-    public final void g(w25 w25Var) {
+    public final void g(e35 e35Var) {
         this.b0 = true;
         updateColors();
         invalidateSelf();
@@ -266,7 +266,7 @@ public class hm0 extends u15 implements ptb {
 
     @Override
     public final boolean j() {
-        e0e p = p();
+        u1e p = p();
         fm0 fm0Var = this.h0;
         if (p == fm0Var && fm0Var != null) {
             return true;
@@ -274,10 +274,10 @@ public class hm0 extends u15 implements ptb {
         return false;
     }
 
-    public final e0e k(x25 x25Var) {
-        x25 w = w(x25Var);
-        if (Color.alpha(this.y) != 255 && !(w instanceof z25)) {
-            if (w instanceof y25) {
+    public final u1e k(f35 f35Var) {
+        f35 w = w(f35Var);
+        if (Color.alpha(this.y) != 255 && !(w instanceof h35)) {
+            if (w instanceof g35) {
                 cm0 cm0Var = this.f0;
                 if (cm0Var == null) {
                     cm0 cm0Var2 = new cm0(this);
@@ -301,27 +301,27 @@ public class hm0 extends u15 implements ptb {
         return this.S.k;
     }
 
-    public final s25 n() {
-        s25 s25Var;
-        s25 s25Var2 = this.P;
-        if (s25Var2 != null) {
-            return s25Var2;
+    public final a35 n() {
+        a35 a35Var;
+        a35 a35Var2 = this.P;
+        if (a35Var2 != null) {
+            return a35Var2;
         }
-        s25 s25Var3 = this.Q;
-        if (s25Var3 == null) {
+        a35 a35Var3 = this.Q;
+        if (a35Var3 == null) {
             boolean z = this.R;
             gm0 gm0Var = this.S;
             if (z) {
                 float f = gm0Var.i;
                 int i = this.E;
-                s25Var = new s25(0.0f, 0, 0.0f, 0, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f, (f + gm0Var.j) / 2.0f, mo2.f(0.5f, i, this.F));
+                a35Var = new a35(0.0f, 0, 0.0f, 0, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f, (f + gm0Var.j) / 2.0f, mo2.f(0.5f, i, this.F));
             } else {
-                s25Var = new s25(gm0Var.i, this.E, gm0Var.j, this.F, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f);
+                a35Var = new a35(gm0Var.i, this.E, gm0Var.j, this.F, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f);
             }
-            this.Q = s25Var;
-            return s25Var;
+            this.Q = a35Var;
+            return a35Var;
         }
-        return s25Var3;
+        return a35Var3;
     }
 
     public final void o() {
@@ -340,43 +340,43 @@ public class hm0 extends u15 implements ptb {
         o();
     }
 
-    public final e0e p() {
+    public final u1e p() {
         boolean z;
         fm0 fm0Var;
-        x25 x25Var;
+        f35 f35Var;
         boolean z2 = true;
         if (this.b0) {
-            w25 w25Var = this.b;
-            if (!w25Var.a) {
-                x25Var = this.n;
-            } else if (this.Y && w25Var.b && Build.VERSION.SDK_INT >= 33) {
-                x25Var = this.f;
+            e35 e35Var = this.b;
+            if (!e35Var.a) {
+                f35Var = this.n;
+            } else if (this.Y && e35Var.b && Build.VERSION.SDK_INT >= 33) {
+                f35Var = this.f;
             } else {
-                x25Var = this.h;
+                f35Var = this.h;
             }
-            if (this.r != x25Var) {
-                this.r = x25Var;
+            if (this.r != f35Var) {
+                this.r = f35Var;
                 fm0 fm0Var2 = this.h0;
                 if (fm0Var2 != null) {
                     fm0Var2.h = true;
                 }
             }
         }
-        x25 w = w(this.r);
+        f35 w = w(this.r);
         if (Color.alpha(this.y) == 255) {
             z = true;
         } else {
             z = false;
         }
-        e0e e0eVar = this.a0;
-        if (e0eVar != null && !this.b0 && this.c0 == w && this.d0 == z) {
-            return e0eVar;
+        u1e u1eVar = this.a0;
+        if (u1eVar != null && !this.b0 && this.c0 == w && this.d0 == z) {
+            return u1eVar;
         }
         this.b0 = false;
         this.c0 = w;
         this.d0 = z;
         int i = Build.VERSION.SDK_INT;
-        if (i >= 29 && (this.r instanceof im0) && !(w instanceof z25) && !(w instanceof y25)) {
+        if (i >= 29 && (this.r instanceof im0) && !(w instanceof h35) && !(w instanceof g35)) {
             fm0 fm0Var3 = this.h0;
             fm0Var = fm0Var3;
             if (fm0Var3 == null) {
@@ -397,9 +397,9 @@ public class hm0 extends u15 implements ptb {
             }
             fm0Var5.h(z2);
         }
-        e0e e0eVar2 = this.a0;
-        if (e0eVar2 != fm0Var && e0eVar2 != null) {
-            e0eVar2.a();
+        u1e u1eVar2 = this.a0;
+        if (u1eVar2 != fm0Var && u1eVar2 != null) {
+            u1eVar2.a();
         }
         this.a0 = fm0Var;
         return fm0Var;
@@ -495,19 +495,19 @@ public class hm0 extends u15 implements ptb {
 
     @Override
     public final void updateColors() {
-        this.N = uub.b;
+        this.N = jwb.b;
         zl0 zl0Var = this.w;
         if (zl0Var != null) {
             if (zl0Var instanceof am0) {
                 ((am0) zl0Var).d();
             }
             this.y = this.w.Q1();
-            this.x = this.w.x1();
+            this.x = this.w.t1();
             this.E = this.w.V();
-            this.F = this.w.v0();
-            this.G = this.w.p1();
+            this.F = this.w.w0();
+            this.G = this.w.q1();
             this.H = this.w.m0();
-            this.I = this.w.m1();
+            this.I = this.w.n1();
             zl0 zl0Var2 = this.w;
             if (zl0Var2 instanceof mm0) {
                 mm0 mm0Var = (mm0) zl0Var2;
@@ -515,10 +515,10 @@ public class hm0 extends u15 implements ptb {
                 float b = mm0Var.b();
                 this.V = c;
                 this.W = b;
-            } else if (zl0Var2.B0() >= 0.0f) {
-                float B0 = this.w.B0();
+            } else if (zl0Var2.C0() >= 0.0f) {
+                float C0 = this.w.C0();
                 float x0 = this.w.x0();
-                this.V = B0;
+                this.V = C0;
                 this.W = x0;
             } else {
                 float f = this.J;

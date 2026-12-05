@@ -1,64 +1,46 @@
 package defpackage;
-
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
-public final class v2c extends n7 {
-    public boolean a = false;
-    public final a3c b;
-
-    public v2c(a3c a3cVar) {
-        this.b = a3cVar;
+public enum v2c extends f4c {
+    public v2c() {
+        super("AttributeValue_singleQuoted", 38);
     }
 
     @Override
-    public final void h() {
-        a3c a3cVar = this.b;
-        if (a3cVar.a.getVisibility() != 0) {
-            a3cVar.a.setVisibility(0);
-            a3cVar.a.setAlpha(0.0f);
-        }
-        a3cVar.r.setVisibility(8);
-        a3cVar.d.f();
-        a3cVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
-        a3cVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new u2c(this, (byte) 0)).start();
-        this.a = false;
-    }
-
-    @Override
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        String obj = editTextBoldCursor.getText().toString();
-        z2c z2cVar = this.b.e;
-        if (z2cVar.e != null) {
-            Utilities.g.a(z2cVar.e);
-            z2cVar.e = null;
-        }
-        if (TextUtils.isEmpty(obj)) {
-            z2cVar.c.clear();
-            z2cVar.d.clear();
-            z2cVar.f();
-            z2cVar.h.r.setVisibility(8);
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        String g = jl1Var.g(f4c.F0);
+        int length = g.length();
+        k1c k1cVar = p1cVar.i;
+        if (length > 0) {
+            k1cVar.w(g);
         } else {
-            int i = z2cVar.f + 1;
-            z2cVar.f = i;
-            vq3 vq3Var = Utilities.g;
-            y2c y2cVar = new y2c(z2cVar, obj, i, (byte) 0);
-            z2cVar.e = y2cVar;
-            vq3Var.c(y2cVar, 300L);
+            k1cVar.j = true;
         }
-        if (!this.a && !TextUtils.isEmpty(obj)) {
-            if (this.b.s.getVisibility() != 0) {
-                this.b.s.setVisibility(0);
-                this.b.s.setAlpha(0.0f);
+        char d = jl1Var.d();
+        if (d != 0) {
+            if (d != 65535) {
+                if (d != '&') {
+                    if (d != '\'') {
+                        p1cVar.i.v(d);
+                        return;
+                    } else {
+                        p1cVar.c = f4c.e0;
+                        return;
+                    }
+                }
+                int[] c = p1cVar.c('\'', true);
+                k1c k1cVar2 = p1cVar.i;
+                if (c != null) {
+                    k1cVar2.x(c);
+                    return;
+                } else {
+                    k1cVar2.v('&');
+                    return;
+                }
             }
-            this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new u2c(this, (byte) 1)).start();
-            this.b.e.d.clear();
-            this.b.e.c.clear();
-            this.b.e.f();
-            this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
-            this.a = true;
-        } else if (this.a && TextUtils.isEmpty(obj)) {
-            h();
+            p1cVar.l(this);
+            p1cVar.c = f4c.a;
+            return;
         }
+        p1cVar.m(this);
+        p1cVar.i.v((char) 65533);
     }
 }

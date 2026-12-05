@@ -1,92 +1,198 @@
 package defpackage;
-public final class al2 implements ky9 {
-    public final ky9 a;
-    public final boolean b;
-    public boolean c;
-    public final bl2 d;
+public final class al2 implements gy6, fy6 {
+    public final gy6 a;
+    public fy6 b;
+    public zk2[] c = new zk2[0];
+    public long d;
+    public boolean e;
+    public boolean f;
+    public long h;
+    public long n;
+    public long r;
+    public cl2 s;
 
-    public al2(bl2 bl2Var, ky9 ky9Var, boolean z) {
-        this.d = bl2Var;
-        this.a = ky9Var;
-        this.b = z;
-    }
-
-    @Override
-    public final int a() {
-        int a = this.a.a();
-        if (this.d.r != Long.MIN_VALUE) {
-            a |= 1;
+    public al2(gy6 gy6Var, boolean z, long j, long j2, int i) {
+        long j3;
+        this.a = gy6Var;
+        if (z) {
+            j3 = j;
+        } else {
+            j3 = -9223372036854775807L;
         }
-        if (this.b) {
-            return (a & (-3)) | 4;
+        this.d = j3;
+        this.h = -9223372036854775807L;
+        this.n = j;
+        this.r = j2;
+    }
+
+    @Override
+    public final void a(gy6 gy6Var) {
+        if (this.s != null) {
+            return;
         }
-        return a;
+        fy6 fy6Var = this.b;
+        fy6Var.getClass();
+        fy6Var.a(this);
     }
 
-    @Override
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override
-    public final boolean i() {
-        if (!this.d.b() && this.a.i()) {
+    public final boolean b() {
+        if (this.d != -9223372036854775807L && !this.e) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final int m(long j) {
-        if (this.d.b()) {
-            return -3;
-        }
-        return this.a.m(j);
+    public final long c(defpackage.f94[] r18, boolean[] r19, defpackage.rz9[] r20, boolean[] r21, long r22) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.al2.c(f94[], boolean[], rz9[], boolean[], long):long");
     }
 
     @Override
-    public final int p(em4 em4Var, sb3 sb3Var, int i) {
-        bl2 bl2Var = this.d;
-        if (bl2Var.b()) {
-            return -3;
-        }
-        if (this.c) {
-            sb3Var.setFlags(4);
-            return -4;
-        }
-        long s = bl2Var.s();
-        int p = this.a.p(em4Var, sb3Var, i);
-        if (bl2Var.h != -9223372036854775807L && p != -3) {
-            bl2Var.h = -9223372036854775807L;
-        }
-        if (p == -5) {
-            long j = bl2Var.n;
-            long j2 = bl2Var.r;
-            er4 er4Var = (er4) em4Var.c;
-            er4Var.getClass();
-            int i2 = er4Var.S;
-            int i3 = er4Var.R;
-            if (i3 != 0 || i2 != 0) {
-                if (j != 0) {
-                    i3 = 0;
-                }
-                if (j2 != Long.MIN_VALUE) {
-                    i2 = 0;
-                }
-                dr4 a = er4Var.a();
-                a.Q = i3;
-                a.R = i2;
-                em4Var.c = new er4(a);
+    public final void d() {
+        this.f = true;
+        this.a.d();
+    }
+
+    @Override
+    public final long e() {
+        long e = this.a.e();
+        if (e != Long.MIN_VALUE) {
+            long j = this.r;
+            if (j == Long.MIN_VALUE || e < j) {
+                return e;
             }
-            return -5;
         }
-        long j3 = bl2Var.r;
-        if (j3 != Long.MIN_VALUE && ((p == -4 && sb3Var.e >= j3) || (p == -3 && s == Long.MIN_VALUE && !sb3Var.d))) {
-            sb3Var.clear();
-            sb3Var.setFlags(4);
-            this.c = true;
-            return -4;
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final boolean f() {
+        return this.a.f();
+    }
+
+    @Override
+    public final void g(cfa cfaVar) {
+        gy6 gy6Var = (gy6) cfaVar;
+        fy6 fy6Var = this.b;
+        fy6Var.getClass();
+        fy6Var.g(this);
+    }
+
+    @Override
+    public final long h(long j, t5a t5aVar) {
+        long j2;
+        long j3 = this.n;
+        if (j == j3) {
+            return j3;
         }
-        return p;
+        long j4 = wjc.j(t5aVar.a, 0L, j - j3);
+        long j5 = t5aVar.b;
+        long j6 = this.r;
+        if (j6 == Long.MIN_VALUE) {
+            j2 = Long.MAX_VALUE;
+        } else {
+            j2 = j6 - j;
+        }
+        long j7 = wjc.j(j5, 0L, j2);
+        if (j4 != t5aVar.a || j7 != t5aVar.b) {
+            t5aVar = new t5a(j4, j7);
+        }
+        return this.a.h(j, t5aVar);
+    }
+
+    @Override
+    public final void j() {
+        cl2 cl2Var = this.s;
+        if (cl2Var == null) {
+            this.a.j();
+            return;
+        }
+        throw cl2Var;
+    }
+
+    @Override
+    public final long k(long j) {
+        zk2[] zk2VarArr;
+        this.d = -9223372036854775807L;
+        for (zk2 zk2Var : this.c) {
+            if (zk2Var != null) {
+                zk2Var.c = false;
+            }
+        }
+        long k = this.a.k(j);
+        long j2 = this.n;
+        long j3 = this.r;
+        long max = Math.max(k, j2);
+        if (j3 != Long.MIN_VALUE) {
+            return Math.min(max, j3);
+        }
+        return max;
+    }
+
+    @Override
+    public final void l(long j) {
+        this.a.l(j);
+    }
+
+    @Override
+    public final long n() {
+        if (b()) {
+            this.e = true;
+            long j = this.d;
+            this.d = -9223372036854775807L;
+            this.h = j;
+            long n = n();
+            if (n != -9223372036854775807L) {
+                return n;
+            }
+            return j;
+        }
+        long n2 = this.a.n();
+        if (n2 != -9223372036854775807L) {
+            long j2 = this.n;
+            long j3 = this.r;
+            long max = Math.max(n2, j2);
+            if (j3 != Long.MIN_VALUE) {
+                max = Math.min(max, j3);
+            }
+            if (max != this.h) {
+                this.h = max;
+                return max;
+            }
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override
+    public final void o(fy6 fy6Var, long j) {
+        this.b = fy6Var;
+        this.a.o(this, j);
+    }
+
+    @Override
+    public final g9c q() {
+        return this.a.q();
+    }
+
+    @Override
+    public final boolean r(if6 if6Var) {
+        return this.a.r(if6Var);
+    }
+
+    @Override
+    public final long s() {
+        long s = this.a.s();
+        if (s != Long.MIN_VALUE) {
+            long j = this.r;
+            if (j == Long.MIN_VALUE || s < j) {
+                return s;
+            }
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override
+    public final void t(long j) {
+        this.a.t(j);
     }
 }

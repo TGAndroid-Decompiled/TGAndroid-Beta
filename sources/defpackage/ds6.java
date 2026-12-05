@@ -1,8 +1,12 @@
 package defpackage;
-public final class ds6 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public u87 e;
+
+import java.io.File;
+public final class ds6 extends File {
+    @Override
+    public final boolean delete() {
+        if (e21.a) {
+            ef4.d("delete voice file");
+        }
+        return super.delete();
+    }
 }

@@ -1,26 +1,15 @@
 package defpackage;
-public final class s58 implements nd {
+public final class s58 implements Runnable {
     public final byte a;
-    public final x58 b;
+    public final Object b;
 
-    public s58(x58 x58Var, byte b) {
+    public s58(Object obj, byte b) {
         this.a = b;
-        this.b = x58Var;
+        this.b = obj;
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        byte b = this.a;
-        x58 x58Var = this.b;
-        switch (b) {
-            case 0:
-                x58Var.c(true);
-                x58Var.R.N1(null, 0, true);
-                return;
-            default:
-                x58Var.c(true);
-                x58Var.R.finishFragment();
-                return;
-        }
+    public final void run() {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.s58.run():void");
     }
 }

@@ -1,55 +1,35 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-public final class fhd extends c4 {
-    public static final Parcelable.Creator<fhd> CREATOR = new dgd((byte) 12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+public abstract class fhd {
+    public static final ki0 a = new ki0("GoogleSignInCommon", new String[0]);
 
-    public fhd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof fhd) {
-            fhd fhdVar = (fhd) obj;
-            if (this.a == fhdVar.a && this.b == fhdVar.b && this.c == fhdVar.c && this.d == fhdVar.d) {
-                return true;
-            }
+    public static void b(Context context) {
+        ghd.c1(context).d1();
+        Set<f45> set = f45.a;
+        synchronized (set) {
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder o = zt2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        o.append(this.d);
-        o.append(" system time ms: ");
-        o.append(this.c);
-        return o.toString();
-    }
-
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        v4f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        v4f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        v4f.s(parcel, r);
+        for (f45 f45Var : set) {
+            f45Var.b();
+        }
+        g45.a();
     }
 }

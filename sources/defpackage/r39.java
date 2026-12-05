@@ -1,6 +1,10 @@
 package defpackage;
 
-import java.util.List;
-public interface r39 {
-    void a(fj0 fj0Var, List list);
+import android.widget.Button;
+import android.widget.TextView;
+public final class r39 extends TextView {
+    @Override
+    public final CharSequence getAccessibilityClassName() {
+        return Button.class.getName();
+    }
 }

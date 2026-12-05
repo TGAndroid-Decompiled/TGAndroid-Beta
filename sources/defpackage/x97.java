@@ -1,28 +1,32 @@
 package defpackage;
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-public final class x97 extends ura {
-    public final Paint N0;
-    public final stb O0;
+import android.view.View;
+public final class x97 implements hd9 {
+    public final aa7 a;
 
-    public x97(Context context, stb stbVar) {
-        super(context);
-        this.O0 = stbVar;
-        this.N0 = new Paint(1);
+    public x97(aa7 aa7Var) {
+        this.a = aa7Var;
     }
 
     @Override
-    public final void dispatchDraw(Canvas canvas) {
-        int v0 = wtb.v0(wtb.K5, this.O0);
-        Paint paint = this.N0;
-        paint.setColor(v0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - (getTextWidth() / 2.0f)) - pl.M(8.0f), height, paint);
-        canvas.drawLine((getTextWidth() / 2.0f) + (getWidth() / 2.0f) + pl.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+    public final void c(int i, View view) {
+        aa7 aa7Var = this.a;
+        if (aa7Var.a == 1 && aa7Var.r.f.size() > 1) {
+            int f1 = ((e97) aa7Var.r.f.get(i)).f1();
+            boolean z = aa7Var.r.g.get(f1, false);
+            boolean z2 = !z;
+            if (aa7Var.r.g.size() != 1 || !z) {
+                g97 g97Var = aa7Var.r;
+                if (z) {
+                    g97Var.g.delete(f1);
+                } else {
+                    g97Var.g.put(f1, z2);
+                }
+                if (view instanceof ld2) {
+                    ((ld2) view).o3(z2, z2, true);
+                }
+                aa7Var.l(true);
+            }
+        }
     }
 }

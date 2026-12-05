@@ -1,51 +1,57 @@
 package defpackage;
 
-import android.database.DataSetObservable;
-import android.database.DataSetObserver;
-import android.view.View;
-public abstract class tz7 {
-    public final DataSetObservable a = new DataSetObservable();
-    public DataSetObserver b;
+import android.text.Editable;
+import android.text.TextWatcher;
+public final class tz7 implements TextWatcher {
+    public final uz7 a;
 
-    public void a(goc gocVar, Object obj) {
-        gocVar.removeView(((zv) obj).b);
+    public tz7(uz7 uz7Var) {
+        this.a = uz7Var;
     }
 
-    public abstract int b();
-
-    public int c(Object obj) {
-        return -1;
-    }
-
-    public CharSequence d(int i) {
-        return null;
-    }
-
-    public abstract Object e(goc gocVar, int i);
-
-    public boolean f(View view, Object obj) {
-        if (((zv) obj).b == view) {
-            return true;
+    @Override
+    public final void afterTextChanged(Editable editable) {
+        String obj;
+        boolean z;
+        wj i;
+        long j;
+        if (editable == null) {
+            obj = "";
+        } else {
+            obj = editable.toString();
         }
-        return false;
-    }
-
-    public void g() {
-        synchronized (this) {
-            DataSetObserver dataSetObserver = this.b;
-            if (dataSetObserver != null) {
-                dataSetObserver.onChanged();
-            }
+        int indexOf = obj.indexOf(46);
+        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
+            editable.delete(indexOf + 3, obj.length());
+            return;
         }
-        this.a.notifyChanged();
-    }
-
-    public final void i(DataSetObserver dataSetObserver) {
-        synchronized (this) {
-            this.b = dataSetObserver;
+        if (!obj.isEmpty() && !".".equals(obj)) {
+            z = false;
+        } else {
+            z = true;
         }
+        if (z) {
+            i = null;
+        } else {
+            i = wj.i(obj, xj.b);
+        }
+        if (!z && i == null) {
+            editable.delete(obj.length() - 1, obj.length());
+            return;
+        }
+        if (z) {
+            j = 0;
+        } else {
+            j = i.b;
+        }
+        this.a.z0(j);
     }
 
-    public void h(int i) {
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

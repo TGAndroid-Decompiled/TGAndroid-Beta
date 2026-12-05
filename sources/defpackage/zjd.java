@@ -1,44 +1,77 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class zjd extends c4 {
-    public static final Parcelable.Creator<zjd> CREATOR = new dgd((byte) 26);
-    public final String a;
-    public final ArrayList b;
+import j$.util.List;
+import j$.util.Objects;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
+public abstract class zjd extends hcd implements List, RandomAccess, j$.util.List {
+    public static final gjd n = new gjd(qkd.w, 0);
 
-    public zjd(String str, ArrayList arrayList) {
-        this.a = str;
-        this.b = arrayList;
-        u2f.h(str);
-        u2f.h(arrayList);
+    @Override
+    public final gjd listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            if (isEmpty()) {
+                return n;
+            }
+            return new gjd(this, i);
+        }
+        zt3.g(jhf.c(i, size, "index"));
+        return null;
     }
 
+    @Override
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean contains(Object obj) {
+        if (indexOf(obj) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
     public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && zjd.class == obj.getClass()) {
-                zjd zjdVar = (zjd) obj;
-                String str = zjdVar.a;
-                String str2 = this.a;
-                if (str2 != null) {
-                    if (!str2.equals(str)) {
-                        return false;
-                    }
-                } else if (str != null) {
-                    return false;
-                }
-                ArrayList arrayList = zjdVar.b;
-                ArrayList arrayList2 = this.b;
-                if (arrayList2 != null) {
-                    if (arrayList2.equals(arrayList)) {
+        if (obj != this) {
+            if (obj instanceof List) {
+                List list = (List) obj;
+                int size = size();
+                if (size == list.size()) {
+                    if (list instanceof RandomAccess) {
+                        for (int i = 0; i < size; i++) {
+                            if (Objects.equals(get(i), list.get(i))) {
+                            }
+                        }
                         return true;
                     }
-                    return false;
-                } else if (arrayList == null) {
-                    return true;
-                } else {
-                    return false;
+                    gjd listIterator = listIterator(0);
+                    Iterator it = list.iterator();
+                    while (true) {
+                        if (listIterator.hasNext()) {
+                            if (it.hasNext()) {
+                                if (!Objects.equals(listIterator.next(), it.next())) {
+                                    break;
+                                }
+                            } else {
+                                break;
+                            }
+                        } else if (!it.hasNext()) {
+                            return true;
+                        }
+                    }
                 }
             }
             return false;
@@ -46,32 +79,97 @@ public final class zjd extends c4 {
         return true;
     }
 
+    @Override
     public final int hashCode() {
-        int i;
-        int i2 = 0;
-        String str = this.a;
-        if (str != null) {
-            i = str.hashCode();
-        } else {
-            i = 0;
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
-        int i3 = (i + 31) * 31;
-        ArrayList arrayList = this.b;
-        if (arrayList != null) {
-            i2 = arrayList.hashCode();
-        }
-        return i3 + i2;
+        return i;
     }
 
-    public final String toString() {
-        return a10.j("CapabilityInfo{", this.a, ", ", String.valueOf(this.b), "}");
+    public int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.p(parcel, 3, this.b);
-        v4f.s(parcel, r);
+    public final Iterator iterator() {
+        return listIterator(0);
+    }
+
+    public int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void replaceAll(UnaryOperator unaryOperator) {
+        List.CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void sort(Comparator comparator) {
+        List.CC.$default$sort(this, comparator);
+    }
+
+    @Override
+    public int w(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    public zjd y() {
+        if (size() <= 1) {
+            return this;
+        }
+        return new pjd(this);
+    }
+
+    @Override
+    public zjd subList(int i, int i2) {
+        jhf.b(i, i2, size());
+        int i3 = i2 - i;
+        if (i3 == size()) {
+            return this;
+        }
+        if (i3 == 0) {
+            return qkd.w;
+        }
+        return new tjd(this, i, i3);
     }
 }

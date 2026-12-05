@@ -1,25 +1,29 @@
 package defpackage;
 
-import android.app.Activity;
-import android.view.Menu;
-import org.telegram.ui.Components.ChatActivityEnterView;
-public final class nz4 extends ChatActivityEnterView {
-    public final rz4 Z7;
+import android.view.View;
+public final class nz4 implements View.OnClickListener {
+    public final byte a;
+    public final rz4 b;
+    public final Runnable c;
 
-    public nz4(rz4 rz4Var, Activity activity, mz4 mz4Var) {
-        super(activity, mz4Var, null, false, null);
-        this.Z7 = rz4Var;
+    public nz4(rz4 rz4Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = rz4Var;
+        this.c = runnable;
     }
 
     @Override
-    public final void E0(Menu menu) {
-        cw1.E6(menu, null, false, false, false, false);
-    }
-
-    @Override
-    public final void e1(float f) {
-        rz4 rz4Var = this.Z7;
-        rz4Var.l1.setInputBubbleHeight(f);
-        rz4Var.y0();
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        rz4 rz4Var = this.b;
+        switch (b) {
+            case 0:
+                rz4Var.c(runnable);
+                return;
+            default:
+                rz4Var.c(runnable);
+                return;
+        }
     }
 }

@@ -4,23 +4,23 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewGroup;
-public abstract class qm0 extends mc9 {
+public abstract class qm0 extends td9 {
     public int f3;
     public int g3;
     public boolean h3;
     public int i3;
     public boolean j3;
 
-    public int G1() {
+    public int F1() {
         return pl.M(203.0f);
     }
 
-    public final void H1() {
+    public final void G1() {
         if (getLayoutParams() == null) {
             return;
         }
-        if (mka.f()) {
-            this.f3 = G1();
+        if (tla.f()) {
+            this.f3 = F1();
             ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.f3;
             return;
         }
@@ -56,13 +56,13 @@ public abstract class qm0 extends mc9 {
     @Override
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        H1();
+        G1();
     }
 
     @Override
     public void onMeasure(int i, int i2) {
         this.h3 = true;
-        H1();
+        G1();
         super.setPadding(getPaddingLeft(), this.g3 + this.f3, getPaddingRight(), getPaddingBottom());
         this.h3 = false;
         super.onMeasure(i, i2);

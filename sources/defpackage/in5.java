@@ -1,5 +1,4 @@
 package defpackage;
-
-import android.os.IInterface;
-public interface in5 extends IInterface {
+public final class in5 {
+    public byte[] a;
 }

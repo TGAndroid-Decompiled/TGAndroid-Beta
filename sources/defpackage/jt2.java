@@ -14,8 +14,8 @@ public abstract class jt2 {
         b = unsafe.objectFieldOffset(jt2.class.getDeclaredField("_prev$volatile"));
     }
 
-    public jt2(s4a s4aVar) {
-        this._prev$volatile = s4aVar;
+    public jt2(a6a a6aVar) {
+        this._prev$volatile = a6aVar;
     }
 
     public final void b() {
@@ -24,7 +24,7 @@ public abstract class jt2 {
 
     public final jt2 c() {
         Object objectVolatile = rx.a.getObjectVolatile(this, a);
-        if (objectVolatile == uf3.a) {
+        if (objectVolatile == tf3.a) {
             return null;
         }
         return (jt2) objectVolatile;

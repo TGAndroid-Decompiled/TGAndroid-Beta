@@ -1,26 +1,24 @@
 package defpackage;
-
-import java.util.TimerTask;
-public final class vk6 extends TimerTask {
+public final class vk6 implements nd {
     public final byte a;
-    public final wk6 b;
+    public final gl6 b;
 
-    public vk6(wk6 wk6Var, byte b) {
+    public vk6(gl6 gl6Var, byte b) {
         this.a = b;
-        this.b = wk6Var;
+        this.b = gl6Var;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
+    public final void n(qd qdVar, int i) {
+        byte b = this.a;
+        gl6 gl6Var = this.b;
+        switch (b) {
             case 0:
-                pl.e3(new rc6(this, (byte) 11));
+                gl6Var.c(true);
+                gl6Var.v0.J1(0, true, null, true);
                 return;
             default:
-                if (this.b.U != null) {
-                    pl.e3(new rc6(this, (byte) 12));
-                    return;
-                }
+                gl6Var.v0.J1(0, true, null, true);
                 return;
         }
     }

@@ -25,15 +25,15 @@ public final class by0 implements ValueAnimator.AnimatorUpdateListener {
                 ((ly0) obj).s0(i2, intValue, intValue);
                 return;
             case 1:
-                ow3 ow3Var = (ow3) obj;
+                pw3 pw3Var = (pw3) obj;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ow3Var.d.setTranslationY(floatValue);
+                pw3Var.d.setTranslationY(floatValue);
                 float f = 1.0f - (floatValue / i2);
-                ow3Var.V = f;
-                if (i2 > 0 && ((i = ow3Var.L) == 2 || i == 3)) {
-                    ow3Var.d.setAlpha(f);
+                pw3Var.V = f;
+                if (i2 > 0 && ((i = pw3Var.L) == 2 || i == 3)) {
+                    pw3Var.d.setAlpha(f);
                 }
-                ow3Var.c();
+                pw3Var.c();
                 return;
             case 2:
                 r rVar = (r) obj;
@@ -47,24 +47,24 @@ public final class by0 implements ValueAnimator.AnimatorUpdateListener {
                 }
                 return;
             case 3:
-                qb9 qb9Var = (qb9) ((a52) obj).d;
-                qb9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
-                qb9Var.d = true;
-                qb9Var.a.invalidate();
+                yc9 yc9Var = (yc9) ((z42) obj).d;
+                yc9Var.b.put(i2, (Float) valueAnimator.getAnimatedValue());
+                yc9Var.d = true;
+                yc9Var.a.invalidate();
                 return;
             case 4:
-                fva fvaVar = (fva) obj;
+                swa swaVar = (swa) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fvaVar.n = floatValue3;
-                fvaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                fvaVar.p = true;
-                fvaVar.invalidateSelf();
+                swaVar.n = floatValue3;
+                swaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                swaVar.p = true;
+                swaVar.invalidateSelf();
                 return;
             default:
-                md2 md2Var = (md2) obj;
+                ld2 ld2Var = (ld2) obj;
                 float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (md2Var.getMessageObject() != null && md2Var.getMessageObject().f1() == i2) {
-                    md2Var.setSelectedBackgroundProgress(floatValue4);
+                if (ld2Var.getMessageObject() != null && ld2Var.getMessageObject().f1() == i2) {
+                    ld2Var.setSelectedBackgroundProgress(floatValue4);
                     return;
                 }
                 return;

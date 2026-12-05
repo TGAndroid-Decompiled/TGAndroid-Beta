@@ -2,13 +2,13 @@ package defpackage;
 
 import android.os.Looper;
 import java.util.concurrent.Executor;
-public class lk0 extends pnc {
+public class lk0 extends epc {
     public Executor b;
-    public vzd c;
+    public l1e c;
     public hk0 d;
     public gk0 e;
     public t50 f;
-    public bj2 g;
+    public aj2 g;
     public kk0 h;
     public String i;
     public boolean k;
@@ -16,49 +16,49 @@ public class lk0 extends pnc {
     public boolean m;
     public boolean n;
     public boolean o;
-    public sn7 p;
-    public sn7 q;
-    public sn7 r;
-    public sn7 s;
-    public sn7 t;
-    public sn7 v;
-    public sn7 x;
-    public sn7 y;
+    public do7 p;
+    public do7 q;
+    public do7 r;
+    public do7 s;
+    public do7 t;
+    public do7 v;
+    public do7 x;
+    public do7 y;
     public byte j = 0;
     public boolean u = true;
     public int w = 0;
 
-    public static void f(sn7 sn7Var, Object obj) {
+    public static void f(do7 do7Var, Object obj) {
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
-            sn7Var.i(obj);
+            do7Var.i(obj);
         } else {
-            sn7Var.g(obj);
+            do7Var.g(obj);
         }
     }
 
     public final int c() {
         hk0 hk0Var = this.d;
         if (hk0Var != null) {
-            return dzd.a(hk0Var, this.e);
+            return t0e.a(hk0Var, this.e);
         }
         return 0;
     }
 
     public final void d(int i) {
-        sn7 sn7Var = this.x;
-        if (sn7Var == null) {
-            sn7Var = new sn7();
-            this.x = sn7Var;
+        do7 do7Var = this.x;
+        if (do7Var == null) {
+            do7Var = new do7();
+            this.x = do7Var;
         }
-        f(sn7Var, Integer.valueOf(i));
+        f(do7Var, Integer.valueOf(i));
     }
 
     public final void e(boolean z) {
-        sn7 sn7Var = this.t;
-        if (sn7Var == null) {
-            sn7Var = new sn7();
-            this.t = sn7Var;
+        do7 do7Var = this.t;
+        if (do7Var == null) {
+            do7Var = new do7();
+            this.t = do7Var;
         }
-        f(sn7Var, Boolean.valueOf(z));
+        f(do7Var, Boolean.valueOf(z));
     }
 }

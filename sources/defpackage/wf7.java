@@ -1,17 +1,45 @@
 package defpackage;
+
+import android.app.Activity;
 public final class wf7 implements Runnable {
     public final byte a;
-    public final int b;
-    public final f c;
+    public final Activity b;
+    public final qd c;
 
-    public wf7(int i, f fVar, byte b) {
+    public wf7(Activity activity, qd qdVar, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = fVar;
+        this.b = activity;
+        this.c = qdVar;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wf7.run():void");
+        byte b = this.a;
+        qd qdVar = this.c;
+        Activity activity = this.b;
+        switch (b) {
+            case 0:
+                if (!activity.isFinishing()) {
+                    try {
+                        qdVar.dismiss();
+                        return;
+                    } catch (Exception e) {
+                        ef4.g(e, true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                try {
+                    if (!activity.isFinishing()) {
+                        qdVar.dismiss();
+                        return;
+                    }
+                    return;
+                } catch (Exception e2) {
+                    ef4.g(e2, true);
+                    return;
+                }
+        }
     }
 }

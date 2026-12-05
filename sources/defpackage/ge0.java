@@ -15,7 +15,7 @@ public final class ge0 extends ImageView {
 
     @Override
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        qic qicVar;
+        fkc fkcVar;
         int action = motionEvent.getAction();
         he0 he0Var = this.b;
         if (action == 0) {
@@ -28,8 +28,8 @@ public final class ge0 extends ImageView {
             pl.f3(new he(he0Var, 350, (byte) 8), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             he0Var.b = false;
-            if (!he0Var.c && (qicVar = he0Var.d) != null) {
-                qicVar.a(Boolean.FALSE);
+            if (!he0Var.c && (fkcVar = he0Var.d) != null) {
+                fkcVar.a(Boolean.FALSE);
                 try {
                     he0Var.a.performHapticFeedback(3);
                 } catch (Exception unused) {

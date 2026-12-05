@@ -1,39 +1,33 @@
 package defpackage;
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-public final class cb2 extends y3a {
-    public final kb2 O;
+public final class cb2 implements q96 {
+    public final Context a;
+    public final jb2 b;
 
-    public cb2(kb2 kb2Var, Context context, u1 u1Var, stb stbVar) {
-        super(context, u1Var, stbVar, false);
-        this.O = kb2Var;
+    public cb2(jb2 jb2Var, Context context) {
+        this.b = jb2Var;
+        this.a = context;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (!this.O.M && super.onInterceptTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final void e() {
+        this.b.d0(true);
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        if (!this.O.M && super.onTouchEvent(motionEvent)) {
-            return true;
-        }
-        return false;
+    public final void f() {
+        jb2 jb2Var = this.b;
+        gx5 gx5Var = new gx5(this.a, jb2Var.m0, jb2Var.Z, jb2Var.p0, jb2Var, jb2Var.a0, true, ne2.T(jb2Var.Y));
+        jb2Var.q0 = gx5Var;
+        gx5Var.show();
     }
 
     @Override
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        rect.bottom = pl.M(60.0f) + rect.bottom;
-        return super.requestChildRectangleOnScreen(view, rect, z);
+    public final void a() {
+    }
+
+    @Override
+    public final void h() {
     }
 }

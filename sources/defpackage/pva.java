@@ -1,103 +1,291 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-public final class pva extends CharacterStyle {
-    public final Paint a;
-    private final Path b;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+public final class pva extends SpannableStringBuilder {
+    public final Class a;
+    public final ArrayList b;
 
-    public pva() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public pva(Class cls, CharSequence charSequence) {
+        super(charSequence);
+        this.b = new ArrayList();
+        s4f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 
-    public static void a(Canvas canvas, Layout layout) {
-        CharSequence text;
-        int lineStart;
-        int lineEnd;
-        Layout layout2 = layout;
-        if (layout2 != null && (text = layout2.getText()) != null && (text instanceof Spanned)) {
-            Spanned spanned = (Spanned) text;
-            pva[] pvaVarArr = (pva[]) spanned.getSpans(0, spanned.length(), pva.class);
-            if (pvaVarArr != null && pvaVarArr.length != 0) {
-                int i = 0;
-                while (i < pvaVarArr.length) {
-                    pva pvaVar = pvaVarArr[i];
-                    int spanStart = spanned.getSpanStart(pvaVar);
-                    int spanEnd = spanned.getSpanEnd(pvaVar);
-                    int lineForOffset = layout2.getLineForOffset(spanStart);
-                    int lineForOffset2 = layout2.getLineForOffset(spanEnd);
-                    int i2 = lineForOffset;
-                    while (i2 <= lineForOffset2) {
-                        float lineBottom = layout2.getLineBottom(i2) - pl.M(1.0f);
-                        if (i2 == lineForOffset) {
-                            lineStart = spanStart;
-                        } else {
-                            lineStart = layout2.getLineStart(i2);
-                        }
-                        float primaryHorizontal = layout2.getPrimaryHorizontal(lineStart);
-                        if (i2 == lineForOffset2) {
-                            lineEnd = spanEnd;
-                        } else {
-                            lineEnd = layout2.getLineEnd(i2) - 1;
-                        }
-                        float primaryHorizontal2 = layout2.getPrimaryHorizontal(lineEnd);
-                        pvaVar.getClass();
-                        float M = pl.M(1.33f);
-                        float M2 = pl.M(10.0f);
-                        float M3 = pl.M(2.0f);
-                        Paint paint = pvaVar.a;
-                        Spanned spanned2 = spanned;
-                        pva[] pvaVarArr2 = pvaVarArr;
-                        int i3 = i;
-                        paint.setColor(wtb.w0(null, wtb.Fi, false));
-                        paint.setStrokeWidth(M);
-                        pvaVar.b.rewind();
-                        pvaVar.b.moveTo(primaryHorizontal, lineBottom);
-                        float f = primaryHorizontal;
-                        while (f < primaryHorizontal2) {
-                            pvaVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
-                            f += M2;
-                            pvaVar.b.quadTo(en4.A(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
-                            spanStart = spanStart;
-                            spanEnd = spanEnd;
-                        }
-                        int i4 = spanStart;
-                        int i5 = spanEnd;
-                        if (f > primaryHorizontal2) {
-                            canvas.save();
-                            float f2 = M / 2.0f;
-                            canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
-                            canvas.drawPath(pvaVar.b, paint);
-                            canvas.restore();
-                        } else {
-                            canvas.drawPath(pvaVar.b, paint);
-                        }
-                        i2++;
-                        layout2 = layout;
-                        spanned = spanned2;
-                        pvaVarArr = pvaVarArr2;
-                        i = i3;
-                        spanStart = i4;
-                        spanEnd = i5;
-                    }
-                    i++;
-                    layout2 = layout;
-                }
+    public final void a() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((ova) arrayList.get(i)).b.incrementAndGet();
+                i++;
+            } else {
+                return;
             }
         }
     }
 
     @Override
-    public final void updateDrawState(TextPaint textPaint) {
+    public final Editable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    public final void b() {
+        e();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((ova) arrayList.get(i)).onTextChanged(this, 0, length(), length());
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final ova c(Object obj) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ova ovaVar = (ova) arrayList.get(i);
+                if (ovaVar.a == obj) {
+                    return ovaVar;
+                }
+                i++;
+            } else {
+                return null;
+            }
+        }
+    }
+
+    public final boolean d(Object obj) {
+        if (obj != null) {
+            if (this.a == obj.getClass()) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public final Editable delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    public final void e() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                ((ova) arrayList.get(i)).b.decrementAndGet();
+                i++;
+            } else {
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final int getSpanEnd(Object obj) {
+        ova c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanEnd(obj);
+    }
+
+    @Override
+    public final int getSpanFlags(Object obj) {
+        ova c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanFlags(obj);
+    }
+
+    @Override
+    public final int getSpanStart(Object obj) {
+        ova c;
+        if (d(obj) && (c = c(obj)) != null) {
+            obj = c;
+        }
+        return super.getSpanStart(obj);
+    }
+
+    @Override
+    public final Object[] getSpans(int i, int i2, Class cls) {
+        if (this.a == cls) {
+            ova[] ovaVarArr = (ova[]) super.getSpans(i, i2, ova.class);
+            Object[] objArr = (Object[]) Array.newInstance(cls, ovaVarArr.length);
+            for (int i3 = 0; i3 < ovaVarArr.length; i3++) {
+                objArr[i3] = ovaVarArr[i3].a;
+            }
+            return objArr;
+        }
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final int nextSpanTransition(int i, int i2, Class cls) {
+        return super.nextSpanTransition(i, i2, (cls == null || this.a == cls) ? ova.class : ova.class);
+    }
+
+    @Override
+    public final void removeSpan(Object obj) {
+        ova ovaVar;
+        if (d(obj)) {
+            ovaVar = c(obj);
+            if (ovaVar != null) {
+                obj = ovaVar;
+            }
+        } else {
+            ovaVar = null;
+        }
+        super.removeSpan(obj);
+        if (ovaVar != null) {
+            this.b.remove(ovaVar);
+        }
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence) {
+        a();
+        super.replace(i, i2, charSequence);
+        e();
+        return this;
+    }
+
+    @Override
+    public final void setSpan(Object obj, int i, int i2, int i3) {
+        if (d(obj)) {
+            ova ovaVar = new ova(obj);
+            this.b.add(ovaVar);
+            obj = ovaVar;
+        }
+        super.setSpan(obj, i, i2, i3);
+    }
+
+    @Override
+    public final CharSequence subSequence(int i, int i2) {
+        return new pva(this.a, this, i, i2);
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder delete(int i, int i2) {
+        super.delete(i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence) {
+        super.insert(i, charSequence);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence) {
+        super.append(charSequence);
+        return this;
+    }
+
+    @Override
+    public final Editable insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final Editable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder insert(int i, CharSequence charSequence, int i2, int i3) {
+        super.insert(i, charSequence, i2, i3);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(char c) {
+        super.append(c);
+        return this;
+    }
+
+    @Override
+    public final Editable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        replace(i, i2, charSequence, i3, i4);
+        return this;
+    }
+
+    @Override
+    public final Appendable append(CharSequence charSequence, int i, int i2) {
+        super.append(charSequence, i, i2);
+        return this;
+    }
+
+    @Override
+    public final Editable replace(int i, int i2, CharSequence charSequence) {
+        replace(i, i2, charSequence);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder append(CharSequence charSequence, Object obj, int i) {
+        super.append(charSequence, obj, i);
+        return this;
+    }
+
+    @Override
+    public final SpannableStringBuilder replace(int i, int i2, CharSequence charSequence, int i3, int i4) {
+        a();
+        super.replace(i, i2, charSequence, i3, i4);
+        e();
+        return this;
+    }
+
+    public pva(Class cls, pva pvaVar, int i, int i2) {
+        super(pvaVar, i, i2);
+        this.b = new ArrayList();
+        s4f.a(cls, "watcherClass cannot be null");
+        this.a = cls;
     }
 }

@@ -9,17 +9,17 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
-public final class hv extends View implements yrb, qw {
-    public final tm5 a;
+public final class hv extends View implements ltb, qw {
+    public final an5 a;
     public final qx b;
     public ow c;
     public int d;
     public int e;
     public TL_iv.pageBlockFooter f;
 
-    public hv(Activity activity, tm5 tm5Var, qx qxVar) {
+    public hv(Activity activity, an5 an5Var, qx qxVar) {
         super(activity);
-        this.a = tm5Var;
+        this.a = an5Var;
         this.b = qxVar;
     }
 
@@ -30,7 +30,7 @@ public final class hv extends View implements yrb, qw {
             return -1;
         }
         int i = owVar.s;
-        return op8.h(this.a, 18.0f, owVar.m() + i);
+        return xq8.h(this.a, 18.0f, owVar.m() + i);
     }
 
     @Override
@@ -40,7 +40,7 @@ public final class hv extends View implements yrb, qw {
             return -1;
         }
         int i = owVar.s;
-        return op8.C(this.a, 18.0f, owVar.n() + i);
+        return xq8.C(this.a, 18.0f, owVar.n() + i);
     }
 
     @Override
@@ -50,11 +50,11 @@ public final class hv extends View implements yrb, qw {
             return -1;
         }
         int i = owVar.s;
-        return op8.C(this.a, 18.0f, owVar.o() + i);
+        return xq8.C(this.a, 18.0f, owVar.o() + i);
     }
 
     public int getMinWidth() {
-        return op8.a(this);
+        return xq8.a(this);
     }
 
     @Override
@@ -89,15 +89,15 @@ public final class hv extends View implements yrb, qw {
             return;
         }
         ow owVar = this.c;
-        tm5 tm5Var = this.a;
+        an5 an5Var = this.a;
         if (owVar != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(tm5Var, canvas, this, 0);
+            o.s(an5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
-        o.r(canvas, tm5Var, this.f, getMeasuredHeight());
+        o.r(canvas, an5Var, this.f, getMeasuredHeight());
     }
 
     @Override
@@ -124,37 +124,37 @@ public final class hv extends View implements yrb, qw {
         TL_iv.pageBlockFooter pageblockfooter = this.f;
         if (pageblockfooter != null) {
             int i4 = pageblockfooter.level;
-            tm5 tm5Var = this.a;
+            an5 an5Var = this.a;
             i3 = 0;
             if (i4 == 0) {
-                tm5Var.getClass();
+                an5Var.getClass();
                 this.e = pl.M(8.0f);
-                tm5Var.getClass();
+                an5Var.getClass();
                 this.d = pl.M(18.0f);
             } else {
                 this.e = 0;
-                tm5Var.getClass();
+                an5Var.getClass();
                 this.d = pl.M((this.f.level * 14) + 18);
             }
             TL_iv.RichText richText = this.f.text;
-            tm5 tm5Var2 = this.a;
-            int h = op8.h(tm5Var2, 36.0f, size) - this.d;
+            an5 an5Var2 = this.a;
+            int h = xq8.h(an5Var2, 36.0f, size) - this.d;
             TL_iv.pageBlockFooter pageblockfooter2 = this.f;
             qx qxVar = this.b;
             if (qxVar != null && qxVar.H) {
-                alignment = g6b.a();
+                alignment = u7b.a();
             } else {
                 alignment = Layout.Alignment.ALIGN_NORMAL;
             }
             hvVar = this;
-            ow n = o.n(tm5Var2, hvVar, null, richText, h, 0, pageblockfooter2, alignment, 0, this.b);
+            ow n = o.n(an5Var2, hvVar, null, richText, h, 0, pageblockfooter2, alignment, 0, this.b);
             hvVar.c = n;
             if (n != null) {
                 int height = n.d.getHeight();
                 if (hvVar.f.level > 0) {
-                    C = op8.C(tm5Var, 8.0f, height);
+                    C = xq8.C(an5Var, 8.0f, height);
                 } else {
-                    C = op8.C(tm5Var, 16.0f, height);
+                    C = xq8.C(an5Var, 16.0f, height);
                 }
                 i3 = C;
                 ow owVar = hvVar.c;

@@ -1,6 +1,4 @@
 package defpackage;
-
-import android.widget.LinearLayout;
-public abstract class sv4 extends LinearLayout {
-    public static final float a = 1.0f;
+public interface sv4 {
+    u31 a(c41 c41Var);
 }

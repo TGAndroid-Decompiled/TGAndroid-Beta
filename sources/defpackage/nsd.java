@@ -1,40 +1,36 @@
 package defpackage;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-public final class nsd implements OnCompleteListener, Runnable {
-    public static final le9 d = new Handler(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public qyd b;
-    public Task c;
+import java.io.Serializable;
+import java.util.Comparator;
+public final class nsd extends jyd implements Serializable {
+    public final Comparator a;
 
-    public final void a() {
-        if (this.c != null && this.b != null) {
-            e.delete(this.a);
-            d.removeCallbacks(this);
-            qyd qydVar = this.b;
-            if (qydVar != null) {
-                Task task = this.c;
-                int i = qyd.d;
-                qydVar.a(task);
-            }
+    public nsd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
+    }
+
+    @Override
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof nsd) {
+            return this.a.equals(((nsd) obj).a);
+        }
+        return false;
     }
 
-    @Override
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override
-    public final void run() {
-        e.delete(this.a);
+    public final String toString() {
+        return this.a.toString();
     }
 }

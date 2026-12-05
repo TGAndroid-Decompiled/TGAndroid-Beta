@@ -1,23 +1,37 @@
 package defpackage;
-public final class x5b extends qr4 {
-    public final k4a b;
-    public final pi2 c;
 
-    public x5b(pi2 pi2Var, k4a k4aVar, k4a k4aVar2) {
-        super(k4aVar);
-        this.c = pi2Var;
-        this.b = k4aVar2;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class x5b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final EditTextBoldCursor c;
+    public final q08 d;
+    public final long e;
+    public final boolean f;
+    public final b61 h;
+    public final TextView n;
+
+    public x5b(EditTextBoldCursor editTextBoldCursor, q08 q08Var, long j, boolean z, b61 b61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = q08Var;
+        this.e = j;
+        this.f = z;
+        this.h = b61Var;
+        this.n = textView;
     }
 
     @Override
-    public final j4a e(long j) {
-        j4a e = this.b.e(j);
-        m4a m4aVar = e.a;
-        long j2 = m4aVar.a;
-        long j3 = m4aVar.b;
-        long j4 = this.c.b;
-        m4a m4aVar2 = new m4a(j2, j3 + j4);
-        m4a m4aVar3 = e.b;
-        return new j4a(m4aVar2, new m4a(m4aVar3.a, m4aVar3.b + j4));
+    public final void afterTextChanged(android.text.Editable r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.x5b.afterTextChanged(android.text.Editable):void");
+    }
+
+    @Override
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,19 +1,34 @@
 package defpackage;
-public final class y2c implements Runnable {
-    public final byte a;
-    public final z2c b;
-    public final String c;
-    public final int d;
-
-    public y2c(z2c z2cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = z2cVar;
-        this.c = str;
-        this.d = i;
+public enum y2c extends f4c {
+    public y2c() {
+        super("AfterAttributeValue_quoted", 40);
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.y2c.run():void");
+    public final void c(p1c p1cVar, jl1 jl1Var) {
+        char d = jl1Var.d();
+        q2c q2cVar = f4c.X;
+        if (d != '\t' && d != '\n' && d != '\f' && d != '\r' && d != ' ') {
+            if (d != '/') {
+                a2c a2cVar = f4c.a;
+                if (d != '>') {
+                    if (d != 65535) {
+                        p1cVar.m(this);
+                        jl1Var.q();
+                        p1cVar.c = q2cVar;
+                        return;
+                    }
+                    p1cVar.l(this);
+                    p1cVar.c = a2cVar;
+                    return;
+                }
+                p1cVar.k();
+                p1cVar.c = a2cVar;
+                return;
+            }
+            p1cVar.c = f4c.f0;
+            return;
+        }
+        p1cVar.c = q2cVar;
     }
 }

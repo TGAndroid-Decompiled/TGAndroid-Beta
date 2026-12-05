@@ -1,29 +1,54 @@
 package defpackage;
-public final class ag9 {
-    public static final ag9 c = new ag9(0, false);
-    public final byte a;
-    public final boolean b;
 
-    public ag9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+import java.util.Map;
+public final class ag9 extends dt5 {
+    public final transient vs5 d;
+    public final transient Object[] e;
+    public final transient boolean f;
+    public final transient int h;
+
+    public ag9(vs5 vs5Var, Object[] objArr, int i, int i2) {
+        this.d = vs5Var;
+        this.e = objArr;
+        this.f = i;
+        this.h = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            if (obj != null && ag9.class == obj.getClass()) {
-                ag9 ag9Var = (ag9) obj;
-                if (this.a == ag9Var.a && this.b == ag9Var.b) {
-                    return true;
-                }
-                return false;
+    @Override
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.d.get(key))) {
+                return true;
             }
-            return false;
         }
+        return false;
+    }
+
+    @Override
+    public final int i(int i, Object[] objArr) {
+        return h().i(i, objArr);
+    }
+
+    @Override
+    public final boolean m() {
         return true;
     }
 
-    public final int hashCode() {
-        return (this.a << 1) + (this.b ? 1 : 0);
+    @Override
+    public final khc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override
+    public final rs5 r() {
+        return new zf9(this);
+    }
+
+    @Override
+    public final int size() {
+        return this.h;
     }
 }

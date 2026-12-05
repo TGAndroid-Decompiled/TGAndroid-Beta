@@ -1,27 +1,56 @@
 package defpackage;
-public final class rk1 {
-    public static final qk1 b = new Object();
-    public final Object a;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof rk1) {
-            if (!this.a.equals(((rk1) obj).a)) {
-                return false;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+public final class rk1 extends a6a {
+    public final y11 g;
+    public final AtomicReferenceArray h;
+
+    public rk1(long j, rk1 rk1Var, y11 y11Var, int i) {
+        super(j, rk1Var, i);
+        this.g = y11Var;
+        this.h = new AtomicReferenceArray(a21.b << 1);
+    }
+
+    @Override
+    public final int g() {
+        return a21.b;
+    }
+
+    @Override
+    public final void h(int r5, defpackage.jz2 r6) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.rk1.h(int, jz2):void");
+    }
+
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
             }
-            return true;
-        }
+        } while (atomicReferenceArray.get(i2) == obj);
         return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
     }
 
-    public final String toString() {
-        Object obj = this.a;
-        if (obj instanceof pk1) {
-            return ((pk1) obj).toString();
+    public final void m(int i, boolean z) {
+        if (z) {
+            y11 y11Var = this.g;
+            y11Var.getClass();
+            y11Var.F((this.d * a21.b) + i);
         }
-        return "Value(" + obj + ')';
+        i();
+    }
+
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, ct8 ct8Var) {
+        this.h.set((i << 1) + 1, ct8Var);
     }
 }

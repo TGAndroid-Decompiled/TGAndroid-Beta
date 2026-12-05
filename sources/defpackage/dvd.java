@@ -1,10 +1,17 @@
 package defpackage;
-public final class dvd {
-    public static final dvd c = new Object();
-    public volatile Thread a;
-    public volatile dvd b;
+public final class dvd implements gx7 {
+    public static final dvd a = new Object();
 
-    public dvd() {
-        jvd.h.d(this, Thread.currentThread());
+    static {
+        wub.z(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, wub.t(wub.p(ild.class, new akd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

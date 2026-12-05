@@ -1,5 +1,5 @@
 package defpackage;
-public final class xd0 extends yy2 {
+public final class xd0 extends xy2 {
     public Object[] a;
     public int b;
     public int c;
@@ -10,6 +10,6 @@ public final class xd0 extends yy2 {
     public final Object invokeSuspend(Object obj) {
         this.d = obj;
         this.e |= Integer.MIN_VALUE;
-        return ezd.c(null, this);
+        return u0e.c(null, this);
     }
 }

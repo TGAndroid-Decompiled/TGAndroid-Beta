@@ -1,53 +1,10 @@
 package defpackage;
 
-import android.content.Context;
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
-public final class phd implements Continuation, yb6, ks2, vse {
-    public static final phd b = new phd((byte) 0);
-    public final byte a;
-
-    public phd(byte b2) {
-        this.a = b2;
-    }
-
-    @Override
-    public final void R(Object obj) {
-        ((c45) obj).getClass();
-    }
-
-    @Override
-    public final Object X(sn2 sn2Var) {
-        switch (this.a) {
-            case 2:
-                pk7 pk7Var = (pk7) sn2Var.b(pk7.class);
-                synchronized (gpf.class) {
-                    gpf.a(new Object());
-                }
-                return new Object();
-            default:
-                return new apa((Context) sn2Var.b(Context.class));
-        }
-    }
-
-    @Override
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override
-    public final Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
-        }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
-        }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+import android.os.Handler;
+import android.os.Looper;
+public final class phd extends Handler {
+    public phd(Looper looper) {
+        super(looper);
+        Looper.getMainLooper();
     }
 }

@@ -1,48 +1,36 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-public final class un6 implements t96 {
-    public final do6 a;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stories;
+public final class un6 extends bf0 {
+    public final hvb H;
+    public final wn6 I;
 
-    public un6(do6 do6Var) {
-        this.a = do6Var;
+    public un6(wn6 wn6Var, Context context, hvb hvbVar) {
+        super(context);
+        this.I = wn6Var;
+        this.H = hvbVar;
     }
 
     @Override
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.j0(tL_chatInviteExported);
-    }
-
-    @Override
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        do6 do6Var = this.a;
-        ArrayList arrayList = do6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            do6Var.f0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (tL_chatInviteExported2.revoked) {
-                        vn6 l0 = do6Var.l0();
-                        arrayList.remove(i);
-                        do6Var.k0.add(0, tL_chatInviteExported2);
-                        do6Var.n0(l0);
-                        return;
-                    }
-                    arrayList.set(i, tL_chatInviteExported2);
-                    do6Var.o0(true);
-                    return;
-                }
-            }
+    public final void onDraw(Canvas canvas) {
+        int M;
+        wn6 wn6Var = this.I;
+        aeb aebVar = wn6Var.O;
+        if (wn6Var.r != null) {
+            float M2 = pl.M(1.0f);
+            aebVar.F.set(M2, M2, getMeasuredWidth() - M, getMeasuredHeight() - M);
+            aebVar.a = false;
+            aebVar.b = false;
+            aebVar.v = true;
+            aebVar.o = false;
+            aebVar.J = this.H;
+            TL_stories.StoryItem storyItem = wn6Var.r;
+            aebVar.d = storyItem;
+            deb.h(storyItem.dialogId, canvas, this.a, aebVar);
+            return;
         }
-    }
-
-    @Override
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            pl.f3(new y96(this, tLObject, (byte) 27), 200L);
-        }
+        super.onDraw(canvas);
     }
 }

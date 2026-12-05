@@ -1,17 +1,24 @@
 package defpackage;
-public final class cje implements xv7 {
-    public static final cje a = new Object();
 
-    static {
-        zzb.y(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, zzb.r(zzb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)));
+import android.os.Bundle;
+public final class cje extends lhd {
+    public final gh0 g;
+
+    public cje(gh0 gh0Var, int i, Bundle bundle) {
+        super(gh0Var, i, bundle);
+        this.g = gh0Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final boolean a() {
+        this.g.o.a(su2.f);
+        return true;
+    }
+
+    @Override
+    public final void b(su2 su2Var) {
+        gh0 gh0Var = this.g;
+        gh0Var.o.a(su2Var);
+        gh0Var.s(su2Var);
     }
 }

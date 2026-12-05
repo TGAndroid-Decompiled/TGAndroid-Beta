@@ -1,31 +1,21 @@
 package defpackage;
 
 import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-public final class ir1 extends FrameLayout {
-    public final cw1 a;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
+public final class ir1 extends p04 {
+    public final bw1 M1;
 
-    public ir1(cw1 cw1Var, Activity activity) {
-        super(activity);
-        this.a = cw1Var;
+    public ir1(bw1 bw1Var, e eVar, Activity activity, hvb hvbVar, ArrayList arrayList) {
+        super(eVar, activity, hvbVar, arrayList);
+        this.M1 = bw1Var;
     }
 
     @Override
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.M5(true);
-        }
-        return super.dispatchKeyEvent(keyEvent);
-    }
-
-    @Override
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), pl.M(300.0f));
-        if (min == 0) {
-            min = pl.M(300.0f);
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, Integer.MIN_VALUE));
+    public final void dismiss() {
+        super.dismiss();
+        bw1 bw1Var = this.M1;
+        bw1Var.getClass();
+        bw1Var.y6(false, true, 0.0f);
     }
 }

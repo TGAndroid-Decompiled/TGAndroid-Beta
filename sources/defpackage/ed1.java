@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.text.TextPaint;
-public final class ed1 implements kxc {
+public final class ed1 implements bzc {
     public final byte a;
     public final TextPaint b;
 
@@ -22,7 +22,7 @@ public final class ed1 implements kxc {
     }
 
     @Override
-    public final void b(float f, float f2, int i) {
+    public final void d(float f, float f2, int i) {
         this.b.setShadowLayer(f, 0.0f, f2, i);
     }
 }

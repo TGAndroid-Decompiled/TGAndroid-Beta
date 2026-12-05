@@ -1,28 +1,19 @@
 package defpackage;
-public final class ohc implements qic {
-    public final byte a;
-    public final thc b;
+public final class ohc extends o48 {
+    public final rs5 c;
 
-    public ohc(thc thcVar, byte b) {
-        this.a = b;
-        this.b = thcVar;
+    public ohc(String str, yf9 yf9Var) {
+        super(str, null, false, 1);
+        this.c = rs5.q(yf9Var);
     }
 
     @Override
-    public final void a(Object obj) {
-        byte b = this.a;
-        thc thcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                thcVar.dismiss();
-                return;
-            default:
-                thcVar.e2 = (String) obj;
-                ppa ppaVar = thcVar.l2;
-                pl.r(ppaVar);
-                pl.f3(ppaVar, 350L);
-                return;
+    public final String getMessage() {
+        String message = super.getMessage();
+        rs5 rs5Var = this.c;
+        if (rs5Var.isEmpty()) {
+            return message;
         }
+        return message + "\nsniff failures: " + rs5Var;
     }
 }

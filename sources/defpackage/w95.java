@@ -1,118 +1,81 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import java.util.NoSuchElementException;
-import java.util.concurrent.ExecutorService;
-import org.telegram.ui.LaunchActivity;
-public final class w95 implements bv7, pp5, xx4, cn4, nd, lv2 {
-    public final byte a;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+public abstract class w95 extends v95 {
+    public final ArrayList Q;
+    public boolean R;
 
-    public w95(byte b) {
-        this.a = b;
+    public w95(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
     }
 
-    public static BlendMode e(Object obj) {
-        return (BlendMode) obj;
-    }
-
-    public static void h() {
-        throw new AssertionError();
-    }
-
-    public static void i(Object obj, String str) {
-        throw new IllegalStateException((str + obj).toString());
-    }
-
-    public static void k(String str, int i, Object obj, int i2) {
-        throw new IndexOutOfBoundsException(str + i + obj + i2);
-    }
-
-    public static void o() {
-        throw new NoSuchElementException();
-    }
-
-    public static void p(Object obj, String str) {
-        throw new IllegalStateException(str + obj);
-    }
-
-    @Override
-    public final boolean a(int i, int i2, int i3, int i4, int i5) {
-        switch (this.a) {
-            case 2:
-                return false;
-            default:
-                if (i != 2 ? !(i2 != 65 || i3 != 80 || i4 != 73 || i5 != 67) : !(i2 != 80 || i3 != 73 || i4 != 67)) {
-                    return false;
-                }
-                return true;
-        }
-    }
-
-    @Override
-    public final void accept(Object obj) {
-        ((ExecutorService) obj).shutdown();
-    }
-
-    @Override
-    public final String c(int i) {
-        switch (this.a) {
-            case 0:
-                return String.format("%02d", Integer.valueOf(i));
-            default:
-                return String.format("%02d", Integer.valueOf(i));
-        }
-    }
-
-    @Override
-    public final Object j(Object obj) {
-        Void r7 = (Void) obj;
-        switch (this.a) {
-            case 13:
-                int M = pl.M(150.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(pl.M(200.0f), M, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.drawColor(wtb.w0(null, wtb.d6, false));
-                Paint paint = new Paint(1);
-                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
-                return createBitmap;
-            case 14:
-                Paint paint2 = new Paint(1);
-                paint2.setColor(-14509328);
-                int M2 = pl.M(150.0f);
-                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
-                float f = M2 / 2.0f;
-                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
-                return createBitmap2;
-            default:
-                String str = LaunchActivity.C1;
-                return new gn6();
-        }
-    }
-
-    @Override
-    public final void n(qd qdVar, int i) {
-        switch (this.a) {
-            case 20:
-                qdVar.dismiss();
-                return;
-            default:
-                qdVar.dismiss();
-                return;
-        }
-    }
-
-    @Override
-    public final boolean run() {
-        String str = LaunchActivity.C1;
-        if (mka.q.length() > 0 && !mka.y) {
-            return true;
-        }
+    public boolean A1(View view) {
         return false;
     }
+
+    @Override
+    public final void Y0(defpackage.dj2 r22, defpackage.re9 r23, defpackage.e96 r24, defpackage.d96 r25) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.w95.Y0(dj2, re9, e96, d96):void");
+    }
+
+    @Override
+    public final void d1(dj2 dj2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (this.v) {
+                int i3 = r - 1;
+                for (int i4 = i3; i4 >= 0; i4--) {
+                    View q = q(i4);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((ge9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
+                        }
+                    }
+                    c1(dj2Var, i3, i4);
+                    return;
+                }
+                return;
+            }
+            for (int i5 = 0; i5 < r; i5++) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((ge9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
+                    }
+                }
+                c1(dj2Var, 0, i5);
+                return;
+            }
+        }
+    }
+
+    @Override
+    public final boolean e() {
+        return this.R;
+    }
+
+    @Override
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
+    }
+
+    @Override
+    public final void v1(int i, View view, boolean z) {
+        u95 u95Var = (u95) view.getLayoutParams();
+        Rect rect = u95Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) u95Var).topMargin + ((ViewGroup.MarginLayoutParams) u95Var).bottomMargin;
+        w1(fe9.s(false, this.K[u95Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) u95Var).leftMargin + ((ViewGroup.MarginLayoutParams) u95Var).rightMargin, ((ViewGroup.MarginLayoutParams) u95Var).width), fe9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) u95Var).height), view, z);
+    }
+
+    public abstract boolean z1(int i);
 }

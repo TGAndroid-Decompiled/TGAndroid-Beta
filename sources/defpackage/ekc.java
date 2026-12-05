@@ -1,26 +1,6 @@
 package defpackage;
 
-import org.telegram.messenger.video.VideoAds;
-public final class ekc implements Runnable {
-    public final byte a;
-    public final VideoAds b;
-
-    public ekc(VideoAds videoAds, byte b) {
-        this.a = b;
-        this.b = videoAds;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        VideoAds videoAds = this.b;
-        switch (b) {
-            case 0:
-                VideoAds.k(videoAds);
-                return;
-            default:
-                VideoAds.n(videoAds);
-                return;
-        }
-    }
+import android.view.View;
+public interface ekc {
+    Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2);
 }

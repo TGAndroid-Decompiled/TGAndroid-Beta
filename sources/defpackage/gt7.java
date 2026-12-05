@@ -1,13 +1,13 @@
 package defpackage;
 
-import android.content.ComponentName;
-import android.os.IBinder;
-public final class gt7 {
-    public final ComponentName a;
-    public final IBinder b;
-
-    public gt7(ComponentName componentName, IBinder iBinder) {
-        this.a = componentName;
-        this.b = iBinder;
+import android.content.AsyncQueryHandler;
+import android.os.Message;
+public final class gt7 extends AsyncQueryHandler {
+    @Override
+    public final void handleMessage(Message message) {
+        try {
+            super.handleMessage(message);
+        } catch (Throwable unused) {
+        }
     }
 }

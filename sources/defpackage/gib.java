@@ -1,134 +1,43 @@
 package defpackage;
 
-import android.view.SurfaceView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-public final class gib extends VideoPlayerHolderBase {
-    public boolean a;
-    public final hib b;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+public final class gib extends eu3 {
+    public final bjb c0;
 
-    public gib(hib hibVar, SurfaceView surfaceView, zhb zhbVar) {
-        this.b = hibVar;
-        if (hibVar.a) {
-            with(surfaceView);
+    public gib(bjb bjbVar, Context context, boolean z) {
+        super(context, z);
+        this.c0 = bjbVar;
+    }
+
+    @Override
+    public final void k0(boolean z) {
+        bjb bjbVar = this.c0;
+        bjbVar.p1.b(bjbVar.d1.getText());
+        bjbVar.p1.a(false, z, bjbVar.l0);
+    }
+
+    @Override
+    public final void receivedAmplitude(double d) {
+        lc9 lc9Var = this.c0.P0;
+        if (lc9Var != null) {
+            lc9Var.h0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+        }
+    }
+
+    @Override
+    public final void toggleDual() {
+        int i;
+        super.toggleDual();
+        bjb bjbVar = this.c0;
+        bjbVar.G0.setValue(isDual());
+        c1c c1cVar = bjbVar.G0;
+        if (isDual()) {
+            i = 2131754882;
         } else {
-            with(zhbVar);
+            i = 2131754883;
         }
-    }
-
-    @Override
-    public final boolean needRepeat() {
-        return this.b.m1;
-    }
-
-    @Override
-    public final void onRenderedFirstFrame() {
-        hib hibVar = this.b;
-        a40 a40Var = hibVar.G0;
-        if (a40Var != null) {
-            a40Var.a = true;
-            this.firstFrameRendered = true;
-            a40Var.m();
-            if (this.paused && hibVar.D0 != null) {
-                prepareStub();
-            }
-        }
-    }
-
-    @Override
-    public final void onStateChanged(boolean z, int i) {
-        if (i == 3 || i == 2) {
-            if (this.firstFrameRendered && i == 2) {
-                this.a = true;
-                pl.e3(new Runnable(this) {
-                    public final gib b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r2;
-                        gib gibVar = this.b;
-                        switch (b) {
-                            case 0:
-                                ob8 x = gibVar.b.x();
-                                if (x != null) {
-                                    nb8 nb8Var = x.I1;
-                                    if (nb8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(x.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        a10.q(nb8Var.a.id, sb);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                ob8 x2 = gibVar.b.x();
-                                if (x2 != null) {
-                                    nb8 nb8Var2 = x2.I1;
-                                    if (nb8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(x2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        a10.q(nb8Var2.a.id, sb2);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-            if (this.a && i == 3) {
-                this.a = false;
-                pl.e3(new Runnable(this) {
-                    public final gib b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override
-                    public final void run() {
-                        byte b = r2;
-                        gib gibVar = this.b;
-                        switch (b) {
-                            case 0:
-                                ob8 x = gibVar.b.x();
-                                if (x != null) {
-                                    nb8 nb8Var = x.I1;
-                                    if (nb8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(x.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        a10.q(nb8Var.a.id, sb);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                            default:
-                                ob8 x2 = gibVar.b.x();
-                                if (x2 != null) {
-                                    nb8 nb8Var2 = x2.I1;
-                                    if (nb8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(x2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        a10.q(nb8Var2.a.id, sb2);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                return;
-                        }
-                    }
-                });
-            }
-        }
+        c1cVar.setContentDescription(ag6.M0(i, null));
+        bjbVar.e0(bjbVar.B());
     }
 }

@@ -1,42 +1,68 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-public abstract class kd2 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final Path c;
+import android.text.StaticLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+public final class kd2 {
+    public StaticLayout A;
+    public lm B;
+    public int C;
+    public int D;
+    public final ld2 E;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public int f;
+    public float g;
+    public float h;
+    public boolean i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public float m;
+    public float n;
+    public boolean o;
+    public StaticLayout p;
+    public asb q;
+    public lm r;
+    public TLRPC.PollAnswer s;
+    public TLRPC.TodoItem t;
+    public boolean u;
+    public int v;
+    public fg0 w;
+    public xn8 x;
+    public pc0 y;
+    public ImageReceiver z;
 
-    public kd2() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        this.b = new RectF();
-        this.c = new Path();
+    public kd2(ld2 ld2Var) {
+        this.E = ld2Var;
     }
 
-    public abstract void a();
-
-    @Override
-    public final void draw(Canvas canvas) {
-        a();
-        canvas.drawPath(this.c, this.a);
+    public final void a() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.I();
+        }
+        xn8 xn8Var = this.x;
+        if (xn8Var != null) {
+            xn8Var.b.a();
+            xn8Var.c.I();
+            xn8Var.F.e();
+        }
     }
 
-    @Override
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override
-    public final void setAlpha(int i) {
-    }
-
-    @Override
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b() {
+        ImageReceiver imageReceiver = this.z;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
+        xn8 xn8Var = this.x;
+        if (xn8Var != null) {
+            xn8Var.b.b();
+            xn8Var.c.K();
+            xn8Var.F.f();
+        }
     }
 }

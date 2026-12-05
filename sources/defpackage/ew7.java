@@ -1,33 +1,63 @@
 package defpackage;
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.wallet.wobs.CommonWalletObject;
-public final class ew7 extends c4 {
-    public static final Parcelable.Creator<ew7> CREATOR = new erf((byte) 3);
+import android.content.SharedPreferences;
+public final class ew7 {
     public final int a;
-    public final String b;
-    public final CommonWalletObject c;
 
-    public ew7(int i, String str, String str2, CommonWalletObject commonWalletObject) {
+    public ew7(int i) {
         this.a = i;
-        this.b = str2;
-        if (i < 3) {
-            CommonWalletObject commonWalletObject2 = new CommonWalletObject();
-            commonWalletObject2.a = str;
-            this.c = commonWalletObject2;
-            return;
-        }
-        this.c = commonWalletObject;
     }
 
-    @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        v4f.l(parcel, 3, this.b);
-        v4f.k(parcel, 4, this.c, i);
-        v4f.s(parcel, r);
+    public final void a(org.telegram.tgnet.TLRPC.NotificationSound r17, android.content.SharedPreferences.Editor r18, long r19, long r21, int r23) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.ew7.a(org.telegram.tgnet.TLRPC$NotificationSound, android.content.SharedPreferences$Editor, long, long, int):void");
+    }
+
+    public final SharedPreferences b() {
+        return kh7.s1(this.a).Z3;
+    }
+
+    public final int c(int i, long j, long j2, String str) {
+        String p = qv7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains(str + p)) {
+            return wx6.g(str, p, b(), i);
+        }
+        return wx6.g(str, qv7.p(j, 0L, true), b(), i);
+    }
+
+    public final long d(long j, long j2) {
+        String p = qv7.p(j, j2, true);
+        SharedPreferences b = b();
+        if (b.contains("sound_document_id_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getLong("sound_document_id_" + p, 0L);
+        }
+        String p2 = qv7.p(j, 0L, true);
+        SharedPreferences b3 = b();
+        return b3.getLong("sound_document_id_" + p2, 0L);
+    }
+
+    public final boolean e(long j, long j2) {
+        String p = qv7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("custom_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getBoolean("custom_" + p, false);
+        }
+        String p2 = qv7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getBoolean("custom_" + p2, false);
+    }
+
+    public final String f(long j, long j2) {
+        String p = qv7.p(j, j2, false);
+        SharedPreferences b = b();
+        if (b.contains("sound_path_" + p)) {
+            SharedPreferences b2 = b();
+            return b2.getString("sound_path_" + p, null);
+        }
+        String p2 = qv7.p(j, 0L, false);
+        SharedPreferences b3 = b();
+        return b3.getString("sound_path_" + p2, null);
     }
 }

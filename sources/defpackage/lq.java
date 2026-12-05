@@ -35,11 +35,6 @@ public final class lq implements rq, DialogInterface.OnClickListener {
     }
 
     @Override
-    public final CharSequence d() {
-        return this.c;
-    }
-
-    @Override
     public final void dismiss() {
         rd rdVar = this.a;
         if (rdVar != null) {
@@ -49,7 +44,12 @@ public final class lq implements rq, DialogInterface.OnClickListener {
     }
 
     @Override
-    public final Drawable f() {
+    public final CharSequence f() {
+        return this.c;
+    }
+
+    @Override
+    public final Drawable h() {
         return null;
     }
 

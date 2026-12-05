@@ -1,86 +1,21 @@
 package defpackage;
 
-import android.net.Uri;
-public final class wra extends wxb {
-    public static final Object r = new Object();
-    public final long e;
-    public final long f;
-    public final long g = -9223372036854775807L;
-    public final long h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final qdf o;
-    public final dx6 p;
-    public final xw6 q;
+import java.util.Arrays;
+public final class wra implements ko {
+    public static final wra a = new Object();
 
-    static {
-        qw6 qw6Var = new qw6();
-        qw6Var.a = "SinglePeriodTimeline";
-        qw6Var.b = Uri.EMPTY;
-        qw6Var.a();
-    }
-
-    public wra(long j, long j2, long j3, long j4, long j5, long j6, boolean z, boolean z2, boolean z3, qdf qdfVar, dx6 dx6Var, xw6 xw6Var) {
-        this.e = j;
-        this.f = j2;
-        this.h = j3;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = z;
-        this.m = z2;
-        this.n = z3;
-        this.o = qdfVar;
-        dx6Var.getClass();
-        this.p = dx6Var;
-        this.q = xw6Var;
-    }
-
-    @Override
-    public final int b(Object obj) {
-        if (r != obj) {
-            return -1;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return 0;
-    }
-
-    @Override
-    public final txb f(int i, txb txbVar, boolean z) {
-        Object obj;
-        v2f.j(i, 1);
-        if (z) {
-            obj = r;
-        } else {
-            obj = null;
+        if ((obj instanceof wra) && k3f.a(null, null) && k3f.a(null, null) && k3f.a(null, null) && k3f.a(null, null) && k3f.a(null, null)) {
+            return true;
         }
-        Object obj2 = obj;
-        ea eaVar = ea.c;
-        txbVar.h(null, obj2, 0, this.h, -this.j, false);
-        return txbVar;
+        return false;
     }
 
-    @Override
-    public final int h() {
-        return 1;
-    }
-
-    @Override
-    public final Object l(int i) {
-        v2f.j(i, 1);
-        return r;
-    }
-
-    @Override
-    public final defpackage.vxb m(int r25, defpackage.vxb r26, long r27) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.wra.m(int, vxb, long):vxb");
-    }
-
-    @Override
-    public final int o() {
-        return 1;
+    public final int hashCode() {
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
     }
 }

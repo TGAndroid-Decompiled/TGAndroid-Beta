@@ -1,57 +1,28 @@
 package defpackage;
+
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 public abstract class sdf {
-    public static String a(xle xleVar) {
-        StringBuilder sb = new StringBuilder(xleVar.k());
-        for (int i = 0; i < xleVar.k(); i++) {
-            byte h = xleVar.h(i);
-            if (h != 34) {
-                if (h != 39) {
-                    if (h != 92) {
-                        switch (h) {
-                            case 7:
-                                sb.append("\\a");
-                                continue;
-                            case 8:
-                                sb.append("\\b");
-                                continue;
-                            case 9:
-                                sb.append("\\t");
-                                continue;
-                            case 10:
-                                sb.append("\\n");
-                                continue;
-                            case 11:
-                                sb.append("\\v");
-                                continue;
-                            case 12:
-                                sb.append("\\f");
-                                continue;
-                            case 13:
-                                sb.append("\\r");
-                                continue;
-                            default:
-                                if (h >= 32 && h <= 126) {
-                                    sb.append((char) h);
-                                    continue;
-                                } else {
-                                    sb.append('\\');
-                                    sb.append((char) (((h >>> 6) & 3) + 48));
-                                    sb.append((char) (((h >>> 3) & 7) + 48));
-                                    sb.append((char) ((h & 7) + 48));
-                                    break;
-                                }
-                                break;
-                        }
-                    } else {
-                        sb.append("\\\\");
-                    }
-                } else {
-                    sb.append("\\'");
-                }
-            } else {
-                sb.append("\\\"");
-            }
+    public static boolean a(zha zhaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof nqd) {
+            collection = ((nqd) collection).zza();
         }
-        return sb.toString();
+        boolean z = false;
+        if ((collection instanceof Set) && collection.size() > zhaVar.size()) {
+            Iterator<E> it = zhaVar.iterator();
+            while (it.hasNext()) {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z = true;
+                }
+            }
+            return z;
+        }
+        for (Object obj : collection) {
+            z |= zhaVar.remove(obj);
+        }
+        return z;
     }
 }

@@ -1,135 +1,77 @@
 package defpackage;
 
+import android.os.Bundle;
 import android.os.DeadObjectException;
 import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-public final class aed extends kdd {
-    public final TaskCompletionSource b;
-    public final byte c;
-    public final Object d;
+import java.util.Set;
+public final class aed implements med {
+    public final oed a;
 
-    public aed(xb6 xb6Var, TaskCompletionSource taskCompletionSource) {
-        this(4, taskCompletionSource);
-        this.c = (byte) 1;
-        this.d = xb6Var;
+    public aed(oed oedVar) {
+        this.a = oedVar;
     }
 
     @Override
-    public final void a(Status status) {
-        this.b.trySetException(new oo(status));
+    public final void G0(int i) {
+        oed oedVar = this.a;
+        oedVar.h();
+        oedVar.p.A0(i);
     }
 
     @Override
-    public final void b(RuntimeException runtimeException) {
-        this.b.trySetException(runtimeException);
-    }
-
-    @Override
-    public final void c(qib qibVar, boolean z) {
-        byte b = this.c;
-    }
-
-    @Override
-    public final void d(cdd cddVar) {
+    public final ih0 c(ih0 ih0Var) {
+        oed oedVar = this.a;
         try {
-            k(cddVar);
-        } catch (DeadObjectException e) {
-            a(fed.e(e));
-            throw e;
-        } catch (RemoteException e2) {
-            a(fed.e(e2));
-        } catch (RuntimeException e3) {
-            this.b.trySetException(e3);
+            jed jedVar = oedVar.o;
+            y17 y17Var = jedVar.N;
+            ((Set) y17Var.b).add(ih0Var);
+            ih0Var.g.set((hfd) y17Var.c);
+            lo loVar = ih0Var.o;
+            w35 w35Var = (w35) jedVar.F.get(loVar);
+            n4f.i(w35Var, "Appropriate Api was not requested.");
+            if (!w35Var.q() && oedVar.i.containsKey(loVar)) {
+                ih0Var.o(new Status(17, null, null, null));
+                return ih0Var;
+            }
+            try {
+                ih0Var.n(w35Var);
+            } catch (DeadObjectException e) {
+                ih0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                throw e;
+            } catch (RemoteException e2) {
+                ih0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+            return ih0Var;
+        } catch (DeadObjectException unused) {
+            zdd zddVar = new zdd(this, this);
+            hed hedVar = oedVar.e;
+            hedVar.sendMessage(hedVar.obtainMessage(1, zddVar));
+            return ih0Var;
         }
     }
 
     @Override
-    public final bb4[] f(cdd cddVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((odd) obj).a.b;
-            default:
-                odd oddVar = (odd) cddVar.f.get((xb6) obj);
-                if (oddVar == null) {
-                    return null;
-                }
-                return oddVar.a.b;
-        }
+    public final boolean n1() {
+        oed oedVar = this.a;
+        oedVar.o.getClass();
+        oedVar.h();
+        return true;
     }
 
     @Override
-    public final boolean g(cdd cddVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((odd) obj).a.c;
-            default:
-                odd oddVar = (odd) cddVar.f.get((xb6) obj);
-                if (oddVar != null && oddVar.a.c) {
-                    return true;
-                }
-                return false;
-        }
+    public final void I1() {
     }
 
     @Override
-    public final int h(cdd cddVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((odd) obj).a.d;
-            default:
-                odd oddVar = (odd) cddVar.f.get((xb6) obj);
-                if (oddVar != null) {
-                    return oddVar.a.d;
-                }
-                return -1;
-        }
+    public final void a() {
     }
 
-    public final void k(cdd cddVar) {
-        switch (this.c) {
-            case 0:
-                odd oddVar = (odd) this.d;
-                pdd pddVar = oddVar.a;
-                pddVar.e.a.accept(cddVar.b, this.b);
-                xb6 xb6Var = pddVar.a.b;
-                if (xb6Var != null) {
-                    cddVar.f.put(xb6Var, oddVar);
-                    return;
-                }
-                return;
-            default:
-                odd oddVar2 = (odd) cddVar.f.remove((xb6) this.d);
-                if (oddVar2 != null) {
-                    ((qe9) oddVar2.b.c).b.accept(cddVar.b, this.b);
-                    oddVar2.a.a.b = null;
-                    return;
-                }
-                this.b.trySetResult(Boolean.FALSE);
-                return;
-        }
+    @Override
+    public final void J(Bundle bundle) {
     }
 
-    public aed(int i, TaskCompletionSource taskCompletionSource) {
-        super(i);
-        this.b = taskCompletionSource;
-    }
-
-    public aed(odd oddVar, TaskCompletionSource taskCompletionSource) {
-        this(3, taskCompletionSource);
-        this.c = (byte) 0;
-        this.d = oddVar;
-    }
-
-    private final void i(qib qibVar, boolean z) {
-    }
-
-    private final void j(qib qibVar, boolean z) {
+    @Override
+    public final void y1(su2 su2Var, no noVar, boolean z) {
     }
 }

@@ -1,17 +1,16 @@
 package defpackage;
-public final class n5f implements xv7 {
-    public static final n5f a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, new krd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
-    }
+import java.util.AbstractCollection;
+public final class n5f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

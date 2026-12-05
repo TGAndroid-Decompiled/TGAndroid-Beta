@@ -30,7 +30,7 @@ public final class lt0 implements Runnable {
                 int i = zt0Var.Q;
                 ub ubVar2 = zt0Var.b0;
                 if (currentTime < i) {
-                    ubVar2.i(qf6.M0(2131752941, null), true, true);
+                    ubVar2.i(ag6.M0(2131752941, null), true, true);
                     if (zt0Var.s0 == null) {
                         zt0Var.s0 = new SpannableStringBuilder("l");
                         no2 no2Var = new no2(2131231983, 0);
@@ -44,7 +44,7 @@ public final class lt0 implements Runnable {
                     if (u31Var != null) {
                         y21 y21Var = u31Var.e;
                         if ((y21Var instanceof b31) && y21Var.isAttachedToWindow()) {
-                            ep9.q(null, null, 2131752925, new Object[]{zt0.x0(zt0Var.Q - currentTime)}, ((b31) zt0Var.k0.e).b);
+                            io9.q(null, null, 2131752925, new Object[]{zt0.x0(zt0Var.Q - currentTime)}, ((b31) zt0Var.k0.e).b);
                         }
                     }
                     pl.r(lt0Var);
@@ -54,26 +54,26 @@ public final class lt0 implements Runnable {
                 ubVar2.g(null, true);
                 ub ubVar3 = zt0Var.b0;
                 if (zt0Var.Y) {
-                    H = qf6.M0(2131752942, null);
+                    H = ag6.M0(2131752942, null);
                 } else {
-                    H = qf6.H(' ', "BotStarsButtonWithdrawShort", (int) zt0Var.Z);
+                    H = ag6.H(' ', "BotStarsButtonWithdrawShort", (int) zt0Var.Z);
                 }
-                ubVar3.i(f5b.Z0(false, H, zt0Var.d0), true, true);
+                ubVar3.i(t6b.Z0(false, H, zt0Var.d0), true, true);
                 return;
             case 1:
                 zt0Var.u0();
                 return;
             case 2:
-                l11.u(zt0Var.getParentActivity(), qf6.M0(2131752929, null));
+                l11.u(zt0Var.getParentActivity(), ag6.M0(2131752929, null));
                 return;
             case 3:
                 zt0Var.s0();
                 return;
             case 4:
-                l11.u(zt0Var.getParentActivity(), qf6.M0(2131753005, null));
+                l11.u(zt0Var.getParentActivity(), ag6.M0(2131753005, null));
                 return;
             case 5:
-                l11.u(zt0Var.getParentActivity(), qf6.M0(2131753025, null));
+                l11.u(zt0Var.getParentActivity(), ag6.M0(2131753025, null));
                 return;
             default:
                 zt0Var.c0.setLoading(false);

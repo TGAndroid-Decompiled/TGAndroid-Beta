@@ -18,12 +18,12 @@ public final class yb0 extends ly0 {
     }
 
     @Override
-    public final boolean A() {
+    public final boolean B() {
         switch (this.h1) {
             case 1:
                 return false;
             default:
-                return super.A();
+                return super.B();
         }
     }
 
@@ -48,7 +48,7 @@ public final class yb0 extends ly0 {
             case 0:
                 super.dismiss();
                 mc0 mc0Var = (mc0) this.i1;
-                mc0Var.K.G1(mc0Var.Z);
+                mc0Var.K.F1(mc0Var.Z);
                 mc0Var.f = true;
                 mc0Var.fragmentView.invalidate();
                 mc0Var.e.animate().setListener(new h0(this, (byte) 17)).alpha(0.0f).setDuration(200L).start();
@@ -62,7 +62,7 @@ public final class yb0 extends ly0 {
 
     public final void y0() {
         boolean z;
-        Activity parentActivity = ((sl3) this.i1).getParentActivity();
+        Activity parentActivity = ((rl3) this.i1).getParentActivity();
         boolean z2 = false;
         if (parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
             z = true;

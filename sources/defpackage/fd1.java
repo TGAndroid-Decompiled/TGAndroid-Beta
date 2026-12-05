@@ -2,27 +2,27 @@ package defpackage;
 
 import android.widget.FrameLayout;
 public interface fd1 {
+    long B();
+
+    FrameLayout F();
+
     long G();
 
-    void H(ld1 ld1Var);
+    long H();
 
-    void M(long j);
+    void M(ld1 ld1Var);
 
-    void N(k64 k64Var);
+    void O(long j);
 
-    void f(boolean z);
+    void P(j64 j64Var);
 
-    FrameLayout k();
+    void n(boolean z);
 
-    stb l();
+    FrameLayout p();
 
-    ld1 m();
+    hvb q();
 
-    ld1 p();
+    ld1 s();
 
-    long r();
-
-    FrameLayout y();
-
-    long z();
+    ld1 w();
 }

@@ -1,198 +1,61 @@
 package defpackage;
-public final class go6 {
-    public final oo3 a;
 
-    public go6(o9d o9dVar, q9d q9dVar, pp8 pp8Var) {
-        this.a = new oo3(o9dVar, q9dVar, pp8Var, (byte) 16);
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
+public final class go6 extends LinearLayout implements nt7 {
+    public final bf0 a;
+    public final int b;
+
+    public go6(Context context) {
+        super(context);
+        this.b = nic.t0;
+        setPadding(0, pl.M(12.0f), 0, pl.M(12.0f));
+        setOrientation(1);
+        bf0 bf0Var = new bf0(context);
+        this.a = bf0Var;
+        addView(bf0Var, j0f.t(104, 104, 49, 0, 2, 0, 0));
     }
 
-    public static int a(oo3 oo3Var, Object obj, Object obj2) {
-        int i;
-        int size;
-        int h;
-        int size2;
-        int h2;
-        o9d o9dVar = (o9d) oo3Var.b;
-        int i2 = md4.c;
-        int i3 = 1;
-        int g = pm2.g(1);
-        p9d p9dVar = s9d.d;
-        if (o9dVar == p9dVar) {
-            g <<= 1;
+    public final void a() {
+        boolean z;
+        int i = this.b;
+        TLRPC.TL_messages_stickerSet q0 = sw6.d0(i).q0("tg_placeholders_android");
+        if (q0 == null) {
+            q0 = sw6.d0(i).o0("tg_placeholders_android");
         }
-        switch (o9dVar.ordinal()) {
-            case 0:
-                ((Double) obj).getClass();
-                i = 8;
-                break;
-            case 1:
-                ((Float) obj).getClass();
-                i = 4;
-                break;
-            case 2:
-                i = pm2.i(((Long) obj).longValue());
-                break;
-            case 3:
-                i = pm2.i(((Long) obj).longValue());
-                break;
-            case 4:
-                i = pm2.i(((Integer) obj).intValue());
-                break;
-            case 5:
-                ((Long) obj).getClass();
-                i = 8;
-                break;
-            case 6:
-                ((Integer) obj).getClass();
-                i = 4;
-                break;
-            case 7:
-                ((Boolean) obj).getClass();
-                i = 1;
-                break;
-            case 8:
-                if (obj instanceof m61) {
-                    size = ((m61) obj).size();
-                    h = pm2.h(size);
-                    i = size + h;
-                    break;
-                } else {
-                    i = pm2.f((String) obj);
-                    break;
-                }
-            case 9:
-                i = ((tx4) ((p3) obj)).a(null);
-                break;
-            case 10:
-                size = ((tx4) ((p3) obj)).a(null);
-                h = pm2.h(size);
-                i = size + h;
-                break;
-            case 11:
-                if (obj instanceof m61) {
-                    size = ((m61) obj).size();
-                    h = pm2.h(size);
-                } else {
-                    size = ((byte[]) obj).length;
-                    h = pm2.h(size);
-                }
-                i = size + h;
-                break;
-            case 12:
-                i = pm2.h(((Integer) obj).intValue());
-                break;
-            case 13:
-                i = pm2.i(((Integer) obj).intValue());
-                break;
-            case 14:
-                ((Integer) obj).getClass();
-                i = 4;
-                break;
-            case 15:
-                ((Long) obj).getClass();
-                i = 8;
-                break;
-            case 16:
-                int intValue = ((Integer) obj).intValue();
-                i = pm2.h((intValue << 1) ^ (intValue >> 31));
-                break;
-            case 17:
-                long longValue = ((Long) obj).longValue();
-                i = pm2.i((longValue << 1) ^ (longValue >> 63));
-                break;
-            default:
-                el4.i("There is no way to get here, but the compiler thinks otherwise.");
-                return 0;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
+        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 4) {
+            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
+            this.a.o(lr5.b(document), "104_104", "tgs", nr3.f(document, lvb.a7, 1.0f, null), tL_messages_stickerSet);
+            return;
         }
-        int i4 = i + g;
-        q9d q9dVar = (q9d) oo3Var.c;
-        int g2 = pm2.g(2);
-        if (q9dVar == p9dVar) {
-            g2 <<= 1;
+        sw6 d0 = sw6.d0(i);
+        if (tL_messages_stickerSet == null) {
+            z = true;
+        } else {
+            z = false;
         }
-        switch (q9dVar.ordinal()) {
-            case 0:
-                ((Double) obj2).getClass();
-                i3 = 8;
-                break;
-            case 1:
-                ((Float) obj2).getClass();
-                i3 = 4;
-                break;
-            case 2:
-                i3 = pm2.i(((Long) obj2).longValue());
-                break;
-            case 3:
-                i3 = pm2.i(((Long) obj2).longValue());
-                break;
-            case 4:
-                i3 = pm2.i(((Integer) obj2).intValue());
-                break;
-            case 5:
-                ((Long) obj2).getClass();
-                i3 = 8;
-                break;
-            case 6:
-                ((Integer) obj2).getClass();
-                i3 = 4;
-                break;
-            case 7:
-                ((Boolean) obj2).getClass();
-                break;
-            case 8:
-                if (obj2 instanceof m61) {
-                    size2 = ((m61) obj2).size();
-                    h2 = pm2.h(size2);
-                    i3 = h2 + size2;
-                    break;
-                } else {
-                    i3 = pm2.f((String) obj2);
-                    break;
-                }
-            case 9:
-                i3 = ((tx4) ((p3) obj2)).a(null);
-                break;
-            case 10:
-                size2 = ((tx4) ((p3) obj2)).a(null);
-                h2 = pm2.h(size2);
-                i3 = h2 + size2;
-                break;
-            case 11:
-                if (obj2 instanceof m61) {
-                    size2 = ((m61) obj2).size();
-                    h2 = pm2.h(size2);
-                } else {
-                    size2 = ((byte[]) obj2).length;
-                    h2 = pm2.h(size2);
-                }
-                i3 = h2 + size2;
-                break;
-            case 12:
-                i3 = pm2.h(((Integer) obj2).intValue());
-                break;
-            case 13:
-                i3 = pm2.i(((Integer) obj2).intValue());
-                break;
-            case 14:
-                ((Integer) obj2).getClass();
-                i3 = 4;
-                break;
-            case 15:
-                ((Long) obj2).getClass();
-                i3 = 8;
-                break;
-            case 16:
-                int intValue2 = ((Integer) obj2).intValue();
-                i3 = pm2.h((intValue2 << 1) ^ (intValue2 >> 31));
-                break;
-            case 17:
-                long longValue2 = ((Long) obj2).longValue();
-                i3 = pm2.i((longValue2 << 1) ^ (longValue2 >> 63));
-                break;
-            default:
-                el4.i("There is no way to get here, but the compiler thinks otherwise.");
-                return 0;
+        d0.e1("tg_placeholders_android", false, z);
+    }
+
+    @Override
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == rt7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
+            a();
         }
-        return i3 + g2 + i4;
+    }
+
+    @Override
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+        rt7.f(this.b).b(this, rt7.A0);
+    }
+
+    @Override
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        rt7.f(this.b).n(this, rt7.A0);
     }
 }

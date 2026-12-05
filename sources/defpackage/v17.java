@@ -1,4 +1,17 @@
 package defpackage;
-public interface v17 {
-    void b(t07 t07Var, int i);
+
+import android.media.MediaDescription;
+import android.media.session.MediaSession;
+public abstract class v17 {
+    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
+        return new MediaSession.QueueItem(mediaDescription, j);
+    }
+
+    public static MediaDescription b(MediaSession.QueueItem queueItem) {
+        return queueItem.getDescription();
+    }
+
+    public static long c(MediaSession.QueueItem queueItem) {
+        return queueItem.getQueueId();
+    }
 }

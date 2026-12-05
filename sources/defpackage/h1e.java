@@ -1,17 +1,21 @@
 package defpackage;
-public final class h1e implements xv7 {
-    public static final h1e a = new Object();
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)));
-    }
+import java.nio.charset.Charset;
+public final class h1e {
+    public static final rvd b = new rvd((byte) 1);
+    public final v1e a;
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public h1e() {
+        n3e n3eVar;
+        try {
+            n3eVar = (n3e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            n3eVar = b;
         }
-        throw new ClassCastException();
+        n3e[] n3eVarArr = {rvd.b, n3eVar};
+        ?? obj = new Object();
+        obj.a = n3eVarArr;
+        Charset charset = dwd.a;
+        this.a = obj;
     }
 }

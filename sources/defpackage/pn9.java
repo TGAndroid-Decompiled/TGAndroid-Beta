@@ -1,8 +1,28 @@
 package defpackage;
-public final class pn9 implements ok9 {
-    public final xn9 a;
 
-    public pn9(xn9 xn9Var) {
-        this.a = xn9Var;
+import java.util.ArrayList;
+public final class pn9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final y47 h;
+    public final ArrayList i;
+    public final ArrayList j;
+
+    public pn9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, y47 y47Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = y47Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

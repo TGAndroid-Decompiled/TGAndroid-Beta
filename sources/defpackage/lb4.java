@@ -1,20 +1,10 @@
 package defpackage;
-public final class lb4 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final byte e;
 
-    public lb4(int i, int i2, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = i;
-        this.c = str;
-        this.d = str2;
-        this.e = i2;
-    }
-
-    public lb4(int i) {
-        this.a = i;
-    }
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+public final class lb4 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public ImageView c;
 }

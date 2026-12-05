@@ -4,7 +4,7 @@ import org.telegram.tgnet.TLRPC;
 public final class dd0 extends yc0 {
     @Override
     public final void a() {
-        ah7.s1(ygc.t0).o3(this.d, (TLRPC.User) this.c, false);
+        kh7.s1(nic.t0).o3(this.d, (TLRPC.User) this.c, false);
     }
 
     @Override

@@ -1,8 +1,16 @@
 package defpackage;
-public final class oxb {
-    public static final oxb a = new Object();
 
-    public static kxb a() {
-        return new kxb(System.currentTimeMillis());
+import org.telegram.ui.Components.EditTextBoldCursor;
+public final class oxb extends o7 {
+    @Override
+    public final void h() {
+    }
+
+    @Override
+    public final void i() {
+    }
+
+    @Override
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
     }
 }

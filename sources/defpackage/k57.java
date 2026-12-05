@@ -1,61 +1,103 @@
 package defpackage;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
-public final class k57 implements Comparator {
-    public final ArrayList a;
-    public final ArrayList b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.KeyEvent;
+import android.view.View;
+public final class k57 extends AnimatorListenerAdapter {
+    public final byte a;
+    public final boolean b;
+    public final float c;
+    public final KeyEvent.Callback d;
 
-    public k57(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
+    public k57(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = z;
+        this.c = f;
     }
 
-    public final int a(p57 p57Var) {
-        TLRPC.Document document = p57Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i < Math.min(20, arrayList2.size())) {
-                        if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                            return (arrayList2.size() - i) + 1000000;
-                        }
-                        i++;
-                    } else {
-                        return -1;
-                    }
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        byte b = this.a;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    return;
                 }
-            } else if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                return i2 + 2000000;
-            } else {
-                i2++;
-            }
+                return;
+            default:
+                o1a o1aVar = (o1a) callback;
+                zvb zvbVar = o1aVar.e;
+                o1aVar.i0 = null;
+                if (z) {
+                    f = 1.0f;
+                } else {
+                    f = 0.0f;
+                }
+                o1aVar.j0 = f;
+                for (int i = 0; i < zvbVar.getChildCount(); i++) {
+                    zvbVar.getChildAt(i).invalidate();
+                }
+                zvbVar.invalidate();
+                o1aVar.p();
+                if (!z) {
+                    float childCount = o1aVar.l0 * zvbVar.getChildCount();
+                    float f2 = this.c;
+                    float scrollX = (o1aVar.getScrollX() + f2) / (o1aVar.k0 * zvbVar.getChildCount());
+                    float measuredWidth = (childCount - o1aVar.getMeasuredWidth()) / childCount;
+                    if (scrollX > measuredWidth) {
+                        f2 = 0.0f;
+                        scrollX = measuredWidth;
+                    }
+                    float f3 = childCount * scrollX;
+                    if (f3 - f2 < 0.0f) {
+                        f3 = f2;
+                    }
+                    o1aVar.m0 = (o1aVar.getScrollX() + f2) - f3;
+                    int i2 = (int) (f3 - f2);
+                    o1aVar.n0 = i2;
+                    if (i2 < 0) {
+                        o1aVar.n0 = 0;
+                    }
+                    for (int i3 = 0; i3 < zvbVar.getChildCount(); i3++) {
+                        View childAt = zvbVar.getChildAt(i3);
+                        if (childAt instanceof cbb) {
+                            ((cbb) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = pl.M(33.0f);
+                    }
+                    o1aVar.h0 = false;
+                    o1aVar.getLayoutParams().height = pl.M(36.0f);
+                    zvbVar.requestLayout();
+                    return;
+                }
+                return;
         }
     }
 
     @Override
-    public final int compare(Object obj, Object obj2) {
-        p57 p57Var = (p57) obj;
-        p57 p57Var2 = (p57) obj2;
-        boolean L2 = u87.L2(p57Var.a, true);
-        if (L2 == u87.L2(p57Var2.a, true)) {
-            int a = a(p57Var);
-            int a2 = a(p57Var2);
-            if (a <= a2) {
-                if (a >= a2) {
-                    return 0;
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                l57 l57Var = ((m57) this.d).E;
+                l57Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    l57Var.setScaleX(f);
+                    l57Var.setScaleY(f);
+                    return;
                 }
-            } else {
-                return -1;
-            }
-        } else if (L2) {
-            return -1;
+                return;
+            default:
+                super.onAnimationStart(animator);
+                return;
         }
-        return 1;
     }
 }

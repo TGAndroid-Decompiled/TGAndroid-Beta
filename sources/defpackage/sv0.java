@@ -7,9 +7,9 @@ public final class sv0 implements Runnable {
     public final Object c;
     public final Object d;
 
-    public sv0(fm1 fm1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    public sv0(em1 em1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
         this.a = (byte) 24;
-        this.d = fm1Var;
+        this.d = em1Var;
         this.c = tL_premiumGiftOption;
         this.b = str;
     }

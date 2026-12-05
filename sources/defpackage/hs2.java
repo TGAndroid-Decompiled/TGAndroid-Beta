@@ -2,15 +2,15 @@ package defpackage;
 
 import java.util.Set;
 public interface hs2 {
-    Object b(Class cls);
+    Object a(Class cls);
 
-    Set c(t59 t59Var);
+    Set b(c79 c79Var);
 
-    f29 e(Class cls);
+    m39 c(Class cls);
 
-    yy7 h(t59 t59Var);
+    g08 d(c79 c79Var);
 
-    f29 i(t59 t59Var);
+    m39 e(c79 c79Var);
 
-    Object j(t59 t59Var);
+    Object f(c79 c79Var);
 }

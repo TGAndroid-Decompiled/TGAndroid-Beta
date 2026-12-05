@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class gte {
-    public static final java.lang.Object a(defpackage.hp4 r8, defpackage.bu8 r9, boolean r10, defpackage.yy2 r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.gte.a(hp4, bu8, boolean, yy2):java.lang.Object");
+public final class gte implements gx7 {
+    public static final gte a = new Object();
+
+    static {
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

@@ -1,12 +1,51 @@
 package defpackage;
 
-import android.view.ViewGroup;
-public abstract class hua {
-    public boolean a;
+import android.os.Bundle;
+import android.widget.LinearLayout;
+public abstract class hua extends LinearLayout {
+    public boolean a() {
+        return this instanceof qj6;
+    }
 
-    public abstract void a(ViewGroup viewGroup);
+    public boolean b() {
+        return this instanceof qj6;
+    }
 
-    public abstract void b(fe0 fe0Var, ViewGroup viewGroup);
+    public boolean c(boolean z) {
+        return true;
+    }
 
-    public abstract void c(ViewGroup viewGroup);
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void e() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void updateColors() {
+    }
+
+    public void m(Bundle bundle, boolean z) {
+    }
 }

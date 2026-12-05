@@ -1,8 +1,6 @@
 package defpackage;
-
-import j$.util.DesugarCollections;
-import java.util.Map;
-import java.util.WeakHashMap;
-public abstract class ujc {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+public final class ujc extends IllegalArgumentException {
+    public ujc(int i, int i2) {
+        super(a10.h(i, i2, "Unpaired surrogate at index ", " of "));
+    }
 }

@@ -5,28 +5,28 @@ import android.view.View;
 public final class kz implements View.OnClickListener {
     public final byte a;
     public final Context b;
-    public final stb c;
+    public final hvb c;
 
-    public kz(Context context, stb stbVar, byte b) {
+    public kz(Context context, hvb hvbVar, byte b) {
         this.a = b;
         this.b = context;
-        this.c = stbVar;
+        this.c = hvbVar;
     }
 
     @Override
     public final void onClick(View view) {
         switch (this.a) {
             case 0:
-                new w4b(this.b, this.c).show();
+                new i6b(this.b, this.c).show();
                 return;
             case 1:
-                new w4b(this.b, this.c).show();
+                new i6b(this.b, this.c).show();
                 return;
             case 2:
-                new w4b(this.b, this.c).show();
+                new i6b(this.b, this.c).show();
                 return;
             default:
-                new w4b(this.b, this.c).show();
+                new i6b(this.b, this.c).show();
                 return;
         }
     }

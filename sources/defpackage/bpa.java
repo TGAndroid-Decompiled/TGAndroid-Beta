@@ -1,10 +1,7 @@
 package defpackage;
-
-import android.content.Context;
-public abstract class bpa {
-    public static final boolean a(Context context, String str) {
-        context.getClass();
-        str.getClass();
-        return context.deleteSharedPreferences(str);
-    }
+public final class bpa {
+    public String a;
+    public int b;
+    public int c;
+    public int d;
 }

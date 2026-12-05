@@ -5,9 +5,9 @@ public final class nb0 {
     public final String c;
     public final String d;
     public final byte e;
-    public final bj2 f;
+    public final aj2 f;
 
-    public nb0(String str, String str2, String str3, String str4, int i, bj2 bj2Var) {
+    public nb0(String str, String str2, String str3, String str4, int i, aj2 aj2Var) {
         if (str != null) {
             this.a = str;
             if (str2 != null) {
@@ -17,19 +17,19 @@ public final class nb0 {
                     if (str4 != null) {
                         this.d = str4;
                         this.e = i;
-                        this.f = bj2Var;
+                        this.f = aj2Var;
                         return;
                     }
-                    h7d.j("Null installUuid");
+                    b8d.i("Null installUuid");
                     throw null;
                 }
-                h7d.j("Null versionName");
+                b8d.i("Null versionName");
                 throw null;
             }
-            h7d.j("Null versionCode");
+            b8d.i("Null versionCode");
             throw null;
         }
-        h7d.j("Null appIdentifier");
+        b8d.i("Null appIdentifier");
         throw null;
     }
 

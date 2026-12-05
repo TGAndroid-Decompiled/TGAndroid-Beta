@@ -1,75 +1,163 @@
 package defpackage;
 
+import j$.lang.Iterable$CC;
+import j$.util.Collection;
+import j$.util.Spliterator;
+import j$.util.Spliterators;
+import j$.util.stream.Stream;
 import java.io.Serializable;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-public class ls5 extends hh0 implements Serializable {
-    public final transient ye9 e;
-    public final transient int f;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Spliterator;
+import java.util.function.Consumer;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+public abstract class ls5 extends AbstractCollection implements Serializable, Collection {
+    public static final Object[] a = new Object[0];
 
-    public ls5(ye9 ye9Var, int i) {
-        this.e = ye9Var;
-        this.f = i;
+    @Override
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public final boolean c(Object obj) {
-        if (obj != null && super.c(obj)) {
+    public final boolean addAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public boolean contains(Object obj) {
+        if (((eg9) this).e.b(obj) > 0) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final Collection e() {
-        return new qs5(this);
+    public final void forEach(Consumer consumer) {
+        Iterable$CC.$default$forEach(this, consumer);
     }
 
-    @Override
-    public final Collection g() {
-        return (es5) super.g();
-    }
-
-    @Override
-    public final Iterator h() {
-        return new ps5(this);
-    }
-
-    @Override
-    public final Collection i(Object obj) {
-        ks5 ks5Var = (ks5) this.e.get(obj);
-        if (ks5Var == null) {
-            is5 is5Var = ks5.b;
-            return te9.e;
+    public rs5 h() {
+        if (isEmpty()) {
+            ps5 ps5Var = rs5.b;
+            return yf9.e;
         }
-        return ks5Var;
+        Object[] array = toArray(a);
+        ps5 ps5Var2 = rs5.b;
+        return rs5.o(array.length, array);
     }
 
-    @Override
-    public final Set j() {
-        ye9 ye9Var = this.e;
-        ws5 ws5Var = ye9Var.b;
-        if (ws5Var == null) {
-            we9 d = ye9Var.d();
-            ye9Var.b = d;
-            return d;
+    public int i(int i, Object[] objArr) {
+        khc n = n();
+        while (n.hasNext()) {
+            objArr[i] = n.next();
+            i++;
         }
-        return ws5Var;
+        return i;
+    }
+
+    public Object[] j() {
+        return null;
+    }
+
+    public int k() {
+        throw new UnsupportedOperationException();
+    }
+
+    public int l() {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract boolean m();
+
+    public abstract khc n();
+
+    @Override
+    public final Stream parallelStream() {
+        return Stream.Wrapper.convert(parallelStream());
     }
 
     @Override
-    public final boolean k(Object obj, Object obj2) {
+    public final boolean remove(Object obj) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public final int l() {
-        return this.f;
+    public final boolean removeAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
-    public os5 a() {
-        return this.e;
+    public final boolean removeIf(Predicate predicate) {
+        return Collection.CC.$default$removeIf(this, predicate);
+    }
+
+    @Override
+    public final boolean retainAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Spliterator spliterator() {
+        return Spliterator.Wrapper.convert(spliterator());
+    }
+
+    @Override
+    public final java.util.stream.Stream stream() {
+        return Stream.Wrapper.convert(stream());
+    }
+
+    @Override
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int size = size();
+        if (objArr.length < size) {
+            Object[] j = j();
+            if (j != null) {
+                return Arrays.copyOfRange(j, l(), k(), objArr.getClass());
+            }
+            if (objArr.length != 0) {
+                objArr = Arrays.copyOf(objArr, 0);
+            }
+            objArr = Arrays.copyOf(objArr, size);
+        } else if (objArr.length > size) {
+            objArr[size] = null;
+        }
+        i(0, objArr);
+        return objArr;
+    }
+
+    @Override
+    public final j$.util.stream.Stream parallelStream() {
+        return Collection.CC.$default$parallelStream(this);
+    }
+
+    @Override
+    public final j$.util.Spliterator spliterator() {
+        return Spliterators.spliterator(this, 1296);
+    }
+
+    @Override
+    public final j$.util.stream.Stream stream() {
+        return Collection.CC.$default$stream(this);
+    }
+
+    @Override
+    public final Object[] toArray() {
+        return toArray(a);
+    }
+
+    @Override
+    public final Object[] toArray(IntFunction intFunction) {
+        Object[] array;
+        array = toArray((Object[]) intFunction.apply(0));
+        return array;
     }
 }

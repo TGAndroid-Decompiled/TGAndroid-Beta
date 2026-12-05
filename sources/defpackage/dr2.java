@@ -1,11 +1,11 @@
 package defpackage;
 
 import java.io.Serializable;
-public final class dr2 extends cz7 implements Serializable {
-    public final c23 a;
+public final class dr2 extends k08 implements Serializable {
+    public final b23 a;
 
-    public dr2(c23 c23Var) {
-        this.a = c23Var;
+    public dr2(b23 b23Var) {
+        this.a = b23Var;
     }
 
     @Override

@@ -2,68 +2,93 @@ package defpackage;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.ui.Components.NumberTextView;
 public final class fq1 extends AnimatorListenerAdapter {
-    public final boolean a;
+    public final aw1 a;
     public final boolean b;
-    public final bf0 c;
-    public final bw1 d;
-    public final ura e;
+    public final gta c;
+    public final boolean d;
+    public final pv1 e;
     public final boolean f;
-    public final qv1 h;
-    public final cw1 n;
+    public final bw1 h;
 
-    public fq1(cw1 cw1Var, boolean z, boolean z2, bf0 bf0Var, bw1 bw1Var, ura uraVar, boolean z3, qv1 qv1Var) {
-        this.n = cw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = bf0Var;
-        this.d = bw1Var;
-        this.e = uraVar;
+    public fq1(bw1 bw1Var, aw1 aw1Var, boolean z, gta gtaVar, boolean z2, pv1 pv1Var, boolean z3) {
+        this.h = bw1Var;
+        this.a = aw1Var;
+        this.b = z;
+        this.c = gtaVar;
+        this.d = z2;
+        this.e = pv1Var;
         this.f = z3;
-        this.h = qv1Var;
-    }
-
-    @Override
-    public final void onAnimationCancel(Animator animator) {
-        cw1 cw1Var = this.n;
-        cw1Var.W2[1] = null;
-        cw1Var.Q2[1].setTranslationY(0.0f);
     }
 
     @Override
     public final void onAnimationEnd(Animator animator) {
-        Object[] objArr = this.n.W2;
-        if (animator.equals(objArr[1])) {
-            bf0 bf0Var = this.c;
-            boolean z = this.b;
-            boolean z2 = this.a;
-            if (!z2 && !z && bf0Var == null) {
-                objArr[1] = null;
-                return;
-            }
-            objArr[1] = new AnimatorSet();
-            objArr[1].setInterpolator(k63.h);
-            objArr[1].setDuration(360L);
-            ArrayList arrayList = new ArrayList();
-            if (z2) {
-                arrayList.add(ObjectAnimator.ofFloat(this.d, View.TRANSLATION_Y, 0.0f));
-            }
-            if (z) {
-                arrayList.add(ObjectAnimator.ofFloat(this.e, View.TRANSLATION_Y, 0.0f));
-            }
-            if (this.f) {
-                arrayList.add(ObjectAnimator.ofFloat(this.h, View.TRANSLATION_Y, 0.0f));
-            }
-            if (bf0Var != null) {
-                arrayList.add(ObjectAnimator.ofFloat(bf0Var, View.TRANSLATION_Y, 0.0f));
-            }
-            objArr[1].addListener(new a91(this, (byte) 7));
-            objArr[1].playTogether(arrayList);
-            objArr[1].start();
+        bw1 bw1Var = this.h;
+        aw1[] aw1VarArr = bw1Var.R2;
+        gta[] gtaVarArr = bw1Var.S2;
+        bf0[] bf0VarArr = bw1Var.Q2;
+        Object tag = bw1Var.U2.getTag();
+        NumberTextView numberTextView = bw1Var.U2;
+        if (tag != null) {
+            numberTextView.setVisibility(4);
+            int b7 = bw1Var.b7();
+            bw1Var.U2.a(Math.min(b7 - 1, Math.max(1, b7 - bw1Var.a5[0])), false);
+        } else {
+            numberTextView.setAlpha(1.0f);
         }
+        bw1Var.U2.setTranslationY(0.0f);
+        gtaVarArr[0].setTranslationX(0.0f);
+        gtaVarArr[1].setTranslationX(0.0f);
+        bw1Var.U2.setTranslationX(bw1Var.V2 + 0.0f);
+        aw1 aw1Var = this.a;
+        aw1Var.setTranslationY(0.0f);
+        gta gtaVar = this.c;
+        if (!this.b) {
+            aw1Var.setTranslationY(0.0f);
+            gtaVar.setTranslationY(0.0f);
+        }
+        boolean z = this.d;
+        pv1 pv1Var = this.e;
+        if (!z) {
+            pv1Var.setTranslationY(0.0f);
+        }
+        aw1VarArr[0].setTranslationX(0.0f);
+        aw1VarArr[1].setTranslationX(0.0f);
+        bf0VarArr[1].setAlpha(1.0f);
+        bf0VarArr[1].setScaleX(1.0f);
+        bf0VarArr[1].setScaleY(1.0f);
+        bf0VarArr[0].setAlpha(1.0f);
+        bf0VarArr[0].setScaleX(1.0f);
+        bf0VarArr[0].setScaleY(1.0f);
+        gta gtaVar2 = gtaVarArr[0];
+        gtaVarArr[1] = gtaVar2;
+        gtaVarArr[0] = gtaVar;
+        gtaVar2.setVisibility(4);
+        pv1[] pv1VarArr = bw1Var.T2;
+        pv1 pv1Var2 = pv1VarArr[0];
+        pv1VarArr[1] = pv1Var2;
+        pv1VarArr[0] = pv1Var;
+        pv1Var2.setVisibility(4);
+        aw1 aw1Var2 = aw1VarArr[0];
+        if (aw1Var != aw1Var2) {
+            aw1VarArr[1] = aw1Var2;
+            aw1VarArr[0] = aw1Var;
+            aw1Var2.setVisibility(4);
+        }
+        if (this.f) {
+            bf0VarArr[1].setImageBitmap(null);
+            bf0VarArr[1].setVisibility(4);
+        }
+        bf0 bf0Var = bf0VarArr[1];
+        bf0 bf0Var2 = bf0VarArr[0];
+        bf0VarArr[1] = bf0Var2;
+        bf0VarArr[0] = bf0Var;
+        bf0Var2.setAlpha(1.0f);
+        bf0VarArr[1].setScaleX(1.0f);
+        bf0VarArr[1].setScaleY(1.0f);
+        bf0VarArr[1].setVisibility(4);
+        bw1Var.W2[0] = null;
+        bw1Var.P2 = false;
     }
 }

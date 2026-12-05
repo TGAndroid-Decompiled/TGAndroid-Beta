@@ -1,121 +1,57 @@
 package defpackage;
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.os.Build;
-import android.os.Process;
-import android.os.WorkSource;
-import android.util.Log;
-import java.lang.reflect.Method;
-public abstract class y9d {
-    public static final Method a;
-    public static final Method b;
-    public static final Method c;
-    public static final Method d;
-    public static Boolean e;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import java.util.Collections;
+public final class y9d implements ValueAnimator.AnimatorUpdateListener {
+    public final ead a;
+    public final tad b;
+    public final tad c;
+    public final int d;
+    public final View e;
 
-    static {
-        Method method;
-        Method method2;
-        Method method3;
-        Method method4;
-        Class<?> cls = Integer.TYPE;
-        Process.myUid();
-        try {
-            method = WorkSource.class.getMethod("add", cls);
-        } catch (Exception unused) {
-            method = null;
-        }
-        a = method;
-        try {
-            method2 = WorkSource.class.getMethod("add", cls, String.class);
-        } catch (Exception unused2) {
-            method2 = null;
-        }
-        b = method2;
-        try {
-            method3 = WorkSource.class.getMethod("size", null);
-        } catch (Exception unused3) {
-            method3 = null;
-        }
-        c = method3;
-        try {
-            WorkSource.class.getMethod("get", cls);
-        } catch (Exception unused4) {
-        }
-        try {
-            WorkSource.class.getMethod("getName", cls);
-        } catch (Exception unused5) {
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                WorkSource.class.getMethod("createWorkChain", null);
-            } catch (Exception e2) {
-                Log.w("WorkSourceUtil", "Missing WorkChain API createWorkChain", e2);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                Class.forName("android.os.WorkSource$WorkChain").getMethod("addNode", cls, String.class);
-            } catch (Exception e3) {
-                Log.w("WorkSourceUtil", "Missing WorkChain class", e3);
-            }
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                method4 = WorkSource.class.getMethod("isEmpty", null);
-                try {
-                    method4.setAccessible(true);
-                } catch (Exception unused6) {
-                }
-            } catch (Exception unused7) {
-            }
-            d = method4;
-            e = null;
-        }
-        method4 = null;
-        d = method4;
-        e = null;
+    public y9d(ead eadVar, tad tadVar, tad tadVar2, int i, View view) {
+        this.a = eadVar;
+        this.b = tadVar;
+        this.c = tadVar2;
+        this.d = i;
+        this.e = view;
     }
 
-    public static void a(WorkSource workSource, int i, String str) {
-        Method method = b;
-        if (method != null) {
-            if (str == null) {
-                str = "";
-            }
-            try {
-                method.invoke(workSource, Integer.valueOf(i), str);
-                return;
-            } catch (Exception e2) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e2);
-                return;
+    @Override
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        jad fadVar;
+        float animatedFraction = valueAnimator.getAnimatedFraction();
+        ead eadVar = this.a;
+        dad dadVar = eadVar.a;
+        dadVar.d(animatedFraction);
+        float b = dadVar.b();
+        PathInterpolator pathInterpolator = aad.e;
+        int i = Build.VERSION.SDK_INT;
+        tad tadVar = this.b;
+        if (i >= 34) {
+            fadVar = new iad(tadVar);
+        } else if (i >= 30) {
+            fadVar = new had(tadVar);
+        } else if (i >= 29) {
+            fadVar = new gad(tadVar);
+        } else {
+            fadVar = new fad(tadVar);
+        }
+        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
+            int i3 = this.d & i2;
+            qad qadVar = tadVar.a;
+            if (i3 == 0) {
+                fadVar.c(i2, qadVar.f(i2));
+            } else {
+                nu5 f = qadVar.f(i2);
+                nu5 f2 = this.c.a.f(i2);
+                float f3 = 1.0f - b;
+                fadVar.c(i2, tad.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
             }
         }
-        Method method2 = a;
-        if (method2 != null) {
-            try {
-                method2.invoke(workSource, Integer.valueOf(i));
-            } catch (Exception e3) {
-                Log.wtf("WorkSourceUtil", "Unable to assign blame through WorkSource", e3);
-            }
-        }
-    }
-
-    public static synchronized boolean b(Context context) {
-        synchronized (y9d.class) {
-            Boolean bool = e;
-            if (bool != null) {
-                return bool.booleanValue();
-            }
-            boolean z = false;
-            if (context == null) {
-                return false;
-            }
-            if (es.b(context, "android.permission.UPDATE_DEVICE_STATS") == 0) {
-                z = true;
-            }
-            e = Boolean.valueOf(z);
-            return z;
-        }
+        aad.g(this.e, fadVar.b(), Collections.singletonList(eadVar));
     }
 }

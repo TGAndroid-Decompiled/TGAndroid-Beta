@@ -14,8 +14,8 @@ public abstract class oc0 extends FrameLayout {
     public em b;
     public bf0 c;
     public bf0 d;
-    public z45 e;
-    public z45 f;
+    public h55 e;
+    public h55 f;
     public final TextView h;
     public final TLRPC.TL_emojiList n;
     public final int r;
@@ -26,18 +26,18 @@ public abstract class oc0 extends FrameLayout {
 
     public oc0(Context context) {
         super(context);
-        int i = ygc.t0;
+        int i = nic.t0;
         this.r = i;
         this.s = 0;
         this.w = 0;
         this.x = 1.0f;
-        this.E = new nc0((h72) this);
+        this.E = new nc0((g72) this);
         TLRPC.TL_emojiList a = a(i);
         this.n = a;
         this.c = new bf0(context);
         this.d = new bf0(context);
-        addView(this.c, sye.e(50, 50, 1));
-        addView(this.d, sye.e(50, 50, 1));
+        addView(this.c, j0f.e(50, 50, 1));
+        addView(this.d, j0f.e(50, 50, 1));
         if (!a.document_id.isEmpty()) {
             em emVar = new em(4, i, a.document_id.get(0).longValue());
             this.a = emVar;
@@ -49,28 +49,28 @@ public abstract class oc0 extends FrameLayout {
         int i3 = iArr[1];
         int i4 = iArr[2];
         int i5 = iArr[3];
-        z45 z45Var = new z45();
-        this.e = z45Var;
-        z45Var.d(i2, i3, i4, i5);
+        h55 h55Var = new h55();
+        this.e = h55Var;
+        h55Var.d(i2, i3, i4, i5);
         TextView textView = new TextView(context);
         this.h = textView;
         textView.setTextSize(1, 12.0f);
-        uub.X(textView, wtb.J7, null);
+        jwb.X(textView, lvb.J7, null);
         textView.setTypeface(pl.o());
         textView.setGravity(17);
-        textView.setText(qf6.M0(2131743435, null));
-        addView(textView, sye.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
+        textView.setText(ag6.M0(2131743393, null));
+        addView(textView, j0f.d(-1, 28.0f, 80, 10.0f, 10.0f, 10.0f, 10.0f));
     }
 
     public static TLRPC.TL_emojiList a(int i) {
-        TLRPC.TL_emojiList tL_emojiList = iw6.d0(i).N1;
+        TLRPC.TL_emojiList tL_emojiList = sw6.d0(i).N1;
         if (tL_emojiList != null && !tL_emojiList.document_id.isEmpty()) {
             return tL_emojiList;
         }
-        ArrayList t0 = iw6.d0(i).t0(5);
+        ArrayList t0 = sw6.d0(i).t0(5);
         TLRPC.TL_emojiList tL_emojiList2 = new TLRPC.TL_emojiList();
         if (t0.isEmpty()) {
-            ArrayList arrayList = iw6.d0(i).t0[1];
+            ArrayList arrayList = sw6.d0(i).t0[1];
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                 TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) arrayList.get(i2);
                 TLRPC.Document document = stickerSetCovered.cover;
@@ -113,13 +113,13 @@ public abstract class oc0 extends FrameLayout {
     @Override
     public final void dispatchDraw(Canvas canvas) {
         bf0 bf0Var;
-        z45 z45Var = this.e;
-        if (z45Var != null) {
-            z45Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        h55 h55Var = this.e;
+        if (h55Var != null) {
+            h55Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
-        z45 z45Var2 = this.f;
-        if (z45Var2 != null) {
-            z45Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        h55 h55Var2 = this.f;
+        if (h55Var2 != null) {
+            h55Var2.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
         }
         float f = this.x;
         if (f == 1.0f) {
@@ -130,7 +130,7 @@ public abstract class oc0 extends FrameLayout {
             this.c.setScaleY(1.0f);
             this.d.setAlpha(0.0f);
         } else {
-            float interpolation = k63.f.getInterpolation(f);
+            float interpolation = j63.f.getInterpolation(f);
             this.e.c.setAlpha(255);
             canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.e.c);
             this.f.c.setAlpha((int) (255.0f * interpolation));

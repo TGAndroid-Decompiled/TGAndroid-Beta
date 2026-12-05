@@ -7,16 +7,16 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 public final class me1 extends c4 {
     public static final Parcelable.Creator<me1> CREATOR;
-    public static final iye H = new iye(false);
-    public static final v7f I = new v7f(0);
+    public static final zze H = new zze(false);
+    public static final l9f I = new l9f(0);
     public static final ke1 J;
     public final boolean E;
-    public final iye F;
-    public v7f G;
+    public final zze F;
+    public l9f G;
     public final String a;
     public final ArrayList b;
     public final boolean c;
-    public final d66 d;
+    public final m66 d;
     public final boolean e;
     public final ke1 f;
     public final boolean h;
@@ -28,12 +28,12 @@ public final class me1 extends c4 {
     public final boolean y;
 
     static {
-        new kt7(kt7.Z, kt7.a0, 10000L, null, i1f.a("smallIconDrawableResId"), i1f.a("stopLiveStreamDrawableResId"), i1f.a("pauseDrawableResId"), i1f.a("playDrawableResId"), i1f.a("skipNextDrawableResId"), i1f.a("skipPrevDrawableResId"), i1f.a("forwardDrawableResId"), i1f.a("forward10DrawableResId"), i1f.a("forward30DrawableResId"), i1f.a("rewindDrawableResId"), i1f.a("rewind10DrawableResId"), i1f.a("rewind30DrawableResId"), i1f.a("disconnectDrawableResId"), i1f.a("notificationImageSizeDimenResId"), i1f.a("castingToDeviceStringResId"), i1f.a("stopLiveStreamStringResId"), i1f.a("pauseStringResId"), i1f.a("playStringResId"), i1f.a("skipNextStringResId"), i1f.a("skipPrevStringResId"), i1f.a("forwardStringResId"), i1f.a("forward10StringResId"), i1f.a("forward30StringResId"), i1f.a("rewindStringResId"), i1f.a("rewind10StringResId"), i1f.a("rewind30StringResId"), i1f.a("disconnectStringResId"), null, false, false);
+        new xu7(xu7.Z, xu7.a0, 10000L, null, c3f.a("smallIconDrawableResId"), c3f.a("stopLiveStreamDrawableResId"), c3f.a("pauseDrawableResId"), c3f.a("playDrawableResId"), c3f.a("skipNextDrawableResId"), c3f.a("skipPrevDrawableResId"), c3f.a("forwardDrawableResId"), c3f.a("forward10DrawableResId"), c3f.a("forward30DrawableResId"), c3f.a("rewindDrawableResId"), c3f.a("rewind10DrawableResId"), c3f.a("rewind30DrawableResId"), c3f.a("disconnectDrawableResId"), c3f.a("notificationImageSizeDimenResId"), c3f.a("castingToDeviceStringResId"), c3f.a("stopLiveStreamStringResId"), c3f.a("pauseStringResId"), c3f.a("playStringResId"), c3f.a("skipNextStringResId"), c3f.a("skipPrevStringResId"), c3f.a("forwardStringResId"), c3f.a("forward10StringResId"), c3f.a("forward30StringResId"), c3f.a("rewindStringResId"), c3f.a("rewind10StringResId"), c3f.a("rewind30StringResId"), c3f.a("disconnectStringResId"), null, false, false);
         J = new ke1("com.google.android.gms.cast.framework.media.MediaIntentReceiver", null, null, null, false, false);
-        CREATOR = new kbf((byte) 7);
+        CREATOR = new zcf((byte) 7);
     }
 
-    public me1(String str, ArrayList arrayList, boolean z, d66 d66Var, boolean z2, ke1 ke1Var, boolean z3, double d, boolean z4, boolean z5, boolean z6, ArrayList arrayList2, boolean z7, boolean z8, iye iyeVar, v7f v7fVar) {
+    public me1(String str, ArrayList arrayList, boolean z, m66 m66Var, boolean z2, ke1 ke1Var, boolean z3, double d, boolean z4, boolean z5, boolean z6, ArrayList arrayList2, boolean z7, boolean z8, zze zzeVar, l9f l9fVar) {
         int size;
         this.a = true == TextUtils.isEmpty(str) ? "" : str;
         if (arrayList == null) {
@@ -47,7 +47,7 @@ public final class me1 extends c4 {
             arrayList3.addAll(arrayList);
         }
         this.c = z;
-        this.d = d66Var == null ? new d66() : d66Var;
+        this.d = m66Var == null ? new m66() : m66Var;
         this.e = z2;
         this.f = ke1Var;
         this.h = z3;
@@ -58,40 +58,40 @@ public final class me1 extends c4 {
         this.x = arrayList2;
         this.y = z7;
         this.E = z8;
-        this.F = iyeVar;
-        this.G = v7fVar;
+        this.F = zzeVar;
+        this.G = l9fVar;
     }
 
     @Override
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 2, this.a);
-        v4f.n(parcel, 3, DesugarCollections.unmodifiableList(this.b));
-        v4f.q(parcel, 4, 4);
+        int r = q6f.r(parcel, 20293);
+        q6f.l(parcel, 2, this.a);
+        q6f.n(parcel, 3, DesugarCollections.unmodifiableList(this.b));
+        q6f.q(parcel, 4, 4);
         parcel.writeInt(this.c ? 1 : 0);
-        v4f.k(parcel, 5, this.d, i);
-        v4f.q(parcel, 6, 4);
+        q6f.k(parcel, 5, this.d, i);
+        q6f.q(parcel, 6, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        v4f.k(parcel, 7, this.f, i);
-        v4f.q(parcel, 8, 4);
+        q6f.k(parcel, 7, this.f, i);
+        q6f.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        v4f.q(parcel, 9, 8);
+        q6f.q(parcel, 9, 8);
         parcel.writeDouble(this.n);
-        v4f.q(parcel, 10, 4);
+        q6f.q(parcel, 10, 4);
         parcel.writeInt(this.r ? 1 : 0);
-        v4f.q(parcel, 11, 4);
+        q6f.q(parcel, 11, 4);
         parcel.writeInt(this.s ? 1 : 0);
-        v4f.q(parcel, 12, 4);
+        q6f.q(parcel, 12, 4);
         parcel.writeInt(this.w ? 1 : 0);
-        v4f.n(parcel, 13, DesugarCollections.unmodifiableList(this.x));
-        v4f.q(parcel, 14, 4);
+        q6f.n(parcel, 13, DesugarCollections.unmodifiableList(this.x));
+        q6f.q(parcel, 14, 4);
         parcel.writeInt(this.y ? 1 : 0);
-        v4f.q(parcel, 15, 4);
+        q6f.q(parcel, 15, 4);
         parcel.writeInt(0);
-        v4f.q(parcel, 16, 4);
+        q6f.q(parcel, 16, 4);
         parcel.writeInt(this.E ? 1 : 0);
-        v4f.k(parcel, 17, this.F, i);
-        v4f.k(parcel, 18, this.G, i);
-        v4f.s(parcel, r);
+        q6f.k(parcel, 17, this.F, i);
+        q6f.k(parcel, 18, this.G, i);
+        q6f.s(parcel, r);
     }
 }

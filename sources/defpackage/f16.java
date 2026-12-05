@@ -1,3 +1,8 @@
 package defpackage;
-public interface f16 extends z06 {
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+@Retention(RetentionPolicy.RUNTIME)
+public @interface f16 {
+    String[] names();
 }

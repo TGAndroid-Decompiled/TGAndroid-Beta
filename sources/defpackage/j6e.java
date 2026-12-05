@@ -1,17 +1,16 @@
 package defpackage;
-public final class j6e implements xv7 {
-    public static final j6e a = new Object();
+public final class j6e extends b43 {
+    public final al7 b;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)), 4)));
+    public j6e(al7 al7Var) {
+        super((byte) 4);
+        this.b = al7Var;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public final Object a(Object obj) {
+        orf b = wrf.b();
+        al7 al7Var = this.b;
+        return new tze(al7Var, (nlb) obj, b, new dkb(al7Var.b()));
     }
 }

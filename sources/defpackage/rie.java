@@ -1,17 +1,8 @@
 package defpackage;
-public final class rie implements xv7 {
-    public static final rie a = new Object();
+public abstract class rie {
+    public static final int a = 0;
 
     static {
-        zzb.y(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, zzb.u(zzb.q(tvd.class, new lud(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+        fne fneVar = fne.c;
     }
 }

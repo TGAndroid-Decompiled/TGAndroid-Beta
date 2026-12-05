@@ -1,90 +1,170 @@
 package defpackage;
+public final class tp6 implements gy6, fy6 {
+    public final d47 a;
+    public final long b;
+    public final z17 c;
+    public qh0 d;
+    public gy6 e;
+    public fy6 f;
+    public long h = -9223372036854775807L;
+    public boolean n;
 
-import android.util.SparseArray;
-import java.util.Arrays;
-import java.util.List;
-public final class tp6 implements k4a {
-    public final ij2 a;
-    public final SparseArray b;
-    public final long c;
-    public final int d;
-
-    public tp6(SparseArray sparseArray, long j, int i, long j2, long j3) {
-        ij2 ij2Var;
-        int i2;
-        this.b = sparseArray;
-        this.c = j;
-        this.d = i;
-        List list = (List) sparseArray.get(i);
-        if (list != null && !list.isEmpty()) {
-            int size = list.size();
-            int[] iArr = new int[size];
-            long[] jArr = new long[size];
-            long[] jArr2 = new long[size];
-            long[] jArr3 = new long[size];
-            int i3 = 0;
-            for (int i4 = 0; i4 < size; i4++) {
-                sp6 sp6Var = (sp6) list.get(i4);
-                jArr3[i4] = sp6Var.a;
-                jArr[i4] = sp6Var.b;
-            }
-            while (true) {
-                i2 = size - 1;
-                if (i3 >= i2) {
-                    break;
-                }
-                int i5 = i3 + 1;
-                iArr[i3] = (int) (jArr[i5] - jArr[i3]);
-                jArr2[i3] = jArr3[i5] - jArr3[i3];
-                i3 = i5;
-            }
-            int i6 = i2;
-            while (i6 > 0 && jArr3[i6] >= j) {
-                i6--;
-            }
-            iArr[i6] = (int) ((j2 + j3) - jArr[i6]);
-            jArr2[i6] = j - jArr3[i6];
-            if (i6 < i2) {
-                amd.f("MatroskaExtractor", "Discarding trailing cue points with timestamps greater than total duration.");
-                int i7 = i6 + 1;
-                iArr = Arrays.copyOf(iArr, i7);
-                jArr = Arrays.copyOf(jArr, i7);
-                jArr2 = Arrays.copyOf(jArr2, i7);
-                jArr3 = Arrays.copyOf(jArr3, i7);
-            }
-            ij2Var = new ij2(iArr, jArr, jArr2, jArr3);
-        } else {
-            ij2Var = null;
-        }
-        this.a = ij2Var;
+    public tp6(d47 d47Var, z17 z17Var, long j) {
+        this.a = d47Var;
+        this.c = z17Var;
+        this.b = j;
     }
 
     @Override
-    public final boolean c() {
-        List list = (List) this.b.get(this.d);
-        if (list != null && !list.isEmpty()) {
+    public final void a(gy6 gy6Var) {
+        fy6 fy6Var = this.f;
+        String str = wjc.a;
+        fy6Var.a(this);
+    }
+
+    public final void b(d47 d47Var) {
+        long j = this.h;
+        if (j == -9223372036854775807L) {
+            j = this.b;
+        }
+        qh0 qh0Var = this.d;
+        qh0Var.getClass();
+        gy6 c = qh0Var.c(d47Var, this.c, j);
+        this.e = c;
+        if (this.n) {
+            c.d();
+        }
+        if (this.f != null) {
+            this.e.o(this, j);
+        }
+    }
+
+    @Override
+    public final long c(f94[] f94VarArr, boolean[] zArr, rz9[] rz9VarArr, boolean[] zArr2, long j) {
+        long j2 = this.h;
+        if (j2 != -9223372036854775807L && j == this.b) {
+            j = j2;
+        }
+        this.h = -9223372036854775807L;
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        return gy6Var.c(f94VarArr, zArr, rz9VarArr, zArr2, j);
+    }
+
+    @Override
+    public final void d() {
+        this.n = true;
+        gy6 gy6Var = this.e;
+        if (gy6Var != null) {
+            gy6Var.d();
+        }
+    }
+
+    @Override
+    public final long e() {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        return gy6Var.e();
+    }
+
+    @Override
+    public final boolean f() {
+        gy6 gy6Var = this.e;
+        if (gy6Var != null && gy6Var.f()) {
             return true;
         }
         return false;
     }
 
     @Override
-    public final boolean d() {
+    public final void g(cfa cfaVar) {
+        gy6 gy6Var = (gy6) cfaVar;
+        fy6 fy6Var = this.f;
+        String str = wjc.a;
+        fy6Var.g(this);
+    }
+
+    @Override
+    public final long h(long j, t5a t5aVar) {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        return gy6Var.h(j, t5aVar);
+    }
+
+    @Override
+    public final void j() {
+        gy6 gy6Var = this.e;
+        if (gy6Var != null) {
+            gy6Var.j();
+            return;
+        }
+        qh0 qh0Var = this.d;
+        if (qh0Var != null) {
+            qh0Var.k();
+        }
+    }
+
+    @Override
+    public final long k(long j) {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        return gy6Var.k(j);
+    }
+
+    @Override
+    public final void l(long j) {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        gy6Var.l(j);
+    }
+
+    @Override
+    public final long n() {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        return gy6Var.n();
+    }
+
+    @Override
+    public final void o(fy6 fy6Var, long j) {
+        this.f = fy6Var;
+        gy6 gy6Var = this.e;
+        if (gy6Var != null) {
+            long j2 = this.h;
+            if (j2 == -9223372036854775807L) {
+                j2 = this.b;
+            }
+            gy6Var.o(this, j2);
+        }
+    }
+
+    @Override
+    public final g9c q() {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        return gy6Var.q();
+    }
+
+    @Override
+    public final boolean r(if6 if6Var) {
+        gy6 gy6Var = this.e;
+        if (gy6Var != null && gy6Var.r(if6Var)) {
+            return true;
+        }
         return false;
     }
 
     @Override
-    public final j4a e(long j) {
-        ij2 ij2Var = this.a;
-        if (ij2Var != null) {
-            return ij2Var.e(j);
-        }
-        m4a m4aVar = m4a.c;
-        return new j4a(m4aVar, m4aVar);
+    public final long s() {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        return gy6Var.s();
     }
 
     @Override
-    public final long h() {
-        return this.c;
+    public final void t(long j) {
+        gy6 gy6Var = this.e;
+        String str = wjc.a;
+        gy6Var.t(j);
     }
 }

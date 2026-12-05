@@ -74,7 +74,7 @@ public final class xs extends AbstractList implements List {
                 return;
             }
         }
-        yt3.g(a10.h(i, i3, "index: ", ", size: "));
+        zt3.g(a10.h(i, i3, "index: ", ", size: "));
     }
 
     @Override
@@ -155,7 +155,7 @@ public final class xs extends AbstractList implements List {
             h(m2, collection);
             return true;
         }
-        yt3.g(a10.h(i, i2, "index: ", ", size: "));
+        zt3.g(a10.h(i, i2, "index: ", ", size: "));
         return false;
     }
 
@@ -205,7 +205,7 @@ public final class xs extends AbstractList implements List {
         if (i >= 0 && i < i2) {
             return this.b[m(this.a + i)];
         }
-        yt3.g(a10.h(i, i2, "index: ", ", size: "));
+        zt3.g(a10.h(i, i2, "index: ", ", size: "));
         return null;
     }
 
@@ -258,7 +258,7 @@ public final class xs extends AbstractList implements List {
             this.b = objArr2;
             return;
         }
-        knb.g("Deque is too big.");
+        xob.c("Deque is too big.");
     }
 
     @Override
@@ -268,7 +268,7 @@ public final class xs extends AbstractList implements List {
         int i2 = this.a;
         if (i2 < m) {
             while (i2 < m) {
-                if (qv5.a(obj, this.b[i2])) {
+                if (yv5.a(obj, this.b[i2])) {
                     i = this.a;
                 } else {
                     i2++;
@@ -279,14 +279,14 @@ public final class xs extends AbstractList implements List {
             int length = this.b.length;
             while (true) {
                 if (i2 < length) {
-                    if (qv5.a(obj, this.b[i2])) {
+                    if (yv5.a(obj, this.b[i2])) {
                         i = this.a;
                         break;
                     }
                     i2++;
                 } else {
                     for (int i3 = 0; i3 < m; i3++) {
-                        if (qv5.a(obj, this.b[i3])) {
+                        if (yv5.a(obj, this.b[i3])) {
                             i2 = i3 + this.b.length;
                             i = this.a;
                         }
@@ -343,7 +343,7 @@ public final class xs extends AbstractList implements List {
         if (i2 < m) {
             length = m - 1;
             if (i2 <= length) {
-                while (!qv5.a(obj, this.b[length])) {
+                while (!yv5.a(obj, this.b[length])) {
                     if (length != i2) {
                         length--;
                     }
@@ -358,7 +358,7 @@ public final class xs extends AbstractList implements List {
                 m--;
                 Object[] objArr = this.b;
                 if (-1 < m) {
-                    if (qv5.a(obj, objArr[m])) {
+                    if (yv5.a(obj, objArr[m])) {
                         length = m + this.b.length;
                         i = this.a;
                         break;
@@ -368,7 +368,7 @@ public final class xs extends AbstractList implements List {
                     length = objArr.length - 1;
                     int i3 = this.a;
                     if (i3 <= length) {
-                        while (!qv5.a(obj, this.b[length])) {
+                        while (!yv5.a(obj, this.b[length])) {
                             if (length != i3) {
                                 length--;
                             }
@@ -440,7 +440,7 @@ public final class xs extends AbstractList implements List {
             this.c--;
             return obj;
         }
-        yt3.g(a10.h(i, i2, "index: ", ", size: "));
+        zt3.g(a10.h(i, i2, "index: ", ", size: "));
         return null;
     }
 
@@ -549,7 +549,7 @@ public final class xs extends AbstractList implements List {
 
     @Override
     public final void removeRange(int i, int i2) {
-        rwd.a(i, i2, this.c);
+        hyd.a(i, i2, this.c);
         int i3 = i2 - i;
         if (i3 == 0) {
             return;
@@ -679,7 +679,7 @@ public final class xs extends AbstractList implements List {
             objArr[m] = obj;
             return obj2;
         }
-        yt3.g(a10.h(i, i2, "index: ", ", size: "));
+        zt3.g(a10.h(i, i2, "index: ", ", size: "));
         return null;
     }
 

@@ -1,7 +1,7 @@
 package defpackage;
 
 import android.os.HandlerThread;
-public final class dy implements ilb {
+public final class dy implements vmb {
     public final byte a;
     public final int b;
 

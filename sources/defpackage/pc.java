@@ -16,7 +16,7 @@ public final class pc extends Drawable {
     public final Object c;
     public final Object d;
 
-    public pc(int i, stb stbVar, Context context, boolean z) {
+    public pc(int i, hvb hvbVar, Context context, boolean z) {
         String str;
         this.a = (byte) 3;
         if (z) {
@@ -24,11 +24,11 @@ public final class pc extends Drawable {
         } else {
             str = "BoostLevel";
         }
-        this.c = new nqb(qf6.G(i, str, new Object[0]), 12.0f, pl.o());
+        this.c = new asb(ag6.G(i, str, new Object[0]), 12.0f, pl.o());
         Drawable e = a10.e(context, 2131231983);
         this.b = e;
         e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new gq8(wtb.Ck, wtb.Dk, -1, -1, stbVar);
+        this.d = new pr8(lvb.Ck, lvb.Dk, -1, -1, hvbVar);
     }
 
     public final void a() {
@@ -81,8 +81,8 @@ public final class pc extends Drawable {
                 return;
             case 2:
                 Paint paint2 = (Paint) obj3;
-                md2 md2Var = (md2) obj2;
-                int v = wtb.v(wtb.v0(wtb.ra, md2Var.gc), wtb.p1(0.5f, wtb.v0(wtb.y6, md2Var.gc)));
+                ld2 ld2Var = (ld2) obj2;
+                int v = lvb.v(lvb.v0(lvb.ra, ld2Var.gc), lvb.p1(0.5f, lvb.v0(lvb.y6, ld2Var.gc)));
                 int[] iArr = (int[]) obj;
                 if (v != iArr[0]) {
                     int alpha = paint2.getAlpha();
@@ -98,13 +98,13 @@ public final class pc extends Drawable {
                 RectF rectF = pl.P;
                 float f = centerY;
                 rectF.set(i, f - (pl.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (pl.M(18.33f) / 2.0f) + f);
-                gq8 gq8Var = (gq8) obj3;
-                gq8Var.e(rectF);
-                canvas.drawRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), gq8Var.f);
+                pr8 pr8Var = (pr8) obj3;
+                pr8Var.e(rectF);
+                canvas.drawRoundRect(rectF, pl.M(10.0f), pl.M(10.0f), pr8Var.f);
                 Drawable drawable3 = (Drawable) obj2;
-                drawable3.setBounds(pl.M(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + pl.M(3.33f) + i), (int) en4.A(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
+                drawable3.setBounds(pl.M(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + pl.M(3.33f) + i), (int) wx6.d(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
                 drawable3.draw(canvas);
-                ((nqb) obj).c(pl.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
+                ((asb) obj).c(pl.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
                 return;
         }
     }
@@ -138,7 +138,7 @@ public final class pc extends Drawable {
                 return ((Drawable) this.b).getIntrinsicWidth();
             case 3:
                 float intrinsicWidth = ((Drawable) this.b).getIntrinsicWidth() * 0.875f;
-                return (int) (((nqb) this.c).j() + intrinsicWidth + pl.M(9.66f));
+                return (int) (((asb) this.c).j() + intrinsicWidth + pl.M(9.66f));
             default:
                 return super.getIntrinsicWidth();
         }
@@ -191,7 +191,7 @@ public final class pc extends Drawable {
                 invalidateSelf();
                 return;
             case 2:
-                ((Paint) this.d).setAlpha(wtb.p1(i / 255.0f, ((int[]) obj2)[0]));
+                ((Paint) this.d).setAlpha(lvb.p1(i / 255.0f, ((int[]) obj2)[0]));
                 return;
             default:
                 return;
@@ -234,16 +234,16 @@ public final class pc extends Drawable {
         paint.setColor(-16777216);
     }
 
-    public pc(md2 md2Var, int[] iArr, Paint paint) {
+    public pc(ld2 ld2Var, int[] iArr, Paint paint) {
         this.a = (byte) 2;
-        this.b = md2Var;
+        this.b = ld2Var;
         this.c = iArr;
         this.d = paint;
     }
 
     public pc(Context context) {
         this.a = (byte) 0;
-        this.d = new um(new oc(this, (byte) 0), 1200L, k63.h, 0);
+        this.d = new um(new oc(this, (byte) 0), 1200L, j63.h, 0);
         this.b = a10.e(context, 2131231499);
         this.c = a10.e(context, 2131231500);
     }

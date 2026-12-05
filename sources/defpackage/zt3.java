@@ -1,49 +1,143 @@
 package defpackage;
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.io.IOException;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 import org.webrtc.DtmfSender;
+import org.webrtc.EglThread;
+import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-public final class zt3 implements NativeLifecycleLock.NativePointerCallable, nd, NativeLifecycleLock.NativeCallable {
-    public final int a;
-    public final int b;
-    public final Object c;
+public final class zt3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, sv4, fy4, Vector.TLDeserializer, kac, ks2, kc6, lc6, nd, Continuation {
+    public final byte a;
 
-    public zt3(int i, int i2, Object obj) {
-        this.c = obj;
-        this.a = i;
-        this.b = i2;
+    public zt3(byte b) {
+        this.a = b;
+    }
+
+    public static void c(Object obj, String str) {
+        throw new IOException(str + obj);
+    }
+
+    public static void d(String str) {
+        throw new IOException(str);
+    }
+
+    public static void f(String str, Throwable th) {
+        throw new IllegalStateException(str, th);
+    }
+
+    public static void g(String str) {
+        throw new IndexOutOfBoundsException(str);
     }
 
     @Override
-    public final Object call() {
-        Boolean lambda$startRtcEventLog$39;
-        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
-        return lambda$startRtcEventLog$39;
+    public final Object X(rn2 rn2Var) {
+        switch (this.a) {
+            case 12:
+                return (ScheduledExecutorService) ExecutorsRegistrar.a.get();
+            case 13:
+                return (ScheduledExecutorService) ExecutorsRegistrar.c.get();
+            case 14:
+                return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
+            default:
+                p66 p66Var = ExecutorsRegistrar.a;
+                return bgc.a;
+        }
     }
 
     @Override
-    public final void n(qd qdVar, int i) {
-        k11 g = qdVar.g(-1, true, true);
-        g.d();
-        TL_payments.TL_resolveStarGiftOffer tL_resolveStarGiftOffer = new TL_payments.TL_resolveStarGiftOffer();
-        tL_resolveStarGiftOffer.offer_msg_id = this.a;
-        int i2 = this.b;
-        ConnectionsManager.getInstance(i2).sendRequestTyped(tL_resolveStarGiftOffer, new f(i2, (e) this.c, g, qdVar));
+    public final u31 a(c41 c41Var) {
+        return c41Var.k(false);
     }
 
-    public zt3(int i, int i2, e eVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = eVar;
+    @Override
+    public final Object apply(Object obj) {
+        oga ogaVar = (oga) obj;
+        String i = pga.b.i(ogaVar);
+        i.getClass();
+        ogaVar.getClass();
+        Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
+        byte[] bytes = i.getBytes(ll1.a);
+        bytes.getClass();
+        return bytes;
     }
 
     @Override
     public final Object call(long j) {
-        Boolean lambda$insertDtmf$1;
-        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
-        return lambda$insertDtmf$1;
+        Integer lambda$interToneGap$4;
+        lambda$interToneGap$4 = DtmfSender.lambda$interToneGap$4(j);
+        return lambda$interToneGap$4;
+    }
+
+    @Override
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, i, z);
+    }
+
+    @Override
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override
+    public final void e(Object obj, nn4 nn4Var) {
+        ((om8) obj).d(new nm8(nn4Var));
+    }
+
+    @Override
+    public final void invoke(Object obj) {
+        om8 om8Var = (om8) obj;
+        switch (this.a) {
+            case 17:
+                om8Var.F(new f84(2, new RuntimeException("Player release timed out."), 1003));
+                return;
+            default:
+                om8Var.onRenderedFirstFrame();
+                return;
+        }
+    }
+
+    @Override
+    public final Object m(Object obj) {
+        Integer num = (Integer) obj;
+        int i = s44.U2;
+        return 0;
+    }
+
+    @Override
+    public final void n(qd qdVar, int i) {
+        qdVar.dismiss();
+    }
+
+    @Override
+    public final boolean onRelease(EglThread eglThread) {
+        boolean lambda$create$1;
+        lambda$create$1 = EglThread.lambda$create$1(eglThread);
+        return lambda$create$1;
+    }
+
+    @Override
+    public final Object then(Task task) {
+        int i;
+        switch (this.a) {
+            case 21:
+                i = 403;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        return Integer.valueOf(i);
+    }
+
+    public zt3(Object obj, byte b) {
+        this.a = b;
     }
 }

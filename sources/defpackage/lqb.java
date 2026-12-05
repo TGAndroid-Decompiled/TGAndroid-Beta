@@ -1,3 +1,3 @@
 package defpackage;
-public interface lqb {
+public final class lqb extends f73 {
 }

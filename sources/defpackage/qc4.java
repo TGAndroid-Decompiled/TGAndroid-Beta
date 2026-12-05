@@ -1,61 +1,50 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-public final class qc4 implements Continuation, NativeLifecycleLock.NativePointerCallable, udb {
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+public final class qc4 extends AnimatorListenerAdapter {
     public final byte a;
-    public final String b;
+    public final int b;
+    public final Object c;
+    public final Object d;
 
-    public qc4(sn2 sn2Var, String str) {
-        this.a = (byte) 2;
-        this.b = str;
-    }
-
-    @Override
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override
-    public final Bitmap h(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 1:
-                if (task.isSuccessful()) {
-                    String str2 = (String) task.getResult();
-                    if (!TextUtils.isEmpty(str2) && str2.endsWith(str)) {
-                        return str;
-                    }
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
-                }
-                throw new ExecutionException(task.getException());
-            default:
-                if (!task.isSuccessful()) {
-                    return Tasks.forException(sn2.q(task));
-                }
-                return Tasks.forResult(new Pair((String) task.getResult(), str));
-        }
-    }
-
-    public qc4(String str, byte b) {
+    public qc4(Object obj, int i, Object obj2, byte b) {
         this.a = b;
-        this.b = str;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
+    }
+
+    @Override
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                xc4 xc4Var = (xc4) obj2;
+                xc4Var.H = i;
+                xc4Var.I = 0.0f;
+                ((zx3) obj).run();
+                for (int i2 = 0; i2 < xc4Var.getChildCount(); i2++) {
+                    xc4Var.getChildAt(i2).setAlpha(0.0f);
+                    xc4Var.getChildAt(i2).setTranslationY(pl.M(6.0f));
+                }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                xc4Var.K = ofFloat;
+                ofFloat.addUpdateListener(new zb4(this, (byte) 2));
+                ofFloat.addListener(new ei2(this, (byte) 24));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(j63.h);
+                ofFloat.start();
+                return;
+            default:
+                xp xpVar = (xp) obj2;
+                ((td9) xpVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                xpVar.c = null;
+                return;
+        }
     }
 }

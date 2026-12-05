@@ -1,8 +1,10 @@
 package defpackage;
-public interface ke9 {
-    int a();
 
-    void b(je9 je9Var);
+import androidx.recyclerview.widget.RecyclerView;
+public abstract class ke9 {
+    public void a(RecyclerView recyclerView, int i) {
+    }
 
-    void c();
+    public void b(RecyclerView recyclerView, int i, int i2) {
+    }
 }

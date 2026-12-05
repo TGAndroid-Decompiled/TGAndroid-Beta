@@ -1,14 +1,40 @@
 package defpackage;
 
-import android.graphics.RectF;
-public final class t97 {
-    public final byte a;
-    public final nqb b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
+import android.content.Context;
+import android.view.MotionEvent;
+public final class t97 extends b8 {
+    public final byte W;
 
-    public t97(int i, String str) {
-        this.a = i;
-        this.b = new nqb(str, 14.0f, pl.o());
+    public t97(Context context, int i, boolean z, boolean z2, hvb hvbVar, byte b) {
+        super(i, hvbVar, context, z, z2);
+        this.W = b;
+    }
+
+    @Override
+    public final void l() {
+        switch (this.W) {
+            case 0:
+                setBackground(null);
+                return;
+            default:
+                setBackground(null);
+                return;
+        }
+    }
+
+    @Override
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.W) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    return super.onTouchEvent(motionEvent);
+                }
+                return false;
+        }
     }
 }

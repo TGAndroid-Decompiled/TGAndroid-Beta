@@ -1,8 +1,10 @@
 package defpackage;
+public abstract class ned {
+    public final med a;
 
-import android.content.DialogInterface;
-public abstract class ned extends a76 implements DialogInterface.OnCancelListener {
-    public abstract void a(su2 su2Var, int i);
+    public ned(med medVar) {
+        this.a = medVar;
+    }
 
-    public abstract void b();
+    public abstract void a();
 }

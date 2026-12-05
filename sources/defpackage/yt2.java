@@ -78,7 +78,7 @@ public final class yt2 extends ut2 {
             }
             this.i = false;
         } catch (ClassCastException e) {
-            ve4.g(e, true);
+            ef4.g(e, true);
             this.i = false;
         }
     }

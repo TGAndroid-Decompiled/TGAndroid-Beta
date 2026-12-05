@@ -1,16 +1,51 @@
 package defpackage;
 
-import android.text.TextPaint;
-import java.util.ArrayList;
-public final class z7d {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
+public abstract class z7d {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public z7d(ArrayList arrayList) {
-        this.a = arrayList;
+    public static boolean a(l48 l48Var) {
+        String n = l48Var.n(StandardCharsets.UTF_8);
+        if (n != null && n.startsWith("WEBVTT")) {
+            return true;
+        }
+        return false;
     }
 
-    public static defpackage.z7d a(java.lang.String r38, defpackage.dzb r39, float r40) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.z7d.a(java.lang.String, dzb, float):z7d");
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
+        }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = wjc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() == 3) {
+                j2 += Long.parseLong(trim);
+            } else {
+                zf6.i("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(l48 l48Var) {
+        int i = l48Var.b;
+        if (a(l48Var)) {
+            return;
+        }
+        l48Var.N(i);
+        throw o48.a("Expected WEBVTT. Got " + l48Var.n(StandardCharsets.UTF_8), null);
     }
 }

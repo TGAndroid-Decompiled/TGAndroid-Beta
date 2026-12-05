@@ -46,7 +46,7 @@ public final class j34 implements View.OnClickListener {
                 }
                 return;
             case 1:
-                up8 up8Var = k34Var.r;
+                dr8 dr8Var = k34Var.r;
                 TextView textView = k34Var.n;
                 TextView textView2 = k34Var.h;
                 if (textView2 != null && textView2.getVisibility() == 0 && textView2.isEnabled()) {
@@ -55,8 +55,8 @@ public final class j34 implements View.OnClickListener {
                 } else if (textView != null && textView.getVisibility() == 0 && textView.isEnabled()) {
                     textView.performClick();
                     return;
-                } else if (up8Var != null && up8Var.getVisibility() == 0 && up8Var.w.isEnabled()) {
-                    up8Var.performClick();
+                } else if (dr8Var != null && dr8Var.getVisibility() == 0 && dr8Var.w.isEnabled()) {
+                    dr8Var.performClick();
                     return;
                 } else {
                     return;
@@ -96,17 +96,17 @@ public final class j34 implements View.OnClickListener {
                         TLRPC.StickerSet stickerSet4 = k34Var.x.b;
                         tL_inputStickerSetID2.id = stickerSet4.id;
                         tL_inputStickerSetID2.access_hash = stickerSet4.access_hash;
-                        TLRPC.TL_messages_stickerSet n0 = iw6.d0(i2).n0(tL_inputStickerSetID2, true);
+                        TLRPC.TL_messages_stickerSet n0 = sw6.d0(i2).n0(tL_inputStickerSetID2, true);
                         if (n0 != null && n0.set != null) {
                             e eVar = s44Var2.Z1;
                             if (eVar == null) {
                                 eVar = new pv0(k34Var, (byte) 5);
                             }
-                            p04.z0(eVar, n0, true, null, new yx3(k34Var, (byte) 8));
+                            p04.z0(eVar, n0, true, null, new zx3(k34Var, (byte) 8));
                             return;
                         }
-                        es7.f(i2).b(k34Var, 65);
-                        iw6 d0 = iw6.d0(i2);
+                        rt7.f(i2).b(k34Var, 67);
+                        sw6 d0 = sw6.d0(i2);
                         k34Var.s = tL_inputStickerSetID2;
                         d0.n0(tL_inputStickerSetID2, false);
                         return;
@@ -133,7 +133,7 @@ public final class j34 implements View.OnClickListener {
                         TLRPC.StickerSet stickerSet5 = k34Var.x.b;
                         tL_inputStickerSetID3.id = stickerSet5.id;
                         tL_inputStickerSetID3.access_hash = stickerSet5.access_hash;
-                        TLRPC.TL_messages_stickerSet n02 = iw6.d0(i4).n0(tL_inputStickerSetID3, true);
+                        TLRPC.TL_messages_stickerSet n02 = sw6.d0(i4).n0(tL_inputStickerSetID3, true);
                         if (n02 != null && n02.set != null) {
                             e eVar2 = s44Var3.Z1;
                             if (eVar2 == null) {
@@ -143,13 +143,13 @@ public final class j34 implements View.OnClickListener {
                             d24 d24Var = new d24(k34Var, n02, (byte) 2);
                             Pattern pattern = p04.L1;
                             if (eVar3.getFragmentView() != null) {
-                                iw6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), n02, null, 0, eVar3, null, true, true, d24Var, false);
+                                sw6.d0(eVar3.getCurrentAccount()).j2(eVar3.getFragmentView().getContext(), n02, null, 0, eVar3, null, true, true, d24Var, false);
                                 return;
                             }
                             return;
                         }
-                        es7.f(i4).b(k34Var, 65);
-                        iw6 d02 = iw6.d0(i4);
+                        rt7.f(i4).b(k34Var, 67);
+                        sw6 d02 = sw6.d0(i4);
                         k34Var.w = tL_inputStickerSetID3;
                         d02.n0(tL_inputStickerSetID3, false);
                         return;

@@ -1,17 +1,10 @@
 package defpackage;
-public final class u3e implements xv7 {
-    public static final u3e a = new Object();
-
-    static {
-        zzb.y(zzb.n(qid.class, new nhd(1)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+public abstract class u3e {
+    public static int a(long j) {
+        if (j <= 2147483647L && j >= -2147483648L) {
+            return (int) j;
         }
-        throw new ClassCastException();
+        ol4.i(xq8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
+        return 0;
     }
 }

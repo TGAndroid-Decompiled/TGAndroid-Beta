@@ -19,7 +19,7 @@ public final class rm0 {
     public EGLContext g;
     public final Object h;
     public int i;
-    public bhb j;
+    public oib j;
     public Object k;
     public Object l;
     public wm0 m;
@@ -117,8 +117,8 @@ public final class rm0 {
         this.o = this.n.c(bitmap, String.valueOf(i), 0, 0, z);
     }
 
-    public final void g(bhb bhbVar, Object obj) {
-        this.j = bhbVar;
+    public final void g(oib oibVar, Object obj) {
+        this.j = oibVar;
         this.k = obj;
         this.i = -14737633;
         if (obj != null && Build.VERSION.SDK_INT >= 31) {

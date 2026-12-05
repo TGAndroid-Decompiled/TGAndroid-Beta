@@ -1,44 +1,37 @@
 package defpackage;
-public class ue6 extends pnc {
-    public static final lj5 d = new lj5((byte) 21);
-    public final dua b = new dua();
-    public boolean c = false;
 
-    @Override
-    public final void b() {
-        dua duaVar = this.b;
-        int i = duaVar.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            te6 te6Var = (te6) duaVar.b[i2];
-            efd efdVar = te6Var.l;
-            efdVar.b();
-            efdVar.c = true;
-            m41 m41Var = te6Var.n;
-            if (m41Var != null) {
-                te6Var.h(m41Var);
-            }
-            te6 te6Var2 = efdVar.a;
-            if (te6Var2 != null) {
-                if (te6Var2 == te6Var) {
-                    efdVar.a = null;
-                    efdVar.d = true;
-                    efdVar.b = false;
-                    efdVar.c = false;
-                    efdVar.e = false;
-                } else {
-                    pf6.i("Attempting to unregister the wrong listener");
-                    return;
-                }
-            } else {
-                knb.g("No listener register");
-                return;
-            }
-        }
-        int i3 = duaVar.c;
-        Object[] objArr = duaVar.b;
-        for (int i4 = 0; i4 < i3; i4++) {
-            objArr[i4] = null;
-        }
-        duaVar.c = 0;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+public final class ue6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final m93 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
+
+    public ue6(te6 te6Var) {
+        this.a = te6Var.a;
+        this.b = te6Var.b;
+        this.c = te6Var.d;
+        this.d = te6Var.e;
+        this.e = te6Var.c;
+        this.f = te6Var.f;
+        this.g = te6Var.g;
+    }
+
+    public final te6 a() {
+        ?? obj = new Object();
+        obj.a = this.a;
+        obj.b = this.b;
+        obj.d = this.c;
+        obj.e = this.d;
+        obj.c = this.e;
+        obj.f = this.f;
+        obj.g = this.g;
+        return obj;
     }
 }

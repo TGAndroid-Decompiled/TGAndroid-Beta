@@ -1,7 +1,7 @@
 package defpackage;
 
 import org.telegram.tgnet.TLRPC;
-public final class ad0 implements mv2 {
+public final class ad0 implements lv2 {
     public final byte a;
     public final Object b;
     public final Object c;
@@ -38,10 +38,10 @@ public final class ad0 implements mv2 {
                 }
                 return;
             case 1:
-                qic qicVar = (qic) obj2;
+                fkc fkcVar = (fkc) obj2;
                 fj0 fj0Var = (fj0) obj;
                 if (((fj0) obj3).a == 0) {
-                    pl.e3(new ho0(qicVar, (byte) 0));
+                    pl.e3(new ho0(fkcVar, (byte) 0));
                     return;
                 }
                 return;
@@ -54,10 +54,10 @@ public final class ad0 implements mv2 {
                 }
                 return;
             case 3:
-                ((sgb) obj3).x0((ac8) obj2, (Integer) obj);
+                ((fib) obj3).x0((id8) obj2, (Integer) obj);
                 return;
             case 4:
-                sy4 sy4Var = (sy4) obj2;
+                az4 az4Var = (az4) obj2;
                 fj0 fj0Var3 = (fj0) obj;
                 int i = ((fj0) obj3).a;
                 if (i != 0) {
@@ -66,10 +66,10 @@ public final class ad0 implements mv2 {
                 if (!z) {
                     str = bj0.i(i);
                 }
-                pl.e3(new tv6(sy4Var, z, str, (byte) 24));
+                pl.e3(new dw6(az4Var, z, str, (byte) 25));
                 return;
             default:
-                hg2 hg2Var = (hg2) obj2;
+                gg2 gg2Var = (gg2) obj2;
                 fj0 fj0Var4 = (fj0) obj;
                 int i2 = ((fj0) obj3).a;
                 if (i2 != 0) {
@@ -78,7 +78,7 @@ public final class ad0 implements mv2 {
                 if (!z) {
                     str = bj0.i(i2);
                 }
-                pl.e3(new tv6(hg2Var, z, str, (byte) 25));
+                pl.e3(new dw6(gg2Var, z, str, (byte) 26));
                 return;
         }
     }

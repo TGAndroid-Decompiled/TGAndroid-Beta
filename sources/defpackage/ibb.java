@@ -1,21 +1,28 @@
 package defpackage;
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-public final class ibb implements RequestDelegate {
-    public final long a;
-    public final qic b;
-    public final xbb c;
+import org.telegram.ui.StickersActivity;
+public final class ibb implements dkc, ekc {
+    public final StickersActivity a;
 
-    public ibb(xbb xbbVar, long j, qic qicVar) {
-        this.c = xbbVar;
-        this.a = j;
-        this.b = qicVar;
+    @Override
+    public final Boolean e(rfc rfcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (rfcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.r0((xab) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
     @Override
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        pl.e3(new j69(this, tLObject, this.a, this.b, (byte) 12));
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        Integer num = (Integer) number;
+        Float f = (Float) serializable;
+        Float f2 = (Float) serializable2;
+        this.a.l0((rfc) obj, (View) obj2);
     }
 }

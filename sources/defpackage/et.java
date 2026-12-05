@@ -12,8 +12,8 @@ public final class et implements Collection, Set {
     public int c;
 
     public et(int i) {
-        this.a = rs3.c;
-        this.b = rs3.e;
+        this.a = ss3.c;
+        this.b = ss3.e;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -26,12 +26,12 @@ public final class et implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = byd.a(this, null, 0);
+            a = rzd.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = byd.a(this, obj, hashCode);
+            a = rzd.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -111,8 +111,8 @@ public final class et implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = rs3.c;
-            this.b = rs3.e;
+            this.a = ss3.c;
+            this.b = ss3.e;
             i = 0;
             this.c = 0;
         }
@@ -126,9 +126,9 @@ public final class et implements Collection, Set {
     public final boolean contains(Object obj) {
         int a;
         if (obj == null) {
-            a = byd.a(this, null, 0);
+            a = rzd.a(this, null, 0);
         } else {
-            a = byd.a(this, obj, obj.hashCode());
+            a = rzd.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -239,9 +239,9 @@ public final class et implements Collection, Set {
     public final boolean remove(Object obj) {
         int a;
         if (obj == null) {
-            a = byd.a(this, null, 0);
+            a = rzd.a(this, null, 0);
         } else {
-            a = byd.a(this, obj, obj.hashCode());
+            a = rzd.a(this, obj, obj.hashCode());
         }
         if (a < 0) {
             return false;
@@ -285,7 +285,7 @@ public final class et implements Collection, Set {
                             }
                             Object next = it.next();
                             if (i3 >= 0) {
-                                if (qv5.a(obj, next)) {
+                                if (yv5.a(obj, next)) {
                                     i2 = i3;
                                     break;
                                 }

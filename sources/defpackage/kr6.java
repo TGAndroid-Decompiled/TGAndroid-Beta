@@ -1,33 +1,18 @@
 package defpackage;
 
-import android.net.Uri;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-public final class kr6 implements Runnable {
-    public final byte a;
-    public final qic b;
-    public final Uri c;
+import android.content.Context;
+import android.os.Handler;
+public final class kr6 {
+    public final Context a;
+    public boolean b;
+    public g43 c;
+    public short d;
+    public Handler e;
+    public o84 f;
+    public byte g;
 
-    public kr6(qic qicVar, Uri uri, byte b) {
-        this.a = b;
-        this.b = qicVar;
-        this.c = uri;
-    }
-
-    @Override
-    public final void run() {
-        byte b = this.a;
-        Uri uri = this.c;
-        qic qicVar = this.b;
-        switch (b) {
-            case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                qicVar.a(uri);
-                return;
-            default:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.W1;
-                qicVar.a(uri);
-                return;
-        }
+    public kr6(Context context) {
+        this.a = context;
+        this.c = new g43(context, (byte) 1);
     }
 }

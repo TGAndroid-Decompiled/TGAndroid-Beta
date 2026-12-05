@@ -1,281 +1,134 @@
 package defpackage;
 
-import j$.util.Objects;
-import java.util.Arrays;
-public final class ye9 extends os5 {
-    public static final ye9 h = new ye9(null, new Object[0], 0);
-    public final transient Object d;
-    public final transient Object[] e;
-    public final transient int f;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+public final class ye9 implements je9 {
+    public RecyclerView a;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public final xe9 k;
+    public int b = -1;
+    public final int j = pl.M(80.0f);
+    public final k97 l = new k97(this, (byte) 16);
 
-    public ye9(Object obj, Object[] objArr, int i) {
-        this.d = obj;
-        this.e = objArr;
-        this.f = i;
+    public ye9(xe9 xe9Var) {
+        this.k = xe9Var;
     }
 
-    public static ye9 g(int i, Object[] objArr, xp xpVar) {
-        if (i == 0) {
-            return h;
-        }
-        if (i == 1) {
-            Objects.requireNonNull(objArr[0]);
-            Objects.requireNonNull(objArr[1]);
-            return new ye9(null, objArr, 1);
-        }
-        v2f.m(i, objArr.length >> 1);
-        Object h2 = h(objArr, i, ws5.o(i), 0);
-        if (h2 instanceof Object[]) {
-            Object[] objArr2 = (Object[]) h2;
-            ns5 ns5Var = (ns5) objArr2[2];
-            if (xpVar != null) {
-                xpVar.d = ns5Var;
-                Object obj = objArr2[0];
-                int intValue = ((Integer) objArr2[1]).intValue();
-                objArr = Arrays.copyOf(objArr, intValue << 1);
-                h2 = obj;
-                i = intValue;
-            } else {
-                throw ns5Var.a();
-            }
-        }
-        return new ye9(h2, objArr, i);
-    }
-
-    public static Object h(Object[] objArr, int i, int i2, int i3) {
-        int i4;
-        ns5 ns5Var = null;
-        int i5 = 1;
-        if (i == 1) {
-            Objects.requireNonNull(objArr[i3]);
-            Objects.requireNonNull(objArr[i3 ^ 1]);
-            return null;
-        }
-        int i6 = i2 - 1;
-        if (i2 <= 128) {
-            byte[] bArr = new byte[i2];
-            Arrays.fill(bArr, (byte) -1);
-            int i7 = 0;
-            for (int i8 = 0; i8 < i; i8++) {
-                int i9 = (i8 << 1) + i3;
-                int i10 = (i7 << 1) + i3;
-                Object obj = objArr[i9];
-                Objects.requireNonNull(obj);
-                Object obj2 = objArr[i9 ^ 1];
-                Objects.requireNonNull(obj2);
-                int a = yue.a(obj.hashCode());
-                while (true) {
-                    int i11 = a & i6;
-                    int i12 = bArr[i11] & 255;
-                    if (i12 == 255) {
-                        bArr[i11] = (byte) i10;
-                        if (i7 < i8) {
-                            objArr[i10] = obj;
-                            objArr[i10 ^ 1] = obj2;
-                        }
-                        i7++;
-                    } else if (obj.equals(objArr[i12])) {
-                        int i13 = i12 ^ 1;
-                        Object obj3 = objArr[i13];
-                        Objects.requireNonNull(obj3);
-                        ns5Var = new ns5(obj, obj2, obj3);
-                        objArr[i13] = obj2;
-                        break;
-                    } else {
-                        a = i11 + 1;
-                    }
-                }
-            }
-            if (i7 == i) {
-                return bArr;
-            }
-            return new Object[]{bArr, Integer.valueOf(i7), ns5Var};
-        } else if (i2 <= 32768) {
-            short[] sArr = new short[i2];
-            Arrays.fill(sArr, (short) -1);
-            int i14 = 0;
-            for (int i15 = 0; i15 < i; i15++) {
-                int i16 = (i15 << 1) + i3;
-                int i17 = (i14 << 1) + i3;
-                Object obj4 = objArr[i16];
-                Objects.requireNonNull(obj4);
-                Object obj5 = objArr[i16 ^ 1];
-                Objects.requireNonNull(obj5);
-                int a2 = yue.a(obj4.hashCode());
-                while (true) {
-                    int i18 = a2 & i6;
-                    int i19 = sArr[i18] & 65535;
-                    if (i19 == 65535) {
-                        sArr[i18] = (short) i17;
-                        if (i14 < i15) {
-                            objArr[i17] = obj4;
-                            objArr[i17 ^ 1] = obj5;
-                        }
-                        i14++;
-                    } else if (obj4.equals(objArr[i19])) {
-                        int i20 = i19 ^ 1;
-                        Object obj6 = objArr[i20];
-                        Objects.requireNonNull(obj6);
-                        ns5Var = new ns5(obj4, obj5, obj6);
-                        objArr[i20] = obj5;
-                        break;
-                    } else {
-                        a2 = i18 + 1;
-                    }
-                }
-            }
-            if (i14 == i) {
-                return sArr;
-            }
-            return new Object[]{sArr, Integer.valueOf(i14), ns5Var};
+    @Override
+    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
+        int i;
+        int i2;
+        View F = recyclerView.F(motionEvent.getX(), motionEvent.getY());
+        if (F != null) {
+            i = RecyclerView.S(F);
         } else {
-            int[] iArr = new int[i2];
-            Arrays.fill(iArr, -1);
-            int i21 = 0;
-            int i22 = 0;
-            while (i21 < i) {
-                int i23 = (i21 << 1) + i3;
-                int i24 = (i22 << 1) + i3;
-                Object obj7 = objArr[i23];
-                Objects.requireNonNull(obj7);
-                Object obj8 = objArr[i23 ^ i5];
-                Objects.requireNonNull(obj8);
-                int a3 = yue.a(obj7.hashCode());
-                while (true) {
-                    int i25 = a3 & i6;
-                    int i26 = iArr[i25];
-                    if (i26 == -1) {
-                        iArr[i25] = i24;
-                        if (i22 < i21) {
-                            objArr[i24] = obj7;
-                            objArr[i24 ^ 1] = obj8;
+            i = -1;
+        }
+        float y = motionEvent.getY();
+        int action = motionEvent.getAction();
+        xe9 xe9Var = this.k;
+        k97 k97Var = this.l;
+        if (action != 1) {
+            if (action == 2) {
+                if (this.j > -1) {
+                    if (y >= 0.0f && y <= this.d) {
+                        this.h = false;
+                        if (!this.g) {
+                            this.g = true;
+                            pl.r(k97Var);
+                            pl.e3(k97Var);
                         }
-                        i22++;
-                        i4 = i5;
-                    } else {
-                        i4 = i5;
-                        if (obj7.equals(objArr[i26])) {
-                            int i27 = i26 ^ 1;
-                            Object obj9 = objArr[i27];
-                            Objects.requireNonNull(obj9);
-                            ns5Var = new ns5(obj7, obj8, obj9);
-                            objArr[i27] = obj8;
-                            break;
+                        this.i = ((int) (this.d - (y - 0.0f))) / 2;
+                    } else if (y >= this.e && y <= this.f) {
+                        this.g = false;
+                        if (!this.h) {
+                            this.h = true;
+                            pl.r(k97Var);
+                            pl.e3(k97Var);
                         }
-                        a3 = i25 + 1;
-                        i5 = i4;
+                        this.i = ((int) ((y + this.f) - (this.e + i2))) / 2;
+                    } else if (this.g || this.h) {
+                        pl.r(k97Var);
+                        this.g = false;
+                        this.h = false;
                     }
                 }
-                i21++;
-                i5 = i4;
+                if (i != -1 && this.b != i) {
+                    this.b = i;
+                    xe9Var.h0(F, !xe9Var.r0(i));
+                    return;
+                }
+                return;
             }
-            int i28 = i5;
-            if (i22 == i) {
-                return iArr;
-            }
-            Integer valueOf = Integer.valueOf(i22);
-            Object[] objArr2 = new Object[3];
-            objArr2[0] = iArr;
-            objArr2[i28] = valueOf;
-            objArr2[2] = ns5Var;
-            return objArr2;
+            return;
         }
+        this.c = false;
+        this.g = false;
+        this.h = false;
+        pl.r(k97Var);
+        xe9Var.c(false);
     }
 
-    public static Object i(Object obj, Object[] objArr, int i, int i2, Object obj2) {
-        if (obj2 != null) {
-            if (i == 1) {
-                Object obj3 = objArr[i2];
-                Objects.requireNonNull(obj3);
-                if (obj3.equals(obj2)) {
-                    Object obj4 = objArr[i2 ^ 1];
-                    Objects.requireNonNull(obj4);
-                    return obj4;
-                }
-                return null;
-            } else if (obj != null) {
-                if (obj instanceof byte[]) {
-                    byte[] bArr = (byte[]) obj;
-                    int length = bArr.length - 1;
-                    int a = yue.a(obj2.hashCode());
-                    while (true) {
-                        int i3 = a & length;
-                        int i4 = bArr[i3] & 255;
-                        if (i4 != 255) {
-                            if (obj2.equals(objArr[i4])) {
-                                return objArr[i4 ^ 1];
-                            }
-                            a = i3 + 1;
-                        } else {
-                            return null;
-                        }
-                    }
-                } else if (obj instanceof short[]) {
-                    short[] sArr = (short[]) obj;
-                    int length2 = sArr.length - 1;
-                    int a2 = yue.a(obj2.hashCode());
-                    while (true) {
-                        int i5 = a2 & length2;
-                        int i6 = sArr[i5] & 65535;
-                        if (i6 != 65535) {
-                            if (obj2.equals(objArr[i6])) {
-                                return objArr[i6 ^ 1];
-                            }
-                            a2 = i5 + 1;
-                        } else {
-                            return null;
-                        }
-                    }
-                } else {
-                    int[] iArr = (int[]) obj;
-                    int length3 = iArr.length - 1;
-                    int a3 = yue.a(obj2.hashCode());
-                    while (true) {
-                        int i7 = a3 & length3;
-                        int i8 = iArr[i7];
-                        if (i8 == -1) {
-                            return null;
-                        }
-                        if (obj2.equals(objArr[i8])) {
-                            return objArr[i8 ^ 1];
-                        }
-                        a3 = i7 + 1;
-                    }
-                }
-            } else {
-                return null;
-            }
+    @Override
+    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
+        boolean z;
+        boolean z2;
+        if (recyclerView.getAdapter() != null && recyclerView.getAdapter().b() != 0) {
+            z = false;
         } else {
-            return null;
+            z = true;
         }
-    }
-
-    @Override
-    public final ve9 c() {
-        return new ve9(this, this.e, 0, this.f);
-    }
-
-    @Override
-    public final we9 d() {
-        return new we9(this, new xe9(0, this.f, this.e));
-    }
-
-    @Override
-    public final es5 e() {
-        return new xe9(1, this.f, this.e);
-    }
-
-    @Override
-    public final Object get(Object obj) {
-        Object i = i(this.d, this.e, this.f, 0, obj);
-        if (i == null) {
-            return null;
+        if (this.c && !z) {
+            z2 = true;
+        } else {
+            z2 = false;
         }
-        return i;
+        if (z2) {
+            this.a = recyclerView;
+            int i = this.j;
+            if (i > -1) {
+                this.d = i;
+                this.e = recyclerView.getMeasuredHeight() - i;
+                this.f = recyclerView.getMeasuredHeight();
+            }
+        }
+        if (z2 && motionEvent.getAction() == 1) {
+            this.c = false;
+            this.g = false;
+            this.h = false;
+            pl.r(this.l);
+            this.k.c(false);
+        }
+        return z2;
+    }
+
+    public final void d(int i, View view, boolean z) {
+        if (this.c) {
+            return;
+        }
+        this.b = -1;
+        pl.r(this.l);
+        this.g = false;
+        this.h = false;
+        xe9 xe9Var = this.k;
+        if (!xe9Var.h(i)) {
+            this.c = false;
+            return;
+        }
+        xe9Var.c(true);
+        xe9Var.h0(view, z);
+        this.c = true;
+        this.b = i;
     }
 
     @Override
-    public final int size() {
-        return this.f;
+    public final void c(boolean z) {
     }
 }

@@ -1,87 +1,169 @@
 package defpackage;
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-public final class cvd extends kcf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+public abstract class cvd implements Map, Serializable, j$.util.Map {
+    public static final Map.Entry[] b = new Map.Entry[0];
+    public transient lvd a;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
+    @Override
+    public final lvd entrySet() {
+        lvd lvdVar = this.a;
+        if (lvdVar == null) {
+            mwd mwdVar = (mwd) this;
+            if (mwdVar.isEmpty()) {
+                lvdVar = tyd.G;
+            } else {
+                lvdVar = new ewd(mwdVar);
             }
-            try {
-                c = unsafe.objectFieldOffset(jvd.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(jvd.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(jvd.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(dvd.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(dvd.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                knb.h(e2);
-            }
-        } catch (PrivilegedActionException e3) {
-            rkc.f("Could not initialize intrinsics", e3.getCause());
+            this.a = lvdVar;
         }
+        return lvdVar;
     }
 
     @Override
-    public final vud a(b0e b0eVar) {
-        vud vudVar;
-        vud vudVar2 = vud.d;
-        do {
-            vudVar = b0eVar.b;
-            if (vudVar2 == vudVar) {
-                break;
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object compute(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override
+    public final Object computeIfAbsent(Object obj, Function function) {
+        return Map.CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override
+    public final Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override
+    public final boolean containsKey(Object obj) {
+        if (get(obj) != null) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final boolean containsValue(Object obj) {
+        return ((mwd) this).d.contains(obj);
+    }
+
+    @Override
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof java.util.Map)) {
+            return false;
+        }
+        return ((mwd) this).entrySet().equals(((java.util.Map) obj).entrySet());
+    }
+
+    @Override
+    public final void forEach(BiConsumer biConsumer) {
+        Map.CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override
+    public abstract Object get(Object obj);
+
+    @Override
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        if (obj3 != null) {
+            return obj3;
+        }
+        return obj2;
+    }
+
+    @Override
+    public final int hashCode() {
+        return gef.a(entrySet());
+    }
+
+    @Override
+    public final boolean isEmpty() {
+        if (((mwd) this).size() == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public final Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        return Map.CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final Object replace(Object obj, Object obj2) {
+        return Map.CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override
+    public final void replaceAll(BiFunction biFunction) {
+        Map.CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        mwd mwdVar = (mwd) this;
+        int size = mwdVar.size();
+        if (size >= 0) {
+            StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+            sb.append('{');
+            boolean z = true;
+            for (Map.Entry entry : mwdVar.entrySet()) {
+                if (!z) {
+                    sb.append(", ");
+                }
+                sb.append(entry.getKey());
+                sb.append('=');
+                sb.append(entry.getValue());
+                z = false;
             }
-        } while (!e(b0eVar, vudVar, vudVar2));
-        return vudVar;
+            sb.append('}');
+            return sb.toString();
+        }
+        zf6.i(io9.j(size, "size cannot be negative but was: "));
+        return null;
     }
 
     @Override
-    public final dvd b(b0e b0eVar) {
-        dvd dvdVar;
-        dvd dvdVar2 = dvd.c;
-        do {
-            dvdVar = b0eVar.c;
-            if (dvdVar2 == dvdVar) {
-                break;
-            }
-        } while (!g(b0eVar, dvdVar, dvdVar2));
-        return dvdVar;
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.CC.$default$replace(this, obj, obj2, obj3);
     }
 
     @Override
-    public final void c(dvd dvdVar, dvd dvdVar2) {
-        a.putObject(dvdVar, f, dvdVar2);
-    }
-
-    @Override
-    public final void d(dvd dvdVar, Thread thread) {
-        a.putObject(dvdVar, e, thread);
-    }
-
-    @Override
-    public final boolean e(b0e b0eVar, vud vudVar, vud vudVar2) {
-        return ocf.a(a, b0eVar, b, vudVar, vudVar2);
-    }
-
-    @Override
-    public final boolean f(jvd jvdVar, Object obj, Object obj2) {
-        return ocf.a(a, jvdVar, d, obj, obj2);
-    }
-
-    @Override
-    public final boolean g(jvd jvdVar, dvd dvdVar, dvd dvdVar2) {
-        return ocf.a(a, jvdVar, c, dvdVar, dvdVar2);
+    public final boolean remove(Object obj, Object obj2) {
+        return Map.CC.$default$remove(this, obj, obj2);
     }
 }

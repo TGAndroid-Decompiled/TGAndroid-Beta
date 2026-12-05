@@ -1,38 +1,112 @@
 package defpackage;
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-public final class f42 implements Runnable {
-    public final byte a;
-    public final g42 b;
-    public final String c;
-    public final int d;
+import org.telegram.tgnet.TLRPC;
+public final class f42 extends sd9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public e42 f;
+    public int h;
+    public final j42 n;
 
-    public f42(g42 g42Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = g42Var;
-        this.c = str;
-        this.d = i;
+    public f42(j42 j42Var, Context context) {
+        this.n = j42Var;
+        this.c = context;
     }
 
     @Override
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                g42 g42Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                g42Var.getClass();
-                pl.e3(new f42(g42Var, str, i, (byte) 1));
-                return;
-            default:
-                g42 g42Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                g42Var2.getClass();
-                int i3 = ygc.t0;
-                Utilities.g.b(new h01(g42Var2, str2, new ArrayList(jx2.r(i3).Z.values()), new ArrayList(jx2.r(i3).f0), i3, i2));
-                return;
+    public final boolean D(ue9 ue9Var) {
+        if (ue9Var.f == 0) {
+            return true;
         }
+        return false;
+    }
+
+    public final Object E(int i) {
+        int i2 = i - 1;
+        if (i2 >= 0 && i2 < this.d.size()) {
+            return this.d.get(i2);
+        }
+        return null;
+    }
+
+    @Override
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i == b() - 1) {
+            return 2;
+        }
+        return 0;
+    }
+
+    @Override
+    public final void f() {
+        super.f();
+        this.n.f0();
+    }
+
+    @Override
+    public final void t(ue9 ue9Var, int i) {
+        boolean z;
+        TLRPC.User user;
+        if (ue9Var.f == 0) {
+            i42 i42Var = (i42) ue9Var.a;
+            if (i != b() - 2) {
+                z = true;
+            } else {
+                z = false;
+            }
+            Object E = E(i);
+            if (E instanceof fx2) {
+                fx2 fx2Var = (fx2) E;
+                user = fx2Var.m;
+                if (user == null) {
+                    i42Var.setCurrentId(fx2Var.a);
+                    i42Var.a(null, (CharSequence) this.e.get(i - 1), new b42(fx2Var, (byte) 1), z);
+                    user = null;
+                }
+            } else {
+                user = (TLRPC.User) E;
+            }
+            if (user != null) {
+                i42Var.a(user, (CharSequence) this.e.get(i - 1), new c42(user, (byte) 1), z);
+            }
+            boolean containsKey = this.n.N.containsKey(z32.a(E));
+            di2 di2Var = i42Var.d;
+            if (di2Var.getVisibility() != 0) {
+                di2Var.setVisibility(0);
+            }
+            di2Var.a(containsKey, false);
+        }
+    }
+
+    @Override
+    public final ue9 x(ViewGroup viewGroup, int i) {
+        View i42Var;
+        Context context = this.c;
+        if (i != 0) {
+            if (i != 1) {
+                i42Var = new View(context);
+                i42Var.setTag(-33024);
+            } else {
+                i42Var = new View(context);
+                i42Var.setLayoutParams(new ge9(-1, pl.M(56.0f)));
+                i42Var.setTag(-33024);
+            }
+        } else {
+            i42Var = new i42(context, this.n.c);
+        }
+        return new ue9(i42Var);
     }
 }

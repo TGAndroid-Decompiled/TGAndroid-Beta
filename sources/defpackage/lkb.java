@@ -1,41 +1,40 @@
 package defpackage;
 
-import java.util.List;
-public abstract class lkb extends ub3 implements ekb {
-    public ekb a;
-    public long b;
+import java.nio.charset.Charset;
+import java.nio.charset.UnsupportedCharsetException;
+public abstract class lkb {
+    public static final Charset a = Charset.defaultCharset();
+    public static final Charset b;
+    public static final Charset c;
+    public static final boolean d;
 
-    @Override
-    public final int a(long j) {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.a(j - this.b);
-    }
-
-    @Override
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
-
-    @Override
-    public final long d(int i) {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.d(i) + this.b;
-    }
-
-    @Override
-    public final List f(long j) {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.f(j - this.b);
-    }
-
-    @Override
-    public final int g() {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.g();
+    static {
+        Charset charset;
+        Charset charset2;
+        boolean z;
+        Charset charset3 = null;
+        try {
+            charset = Charset.forName("SJIS");
+        } catch (UnsupportedCharsetException unused) {
+            charset = null;
+        }
+        b = charset;
+        try {
+            charset2 = Charset.forName("GB2312");
+        } catch (UnsupportedCharsetException unused2) {
+            charset2 = null;
+        }
+        c = charset2;
+        try {
+            charset3 = Charset.forName("EUC_JP");
+        } catch (UnsupportedCharsetException unused3) {
+        }
+        Charset charset4 = b;
+        if ((charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a))) {
+            z = true;
+        } else {
+            z = false;
+        }
+        d = z;
     }
 }

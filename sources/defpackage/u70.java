@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
-public final class u70 extends e implements as7 {
+public final class u70 extends e implements nt7 {
     public t70 a;
     public t70 b;
     public t70 c;
@@ -21,7 +21,7 @@ public final class u70 extends e implements as7 {
     public LinearLayout f;
     public final ArrayList h;
     public int n;
-    public y3a r;
+    public g5a r;
 
     public u70() {
         super(null);
@@ -52,7 +52,7 @@ public final class u70 extends e implements as7 {
         fade.setDuration(150L);
         transitionSet.addTransition(new Fade(2).setDuration(150L)).addTransition(changeBounds).addTransition(fade);
         transitionSet.setOrdering(0);
-        transitionSet.setInterpolator((TimeInterpolator) k63.f);
+        transitionSet.setInterpolator((TimeInterpolator) j63.f);
         TransitionManager.beginDelayedTransition(this.f, transitionSet);
         int i2 = 0;
         while (true) {
@@ -85,14 +85,14 @@ public final class u70 extends e implements as7 {
                         i4++;
                     }
                 }
-                ?? s79Var = new s79(getParentActivity(), null);
-                s79Var.d = true;
-                s79Var.e = i;
-                s79Var.c(qf6.a0("AutoDeleteAfterShort", null, 2131753857, qf6.c0(i * 60)), false, true);
-                arrayList.add(size, s79Var);
-                this.f.addView((View) s79Var, size);
+                ?? b99Var = new b99(getParentActivity(), null);
+                b99Var.d = true;
+                b99Var.e = i;
+                b99Var.c(ag6.a0("AutoDeleteAfterShort", null, 2131753857, ag6.c0(i * 60)), false, true);
+                arrayList.add(size, b99Var);
+                this.f.addView((View) b99Var, size);
                 c0();
-                b0(s79Var, z);
+                b0(b99Var, z);
                 return;
             }
         }
@@ -114,7 +114,7 @@ public final class u70 extends e implements as7 {
             i2++;
         }
         if (z && (i = ((t70) view).e) > 0) {
-            a10.v(qf6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753842, qf6.c0(i * 60)), c41.b0(this), 2131624021, 36);
+            a10.v(ag6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753842, ag6.c0(i * 60)), c41.b0(this), 2131624021, 36);
         }
     }
 
@@ -123,10 +123,10 @@ public final class u70 extends e implements as7 {
         while (true) {
             ArrayList arrayList = this.h;
             if (i < arrayList.size()) {
-                int i2 = wtb.d6;
-                int w0 = wtb.w0(null, i2, false);
-                int i3 = wtb.i6;
-                uub.R((View) arrayList.get(i), wtb.g0(w0, wtb.w0(null, i3, false)), uub.M(i2), uub.M(i3), null);
+                int i2 = lvb.d6;
+                int w0 = lvb.w0(null, i2, false);
+                int i3 = lvb.i6;
+                jwb.R((View) arrayList.get(i), lvb.g0(w0, lvb.w0(null, i3, false)), jwb.M(i2), jwb.M(i3), null);
                 ((t70) arrayList.get(i)).setOnClickListener(new k1(this, (byte) 13));
                 i++;
             } else {
@@ -139,59 +139,59 @@ public final class u70 extends e implements as7 {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(2131231246);
-        this.simpleActionBar.setTitle(qf6.M0(2131753835, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 5));
+        this.simpleActionBar.setTitle(ag6.M0(2131753835, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 5));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         u1 u1Var = new u1(getParentActivity(), (byte) 9);
-        y3a y3aVar = new y3a(getParentActivity(), u1Var, this.resourceProvider, true);
-        this.r = y3aVar;
-        y3aVar.setDrawBackground(true);
+        g5a g5aVar = new g5a(getParentActivity(), u1Var, this.resourceProvider, true);
+        this.r = g5aVar;
+        g5aVar.setDrawBackground(true);
         this.r.setOverScrollMode(0);
         u1Var.setOrientation(1);
         this.r.addView(u1Var);
         frameLayout.addView(this.r);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        u8b u8bVar = new u8b(context, this.currentAccount);
-        u8bVar.setStickerNum(10);
-        frameLayout2.addView(u8bVar, sye.e(130, 130, 17));
+        hab habVar = new hab(context, this.currentAccount);
+        habVar.setStickerNum(10);
+        frameLayout2.addView(habVar, j0f.e(130, 130, 17));
         frameLayout2.setTag(-33024);
-        u1Var.addView(frameLayout2, sye.o(-1, 170));
+        u1Var.addView(frameLayout2, j0f.o(-1, 170));
         LinearLayout linearLayout = new LinearLayout(getParentActivity());
         this.f = linearLayout;
         linearLayout.setOrientation(1);
-        uub.h(wtb.d6, null, this.f);
-        u1Var.addView(this.f, sye.o(-1, -2));
-        hj5 hj5Var = new hj5(getParentActivity());
-        hj5Var.setText(qf6.M0(2131748330, null));
-        this.f.addView(hj5Var);
-        ?? s79Var = new s79(getParentActivity(), null);
-        this.a = s79Var;
-        s79Var.c(qf6.M0(2131745073, null), false, true);
+        jwb.h(lvb.d6, null, this.f);
+        u1Var.addView(this.f, j0f.o(-1, -2));
+        pj5 pj5Var = new pj5(getParentActivity());
+        pj5Var.setText(ag6.M0(2131748330, null));
+        this.f.addView(pj5Var);
+        ?? b99Var = new b99(getParentActivity(), null);
+        this.a = b99Var;
+        b99Var.c(ag6.M0(2131745033, null), false, true);
         t70 t70Var = this.a;
         t70Var.e = 0;
         this.f.addView(t70Var);
-        ?? s79Var2 = new s79(getParentActivity(), null);
-        this.b = s79Var2;
-        s79Var2.c(qf6.M0(2131753860, null), false, true);
+        ?? b99Var2 = new b99(getParentActivity(), null);
+        this.b = b99Var2;
+        b99Var2.c(ag6.M0(2131753860, null), false, true);
         t70 t70Var2 = this.b;
         t70Var2.e = 1440;
         this.f.addView(t70Var2);
-        ?? s79Var3 = new s79(getParentActivity(), null);
-        this.c = s79Var3;
-        s79Var3.c(qf6.M0(2131753858, null), false, true);
+        ?? b99Var3 = new b99(getParentActivity(), null);
+        this.c = b99Var3;
+        b99Var3.c(ag6.M0(2131753858, null), false, true);
         t70 t70Var3 = this.c;
         t70Var3.e = 10080;
         this.f.addView(t70Var3);
-        ?? s79Var4 = new s79(getParentActivity(), null);
-        this.d = s79Var4;
-        s79Var4.c(qf6.M0(2131753859, null), false, true);
+        ?? b99Var4 = new b99(getParentActivity(), null);
+        this.d = b99Var4;
+        b99Var4.c(ag6.M0(2131753859, null), false, true);
         t70 t70Var4 = this.d;
         t70Var4.e = 44640;
         this.f.addView(t70Var4);
-        ?? s79Var5 = new s79(getParentActivity(), null);
-        this.e = s79Var5;
-        s79Var5.c(qf6.M0(2131745246, null), false, false);
+        ?? b99Var5 = new b99(getParentActivity(), null);
+        this.e = b99Var5;
+        b99Var5.c(ag6.M0(2131745206, null), false, false);
         this.e.b.setVisibility(8);
         this.f.addView(this.e);
         t70 t70Var5 = this.a;
@@ -202,15 +202,15 @@ public final class u70 extends e implements as7 {
         arrayList.add(this.d);
         arrayList.add(this.e);
         c0();
-        grb grbVar = new grb(12, this.resourceProvider, context);
-        grbVar.setText(pl.P2(qf6.M0(2131749299, null), -1, 0, new p1(this, (byte) 6), null));
-        u1Var.addView(grbVar, sye.o(-1, -2));
+        tsb tsbVar = new tsb(12, this.resourceProvider, context);
+        tsbVar.setText(pl.P2(ag6.M0(2131749299, null), -1, 0, new p1(this, (byte) 6), null));
+        u1Var.addView(tsbVar, j0f.o(-1, -2));
         a0(this.n, false);
         return this.fragmentView;
     }
 
     @Override
-    public final y3a getScrollViewForSimpleGlass() {
+    public final g5a getScrollViewForSimpleGlass() {
         return this.r;
     }
 
@@ -227,14 +227,14 @@ public final class u70 extends e implements as7 {
             this.n = 0;
         }
         getUserConfig().s();
-        getNotificationCenter().b(this, es7.v5);
+        getNotificationCenter().b(this, rt7.x5);
         return super.onFragmentCreate();
     }
 
     @Override
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, es7.v5);
+        getNotificationCenter().n(this, rt7.x5);
     }
 
     @Override
@@ -251,7 +251,7 @@ public final class u70 extends e implements as7 {
                         tL_messages_setDefaultHistoryTTL.period = ((t70) arrayList.get(i)).e * 60;
                         getConnectionsManager().sendRequest(tL_messages_setDefaultHistoryTTL, new Object());
                         getUserConfig().q0 = this.n;
-                        es7.f(this.currentAccount).k(es7.v5, new Object[0]);
+                        rt7.f(this.currentAccount).k(rt7.x5, new Object[0]);
                         return;
                     }
                     return;

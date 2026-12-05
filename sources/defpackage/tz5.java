@@ -1,56 +1,114 @@
 package defpackage;
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-public final class tz5 extends LinearLayout {
-    public boolean a;
-    public final zz5 b;
+import sun.misc.Unsafe;
+public final class tz5 implements jt5 {
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    private volatile Object _exceptionsHolder$volatile;
+    private volatile int _isCompleting$volatile = 0;
+    private volatile Object _rootCause$volatile;
+    public final ys7 a;
 
-    public tz5(zz5 zz5Var, Context context) {
-        super(context);
-        this.b = zz5Var;
+    static {
+        Unsafe unsafe = rx.a;
+        c = unsafe.objectFieldOffset(tz5.class.getDeclaredField("_isCompleting$volatile"));
+        d = unsafe.objectFieldOffset(tz5.class.getDeclaredField("_rootCause$volatile"));
+        b = unsafe.objectFieldOffset(tz5.class.getDeclaredField("_exceptionsHolder$volatile"));
+    }
+
+    public tz5(ys7 ys7Var, Throwable th) {
+        this.a = ys7Var;
+        this._rootCause$volatile = th;
+    }
+
+    public final void a(Throwable th) {
+        Throwable c2 = c();
+        if (c2 == null) {
+            rx.a.putObjectVolatile(this, d, th);
+        } else if (th != c2) {
+            Unsafe unsafe = rx.a;
+            long j = b;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(this, j, th);
+            } else if (objectVolatile instanceof Throwable) {
+                if (th == objectVolatile) {
+                    return;
+                }
+                ArrayList arrayList = new ArrayList(4);
+                arrayList.add(objectVolatile);
+                arrayList.add(th);
+                unsafe.putObjectVolatile(this, j, arrayList);
+            } else if (objectVolatile instanceof ArrayList) {
+                ((ArrayList) objectVolatile).add(th);
+            } else {
+                ea5.i(objectVolatile, "State is ");
+            }
+        }
     }
 
     @Override
-    public final void onMeasure(int i, int i2) {
-        int size;
-        zz5 zz5Var = this.b;
-        ArrayList arrayList = zz5Var.o1;
-        if (zz5Var.r1 == 0) {
-            int size2 = View.MeasureSpec.getSize(i);
-            int M = pl.M(95.0f) * arrayList.size();
-            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) zz5Var.l1.getLayoutParams();
-            if (M > size2) {
-                layoutParams.width = -1;
-                layoutParams.gravity = 51;
-                if (!this.a) {
-                    TLRPC.Peer peer = zz5Var.s1;
-                    if (peer != null) {
-                        arrayList.remove(peer);
-                        arrayList.add(0, zz5Var.s1);
-                    }
-                    this.a = true;
-                }
-            } else {
-                layoutParams.width = -2;
-                layoutParams.gravity = 49;
-                if (!this.a) {
-                    if (zz5Var.s1 != null) {
-                        if (arrayList.size() % 2 == 0) {
-                            size = Math.max(0, (arrayList.size() / 2) - 1);
-                        } else {
-                            size = arrayList.size() / 2;
-                        }
-                        arrayList.remove(zz5Var.s1);
-                        arrayList.add(size, zz5Var.s1);
-                    }
-                    this.a = true;
-                }
-            }
+    public final ys7 b() {
+        return this.a;
+    }
+
+    public final Throwable c() {
+        return (Throwable) rx.a.getObjectVolatile(this, d);
+    }
+
+    public final boolean d() {
+        if (c() != null) {
+            return true;
         }
-        super.onMeasure(i, i2);
+        return false;
+    }
+
+    public final boolean e() {
+        if (rx.a.getIntVolatile(this, c) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final ArrayList f(Throwable th) {
+        ArrayList arrayList;
+        Unsafe unsafe = rx.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        if (objectVolatile == null) {
+            arrayList = new ArrayList(4);
+        } else if (objectVolatile instanceof Throwable) {
+            ArrayList arrayList2 = new ArrayList(4);
+            arrayList2.add(objectVolatile);
+            arrayList = arrayList2;
+        } else if (objectVolatile instanceof ArrayList) {
+            arrayList = (ArrayList) objectVolatile;
+        } else {
+            ea5.i(objectVolatile, "State is ");
+            return null;
+        }
+        Throwable c2 = c();
+        if (c2 != null) {
+            arrayList.add(0, c2);
+        }
+        if (th != null && !th.equals(c2)) {
+            arrayList.add(th);
+        }
+        unsafe.putObjectVolatile(this, j, lnd.e);
+        return arrayList;
+    }
+
+    @Override
+    public final boolean isActive() {
+        if (c() == null) {
+            return true;
+        }
+        return false;
+    }
+
+    public final String toString() {
+        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + rx.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

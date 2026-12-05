@@ -1,17 +1,25 @@
 package defpackage;
-public final class tye implements xv7 {
-    public static final tye a = new Object();
-
-    static {
-        zzb.y(zzb.p(ptd.class, new krd(1)));
+public abstract class tye {
+    public static final void a(jz2 jz2Var) {
+        mz5 mz5Var = (mz5) jz2Var.get(tj5.c);
+        if (mz5Var != null && !mz5Var.isActive()) {
+            throw mz5Var.getCancellationException();
+        }
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static final mz5 b(jz2 jz2Var) {
+        mz5 mz5Var = (mz5) jz2Var.get(tj5.c);
+        if (mz5Var != null) {
+            return mz5Var;
         }
-        throw new ClassCastException();
+        ea5.i(jz2Var, "Current context doesn't contain Job in it: ");
+        return null;
+    }
+
+    public static final gr3 c(mz5 mz5Var, boolean z, qz5 qz5Var) {
+        if (mz5Var instanceof a06) {
+            return ((a06) mz5Var).z(z, qz5Var);
+        }
+        return mz5Var.invokeOnCompletion(qz5Var.k(), z, new uv4(1, qz5Var, qz5.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

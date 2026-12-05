@@ -1,17 +1,10 @@
 package defpackage;
-public final class fud implements xv7 {
-    public static final fud a = new Object();
+public final class fud {
+    public final j6e a;
+    public final r74 b;
 
-    static {
-        zzb.y(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, zzb.s(zzb.o(sjd.class, new lid(1)), 2)), 3)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
-        }
-        throw new ClassCastException();
+    public fud(j6e j6eVar, r74 r74Var) {
+        this.a = j6eVar;
+        this.b = r74Var;
     }
 }

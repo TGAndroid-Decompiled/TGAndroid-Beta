@@ -1,32 +1,37 @@
 package defpackage;
-
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-public final class m3f extends c4 {
-    public static final Parcelable.Creator<m3f> CREATOR = new yse((byte) 26);
-    public final String a;
-    public final ynf b;
-    public final int c;
-    public final byte[] d;
+public final class m3f extends afe {
+    private static final m3f zzb;
+    private int zzd;
+    private int zze;
 
     static {
-        ArrayList arrayList = new ArrayList();
-        ebf[] ebfVarArr = (ebf[]) arrayList.toArray(new ebf[arrayList.size()]);
+        ?? afeVar = new afe();
+        zzb = afeVar;
+        afe.k(m3f.class, afeVar);
     }
 
-    public m3f(java.lang.String r8, defpackage.ynf r9, int r10, byte[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.m3f.<init>(java.lang.String, ynf, int, byte[]):void");
+    public static m3f n() {
+        return zzb;
     }
 
     @Override
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = v4f.r(parcel, 20293);
-        v4f.l(parcel, 1, this.a);
-        v4f.k(parcel, 3, this.b, i);
-        v4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        v4f.c(parcel, 5, this.d);
-        v4f.s(parcel, r);
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 == 5) {
+                            return zzb;
+                        }
+                        throw null;
+                    }
+                    return new cde(zzb);
+                }
+                return new afe();
+            }
+            return new rne(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", w3e.i});
+        }
+        return (byte) 1;
     }
 }

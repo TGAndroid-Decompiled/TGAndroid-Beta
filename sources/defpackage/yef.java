@@ -1,30 +1,13 @@
 package defpackage;
+public abstract class yef {
+    public final byte a = 1;
 
-import java.util.Arrays;
-public final class yef {
-    public final vef a;
-    public final Integer b;
-
-    public yef(qib qibVar) {
-        this.a = (vef) qibVar.b;
-        this.b = (Integer) qibVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return ((lpf) this).b.toString();
+            default:
+                return super.toString();
         }
-        if (!(obj instanceof yef)) {
-            return false;
-        }
-        yef yefVar = (yef) obj;
-        if (p1f.a(this.a, yefVar.a) && p1f.a(this.b, yefVar.b) && p1f.a(null, null) && p1f.a(null, null)) {
-            return true;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

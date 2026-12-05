@@ -1,8 +1,11 @@
 package defpackage;
-public interface sna {
-    void I();
 
-    a8 J(String str);
-
-    a8 X(int i, Runnable runnable, String str, boolean z, boolean z2);
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
+public final class sna extends ViewOutlineProvider {
+    @Override
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), pl.M(16.0f));
+    }
 }

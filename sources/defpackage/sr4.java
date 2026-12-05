@@ -1,43 +1,58 @@
 package defpackage;
-public abstract class sr4 implements v7c {
-    public final v7c a;
 
-    public sr4(v7c v7cVar) {
-        this.a = v7cVar;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+public final class sr4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
+
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
     @Override
-    public void a(long j, int i, int i2, int i3, u7c u7cVar) {
-        this.a.a(j, i, i2, i3, u7cVar);
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        int i = (f > 1.0f ? 1 : (f == 1.0f ? 0 : -1));
+        Drawable drawable = this.a;
+        if (i == 0) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) io9.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) io9.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) a10.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) a10.B(bounds.height(), 2.0f, f, bounds.centerY()));
+        }
+        drawable.draw(canvas);
     }
 
     @Override
-    public void b(d38 d38Var, int i, int i2) {
-        this.a.b(d38Var, i, i2);
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
     }
 
     @Override
-    public int c(z83 z83Var, int i, boolean z) {
-        return this.a.c(z83Var, i, z);
+    public final int getOpacity() {
+        return -2;
     }
 
     @Override
-    public final void d(long j) {
-        this.a.d(j);
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
     }
 
     @Override
-    public void e(int i, d38 d38Var) {
-        this.a.e(i, d38Var);
-    }
-
-    @Override
-    public int f(z83 z83Var, int i, boolean z) {
-        return this.a.f(z83Var, i, z);
-    }
-
-    @Override
-    public void g(er4 er4Var) {
-        this.a.g(er4Var);
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

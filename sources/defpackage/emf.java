@@ -1,35 +1,67 @@
 package defpackage;
-public final class emf extends cqf {
-    private static final emf zzb;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private long zzg;
 
-    static {
-        ?? cqfVar = new cqf();
-        zzb = cqfVar;
-        cqf.e(emf.class, cqfVar);
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class emf extends hrb implements jh0 {
+    public TaskCompletionSource d;
+    public final eud[] e;
+
+    public emf(eud[] eudVarArr) {
+        super(null, false, 9004);
+        this.e = eudVarArr;
     }
 
     @Override
-    public final Object h(int i, cqf cqfVar) {
-        int i2 = i - 1;
-        if (i2 != 0) {
-            if (i2 != 2) {
-                if (i2 != 3) {
-                    if (i2 != 4) {
-                        if (i2 != 5) {
-                            return null;
-                        }
-                        return zzb;
-                    }
-                    return new bqf(zzb);
-                }
-                return new cqf();
-            }
-            return new zrf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", khe.x, "zzf", "zzg"});
+    public final void a(zk9 zk9Var) {
+        t40 t40Var;
+        Status status = (Status) zk9Var;
+        boolean b = status.b();
+        TaskCompletionSource taskCompletionSource = this.d;
+        if (b) {
+            taskCompletionSource.setResult(null);
+            return;
         }
-        return (byte) 1;
+        String str = status.b;
+        str = (str == null || str.isEmpty()) ? "User Action indexing error, please try again." : "User Action indexing error, please try again.";
+        switch (status.a) {
+            case 17510:
+                t40Var = new t40(str);
+                break;
+            case 17511:
+                t40Var = new t40(str);
+                break;
+            case 17512:
+            default:
+                t40Var = new t40(str);
+                break;
+            case 17513:
+                t40Var = new t40(str);
+                break;
+            case 17514:
+                t40Var = new t40(str);
+                break;
+        }
+        taskCompletionSource.setException(t40Var);
+    }
+
+    @Override
+    public final void c(w35 w35Var, TaskCompletionSource taskCompletionSource) {
+        this.d = taskCompletionSource;
+        gid gidVar = (gid) ((hjd) w35Var).k();
+        o73 o73Var = new o73(this);
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        int i = otd.a;
+        obtain.writeStrongBinder(o73Var);
+        obtain.writeTypedArray(this.e, 0);
+        Parcel obtain2 = Parcel.obtain();
+        try {
+            gidVar.a.transact(7, obtain, obtain2, 0);
+            obtain2.readException();
+        } finally {
+            obtain.recycle();
+            obtain2.recycle();
+        }
     }
 }

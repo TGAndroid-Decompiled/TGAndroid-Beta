@@ -12,8 +12,8 @@ public final class f24 extends a34 {
     public final boolean G0;
     public final s44 H0;
 
-    public f24(s44 s44Var, Context context, stb stbVar, e eVar, boolean z) {
-        super(s44Var, context, stbVar);
+    public f24(s44 s44Var, Context context, hvb hvbVar, e eVar, boolean z) {
+        super(s44Var, context, hvbVar);
         this.H0 = s44Var;
         this.F0 = eVar;
         this.G0 = z;
@@ -30,12 +30,12 @@ public final class f24 extends a34 {
     @Override
     public final void o(int i, int i2) {
         s44 s44Var = this.H0;
-        gw3 gw3Var = s44Var.g2;
+        hw3 hw3Var = s44Var.g2;
         int i3 = s44Var.F1;
         int i4 = i - i3;
         int i5 = i2 - i3;
         int i6 = s44Var.d1;
-        iw6 d0 = iw6.d0(i6);
+        sw6 d0 = sw6.d0(i6);
         ArrayList arrayList = s44Var.e1;
         arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
         Collections.sort(d0.t0(0), new i01(this, (byte) 4));
@@ -44,29 +44,29 @@ public final class f24 extends a34 {
             arrayList2.clear();
             s44Var.F2.addAll(arrayList);
         }
-        s44Var.B();
-        pl.r(gw3Var);
-        pl.f3(gw3Var, 1500L);
-        iw6 d02 = iw6.d0(i6);
-        d02.Y[0] = iw6.s(d02.H[0]);
+        s44Var.C();
+        pl.r(hw3Var);
+        pl.f3(hw3Var, 1500L);
+        sw6 d02 = sw6.d0(i6);
+        d02.Y[0] = sw6.s(d02.H[0]);
         TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
         tL_messages_reorderStickerSets.masks = false;
         tL_messages_reorderStickerSets.emojis = false;
-        for (int i7 = s44Var.f0; i7 < arrayList.size(); i7 = t5f.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order)) {
+        for (int i7 = s44Var.f0; i7 < arrayList.size(); i7 = iwe.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order)) {
         }
-        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new og2((byte) 0));
-        es7.f(i6).k(es7.x0, 0, Boolean.TRUE);
+        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new ng2((byte) 0));
+        rt7.f(i6).k(rt7.z0, 0, Boolean.TRUE);
         s44Var.Y(true);
-        if (mka.V) {
-            mka.N();
+        if (tla.V) {
+            tla.N();
             e eVar = this.F0;
             if (eVar != null) {
-                c41.b0(eVar).L(2131624018, qf6.M0(2131751294, null), qf6.M0(2131751293, null), qf6.N0("Settings"), new bx1(eVar, (byte) 1)).j();
+                c41.b0(eVar).L(2131624018, ag6.M0(2131751294, null), ag6.M0(2131751293, null), ag6.N0("Settings"), new ax1(eVar, (byte) 1)).j();
                 return;
             }
             FrameLayout frameLayout = s44Var.r;
             if (frameLayout != null) {
-                new c41(frameLayout, s44Var.a2).I(2131624018, qf6.M0(2131751294, null), qf6.M0(2131751293, null)).j();
+                new c41(frameLayout, s44Var.a2).I(2131624018, ag6.M0(2131751294, null), ag6.M0(2131751293, null)).j();
             }
         }
     }

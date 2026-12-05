@@ -1,17 +1,30 @@
 package defpackage;
-public final class fxd implements xv7 {
-    public static final fxd a = new Object();
+public final class fxd extends khc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        zzb.y(zzb.n(qid.class, new nhd(1)));
+    public fxd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
     @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public final boolean hasNext() {
+        if (this.b != c) {
+            return true;
         }
-        throw new ClassCastException();
+        return false;
+    }
+
+    @Override
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        ea5.o();
+        return null;
     }
 }

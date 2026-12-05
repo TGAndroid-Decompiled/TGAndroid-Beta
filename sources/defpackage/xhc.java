@@ -1,25 +1,38 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.MotionEvent;
-public final class xhc extends kt4 {
-    public final l7 L;
-    public final yhc M;
+import androidx.core.widget.NestedScrollView;
+public final class xhc extends NestedScrollView {
+    public boolean W;
+    public final yhc a0;
 
-    public xhc(yhc yhcVar, Context context, stb stbVar) {
-        super(context, stbVar);
-        this.M = yhcVar;
-        l7 l7Var = this.r;
-        this.L = l7Var;
-        l7Var.setImeOptions(268435459);
-        l7Var.setHint(qf6.M0(2131742974, null));
-        l7Var.addTextChangedListener(new ql6(this, (byte) 22));
-        l7Var.setOnEditorActionListener(new j(this, (byte) 28));
+    public xhc(yhc yhcVar, Context context) {
+        super(context);
+        this.a0 = yhcVar;
     }
 
     @Override
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        this.M.z0(motionEvent, this.L);
-        return super.onInterceptTouchEvent(motionEvent);
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.z0();
+    }
+
+    @Override
+    public final void onMeasure(int r9, int r10) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.xhc.onMeasure(int, int):void");
+    }
+
+    @Override
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.z0();
+    }
+
+    @Override
+    public final void requestLayout() {
+        if (this.W) {
+            return;
+        }
+        super.requestLayout();
     }
 }

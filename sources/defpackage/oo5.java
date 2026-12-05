@@ -1,19 +1,11 @@
 package defpackage;
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-public interface oo5 {
-    void a(float f);
+import android.os.IBinder;
+public final class oo5 implements qo5 {
+    public IBinder a;
 
-    void b(ActionBarLayout actionBarLayout, boolean z);
-
-    void e(int[] iArr);
-
-    boolean h(e eVar, ActionBarLayout actionBarLayout);
-
-    boolean j();
-
-    boolean k(ActionBarLayout actionBarLayout);
-
-    boolean l(ActionBarLayout actionBarLayout, po5 po5Var);
+    @Override
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

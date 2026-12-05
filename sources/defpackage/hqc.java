@@ -1,15 +1,13 @@
 package defpackage;
-public final class hqc implements Runnable {
-    public final byte a;
-    public final Object b;
+public final class hqc extends yd3 {
+    public final lqc F;
 
-    public hqc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public hqc(lqc lqcVar) {
+        this.F = lqcVar;
     }
 
     @Override
-    public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.hqc.run():void");
+    public final void P(ue9 ue9Var) {
+        this.F.invalidate();
     }
 }

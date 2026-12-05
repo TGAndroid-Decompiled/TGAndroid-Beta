@@ -1,94 +1,165 @@
 package defpackage;
 
-import android.graphics.Bitmap;
-import android.net.Uri;
-import android.os.AsyncTask;
-import android.os.SystemClock;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.util.Log;
-import j$.util.Objects;
-import java.io.BufferedInputStream;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-public final class uy6 extends AsyncTask {
-    public final Bitmap a;
-    public final Uri b;
-    public int c;
-    public long d;
-    public final yy6 e;
+import android.widget.SeekBar;
+import j$.util.DesugarCollections;
+public final class uy6 extends m07 {
+    public final byte a;
+    public final qp b;
 
-    public uy6(yy6 yy6Var) {
-        Bitmap bitmap;
-        this.e = yy6Var;
-        MediaDescriptionCompat mediaDescriptionCompat = yy6Var.m0;
-        if (mediaDescriptionCompat == null) {
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
-        }
-        if (bitmap != null && bitmap.isRecycled()) {
-            Log.w("MediaRouteCtrlDialog", "Can't fetch the given art bitmap because it's already recycled.");
-            bitmap = null;
-        }
-        this.a = bitmap;
-        MediaDescriptionCompat mediaDescriptionCompat2 = yy6Var.m0;
-        this.b = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.f : null;
-    }
-
-    public final BufferedInputStream a(Uri uri) {
-        InputStream openInputStream;
-        String lowerCase = uri.getScheme().toLowerCase();
-        if (!"android.resource".equals(lowerCase) && !"content".equals(lowerCase) && !"file".equals(lowerCase)) {
-            URLConnection openConnection = new URL(uri.toString()).openConnection();
-            short s = yy6.G0;
-            openConnection.setConnectTimeout(s);
-            openConnection.setReadTimeout(s);
-            openInputStream = openConnection.getInputStream();
-        } else {
-            openInputStream = this.e.s.getContentResolver().openInputStream(uri);
-        }
-        if (openInputStream == null) {
-            return null;
-        }
-        return new BufferedInputStream(openInputStream);
+    public uy6(qp qpVar, byte b) {
+        this.a = b;
+        this.b = qpVar;
     }
 
     @Override
-    public final java.lang.Object doInBackground(java.lang.Object[] r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.uy6.doInBackground(java.lang.Object[]):java.lang.Object");
+    public final void d(r07 r07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((xy6) qpVar).f();
+                return;
+            case 1:
+            default:
+                return;
+            case 2:
+                ((tz6) qpVar).e();
+                return;
+            case 3:
+                ((e07) qpVar).n();
+                return;
+        }
     }
 
     @Override
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        yy6 yy6Var = this.e;
-        yy6Var.n0 = null;
-        Bitmap bitmap2 = yy6Var.o0;
-        Bitmap bitmap3 = this.a;
-        boolean equals = Objects.equals(bitmap2, bitmap3);
-        Uri uri = this.b;
-        if (equals && Objects.equals(yy6Var.p0, uri)) {
-            return;
+    public final void e(r07 r07Var) {
+        or3 b;
+        g07 g07Var;
+        byte b2 = this.a;
+        qp qpVar = this.b;
+        switch (b2) {
+            case 0:
+                ((xy6) qpVar).f();
+                return;
+            case 1:
+                ((jz6) qpVar).q(true);
+                return;
+            case 2:
+                ((tz6) qpVar).e();
+                return;
+            default:
+                e07 e07Var = (e07) qpVar;
+                if (r07Var == e07Var.r && r07.a() != null) {
+                    q07 q07Var = r07Var.a;
+                    t07.b();
+                    for (r07 r07Var2 : DesugarCollections.unmodifiableList(q07Var.b)) {
+                        if (!DesugarCollections.unmodifiableList(e07Var.r.v).contains(r07Var2) && (b = e07Var.r.b(r07Var2)) != null && (g07Var = (g07) b.a) != null && g07Var.d && !e07Var.w.contains(r07Var2)) {
+                            e07Var.o();
+                            e07Var.l();
+                            return;
+                        }
+                    }
+                }
+                e07Var.n();
+                return;
         }
-        yy6Var.o0 = bitmap3;
-        yy6Var.r0 = bitmap;
-        yy6Var.p0 = uri;
-        yy6Var.s0 = this.c;
-        boolean z = true;
-        yy6Var.q0 = true;
-        if (SystemClock.uptimeMillis() - this.d <= 120) {
-            z = false;
-        }
-        yy6Var.q(z);
     }
 
     @Override
-    public final void onPreExecute() {
-        this.d = SystemClock.uptimeMillis();
-        yy6 yy6Var = this.e;
-        yy6Var.q0 = false;
-        yy6Var.r0 = null;
-        yy6Var.s0 = 0;
+    public final void f(r07 r07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((xy6) qpVar).f();
+                return;
+            case 1:
+            default:
+                return;
+            case 2:
+                ((tz6) qpVar).e();
+                return;
+            case 3:
+                ((e07) qpVar).n();
+                return;
+        }
+    }
+
+    @Override
+    public final void g(r07 r07Var) {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 0:
+                ((xy6) qpVar).dismiss();
+                return;
+            case 1:
+            default:
+                return;
+            case 2:
+                ((tz6) qpVar).dismiss();
+                return;
+            case 3:
+                e07 e07Var = (e07) qpVar;
+                e07Var.r = r07Var;
+                e07Var.o();
+                e07Var.l();
+                return;
+        }
+    }
+
+    @Override
+    public final void i() {
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 1:
+                ((jz6) qpVar).q(false);
+                return;
+            case 2:
+            default:
+                return;
+            case 3:
+                ((e07) qpVar).n();
+                return;
+        }
+    }
+
+    @Override
+    public final void k(r07 r07Var) {
+        wz6 wz6Var;
+        boolean z;
+        byte b = this.a;
+        qp qpVar = this.b;
+        switch (b) {
+            case 1:
+                jz6 jz6Var = (jz6) qpVar;
+                SeekBar seekBar = (SeekBar) jz6Var.i0.get(r07Var);
+                int i = r07Var.p;
+                short s = jz6.G0;
+                if (seekBar != null && jz6Var.d0 != r07Var) {
+                    seekBar.setProgress(i);
+                    return;
+                }
+                return;
+            case 2:
+            default:
+                return;
+            case 3:
+                int i2 = e07.k0;
+                e07 e07Var = (e07) qpVar;
+                if (e07Var.N != r07Var && (wz6Var = (wz6) e07Var.M.get(r07Var.c)) != null) {
+                    int i3 = wz6Var.v.p;
+                    if (i3 == 0) {
+                        z = true;
+                    } else {
+                        z = false;
+                    }
+                    wz6Var.u(z);
+                    wz6Var.x.setProgress(i3);
+                    return;
+                }
+                return;
+        }
     }
 }

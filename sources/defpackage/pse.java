@@ -1,17 +1,38 @@
 package defpackage;
-public final class pse implements xv7 {
-    public static final pse a = new Object();
 
-    static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
+public abstract class pse implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+    public static pse d(byte... bArr) {
+        bArr.getClass();
+        ete eteVar = new ete(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return pff.a(eteVar);
+        } finally {
+            try {
+                eteVar.close();
+            } catch (IOException unused) {
+            }
         }
-        throw new ClassCastException();
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final pse b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (pse) cls.cast(this);
+        }
+        throw new Exception(tg4.r("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

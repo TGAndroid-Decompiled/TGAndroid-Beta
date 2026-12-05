@@ -1,45 +1,37 @@
 package defpackage;
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-public final class cq6 implements jna {
-    public final eq6 a;
+import j$.util.Objects;
+public final class cq6 implements Comparable {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    public cq6(eq6 eq6Var) {
-        this.a = eq6Var;
+    public cq6(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
     @Override
-    public final void W() {
-        this.a.f0();
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((cq6) obj).a);
     }
 
-    @Override
-    public final boolean Y() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof cq6)) {
+            return false;
+        }
+        cq6 cq6Var = (cq6) obj;
+        if (this.a == cq6Var.a && this.b == cq6Var.b && this.c == cq6Var.c) {
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public final mc9 e() {
-        return null;
-    }
-
-    @Override
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override
-    public final boolean u() {
-        return true;
-    }
-
-    @Override
-    public final void K() {
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c));
     }
 }

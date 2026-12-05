@@ -1,6 +1,6 @@
 package defpackage;
 public interface wk0 {
-    wb6 F(lx6 lx6Var);
+    gc6 G(vx6 vx6Var);
 
-    wb6 O(byte[] bArr);
+    gc6 O(byte[] bArr);
 }

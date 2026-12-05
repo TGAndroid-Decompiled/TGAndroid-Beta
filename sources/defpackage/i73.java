@@ -1,41 +1,57 @@
 package defpackage;
 
 import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-public final class i73 extends ImageView {
-    public final byte a = 0;
-    public Object b;
-    public final ViewGroup c;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
+public final class i73 extends View implements evb {
+    public final TextPaint a;
+    public final TextPaint b;
+    public final String c;
+    public final String d;
+    public final Rect e;
 
-    public i73(k73 k73Var, Context context, oz3 oz3Var) {
+    public i73(Context context, String str, String str2) {
         super(context);
-        this.c = k73Var;
-        this.b = oz3Var;
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.b = textPaint2;
+        this.e = new Rect();
+        this.c = str;
+        this.d = str2;
+        textPaint.setTextSize(pl.M(24.0f));
+        textPaint2.setTextSize(pl.M(14.0f));
+        textPaint.setColor(lvb.w0(null, lvb.G6, false));
+        textPaint2.setColor(lvb.w0(null, lvb.H6, false));
     }
 
     @Override
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                k73 k73Var = (k73) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (k73Var.n || k73Var.f)) {
-                    k73Var.n = false;
-                    k73Var.f = false;
-                    removeCallbacks(k73Var.r);
-                    removeCallbacks(k73Var.h);
-                }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((oz3) this.b).b).onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    public final void onDraw(Canvas canvas) {
+        TextPaint textPaint = this.b;
+        String str = this.d;
+        float measureText = textPaint.measureText(str);
+        TextPaint textPaint2 = this.a;
+        String str2 = this.c;
+        float measureText2 = textPaint2.measureText(str2);
+        int length = str2.length();
+        Rect rect = this.e;
+        textPaint2.getTextBounds(str2, 0, length, rect);
+        textPaint.getTextBounds(str, 0, str.length(), rect);
+        canvas.drawText(str2, (getWidth() * 0.25f) - (measureText2 / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint2);
+        canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
     }
 
-    public i73(s99 s99Var, Context context) {
-        super(context);
-        this.c = s99Var;
+    @Override
+    public final void updateColors() {
+        this.a.setColor(lvb.w0(null, lvb.G6, false));
+        this.b.setColor(lvb.w0(null, lvb.H6, false));
+        invalidate();
+    }
+
+    @Override
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

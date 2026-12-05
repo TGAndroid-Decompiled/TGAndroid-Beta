@@ -1,17 +1,8 @@
 package defpackage;
-public final class n36 {
-    public final byte a;
-    public double b;
-    public double c;
-    public double d;
-    public double e;
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
-            default:
-                return super.toString();
-        }
-    }
+import java.io.Closeable;
+public interface n36 extends Closeable, o76, e08 {
+    @Override
+    @ly7(f76.ON_DESTROY)
+    void close();
 }

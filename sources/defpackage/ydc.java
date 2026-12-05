@@ -1,64 +1,45 @@
 package defpackage;
+public final class ydc {
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Typeface;
-import android.text.style.ReplacementSpan;
-public final class ydc extends ReplacementSpan {
-    public final uz3 b;
-    public final Paint.FontMetricsInt a = new Paint.FontMetricsInt();
-    public float c = 1.0f;
-
-    public ydc(uz3 uz3Var) {
-        z2f.a(uz3Var, "metadata cannot be null");
-        this.b = uz3Var;
-    }
-
-    @Override
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        kz3.a().getClass();
-        uz3 uz3Var = this.b;
-        hea heaVar = uz3Var.b;
-        Typeface typeface = paint.getTypeface();
-        paint.setTypeface((Typeface) heaVar.d);
-        int i6 = uz3Var.a << 1;
-        canvas.drawText((char[]) heaVar.b, i6, 2, f, i4, paint);
-        paint.setTypeface(typeface);
-    }
-
-    @Override
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        short s;
-        Paint.FontMetricsInt fontMetricsInt2 = this.a;
-        paint.getFontMetricsInt(fontMetricsInt2);
-        float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
-        uz3 uz3Var = this.b;
-        dk7 b = uz3Var.b();
-        int a = b.a(14);
-        short s2 = 0;
-        if (a != 0) {
-            s = b.b.getShort(a + b.a);
+    public ydc(int i, int i2, int i3) {
+        String str;
+        if (i == Integer.MIN_VALUE) {
+            str = "";
         } else {
-            s = 0;
+            str = cq1.o(i, "/");
         }
-        this.c = abs / s;
-        dk7 b2 = uz3Var.b();
-        int a2 = b2.a(14);
-        if (a2 != 0) {
-            b2.b.getShort(a2 + b2.a);
+        this.a = str;
+        this.b = i2;
+        this.c = i3;
+        this.d = Integer.MIN_VALUE;
+        this.e = "";
+    }
+
+    public final void a() {
+        int i;
+        int i2 = this.d;
+        if (i2 == Integer.MIN_VALUE) {
+            i = this.b;
+        } else {
+            i = i2 + this.c;
         }
-        dk7 b3 = uz3Var.b();
-        int a3 = b3.a(12);
-        if (a3 != 0) {
-            s2 = b3.b.getShort(a3 + b3.a);
+        this.d = i;
+        this.e = this.a + this.d;
+    }
+
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
+            return;
         }
-        short s3 = (short) (s2 * this.c);
-        if (fontMetricsInt != null) {
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-        }
-        return s3;
+        xob.c("generateNewId() must be called before retrieving ids.");
+    }
+
+    public ydc(int i, int i2) {
+        this(Integer.MIN_VALUE, i, i2);
     }
 }

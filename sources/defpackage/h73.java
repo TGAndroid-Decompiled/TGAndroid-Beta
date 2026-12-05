@@ -1,54 +1,41 @@
 package defpackage;
 
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.EditText;
-public final class h73 implements Runnable {
-    public final byte a;
-    public final k73 b;
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+public final class h73 extends ImageView {
+    public final byte a = 0;
+    public Object b;
+    public final ViewGroup c;
 
-    public h73(k73 k73Var, byte b) {
-        this.a = b;
-        this.b = k73Var;
+    public h73(j73 j73Var, Context context, or3 or3Var) {
+        super(context);
+        this.c = j73Var;
+        this.b = or3Var;
     }
 
     @Override
-    public final void run() {
-        View view;
-        byte b = this.a;
-        k73 k73Var = this.b;
-        switch (b) {
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
             case 0:
-                if (k73Var.b == null && (view = k73Var.d) != null) {
-                    View findFocus = view.findFocus();
-                    if (findFocus instanceof EditText) {
-                        k73Var.b = (EditText) findFocus;
-                    }
+                j73 j73Var = (j73) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (j73Var.n || j73Var.f)) {
+                    j73Var.n = false;
+                    j73Var.f = false;
+                    removeCallbacks(j73Var.r);
+                    removeCallbacks(j73Var.h);
                 }
-                EditText editText = k73Var.b;
-                if (editText != null) {
-                    if (editText.length() != 0 || k73Var.e) {
-                        try {
-                            k73Var.performHapticFeedback(3, 2);
-                            k73Var.playSoundEffect(0);
-                        } catch (Exception unused) {
-                        }
-                        k73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
-                        k73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
-                        if (k73Var.f) {
-                            k73Var.postDelayed(k73Var.h, 50L);
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((or3) this.b).a).onTouchEvent(motionEvent);
             default:
-                k73Var.n = false;
-                k73Var.f = true;
-                k73Var.h.run();
-                return;
+                return super.onTouchEvent(motionEvent);
         }
+    }
+
+    public h73(za9 za9Var, Context context) {
+        super(context);
+        this.c = za9Var;
     }
 }

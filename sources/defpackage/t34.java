@@ -18,7 +18,7 @@ public interface t34 {
 
     int f();
 
-    void g(bcc bccVar);
+    void g(qdc qdcVar);
 
     boolean h();
 
@@ -52,7 +52,7 @@ public interface t34 {
 
     void w(long j, TLRPC.Document document, String str, boolean z);
 
-    void x(View view, TLRPC.Document document, String str, Object obj, q87 q87Var, boolean z, int i);
+    void x(View view, TLRPC.Document document, String str, Object obj, a97 a97Var, boolean z, int i);
 
     void y(long j);
 

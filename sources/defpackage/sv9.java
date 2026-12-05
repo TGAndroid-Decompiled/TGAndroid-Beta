@@ -1,20 +1,25 @@
 package defpackage;
+public final class sv9 {
+    public static final sv9 a;
+    public static final sv9 b;
+    public static final sv9 c;
+    public static final sv9[] d;
 
-import java.util.ArrayList;
-public final class sv9 implements vw9 {
-    public final uv9 a;
-
-    public sv9(uv9 uv9Var) {
-        this.a = uv9Var;
+    static {
+        ?? r0 = new Enum("HIGH", 0);
+        a = r0;
+        ?? r1 = new Enum("MEDIUM", 1);
+        b = r1;
+        ?? r3 = new Enum("LOW", 2);
+        c = r3;
+        d = new sv9[]{r0, r1, r3};
     }
 
-    @Override
-    public final void onRejoinRequested() {
-        pl.e3(new n99(this, (byte) 25));
+    public static sv9 valueOf(String str) {
+        return (sv9) Enum.valueOf(sv9.class, str);
     }
 
-    @Override
-    public final void onStreamChannels(ArrayList arrayList) {
-        pl.e3(new zo9(this, arrayList, (byte) 15));
+    public static sv9[] values() {
+        return (sv9[]) d.clone();
     }
 }

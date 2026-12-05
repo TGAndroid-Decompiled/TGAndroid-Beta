@@ -15,10 +15,10 @@ public class CheckBoxBase {
     public int A;
     public float B;
     public String C;
-    public gi2 D;
-    public t77 E;
-    public stb F;
-    public xx4 G;
+    public fi2 D;
+    public d87 E;
+    public hvb F;
+    public fy4 G;
     public long H;
     public View a;
     public final Paint d;
@@ -45,19 +45,19 @@ public class CheckBoxBase {
     private Path j = new Path();
     public boolean k = true;
     public float m = 1.0f;
-    public int r = wtb.k7;
+    public int r = lvb.k7;
 
-    public CheckBoxBase(int i, stb stbVar, View view) {
-        int i2 = wtb.cd;
+    public CheckBoxBase(int i, hvb hvbVar, View view) {
+        int i2 = lvb.cd;
         this.s = i2;
         this.t = i2;
-        this.u = wtb.h5;
+        this.u = lvb.h5;
         this.v = 0.0f;
         this.w = 1.0f;
         this.z = true;
-        this.G = new l32((byte) 11);
+        this.G = new k32((byte) 11);
         this.H = 200L;
-        this.F = stbVar;
+        this.F = hvbVar;
         this.a = view;
         this.B = i;
         if (I == null) {
@@ -158,8 +158,8 @@ public class CheckBoxBase {
             }
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", f);
             this.p = ofFloat;
-            ofFloat.addListener(new fi2(this, (byte) 0));
-            this.p.setInterpolator(k63.g);
+            ofFloat.addListener(new ei2(this, (byte) 0));
+            this.p.setInterpolator(j63.g);
             this.p.setDuration(this.H);
             this.p.start();
             return;
@@ -236,9 +236,9 @@ public class CheckBoxBase {
         if (this.o != f) {
             this.o = f;
             b();
-            gi2 gi2Var = this.D;
-            if (gi2Var != null) {
-                gi2Var.b();
+            fi2 fi2Var = this.D;
+            if (fi2Var != null) {
+                fi2Var.b();
             }
         }
     }

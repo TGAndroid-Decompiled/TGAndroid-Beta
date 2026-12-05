@@ -1,44 +1,34 @@
 package defpackage;
 
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.ScrollView;
-public final class dac extends ScrollView {
-    public Drawable a;
-    public um b;
-    public boolean c;
+import java.io.File;
+public final class dac implements nt7 {
+    public final String a;
+    public final rt7 b;
+    public final e97 c;
 
-    @Override
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        super.dispatchDraw(canvas);
-        um umVar = this.b;
-        if (canScrollVertically(-1)) {
-            f = 1.0f;
-        } else {
-            f = 0.0f;
-        }
-        float e = umVar.e(false, f) * 0.5f;
-        if (e > 0.0f) {
-            Drawable drawable = this.a;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(2131231243);
-                this.a = drawable;
-            }
-            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
-            this.a.setAlpha((int) (e * 255.0f));
-            this.a.draw(canvas);
-        }
+    public dac(String str, rt7 rt7Var, e97 e97Var, fd2 fd2Var) {
+        this.a = str;
+        this.b = rt7Var;
+        this.c = e97Var;
     }
 
     @Override
-    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
-        super.onNestedScroll(view, i, i2, i3, i4);
-        boolean canScrollVertically = canScrollVertically(-1);
-        if (this.c != canScrollVertically) {
-            invalidate();
-            this.c = canScrollVertically;
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (!this.a.equals(objArr[0])) {
+            return;
         }
+        rt7 rt7Var = this.b;
+        int i3 = rt7.a2;
+        rt7Var.n(this, i3);
+        rt7Var.n(this, rt7.b2);
+        e97 e97Var = this.c;
+        if (i == i3 && objArr.length > 1) {
+            Object obj = objArr[1];
+            if (obj instanceof File) {
+                gac.D(e97Var, ((File) obj).getAbsolutePath());
+                return;
+            }
+        }
+        gac.r(e97Var);
     }
 }

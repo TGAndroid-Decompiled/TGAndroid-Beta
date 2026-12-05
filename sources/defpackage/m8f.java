@@ -1,17 +1,15 @@
 package defpackage;
-public final class m8f implements xv7 {
-    public static final m8f a = new Object();
+public abstract class m8f {
+    public static final q8f a;
+    public static final q8f b;
 
     static {
-        zzb.y(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, zzb.t(zzb.p(ptd.class, new krd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override
-    public final void a(Object obj, Object obj2) {
-        if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
-            throw null;
+        q8f q8fVar = null;
+        try {
+            q8fVar = (q8f) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw new ClassCastException();
+        a = q8fVar;
+        b = new Object();
     }
 }

@@ -1,8 +1,7 @@
 package defpackage;
-public final class nqc extends nsc {
-    @Override
-    public final void dispatchSetPressed(boolean z) {
-        super.dispatchSetPressed(z);
-        setPressedBtn(z);
-    }
+
+import android.graphics.RectF;
+import android.view.View;
+public interface nqc {
+    void a(View view, RectF rectF);
 }

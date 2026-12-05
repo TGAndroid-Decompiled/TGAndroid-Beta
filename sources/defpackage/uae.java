@@ -1,15 +1,15 @@
 package defpackage;
-public final class uae implements xv7 {
+public final class uae implements gx7 {
     public static final uae a = new Object();
 
     static {
-        zzb.y(zzb.o(sjd.class, new lid(1)));
+        wub.z(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, wub.v(wub.r(jxd.class, new bwd(1)), 2)), 3)), 4)));
     }
 
     @Override
     public final void a(Object obj, Object obj2) {
         if (obj == null) {
-            yv7 yv7Var = (yv7) obj2;
+            hx7 hx7Var = (hx7) obj2;
             throw null;
         }
         throw new ClassCastException();

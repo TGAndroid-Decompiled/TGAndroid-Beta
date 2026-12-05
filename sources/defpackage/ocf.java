@@ -1,13 +1,11 @@
 package defpackage;
-
-import sun.misc.Unsafe;
 public abstract class ocf {
-    public static boolean a(Unsafe unsafe, jvd jvdVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(jvdVar, j, obj, obj2)) {
-            if (unsafe.getObject(jvdVar, j) != obj && unsafe.getObject(jvdVar, j) != obj) {
-                return false;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                b8d.i(io9.j(i2, "at index "));
+                return;
             }
         }
-        return true;
     }
 }

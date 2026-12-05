@@ -1,94 +1,70 @@
 package defpackage;
 
-import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.WearReplyReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
 public final class se7 implements Runnable {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final Object d;
+    public final byte a = 2;
+    public final int b;
+    public final long c;
+    public final long d;
     public final Object e;
     public final Object f;
     public final Object h;
+    public final Object n;
 
-    public se7(ah7 ah7Var, TLRPC.TL_error tL_error, e eVar, TLRPC.TL_channels_editAdmin tL_channels_editAdmin, boolean z, boolean z2) {
-        this.a = (byte) 0;
-        this.e = ah7Var;
-        this.f = tL_error;
-        this.d = eVar;
-        this.h = tL_channels_editAdmin;
-        this.b = z;
-        this.c = z2;
+    public se7(ny5 ny5Var, int i, long j, long j2, ny5 ny5Var2, bw1 bw1Var, hvb hvbVar) {
+        this.e = ny5Var;
+        this.b = i;
+        this.c = j;
+        this.d = j2;
+        this.f = ny5Var2;
+        this.h = bw1Var;
+        this.n = hvbVar;
     }
 
     @Override
     public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.h;
-        Object obj2 = this.d;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        switch (b) {
-            case 0:
-                rj.c0(((ah7) obj4).currentAccount, (TLRPC.TL_error) obj3, (e) obj2, (TLRPC.TL_channels_editAdmin) obj, Boolean.valueOf(z2), Boolean.valueOf(z));
-                return;
-            case 1:
-                ActionBarLayout actionBarLayout = (ActionBarLayout) obj4;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj3;
-                e eVar = (e) obj2;
-                e eVar2 = (e) obj;
-                Drawable drawable = ActionBarLayout.w1;
-                if (z2) {
-                    actionBarLayout.h = true;
-                    actionBarLayout.K = actionBarPopupWindow$ActionBarPopupWindowLayout;
-                    actionBarLayout.b0 = false;
-                    actionBarLayout.s.setScaleX(1.0f);
-                    actionBarLayout.s.setScaleY(1.0f);
-                } else {
-                    actionBarLayout.V(eVar, z);
-                    actionBarLayout.s.setTranslationX(0.0f);
-                }
-                if (eVar != null) {
-                    eVar.onTransitionAnimationEnd(false, false);
-                }
-                eVar2.onTransitionAnimationEnd(true, false);
-                eVar2.onBecomeFullyVisible();
-                return;
-            case 2:
-                ((fu7) obj4).D((ArrayList) obj3, (ArrayList) obj2, this.b, this.c, (CountDownLatch) obj);
-                return;
-            default:
-                ((TwoStepVerificationActivity) obj4).l0((TLRPC.TL_error) obj3, (TLObject) obj2, this.b, this.c, (Runnable) obj);
-                return;
-        }
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.se7.run():void");
     }
 
-    public se7(as7 as7Var, Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
-        this.a = b;
-        this.e = as7Var;
-        this.f = obj;
-        this.d = obj2;
-        this.b = z;
-        this.c = z2;
-        this.h = obj3;
+    public se7(kh7 kh7Var, TLRPC.updates_ChannelDifference updates_channeldifference, long j, TLRPC.Chat chat, lm6 lm6Var, int i, long j2) {
+        this.e = kh7Var;
+        this.f = updates_channeldifference;
+        this.c = j;
+        this.h = chat;
+        this.n = lm6Var;
+        this.b = i;
+        this.d = j2;
     }
 
-    public se7(ActionBarLayout actionBarLayout, boolean z, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, boolean z2, e eVar, e eVar2) {
-        this.a = (byte) 1;
-        this.e = actionBarLayout;
-        this.b = z;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = z2;
-        this.d = eVar;
-        this.h = eVar2;
+    public se7(kea keaVar, long j, long j2, int i, TLRPC.Message message, ArrayList arrayList, e97 e97Var) {
+        this.e = keaVar;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.f = message;
+        this.h = arrayList;
+        this.n = e97Var;
+    }
+
+    public se7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.Chat chat, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.h = chat;
+        this.f = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
+    }
+
+    public se7(WearReplyReceiver wearReplyReceiver, k5 k5Var, TLRPC.User user, CharSequence charSequence, long j, long j2, int i, int[] iArr) {
+        this.e = k5Var;
+        this.f = user;
+        this.h = charSequence;
+        this.c = j;
+        this.d = j2;
+        this.b = i;
+        this.n = iArr;
     }
 }

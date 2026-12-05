@@ -1,153 +1,79 @@
 package defpackage;
 
-import java.util.concurrent.atomic.AtomicReference;
-public final class orf extends vhd {
-    public final AtomicReference c;
-    public final le9 d;
+import android.content.Context;
+import android.os.SystemClock;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+public final class orf {
+    public static uqd k;
+    public static final mrd l;
+    public final String a;
+    public final String b;
+    public final jrf c;
+    public final hqa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
-    public orf(fsf fsfVar) {
-        super((byte) 1);
-        this.c = new AtomicReference(fsfVar);
-        this.d = new le9(fsfVar.i, (byte) 3);
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new mrd(objArr);
     }
 
-    @Override
-    public final void T(js jsVar, String str, String str2, boolean z) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
+    public orf(Context context, hqa hqaVar, jrf jrfVar) {
+        int i;
+        this.a = context.getPackageName();
+        this.b = yo2.a(context);
+        this.d = hqaVar;
+        this.c = jrfVar;
+        yrf.T();
+        this.g = "subject-segmentation";
+        ng9.H0();
+        this.e = ng9.N0(new jl7(this, (byte) 9));
+        ng9.H0();
+        hqaVar.getClass();
+        this.f = ng9.N0(new faf(hqaVar, (byte) 4));
+        mrd mrdVar = l;
+        if (mrdVar.containsKey("subject-segmentation")) {
+            i = zu3.d(context, (String) mrdVar.get("subject-segmentation"), false);
+        } else {
+            i = -1;
+        }
+        this.h = i;
+    }
+
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    }
+
+    public final void b(mrf mrfVar, mif mifVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!d(mifVar, elapsedRealtime)) {
             return;
         }
-        fsfVar.F = jsVar;
-        fsfVar.T = jsVar.a;
-        fsfVar.U = str2;
-        fsfVar.L = str;
-        synchronized (fsf.Y) {
-        }
+        this.i.put(mifVar, Long.valueOf(elapsedRealtime));
+        wub.c(1, new ee1(this, mrfVar.zza(), mifVar, c(), (byte) 5));
     }
 
-    @Override
-    public final void V(int i) {
-        if (((fsf) this.c.get()) == null) {
-            return;
+    public final String c() {
+        Task task = this.e;
+        if (task.isSuccessful()) {
+            return (String) task.getResult();
         }
-        synchronized (fsf.Y) {
-        }
+        return c76.c.a(this.g);
     }
 
-    @Override
-    public final void W(int i) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar != null) {
-            fsfVar.T = null;
-            fsfVar.U = null;
-            fsfVar.D(i);
-            if (fsfVar.H != null) {
-                this.d.post(new eg0(fsfVar, i, (byte) 6));
-            }
+    public final boolean d(mif mifVar, long j) {
+        HashMap hashMap = this.i;
+        if (hashMap.get(mifVar) == null || j - ((Long) hashMap.get(mifVar)).longValue() > 30000) {
+            return true;
         }
-    }
-
-    @Override
-    public final void X(int i) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
-            return;
-        }
-        fsfVar.D(i);
-    }
-
-    @Override
-    public final void Y(kgd kgdVar) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
-            return;
-        }
-        fsf.X.b("onApplicationStatusChanged", new Object[0]);
-        this.d.post(new cxd(fsfVar, kgdVar, (byte) 22));
-    }
-
-    @Override
-    public final void Z(int i) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
-            return;
-        }
-        fsfVar.D(i);
-    }
-
-    @Override
-    public final void a0(String str, byte[] bArr) {
-        if (((fsf) this.c.get()) == null) {
-            return;
-        }
-        fsf.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
-    }
-
-    @Override
-    public final void c0(wgd wgdVar) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
-            return;
-        }
-        fsf.X.b("onDeviceStatusChanged", new Object[0]);
-        this.d.post(new cxd(fsfVar, wgdVar, (byte) 21));
-    }
-
-    @Override
-    public final void d0(int i) {
-        fsf fsfVar = null;
-        fsf fsfVar2 = (fsf) this.c.getAndSet(null);
-        if (fsfVar2 != null) {
-            fsfVar2.R = -1;
-            fsfVar2.S = -1;
-            fsfVar2.F = null;
-            fsfVar2.L = null;
-            fsfVar2.P = 0.0d;
-            fsfVar2.E();
-            fsfVar2.M = false;
-            fsfVar2.Q = null;
-            fsfVar = fsfVar2;
-        }
-        if (fsfVar != null) {
-            fsf.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
-            if (i != 0) {
-                int i2 = fsfVar.C.get();
-                and andVar = fsfVar.k;
-                andVar.sendMessage(andVar.obtainMessage(6, i2, 2));
-            }
-        }
-    }
-
-    @Override
-    public final void e0(long j) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
-            return;
-        }
-        fsfVar.C(0, j);
-    }
-
-    @Override
-    public final void f0(int i, long j) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
-            return;
-        }
-        fsfVar.C(i, j);
-    }
-
-    @Override
-    public final void g0() {
-        fsf.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
-    }
-
-    @Override
-    public final void i0(String str, String str2) {
-        fsf fsfVar = (fsf) this.c.get();
-        if (fsfVar == null) {
-            return;
-        }
-        fsf.X.b("Receive (type=text, ns=%s) %s", str, str2);
-        this.d.post(new xz1(fsfVar, str, str2, false, (byte) 10));
+        return false;
     }
 }

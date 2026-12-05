@@ -1,6 +1,5 @@
 package defpackage;
-
-import org.telegram.tgnet.TLRPC;
-public final class x87 extends TLRPC.TL_messageMediaPoll {
-    public int a;
+public final class x87 {
+    public int[] a;
+    public float[] b;
 }

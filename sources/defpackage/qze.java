@@ -1,28 +1,44 @@
 package defpackage;
-public abstract class qze {
-    public static long[] a(long[]... jArr) {
-        boolean z;
-        long j = 0;
-        for (long[] jArr2 : jArr) {
-            j += jArr2.length;
-        }
-        int i = (int) j;
-        if (j == i) {
-            z = true;
-        } else {
-            z = false;
-        }
-        v2f.d(j, "the total number of elements (%s) in the arrays must fit in an int", z);
-        long[] jArr3 = new long[i];
-        int i2 = 0;
-        for (long[] jArr4 : jArr) {
-            System.arraycopy(jArr4, 0, jArr3, i2, jArr4.length);
-            i2 += jArr4.length;
-        }
-        return jArr3;
+
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+public final class qze extends acd {
+    public final byte b;
+    public final TaskCompletionSource c;
+
+    public qze(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override
+    public final void P(Status status, st5 st5Var) {
+        switch (this.b) {
+            case 0:
+                return;
+            default:
+                status.getClass();
+                i8f.a(status, st5Var, this.c);
+                return;
+        }
+    }
+
+    @Override
+    public final void f(Status status, o74 o74Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                i8f.a(status, o74Var, this.c);
+                return;
+            default:
+                return;
+        }
+    }
+
+    private final void T(Status status, o74 o74Var) {
+    }
+
+    private final void U(Status status, st5 st5Var) {
     }
 }

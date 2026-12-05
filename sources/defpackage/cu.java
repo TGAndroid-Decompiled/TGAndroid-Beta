@@ -2,7 +2,7 @@ package defpackage;
 
 import android.net.Uri;
 import org.telegram.ui.o;
-public final class cu implements iic {
+public final class cu implements xjc {
     public final o a;
     public final String b;
     public final boolean[] c;
@@ -24,7 +24,7 @@ public final class cu implements iic {
         o oVar = this.a;
         iu iuVar = this.d;
         if (iuVar != null) {
-            iuVar.c = new mg2(oVar, iuVar, (byte) 25);
+            iuVar.c = new lg2(oVar, iuVar, (byte) 25);
         } else {
             fx fxVar = oVar.L;
             if (fxVar != null) {

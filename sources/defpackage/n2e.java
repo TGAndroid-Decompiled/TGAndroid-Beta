@@ -1,83 +1,56 @@
 package defpackage;
 
-import java.util.ListIterator;
-public final class n2e extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final v2e d;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+public abstract class n2e {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
 
-    public n2e(v2e v2eVar, int i) {
-        super((byte) 11);
-        int size = v2eVar.size();
-        if (i >= 0 && i <= size) {
-            this.b = size;
-            this.c = i;
-            this.d = v2eVar;
-            return;
+    public static ArrayList a(fkc fkcVar) {
+        boolean z;
+        if (fkcVar != null && !b) {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(fkcVar);
+            z = true;
+        } else {
+            z = false;
         }
-        yt3.g(vcf.c(i, size, "index"));
-        throw null;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public final boolean hasNext() {
-        if (this.c < this.b) {
-            return true;
+        b();
+        if (z) {
+            return null;
         }
-        return false;
+        return c;
     }
 
-    @Override
-    public final boolean hasPrevious() {
-        if (this.c > 0) {
-            return true;
+    public static void b() {
+        if (!a && !b) {
+            a = true;
+            c = new ArrayList();
+            d = new LongSparseArray();
+            Utilities.e.b(new sc((byte) 12));
         }
-        return false;
     }
 
-    @Override
-    public final Object next() {
-        if (hasNext()) {
-            int i = this.c;
-            this.c = i + 1;
-            return a(i);
+    public static void c(m11 m11Var) {
+        if (m11Var != null && m11Var.d != null) {
+            b();
+            m11 m11Var2 = (m11) d.get(m11Var.a);
+            if (m11Var2 != null) {
+                m11Var2.d = m11Var.d;
+            } else {
+                c.add(m11Var);
+                d.put(m11Var.a, m11Var);
+            }
+            pl.r(new sc((byte) 11));
+            pl.f3(new sc((byte) 11), 1000L);
         }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override
-    public final Object previous() {
-        if (hasPrevious()) {
-            int i = this.c - 1;
-            this.c = i;
-            return a(i);
-        }
-        w95.o();
-        return null;
-    }
-
-    @Override
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

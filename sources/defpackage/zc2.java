@@ -1,55 +1,58 @@
 package defpackage;
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 public final class zc2 implements Runnable {
     public final byte a;
-    public final int b;
-    public final long c;
-    public final Object d;
+    public final ld2 b;
 
-    public zc2(Object obj, int i, long j, byte b) {
+    public zc2(ld2 ld2Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = j;
-    }
-
-    private final void a() {
-        int i;
-        k5 k5Var = (k5) this.d;
-        dda B = dda.B(k5Var.a);
-        ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
-        if (arrayList != null && !arrayList.isEmpty()) {
-            pca pcaVar = (pca) arrayList.get(0);
-            u87 u87Var = (u87) a10.g(1, pcaVar.x);
-            pcaVar.G = u87Var.f1();
-            u87Var.k.params.put("final", "1");
-            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(u87Var.k);
-            if (!pcaVar.I && !pcaVar.J) {
-                pj7 a0 = pj7.a0(k5Var.a);
-                long j = pcaVar.a;
-                if (this.b != 0) {
-                    i = 1;
-                } else {
-                    i = 0;
-                }
-                a0.j1(-2, 0, i, j, 0L, tL_messages_messages, false);
-            }
-            B.s0(pcaVar, true);
-        }
+        this.b = ld2Var;
     }
 
     @Override
     public final void run() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.zc2.run():void");
-    }
-
-    public zc2(Object obj, long j, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = j;
-        this.b = i;
+        boolean z2;
+        switch (this.a) {
+            case 0:
+                fd2 fd2Var = this.b.ib;
+                if (fd2Var != null) {
+                    fd2Var.r();
+                    return;
+                }
+                return;
+            default:
+                ld2 ld2Var = this.b;
+                zc2 zc2Var = ld2Var.Mb;
+                e97 e97Var = ld2Var.T5;
+                if (e97Var != null && (z2 = ld2Var.z2(e97Var)) != ld2Var.k3) {
+                    ld2Var.k3 = z2;
+                    if (!z2) {
+                        pl.f3(zc2Var, 1000L);
+                        ld2Var.vb = true;
+                        int M = ld2Var.e7 - pl.M(91.0f);
+                        ld2Var.h3 = new StaticLayout(TextUtils.ellipsize(ag6.M0(2131753951, null), lvb.H2, M, TextUtils.TruncateAt.END), lvb.H2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    } else {
+                        e97 e97Var2 = ld2Var.T5;
+                        ld2Var.T5 = null;
+                        ld2Var.z3(e97Var2, ld2Var.L, ld2Var.G, ld2Var.F, ld2Var.H, false);
+                    }
+                }
+                if (ld2Var.k3) {
+                    ld2Var.invalidate();
+                    ld2Var.vb = false;
+                    return;
+                }
+                RectF rectF = ld2Var.f4;
+                ld2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
+                if (ld2Var.vb) {
+                    pl.f3(zc2Var, 1000L);
+                    return;
+                }
+                return;
+        }
     }
 }

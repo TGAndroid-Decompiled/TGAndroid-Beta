@@ -1,39 +1,41 @@
 package defpackage;
-public final class ylb {
-    public char a;
-    public String b;
-    public int c;
-    public int d;
 
-    public static void c(char c) {
-        throw new RuntimeException("Unexpected char '" + c + "'.");
+import java.util.List;
+public abstract class ylb extends tb3 implements rlb {
+    public rlb a;
+    public long b;
+
+    @Override
+    public final void clear() {
+        super.clear();
+        this.a = null;
     }
 
-    public final float a() {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.ylb.a():float");
+    @Override
+    public final int h(long j) {
+        rlb rlbVar = this.a;
+        rlbVar.getClass();
+        return rlbVar.h(j - this.b);
     }
 
-    public final char b() {
-        int i = this.c;
-        int i2 = this.d;
-        if (i < i2) {
-            i++;
-            this.c = i;
-        }
-        if (i == i2) {
-            return (char) 0;
-        }
-        return this.b.charAt(i);
+    @Override
+    public final long k(int i) {
+        rlb rlbVar = this.a;
+        rlbVar.getClass();
+        return rlbVar.k(i) + this.b;
     }
 
-    public final void d() {
-        while (true) {
-            int i = this.c;
-            if (i < this.d && Character.isWhitespace(this.b.charAt(i))) {
-                this.a = b();
-            } else {
-                return;
-            }
-        }
+    @Override
+    public final List p(long j) {
+        rlb rlbVar = this.a;
+        rlbVar.getClass();
+        return rlbVar.p(j - this.b);
+    }
+
+    @Override
+    public final int y() {
+        rlb rlbVar = this.a;
+        rlbVar.getClass();
+        return rlbVar.y();
     }
 }

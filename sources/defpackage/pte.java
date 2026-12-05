@@ -1,6 +1,17 @@
 package defpackage;
-public abstract class pte {
-    public static final java.io.Serializable a(defpackage.gp4 r4, defpackage.hp4 r5, defpackage.xy2 r6) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.pte.a(gp4, hp4, xy2):java.io.Serializable");
+public final class pte implements gx7 {
+    public static final pte a = new Object();
+
+    static {
+        wub.z(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, wub.u(wub.q(fvd.class, new atd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override
+    public final void a(Object obj, Object obj2) {
+        if (obj == null) {
+            hx7 hx7Var = (hx7) obj2;
+            throw null;
+        }
+        throw new ClassCastException();
     }
 }

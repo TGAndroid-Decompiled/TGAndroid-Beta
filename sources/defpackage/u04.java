@@ -13,7 +13,7 @@ import java.util.Map;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 public final class u04 extends LinearLayout {
-    public final bm6 a;
+    public final lm6 a;
     public final Paint b;
     public final RectF c;
     public final RectF d;
@@ -28,7 +28,7 @@ public final class u04 extends LinearLayout {
         this.r = b14Var;
         this.h = z;
         this.n = z2;
-        this.a = new bm6();
+        this.a = new lm6();
         this.b = new Paint(1);
         this.c = new RectF();
         this.d = new RectF();
@@ -37,7 +37,7 @@ public final class u04 extends LinearLayout {
     }
 
     public final void a(RectF rectF, int i) {
-        View childAt = getChildAt(yze.b(i, 0, getChildCount() - 1));
+        View childAt = getChildAt(p1f.b(i, 0, getChildCount() - 1));
         if (childAt == null) {
             return;
         }
@@ -65,7 +65,7 @@ public final class u04 extends LinearLayout {
         }
         um umVar = b14Var.r;
         if (umVar == null) {
-            umVar = new um(350L, this, k63.h);
+            umVar = new um(350L, this, j63.h);
             b14Var.r = umVar;
         }
         float f3 = 0.0f;
@@ -93,15 +93,15 @@ public final class u04 extends LinearLayout {
         }
         float f6 = b14Var.L;
         float f7 = (1.0f - f6) * 4.0f * f6;
-        float f8 = zzb.f(f7, 0.3f, 1.0f, rectF3.width() / 2.0f);
-        float z2 = zzb.z(f7, 0.05f, 1.0f, rectF3.height() / 2.0f);
-        rectF3.set(rectF3.centerX() - f8, rectF3.centerY() - z2, rectF3.centerX() + f8, rectF3.centerY() + z2);
+        float A = wub.A(f7, 0.3f, 1.0f, rectF3.width() / 2.0f);
+        float B = wub.B(f7, 0.05f, 1.0f, rectF3.height() / 2.0f);
+        rectF3.set(rectF3.centerX() - A, rectF3.centerY() - B, rectF3.centerX() + A, rectF3.centerY() + B);
         float M = pl.M(pl.T1(8.0f, 16.0f, f3));
         int k = b14Var.k();
         Paint paint = this.b;
         paint.setColor(k);
         if (z) {
-            paint.setAlpha((int) zzb.z(f3, 0.5f, 1.0f, paint.getAlpha() * e));
+            paint.setAlpha((int) wub.B(f3, 0.5f, 1.0f, paint.getAlpha() * e));
         } else {
             paint.setAlpha((int) (paint.getAlpha() * e));
         }
@@ -145,7 +145,7 @@ public final class u04 extends LinearLayout {
 
     @Override
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        bm6 bm6Var;
+        lm6 lm6Var;
         long j;
         TLRPC.StickerSet stickerSet;
         b14 b14Var = this.r;
@@ -156,7 +156,7 @@ public final class u04 extends LinearLayout {
             int i6 = 0;
             while (true) {
                 int childCount = getChildCount();
-                bm6Var = this.a;
+                lm6Var = this.a;
                 if (i6 >= childCount) {
                     break;
                 }
@@ -194,24 +194,24 @@ public final class u04 extends LinearLayout {
                             childAt.setScaleY(0.0f);
                             childAt.setAlpha(0.0f);
                             ViewPropertyAnimator alpha = childAt.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f);
-                            if (nm5.d()) {
+                            if (um5.d()) {
                                 j = 0;
                             } else {
                                 j = 200;
                             }
-                            alpha.setDuration(j).setInterpolator(k63.h).start();
+                            alpha.setDuration(j).setInterpolator(j63.h).start();
                         }
                     }
                     if (l != null) {
-                        Integer num = (Integer) bm6Var.f(l.longValue());
+                        Integer num = (Integer) lm6Var.f(l.longValue());
                         if (num != null && num.intValue() != paddingLeft && Math.abs(num.intValue() - paddingLeft) < pl.M(45.0f)) {
                             childAt.setTranslationX(num.intValue() - paddingLeft);
-                            childAt.animate().translationX(0.0f).setDuration(250L).setInterpolator(k63.h).start();
+                            childAt.animate().translationX(0.0f).setDuration(250L).setInterpolator(j63.h).start();
                         }
-                        bm6Var.k(l.longValue(), Integer.valueOf(paddingLeft));
+                        lm6Var.k(l.longValue(), Integer.valueOf(paddingLeft));
                     }
                     if ((childAt != b14Var.y || b14Var.W) && (childAt != b14Var.E || b14Var.b0)) {
-                        paddingLeft = ep9.v(3.0f, childAt.getMeasuredWidth(), paddingLeft);
+                        paddingLeft = io9.v(3.0f, childAt.getMeasuredWidth(), paddingLeft);
                     }
                 }
                 i6++;
@@ -226,11 +226,11 @@ public final class u04 extends LinearLayout {
                     y04Var.layout(paddingLeft, i5 - (y04Var.getMeasuredHeight() / 2), y04Var.getMeasuredWidth() + paddingLeft, (y04Var.getMeasuredHeight() / 2) + i5);
                 }
                 if (l3 != null) {
-                    if (bm6Var.f(l3.longValue()) != null && ((Integer) bm6Var.f(l3.longValue())).intValue() != paddingLeft) {
-                        y04Var.setTranslationX(((Integer) bm6Var.f(l3.longValue())).intValue() - paddingLeft);
+                    if (lm6Var.f(l3.longValue()) != null && ((Integer) lm6Var.f(l3.longValue())).intValue() != paddingLeft) {
+                        y04Var.setTranslationX(((Integer) lm6Var.f(l3.longValue())).intValue() - paddingLeft);
                         y04Var.animate().translationX(0.0f).setDuration(350L).start();
                     }
-                    bm6Var.k(l3.longValue(), Integer.valueOf(paddingLeft));
+                    lm6Var.k(l3.longValue(), Integer.valueOf(paddingLeft));
                     return;
                 }
                 return;

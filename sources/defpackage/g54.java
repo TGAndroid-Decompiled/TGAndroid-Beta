@@ -12,7 +12,7 @@ import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
-public final class g54 implements pv4 {
+public final class g54 implements xv4 {
     public static HashMap E;
     public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
     public static final String[] f = {"goldfish"};
@@ -28,11 +28,11 @@ public final class g54 implements pv4 {
     public Object c;
     public Object d;
 
-    public g54(Window window, cn4 cn4Var) {
+    public g54(Window window, mn4 mn4Var) {
         this.a = false;
         this.b = false;
         this.c = window;
-        this.d = cn4Var;
+        this.d = mn4Var;
     }
 
     public static boolean d() {
@@ -57,7 +57,7 @@ public final class g54 implements pv4 {
             }
             return g54Var;
         }
-        pf6.i("Context must not be null.");
+        zf6.i("Context must not be null.");
         return null;
     }
 
@@ -72,18 +72,18 @@ public final class g54 implements pv4 {
     public final boolean b(int i) {
         SparseArray sparseArray = (SparseArray) this.c;
         boolean z = this.b;
-        cw1 cw1Var = (cw1) this.d;
-        ArrayList arrayList = cw1Var.M6;
-        int i2 = i - cw1Var.D0.K;
+        bw1 bw1Var = (bw1) this.d;
+        ArrayList arrayList = bw1Var.M6;
+        int i2 = i - bw1Var.D0.K;
         if (i2 >= 0 && i2 < arrayList.size()) {
-            u87 u87Var = (u87) arrayList.get(i2);
-            if (u87Var.U == 0) {
+            e97 e97Var = (e97) arrayList.get(i2);
+            if (e97Var.U == 0) {
                 if (!z) {
-                    if (sparseArray.get(u87Var.f1(), null) == null) {
+                    if (sparseArray.get(e97Var.f1(), null) == null) {
                         return true;
                     }
                     return false;
-                } else if (sparseArray.get(u87Var.f1(), null) != null) {
+                } else if (sparseArray.get(e97Var.f1(), null) != null) {
                     return true;
                 } else {
                     return false;
@@ -192,13 +192,13 @@ public final class g54 implements pv4 {
     public final void f() {
         if (!this.a) {
             this.a = true;
-            vl4 vl4Var = (vl4) this.c;
-            if (vl4Var != null) {
-                vl4Var.run();
+            qk4 qk4Var = (qk4) this.c;
+            if (qk4Var != null) {
+                qk4Var.run();
             }
-            r55 r55Var = (r55) this.d;
-            if (r55Var != null && !this.b) {
-                r55Var.run();
+            z55 z55Var = (z55) this.d;
+            if (z55Var != null && !this.b) {
+                z55Var.run();
             }
         }
     }
@@ -247,7 +247,7 @@ public final class g54 implements pv4 {
                 z2 = z;
             }
             if (!z2) {
-                boolean a = dkd.a();
+                boolean a = tld.a();
                 this.b = a;
                 return a;
             }
@@ -261,7 +261,7 @@ public final class g54 implements pv4 {
         boolean z;
         int intValue;
         int i = 1;
-        if (this.a && ((cn4) this.d).run()) {
+        if (this.a && ((mn4) this.d).run()) {
             z = true;
         } else {
             z = false;
@@ -303,25 +303,25 @@ public final class g54 implements pv4 {
         }
     }
 
-    public final void j(float r8, float r9, int r10, boolean r11) {
-        throw new UnsupportedOperationException("Method not decompiled: defpackage.g54.j(float, float, int, boolean):void");
+    public final void k(float r8, float r9, int r10, boolean r11) {
+        throw new UnsupportedOperationException("Method not decompiled: defpackage.g54.k(float, float, int, boolean):void");
     }
 
     @Override
     public final void onSuccess(Object obj) {
-        v07 v07Var = (v07) obj;
-        w17 w17Var = ((o27) this.d).j;
-        k27 k27Var = new k27(this, v07Var, this.a, this.b, (u07) this.c, (byte) 0);
-        w17Var.getClass();
-        k27Var.run();
+        g17 g17Var = (g17) obj;
+        g27 g27Var = ((y27) this.d).j;
+        u27 u27Var = new u27(this, g17Var, this.a, this.b, (f17) this.c, (byte) 0);
+        g27Var.getClass();
+        u27Var.run();
     }
 
-    public g54(vl4 vl4Var, r55 r55Var) {
-        this.c = vl4Var;
-        this.d = r55Var;
+    public g54(qk4 qk4Var, z55 z55Var) {
+        this.c = qk4Var;
+        this.d = z55Var;
     }
 
     @Override
-    public final void k(Throwable th) {
+    public final void j(Throwable th) {
     }
 }

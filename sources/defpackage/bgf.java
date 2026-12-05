@@ -1,54 +1,46 @@
 package defpackage;
-public abstract class bgf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i >= 0 && i < i2) {
-            return;
-        }
-        if (i >= 0) {
-            if (i2 < 0) {
-                pf6.i(ep9.j(i2, "negative size: "));
-                return;
+public final class bgf extends rrf {
+    private static final bgf zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private zrf zzi;
+    private zrf zzj;
+    private String zzk;
+
+    static {
+        bgf bgfVar = new bgf();
+        zzb = bgfVar;
+        rrf.e(bgf.class, bgfVar);
+    }
+
+    public bgf() {
+        ntf ntfVar = ntf.d;
+        this.zzi = ntfVar;
+        this.zzj = ntfVar;
+        this.zzk = "";
+    }
+
+    @Override
+    public final Object h(int i, rrf rrfVar) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 != 2) {
+                if (i2 != 3) {
+                    if (i2 != 4) {
+                        if (i2 != 5) {
+                            return null;
+                        }
+                        return zzb;
+                    }
+                    return new qrf(zzb);
+                }
+                return new bgf();
             }
-            a = ehf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-        } else {
-            a = ehf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            return new otf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", il7.h, "zzf", "zzg", gl2.r, "zzh", "zzi", ulf.class, "zzj", ulf.class, "zzk"});
         }
-        throw new IndexOutOfBoundsException(a);
-    }
-
-    public static void b(int i, int i2) {
-        if (i >= 0 && i <= i2) {
-            return;
-        }
-        yt3.g(d(i, i2, "index"));
-    }
-
-    public static void c(int i, int i2, int i3) {
-        String d;
-        if (i >= 0 && i2 >= i && i2 <= i3) {
-            return;
-        }
-        if (i >= 0 && i <= i3) {
-            if (i2 >= 0 && i2 <= i3) {
-                d = ehf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i));
-            } else {
-                d = d(i2, i3, "end index");
-            }
-        } else {
-            d = d(i, i3, "start index");
-        }
-        throw new IndexOutOfBoundsException(d);
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return ehf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return ehf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        pf6.i(ep9.j(i2, "negative size: "));
-        return null;
+        return (byte) 1;
     }
 }

@@ -1,28 +1,29 @@
 package defpackage;
 
-import android.animation.ValueAnimator;
-public final class msc implements ValueAnimator.AnimatorUpdateListener {
+import android.app.Activity;
+import android.content.Intent;
+public final class msc implements nd {
     public final byte a;
-    public final nsc b;
+    public final Activity b;
+    public final Intent c;
 
-    public msc(nsc nscVar, byte b) {
+    public msc(Activity activity, Intent intent, byte b) {
         this.a = b;
-        this.b = nscVar;
+        this.b = activity;
+        this.c = intent;
     }
 
     @Override
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void n(qd qdVar, int i) {
         byte b = this.a;
-        nsc nscVar = this.b;
+        Intent intent = this.c;
+        Activity activity = this.b;
         switch (b) {
             case 0:
-                nscVar.getClass();
-                nscVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nscVar.a(nscVar.S, nscVar.T);
+                activity.startActivity(intent);
                 return;
             default:
-                nscVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                nscVar.invalidate();
+                activity.startActivity(intent);
                 return;
         }
     }

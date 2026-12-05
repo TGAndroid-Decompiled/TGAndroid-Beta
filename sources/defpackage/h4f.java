@@ -1,129 +1,56 @@
 package defpackage;
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
-public final class h4f extends LinkedHashMap {
-    public static final h4f b;
-    public boolean a = true;
+import java.util.List;
+public final class h4f extends x3f {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    static {
-        h4f h4fVar = new h4f();
-        b = h4fVar;
-        h4fVar.a = false;
-    }
-
-    public static int b(Object obj) {
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            int length = bArr.length;
-            Charset charset = nze.a;
-            int i = length;
-            for (byte b2 : bArr) {
-                i = (i * 31) + b2;
+    @Override
+    public final void a(l0f l0fVar, l0f l0fVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) gdf.l(l0fVar2, j);
+        int size = list.size();
+        List list2 = (List) gdf.l(l0fVar, j);
+        if (list2.isEmpty()) {
+            if (list2 instanceof c4f) {
+                list2 = new n3f(size);
+            } else if ((list2 instanceof v8f) && (list2 instanceof i2f)) {
+                list2 = ((i2f) list2).zza(size);
+            } else {
+                list2 = new ArrayList(size);
             }
-            if (i == 0) {
-                return 1;
-            }
-            return i;
-        } else if (!(obj instanceof ize)) {
-            return obj.hashCode();
+            gdf.d(j, l0fVar, list2);
         } else {
-            h7d.b();
-            return 0;
-        }
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
-        }
-        h7d.b();
-    }
-
-    @Override
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override
-    public final Set entrySet() {
-        if (isEmpty()) {
-            return Collections.EMPTY_SET;
-        }
-        return super.entrySet();
-    }
-
-    @Override
-    public final boolean equals(Object obj) {
-        boolean equals;
-        if (obj instanceof Map) {
-            Map map = (Map) obj;
-            if (this != map) {
-                if (size() == map.size()) {
-                    for (Map.Entry entry : entrySet()) {
-                        if (map.containsKey(entry.getKey())) {
-                            Object value = entry.getValue();
-                            Object obj2 = map.get(entry.getKey());
-                            if ((value instanceof byte[]) && (obj2 instanceof byte[])) {
-                                equals = Arrays.equals((byte[]) value, (byte[]) obj2);
-                                continue;
-                            } else {
-                                equals = value.equals(obj2);
-                                continue;
-                            }
-                            if (!equals) {
-                                return false;
-                            }
-                        } else {
-                            return false;
-                        }
-                    }
-                    return true;
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                gdf.d(j, l0fVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof rcf) {
+                rcf rcfVar = (rcf) list2;
+                List n3fVar = new n3f(rcfVar.a.size() + size);
+                n3fVar.addAll(rcfVar);
+                gdf.d(j, l0fVar, n3fVar);
+                arrayList = n3fVar;
+            } else if ((list2 instanceof v8f) && (list2 instanceof i2f)) {
+                i2f i2fVar = (i2f) list2;
+                if (!i2fVar.zza()) {
+                    list2 = i2fVar.zza(list2.size() + size);
+                    gdf.d(j, l0fVar, list2);
                 }
-                return false;
             }
-            return true;
+            list2 = arrayList;
         }
-        return false;
-    }
-
-    @Override
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-        return i;
-    }
-
-    @Override
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = nze.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = nze.a;
-            obj.getClass();
-            map.get(obj).getClass();
+        if (size2 > 0) {
+            list = list2;
         }
-        super.putAll(map);
-    }
-
-    @Override
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+        gdf.d(j, l0fVar, list);
     }
 }
